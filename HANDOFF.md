@@ -26,7 +26,7 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
@@ -252,12 +252,41 @@ Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatori
 
 단계별 전직 조건은 추후 결정한다.
 
-### 공부하기 모드
+### 공부하기 모드 (Task 08) — implemented on `claude/shared-library`, awaiting review
 
-- 지도에서 책을 열고 챕터의 **공부하기**를 누르면 아바타가 도서관에 입장해 빈 좌석 중 한 곳에 무작위로 앉는다.
-- 아바타 머리 위에 현재 공부 중인 책 제목을 표시한다.
-- 온라인에서는 같은 시간에 공부하는 사람들이 같은 열람실을 본다. 입장하면 다른 사람의 좌석과 책 제목이 보이고, 퇴장하면 그 자리가 빈다.
-- 온라인 좌석은 서버에서 관리해 동시에 입장해도 자리가 겹치지 않게 한다. 연결이 끊긴 좌석도 다시 사용할 수 있게 한다.
+Branch `claude/shared-library` from `development` @ `c1d6ba5` (Claude Code). Not merged; ChatGPT reviews.
+Design, API, privacy and known issues: `docs/LIBRARY.md`. Screenshots: `docs/library/`.
+
+- Each chapter of a scored book has **공부하기**. It opens a pixel-art reading room (desks, chairs,
+  shelves, windows, candles, plank floor, existing avatars, Galmuri), with pan/zoom/pinch.
+- Signed in on the account server: one shared room (`main`, 24 seats). The server assigns a random vacant
+  seat atomically in SQLite (`server/library.mjs`), pushes the room over SSE, and frees seats on leave,
+  lease expiry (45 s without heartbeat) or 30 s after the event stream drops. Refresh keeps the seat; a
+  second window of the same account takes the seat over and the first stops timing.
+- Offline (`file://`, Pages without a server, signed out, server unreachable, room full, or by choice):
+  personal room with only the player; nobody is invented.
+- Timer (`site/js/study.js`): pause/resume/finish, daily and per-book totals, refresh recovery. Study
+  time grants no XP and is labelled as a session record, not verified focus.
+- Sharing is opt-in by a notice on first shared entry; book/chapter and level can be hidden; library
+  friend requests are off by default. Presence never contains usernames, ids or notes.
+
+Verification (Linux container, Chromium headless, Node 24.22.3, synthetic accounts only):
+
+```bash
+node --test server/library.test.mjs                 # 11/11 (run 3×)
+node --test server/server.test.mjs                  # 8/8
+NODE_PATH=$(npm root -g) node site/tests/library.test.cjs   # 45/45 (file:// + 4 accounts, desktop and phone emulation)
+```
+
+Regression on this branch: questions, world, site (served over HTTP: 63/63), loading, settings,
+friend-links, accounts (public and invite) all passed. `site.test.cjs` from `file://` failed once on
+"progress survives a reload" (685 vs 740); the same check also fails intermittently on unchanged
+`development` (1 of 3 runs), so it predates this branch and is still open.
+
+Not verified: real phones, Safari/iOS, Firefox, a real HTTPS reverse proxy (SSE buffering), and more
+than four simultaneous browsers. Study log is not yet in export/import/reset.
+CI note: `tools/test_ci.sh` on `chatgpt/ci-deploy-gate` discovers `site/tests/library.test.cjs`
+automatically but runs only `server/server.test.mjs`; add `server/library.test.mjs` when both land.
 
 ## Open questions for the user (app)
 

@@ -59,6 +59,8 @@ territory tinted.
 | `js/covers.js` | Book covers: `covers/<id>.png` when the catalog lists `cover.image`, else an original procedural cover (`MA.covers`) |
 | `js/view.js` | Canvas camera: zoom at cursor/pinch centre, pan, whole-pixel snapping, level-of-detail labels, minimap (`MA.view`) |
 | `js/ui.js` | Pixel chrome, toasts, tooltip, panel contents (book, field, quests, shelf, list, data) (`MA.ui`) |
+| `js/study.js` | Study timer and local study log (daily and per-book totals); never grants XP (`MA.study`) |
+| `js/library.js`, `library.css` | Study library: pixel reading room, shared room over SSE or personal room offline (`MA.library`) |
 | `js/main.js` | Boot and state; every progress change goes through `setProgress()` (`MA.app`) |
 | `fonts/` | Galmuri 11/9/14 (SIL OFL 1.1, see `fonts/LICENSE.txt`) |
 | `covers/` | Pixelated cover icons (48×64) |
@@ -124,6 +126,19 @@ The suite uses
 Screenshots go to `$SHOTS`: desktop and phone, light and dark, far/mid/near, a locked region, the
 quest log, the book panel, the friends panel, the compare view, the share card, friend pennants on
 the map and a cover gallery.
+
+## Study library
+
+Each chapter of a scored book has a **공부하기 / Study** button. It opens a reading room with a study
+timer (pause, resume, finish, today's and per-book totals). Signed in on the account server, players
+share one room with live seats; otherwise the room is personal and shows only the player. Study time
+records the session, not verified focus, and grants no XP. Details: `docs/LIBRARY.md`.
+
+Run `node site/tests/library.test.cjs` (Node 24 for its server part; `ATLAS_LIBRARY_SKIP_SERVER=1`
+runs only the offline part). It checks the offline room from `file://`, the timer, refresh recovery,
+touch pan and pinch, and two to four independent synthetic accounts in the shared room: simultaneous
+entry, a full room, refresh, abnormal exit, the same account twice, network loss, friend requests,
+markup in nicknames and unchanged XP. Screenshots go to `$ATLAS_TEST_OUTPUT`.
 
 ## Settings
 
