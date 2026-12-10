@@ -28,6 +28,7 @@ This document records the user's approved direction and ChatGPT's proposed imple
 | 11 | P2 | Combinatorics fields | Planned |
 | 12 | P2 | Map performance | Planned |
 | 13 | P3 | Mac/mobile integration | Long term |
+| 14 | P1 | Conquest, bosses, equipment and economy | Design / prototype |
 
 Tasks 02–05 may proceed in isolated worktrees after 01 is established; coordinate overlapping ui.js, tests and packaging changes. Public hosting and server-backed short links require owner-approved hosting; offline code compression does not.
 
@@ -94,6 +95,9 @@ Prompt: benchmark startup, async terrain generation, paint, zoom, memory, long t
 
 ## Task 13 — Mac/mobile integration
 Prompt: review old lunarjg/Play winter-planner app baseline and integrate only after web architecture stabilizes. Preserve IDs and import/export. Do not claim native builds or real-device sync work without macOS/Android/physical-device checks. Confirm scope and repository access with owner.
+
+## Task 14 — Conquest RPG
+See [CONQUEST.md](CONQUEST.md) for the user's direction, proposed balancing and implementation stages. Integrate the combat engine only after the required reviews; the initial prototype is not a playable feature.
 
 ## Review checklist
 ChatGPT reviewer should examine exact changed commit, diffs, test/CI logs, compatibility, regressions, security, mathematical correctness where applicable and deployment state; report severity, file/line evidence, reproduction or test proposal. Do not edit implementation without explicit user request.
