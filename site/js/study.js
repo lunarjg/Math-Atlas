@@ -1,0 +1,133 @@
+// Study timer and the local study log. Time is recorded while a library session is open and not
+// paused. It records a session, not verified focus, and it never grants XP: chapters are still
+// cleared only through their challenges.
+//
+// The open session is checkpointed to storage, so a refresh or a reconnect resumes it. A gap
+// between checkpoints longer than GAP (a closed tab, a sleeping laptop) is not counted.
+'use strict';
+(() => {
+  const SESSION_KEY = 'math-atlas-study-session-v1', LOG_KEY = 'math-atlas-study-log-v1';
+  const GAP = 90000, STALE = 12 * 3600000, SAVE_EVERY = 10000, MAX_DAYS = 400, MAX_SESSIONS = 60;
+  const BOOK = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  const num = v => Number.isFinite(v) && v >= 0 ? v : 0;
+  const pad = n => String(n).padStart(2, '0');
+  const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
+  function clock(ms) {
+    const s = Math.floor(num(ms) / 1000);
+    return Math.floor(s / 3600) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+  }
+
+  function create(storage, now = () => Date.now()) {
+    const read = key => { try { return JSON.parse(storage.getItem(key)) } catch { return null } };
+    const write = (key, value) => { try { value === null ? storage.removeItem(key) : storage.setItem(key, JSON.stringify(value)) } catch { } };
+
+    function readLog() {
+      const raw = read(LOG_KEY), log = { v: 1, days: {}, books: {}, sessions: [] };
+      if (!raw || raw.v !== 1) return log;
+      for (const [k, v] of Object.entries(raw.days || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) log.days[k] = num(v);
+      for (const [k, v] of Object.entries(raw.books || {})) if (BOOK.test(k)) log.books[k] = num(v);
+      if (Array.isArray(raw.sessions)) log.sessions = raw.sessions.filter(s => s && BOOK.test(s.book) && Number.isFinite(s.start))
+        .map(s => ({ book: s.book, chapter: Number.isInteger(s.chapter) ? s.chapter : null, start: s.start, ms: num(s.ms) })).slice(-MAX_SESSIONS);
+      return log;
+    }
+    function credit(book, ms, t) {
+      if (!(ms > 0)) return;
+      const log = readLog(), day = dayKey(t);
+      log.days[day] = (log.days[day] || 0) + ms;
+      log.books[book] = (log.books[book] || 0) + ms;
+      const keys = Object.keys(log.days).sort();
+      for (const k of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) delete log.days[k];
+      write(LOG_KEY, log);
+    }
+
+    // Each page owns the open session it is timing. If another window of the same browser takes
+    // it over (by recovering it), this page stops timing so no time is counted twice.
+    const page = Math.random().toString(36).slice(2, 12);
+    let s = null, lastSave = 0;
+    const owner = () => read(SESSION_KEY)?.owner;
+    function valid(raw) {
+      return raw && raw.v === 1 && BOOK.test(raw.book) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
+        ['shared', 'solo'].includes(raw.mode) && Number.isFinite(raw.started) && Number.isFinite(raw.mark) &&
+        typeof raw.running === 'boolean' && Number.isInteger(raw.seat) ? raw : null;
+    }
+    // Adds the time since the last checkpoint; long gaps are dropped rather than guessed.
+    function advance(t) {
+      if (!s) return;
+      if (s.running) {
+        const d = t - s.mark;
+        if (d > 0 && d <= GAP) { s.acc += d; s.pending += d }
+      }
+      s.mark = t;
+    }
+    function save(t, force) {
+      if (!s || (!force && t - lastSave < SAVE_EVERY)) return;
+      credit(s.book, s.pending, t);
+      s.pending = 0; lastSave = t;
+      write(SESSION_KEY, { v: 1, owner: page, book: s.book, chapter: s.chapter, mode: s.mode, seat: s.seat, started: s.started, acc: s.acc, mark: s.mark, running: s.running });
+    }
+    const api = {
+      get session() { return s },
+      // Starts a new session; an unfinished earlier one is closed and kept in the log first.
+      start(book, chapter, mode, seat) {
+        if (s) api.finish();
+        const t = now();
+        s = { book, chapter, mode, seat, started: t, acc: 0, pending: 0, mark: t, running: true };
+        save(t, true);
+        return s;
+      },
+      // The saved session, if it is recent enough to continue.
+      recover() {
+        if (s) return s;
+        const raw = valid(read(SESSION_KEY));
+        if (!raw) { write(SESSION_KEY, null); return null }
+        const t = now();
+        s = { ...raw, acc: num(raw.acc), pending: 0 };
+        if (t - raw.mark > STALE || t < raw.started) { api.finish(); return null }
+        advance(t);
+        save(t, true);
+        return s;
+      },
+      peek() { return valid(read(SESSION_KEY)) },
+      tick() {
+        if (s && owner() !== page) { s = null; return 0 }
+        const t = now(); advance(t); save(t, false); return s ? s.acc : 0;
+      },
+      // Lets go of the session without ending it, for the window that takes it over.
+      release() { if (s && owner() === page) { api.flush() } s = null },
+      flush() { const t = now(); advance(t); save(t, true) },
+      pause() { if (!s || !s.running) return; api.flush(); s.running = false; save(now(), true) },
+      resume() { if (!s || s.running) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
+      setChapter(book, chapter) {
+        if (!s) return;
+        api.flush();
+        s.book = book; s.chapter = chapter;
+        save(now(), true);
+      },
+      setMode(mode, seat) { if (!s) return; s.mode = mode; s.seat = seat; save(now(), true) },
+      // Ends the session and returns its summary.
+      finish() {
+        if (!s) return null;
+        const t = now();
+        advance(t); save(t, true);
+        const done = { book: s.book, chapter: s.chapter, start: s.started, ms: s.acc };
+        const log = readLog();
+        log.sessions = [...log.sessions, done].slice(-MAX_SESSIONS);
+        write(LOG_KEY, log);
+        write(SESSION_KEY, null);
+        s = null;
+        const totals = api.totals(done.book);
+        return { ...done, today: totals.today, bookTotal: totals.book };
+      },
+      totals(book) { const log = readLog(); return { today: log.days[dayKey(now())] || 0, book: book ? log.books[book] || 0 : 0 } },
+      log: readLog,
+    };
+    return api;
+  }
+
+  let storage;
+  try { storage = window.localStorage } catch { storage = null }
+  const memory = new Map();
+  const fallback = { getItem: k => memory.has(k) ? memory.get(k) : null, setItem: (k, v) => memory.set(k, String(v)), removeItem: k => memory.delete(k) };
+  const MA = window.MA = window.MA || {};
+  MA.study = Object.assign(create(storage || fallback), { create, clock, dayKey, SESSION_KEY, LOG_KEY, GAP });
+})();

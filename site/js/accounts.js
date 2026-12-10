@@ -28,7 +28,15 @@ MA.accounts = (() => {
     "이 사이트에서 다시 시도하세요.": "Open the game and try again.",
     "로그인해 주세요.": "Please sign in.",
     "요청 경로를 찾을 수 없어요.": "Request not found.",
-    "요청 처리에 실패했어요.": "The server could not complete the request."
+    "요청 처리에 실패했어요.": "The server could not complete the request.",
+    "도서관이 가득 찼어요. 잠시 후 다시 시도하세요.": "The library is full. Please try again later.",
+    "도서관 자리가 해제됐어요. 다시 입장하세요.": "Your library seat was released. Please enter again.",
+    "다른 창에서 도서관을 열었어요.": "The library was opened in another window.",
+    "닉네임은 1~20자로 입력하세요.": "Use 1–20 characters for your nickname.",
+    "도서관 요청 값을 확인하세요.": "Check the library request.",
+    "열람실을 찾을 수 없어요.": "That reading room was not found.",
+    "그 자리에 아무도 없어요.": "Nobody is sitting there now.",
+    "이 사람은 도서관에서 친구 요청을 받지 않아요.": "This reader does not accept friend requests in the library."
   };
   async function api(path, method = 'GET', data) {
     const controller = new AbortController();
@@ -232,5 +240,5 @@ MA.accounts = (() => {
     if (inviteToken() || location.hash === '#account') run(connect);
     return section;
   }
-  return { panel, inviteToken };
+  return { panel, inviteToken, api };
 })();
