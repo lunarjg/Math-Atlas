@@ -64,10 +64,10 @@ async function check() {
       await alice.click('#shareBtn');
       const encoded = await alice.locator('#shareCode').inputValue();
       const href = await alice.locator('#shareLink').inputValue();
-      assert.ok(encoded.startsWith('MA1.'));
+      assert.ok(encoded.startsWith('MA2.'));
       const url = new URL(href);
       assert.equal(url.href.split('#')[0], base, 'the link retains the Pages base and drops sender query parameters');
-      assert.equal(url.hash.slice(1), 'friend=' + encoded);
+      assert.equal(url.hash.slice(1), 'f=' + encoded);
       return href;
     }
 
@@ -98,6 +98,17 @@ async function check() {
     await ready(bob);
     assert.equal(await bob.locator('#friendAdd').count(), 0);
     assert.deepEqual(await savedFriends(bob), []);
+
+    // Previously shared MA1 links still route to the same consent preview.
+    const oldCode = await alice.evaluate(async () => {
+      const card = MA.friends.card(MA.app.cat, MA.app.map, MA.app.progress);
+      const bytes = new TextEncoder().encode(JSON.stringify(card));
+      return 'MA1.j.' + btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    });
+    await incoming(bob, base + '#friend=' + oldCode);
+    assert.match(await bob.locator('#friendAdd').innerText(), /accept/i);
+    assert.deepEqual(await savedFriends(bob), []);
+    await dismiss(bob);
 
     // Accepting stores the card in just this receiver's browser. The accepted link is consumed.
     await incoming(bob, arrival.href);
@@ -148,7 +159,7 @@ async function check() {
     await dismiss(bob);
     assert.deepEqual(await savedFriends(bob), updated);
     assert.deepEqual(errors, []);
-    assert.ok(requests.every(url => !url.includes('MA1.') && !url.includes('/api/')),
+    assert.ok(requests.every(url => !url.includes('MA1.') && !url.includes('MA2.') && !url.includes('/api/')),
       'the static host gets neither card contents nor online-account calls');
     console.log('PASS project Pages friend link: copy, Korean/English, preview/reload, explicit decline/accept, local persistence, newer/older/duplicate, self and malformed links.');
   } finally {

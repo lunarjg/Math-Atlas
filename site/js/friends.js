@@ -5,7 +5,7 @@
 MA.friends = (() => {
   const t = (ko, en) => MA.lang.t(ko, en);
   const { strHash } = MA.util;
-  const PREFIX = 'MA1.', MAX_CODE = 16 * 1024, MAX_JSON = 96 * 1024;
+  const PREFIX = 'MA2.', MAX_CODE = 16 * 1024, MAX_JSON = 96 * 1024;
   const COLORS = ['#a8321e', '#2f5d7a', '#4f6f2a', '#8a5a1e', '#6a3f7a', '#1f6f6a', '#9a4a6a', '#5a5a2a'];
 
   // ---- avatars: 12×14 sprites in ink with a few faded tints ----
@@ -86,47 +86,104 @@ MA.friends = (() => {
     };
   }
 
-  // ---- transport: share codes (JSON → deflate-raw → base64url) ----
+  // ---- transport: versioned compact array, optional deflate-raw, CRC32, base64url ----
+  // CRC32 detects accidental corruption; it is not a signature or evidence of honest XP.
   const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') };
-  const unb64 = s => { if (!/^[A-Za-z0-9_-]*$/.test(s)) throw new Error('bad'); const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out };
-  const canZip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+  const unb64 = s => { if (!/^[A-Za-z0-9_-]+$/.test(s)) throw Error('bad base64'); const bin = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)); const out = Uint8Array.from(bin, c => c.charCodeAt(0)); if (b64(out) !== s) throw Error('noncanonical base64'); return out };
+  const supports = Type => { try { if (typeof Type !== 'function') return false; new Type('deflate-raw'); return true } catch { return false } };
+  const canZip = supports(typeof CompressionStream === 'function' ? CompressionStream : null);
+  const canUnzip = supports(typeof DecompressionStream === 'function' ? DecompressionStream : null);
   async function pipe(bytes, stream, cap) {
     const reader = new Blob([bytes]).stream().pipeThrough(stream).getReader(), parts = []; let n = 0;
-    for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.length; if (n > cap) { reader.cancel(); throw new Error('too big') } parts.push(value) }
+    for (;;) { const { done, value } = await reader.read(); if (done) break; n += value.length; if (n > cap) { await reader.cancel(); throw Error('too big') } parts.push(value) }
     const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length } return out;
   }
-  async function encode(c) {
-    const json = new TextEncoder().encode(JSON.stringify(c));
-    if (canZip) return PREFIX + 'z.' + b64(await pipe(json, new CompressionStream('deflate-raw'), MAX_JSON));
-    return PREFIX + 'j.' + b64(json);
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
   }
+  function protect(bytes) {
+    const out = new Uint8Array(bytes.length + 4); out.set(bytes);
+    new DataView(out.buffer).setUint32(bytes.length, crc32(bytes));
+    return out;
+  }
+  function verify(bytes) {
+    if (bytes.length < 5) throw Error('short payload');
+    const payload = bytes.subarray(0, -4);
+    if (new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(payload.length) !== crc32(payload)) throw Error('checksum');
+    return payload;
+  }
+  // Fixed order independent of catalog ordering. Keep textual IDs; the receiver
+  // already reconstructs reading totals from its catalog in sanitize().
+  function pack(c) {
+    const time = Date.parse(c.updatedAt);
+    if (c.v !== 1 || !Number.isSafeInteger(time)) throw Error('invalid card date');
+    return [c.id, c.nick, c.avatar, c.title, c.level, c.totalXP, c.fieldXP,
+      c.cleared, c.reading.map(([id, done]) => [id, done]), c.quests, time, c.books];
+  }
+  function unpack(a) {
+    if (!Array.isArray(a) || a.length !== 12) throw Error('invalid compact card');
+    const [id, nick, avatar, title, level, totalXP, fieldXP, cleared, reading, quests, time, books] = a;
+    if (![id,nick,title].every(v => typeof v === 'string') ||
+        ![avatar,level,totalXP,time,books].every(Number.isSafeInteger) ||
+        !fieldXP || typeof fieldXP !== 'object' || Array.isArray(fieldXP) ||
+        !Object.values(fieldXP).every(Number.isSafeInteger) ||
+        !Array.isArray(cleared) || !cleared.every(v => typeof v === 'string') ||
+        !Array.isArray(quests) || !quests.every(v => typeof v === 'string') ||
+        !Array.isArray(reading) || !reading.every(v => Array.isArray(v) && v.length === 2 && typeof v[0] === 'string' && Number.isSafeInteger(v[1]))) throw Error('invalid compact card fields');
+    return { v: 1, id, nick, avatar, title, level, totalXP, fieldXP, cleared, reading,
+      quests, updatedAt: new Date(time).toISOString(), books };
+  }
+  async function encode(c) {
+    const json = new TextEncoder().encode(JSON.stringify(pack(c)));
+    if (json.length > MAX_JSON) throw Error('card too large');
+    const plain = PREFIX + 'j.' + b64(protect(json));
+    let best = plain;
+    if (canZip) {
+      try {
+        const zipped = PREFIX + 'z.' + b64(protect(await pipe(json, new CompressionStream('deflate-raw'), MAX_JSON)));
+        if (zipped.length < best.length) best = zipped;
+      } catch { /* compatible uncompressed fallback */ }
+    }
+    if (best.length > MAX_CODE) throw Error('card too large');
+    return best;
+  }
+  const isFriendHash = hash => typeof hash === 'string' && (hash.startsWith('#f=') || hash.startsWith('#friend='));
   function linkFor(code, href = location.href) {
     const url = new URL(href);
     if (!['https:', 'http:'].includes(url.protocol) || code.length > MAX_CODE) return null;
     url.username = ''; url.password = ''; url.search = '';
-    url.hash = 'friend=' + code;
+    url.hash = 'f=' + code;
     return url.href;
   }
-  // → { card } or { error } (never throws).
+  // Accept both old and new wire formats, retaining the version-1 local card schema.
   async function decode(code, cat) {
     try {
       code = String(code || '').trim();
-      if (code.startsWith('#friend=') || /^https?:\/\//i.test(code)) {
+      if (code.startsWith('#') || /^https?:\/\//i.test(code)) {
         const hash = code.startsWith('#') ? code : new URL(code).hash;
-        if (!hash.startsWith('#friend=')) return { error: t('친구 카드 링크가 아닙니다.', 'This link does not contain a friend card.') };
-        const encoded = hash.slice('#friend='.length);
-        if (encoded.length > MAX_CODE * 3) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
+        if (!isFriendHash(hash)) return { error: t('친구 카드 링크가 아닙니다.', 'This link does not contain a friend card.') };
+        const encoded = hash.slice(hash.startsWith('#f=') ? 3 : 8);
+        if (encoded.length > MAX_CODE * 3) return { error: t('친구 코드가 너무 깁니다.', 'The friend code is too long.') };
         code = decodeURIComponent(encoded);
       }
-      if (code.length > MAX_CODE) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
-      if (!code.startsWith(PREFIX)) return { error: t('Math Atlas 친구 코드가 아닙니다.', 'Enter a Math Atlas friend code.') };
-      const [kind, data] = [code.slice(PREFIX.length, PREFIX.length + 1), code.slice(PREFIX.length + 2)];
-      if (code[PREFIX.length + 1] !== '.' || !data) return { error: t('코드 형식이 올바르지 않습니다.', 'The friend code has an invalid format.') };
+      if (code.length > MAX_CODE) return { error: t('친구 코드가 너무 깁니다.', 'The friend code is too long.') };
+      const match = /^(MA[12])\.([zj])\.([A-Za-z0-9_-]+)$/.exec(code);
+      if (!match) return { error: t('친구 코드 형식이 올바르지 않습니다.', 'The friend code has an invalid format.') };
+      const [, version, kind, data] = match;
       let bytes = unb64(data);
-      if (kind === 'z') { if (!canZip) return { error: t('이 브라우저는 압축된 코드를 읽을 수 없습니다.', 'This browser cannot read compressed friend codes.') }; bytes = await pipe(bytes, new DecompressionStream('deflate-raw'), MAX_JSON) }
-      else if (kind !== 'j') return { error: t('코드 형식이 올바르지 않습니다.', 'The friend code has an invalid format.') };
-      if (bytes.length > MAX_JSON) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
-      const c = sanitize(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)), cat);
+      if (version === 'MA2') bytes = verify(bytes);
+      if (kind === 'z') {
+        if (!canUnzip) return { error: t('이 브라우저는 압축된 코드를 읽을 수 없습니다.', 'This browser cannot read compressed friend codes.') };
+        bytes = await pipe(bytes, new DecompressionStream('deflate-raw'), MAX_JSON);
+      }
+      if (bytes.length > MAX_JSON) throw Error('too big');
+      const raw = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+      const c = sanitize(version === 'MA2' ? unpack(raw) : raw, cat);
       return c ? { card: c } : { error: t('카드 내용이 올바르지 않습니다.', 'The friend card contains invalid data.') };
     } catch { return { error: t('코드를 읽을 수 없습니다. 잘렸거나 바뀐 코드일 수 있습니다.', 'Could not read the code. Copy the complete friend code and try again.') } }
   }
@@ -187,5 +244,5 @@ MA.friends = (() => {
     ];
   }
 
-  return { PREFIX, MAX_CODE, AVATARS, avatarURL, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, linkFor, list, statusOf, add, remove, shown, normalize, marks, onBook, social, cleanText };
+  return { PREFIX, MAX_CODE, AVATARS, avatarURL, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, linkFor, isFriendHash, list, statusOf, add, remove, shown, normalize, marks, onBook, social, cleanText };
 })();
