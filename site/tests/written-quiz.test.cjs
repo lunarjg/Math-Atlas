@@ -1,4 +1,4 @@
-// Real browser smoke for mixed written/choice questions, strict exact grading, retry and cancellation.
+// Real browser smoke for mixed written/choice questions, strict exact grading, retry, cancellation, set and vector inputs.
 'use strict';
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
@@ -43,6 +43,22 @@ const path=require('node:path');
     await page.evaluate(()=>window.startWrittenQuiz());
     await page.keyboard.press('Escape');
     await page.waitForFunction(()=>window.quizResult===false);
+    // Exercise the two new answer types in the real DOM, not only the pure grader.
+    await page.evaluate(()=>{
+      const book=MA.app.cat.byId.get('hatcher'),stage=book.stages.find(s=>s.n===3);
+      const bank=MA.challenge.bank(book.id,stage.n);
+      const questions=['at.cohomology.sphere','at.cohomology.torus'].map(id=>bank.find(q=>q.id===id));
+      MA.challenge.drawForPlayer=()=>questions;
+      window.quizResult=null;
+      MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x);
+    });
+    assert.equal(await written.count(),2);
+    await written.nth(0).fill('{4,0,4}');
+    assert.ok(await grade.isDisabled());
+    await written.nth(1).fill('[1,2,1]');
+    assert.ok(await grade.isEnabled());
+    await grade.click();
+    await page.waitForFunction(()=>window.quizResult===true);
     assert.deepEqual(errors,[]);
     console.log('PASS mixed quiz: required input, zero denominator rejected, exact equivalent fraction, retry and cancellation');
   }finally{await browser.close()}
