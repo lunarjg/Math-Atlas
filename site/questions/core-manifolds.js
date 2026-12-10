@@ -21,7 +21,12 @@
     ["saddle",2,"두 주곡률이 2와 −3이면 Gaussian curvature는?",["integer","-6"],"두 주곡률의 곱이다."],
     ["minimal",3,"평균곡률이 0인 ℝ³의 regular surface에서 Gaussian curvature는?",["항상 0 이하이다","항상 양수이다","항상 0이다"],"k₂=−k₁이므로 K=−k₁²이다."],
     ["egregium",3,"Gauss의 Theorema Egregium에 따르면 Gaussian curvature는?",["first fundamental form으로 결정된다","embedding에만 의존한다","normal 방향을 바꾸면 부호가 바뀐다"],"Gaussian curvature는 intrinsic invariant이다."],
-    ["normal",2,"surface의 unit normal 방향을 반대로 바꾸면 Gaussian curvature와 평균곡률은?",["Gaussian curvature는 같고 평균곡률의 부호는 반대이다","둘 다 부호가 반대이다","둘 다 반드시 같다"],"shape operator의 두 고유값이 모두 부호를 바꾼다."]
+    ["normal",2,"surface의 unit normal 방향을 반대로 바꾸면 Gaussian curvature와 평균곡률은?",["Gaussian curvature는 같고 평균곡률의 부호는 반대이다","둘 다 부호가 반대이다","둘 다 반드시 같다"],"shape operator의 두 고유값이 모두 부호를 바꾼다."],
+    ["shape",2,"surface shape operator가 diag(−1,4)인 orthonormal basis에서 Gaussian curvature는?",["integer","-4"],"det shape operator이다."],
+    ["mean-num",2,"주곡률이 3,7이면 평균곡률은?",["integer","5"],"두 주곡률의 산술평균이다."],
+    ["umbilic",3,"umbilic point의 두 주곡률에 대해?",["같다","반드시 반대 부호","반드시 둘 다 0"],"shape operator가 scalar multiple of identity이다."],
+    ["flat",3,"plane과 circular cylinder의 local intrinsic geometry 관계는?",["둘 다 locally Euclidean","Gaussian curvature가 서로 다름","cylinder의 Gaussian curvature는 양수"],"cylinder를 국소적으로 평면에 펼칠 수 있다."],
+    ["metric-scale",3,"2차원 Riemannian metric g를 9g로 바꾸면 Gaussian curvature는 원래의 몇 배인가?",["rational","1/9"],"상수 scaling에서 sectional curvature는 역비례한다."]
   ]);
   topic("dg.metric",[
     ["positive",1,"Riemannian metric g의 각 점에서의 성질은?",["접공간 위 양의 정부호 대칭 이중선형형식","반대칭 이중선형형식","항상 퇴화한 형식"],"g는 smooth하게 변하는 내적이다."],
@@ -51,7 +56,12 @@
     ["maximum",2,"5차원 다양체의 nondegenerate local maximum의 Morse index는?",["integer","5"],"Hessian이 음의 정부호이다."],
     ["lemma",3,"Morse lemma에서 index λ인 nondegenerate critical point의 local normal form은?",["f(p)−x₁²−…−xλ²+x_(λ+1)²+…+xₙ²","f(p)+x₁³+…+xₙ³","f(p) 항상"],"적절한 smooth 좌표에서 정확히 이차형식으로 표현된다."],
     ["height",2,"표준 S²의 높이 함수 z의 Morse critical point 개수는?",["integer","2"],"북극과 남극이며 각각 index 2와 0이다."],
-    ["euler",3,"닫힌 compact manifold의 Morse 함수에서 index 0,1,2 임계점 수가 1,4,1이고 다른 index가 없으면 Euler characteristic은?",["integer","-2"],"임계점 개수의 교대합 1−4+1이다."]
+    ["euler",3,"닫힌 compact manifold의 Morse 함수에서 index 0,1,2 임계점 수가 1,4,1이고 다른 index가 없으면 Euler characteristic은?",["integer","-2"],"임계점 개수의 교대합 1−4+1이다."],
+    ["torus",3,"T²에서 f(θ,φ)=cos θ+2cos φ의 critical point 수는?",["integer","4"],"sin θ=sin φ=0이다."],
+    ["saddle",2,"f(x,y)=x²−y²의 원점 Morse index는?",["integer","1"],"Hessian diag(2,−2)이다."],
+    ["degenerate",2,"f(x)=x⁴의 0은 nondegenerate critical point인가?",["아니다","그렇다","critical point가 아니다"],"f′(0)=f″(0)=0이다."],
+    ["weakineq",3,"closed smooth manifold의 Morse 함수에서 index k 임계점 수 m_k와 rational Betti number b_k의 관계는?",["m_k≥b_k","m_k≤b_k 항상","m_k=b_k 항상"],"weak Morse inequalities이다."],
+    ["handle",3,"closed manifold의 Morse 함수에서 두 regular values 사이에 index λ인 critical point 하나만 있으면 sublevel의 homotopy type은 어떻게 변하는가?",["λ-cell attachment","항상 n-cell attachment","항상 변화 없음"],"Morse cell attachment theorem이다."]
   ]);
   topic("dt.transverse",[
     ["definition",1,"smooth f:M→N이 embedded submanifold S⊆N에 transverse라는 조건은 f(p)∈S일 때?",["dfₚ(TₚM)+T_f(p)S=T_f(p)N","dfₚ=0","f(p)∉S 항상"],"두 접공간의 합이 ambient tangent space를 생성한다."],
@@ -71,7 +81,12 @@
     ["betti",2,"닫힌 연결 oriented 6-manifold에서 b₂=7이면 b₄는?",["integer","7"],"유리계수 Poincaré duality에 의한 대칭성이다."],
     ["mod2",2,"닫힌 연결 nonorientable n-manifold의 Hₙ(M;F₂)는?",["F₂","0 항상","ℤ"],"mod 2 계수에서는 orientation obstruction이 없다."],
     ["cap",3,"Poincaré duality에서 Hᵏ(M;ℤ)→H_(n−k)(M;ℤ)를 주는 연산은?",["fundamental class와 cap product","cup product로 degree k+n을 생성","boundary operator"],"a↦[M]∩a이다 (cap product 표기 관례에 따름)."],
-    ["boundary",3,"compact connected oriented n-manifold M의 boundary가 비어 있지 않을 때 상대 fundamental class가 속하는 군은?",["Hₙ(M,∂M;ℤ)","H₀(∂M;ℤ)","H_(n+1)(M;ℤ)"],"Poincaré–Lefschetz duality에서는 상대 fundamental class를 사용한다."]
+    ["boundary",3,"compact connected oriented n-manifold M의 boundary가 비어 있지 않을 때 상대 fundamental class가 속하는 군은?",["Hₙ(M,∂M;ℤ)","H₀(∂M;ℤ)","H_(n+1)(M;ℤ)"],"Poincaré–Lefschetz duality에서는 상대 fundamental class를 사용한다."],
+    ["intersection",3,"닫힌 연결 oriented 4-manifold에서 rational intersection form의 정의역은?",["H²(M;ℚ)×H²(M;ℚ)","H⁰×H¹","H⁴×H⁴"],"cup product 후 fundamental class pairing이다."],
+    ["odd-form",3,"닫힌 oriented 6-manifold의 rational middle-dimensional intersection pairing은?",["skew-symmetric","항상 symmetric positive definite","항상 zero"],"degree 3 cup product의 부호는 −1이다."],
+    ["cp2",2,"ℂP²의 complex orientation에서 intersection form의 signature는?",["integer","1"],"H² generator의 square pairing이 1이다."],
+    ["euler4",3,"닫힌 연결 oriented 4-manifold에서 rational b₁=2,b₂=5이면 χ는?",["integer","3"],"1−2+5−2+1=3이다."],
+    ["noncompact",3,"연결 noncompact oriented n-manifold의 Poincaré duality에서 ordinary H_(n−k)와 대응하는 cohomology는?",["compactly supported H^k_c","ordinary H^k 항상","reduced H^k 항상"],"noncompact duality에는 compact supports가 필요하다."]
   ]);
   const maps=[
     ["pressley",2,["dg.curves"]],

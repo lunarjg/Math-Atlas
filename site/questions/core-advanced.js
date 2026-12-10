@@ -16,7 +16,12 @@
     ["directrank",2,"ℤ-가군 ℤ³/⟨(1,0,0)⟩의 자유 랭크는?",["integer","2"],"첫 성분만 몫으로 사라진다."],
     ["ann-direct",3,"ℤ/4ℤ⊕ℤ/6ℤ의 annihilator ideal의 양의 생성원은?",["integer","12"],"두 annihilator의 교집합 (4)∩(6)=(12)이다."],
     ["simple",2,"다음 중 단순 ℤ-가군인 것은?",["ℤ/7ℤ","ℤ/9ℤ","ℤ"],"단순 ℤ-가군은 소수 위수의 순환군이다."],
-    ["span",2,"R-가군에서 두 부분가군 A,B를 포함하는 최소 부분가군은?",["A+B","A∩B","A∪B 항상"],"a+b 꼴의 집합이 두 부분가군을 포함하는 최소 부분가군이다."]
+    ["span",2,"R-가군에서 두 부분가군 A,B를 포함하는 최소 부분가군은?",["A+B","A∩B","A∪B 항상"],"a+b 꼴의 집합이 두 부분가군을 포함하는 최소 부분가군이다."],
+    ["homfree",2,"Hom_ℤ(ℤ³,ℤ⁵)의 자유 랭크는?",["integer","15"],"정수 5×3 행렬로 표현된다."],
+    ["ann-free",2,"비영 자유가군 ℤ²의 annihilator ideal의 비음 생성원은?",["integer","0"],"모든 원소를 0으로 보내는 정수는 0뿐이다."],
+    ["simple-field",1,"체 F 위 단순한 비영 F-module의 차원은?",["integer","1"],"비영 벡터 하나의 span이 전체이다."],
+    ["torsionquot",3,"ℤ³을 (2,0,0),(0,4,0)이 생성하는 부분가군으로 나눈 몫의 torsion subgroup 위수는?",["integer","8"],"몫은 ℤ/2⊕ℤ/4⊕ℤ이다."],
+    ["maximal",3,"가환 단위원 환 R의 proper ideal I에 대해 R/I가 simple R-module일 조건은?",["I가 maximal ideal","I가 영 ideal 항상","I가 principal ideal 항상"],"몫의 부분가군은 I를 포함하는 ideal에 대응한다."]
   ]);
   topic('module.pid',[
     ['structure',1,'PID 위 유한 생성 torsion-free 가군은?',['자유가군이다','항상 유한 집합이다','항상 순환가군이다'],'유한 생성 가군 구조정리를 적용한다.'],
@@ -30,7 +35,12 @@
     ["smithvec",3,"정수행렬 diag(6,10,15)의 Smith 표준형의 양의 대각원소를 순서대로 입력하라.",["integer-vector","(1,30,30)"],"1차 minor의 gcd는 1, 2차 minor의 gcd는 gcd(60,90,150)=30, 행렬식은 900이다."],
     ["ranktorsion",2,"ℤ²/⟨(4,6)⟩의 자유 랭크와 torsion 부분의 위수를 순서대로 입력하라.",["integer-vector","(1,2)"],"열벡터의 Smith 불변인자는 gcd(4,6)=2이므로 몫은 ℤ⊕ℤ/2ℤ이다."],
     ["smithminor",3,"정수행렬 [[2,4],[6,10]]의 Smith 표준형 양의 대각원소를 순서대로 입력하라.",["integer-vector","(2,2)"],"모든 원소의 gcd는 2, 행렬식의 절댓값은 4이다."],
-    ["freequot",2,"유한 생성 PID-가군 M에서 torsion 부분 T를 나눈 M/T는?",["자유가군이다","항상 영가군이다","항상 유한 집합이다"],"구조정리에 따라 torsion이 없는 유한 생성 부분만 남는다."]
+    ["freequot",2,"유한 생성 PID-가군 M에서 torsion 부분 T를 나눈 M/T는?",["자유가군이다","항상 영가군이다","항상 유한 집합이다"],"구조정리에 따라 torsion이 없는 유한 생성 부분만 남는다."],
+    ["smith2",3,"정수행렬 diag(12,18)의 Smith normal form 양의 대각원소를 순서대로 입력하라.",["integer-vector","(6,36)"],"gcd는 6, determinant는 216이다."],
+    ["snf-rank",3,"정수행렬 [[2,4,6],[1,2,3]]의 Smith normal form의 유일한 비영 양의 대각원소는?",["integer","1"],"rank 1이고 entry gcd가 1이다."],
+    ["index-skew",2,"ℤ²에서 (3,1),(1,2)가 생성하는 부분가군의 지수는?",["integer","5"],"determinant의 절댓값이 5이다."],
+    ["cyclic",3,"ℤ/6⊕ℤ/35의 원소 중 최대 위수는?",["integer","210"],"6과 35가 서로소이므로 CRT를 적용한다."],
+    ["jordan-min",3,"F[x]-module F[x]/(x²)⊕F[x]/(x⁴)에서 x 곱셈의 nilpotency index는?",["integer","4"],"annihilator polynomial은 x⁴이다."]
   ]);
   topic('ha.exact',[
     ['definition',1,'사상열 A→B→C가 B에서 exact라는 뜻은?',['앞 사상의 상과 뒤 사상의 핵이 같다','두 사상이 모두 단사이다','두 사상이 모두 전사이다'],'정확성은 im f=ker g이다.'],
@@ -44,7 +54,12 @@
     ["rank",2,"체 위 사슬복합체 C₃→C₂→C₁에서 dim C₂=9, 두 미분의 랭크가 각각 2,4이면 dim H₂는?",["integer","3"],"dim ker ∂₂=9−4=5, 경계 공간의 차원은 2이다."],
     ["contract",3,"사슬복합체 C의 항등사상이 영사상과 chain homotopic이면?",["모든 호몰로지가 0이다","모든 사슬군이 0이다","모든 미분이 0이다"],"호몰로지에서 항등사상과 영사상이 같아야 한다."],
     ["composition",1,"정확한 사상열 A→B→C에서 두 사상의 합성은?",["영사상이다","항상 항등사상이다","항상 전사이다"],"앞 사상의 상이 뒤 사상의 핵에 포함된다."],
-    ["directsum",2,"두 사슬복합체 C,D의 직합의 호몰로지는?",["Hₙ(C)⊕Hₙ(D)","Hₙ(C)⊗Hₙ(D)","항상 0"],"핵과 상이 각각 성분별 직합이다."]
+    ["directsum",2,"두 사슬복합체 C,D의 직합의 호몰로지는?",["Hₙ(C)⊕Hₙ(D)","Hₙ(C)⊗Hₙ(D)","항상 0"],"핵과 상이 각각 성분별 직합이다."],
+    ["image",2,"exact sequence 0→ℤ→ℤ→ℤ/7→0에서 첫 비영 사상의 image index는?",["integer","7"],"quotient의 위수가 index이다."],
+    ["complex",2,"chain complex C₁→C₀ over ℚ의 차원이 4,6이고 미분 rank가 3이면 (dim H₀,dim H₁)은? 다른 chain groups는 0이다.",["integer-vector","(3,1)"],"6−3=3,4−3=1이다."],
+    ["acyclic",1,"exact chain complex의 각 homology group은?",["zero group","반드시 ℤ","반드시 chain group 자체"],"ker d_n=im d_(n+1)이다."],
+    ["split",2,"short exact sequence 0→A→B→C→0이 split이면 B는?",["A⊕C와 동형","반드시 A⊗C와 동형","항상 A와 동형"],"splitting map으로 직합을 얻는다."],
+    ["rank-contr",3,"dim C₂=4인 chain complex over F에서 rank d₃=3, rank d₂=2가 가능한가?",["불가능","항상 가능","F=ℝ일 때만 가능"],"im d₃⊆ker d₂이나 3>4−2이다."]
   ]);
   topic('ha.derived',[
     ['projective',1,'R-가군 P의 projectivity를 나타내는 조건은?',['모든 전사 M→N에 대해 P→N이 M으로 lift된다','모든 단사 P→N이 전사이다','P가 반드시 단순가군이다'],'projective 가군의 올리기 성질이다.'],
@@ -58,7 +73,12 @@
     ["homz",2,"Hom_ℤ(ℤ/5ℤ,ℤ)의 원소 수는?",["integer","1"],"ℤ에는 비영 5-torsion 원소가 없으므로 영사상만 있다."],
     ["tensorz",3,"(ℤ/12ℤ)⊗_ℤ(ℤ/18ℤ)의 원소 수는?",["integer","6"],"두 순환 torsion 가군의 텐서곱은 위수 gcd(12,18)의 순환군이다."],
     ["flatnotfree",3,"ℤ-가군 ℚ에 대해 옳은 것은?",["flat이지만 projective가 아니다","projective이지만 flat이 아니다","torsion 가군이다"],"ℚ는 국소화라 flat이다. ℤ 위 projective 가군은 자유인데 ℚ는 비영 divisible 가군이라 자유가 아니다."],
-    ["splitproj",2,"short exact sequence 0→A→B→P→0에서 P가 projective이면?",["분할된다","항상 A=0이다","B가 반드시 projective이다"],"P의 항등사상이 B로 lift되므로 section이 존재한다."]
+    ["splitproj",2,"short exact sequence 0→A→B→P→0에서 P가 projective이면?",["분할된다","항상 A=0이다","B가 반드시 projective이다"],"P의 항등사상이 B로 lift되므로 section이 존재한다."],
+    ["torfree",2,"Tor₁^ℤ(ℤ³,ℤ/4)는?",["0","ℤ/4","ℤ³"],"free module은 flat이다."],
+    ["ext-free",2,"Ext¹_ℤ(ℤ,ℤ/9)의 원소 수는?",["integer","1"],"첫 인자가 projective이므로 zero group이다."],
+    ["ext-inj",3,"Ext¹_ℤ(ℤ/5,ℚ/ℤ)는?",["0","ℤ/5","ℚ/ℤ"],"ℚ/ℤ는 divisible이며 injective이다."],
+    ["tor2",3,"Tor₂^ℤ(ℤ/4,ℤ/6)는?",["0","ℤ/2","ℤ/4"],"ℤ/4의 free resolution 길이는 1이다."],
+    ["ext-infinite",3,"Ext¹_ℤ(ℤ/9,ℤ)의 원소 수는?",["integer","9"],"9배 사상의 cokernel은 ℤ/9이다."]
   ]);
   topic('cx.holomorphic',[
     ['cr',1,'u,v가 영역에서 C¹이고 f=u+iv일 때 holomorphic일 필요충분조건은?',['uₓ=vᵧ, uᵧ=−vₓ','uₓ=−vᵧ, uᵧ=vₓ','uₓ=vₓ, uᵧ=vᵧ'],'Cauchy–Riemann 방정식과 연속인 일차 편미분 조건이다.'],
@@ -86,7 +106,12 @@
     ["poly",2,"양의 방향 원 |z|=2에서 ∮ (z²+3)/(z−1) dz를 2πi로 나눈 값은?",["integer","4"],"Cauchy 적분 공식에서 분자의 z=1 값은 4이다."],
     ["growth",3,"entire f가 모든 z에서 |f(z)|≤C(1+|z|²)를 만족하면?",["차수 2 이하의 다항식이다","항상 차수 2이다","반드시 상수이다"],"Cauchy estimate로 원점에서 3차 이상의 도함수가 모두 0이다."],
     ["primitive",2,"영역 D에서 holomorphic 함수가 전역 원시함수를 가질 필요충분조건은?",["모든 닫힌 조각별 C¹ 경로 적분이 0이다","모든 점에서 실수값이다","D에 포함된 닫힌 원판의 경계에서만 적분이 0이면 충분하다"],"경로 독립성으로 한 기준점에서 적분하여 원시함수를 구성한다."],
-    ["sin",3,"양의 방향 원 |z|=1에서 ∮ sin(z)/z⁴ dz를 2πi로 나눈 값은?",["rational","-1/6"],"sin z의 z³ 계수는 −1/3!이다."]
+    ["sin",3,"양의 방향 원 |z|=1에서 ∮ sin(z)/z⁴ dz를 2πi로 나눈 값은?",["rational","-1/6"],"sin z의 z³ 계수는 −1/3!이다."],
+    ["derivative2",3,"양의 방향 원 ∣z∣=2에서 ∮ cos(z)/z³ dz를 2πi로 나눈 값은?",["rational","-1/2"],"Taylor coefficient z²는 −1/2이다."],
+    ["two-poles",3,"양의 방향 원 ∣z∣=2에서 ∮ 1/(z(z−1)) dz를 2πi로 나눈 값은?",["integer","0"],"두 residue는 −1,1이다."],
+    ["estimate-num",2,"f가 ∣z∣≤2의 근방에서 holomorphic이고 경계에서 ∣f∣≤8이면 Cauchy estimate의 ∣f′(0)∣ 상한 M/R은?",["integer","4"],"8/2=4이다."],
+    ["log",3,"단일연결 영역 D에서 nowhere-zero holomorphic f는?",["holomorphic logarithm을 가짐","반드시 constant","반드시 bounded"],"f′/f의 primitive로 구성한다."],
+    ["shift",2,"양의 방향 원 ∣z−2∣=1에서 ∮ z³/(z−2)² dz를 2πi로 나눈 값은?",["integer","12"],"Cauchy derivative formula로 3·2²이다."]
   ]);
   topic('cx.singularity',[
     ['remove',1,'고립특이점 a 근방의 punctured disk에서 holomorphic이고 유계인 함수의 특이점은?',['제거가능','반드시 극','반드시 본질적'],'Riemann 제거가능 특이점 정리이다.'],
@@ -101,7 +126,12 @@
     ["res2",2,"f(z)=1/(z−2)³의 z=2 residue는?",["integer","0"],"Laurent 전개에는 (z−2)⁻³ 항만 있다."],
     ["poleorder",3,"f(z)=(eᶻ−1)²/z⁷의 z=0 극 차수는?",["integer","5"],"분자는 원점에서 2차 영점을 가지므로 7−2=5이다."],
     ["rescomplex",2,"f(z)=(3+2i)/(z−i)의 z=i residue의 실수부와 허수부를 순서대로 입력하라.",["integer-vector","(3,2)"],"단순극 계수는 3+2i이다."],
-    ["annulus",3,"1/(1−z)의 |z|>1에서의 Laurent 전개는?",["−Σₙ≥₁ z⁻ⁿ","Σₙ≥₀ zⁿ","Σₙ≥₁ z⁻ⁿ"],"−z⁻¹/(1−z⁻¹)에 기하급수 전개를 적용한다."]
+    ["annulus",3,"1/(1−z)의 |z|>1에서의 Laurent 전개는?",["−Σₙ≥₁ z⁻ⁿ","Σₙ≥₀ zⁿ","Σₙ≥₁ z⁻ⁿ"],"−z⁻¹/(1−z⁻¹)에 기하급수 전개를 적용한다."],
+    ["removable",2,"f(z)=(1−cos z)/z²의 z=0 removable extension 값은?",["rational","1/2"],"1−cos z=z²/2+O(z⁴)이다."],
+    ["logderiv",3,"holomorphic f가 a에서 order 4 zero를 가질 때 f′/f의 residue는?",["integer","4"],"f=(z−a)^4g이고 g(a)≠0이다."],
+    ["res-exp",3,"f(z)=z²e^(1/z)의 0에서 residue는?",["rational","1/6"],"e^(1/z)의 z⁻³항을 취한다."],
+    ["pole-inf",2,"f(z)=z³+2z의 Riemann sphere에서 ∞의 pole order는?",["integer","3"],"w=1/z에서 w⁻³+2w⁻¹이다."],
+    ["rouche-inner",3,"∣z∣<1에서 z³−4z+1의 zero 개수(중복도 포함)는?",["integer","1"],"경계에서 ∣z³+1∣≤2<4이므로 −4z와 같다."]
   ]);
   topic('cx.mapping',[
     ['maximum',1,'연결 영역 내부에서 |f|가 국소 최대값을 갖는 holomorphic 함수 f는?',['상수이다','항상 영함수이다','항상 다항식이다'],'maximum modulus principle이다.'],
@@ -127,7 +157,12 @@
     ["odd",3,"홀수 차수 정수계수 코호몰로지 클래스 a의 제곱에 대해 항상 참인 것은?",["2(a∪a)=0","a∪a=0 항상","a∪a는 무한 위수이다 항상"],"graded commutativity로 a∪a=−a∪a이다. 2-torsion이 있으면 제곱이 비영일 수 있다."],
     ["rp",2,"ℝP⁴의 F₂ 계수 코호몰로지가 비영인 차수 집합은?",["integer-set","{0,1,2,3,4}"],"H*(ℝP⁴;F₂)≅F₂[x]/(x⁵), deg x=1이다."],
     ["naturality",2,"연속함수 f:X→Y와 코호몰로지 클래스 a,b∈H*(Y)에 대해?",["f*(a∪b)=f*(a)∪f*(b)","f*는 cup product를 항상 0으로 보낸다","f*(a∪b)=f*(a)+f*(b)"],"cup product의 자연성이다."],
-    ["cp",3,"ℂP³에서 차수 2 생성원 x의 최대 비영 거듭제곱의 지수를 입력하라.",["integer","3"],"H*(ℂP³;ℤ)≅ℤ[x]/(x⁴), deg x=2이다."]
+    ["cp",3,"ℂP³에서 차수 2 생성원 x의 최대 비영 거듭제곱의 지수를 입력하라.",["integer","3"],"H*(ℂP³;ℤ)≅ℤ[x]/(x⁴), deg x=2이다."],
+    ["rp1",2,"H¹(ℝP²;ℤ)는?",["0","ℤ/2","ℤ"],"UCT에서 Hom(ℤ/2,ℤ)=0이고 Ext(H₀,ℤ)=0이다."],
+    ["cp-ring",2,"ℂP⁴에서 generator x∈H²의 x³가 속하는 cohomological degree는?",["integer","6"],"cup product degree를 더한다."],
+    ["wedge2",2,"S²∨S²의 H²(−;ℤ)의 자유 랭크는?",["integer","2"],"reduced cohomology의 직합이다."],
+    ["rp-square",3,"ℝP⁵의 mod 2 generator t∈H¹에서 t⁶의 값은?",["0","degree 6의 비영 생성원","1"],"ring은 F₂[t]/(t⁶)이다."],
+    ["sphere-degree",3,"degree −4인 f:S²→S²의 H²(−;ℤ) pullback은 몇 배 사상인가?",["integer","-4"],"degree를 곱한다."]
   ]);
   topic("at.cellular",[
     ["cellular",1,"CW 복합체의 cellular chain group Cₙ(X;ℤ)는?",["n-cell들을 기저로 하는 자유 아벨군","항상 ℤ","항상 유한 아벨군"],"Cₙ=Hₙ(Xⁿ,Xⁿ⁻¹;ℤ)이다."],
@@ -139,7 +174,12 @@
     ["pair",2,"H₂(D²,S¹;ℤ)는?",["ℤ","0","ℤ/2ℤ"],"pair의 long exact sequence에서 H₂(D²,S¹)≅H₁(S¹)이다."],
     ["torsion",3,"한 0-cell, 한 1-cell, 그리고 degree 6으로 부착한 한 2-cell을 가진 CW 복합체에서 H₀,H₁,H₂의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,0,0)"],"H₀=ℤ, H₁=ℤ/6ℤ, H₂=0이다."],
     ["vanish",1,"차원 d인 CW 복합체의 n>d인 정수계수 호몰로지는?",["0","항상 ℤ","항상 무한 순환군"],"해당 차수의 cellular chain group이 0이다."],
-    ["cp",2,"ℂP²의 표준 CW 구조에서 cell이 있는 차수들의 집합은?",["integer-set","{0,2,4}"],"복소사영공간은 각 짝수 차수에 cell 하나씩을 가진다."]
+    ["cp",2,"ℂP²의 표준 CW 구조에서 cell이 있는 차수들의 집합은?",["integer-set","{0,2,4}"],"복소사영공간은 각 짝수 차수에 cell 하나씩을 가진다."],
+    ["rp5",3,"표준 CW structure ℝP⁵의 정수계수 cellular differential ∂₅의 절댓값은?",["integer","0"],"홀수 차수 differential은 0이다."],
+    ["cells3",2,"ℂP³의 표준 CW structure에서 cell 총 개수는?",["integer","4"],"차수 0,2,4,6에 하나씩이다."],
+    ["moore2",3,"S³에 degree 9 map으로 4-cell을 붙인 공간의 H₃(−;ℤ)의 위수는?",["integer","9"],"cellular differential이 9배이다."],
+    ["chi",2,"finite CW complex의 cell counts가 c₀=1,c₁=2,c₂=4,c₃=1이고 나머지 0이면 χ는?",["integer","2"],"1−2+4−1=2이다."],
+    ["bouquet",2,"한 vertex와 5개의 loop edges로 된 CW complex의 H₁ 자유 랭크는?",["integer","5"],"모든 loop의 boundary는 0이다."]
   ]);
   const maps=[
     ['df',10,['module.basic']],['df',12,['module.pid']],['df',17,['ha.exact','ha.derived']],['hunger',4,['module.basic']],['lang',3,['module.basic']],['lang',20,['ha.exact','ha.derived']],['grillet',8,['module.basic']],['grillet',10,['ha.derived']],['grillet',12,['ha.derived']],['aluffi',3,['module.basic','ring.ideal']],['aluffi',9,['ha.exact','ha.derived']],['fraleigh',44,['ha.exact']],
