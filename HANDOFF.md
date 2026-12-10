@@ -239,6 +239,13 @@ Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatori
 4. Score `silver` and `cartan` once full TOCs are found. Keep `weil` unscored until identified.
 5. Later (user's plan): bring the website's map/UI back into the phone and Mac apps.
 
+### 추가 예정 분야
+
+- [ ] 그래프이론 (Graph Theory)
+- [ ] 대수조합 (Algebraic Combinatorics)
+- [ ] 확률조합 (Probabilistic Combinatorics)
+- [ ] 극단조합 (Extremal Combinatorics)
+
 ## Open questions for the user (app)
 
 - Should a "refresh XP from catalog" action exist for already-linked books?
