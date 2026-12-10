@@ -9,7 +9,7 @@ Inputs
 Outputs (next to this script)
   books.csv, chapter-xp.csv, math-books.sqlite, catalog.json, index.html
 """
-import csv, json, re, sqlite3, sys
+import csv, hashlib, json, re, sqlite3, struct, sys
 from pathlib import Path
 
 ROMAN = {r: i for i, r in enumerate(
@@ -174,6 +174,24 @@ SERIES = [  # (key, pattern) checked against edition + source + notes; first mat
     ("birkhauser", r"Birkh"), ("springer", r"Springer"), ("pearson", r"Pearson|Prentice|Addison"),
     ("wiley", r"Wiley"), ("mcgraw", r"McGraw"),
 ]
+
+
+COVER_GRID = (32, 44)  # site/js/covers.js and tools/pixel_covers.py draw on the same grid
+
+
+def cover_image(book_id):
+    """covers/<id>.png?v=<content hash> for a shipped pixel cover, after checking its size."""
+    path = ROOT / "site/covers" / f"{book_id}.png"
+    if not path.exists():
+        return {}
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        sys.exit(f"site/covers/{book_id}.png is not a PNG")
+    size = struct.unpack(">II", data[16:24])
+    if size != COVER_GRID:
+        sys.exit(f"site/covers/{book_id}.png is {size[0]}x{size[1]}; covers must be "
+                 f"{COVER_GRID[0]}x{COVER_GRID[1]} (python3 tools/pixel_covers.py pixel RAW_DIR)")
+    return {"image": f"covers/{book_id}.png?v={hashlib.sha256(data).hexdigest()[:10]}"}
 
 
 def cover_series(b):
@@ -412,8 +430,7 @@ def main():
             "id": b["book_id"], "title": b["title"], "author": b["author"], "edition": b["edition"],
             "categories": b["categories"].split(";"), "scope": b["scope"], "status": b["status"],
             "notes": b["notes"], "source": b["source"], "totalXP": b["total_xp"] or 0,
-            "cover": {"series": cover_series(b), **({"image": f"covers/{b['book_id']}.png"}
-                      if (ROOT / "site/covers" / f"{b['book_id']}.png").exists() else {})},
+            "cover": {"series": cover_series(b), **cover_image(b["book_id"])},
             "stages": [{"n": r["num"], "label": r["label"], "title": r["title"], "xp": r["xp"],
                         "why": r["reason"]} for r in chapters.get(b["book_id"], [])],
         } for b in out_books],
