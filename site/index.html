@@ -12,8 +12,18 @@
 <link rel="stylesheet" href="accounts.css">
 </head>
 <body>
+<div id="loading">
+  <div class="fog-wisps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="loading-card">
+    <div class="loading-line">
+      <div id="loadingLabel" role="status" aria-live="polite" aria-atomic="true"><span lang="ko">지도 펼치는 중…</span><span lang="en">Opening the atlas…</span></div>
+      <span id="loadingPercent" aria-hidden="true">0%</span>
+    </div>
+    <progress id="loadingBar" aria-labelledby="loadingLabel" value="0" max="100">0%</progress>
+  </div>
+</div>
+<main id="game" inert>
 <canvas id="map" tabindex="0" aria-roledescription="지도" aria-label="수학 전공서 지도. 분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다."></canvas>
-<div id="loading" class="px-panel" role="status"><span>지도를 그리는 중…</span></div>
 
 <header id="hud" class="px-panel" aria-label="Level">
   <div class="hud-top"><strong id="lv">Lv 1</strong><span id="title" class="title"></span></div>
@@ -56,6 +66,8 @@
 <div id="toasts" aria-live="assertive"></div>
 <div id="tip" class="px-panel" hidden></div>
 <input id="importFile" type="file" accept="application/json,.json" hidden>
+
+</main>
 
 <script src="catalog.js"></script>
 <script src="js/util.js"></script>

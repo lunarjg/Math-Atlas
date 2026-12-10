@@ -25,7 +25,83 @@ button, input, select { font: inherit; color: inherit }
 .px-link { background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; text-decoration: underline dotted; min-height: 32px }
 .ic { display: inline-block; width: 24px; height: 24px; background-size: 24px 24px; image-rendering: pixelated; flex: none }
 
-#loading { position: fixed; left: 50%; top: 50%; translate: -50% -50%; padding: 10px 18px; font-size: 22px; z-index: 20 }
+/* Preserve layout for camera framing while keeping every game control out of the first paint. */
+#game[inert] { visibility: hidden }
+
+/* Two overlapping, stepped banks cover the viewport until the map is ready underneath. */
+#loading {
+  position: fixed; inset: 0; z-index: 35; overflow: hidden;
+  display: grid; place-items: center; isolation: isolate;
+  --mist-light: #eadbb6; --mist-body: #d6c49b; --mist-dark: #b8a17a;
+  --mist-fleck: #9278542b;
+}
+:root[data-theme="dark"] #loading {
+  --mist-light: #554b46; --mist-body: #403a36; --mist-dark: #302d2b;
+  --mist-fleck: #d6b98b12;
+}
+#loading::before, #loading::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 79%; z-index: -1;
+  background-color: var(--mist-body);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 5px, var(--mist-fleck) 5px 6px, transparent 6px 14px),
+    radial-gradient(ellipse at 28% 26%, var(--mist-light) 0%, transparent 40%),
+    radial-gradient(ellipse at 68% 73%, var(--mist-light) 0%, transparent 48%),
+    radial-gradient(ellipse at 12% 82%, var(--mist-dark) 0%, transparent 55%);
+  clip-path: polygon(0 0, 94% 0, 94% 8%, 85% 8%, 85% 13%, 79% 13%, 79% 20%,
+    88% 20%, 88% 27%, 96% 27%, 96% 30%, 100% 30%, 100% 37%, 91% 37%, 91% 42%,
+    79% 42%, 79% 46%, 71% 46%, 71% 54%, 78% 54%, 78% 61%, 86% 61%, 86% 64%,
+    96% 64%, 96% 70%, 89% 70%, 89% 77%, 80% 77%, 80% 85%, 87% 85%, 87% 90%,
+    95% 90%, 95% 100%, 0 100%);
+}
+#loading::after { left: auto; right: 0; transform: rotate(180deg); opacity: .97 }
+/* Vary the silhouettes and spacing of the narrow clouds above the denser banks. */
+.fog-wisps { position: absolute; inset: 0; pointer-events: none; z-index: -1 }
+.fog-wisps i {
+  position: absolute; width: clamp(108px, 20vw, 260px); height: clamp(16px, 2.4vw, 32px);
+  background: linear-gradient(to bottom, var(--paper), var(--mist-light) 68%, var(--mist-dark) 68%);
+  opacity: .74;
+  clip-path: polygon(0 66%, 14% 66%, 14% 52%, 25% 52%, 25% 36%, 32% 36%, 32% 20%,
+    40% 20%, 40% 8%, 50% 8%, 50% 21%, 56% 21%, 56% 38%, 64% 38%, 64% 27%,
+    73% 27%, 73% 44%, 79% 44%, 79% 58%, 92% 58%, 92% 70%, 100% 70%, 100% 80%,
+    78% 80%, 78% 92%, 30% 92%, 30% 82%, 7% 82%, 7% 75%, 0 75%);
+}
+.fog-wisps i:nth-child(1) { top: 23%; left: 10% }
+.fog-wisps i:nth-child(2) { top: 36%; right: 6%; scale: .72 }
+.fog-wisps i:nth-child(3) { bottom: 24%; right: 17%; scale: 1.14 }
+.fog-wisps i:nth-child(4) { bottom: 16%; left: 7%; scale: .63 }
+#loading.revealing .fog-wisps i { animation: wisp-west .7s steps(15, end) both }
+#loading.revealing .fog-wisps i:nth-child(2), #loading.revealing .fog-wisps i:nth-child(3) { animation-name: wisp-east }
+@keyframes wisp-west { to { translate: -18vw 0; opacity: 0 } }
+@keyframes wisp-east { to { translate: 18vw 0; opacity: 0 } }
+.loading-card {
+  width: min(330px, calc(100% - 48px)); padding: 16px 18px 17px;
+  color: var(--ink); background: var(--paper); border: 2px solid var(--ink);
+  box-shadow: inset 0 0 0 3px var(--paper2), 3px 3px 0 var(--shade);
+}
+.loading-line { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px }
+#loadingLabel { font: 15px/1.5 var(--bold) }
+:lang(ko) > #loadingLabel > [lang="en"], :lang(en) > #loadingLabel > [lang="ko"] { display: none }
+#loadingPercent { font-variant-numeric: tabular-nums }
+#loadingBar {
+  display: block; width: 100%; height: 12px; appearance: none; -webkit-appearance: none;
+  border: 2px solid var(--ink); border-radius: 0; background: var(--paper2); color: var(--accent);
+  --loading-fill: repeating-linear-gradient(90deg, var(--accent) 0 7px, var(--paper2) 7px 8px);
+}
+#loadingBar::-webkit-progress-bar { background: var(--paper2) }
+#loadingBar::-webkit-progress-value { background: var(--loading-fill) }
+#loadingBar::-moz-progress-bar { background: var(--loading-fill) }
+#loading.revealing { pointer-events: none; animation: atlas-reveal .85s linear both }
+#loading.revealing::before { animation: mist-west .85s steps(18, end) both }
+#loading.revealing::after { animation: mist-east .85s steps(18, end) both }
+#loading.revealing .loading-card { animation: chart-ready .25s ease-out both }
+@keyframes mist-west { to { transform: translateX(-100%) } }
+@keyframes mist-east { from { transform: rotate(180deg) } to { transform: translateX(100%) rotate(180deg) } }
+@keyframes atlas-reveal { 0%, 45% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes chart-ready { to { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) {
+  #loading.revealing { animation: atlas-reveal 1ms linear both }
+  #loading.revealing::before, #loading.revealing::after, #loading.revealing .loading-card, #loading.revealing .fog-wisps i { animation: none }
+}
 #hud { position: fixed; left: 10px; top: 10px; width: 250px; padding: 2px 6px; z-index: 5 }
 .hud-top { display: flex; gap: 8px; align-items: baseline }
 #lv { font: 22px/1.2 var(--bold) }

@@ -1,3 +1,9 @@
+## Startup
+
+The initial loading layer owns the screen until the game has rendered. Native progress follows
+completed work, including the async world generator. The synchronous generator is used by the
+existing map and catalog checks. Run `site/tests/loading.test.cjs` to verify startup in Chromium.
+
 ## Map visits and friend links
 
 A map visit stores the continent ID in `math-atlas-last-continent-v1`. Label targets use the

@@ -32,6 +32,12 @@ fields. Combinatorics Island and Pugh are also fully playable. Books share quest
 awaiting questions. Earlier clears keep their recorded XP through reloads and imports.
 The question sources and explicit chapter assignments live in `questions/`.
 
+## Opening the map
+
+The loading bar follows catalog preparation, terrain generation, and drawing. The level display,
+toolbar and map appear when loading reaches 100%. Pixel fog parts to reveal the current continent.
+Reduced motion opens the map immediately once it is ready.
+
 ## Map scale
 
 The world has seven continents, Tutorial Island and Combinatorics Island. Discrete mathematics

@@ -35,7 +35,6 @@
       ['panelClose', '닫기 (Esc)', 'Close (Esc)'], ['panelBack', '뒤로', 'Back'],
     ];
     for (const [id, ko, en] of labels) $(id).setAttribute('aria-label', t(ko, en));
-    $('loading').firstElementChild.textContent = t('지도를 그리는 중…', 'Drawing the map…');
   }
 
   function updatePalette() {
@@ -77,7 +76,47 @@
     ];
   }
 
-  function fail(msg) { const l = $('loading'); l.hidden = false; l.textContent = msg }
+  function loadingProgress(percent, label) {
+    const bar = $('loadingBar');
+    if (bar.value !== percent) {
+      bar.value = percent;
+      $('loadingPercent').textContent = percent + '%';
+    }
+    if (label) $('loadingLabel').textContent = label;
+  }
+
+  function nextPaint() {
+    return new Promise(resolve => {
+      if (document.hidden) setTimeout(resolve, 0);
+      else requestAnimationFrame(() => setTimeout(resolve, 0));
+    });
+  }
+
+  function revealMap() {
+    const overlay = $('loading');
+    $('game').inert = false;
+    document.body.dataset.ready = '1';
+    loadingProgress(100, t('지도 준비 완료', 'Map ready'));
+    if (still.matches) { overlay.hidden = true; return; }
+    function dismiss(event) {
+      if (event && (event.target !== overlay || event.animationName !== 'atlas-reveal')) return;
+      clearTimeout(fallback);
+      overlay.removeEventListener('animationend', dismiss);
+      overlay.hidden = true;
+    }
+    const fallback = setTimeout(dismiss, 1200);
+    overlay.addEventListener('animationend', dismiss);
+    overlay.classList.add('revealing');
+  }
+
+  function fail(msg) {
+    const overlay = $('loading');
+    overlay.hidden = false;
+    overlay.setAttribute('role', 'alert');
+    $('loadingLabel').textContent = msg;
+    $('loadingBar').hidden = true;
+    $('loadingPercent').hidden = true;
+  }
 
   // ---- painting ----
   function paint() {
@@ -384,20 +423,27 @@
     shellLabels();
     ui.chrome(A.night);
     if (!window.CATALOG) return fail(t('catalog.js를 불러오지 못했습니다.', 'Could not load the catalog.'));
+    loadingProgress(2, t('교재 도감을 펼치는 중…', 'Opening the book catalog…'));
+    await nextPaint();
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
     const loaded = tidy(game.load());
     A.map = game.summarize(A.cat, loaded);
     const first = game.announce(loaded, A.map); A.progress = first.progress;
     try { game.save(A.progress) } catch { }
-    await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); // let the loading card paint
-    A.world = MA.world.generate(A.cat);
+    loadingProgress(8, t('육지와 바닷길을 그리는 중…', 'Charting the land and sea…'));
+    A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)));
+    loadingProgress(80, t('지도 글꼴을 준비하는 중…', 'Preparing map labels…'));
     try { await Promise.all([document.fonts.load('11px Galmuri11'), document.fonts.load('11px "Galmuri11 Bold"')]) } catch { }
     A.view = MA.view.create($('map'), $('minimap'), hooks);
     Object.assign(A.view.v, { covers: MA.covers, reduce: still.matches, night: A.night });
     A.view.setWorld(A.world);
+    loadingProgress(85, t('지도에 색을 입히는 중…', 'Coloring the map…'));
+    await nextPaint();
+    A.base[A.night ? 'night' : 'day'] = MA.art.paintBase(A.world, A.night);
+    loadingProgress(94, t('책과 탐험 기록을 놓는 중…', 'Placing books and progress markers…'));
+    await nextPaint();
     paint(); hud(); tutorialCard(); home();
-    $('loading').hidden = true;
     for (const x of first.fresh) ui.toast(x.text);
     wire();
     function routeFriendLink(event) {
@@ -408,8 +454,9 @@
       }
     }
     window.addEventListener('hashchange', routeFriendLink);
+    await nextPaint();
+    revealMap();
     routeFriendLink();
-    document.body.dataset.ready = '1';
   }
 
   function wire() {

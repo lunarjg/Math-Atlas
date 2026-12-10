@@ -33,6 +33,7 @@ jobs:
           cp -R site/{index.html,style.css,accounts.css,catalog.js,covers,fonts,js,questions} _site/
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
           const origin = process.env.ATLAS_ACCOUNT_ORIGIN || '';
           let attributes = 'data-host="pages"';
           if (origin) {
@@ -46,7 +47,12 @@ jobs:
           const file = '_site/index.html';
           const html = readFileSync(file, 'utf8');
           if (!/<html\b[^>]*>/.test(html)) throw Error('Missing html element in site/index.html');
-          writeFileSync(file, html.replace(/<html\b/, '<html ' + attributes));
+          const page = html.replace(/<html\b/, '<html ' + attributes);
+          // Keep the loading screen markup and its CSS/JS on the same revision in returning browsers.
+          writeFileSync(file, page.replace(/\b(src|href)="([\w/-]+\.(?:js|css))"/g, (_, attr, path) => {
+            const version = createHash('sha256').update(readFileSync('_site/' + path)).digest('hex').slice(0, 12);
+            return attr + '="' + path + '?v=' + version + '"';
+          }));
           NODE
       - uses: actions/upload-pages-artifact@v3
         with:
