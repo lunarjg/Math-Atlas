@@ -60,9 +60,17 @@ cover {series, image?}, stages[] {n, label, title, xp, why}}`, `roads[] {from, t
 
 ```bash
 python3 tools/pixel_covers.py fetch /some/folder/outside/the/repo   # Open Library, by ISBN then title/author
-python3 tools/pixel_covers.py pixel /same/folder                      # site/covers/<id>.png (48x64, ≤20 colours)
-python3 build.py                                                      # links cover.image in the catalog
+python3 tools/pixel_covers.py pixel /same/folder                      # site/covers/<id>.png (32x44, framed, ≤20 colours)
+python3 tools/pixel_covers.py check                                   # every shipped icon is on the grid
+python3 build.py                                                      # links cover.image?v=<hash> in the catalog
 ```
+
+Real and drawn covers share one grid: 32×44 cover pixels with a one-pixel dark frame, shown only at
+whole multiples (map mini 16×22, list 32×44, book panel 96×132), so a real cover can replace a drawn
+one without moving anything. The original is centre-cropped to the 30×42 inside of the frame, never
+stretched. A listed cover whose original is not in the raw folder is rebuilt from the shipped icon,
+so the tool never drops a cover. `build.py` refuses an icon of any other size and adds a content hash
+to `cover.image` so returning browsers fetch changed icons.
 
 Only the pixel icons are committed, never the downloaded originals. `overrides.json` in the raw folder
 can point a book at a hand-supplied cover image. Books without a cover get a procedural cover on the site.

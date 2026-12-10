@@ -1,6 +1,8 @@
 // Book covers: a pixelated cover image from covers/<id>.png when the catalog lists one, otherwise
 // an original procedural cover in the colour family of the book's series (no logos, no copied art)
 // with a motif for its field, initials and a spine sized by the number of stages.
+// Both kinds share one grid: 32×44 cover pixels, shown at whole multiples only (map mini 16×22,
+// list 32×44, detail 96×132), so a real cover can replace a drawn one without moving anything.
 'use strict';
 MA.covers = (() => {
   const { hash, strHash, mix, css } = MA.util;
@@ -43,6 +45,7 @@ MA.covers = (() => {
   const F = 'A:.x.x.xxxxx.xx.x|B:xx.x.xxx.x.xxx.|C:.xxx..x..x...xx|D:xx.x.xx.xx.xxx.|E:xxxx..xx.x..xxx|F:xxxx..xx.x..x..|G:.xxx..x.xx.x.xx|H:x.xx.xxxxx.xx.x|I:xxx.x..x..x.xxx|J:..x..x..xx.x.x.|K:x.xx.xxx.x.xx.x|L:x..x..x..x..xxx|M:x.xxxxxxxx.xx.x|N:xx.x.xx.xx.xx.x|O:.x.x.xx.xx.x.x.|P:xx.x.xxx.x..x..|Q:.x.x.xx.xxxx.xx|R:xx.x.xxx.x.xx.x|S:.xxx...x...xxx.|T:xxx.x..x..x..x.|U:x.xx.xx.xx.x.x.|V:x.xx.xx.x.x..x.|W:x.xx.xxxxxxxx.x|X:x.xx.x.x.x.xx.x|Y:x.xx.x.x..x..x.|Z:xxx..x.x.x..xxx';
   const FONT = Object.fromEntries(F.split('|').map(e => [e[0], e.slice(2)]));
 
+  const W = 32, H = 44, SCALE = { list: 1, big: 3 };
   const cache = new Map(), mini = new Map(), images = new Map();
   let catalog = null, onReady = null;
   function init(cat, ready) { catalog = cat; onReady = ready }
@@ -53,7 +56,7 @@ MA.covers = (() => {
     return s;
   }
   function draw(b) {
-    const W = 32, H = 44, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'), h = strHash(b.id), series = b.cover && b.cover.series;
     let [base, band, ink] = SERIES[series] || ERA_COVER[(catalog && catalog.eraOf(b.primary)?.key) || ''];
     // Vary within the family so neighbours differ.
@@ -77,16 +80,20 @@ MA.covers = (() => {
     px(W - 3, 2, mix(base, 0xffffff, 0.6)); px(W - 3, 3, mix(base, 0xffffff, 0.4));
     return c;
   }
-  // Full cover (canvas, 32×44 procedural or 48×64 image) and the map mini (16×22 or 24×32).
+  // A cover image on the 32×44 grid. An icon of another size (an old cached file) is fitted with
+  // nearest-neighbour scaling rather than allowed to change the layout.
+  function onGrid(img) {
+    const k = document.createElement('canvas'); k.width = W; k.height = H;
+    const g = k.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, W, H);
+    return k;
+  }
+  // Full cover (32×44 canvas, drawn at once and replaced by the image when it loads) and the map mini (16×22).
   function cover(b) {
     if (cache.has(b.id)) return cache.get(b.id);
     const c = draw(b); cache.set(b.id, c);
     if (b.cover && b.cover.image && !images.has(b.id)) {
       const img = new Image(); images.set(b.id, null);
-      img.onload = () => {
-        const k = document.createElement('canvas'); k.width = img.width; k.height = img.height; k.getContext('2d').drawImage(img, 0, 0);
-        cache.set(b.id, k); mini.delete(b.id); images.set(b.id, img); onReady && onReady(b.id);
-      };
+      img.onload = () => { cache.set(b.id, onGrid(img)); mini.delete(b.id); images.set(b.id, img); onReady && onReady(b.id) };
       img.src = b.cover.image;
     }
     return c;
@@ -94,20 +101,20 @@ MA.covers = (() => {
   function miniOf(id) {
     if (mini.has(id)) return mini.get(id);
     const b = catalog.byId.get(id); if (!b) return null;
-    const full = cover(b), w = Math.round(full.width / 2), h = Math.round(full.height / 2), c = document.createElement('canvas');
+    const full = cover(b), w = W / 2, h = H / 2, c = document.createElement('canvas');
     c.width = w; c.height = h; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(full, 0, 0, w, h);
     mini.set(id, c); return c;
   }
-  // DOM element: an <img> at an integer scale with status overlays. Sizes: 'list' (real 1×,
-  // procedural 1×) or 'big' (real 2×, procedural 3×), so both kinds stay crisp and similar in size.
+  // DOM element: an <img> at a whole-number scale with status overlays. Sizes: 'list' (32×44) or
+  // 'big' (96×132). The box is fixed before any image loads, so a fallback never shifts the layout.
   function element(b, size = 'list', status = null) {
     const wrap = document.createElement('span'); wrap.className = 'cover ' + size + (status ? ' ' + status : '');
-    const img = document.createElement('img'), big = size === 'big';
-    img.alt = ''; img.decoding = 'async';
-    const procedural = () => { img.src = cover(b).toDataURL(); img.width = 32 * (big ? 3 : 1); img.height = 44 * (big ? 3 : 1) };
-    if (b.cover && b.cover.image) { img.src = b.cover.image; img.width = 48 * (big ? 2 : 1); img.height = 64 * (big ? 2 : 1); img.onerror = () => { img.onerror = null; procedural() } }
+    const img = document.createElement('img'), k = SCALE[size] || 1;
+    img.alt = ''; img.decoding = 'async'; img.width = W * k; img.height = H * k;
+    const procedural = () => { img.src = draw(b).toDataURL() };
+    if (b.cover && b.cover.image) { img.src = b.cover.image; img.onerror = () => { img.onerror = null; procedural() } }
     else procedural();
     wrap.append(img); return wrap;
   }
-  return { init, cover, mini: miniOf, element, initials, SERIES, MOTIF };
+  return { init, cover, mini: miniOf, element, initials, SERIES, MOTIF, GRID: { w: W, h: H, mini: [W / 2, H / 2], scale: SCALE } };
 })();

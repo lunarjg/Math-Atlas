@@ -181,6 +181,12 @@ Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR op
   Dummit–Foote uses the 3rd-edition cover the user supplied. Covers too plain to recognise (bare cloth
   bindings) are skipped automatically and get the site's drawn cover. The user said the icons need not
   match the exact edition, so no per-book review is needed; fix only covers that are clearly wrong.
+  Task 04 (branch `claude/uniform-covers`, Claude Code, base `adb76c6`): icons are now 32×44 with a
+  one-pixel frame, the procedural grid, at whole-number scales only (mini 16×22, list 32×44, panel
+  96×132). 138 originals were re-downloaded from the Open Library URLs in `data/covers.csv` into a
+  folder outside the repo and reprocessed; `df` (hand-supplied) and `may` (download failed) were
+  rebuilt from their shipped 48×64 icons. Same 140 books, same provenance rows. Checks:
+  `python3 tools/pixel_covers.py check`, `build.py` (size guard, `?v=` hash), `site/tests/covers.test.cjs`.
 
 ## Tutorial island and titles (added 2026-12-09)
 
