@@ -208,6 +208,9 @@ export function openStore(filename, registrationMode = 'public') {
       return friends(id);
     });
   }
+  const closing = [];
   return { issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie,
-    close() { clearInterval(maintenance); db.close(); } };
+    // Shared with server/library.mjs, which keeps its seats in the same database.
+    db, stmt, transaction, limit, onClose: fn => closing.push(fn),
+    close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };
 }
