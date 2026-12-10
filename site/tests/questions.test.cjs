@@ -12,7 +12,7 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced', 'core-analysis']) require('../questions/' + name + '.js');
+for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced', 'core-analysis', 'core-geometry-number']) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();
@@ -99,4 +99,19 @@ const emptySet={written:{type:'integer-set'},answer:'{}'};assert.ok(api.grade(em
 api.registerTopic('test.duplicate',[1,2,3].map(i=>({id:'test.duplicate.q'+i,language:'en',difficulty:i,prompt:i===1?literal+'1':'other '+i,choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
 api.assignTopics('fixture',4,['test.duplicate']);
 assert.ok(api.draw('fixture',4,()=>0.1,['test.literal.q1']).every(q=>q.id!=='test.duplicate.q1'));
+const allQuestions=new Map();
+for(const key of api.assignments()){
+  const [b,n]=key.split('/');
+  if(b==='fixture')continue;
+  for(const q of api.bank(b,Number(n)))allQuestions.set(q.id,q);
+}
+for(const q of allQuestions.values()){
+  assert.ok(api.grade(q,q.answer),'Correct answer rejected: '+q.id);
+  assert.ok(!api.grade(q,'__invalid__'),'Invalid answer accepted: '+q.id);
+  if(!q.written){
+    assert.equal(q.choices.filter(x=>x===q.answer).length,1);
+    for(const wrong of q.choices.filter(x=>x!==q.answer))assert.ok(!api.grade(q,wrong),'Distractor accepted: '+q.id);
+  }
+  assert.ok(q.why.trim().length>0);
+}
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });
