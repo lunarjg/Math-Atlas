@@ -3,6 +3,7 @@
 // Screenshots go to $SHOTS (default: <tmp>/math-atlas-shots).
 'use strict';
 const { chromium } = require('playwright');
+const navigation = require('./navigation.cjs');
 const path = require('path'), fs = require('fs'), os = require('os');
 
 const { pathToFileURL } = require('url');
@@ -55,15 +56,15 @@ async function lookAt(page, key, z) {
     check(await app(page, () => document.documentElement.scrollHeight <= innerHeight && getComputedStyle(document.body).overflow === 'hidden'), 'no page scroll');
     const size = await app(page, () => { const c = document.getElementById('map'); return [c.clientWidth, c.clientHeight, innerWidth, innerHeight] });
     check(size[0] === size[2] && size[1] === size[3], 'map canvas fills the viewport', size.join(','));
-    check(await app(page, () => MA.app.view.v.cam.z >= 2), 'home view is zoomed in (2+ screen px per art px)');
-    check(await app(page, () => { const c = MA.app.view.v.cam, p = MA.app.world.provinces.find(q => q.key === 'basic-analysis'); return c.x > p.x - 100 && c.x < p.x + p.w + 100 }), 'returning player starts in the region in progress');
+    await navigation.framed(page, 'analysis');
+    check(true, 'legacy last-book progress frames its continent');
     await shot(page, 'desktop-light-mid.png');
 
     // Zoom by keys, anchored at the centre, then snapped to whole pixels.
     const z0 = (await cam(page)).z;
     await page.keyboard.press('+'); await settle(page);
     const z1 = (await cam(page)).z;
-    check(z1 > z0 && Math.abs(z1 - Math.round(z1)) < 1e-6, 'key + zooms in to a whole-pixel scale', z0 + ' -> ' + z1);
+    check(z1 > z0 && (z1 < 1 || Math.abs(z1 - Math.round(z1)) < 1e-6), 'key + zooms in, snapping when above one pixel', z0 + ' -> ' + z1);
     await page.keyboard.press('+'); await settle(page);
     await shot(page, 'desktop-light-near.png');
     // Wheel zoom keeps the point under the cursor fixed.
@@ -212,13 +213,13 @@ async function lookAt(page, key, z) {
     await ctx.close();
   }
 
-  // ---- a new player: the Tutorial Island and the tutorial card ----
-  {
-    const { ctx, page } = await open(browser, { progress: null, name: 'new-player' });
-    const where = await app(page, () => { const t = MA.app.world.conts.find(c => c.key === 'tutorial'), c = MA.app.view.v.cam; return t ? c.x >= t.x - 50 && c.x <= t.x + t.w + 50 && c.y >= t.y - 200 && c.y <= t.y + t.h + 200 : null });
-    check(where === true, 'a new player starts on the Tutorial Island');
+  // ---- explore without earning XP: continent home, label controls, and return after reload ----
+  for (const phone of [false, true]) {
+    const { ctx, page } = await open(browser, { viewport: phone ? PHONE : DESKTOP, phone, name: 'new-player' });
     check(await page.isVisible('#tutorialCard'), 'tutorial card shown to a new player');
-    await shot(page, 'desktop-light-new-player.png');
+    if (!phone) await shot(page, 'desktop-light-new-player.png');
+    await navigation.explore(page, phone);
+    check(true, (phone ? 'English touch' : 'Korean mouse') + ' labels navigate and persist the continent at zero XP');
     await ctx.close();
   }
 

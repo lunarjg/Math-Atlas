@@ -332,12 +332,50 @@ MA.ui = (() => {
         top.length ? h('small', null, top.join(' · ')) : null,
         actions || null));
   }
+  const previews = new WeakMap();
+  async function previewFriend(A, text, box = document.getElementById('friendPreview'), hash = '') {
+    if (!box) return;
+    const request = {};
+    previews.set(box, request);
+    box.replaceChildren();
+    const current = () => box.isConnected && previews.get(box) === request && (!hash || location.hash === hash);
+    const { card, error } = await MA.friends.decode(text, A.cat);
+    if (!current()) return;
+    function finish() {
+      if (!current()) return false;
+      if (hash) history.replaceState(history.state, '', location.pathname + location.search);
+      return true;
+    }
+    const dismiss = h('button', { class: 'px-btn', type: 'button', id: 'friendDismiss', onclick: () => {
+      if (!finish()) return;
+      if (hash) A.openPanel(() => friends(A));
+      else box.replaceChildren();
+    } }, tr('닫기', 'Dismiss'));
+    if (error) { box.replaceChildren(h('p', { role: 'alert', class: 'notice' }, error), dismiss); return }
+    const state = MA.friends.statusOf(A.progress, card);
+    const message = {
+      added: tr('이 친구 카드를 이 기기에 추가할까요?', 'Add this friend card to this device?'),
+      updated: tr('저장한 카드보다 새 카드예요. 갱신할까요?', 'This card is newer. Update your saved copy?'),
+      self: tr('내 카드입니다. 다른 사람의 링크나 코드를 열어 주세요.', 'This is your own card. Open a link or code from a friend.'),
+      older: tr('이미 더 최근 카드를 가지고 있어요.', 'Your saved card is newer.'),
+      same: tr('이미 이 카드를 가지고 있어요.', 'You already have this card.'),
+    }[state];
+    const canAccept = state === 'added' || state === 'updated';
+    const accept = canAccept ? h('button', { class: 'px-btn primary', type: 'button', id: 'friendAdd', onclick: () => {
+      if (finish()) A.addFriend(card);
+    } }, state === 'added' ? tr('수락', 'Accept') : tr('갱신', 'Update')) : null;
+    box.replaceChildren(h('p', null, message), friendCard(A, card, h('div', { class: 'row' }, accept, dismiss)));
+  }
   function friends(A) {
     const pr = MA.friends.profileOf(A.progress), fs = MA.friends.list(A.progress);
     const me = { nick: pr.nick || tr('탐험가', 'Explorer'), level: A.map.level.level, totalXP: A.map.level.total, me: true };
     const ranking = [me, ...fs].sort((a, b) => b.totalXP - a.totalXP || b.level - a.level);
+    const preview = h('div', { id: 'friendPreview', 'aria-live': 'polite' });
+    const hash = location.hash.startsWith('#friend=') ? location.hash : '';
+    if (hash) queueMicrotask(() => previewFriend(A, hash, preview, hash));
     return [
       heading(tr('동료 · Friends', 'Friends')),
+      hash ? preview : null,
       MA.accounts.panel(A),
       h('h3', null, tr('내 프로필', 'My profile')),
       h('div', { class: 'row' }, avatar(pr.avatar),
@@ -345,11 +383,12 @@ MA.ui = (() => {
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
       h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
       h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
-      h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
-      h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
-      h('textarea', { id: 'friendCode', rows: '3', placeholder: tr(MA.friends.PREFIX + ' 로 시작하는 친구 코드를 붙여넣으세요', 'Paste a friend code starting with ' + MA.friends.PREFIX), spellcheck: 'false' }),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'friendCheck', onclick: () => A.previewFriend(document.getElementById('friendCode').value) }, tr('코드 확인', 'Check code'))),
-      h('div', { id: 'friendPreview', 'aria-live': 'polite' }),
+      hash ? null : [
+        h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
+        h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
+        h('textarea', { id: 'friendCode', rows: '3', placeholder: tr(MA.friends.PREFIX + ' 로 시작하는 친구 코드를 붙여넣으세요', 'Paste a friend code starting with ' + MA.friends.PREFIX), spellcheck: 'false' }),
+        h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'friendCheck', onclick: () => A.previewFriend(document.getElementById('friendCode').value) }, tr('코드 확인', 'Check code'))),
+        preview],
       h('h3', null, tr('코드로 추가한 친구 (', 'Friends added by code (') + fs.length + ')'),
       fs.length ? fs.map(f => friendCard(A, f, h('div', { class: 'row' },
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: MA.friends.shown(A.progress, f.id), 'data-friend-toggle': f.id, onchange: e => A.showFriend(f.id, e.target.checked) }), tr('지도에 표시', 'Show on map')),
@@ -361,6 +400,16 @@ MA.ui = (() => {
     ];
   }
   function share(A, c, code) {
+    const link = MA.friends.linkFor(code);
+    const shareData = { title: tr('Math Atlas 친구 카드', 'Math Atlas friend card'), url: link };
+    const canShare = link && typeof navigator.share === 'function' &&
+      (typeof navigator.canShare !== 'function' || navigator.canShare(shareData));
+    async function nativeShare() {
+      try { await navigator.share(shareData); }
+      catch (error) {
+        if (error.name !== 'AbortError') toast(tr('공유 창을 열 수 없어요. 링크를 복사해 주세요.', 'Sharing is unavailable. Copy the link instead.'));
+      }
+    }
     const rows = [[tr('닉네임', 'Nickname'), c.nick], [tr('아바타', 'Avatar'), avatarName(MA.friends.AVATARS[c.avatar])], [tr('칭호', 'Title'), A.map.game.titleLabel(c.title) || tr('없음', 'None')], [tr('레벨 · 총 XP', 'Level · total XP'), 'Lv ' + c.level + ' · ' + c.totalXP + ' XP'],
       [tr('분야별 XP', 'XP by field'), tr(`${Object.keys(c.fieldXP).length}개 분야`, Object.keys(c.fieldXP).length)], [tr('완주한 책', 'Cleared books'), tr(`${c.cleared.length}권`, c.cleared.length)], [tr('읽는 중', 'Currently reading'), tr(`${c.reading.length}권 (장 진행 포함)`, `${c.reading.length} (includes chapter progress)`)],
       [tr('달성한 퀘스트', 'Completed quests'), tr(`${c.quests.length}개`, c.quests.length)], [tr('카드 만든 시각', 'Card created'), when(c.updatedAt)], [tr('카탈로그 책 수', 'Catalog book count'), tr(`${c.books}권`, c.books)], [tr('프로필 ID', 'Profile ID'), c.id]];
@@ -368,6 +417,11 @@ MA.ui = (() => {
       heading(tr('내 카드 공유', 'Share my card'), tr('아래 내용만 공유됩니다', 'Only these details are shared')),
       h('table', { class: 'shared' }, rows.map(([k, v]) => h('tr', null, h('th', null, k), h('td', null, v)))),
       h('details', null, h('summary', null, tr('JSON 원문 보기', 'View raw JSON')), h('pre', { class: 'json' }, JSON.stringify(c, null, 1))),
+      link ? [h('label', { for: 'shareLink' }, tr('친구 카드 링크', 'Friend card link')),
+        h('textarea', { id: 'shareLink', rows: '2', readonly: true, spellcheck: 'false' }, link),
+        h('div', { class: 'row' },
+          h('button', { id: 'copyFriendLink', type: 'button', class: 'px-btn primary', onclick: () => A.copyText(link, document.getElementById('shareLink')) }, tr('링크 복사', 'Copy link')),
+          canShare ? h('button', { id: 'shareFriendLink', type: 'button', class: 'px-btn', onclick: nativeShare }, tr('링크 공유', 'Share link')) : null)] : null,
       h('label', { for: 'shareCode' }, tr(`친구 코드 (${code.length}자)`, `Friend code (${code.length} characters)`)),
       h('textarea', { id: 'shareCode', rows: '4', readonly: true, spellcheck: 'false' }, code),
       h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'copyCode', onclick: () => A.copyText(code, document.getElementById('shareCode')) }, tr('코드 복사', 'Copy code'))),
@@ -395,5 +449,5 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  return { chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
+  return { chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
 })();

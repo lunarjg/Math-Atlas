@@ -13,7 +13,7 @@ or reset. The export includes the profile and friends list; reset clears them to
 
 It also runs as a sandboxed Claude artifact: there are no `confirm()`/`alert()` calls (in-page
 dialogs instead), clipboard copy has a select-to-copy fallback, nothing is fetched remotely, and
-friend codes are copy/paste only (no `#friend=` links).
+the local file can exchange friend cards by code.
 
 For public or invite-only username/password signup and two-way friend requests, run the same-origin Node
 service in [server/README.md](../server/README.md). The offline file supports code sharing.
@@ -65,6 +65,10 @@ Scripts are classic `<script>` files sharing `window.MA`, because ES modules do 
 - **동료 → 내 카드 공유** builds a card with only: id, nickname, avatar, title, level, total XP,
   per-field XP, cleared book ids, in-progress book ids with chapters done/total, earned quest ids,
   time made and the catalog book count. The panel lists exactly this before you copy the code.
+- On the hosted game, **동료 → 내 카드 공유 → 링크 복사** creates a link. Opening it
+  previews the sender’s card. **수락** saves it on the recipient's device. The recipient
+  can send their card back to share their own progress. Devices with native sharing
+  can send the link directly to a messaging app.
 - Code format: `MA1.z.<base64url(deflate-raw(JSON))>`, or `MA1.j.<base64url(JSON)>` where
   `CompressionStream` is missing.
 - **친구 추가**: paste a code, check the preview, add. Codes are capped at 16 KB (96 KB inflated),
@@ -83,7 +87,10 @@ Scripts are classic `<script>` files sharing `window.MA`, because ES modules do 
 
 Wheel / trackpad pinch / touch pinch / `+` `−` buttons and keys zoom (`0` = whole map); drag or arrow
 keys pan. `/` search, `Q` quests, `B` bookshelf, `F` friends, `L` field list (the map's list fallback), `Esc` closes.
-Hover or tap a road to see why it exists.
+The first visit frames Tutorial Island. Future visits frame the last explored continent,
+stored on this browser independently of XP. Existing progress can supply the last studied book
+when no map visit has been saved. Selecting a continent or field name frames its coastline.
+Double-tap the map to zoom around the tapped spot. Hover or tap a road to see why it exists.
 
 ## Test
 

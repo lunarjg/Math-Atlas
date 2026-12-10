@@ -100,11 +100,24 @@ MA.friends = (() => {
     if (canZip) return PREFIX + 'z.' + b64(await pipe(json, new CompressionStream('deflate-raw'), MAX_JSON));
     return PREFIX + 'j.' + b64(json);
   }
+  function linkFor(code, href = location.href) {
+    const url = new URL(href);
+    if (!['https:', 'http:'].includes(url.protocol) || code.length > MAX_CODE) return null;
+    url.username = ''; url.password = ''; url.search = '';
+    url.hash = 'friend=' + code;
+    return url.href;
+  }
   // → { card } or { error } (never throws).
   async function decode(code, cat) {
     try {
       code = String(code || '').trim();
-      const m = code.match(/#friend=([^&\s]+)/); if (m) code = decodeURIComponent(m[1]);
+      if (code.startsWith('#friend=') || /^https?:\/\//i.test(code)) {
+        const hash = code.startsWith('#') ? code : new URL(code).hash;
+        if (!hash.startsWith('#friend=')) return { error: t('친구 카드 링크가 아닙니다.', 'This link does not contain a friend card.') };
+        const encoded = hash.slice('#friend='.length);
+        if (encoded.length > MAX_CODE * 3) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
+        code = decodeURIComponent(encoded);
+      }
       if (code.length > MAX_CODE) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
       if (!code.startsWith(PREFIX)) return { error: t('Math Atlas 친구 코드가 아닙니다.', 'Enter a Math Atlas friend code.') };
       const [kind, data] = [code.slice(PREFIX.length, PREFIX.length + 1), code.slice(PREFIX.length + 2)];
@@ -121,14 +134,19 @@ MA.friends = (() => {
   // ---- friends list in progress ----
   const list = p => Array.isArray(p.friends) ? p.friends : [];
   // → { progress, result: 'added' | 'updated' | 'older' | 'same' | 'self' }
-  function add(p, c) {
-    if (c.id === profileOf(p).id) return { progress: p, result: 'self' };
+  function statusOf(p, c) {
+    if (c.id === profileOf(p).id) return 'self';
     const old = list(p).find(f => f.id === c.id);
-    if (!old) return { progress: { ...p, friends: [...list(p), c], showFriends: { ...(p.showFriends || {}), [c.id]: true } }, result: 'added' };
-    const a = Date.parse(old.updatedAt), b = Date.parse(c.updatedAt);
-    if (b < a) return { progress: p, result: 'older' };
-    if (b === a) return { progress: p, result: 'same' };
-    return { progress: { ...p, friends: list(p).map(f => f.id === c.id ? c : f) }, result: 'updated' };
+    if (!old) return 'added';
+    const previous = Date.parse(old.updatedAt), incoming = Date.parse(c.updatedAt);
+    if (incoming < previous) return 'older';
+    return incoming === previous ? 'same' : 'updated';
+  }
+  function add(p, c) {
+    const result = statusOf(p, c);
+    if (result === 'added') return { progress: { ...p, friends: [...list(p), c], showFriends: { ...(p.showFriends || {}), [c.id]: true } }, result };
+    if (result === 'updated') return { progress: { ...p, friends: list(p).map(f => f.id === c.id ? c : f) }, result };
+    return { progress: p, result };
   }
   function remove(p, id) { const show = { ...(p.showFriends || {}) }; delete show[id]; return { ...p, friends: list(p).filter(f => f.id !== id), showFriends: show } }
   const shown = (p, id) => !!(p.showFriends && p.showFriends[id]);
@@ -169,5 +187,5 @@ MA.friends = (() => {
     ];
   }
 
-  return { PREFIX, MAX_CODE, AVATARS, avatarURL, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, list, add, remove, shown, normalize, marks, onBook, social, cleanText };
+  return { PREFIX, MAX_CODE, AVATARS, avatarURL, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, linkFor, list, statusOf, add, remove, shown, normalize, marks, onBook, social, cleanText };
 })();

@@ -1,3 +1,9 @@
+## Map visits and friend links
+
+A map visit stores the continent ID in `math-atlas-last-continent-v1`. Label targets use the
+bounds drawn on the canvas. Touch double taps zoom about the pointer. Hosted friend-card links
+open a local preview and require acceptance. See `site/README.md` for the controls.
+
 ## Player settings
 
 The toolbar gear switches the interface language and map theme. The settings use their own

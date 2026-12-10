@@ -9,26 +9,28 @@ MA.view = (() => {
 
   function create(canvas, minimap, hooks) {
     const ctx = canvas.getContext('2d'), mctx = minimap.getContext('2d');
-    const v = { blocked: [], insets: { top: 0, bottom: 0, left: 0, right: 0 }, world: null, map: null, image: null, mini: null, cam: { x: 0, y: 0, z: 2 }, target: null, dpr: 1, w: 0, h: 0, dirty: true, hover: null, selected: null, focusProvince: null, night: false, reduce: false, covers: null };
+    const v = { labelHits: [], blocked: [], insets: { top: 0, bottom: 0, left: 0, right: 0 }, world: null, map: null, image: null, mini: null, cam: { x: 0, y: 0, z: 2 }, target: null, dpr: 1, w: 0, h: 0, dirty: true, hover: null, selected: null, focusProvince: null, focusContinent: null, night: false, reduce: false, covers: null };
     const pointers = new Map();
-    let drag = null, pinch = null, snapTimer = 0, anchor = null;
+    let drag = null, pinch = null, snapTimer = 0, pendingTap = null;
 
     function resize() {
       v.dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
       v.w = canvas.clientWidth; v.h = canvas.clientHeight;
       canvas.width = Math.round(v.w * v.dpr); canvas.height = Math.round(v.h * v.dpr);
-      clampCam(); v.dirty = true;
+      clampCam(true); v.dirty = true;
     }
     // Fit inside the area the HUD and toolbars leave free.
     const fitZoom = () => v.world ? Math.min((v.w - v.insets.left - v.insets.right) / v.world.W, (v.h - v.insets.top - v.insets.bottom) / v.world.H) : 1;
     const minZoom = () => Math.min(fitZoom(), 0.25);
     const maxZoom = 8;
-    function clampCam() {
+    function clampCam(framing = false) {
       if (!v.world) return;
-      const c = v.cam, z = c.z, hw = v.w / (2 * z), hh = v.h / (2 * z);
-      // A map smaller than the screen may slide, but never off screen.
-      c.x = v.world.W <= 2 * hw ? clamp(c.x, v.world.W - hw, hw) : clamp(c.x, hw, v.world.W - hw);
-      c.y = v.world.H <= 2 * hh ? clamp(c.y, v.world.H - hh, hh) : clamp(c.y, hh, v.world.H - hh);
+      const c = v.cam, hw = v.w / (2 * c.z), hh = v.h / (2 * c.z);
+      // Allow the coast to sit at the centre, including when a panel offsets a fly-to target.
+      // A manual pan must keep at least a quarter of the viewport over the map on each axis.
+      const margin = framing ? 1 : 0.5;
+      c.x = clamp(c.x, -hw * margin, v.world.W + hw * margin);
+      c.y = clamp(c.y, -hh * margin, v.world.H + hh * margin);
     }
     // Rendered scale: whole device pixels per art pixel once zoomed in, so pixels stay square.
     function scale() {
@@ -38,27 +40,38 @@ MA.view = (() => {
     }
     const toWorld = (sx, sy) => { const s = scale() / v.dpr; return [v.cam.x + (sx - v.w / 2) / s, v.cam.y + (sy - v.h / 2) / s] };
     const toScreen = (wx, wy) => { const s = scale() / v.dpr; return [(wx - v.cam.x) * s + v.w / 2, (wy - v.cam.y) * s + v.h / 2] };
-    function zoomAt(z, sx, sy) {
-      const [wx, wy] = toWorld(sx, sy);
-      v.cam.z = clamp(z, minZoom(), maxZoom);
-      const s = v.cam.z;
-      v.cam.x = wx - (sx - v.w / 2) / s; v.cam.y = wy - (sy - v.h / 2) / s;
-      v.live = true; clampCam(); v.dirty = true; anchor = [sx, sy]; scheduleSnap();
+    function reportExploration() {
+      if (v.world && v.cam.z > fitZoom() * 1.05) hooks.onExploreAt?.(v.cam.x, v.cam.y);
     }
-    function scheduleSnap() {
+    function interruptMotion() {
       clearTimeout(snapTimer);
-      snapTimer = setTimeout(() => {
-        v.live = false;
-        const d = v.cam.z * v.dpr, snapped = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : v.cam.z;
-        if (Math.abs(snapped - v.cam.z) > 1e-6) { const [ax, ay] = anchor || [v.w / 2, v.h / 2]; v.live = true; animateTo({ z: snapped, ax, ay }); v.live = false }
-        else v.dirty = true;
-        hooks.onCamera && hooks.onCamera(v);
-      }, 160);
+      v.target = null; v.live = false;
+    }
+    function zoomAt(z, sx, sy) {
+      const target = clamp(z, minZoom(), maxZoom);
+      if (target === v.cam.z) return;
+      cancelTap();
+      const [wx, wy] = toWorld(sx, sy);
+      v.target = null; v.live = true; v.cam.z = target;
+      v.cam.x = wx - (sx - v.w / 2) / target; v.cam.y = wy - (sy - v.h / 2) / target;
+      clampCam(); v.dirty = true;
+      // A held pinch is settled on release. A wheel gesture settles once input stops.
+      clearTimeout(snapTimer);
+      if (!pointers.size) snapTimer = setTimeout(() => settleZoom(sx, sy), 160);
+    }
+    function settleZoom(ax, ay) {
+      const d = v.cam.z * v.dpr, z = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : v.cam.z;
+      animateTo({ z, ax, ay, explore: true });
     }
     // Smooth moves: interpolate the camera; anchored zooms keep the anchor point fixed.
-    function animateTo(t) {
-      if (v.reduce) { if (t.x !== undefined) { v.cam.x = t.x; v.cam.y = t.y } if (t.z !== undefined) { if (t.ax !== undefined) zoomAt(t.z, t.ax, t.ay); else v.cam.z = clamp(t.z, minZoom(), maxZoom) } clampCam(); v.dirty = true; return }
-      v.target = { ...t, from: { ...v.cam }, start: performance.now(), dur: 260 };
+    // Only an explicitly user-initiated animation commits an exploration location.
+    function animateTo(target) {
+      cancelTap(); interruptMotion();
+      const from = { ...v.cam };
+      v.target = { ...target, from, start: performance.now(), dur: 260 };
+      if (v.reduce || (from.x === (target.x ?? from.x) && from.y === (target.y ?? from.y) && from.z === (target.z ?? from.z))) {
+        step(v.target.start + v.target.dur);
+      }
       v.dirty = true;
     }
     function step(now) {
@@ -72,8 +85,12 @@ MA.view = (() => {
         if (t.z !== undefined) v.cam.z = t.from.z + (t.z - t.from.z) * e;
         if (t.x !== undefined) { v.cam.x = t.from.x + (t.x - t.from.x) * e; v.cam.y = t.from.y + (t.y - t.from.y) * e }
       }
-      clampCam();
-      if (k >= 1) { v.target = null; hooks.onCamera && hooks.onCamera(v) }
+      clampCam(!t.explore);
+      if (k >= 1) {
+        v.target = null;
+        hooks.onCamera?.(v);
+        if (t.explore) reportExploration();
+      }
       v.dirty = true;
     }
 
@@ -95,6 +112,9 @@ MA.view = (() => {
       const hits = r => box.x < r.x + r.w && r.x < box.x + box.w && box.y < r.y + r.h && r.y < box.y + box.h;
       if (taken.some(hits) || (!opt.force && v.blocked.some(hits))) return null;
       taken.push(box);
+      if (opt.hit && box.x < v.w && box.y < v.h && box.x + box.w > 0 && box.y + box.h > 0) {
+        v.labelHits.push({ ...box, ...opt.hit });
+      }
       const fg = opt.fg || C.ink, bg = opt.bg || C.light, edge = opt.edge || C.ink;
       if (style === 'ribbon') {
         // Tails: folded ends behind the band, with a V notch cut into the outer end.
@@ -178,7 +198,7 @@ MA.view = (() => {
         ctx.drawImage(t.tile, t.left, t.top);
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      const z = s / d, map = v.map, world = v.world; taken = [];
+      const z = s / d, map = v.map, world = v.world; taken = []; v.labelHits = [];
       const at = (wx, wy) => [(wx * s + tx) / d, (wy * s + ty) / d];
       const inView = (x, y, m = 80) => x > -m && y > -m && x < v.w + m && y < v.h + m;
       // Mini covers as settlement banners when close.
@@ -193,8 +213,24 @@ MA.view = (() => {
       }
       // Level of detail: continents far out, field names in the middle, book labels close in.
       if (z < LOD.far) {
-        const compact = v.w <= 700 && z < 0.55;
-        for (const c of world.conts) {
+        const compact = v.w <= 700 && z < 0.55, overview = z <= fitZoom() * 1.6;
+        const focused = world.conts.find(c => c.key === v.focusContinent);
+        if (focused) {
+          // Give the fields of the continent being explored first claim on label space.
+          // Use the centres of the painted territory, since its shores can extend past the grid.
+          for (const p of focused.provinces) {
+            const [x, y] = at((p.bounds.left + p.bounds.right) / 2, (p.bounds.top + p.bounds.bottom) / 2);
+            if (!inView(x, y, 0)) continue;
+            const text = fieldName(map.region(p.key));
+            ctx.font = font(11, true);
+            const half = ctx.measureText(text).width / (2 * d) + 8;
+            const cx = clamp(x, half, v.w - half);
+            for (const offset of [0, -24, 24, -48, 48]) {
+              if (plaque(text, cx, y - 8 + offset, { size: 11, bold: true, style: 'halo', hit: { fieldLabel: p.key } })) break;
+            }
+          }
+        }
+        if (!compact || overview) for (const c of world.conts) {
           const [x, y] = compact ? at(c.x + c.w / 2, c.y + c.h / 2) : at(c.label.x, c.label.y);
           if (compact) {
             const text = fieldName(c), size = v.w < 360 ? 11 : 12;
@@ -202,14 +238,14 @@ MA.view = (() => {
             const half = ctx.measureText(text).width / (2 * d) + 5;
             const labelX = z <= fitZoom() * 1.05 ? clamp(x, half, v.w - half) : x;
             for (const shift of [0, -24, 24, -48, 48, -72, 72]) {
-              if (plaque(text, labelX, y - 7 + shift, { size, bold: true, force: true, style: 'halo' })) break;
+              if (plaque(text, labelX, y - 7 + shift, { size, bold: true, force: true, style: 'halo', hit: { continentLabel: c.key } })) break;
             }
           } else {
             const name = fieldName(c), lines = name === c.en ? [name] : [name, spaced(c.en)];
-            plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft });
+            plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft, hit: { continentLabel: c.key } });
           }
         }
-        if (!compact) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.game.state(p.key) === 'locked' ? INK().faint : undefined }) }
+        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.game.state(p.key) === 'locked' ? INK().faint : undefined, hit: { fieldLabel: p.key } }) }
       } else {
         for (const p of world.provinces) {
           const r = map.region(p.key), st = map.game.state(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
@@ -217,7 +253,7 @@ MA.view = (() => {
           const label = fieldName(r);
           const name = st === 'locked' ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
             : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
-          plaque(name, x, y, { bold: true, sub: 11, fg: st === 'locked' ? INK().soft : undefined });
+          plaque(name, x, y, { bold: true, sub: 11, fg: st === 'locked' ? INK().soft : undefined, hit: { fieldLabel: p.key } });
           if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
           if (st === 'locked' && z >= 1.4) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;
@@ -278,7 +314,7 @@ MA.view = (() => {
         const p = world.provinces.find(q => q.key === v.focusProvince);
         if (p) {
           // A compass cross marks the selected field without boxing in its coastline.
-          const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2);
+          const [cx, cy] = at((p.bounds.left + p.bounds.right) / 2, (p.bounds.top + p.bounds.bottom) / 2);
           const x = Math.round(cx * d), y = Math.round(cy * d), r = 14 * d;
           ctx.strokeStyle = INK().red; ctx.lineWidth = 2 * d;
           ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
@@ -308,48 +344,102 @@ MA.view = (() => {
 
     // ---- input ----
     function pos(e) { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] }
+    const DOUBLE_TAP_MS = 290;
+    function cancelTap() {
+      if (pendingTap) clearTimeout(pendingTap.timer);
+      pendingTap = null;
+    }
+    function tapAt(p, pointerType, double) {
+      if (double) {
+        const z = v.cam.z * 2, deviceZoom = z * v.dpr;
+        const next = clamp(deviceZoom >= 1 ? Math.round(deviceZoom) / v.dpr : z, minZoom(), maxZoom);
+        if (next !== v.cam.z) animateTo({ z: next, ax: p[0], ay: p[1], explore: true });
+        return;
+      }
+      const [hit, road] = hitAt(p);
+      if (pointerType !== 'touch') { hooks.onTap?.(hit, road, p); return }
+      const timer = setTimeout(() => { pendingTap = null; hooks.onTap?.(hit, road, p) }, DOUBLE_TAP_MS);
+      pendingTap = { p, timer, time: performance.now() };
+    }
+    function hitAt(p) {
+      // Use the rectangles from the last painted frame. A visible label takes precedence over
+      // the settlement, road or water behind it, including labels shifted to avoid collisions.
+      const [x, y] = p;
+      const label = v.labelHits.find(r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
+      if (label) {
+        const hit = { book: null, province: null };
+        if (label.fieldLabel) hit.fieldLabel = label.fieldLabel;
+        else hit.continentLabel = label.continentLabel;
+        return [hit, null];
+      }
+      const [wx, wy] = toWorld(x, y), hit = MA.world.hit(v.world, wx, wy);
+      const road = !hit.book && v.cam.z >= LOD.far ? MA.world.nearRoad(v.world, wx, wy, 6 / Math.max(1, v.cam.z) + 2) : null;
+      return [hit, road];
+    }
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
       const [x, y] = pos(e), k = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018));
-      v.target = null; zoomAt(v.cam.z * k, x, y);
+      zoomAt(v.cam.z * k, x, y);
     }, { passive: false });
     canvas.addEventListener('pointerdown', e => {
-      try { canvas.setPointerCapture(e.pointerId) } catch { } pointers.set(e.pointerId, pos(e)); v.target = null;
-      if (pointers.size === 1) drag = { start: pos(e), cam: { ...v.cam }, moved: false };
-      if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = { dist: Math.hypot(a[0] - b[0], a[1] - b[1]), z: v.cam.z }; drag = null }
+      if (e.button !== 0 || !v.world) return;
+      const p = pos(e);
+      const double = e.pointerType === 'touch' && pendingTap && performance.now() - pendingTap.time <= DOUBLE_TAP_MS
+        && Math.hypot(p[0] - pendingTap.p[0], p[1] - pendingTap.p[1]) <= 26;
+      cancelTap(); interruptMotion();
+      pointers.set(e.pointerId, p);
+      try { canvas.setPointerCapture(e.pointerId) } catch { }
+      if (pointers.size === 1) drag = { start: p, cam: { ...v.cam }, moved: false, double };
+      if (pointers.size === 2) {
+        const [a, b] = pointers.values();
+        pinch = { dist: Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])), z: v.cam.z };
+        drag = null;
+      }
     });
     canvas.addEventListener('pointermove', e => {
+      if (!v.world) return;
       const p = pos(e);
-      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, p);
-      if (pinch && pointers.size === 2) {
-        const [a, b] = [...pointers.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
-        zoomAt(pinch.z * dist / pinch.dist, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); return;
-      }
-      if (drag) {
-        const dx = p[0] - drag.start[0], dy = p[1] - drag.start[1];
-        if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
-        if (drag.moved) { const s = scale() / v.dpr; v.cam.x = drag.cam.x - dx / s; v.cam.y = drag.cam.y - dy / s; clampCam(); v.dirty = true }
+      if (!pointers.has(e.pointerId)) {
+        if (e.pointerType === 'mouse' && !pointers.size) {
+          const [hit, road] = hitAt(p);
+          canvas.style.cursor = hit.book || hit.fieldLabel || hit.continentLabel || road ? 'pointer' : 'grab';
+          hooks.onHover?.(hit, road, p);
+        }
         return;
       }
-      if (e.pointerType === 'mouse') {
-        const [wx, wy] = toWorld(...p), hit = MA.world.hit(v.world, wx, wy);
-        const road = !hit.book && v.cam.z >= LOD.far ? MA.world.nearRoad(v.world, wx, wy, 6 / Math.max(1, v.cam.z) + 2) : null;
-        canvas.style.cursor = hit.book ? 'pointer' : 'grab';
-        hooks.onHover && hooks.onHover(hit, road, p);
+      pointers.set(e.pointerId, p);
+      if (pinch && pointers.size === 2) {
+        const [a, b] = pointers.values(), dist = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        pinch.anchor = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        zoomAt(pinch.z * dist / pinch.dist, ...pinch.anchor);
+      } else if (drag) {
+        const dx = p[0] - drag.start[0], dy = p[1] - drag.start[1];
+        if (Math.hypot(dx, dy) > 4) drag.moved = true;
+        if (drag.moved) {
+          const s = scale() / v.dpr;
+          v.cam.x = drag.cam.x - dx / s; v.cam.y = drag.cam.y - dy / s;
+          clampCam(); v.dirty = true;
+        }
       }
     });
-    const end = e => {
-      const p = pointers.get(e.pointerId); pointers.delete(e.pointerId);
-      if (pointers.size < 2) pinch = null;
-      if (drag && !drag.moved && p && pointers.size === 0) {
-        const [wx, wy] = toWorld(...p), hit = MA.world.hit(v.world, wx, wy);
-        const road = !hit.book ? MA.world.nearRoad(v.world, wx, wy, 6 / Math.max(1, v.cam.z) + 2) : null;
-        hooks.onTap && hooks.onTap(hit, road, p);
+    function endPointer(e) {
+      if (!pointers.delete(e.pointerId)) return;
+      if (e.type !== 'pointerup') {
+        // Cancellation can release one finger of a pinch before the other.
+        drag = null; pinch = null; interruptMotion(); v.dirty = true;
+        return;
       }
-      if (pointers.size === 0) { drag = null; scheduleSnap() }
-    };
-    canvas.addEventListener('pointerup', end);
-    canvas.addEventListener('pointercancel', end);
+      if (pointers.size) return;
+      const p = pos(e), endedPinch = pinch, endedDrag = drag;
+      pinch = null; drag = null;
+      if (endedPinch?.anchor && v.live) settleZoom(...endedPinch.anchor);
+      else if (endedDrag?.moved) reportExploration();
+      else if (endedDrag && Math.hypot(p[0] - endedDrag.start[0], p[1] - endedDrag.start[1]) <= 4
+        && p[0] >= 0 && p[1] >= 0 && p[0] < v.w && p[1] < v.h) {
+        tapAt(p, e.pointerType, endedDrag.double);
+      }
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, endPointer);
     function key(e) {
       if (e.target.closest && e.target.closest('input,textarea,select')) return false;
       const step = 80 / v.cam.z;
@@ -363,19 +453,37 @@ MA.view = (() => {
       else return false;
       e.preventDefault(); return true;
     }
-    function zoomBy(k) { const z = v.cam.z * k, d = z * v.dpr, snapped = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : z; animateTo({ z: clamp(snapped, minZoom(), maxZoom), ax: v.w / 2, ay: v.h / 2 }) }
-    function panBy(dx, dy) { animateTo({ x: v.cam.x + dx, y: v.cam.y + dy }) }
+    function zoomBy(k) {
+      const z = v.cam.z * k, d = z * v.dpr, snapped = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : z;
+      const target = clamp(snapped, minZoom(), maxZoom);
+      if (target !== v.cam.z) animateTo({ z: target, ax: v.w / 2, ay: v.h / 2, explore: true });
+    }
+    function panBy(dx, dy) { animateTo({ x: v.cam.x + dx, y: v.cam.y + dy, explore: true }) }
     function fitView() { const z = fitZoom(), I = v.insets; return { z, x: v.world.W / 2 - (I.left - I.right) / 2 / z, y: v.world.H / 2 - (I.top - I.bottom) / 2 / z } }
-    function fit() { animateTo(fitView()) }
+    function fit() { v.focusContinent = null; animateTo(fitView()) }
     function flyTo(x, y, z) { animateTo({ x, y, z: z === undefined ? v.cam.z : clamp(z, minZoom(), maxZoom) }) }
     function fitRect(x, y, w, h, pad = 40) { const z = Math.min((v.w - pad * 2) / w, (v.h - pad * 2) / h), d = z * v.dpr; flyTo(x + w / 2, y + h / 2, d >= 1 ? Math.floor(d) / v.dpr : z) }
+    let miniPointer = null;
+    function moveMini(e) {
+      const r = minimap.getBoundingClientRect();
+      v.cam.x = (e.clientX - r.left) * v.world.W / r.width;
+      v.cam.y = (e.clientY - r.top) * v.world.H / r.height;
+      clampCam(); v.dirty = true;
+    }
     minimap.addEventListener('pointerdown', e => {
-      const r = minimap.getBoundingClientRect(), k = v.world.W / r.width;
-      const go = ev => { v.cam.x = (ev.clientX - r.left) * k; v.cam.y = (ev.clientY - r.top) * (v.world.H / r.height); v.target = null; clampCam(); v.dirty = true };
-      go(e); try { minimap.setPointerCapture(e.pointerId) } catch { }
-      const move = ev => go(ev), up = () => { minimap.removeEventListener('pointermove', move); minimap.removeEventListener('pointerup', up) };
-      minimap.addEventListener('pointermove', move); minimap.addEventListener('pointerup', up);
+      if (e.button !== 0 || miniPointer !== null || !v.world) return;
+      miniPointer = e.pointerId; cancelTap(); interruptMotion();
+      try { minimap.setPointerCapture(e.pointerId) } catch { }
+      moveMini(e);
     });
+    minimap.addEventListener('pointermove', e => { if (e.pointerId === miniPointer) moveMini(e) });
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      minimap.addEventListener(event, e => {
+        if (e.pointerId !== miniPointer) return;
+        miniPointer = null;
+        if (e.type === 'pointerup') { moveMini(e); reportExploration() }
+      });
+    }
 
     // ---- content ----
     function setWorld(world) { v.world = world; resize() }

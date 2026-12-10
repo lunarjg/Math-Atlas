@@ -134,13 +134,21 @@
     A.stack = []; $('panel').hidden = true; document.body.classList.remove('panel-open'); measureInsets();
     if (A.view) { A.view.v.selected = null; A.view.v.focusProvince = null; A.view.redraw() }
   }
+  const visitKey = 'math-atlas-last-continent-v1';
+  function province(key) { return A.world.provinces.find(p => p.key === key); }
+  function rememberContinent(key) {
+    if (!key || !A.world.conts.some(c => c.key === key)) return;
+    try { localStorage.setItem(visitKey, key); } catch {}
+  }
   function openBook(id, o = {}) {
     if (!A.map.books.has(id)) return;
+    rememberContinent(province(A.world.books.get(id)?.province)?.area);
     A.view.v.selected = id; A.view.v.focusProvince = null;
     openPanel(() => ui.panels.book(A, id), o.push); if (o.fly) flyToBook(id); A.view.redraw();
   }
   function openField(key, o = {}) {
     if (!A.map.region(key)) return;
+    rememberContinent(province(key)?.area);
     A.view.v.focusProvince = key; A.view.v.selected = null;
     openPanel(() => ui.panels.field(A, key), o.push); if (o.fly) flyToField(key); A.view.redraw();
   }
@@ -155,11 +163,17 @@
     A.view.flyTo(st.x + dx, st.y + dy, z);
   }
   function flyToField(key) {
-    const p = A.world.provinces.find(q => q.key === key); if (!p) return;
-    const v = A.view.v, saved = v.insets, phone = innerWidth <= 700, open = !$('panel').hidden;
-    if (open) v.insets = phone ? { ...saved, bottom: innerHeight * 0.62 } : { ...saved, right: 420 };
-    const c = frame(p.x, p.y, p.w, p.h, 4); v.insets = saved;
-    A.view.flyTo(c.x, c.y, c.z);
+    const p = province(key);
+    if (!p) return;
+    const v = A.view.v, insets = { ...v.insets };
+    if (!$('panel').hidden) {
+      const panel = $('panel').getBoundingClientRect();
+      if (innerWidth <= 700) insets.bottom = Math.max(insets.bottom, v.h - panel.top);
+      else insets.right = Math.max(insets.right, v.w - panel.left);
+    }
+    v.focusContinent = p.area;
+    const camera = frameLand([p], insets, 6);
+    A.view.flyTo(camera.x, camera.y, camera.z);
   }
 
   // ---- progress ----
@@ -212,11 +226,23 @@
       : { top: Math.max(hud ? hud.bottom : 0, tools ? tools.bottom : 0) + 4, bottom: 0, left: 0, right: 0 };
   }
   // Camera framing a map rectangle inside the free area, at a whole-pixel zoom when zoomed in.
-  function frame(x, y, w, hh, maxZ = 4) {
-    const v = A.view.v, I = v.insets, fw = v.w - I.left - I.right - 40, fh = v.h - I.top - I.bottom - 40;
-    let z = Math.min(fw / w, fh / hh, maxZ); const d = z * v.dpr; if (d >= 1) z = Math.floor(d) / v.dpr;
-    return { x: x + w / 2 - (I.left - I.right) / 2 / z, y: y + hh / 2 - (I.top - I.bottom) / 2 / z, z };
+  function frameLand(provinces, insets, maxZoom) {
+    const v = A.view.v;
+    const left = Math.min(...provinces.map(p => p.bounds.left));
+    const right = Math.max(...provinces.map(p => p.bounds.right));
+    const top = Math.min(...provinces.map(p => p.bounds.top));
+    const bottom = Math.max(...provinces.map(p => p.bounds.bottom));
+    const width = Math.max(1, v.w - insets.left - insets.right - 32);
+    const height = Math.max(1, v.h - insets.top - insets.bottom - 32);
+    let z = Math.min(width / (right - left + 1), height / (bottom - top + 1), maxZoom);
+    if (z * v.dpr >= 1) z = Math.floor(z * v.dpr) / v.dpr;
+    return {
+      x: (left + right) / 2 + (insets.right - insets.left) / (2 * z),
+      y: (top + bottom) / 2 + (insets.bottom - insets.top) / (2 * z),
+      z,
+    };
   }
+
   function exportProgress() {
     const blob = new Blob([JSON.stringify(A.progress, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob);
     const a = h('a', { href: url, download: 'math-atlas-progress-' + new Date().toISOString().slice(0, 10) + '.json' });
@@ -233,6 +259,7 @@
   const importProgress = async file => importText(await file.text());
   async function resetProgress() {
     if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
+    try { localStorage.removeItem(visitKey); } catch {}
     setProgress(MA.friends.ensureProfile(game.empty())); ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
@@ -256,14 +283,7 @@
     const card = MA.friends.card(A.cat, A.map, A.progress), code = await MA.friends.encode(card);
     openPanel(() => ui.panels.share(A, card, code), true);
   }
-  async function previewFriend(text) {
-    const box = $('friendPreview'); if (!box) return;
-    const r = await MA.friends.decode(text, A.cat);
-    if (r.error) { box.replaceChildren(h('p', { class: 'notice', role: 'alert' }, r.error)); return }
-    const old = MA.friends.list(A.progress).find(f => f.id === r.card.id);
-    box.replaceChildren(h('p', null, old ? t('이미 있는 친구의 카드입니다. 더 새로운 카드면 갱신됩니다.', 'This friend is already listed. A newer card will update their record.') : t('이 카드를 추가할까요?', 'Add this friend card?')),
-      ui.friendCard(A, r.card, h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'friendAdd', onclick: () => addFriend(r.card) }, old ? t('갱신', 'Update') : t('추가', 'Add')))));
-  }
+  const previewFriend = text => ui.previewFriend(A, text);
   function addFriend(card) {
     const r = MA.friends.add(A.progress, card);
     const msg = { added: [t('친구 추가: ', 'Friend added: ') + card.nick], updated: [t('업데이트됨: ', 'Updated: ') + card.nick], older: [t('더 오래된 카드입니다', 'Older card'), t('갖고 있는 카드가 더 새롭습니다.', 'You already have a newer card.')], same: [t('이미 같은 카드가 있습니다', 'You already have this card.')], self: [t('내 카드입니다', 'This is your card.'), t('내 카드는 친구로 추가할 수 없습니다.', 'You cannot add yourself as a friend.')] }[r.result];
@@ -302,7 +322,19 @@
   const hooks = {
     onTap(hit, road, p) {
       ui.hideTip();
-      if (hit.book) openBook(hit.book);
+      if (hit.fieldLabel) {
+        closePanel();
+        A.view.v.focusProvince = hit.fieldLabel;
+        rememberContinent(province(hit.fieldLabel)?.area);
+        flyToField(hit.fieldLabel);
+      } else if (hit.continentLabel) {
+        const continent = A.world.conts.find(c => c.key === hit.continentLabel);
+        if (continent) {
+          closePanel();
+          rememberContinent(continent.key);
+          showContinent(continent, true);
+        }
+      } else if (hit.book) openBook(hit.book);
       else if (road) ui.tip(roadTip(road), p[0], p[1]);
       else if (hit.province) openField(hit.province);
       else closePanel();
@@ -312,25 +344,40 @@
       else if (road) ui.tip(roadTip(road), p[0], p[1]);
       else ui.hideTip();
     },
+    onExploreAt(x, y) {
+      const hit = MA.world.hit(A.world, x, y);
+      const area = hit.province && province(hit.province)?.area;
+      if (area) {
+        rememberContinent(area);
+        A.view.v.focusContinent = area;
+        A.view.redraw();
+      }
+    },
     onCamera() { scaleBar() },
   };
 
-  // Where to start: a new player on the Tutorial Island; a returning one in the region of the
-  // book they are reading (else of their latest progress, else the next challenge).
-  function home() {
-    const v = A.view.v, p = A.progress, books = [...A.map.books.values()];
-    const fresh = !Object.keys(p.cleared).length && !Object.keys(p.started).length;
-    const going = books.filter(b => b.status === 'in-progress').sort((a, b) => b.done - a.done || (a.id < b.id ? -1 : 1))[0];
-    const tut = A.world.conts.find(c => c.key === 'tutorial');
-    let cam = null;
-    if (fresh && tut) cam = frame(tut.x, tut.y, tut.w, tut.h, 3);
+  function showContinent(continent, animate) {
+    const view = A.view;
+    view.v.focusContinent = continent.key;
+    const cam = frameLand(continent.provinces, view.v.insets, 4);
+    if (animate) view.flyTo(cam.x, cam.y, cam.z);
     else {
-      const last = p.last && A.map.books.get(p.last), key = last ? last.primary : going ? going.primary : (books.filter(b => b.earnedXP).sort((a, b) => b.earnedXP - a.earnedXP)[0] || {}).primary || A.map.game.challenges[0]?.field;
-      const pr = key && A.world.provinces.find(q => q.key === key);
-      if (pr) cam = frame(pr.x, pr.y, pr.w, pr.h, 3);
+      view.v.cam = cam;
+      view.redraw();
+      scaleBar();
     }
-    v.cam = cam || { ...A.view.fitView() };
-    A.view.resize(); scaleBar();
+  }
+
+  function home() {
+    let key;
+    try { key = localStorage.getItem(visitKey); } catch {}
+    const lastBook = A.world.books.get(A.progress.last);
+    const migratedArea = lastBook && province(lastBook.province)?.area;
+    const continents = A.world.conts;
+    const target = continents.find(c => c.key === key) || continents.find(c => c.key === migratedArea)
+      || continents.find(c => c.key === 'tutorial');
+    if (target) showContinent(target, false);
+    else A.view.fit();
   }
 
   async function boot() {
@@ -353,9 +400,15 @@
     $('loading').hidden = true;
     for (const x of first.fresh) ui.toast(x.text);
     wire();
-    const openInvitation = () => { if (MA.accounts.inviteToken() || location.hash === '#account') $('btnFriends').click(); };
-    window.addEventListener('hashchange', openInvitation);
-    openInvitation();
+    function routeFriendLink(event) {
+      if (location.hash.startsWith('#friend=') || MA.accounts.inviteToken() || location.hash === '#account') {
+        $('btnFriends').click();
+      } else if (event && new URL(event.oldURL).hash.startsWith('#friend=')) {
+        closePanel();
+      }
+    }
+    window.addEventListener('hashchange', routeFriendLink);
+    routeFriendLink();
     document.body.dataset.ready = '1';
   }
 
