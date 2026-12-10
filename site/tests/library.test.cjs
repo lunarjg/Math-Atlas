@@ -78,10 +78,13 @@ async function offline(browser) {
   await page.locator('#library').waitFor();
   s = await state(page);
   check(s.session.seat === seat && s.session.chapter === 3 && s.session.acc >= acc, 'a refresh recovers the open session and seat', JSON.stringify([seat, acc, s.session]));
-  await sleep(1300); // the loading fog finishes revealing the recovered library
+  // Dark theme, chosen in settings and applied on the next load; the session is recovered again.
   await page.evaluate(() => MA.settings.set('theme', 'dark'));
-  await page.evaluate(() => MA.library.active.scene.redraw());
-  await sleep(400);
+  await page.reload();
+  await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
+  await page.locator('#library').waitFor();
+  await sleep(1300); // the loading fog finishes revealing the recovered library
+  check((await state(page)).session.chapter === 3, 'the session is recovered in the dark theme as well');
   await shot(page, 'offline-desktop-night');
   await page.evaluate(() => MA.settings.set('theme', 'light'));
   await page.click('[data-lib=finish]');
@@ -105,7 +108,11 @@ async function offline(browser) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   const phone = await ctx.newPage();
   await ready(phone, FILE);
+  await phone.evaluate(() => MA.settings.set('language', 'en'));
+  await ready(phone, FILE);
   await study(phone, 'pugh', 2);
+  check(await phone.locator('.lib-online').textContent() === 'Personal room' && await phone.locator('[data-lib=finish]').textContent() === 'Finish',
+    'the library follows the English setting');
   await sleep(300);
   const cam0 = (await state(phone)).camera;
   const cdp = await ctx.newCDPSession(phone);
@@ -194,6 +201,9 @@ async function online(browser) {
     await until(alice, () => MA.library.state().seats.some(s => s.chapter === 4));
     check(true, 'changing chapter is shown to the other reader');
     await bob.click('[data-lib=pause]');
+    await sleep(2200);
+    const bobTime = await bob.locator('.lib-time').textContent(), bobAcc = (await state(bob)).session.acc;
+    check(bobTime !== '0:00:00' && bobAcc >= 1500, 'the shared room keeps the player’s own timer running', bobTime + ' / ' + bobAcc);
     await shot(bob, 'shared-phone');
     // Bob refreshes: the same seat comes back.
     await bob.reload();

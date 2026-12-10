@@ -192,6 +192,8 @@ export function openLibrary(store, options = {}) {
   }
   function update(user, data) {
     const row = mine(user.id, data.conn);
+    // Every update is pushed to the whole room, so a client cannot make the room busy for others.
+    limit('library-update:' + user.id, 120, 60000);
     const c = card(data, true);
     const now = Date.now();
     const sets = [], args = [];

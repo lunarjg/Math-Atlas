@@ -288,6 +288,17 @@ test('friend requests from the library reach only players who allow them', async
   void jc;
 });
 
+test('updates are rate limited because each one is pushed to the whole room', async t => {
+  const f = await fixture(t);
+  const a = await f.user('lib_spam');
+  const j = (await a.join()).data;
+  const statuses = [];
+  for (let i = 0; i < 125; i++) statuses.push((await a.post('update', { conn: j.conn, chapter: i % 10 })).status);
+  assert.equal(statuses.filter(s => s === 200).length, 120);
+  assert.equal(statuses.at(-1), 429);
+  assert.equal((await a.post('heartbeat', { conn: j.conn })).status, 200, 'heartbeats still keep the seat');
+});
+
 test('closing the server ends open event streams', async t => {
   const f = await fixture(t);
   const a = await f.user('lib_close');
