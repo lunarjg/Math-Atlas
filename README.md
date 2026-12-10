@@ -1,4 +1,20 @@
-# math-book-atlas: data and build
+# Math Atlas
+
+전공 수학 교재를 따라 탐험하는 학습 게임입니다. 장별 도전에 성공하면 XP를 얻고,
+지도의 길을 따라 다음 교재를 찾을 수 있습니다.
+
+## Play and deploy
+
+Open `site/index.html` to play locally. The root `index.html` is the searchable catalog.
+For GitHub Pages, select **Settings → Pages → Source → GitHub Actions**.
+The **Publish Math Atlas** workflow publishes the game when site files change on
+`development`. Use **Run workflow** for the first deployment if Pages was enabled after the push.
+The Pages edition saves progress in the browser and supports sharing friend codes.
+
+For public registration and mutual friend requests, run the Node.js 24 service with persistent
+SQLite storage and HTTPS. See [server setup](server/README.md).
+
+## Catalog build
 
 Everything the site and apps show comes from the text files in `data/`, compiled by `build.py`.
 Edit the text files, run `python3 build.py`, commit both the inputs and the regenerated outputs.

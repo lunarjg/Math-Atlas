@@ -5,7 +5,7 @@ Node 24 and the standard library. It has no npm installation step.
 
 ## Local play
 
-From the math-book-atlas directory run `node server/index.mjs`, then open
+From the repository root run `node server/index.mjs`, then open
 `http://localhost:3000`. The default database is
 `~/.local/share/math-atlas/accounts.sqlite`. Set `ATLAS_DB` to choose a different path.
 ## Registration
@@ -35,7 +35,7 @@ SQLite and its journal. Set `PUBLIC_ORIGIN` to the exact external HTTPS origin w
 slash, configure the proxy to preserve the original Host header, and route both the site and
 `/api/` to this process. The origin and incoming request checks must agree for signups and logins.
 
-For a container service, build from `math-book-atlas/` using `server/Dockerfile`.
+For a container service, build from the repository root using `server/Dockerfile`.
 Mount persistent storage at `/var/lib/math-atlas` writable by the image's node user, set
 `PUBLIC_ORIGIN`, and route HTTPS to its container port 3000. The image uses Node's production
 settings. A host running Node directly can instead set `NODE_ENV=production`, `PUBLIC_ORIGIN`,

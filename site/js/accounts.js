@@ -37,6 +37,10 @@ MA.accounts = (() => {
     const body = h('div', { class: 'online-body' });
     const status = h('p', { role: 'status', 'aria-live': 'polite', class: 'online-status' });
     section.append(h('h3', null, '온라인 친구'), body, status);
+    if (document.documentElement.dataset.host === 'pages') {
+      body.append(h('p', null, '이 지도에서는 친구 코드로 학습 기록을 주고받을 수 있어요. 계정 가입과 아이디로 친구 추가는 계정 서버 연결 후 열려요.'));
+      return section;
+    }
     if (!['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) {
       body.append(h('p', null, '계정 친구는 HTTPS로 열린 Math Atlas에서 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.'));
       return section;

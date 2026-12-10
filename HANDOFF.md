@@ -1,3 +1,10 @@
+## Standalone repository
+
+The development branch carries the history of the `math-book-atlas/` directory from
+`lunarjg/Play` through `908dfb6`. Paths below that mention this directory are relative
+to the old repository. Work at the root here. See the README for the Pages deployment
+and the separate account server. Keep tests synthetic and commit on a development branch.
+
 # Handoff: status and next steps
 
 Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.

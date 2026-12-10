@@ -88,11 +88,11 @@ Hover or tap a road to see why it exists.
 ## Test
 
 ```bash
-NODE_PATH=$(npm root -g) SHOTS=/path/for/screenshots node math-book-atlas/site/tests/site.test.cjs
+NODE_PATH=$(npm root -g) SHOTS=/path/for/screenshots node site/tests/site.test.cjs
 ```
 
-Check question coverage with `node math-book-atlas/site/tests/questions.test.cjs`, and map geometry with
-`node math-book-atlas/site/tests/world.test.cjs`. The browser suite needs Node and Playwright with Chromium. The default opens the local HTML file.
+Check question coverage with `node site/tests/questions.test.cjs`, and map geometry with
+`node site/tests/world.test.cjs`. The browser suite needs Node and Playwright with Chromium. The default opens the local HTML file.
 For a local server, set `ATLAS_TEST_URL` to the full index URL (for example,
 `http://localhost:8000/index.html`). Set `CHROMIUM_PATH` to use an installed Chromium executable.
 The suite uses
