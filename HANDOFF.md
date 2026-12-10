@@ -252,6 +252,13 @@ Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatori
 
 단계별 전직 조건은 추후 결정한다.
 
+### 공부하기 모드
+
+- 지도에서 책을 열고 챕터의 **공부하기**를 누르면 아바타가 도서관에 입장해 빈 좌석 중 한 곳에 무작위로 앉는다.
+- 아바타 머리 위에 현재 공부 중인 책 제목을 표시한다.
+- 온라인에서는 같은 시간에 공부하는 사람들이 같은 열람실을 본다. 입장하면 다른 사람의 좌석과 책 제목이 보이고, 퇴장하면 그 자리가 빈다.
+- 온라인 좌석은 서버에서 관리해 동시에 입장해도 자리가 겹치지 않게 한다. 연결이 끊긴 좌석도 다시 사용할 수 있게 한다.
+
 ## Open questions for the user (app)
 
 - Should a "refresh XP from catalog" action exist for already-linked books?
