@@ -2,6 +2,7 @@
 'use strict';
 MA.challenge = (() => {
   const banks = new Map(), chapters = new Map(), ids = new Set();
+  const exposureById=new Map(), firstIdByPrompt=new Map();
   const text = s => typeof s === 'string' && s.trim().length > 0;
   const validId = s => typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*$/.test(s);
   // Strict, bounded exact arithmetic. No evaluation of user-supplied expressions.
@@ -17,17 +18,44 @@ MA.challenge = (() => {
     const tail=m[3]||'';
     return [BigInt((m[1]==='-'?'-':'')+m[2]+tail),10n**BigInt(tail.length)];
   }
+  function collectionAnswer(value,type) {
+    if(typeof value!=='string'||value.length>128)return null;
+    const s=value.trim().replace(/−/g,'-');
+    if(type==='integer-set'&&s==='∅')return [];
+    const set=type==='integer-set', vector=type==='integer-vector';
+    if(!set&&!vector)return null;
+    if(set?!(s.startsWith('{')&&s.endsWith('}')):
+        !((s.startsWith('(')&&s.endsWith(')'))||(s.startsWith('[')&&s.endsWith(']'))))return null;
+    const body=s.slice(1,-1).trim();
+    if(!body)return set?[]:null;
+    const parts=body.split(',');
+    if(parts.length>16)return null;
+    const values=parts.map(p=>numberAnswer(p,'integer'));
+    if(values.some(v=>!v))return null;
+    const result=values.map(v=>v[0].toString());
+    return set?[...new Set(result)].sort():result;
+  }
+  function parsedAnswer(value,type) {
+    return type==='integer-set'||type==='integer-vector'?collectionAnswer(value,type):numberAnswer(value,type);
+  }
   function grade(q,input) {
     if(!q.written)return typeof input==='string'&&input===q.answer;
-    const a=numberAnswer(input,q.written.type),b=numberAnswer(q.answer,q.written.type);
-    return Boolean(a&&b&&a[0]*b[1]===a[1]*b[0]);
+    const type=q.written.type,a=parsedAnswer(input,type),b=parsedAnswer(q.answer,type);
+    if(!a||!b)return false;
+    if(type==='integer-set'||type==='integer-vector')return a.length===b.length&&a.every((x,i)=>x===b[i]);
+    return a[0]*b[1]===a[1]*b[0];
   }
   function store(topic, questions) {
     if (!validId(topic) || banks.has(topic) || questions.length < 3 ||
         new Set(questions.map(q => q.prompt)).size !== questions.length ||
         new Set(questions.map(q => q.id)).size !== questions.length ||
         questions.some(q => ids.has(q.id))) throw Error('Invalid question bank: ' + topic);
-    for (const q of questions) { ids.add(q.id); Object.freeze(q.choices); Object.freeze(q) }
+    for (const q of questions) {
+      ids.add(q.id);
+      if(!firstIdByPrompt.has(q.prompt))firstIdByPrompt.set(q.prompt,q.id);
+      exposureById.set(q.id,firstIdByPrompt.get(q.prompt));
+      Object.freeze(q.choices);Object.freeze(q);
+    }
     banks.set(topic, Object.freeze(questions));
   }
   // Legacy IDs are positional; do not reorder existing rows.
@@ -49,7 +77,7 @@ MA.challenge = (() => {
       if (!q || !validId(q.id) || !q.id.startsWith(topic + '.') ||
           !Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 3 ||
           !['ko','en'].includes(q.language) || !text(q.prompt) || !text(q.why) ||
-          (q.written ? (q.choices!==undefined || q.answerIndex!==undefined || !numberAnswer(q.written.expected,q.written.type)) :
+          (q.written ? (q.choices!==undefined || q.answerIndex!==undefined || !parsedAnswer(q.written.expected,q.written.type)) :
           (!Array.isArray(q.choices) || q.choices.length<3 || q.choices.length>5 ||
           !q.choices.every(text) || new Set(q.choices).size!==q.choices.length ||
           !Number.isInteger(q.answerIndex) || q.answerIndex<0 || q.answerIndex>=q.choices.length)))
@@ -110,8 +138,8 @@ MA.challenge = (() => {
   function draw(id,n,random=Math.random,history=[]) {
     const m=chapters.get(id+'/'+n);
     if(!m) return [];
-    const rank=new Map(history.slice(-4000).map((q,i)=>[q,i]));
-    const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(a.id)??-1)-(rank.get(b.id)??-1));
+    const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
+    const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
     const count=m.groups.length>=3?3:random()<0.5?2:3;
     const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
     const selected=new Set(chosen.map(q=>q.id));
@@ -128,8 +156,8 @@ MA.challenge = (() => {
       if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
     } catch {}
     const round=draw(id,n,Math.random,history);
-    const seen=new Set(round.map(q=>q.id));
-    fallbackHistory=[...history.filter(x=>!seen.has(x)),...seen].slice(-4000);
+    const seen=new Set(round.map(q=>exposureById.get(q.id)??q.id));
+    fallbackHistory=[...new Set(history.map(x=>exposureById.get(x)??x).reverse())].reverse().filter(x=>!seen.has(x)).concat([...seen]).slice(-4000);
     try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
     return round;
   }

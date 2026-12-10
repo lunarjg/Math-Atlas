@@ -103,8 +103,8 @@ MA.ui = (() => {
     const groups = questions.map((q, i) => h('fieldset', { class: 'quiz-question' },
       h('legend', null, (i + 1) + '. ' + q.prompt),
       q.written ? h('label', {class:'quiz-written'},
-        h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
-        h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:q.written.type==='integer'?'−3':'−3/4'})) :
+        h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
+        h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), choice))));
     const body = h('div', { class: 'quiz' },
       h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);

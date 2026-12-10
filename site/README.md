@@ -152,3 +152,5 @@ Run `node site/tests/settings.test.cjs` with the same Playwright and Chromium co
 to check preference changes, reloads and XP on desktop and mobile viewports.
 
 Written answers: curated structured records may specify `written: {type: 'integer' | 'rational', expected: '...'}` instead of choices. Integers accept signed digits; rationals accept signed integers, fractions or finite decimals and are compared exactly with bounded BigInt arithmetic. No eval, approximate symbolic or proof grading. Legacy choice-only banks are preserved. 
+
+Additional written types: `integer-set` accepts brace-delimited integers, `{}` or `∅`; ordering and duplicates are ignored. `integer-vector` accepts parentheses or square brackets and preserves coordinate order and length. All parsed components are exact bounded integers. History also aliases identical prompt text across legacy bank IDs; semantically similar paraphrases are not automatically detected.

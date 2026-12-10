@@ -12,7 +12,11 @@
     ['hom',3,'ℤ-가군 준동형 ℤ/12ℤ→ℤ/18ℤ의 개수를 입력하라.',['integer','6'],'1의 상은 12배가 0인 원소이며 그 수는 gcd(12,18)=6이다.'],
     ['ann',2,'ℤ-가군 ℤ/15ℤ의 annihilator ideal의 양의 생성원을 입력하라.',['integer','15'],'모든 원소를 소멸시키는 정수는 15의 배수이다.'],
     ['torsion',3,'정역 R 위 자유가군의 부분가군에 대해 항상 참인 것은?',['torsion-free이다','반드시 자유가군이다','반드시 유한 생성이다'],'torsion-free 성질은 유전되지만 일반 정역에서는 자유성이 유전되지 않는다.'],
-    ['sum',2,'R-가군 M의 두 부분가군 A,B에 대해 M=A⊕B일 필요충분조건은?',['M=A+B이고 A∩B=0','M=A∪B','A∩B=M'],'모든 원소의 유일한 합 표현과 동치이다.']
+    ['sum',2,'R-가군 M의 두 부분가군 A,B에 대해 M=A⊕B일 필요충분조건은?',['M=A+B이고 A∩B=0','M=A∪B','A∩B=M'],'모든 원소의 유일한 합 표현과 동치이다.'],
+    ["directrank",2,"ℤ-가군 ℤ³/⟨(1,0,0)⟩의 자유 랭크는?",["integer","2"],"첫 성분만 몫으로 사라진다."],
+    ["ann-direct",3,"ℤ/4ℤ⊕ℤ/6ℤ의 annihilator ideal의 양의 생성원은?",["integer","12"],"두 annihilator의 교집합 (4)∩(6)=(12)이다."],
+    ["simple",2,"다음 중 단순 ℤ-가군인 것은?",["ℤ/7ℤ","ℤ/9ℤ","ℤ"],"단순 ℤ-가군은 소수 위수의 순환군이다."],
+    ["span",2,"R-가군에서 두 부분가군 A,B를 포함하는 최소 부분가군은?",["A+B","A∩B","A∪B 항상"],"a+b 꼴의 집합이 두 부분가군을 포함하는 최소 부분가군이다."]
   ]);
   topic('module.pid',[
     ['structure',1,'PID 위 유한 생성 torsion-free 가군은?',['자유가군이다','항상 유한 집합이다','항상 순환가군이다'],'유한 생성 가군 구조정리를 적용한다.'],
@@ -22,7 +26,11 @@
     ['exponent',3,'C₂⊕C₆의 exponent(원소 위수들의 최소공배수)는?',['integer','6'],'성분의 위수들의 최소공배수는 6이다.'],
     ['cokernel',2,'ℤ²→ℤ², (x,y)↦(2x,0)의 여핵은?',['ℤ/2ℤ⊕ℤ','ℤ/2ℤ','ℤ²'],'첫 성분을 2ℤ로 나누고 둘째 성분은 그대로 남는다.'],
     ['submodule',2,'PID 위 유한 랭크 자유가군의 부분가군은?',['자유이고 랭크가 원래 가군 이하이다','항상 원래 가군과 같은 랭크이다','항상 direct summand이다'],'PID의 부분가군 정리이다. 2ℤ⊂ℤ는 직합인자가 아니다.'],
-    ['jordan',3,'체 F 위 F[x]/((x−λ)³)에서 x 곱셈에 대응하는 Jordan block의 크기는?',['integer','3'],'1,x−λ,(x−λ)²는 길이 3의 nilpotent 사슬이다.']
+    ['jordan',3,'체 F 위 F[x]/((x−λ)³)에서 x 곱셈에 대응하는 Jordan block의 크기는?',['integer','3'],'1,x−λ,(x−λ)²는 길이 3의 nilpotent 사슬이다.'],
+    ["smithvec",3,"정수행렬 diag(6,10,15)의 Smith 표준형의 양의 대각원소를 순서대로 입력하라.",["integer-vector","(1,30,30)"],"1차 minor의 gcd는 1, 2차 minor의 gcd는 gcd(60,90,150)=30, 행렬식은 900이다."],
+    ["ranktorsion",2,"ℤ²/⟨(4,6)⟩의 자유 랭크와 torsion 부분의 위수를 순서대로 입력하라.",["integer-vector","(1,2)"],"열벡터의 Smith 불변인자는 gcd(4,6)=2이므로 몫은 ℤ⊕ℤ/2ℤ이다."],
+    ["smithminor",3,"정수행렬 [[2,4],[6,10]]의 Smith 표준형 양의 대각원소를 순서대로 입력하라.",["integer-vector","(2,2)"],"모든 원소의 gcd는 2, 행렬식의 절댓값은 4이다."],
+    ["freequot",2,"유한 생성 PID-가군 M에서 torsion 부분 T를 나눈 M/T는?",["자유가군이다","항상 영가군이다","항상 유한 집합이다"],"구조정리에 따라 torsion이 없는 유한 생성 부분만 남는다."]
   ]);
   topic('ha.exact',[
     ['definition',1,'사상열 A→B→C가 B에서 exact라는 뜻은?',['앞 사상의 상과 뒤 사상의 핵이 같다','두 사상이 모두 단사이다','두 사상이 모두 전사이다'],'정확성은 im f=ker g이다.'],
@@ -32,7 +40,11 @@
     ['chain',2,'사슬사상 f:C→D가 호몰로지에 사상을 유도하는 이유는?',['사이클을 사이클로, 경계를 경계로 보낸다','모든 사슬을 경계로 보낸다','모든 사슬복합체가 acyclic이다'],'∂f=f∂를 적용한다.'],
     ['quasi',3,'quasi-isomorphism의 정의는?',['모든 차수 호몰로지에서 동형을 유도하는 사슬사상','각 차수에서 반드시 동형인 사슬사상','모든 차수에서 영사상인 사슬사상'],'사슬 수준 동형보다 약한 조건이다.'],
     ['les',2,'사슬복합체 short exact sequence 0→A→B→C→0에서 연결 준동형의 방향은?',['Hₙ(C)→Hₙ₋₁(A)','Hₙ(A)→Hₙ₊₁(C)','Hₙ(B)→Hₙ₋₁(B)'],'C의 사이클을 B로 올리고 경계를 취한 뒤 A의 사이클을 얻는다.'],
-    ['homotopy',3,'chain homotopic인 두 사슬사상은 호몰로지에서?',['동일한 사상을 유도한다','항상 사슬 수준에서 같다','항상 영사상을 유도한다'],'차이가 ∂h+h∂이면 사이클에서 그 차이는 경계이다.']
+    ['homotopy',3,'chain homotopic인 두 사슬사상은 호몰로지에서?',['동일한 사상을 유도한다','항상 사슬 수준에서 같다','항상 영사상을 유도한다'],'차이가 ∂h+h∂이면 사이클에서 그 차이는 경계이다.'],
+    ["rank",2,"체 위 사슬복합체 C₃→C₂→C₁에서 dim C₂=9, 두 미분의 랭크가 각각 2,4이면 dim H₂는?",["integer","3"],"dim ker ∂₂=9−4=5, 경계 공간의 차원은 2이다."],
+    ["contract",3,"사슬복합체 C의 항등사상이 영사상과 chain homotopic이면?",["모든 호몰로지가 0이다","모든 사슬군이 0이다","모든 미분이 0이다"],"호몰로지에서 항등사상과 영사상이 같아야 한다."],
+    ["composition",1,"정확한 사상열 A→B→C에서 두 사상의 합성은?",["영사상이다","항상 항등사상이다","항상 전사이다"],"앞 사상의 상이 뒤 사상의 핵에 포함된다."],
+    ["directsum",2,"두 사슬복합체 C,D의 직합의 호몰로지는?",["Hₙ(C)⊕Hₙ(D)","Hₙ(C)⊗Hₙ(D)","항상 0"],"핵과 상이 각각 성분별 직합이다."]
   ]);
   topic('ha.derived',[
     ['projective',1,'R-가군 P의 projectivity를 나타내는 조건은?',['모든 전사 M→N에 대해 P→N이 M으로 lift된다','모든 단사 P→N이 전사이다','P가 반드시 단순가군이다'],'projective 가군의 올리기 성질이다.'],
@@ -42,7 +54,11 @@
     ['tor',2,'가환 단위원 환 R 위 flat 가군 F와 n≥1에 대해 Torₙᵣ(F,M)은?',['0','항상 R','항상 F'],'flatness 때문에 양의 차수 Tor가 소멸한다.'],
     ['torz',3,'Tor₁^ℤ(ℤ/6ℤ,ℤ/9ℤ)의 원소 수를 입력하라.',['integer','3'],'6배 사상의 핵을 구하면 ℤ/3ℤ이다.'],
     ['extz',3,'Ext¹_ℤ(ℤ/8ℤ,ℤ/12ℤ)의 원소 수를 입력하라.',['integer','4'],'8배 사상의 여핵 크기는 gcd(8,12)=4이다.'],
-    ['derived0',2,'right exact additive functor F의 왼쪽 유도함자가 projective resolution으로 정의될 때 L₀F는?',['F와 자연동형이다','항상 영함자이다','항상 항등함자이다'],'right exactness 때문에 0차 호몰로지가 F의 값과 일치한다.']
+    ['derived0',2,'right exact additive functor F의 왼쪽 유도함자가 projective resolution으로 정의될 때 L₀F는?',['F와 자연동형이다','항상 영함자이다','항상 항등함자이다'],'right exactness 때문에 0차 호몰로지가 F의 값과 일치한다.'],
+    ["homz",2,"Hom_ℤ(ℤ/5ℤ,ℤ)의 원소 수는?",["integer","1"],"ℤ에는 비영 5-torsion 원소가 없으므로 영사상만 있다."],
+    ["tensorz",3,"(ℤ/12ℤ)⊗_ℤ(ℤ/18ℤ)의 원소 수는?",["integer","6"],"두 순환 torsion 가군의 텐서곱은 위수 gcd(12,18)의 순환군이다."],
+    ["flatnotfree",3,"ℤ-가군 ℚ에 대해 옳은 것은?",["flat이지만 projective가 아니다","projective이지만 flat이 아니다","torsion 가군이다"],"ℚ는 국소화라 flat이다. ℤ 위 projective 가군은 자유인데 ℚ는 비영 divisible 가군이라 자유가 아니다."],
+    ["splitproj",2,"short exact sequence 0→A→B→P→0에서 P가 projective이면?",["분할된다","항상 A=0이다","B가 반드시 projective이다"],"P의 항등사상이 B로 lift되므로 section이 존재한다."]
   ]);
   topic('cx.holomorphic',[
     ['cr',1,'u,v가 영역에서 C¹이고 f=u+iv일 때 holomorphic일 필요충분조건은?',['uₓ=vᵧ, uᵧ=−vₓ','uₓ=−vᵧ, uᵧ=vₓ','uₓ=vₓ, uᵧ=vᵧ'],'Cauchy–Riemann 방정식과 연속인 일차 편미분 조건이다.'],
@@ -52,7 +68,11 @@
     ['real',2,'연결 영역에서 실수값만 갖는 holomorphic 함수는?',['상수이다','항상 일차함수이다','항상 0이다'],'CR 방정식으로 모든 일차 편미분이 0이다.'],
     ['zero',3,'f(z)=(eᶻ−1−z)/z²를 z=0에서 연속 확장한 값은?',['rational','1/2'],'Taylor 전개의 첫 남는 항은 z²/2이다.'],
     ['derivative',2,'f(z)=z⁵+3z²의 f′(1)을 입력하라.',['integer','11'],'f′(z)=5z⁴+6z이다.'],
-    ['constant',3,'연결 영역의 holomorphic f가 |f|=1을 만족하면?',['상수이다','반드시 f=1이다','반드시 f=z이다'],'open mapping theorem을 적용한다.']
+    ['constant',3,'연결 영역의 holomorphic f가 |f|=1을 만족하면?',['상수이다','반드시 f=1이다','반드시 f=z이다'],'open mapping theorem을 적용한다.'],
+    ["cr-failure",3,"f(z)=|z|²는 어디에서 복소미분 가능한가?",["원점에서만","모든 점에서","어느 점에서도 아니다"],"원점에서 차분몫 |h|²/h→0이고 다른 점에서는 CR 조건이 실패한다."],
+    ["expderiv",2,"f(z)=e^(2z)의 f⁽³⁾(0)을 입력하라.",["integer","8"],"n차 도함수는 2ⁿe^(2z)이다."],
+    ["zeros",2,"연결 영역에서 항등적으로 0이 아닌 holomorphic 함수의 영점은?",["영역 안에서 고립되어 있다","항상 한 개이다","항상 유한 개이다"],"항등정리에 의해 내부 집적점이 있을 수 없다."],
+    ["modulus",3,"연결 영역의 holomorphic 함수 f,g에서 |f|=|g|이고 g가 항등적으로 0이 아니면?",["f=cg인 상수 |c|=1이 존재한다","항상 f=g이다","항상 f=−g이다"],"g≠0인 작은 열린집합에서 f/g는 절댓값 1의 holomorphic 함수이므로 상수이고 항등정리로 전역 확장된다."]
   ]);
   topic('cx.cauchy',[
     ['theorem',1,'단일연결 영역에서 holomorphic 함수의 닫힌 조각별 C¹ 경로 적분은?',['0','항상 2πi','경로 길이와 같다'],'Cauchy 정리이다.'],
@@ -62,7 +82,11 @@
     ['liouville',2,'ℂ 전체에서 holomorphic이고 유계인 함수는?',['상수이다','항상 영함수이다','항상 일차함수이다'],'Liouville 정리이다.'],
     ['morera',3,'영역 D의 연속함수 f가 D에 포함된 모든 채워진 삼각형의 경계에서 적분값 0이면?',['holomorphic이다','반드시 실수값이다','반드시 상수이다'],'Morera 정리이다.'],
     ['winding',2,'양의 방향 원 |z|=3에서 ∮ 1/(z−5) dz를 2πi로 나눈 값은?',['integer','0'],'특이점 5는 원판 밖에 있다.'],
-    ['annulus',3,'f(z)=1/z는 ℂ∖{0}에서 전역 원시함수를 갖는가?',['갖지 않는다','log|z|가 원시함수이다','주로그가 전역 원시함수이다'],'단위원 적분이 2πi≠0이다.']
+    ['annulus',3,'f(z)=1/z는 ℂ∖{0}에서 전역 원시함수를 갖는가?',['갖지 않는다','log|z|가 원시함수이다','주로그가 전역 원시함수이다'],'단위원 적분이 2πi≠0이다.'],
+    ["poly",2,"양의 방향 원 |z|=2에서 ∮ (z²+3)/(z−1) dz를 2πi로 나눈 값은?",["integer","4"],"Cauchy 적분 공식에서 분자의 z=1 값은 4이다."],
+    ["growth",3,"entire f가 모든 z에서 |f(z)|≤C(1+|z|²)를 만족하면?",["차수 2 이하의 다항식이다","항상 차수 2이다","반드시 상수이다"],"Cauchy estimate로 원점에서 3차 이상의 도함수가 모두 0이다."],
+    ["primitive",2,"영역 D에서 holomorphic 함수가 전역 원시함수를 가질 필요충분조건은?",["모든 닫힌 조각별 C¹ 경로 적분이 0이다","모든 점에서 실수값이다","모든 닫힌 원 내부에서만 적분이 0이다"],"경로 독립성으로 한 기준점에서 적분하여 원시함수를 구성한다."],
+    ["sin",3,"양의 방향 원 |z|=1에서 ∮ sin(z)/z⁴ dz를 2πi로 나눈 값은?",["rational","-1/6"],"sin z의 z³ 계수는 −1/3!이다."]
   ]);
   topic('cx.singularity',[
     ['remove',1,'고립특이점 a 근방의 punctured disk에서 holomorphic이고 유계인 함수의 특이점은?',['제거가능','반드시 극','반드시 본질적'],'Riemann 제거가능 특이점 정리이다.'],
@@ -73,7 +97,11 @@
     ['sum',3,'양의 방향 원 |z|=2에서 ∮ 1/(z²−1) dz를 2πi로 나눈 값은?',['integer','0'],'두 극의 residue는 1/2와 −1/2이다.'],
     ['rouche',3,'|z|<2에서 z⁵+z+1의 영점 개수(중복도 포함)는?',['integer','5'],'경계에서 32>3이므로 Rouché 정리를 적용한다.'],
     ['argument',3,'닫힌 단순 양의 방향 경로와 그 내부 근방에서 meromorphic인 f의 내부 영점 총 중복도가 7, 극 총 차수가 2이고 경계에 영점·극이 없을 때 ∮f′/f dz를 2πi로 나눈 값은?',['integer','5'],'argument principle에 의해 7−2=5이다.'],
-    ['series',2,'원점 중심 멱급수 Σ zⁿ/3ⁿ (n≥0)의 수렴반경은?',['integer','3'],'공비 z/3인 기하급수이다.']
+    ['series',2,'원점 중심 멱급수 Σ zⁿ/3ⁿ (n≥0)의 수렴반경은?',['integer','3'],'공비 z/3인 기하급수이다.'],
+    ["res2",2,"f(z)=1/(z−2)³의 z=2 residue는?",["integer","0"],"Laurent 전개에는 (z−2)⁻³ 항만 있다."],
+    ["poleorder",3,"f(z)=(eᶻ−1)²/z⁷의 z=0 극 차수는?",["integer","5"],"분자는 원점에서 2차 영점을 가지므로 7−2=5이다."],
+    ["rescomplex",2,"f(z)=(3+2i)/(z−i)의 z=i residue의 실수부와 허수부를 순서대로 입력하라.",["integer-vector","(3,2)"],"단순극 계수는 3+2i이다."],
+    ["annulus",3,"1/(1−z)의 |z|>1에서의 Laurent 전개는?",["−Σₙ≥₁ z⁻ⁿ","Σₙ≥₀ zⁿ","Σₙ≥₁ z⁻ⁿ"],"−z⁻¹/(1−z⁻¹)에 기하급수 전개를 적용한다."]
   ]);
   topic('cx.mapping',[
     ['maximum',1,'연결 영역 내부에서 |f|가 국소 최대값을 갖는 holomorphic 함수 f는?',['상수이다','항상 영함수이다','항상 다항식이다'],'maximum modulus principle이다.'],
@@ -83,7 +111,35 @@
     ['riemann',2,'ℂ의 공집합이 아닌 단일연결 진영역은 무엇과 conformally equivalent인가?',['단위원판','ℂ 전체','punctured disk'],'Riemann mapping theorem이다.'],
     ['inverse',2,'holomorphic f의 점 a에서 f′(a)≠0이면?',['a의 충분히 작은 근방에서 holomorphic 역함수가 존재한다','전체 영역에서 반드시 단사이다','f는 반드시 선형이다'],'복소 역함수 정리이다.'],
     ['harmonic',3,'실수값 harmonic 함수 u가 단일연결 평면 영역에서 주어지면?',['harmonic conjugate가 존재하고 상수 차이까지 유일하다','항상 유계이다','항상 holomorphic이다'],'CR 방정식으로 얻는 닫힌 1-form은 exact이다.'],
-    ['mean',2,'닫힌 단위원판 근방에서 harmonic인 u에 대해 u(eⁱᶿ)=3+2cos θ라면 u(0)은?',['integer','3'],'평균값 성질로 cos θ의 평균은 0이다.']
+    ['mean',2,'닫힌 단위원판 근방에서 harmonic인 u에 대해 u(eⁱᶿ)=3+2cos θ라면 u(0)은?',['integer','3'],'평균값 성질로 cos θ의 평균은 0이다.'],
+    ["disk-fixed",2,"단위원판 자기동형 f가 f(0)=0이면 어떤 꼴인가?",["f(z)=cz, |c|=1","f(z)=zⁿ, n≥2","f(z)=c, |c|<1"],"f와 f⁻¹에 Schwarz lemma를 적용하면 등호가 성립한다."],
+    ["halfplane",2,"상반평면을 단위원판으로 보내는 Möbius 변환은?",["(z−i)/(z+i)","(z+i)/(z−i)","z²"],"Im z>0이면 |z−i|<|z+i|이며 역변환이 존재한다."],
+    ["harmonic-conj",3,"u(x,y)=x²−y²의 조화켤레 v 중 v(0,0)=0인 것은?",["v(x,y)=2xy","v(x,y)=−2xy","v(x,y)=x²+y²"],"z²=(x²−y²)+2ixy이다."],
+    ["open-map",2,"연결 영역의 비상수 holomorphic 함수의 상은?",["열린집합이다","항상 닫힌집합이다","항상 ℂ 전체이다"],"open mapping theorem이다."]
+  ]);
+  topic("at.cohomology",[
+    ["direction",1,"연속함수 f:X→Y가 정수계수 코호몰로지에 유도하는 사상의 방향은?",["Hⁿ(Y)→Hⁿ(X)","Hⁿ(X)→Hⁿ(Y)","Hₙ(Y)→Hₙ(X)"],"코호몰로지는 반변함자이다."],
+    ["sphere",2,"S⁴의 비영 정수계수 코호몰로지 차수들의 집합을 입력하라.",["integer-set","{0,4}"],"S⁴의 0차와 4차 호몰로지만 ℤ이고 torsion이 없어 UCT를 적용한다."],
+    ["torus",2,"T²의 0,1,2차 정수계수 코호몰로지의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,2,1)"],"T²의 cellular differential이 모두 0이다."],
+    ["uct",3,"ℝP²의 H²(ℝP²;ℤ)는?",["ℤ/2ℤ","0","ℤ"],"UCT에서 Hom(H₂,ℤ)=0, Ext¹(H₁,ℤ)=ℤ/2ℤ이다."],
+    ["cup",2,"코호몰로지에서 차수 p,q인 클래스의 cup product의 차수는?",["p+q","pq","p−q"],"cup product는 차수를 더하는 곱이다."],
+    ["graded",3,"정수계수 코호몰로지에서 차수 p,q의 클래스 a,b에 대한 graded commutativity는?",["a∪b=(−1)^(pq)b∪a","a∪b=b∪a 항상","a∪b=(−1)^(p+q)b∪a"],"cup product는 graded commutative이다."],
+    ["odd",3,"홀수 차수 정수계수 코호몰로지 클래스 a의 제곱에 대해 항상 참인 것은?",["2(a∪a)=0","a∪a=0 항상","a∪a는 무한 위수이다 항상"],"graded commutativity로 a∪a=−a∪a이다. 2-torsion이 있으면 제곱이 비영일 수 있다."],
+    ["rp",2,"ℝP⁴의 F₂ 계수 코호몰로지가 비영인 차수 집합은?",["integer-set","{0,1,2,3,4}"],"H*(ℝP⁴;F₂)≅F₂[x]/(x⁵), deg x=1이다."],
+    ["naturality",2,"연속함수 f:X→Y와 코호몰로지 클래스 a,b∈H*(Y)에 대해?",["f*(a∪b)=f*(a)∪f*(b)","f*는 cup product를 항상 0으로 보낸다","f*(a∪b)=f*(a)+f*(b)"],"cup product의 자연성이다."],
+    ["cp",3,"ℂP³에서 차수 2 생성원 x의 최대 비영 거듭제곱의 지수를 입력하라.",["integer","3"],"H*(ℂP³;ℤ)≅ℤ[x]/(x⁴), deg x=2이다."]
+  ]);
+  topic("at.cellular",[
+    ["cellular",1,"CW 복합체의 cellular chain group Cₙ(X;ℤ)는?",["n-cell들을 기저로 하는 자유 아벨군","항상 ℤ","항상 유한 아벨군"],"Cₙ=Hₙ(Xⁿ,Xⁿ⁻¹;ℤ)이다."],
+    ["euler",2,"유한 CW 복합체의 0,1,2-cell 수가 각각 2,5,3이고 고차 cell은 없다. Euler characteristic은?",["integer","0"],"교대합 2−5+3=0이다."],
+    ["moore",3,"S²에 degree 4 사상으로 3-cell을 붙인 공간의 비영 reduced integral homology는?",["차수 2에서 ℤ/4ℤ","차수 3에서 ℤ/4ℤ","차수 2에서 ℤ"],"cellular differential ∂₃:ℤ→ℤ는 4배 사상이다."],
+    ["wedge",2,"S²∨S³의 비영 정수계수 호몰로지 차수 집합은?",["integer-set","{0,2,3}"],"각 구면의 reduced homology를 직합하고 H₀=ℤ이다."],
+    ["graph",2,"연결된 유한 그래프에서 꼭짓점 8개, 변 13개일 때 H₁의 자유 랭크는?",["integer","6"],"χ=8−13=−5=1−rank H₁이다."],
+    ["rp-boundary",3,"표준 CW 구조 ℝP⁴에서 정수계수 cellular differential ∂₄의 절댓값은?",["integer","2"],"실사영공간의 cellular differential은 짝수 차수에서 2배, 홀수 차수에서 0이다."],
+    ["pair",2,"H₂(D²,S¹;ℤ)는?",["ℤ","0","ℤ/2ℤ"],"pair의 long exact sequence에서 H₂(D²,S¹)≅H₁(S¹)이다."],
+    ["torsion",3,"한 0-cell, 한 1-cell, 그리고 degree 6으로 부착한 한 2-cell을 가진 CW 복합체에서 H₀,H₁,H₂의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,0,0)"],"H₀=ℤ, H₁=ℤ/6ℤ, H₂=0이다."],
+    ["vanish",1,"차원 d인 CW 복합체의 n>d인 정수계수 호몰로지는?",["0","항상 ℤ","항상 무한 순환군"],"해당 차수의 cellular chain group이 0이다."],
+    ["cp",2,"ℂP²의 표준 CW 구조에서 cell이 있는 차수들의 집합은?",["integer-set","{0,2,4}"],"복소사영공간은 각 짝수 차수에 cell 하나씩을 가진다."]
   ]);
   const maps=[
     ['df',10,['module.basic']],['df',12,['module.pid']],['df',17,['ha.exact','ha.derived']],['hunger',4,['module.basic']],['lang',3,['module.basic']],['lang',20,['ha.exact','ha.derived']],['grillet',8,['module.basic']],['grillet',10,['ha.derived']],['grillet',12,['ha.derived']],['aluffi',3,['module.basic','ring.ideal']],['aluffi',9,['ha.exact','ha.derived']],['fraleigh',44,['ha.exact']],
@@ -92,5 +148,6 @@
     ['stein-c',2,['cx.cauchy','cx.holomorphic']],['stein-c',3,['cx.singularity']],['stein-c',8,['cx.mapping']],['cartan-af',2,['cx.holomorphic','cx.cauchy']],['cartan-af',3,['cx.singularity']],['freitag1',1,['cx.holomorphic']],['freitag1',2,['cx.cauchy']],['freitag1',3,['cx.singularity']],['lang-ca',1,['cx.holomorphic']],['lang-ca',3,['cx.cauchy']],['lang-ca',4,['cx.cauchy']],['lang-ca',5,['cx.cauchy']],['lang-ca',6,['cx.singularity']],['lang-ca',7,['cx.mapping']],['lang-ca',10,['cx.mapping']],
     ['brown-churchill',2,['cx.holomorphic']],['brown-churchill',4,['cx.cauchy']],['brown-churchill',6,['cx.singularity']],['brown-churchill',7,['cx.singularity']],['brown-churchill',9,['cx.mapping']],['gamelin',2,['cx.holomorphic']],['gamelin',4,['cx.cauchy']],['gamelin',6,['cx.singularity']],['gamelin',7,['cx.singularity']],['gamelin',11,['cx.mapping']],['marshall',2,['cx.holomorphic']],['marshall',5,['cx.cauchy']],['marshall',9,['cx.singularity']],['narasimhan',1,['cx.holomorphic','cx.cauchy']],['narasimhan',3,['cx.singularity']],['narasimhan',7,['cx.mapping']]
   ];
+  maps.push(["hatcher",3,["at.cohomology"]],["munk-at",5,["at.cohomology"]],["dieck",17,["at.cohomology"]],["massey",12,["at.cohomology"]],["massey",9,["at.cellular"]],["dieck",12,["at.cellular"]],["may",13,["at.cellular"]],["bredon",5,["at.cohomology"]],["rotman",12,["at.cohomology"]],["fraleigh",41,["at.homology"]]);
   for(const [b,n,t] of maps)assignTopics(b,n,t);
 })();
