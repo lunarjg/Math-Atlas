@@ -12,7 +12,7 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology']) require('../questions/' + name + '.js');
+for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced']) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();
@@ -36,7 +36,8 @@ for (const b of cat.books) {
     assert.equal(new Set(round.map(q => q.prompt)).size, round.length);
     for (const q of round) {
       assert.ok(bank.some(source => source.prompt === q.prompt));
-      assert.equal(q.choices.filter(option => option === q.answer).length, 1);
+      if(q.written){assert.equal(q.choices.length,0);assert.ok(MA.challenge.grade(q,q.answer));assert.ok(!MA.challenge.grade(q,'not a number'));}
+      else assert.equal(q.choices.filter(option => option === q.answer).length, 1);
     }
   }
 }
@@ -82,4 +83,10 @@ for(let i=0;i<3;i++){
 const earlier=api.draw('munkres',3,()=>0.1);
 const later=api.draw('armstrong',3,()=>0.1,earlier.map(q=>q.id));
 assert.ok(later.every(q=>!earlier.some(r=>r.id===q.id)));
+const int=api.bank('df',12).find(q=>q.id==='module.pid.smith');
+const frac=api.bank('conway',4).find(q=>q.id==='cx.cauchy.derivative');
+assert.ok(api.grade(int,' +012 '));assert.ok(!api.grade(int,'12.0'));assert.ok(!api.grade(int,'12/1'));
+assert.ok(api.grade(frac,'2/12'));assert.ok(api.grade(frac,'-1/-6'));
+assert.ok(!api.grade(frac,'0.1666667'));assert.ok(!api.grade(frac,'1/0'));assert.ok(!api.grade(frac,'1/6;alert(1)'));
+assert.ok(!api.grade(frac,'1'.repeat(129)));assert.ok(!api.grade(frac,''));
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });

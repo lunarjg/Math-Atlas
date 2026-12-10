@@ -150,3 +150,5 @@ Chapter questions use their authored Korean text. Book and chapter titles follow
 
 Run `node site/tests/settings.test.cjs` with the same Playwright and Chromium configuration
 to check preference changes, reloads and XP on desktop and mobile viewports.
+
+Written answers: curated structured records may specify `written: {type: 'integer' | 'rational', expected: '...'}` instead of choices. Integers accept signed digits; rationals accept signed integers, fractions or finite decimals and are compared exactly with bounded BigInt arithmetic. No eval, approximate symbolic or proof grading. Legacy choice-only banks are preserved. 

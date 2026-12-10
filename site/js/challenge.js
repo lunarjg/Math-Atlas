@@ -4,6 +4,24 @@ MA.challenge = (() => {
   const banks = new Map(), chapters = new Map(), ids = new Set();
   const text = s => typeof s === 'string' && s.trim().length > 0;
   const validId = s => typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*$/.test(s);
+  // Strict, bounded exact arithmetic. No evaluation of user-supplied expressions.
+  function numberAnswer(value,type) {
+    if(typeof value!=='string'||value.length>128)return null;
+    const s=value.trim().replace(/−/g,'-');
+    if(type==='integer')return /^[+-]?\d{1,60}$/.test(s)?[BigInt(s),1n]:null;
+    if(type!=='rational')return null;
+    const f=/^([+-]?\d{1,60})\s*\/\s*([+-]?\d{1,60})$/.exec(s);
+    if(f){const d=BigInt(f[2]);return d===0n?null:[BigInt(f[1]),d]}
+    const m=/^([+-]?)(\d{1,60})(?:\.(\d{1,60}))?$/.exec(s);
+    if(!m)return null;
+    const tail=m[3]||'';
+    return [BigInt((m[1]==='-'?'-':'')+m[2]+tail),10n**BigInt(tail.length)];
+  }
+  function grade(q,input) {
+    if(!q.written)return typeof input==='string'&&input===q.answer;
+    const a=numberAnswer(input,q.written.type),b=numberAnswer(q.answer,q.written.type);
+    return Boolean(a&&b&&a[0]*b[1]===a[1]*b[0]);
+  }
   function store(topic, questions) {
     if (!validId(topic) || banks.has(topic) || questions.length < 3 ||
         new Set(questions.map(q => q.prompt)).size !== questions.length ||
@@ -31,12 +49,14 @@ MA.challenge = (() => {
       if (!q || !validId(q.id) || !q.id.startsWith(topic + '.') ||
           !Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 3 ||
           !['ko','en'].includes(q.language) || !text(q.prompt) || !text(q.why) ||
-          !Array.isArray(q.choices) || q.choices.length < 3 || q.choices.length > 5 ||
-          !q.choices.every(text) || new Set(q.choices).size !== q.choices.length ||
-          !Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.choices.length)
+          (q.written ? (q.choices!==undefined || q.answerIndex!==undefined || !numberAnswer(q.written.expected,q.written.type)) :
+          (!Array.isArray(q.choices) || q.choices.length<3 || q.choices.length>5 ||
+          !q.choices.every(text) || new Set(q.choices).size!==q.choices.length ||
+          !Number.isInteger(q.answerIndex) || q.answerIndex<0 || q.answerIndex>=q.choices.length)))
         throw Error('Invalid question record: ' + topic + '/' + (q?.id ?? '?'));
-      return { id:q.id, topic, difficulty:q.difficulty, language:q.language,
-        prompt:q.prompt, choices:q.choices.slice(), answer:q.choices[q.answerIndex], why:q.why };
+      return {id:q.id,topic,difficulty:q.difficulty,language:q.language,prompt:q.prompt,why:q.why,
+        ...(q.written?{choices:[],answer:q.written.expected,written:Object.freeze({type:q.written.type})}:
+          {choices:q.choices.slice(),answer:q.choices[q.answerIndex]})};
     });
     store(topic, questions);
   }
@@ -113,5 +133,5 @@ MA.challenge = (() => {
     try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
     return round;
   }
-  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer};
+  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade};
 })();
