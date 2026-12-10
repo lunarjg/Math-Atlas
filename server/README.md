@@ -28,6 +28,15 @@ friends by username.
 New accounts have an empty friends list. A user can share or withdraw a summary with accepted
 friends. Chapter history and progress backups are stored in the player's browser.
 
+## Study library
+
+The same process serves the shared study library (`/api/library/…`). Seats live in the account
+database and presence is pushed with Server-Sent Events on `/api/library/events`. A reverse proxy must
+not buffer that route (the server sends `X-Accel-Buffering: no` and a comment every 15 seconds) and
+should allow long-lived responses. The room has 24 seats; set `ATLAS_LIBRARY_SEATS` (1–200) to change
+it. Presence is kept in memory, so run a single instance. Design and API: `docs/LIBRARY.md`.
+Run `node --test server/library.test.mjs` for the seat and presence checks.
+
 ## Public deployment
 
 Run a single instance behind an HTTPS reverse proxy, with a persistent writable directory for

@@ -30,7 +30,7 @@ jobs:
           ATLAS_ACCOUNT_ORIGIN: ${{ vars.ATLAS_ACCOUNT_ORIGIN }}
         run: |
           mkdir _site
-          cp -R site/{index.html,style.css,accounts.css,catalog.js,covers,fonts,js,questions} _site/
+          cp -R site/{index.html,style.css,accounts.css,library.css,catalog.js,covers,fonts,js,questions} _site/
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
           import { createHash } from 'node:crypto';

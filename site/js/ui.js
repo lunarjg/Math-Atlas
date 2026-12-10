@@ -178,6 +178,7 @@ MA.ui = (() => {
             : MA.challenge.bank(id, s.n)
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 도전', 'Challenge: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('도전', 'Challenge'))
               : h('small', { class: 'pending-bank' }, tr('출제 준비 중', 'Questions pending')),
+          h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
           h('span', { class: 'name' }, (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,

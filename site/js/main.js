@@ -336,7 +336,9 @@
     setProgress(MA.friends.remove(A.progress, id));
   }
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
-  Object.assign(A, { openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
+  // Study: open the library at a chapter. Study time never changes progress or XP.
+  const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
+  Object.assign(A, { study, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
 
   // ---- search ----
   function search() {
@@ -457,6 +459,8 @@
     await nextPaint();
     revealMap();
     routeFriendLink();
+    // A study session left open by a refresh or a lost connection continues where it was.
+    if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
   }
 
   function wire() {
@@ -485,7 +489,7 @@
     });
     $('map').addEventListener('pointerleave', ui.hideTip);
     window.addEventListener('keydown', e => {
-      if ($('dialogWrap')) return;
+      if ($('dialogWrap') || MA.library.open()) return;
       if (e.key === 'Escape') {
         if (!$('results').hidden) { $('results').hidden = true; s.focus() }
         else if (!$('tip').hidden) ui.hideTip();
