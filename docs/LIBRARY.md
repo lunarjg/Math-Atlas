@@ -129,3 +129,7 @@ locally. `404` on heartbeat → rejoin; `409` → this window gave up its seat (
 - Tested in Chromium only (desktop and phone emulation, touch via CDP). Not verified on real phones,
   Safari/iOS (`EventSource`, `dvh`), Firefox, or behind a real HTTPS reverse proxy.
 - One server process only; presence streams live in memory.
+
+## Independent review follow-up
+
+ChatGPT reviewed the implementation at ddf8c77 and corrected missing Docker packaging, SSE authorization after logout/session rotation, stale stream callbacks and local study-session ownership in c640444. Four pure timer regression assertions passed in an isolated JS runtime. A dedicated pull-request workflow (`library-validation.yml`) was added to run the Node server tests, Docker build and browser suite. Full post-fix CI has not been confirmed; do not confuse the original author's test results with validation of the updated revision.
