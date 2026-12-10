@@ -26,7 +26,7 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-10 (`site.test.cjs` reload failures fixed on `claude/fix-file-storage-seeding`, PR open; before that: shared study library on `claude/shared-library`; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
@@ -230,6 +230,31 @@ Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR op
 - Sea between continents: 120/150/190/250 art px for continent closeness ≥6/≥3/≥1/0.
 - Continent titles: `c.label` (above or below, whichever covers less land), used in `view.js`.
 
+## site.test.cjs reload failures (fixed 2026-12-10)
+
+On `development` @ `adb76c6`, `site.test.cjs` from `file://` aborted in `navigation.explore` with
+"Coast is visible: numbers" (or `analysis`) after the reload. The same run sometimes failed "progress
+survives a reload" (685 vs 740). Both had one cause, in the test harness rather than the site:
+
+- After the reload, `math-atlas-last-continent-v1` was `null`, so the site correctly fell back to
+  Tutorial Island. The camera code and the world layout were not at fault.
+- `open()` seeded progress with `context.addInitScript`, which read `localStorage` at the start of
+  every document. In Chromium 158 (Playwright, headless), any init script that touches `localStorage`
+  on a `file://` page makes later writes disappear on some reloads, new tabs and second reloads.
+  This is not a timing issue. On a blank page, 3–8 of 15 writes were lost, also with 0.5, 2 and 5 s
+  before the reload. Without the init script, or over `http://`, none were lost.
+- Fix (test only): `open()` now loads the page, writes the fixture from the page, and reloads. The
+  3 s wait before the "progress survives a reload" check is removed because the delay never helped.
+  No assertion was changed.
+
+Verification (Linux container, Chromium 158 headless, Node 24.22.3): `navigation.explore` failed
+2 of 4 desktop runs before the fix. After it, 8 of 8 desktop and 4 of 4 phone runs passed. The full
+suite ran 3 times from `file://`, each 63/63 to the end, with "progress survives a reload" passing
+each time.
+
+Not verified: whether a normal desktop Chrome profile loses `file://` writes this way. A Playwright
+on-disk profile without init scripts lost none (0 of 15).
+
 ## Next
 
 1. Connect the Node service to a persistent public HTTPS host for open registration.
@@ -281,7 +306,8 @@ NODE_PATH=$(npm root -g) node site/tests/library.test.cjs   # 45/45 (file:// + 4
 Regression on this branch: questions, world, site (served over HTTP: 63/63), loading, settings,
 friend-links, accounts (public and invite) all passed. `site.test.cjs` from `file://` failed once on
 "progress survives a reload" (685 vs 740); the same check also fails intermittently on unchanged
-`development` (1 of 3 runs), so it predates this branch and is still open.
+`development` (1 of 3 runs), so it predates this branch. Fixed later: see "site.test.cjs reload
+failures" below.
 
 Not verified: real phones, Safari/iOS, Firefox, a real HTTPS reverse proxy (SSE buffering), and more
 than four simultaneous browsers. Study log is not yet in export/import/reset.
