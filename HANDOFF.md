@@ -246,6 +246,12 @@ Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatori
 - [ ] 확률조합 (Probabilistic Combinatorics)
 - [ ] 극단조합 (Extremal Combinatorics)
 
+### 전직 아이디어
+
+입문자 → 학사 → 석사 → 박사 → 교수 → 테뉴어
+
+단계별 전직 조건은 추후 결정한다.
+
 ## Open questions for the user (app)
 
 - Should a "refresh XP from catalog" action exist for already-linked books?
