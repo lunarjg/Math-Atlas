@@ -2,6 +2,7 @@
 // helper, toasts, the tooltip and the panel contents (book, field, quests, shelf, list, data).
 'use strict';
 MA.ui = (() => {
+  const tr = (ko, en) => MA.lang.t(ko, en);
   // ---- pixel chrome: 12×12 frames (slice 4) and 12×12 icons, drawn at 2× ----
   const FRAME = ['.kkkkkkkkkk.', 'kllllllllllk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kssssssssssk', '.kkkkkkkkkk.'];
   const BTN = ['.kkkkkkkkkk.', 'kllllllllllk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kssssssssssk', 'kssssssssssk', '.kkkkkkkkkk.'];
@@ -9,6 +10,7 @@ MA.ui = (() => {
   // Wax seal: a red button with a rough, darker rim.
   const SEAL = ['..kkkkkkkk..', '.kllllllllk.', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kspppppppssk', '.kssssssssk.', '..kkkkkkkk..'];
   const ICONS = {
+    settings: ['.....kk.....', '..kk.kk.kk..', '.kkkkkkkkkk.', '..kkkppkkk..', '..kkp..pkk..', 'kkkp....pkkk', 'kkkp....pkkk', '..kkp..pkk..', '..kkkppkkk..', '.kkkkkkkkkk.', '..kk.kk.kk..', '.....kk.....'],
     quest: ['.kkkkkkkkk..', 'kpppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', 'kpppppppppk.', '.kkkkkkkkk..'],
     shelf: ['.kkk........', '.krk.kkk....', '.krk.kbk..kk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kwk.kgk', '.krk.kbk.kgk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kbk.kgk', 'kkkkkkkkkkkk', 'ks........sk'],
     list: ['............', 'kk.kkkkkkkk.', 'kk.kkkkkkkk.', '............', 'kk.kkkkkk...', 'kk.kkkkkk...', '............', 'kk.kkkkkkkk.', 'kk.kkkkkkkk.', '............', 'kk.kkkkk....', 'kk.kkkkk....'],
@@ -92,7 +94,7 @@ MA.ui = (() => {
       (box.querySelector('.px-btn.primary') || box.querySelector('button')).focus();
     });
   }
-  const confirmBox = (title, text, ok = '확인') => dialog(title, h('p', null, text), [{ label: '취소', value: false }, { label: ok, value: true, primary: true }]);
+  const confirmBox = (title, text, ok = tr('확인', 'Confirm')) => dialog(title, h('p', null, text), [{ label: tr('취소', 'Cancel'), value: false }, { label: ok, value: true, primary: true }]);
 
   async function chapterChallenge(book, stage) {
     const questions = MA.challenge.draw(book.id, stage.n);
@@ -102,8 +104,8 @@ MA.ui = (() => {
       h('legend', null, (i + 1) + '. ' + q.prompt),
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), choice))));
     const body = h('div', { class: 'quiz' },
-      h('p', null, book.title + ' · ' + questions.length + '문제를 모두 맞히면 ' + stage.xp + ' XP'), groups);
-    const result = dialog(title, body, [{ label: '나가기', value: false }, { label: '채점하기', value: true, primary: true }]);
+      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);
+    const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
     const submit = document.querySelector('#dialogWrap [data-dialog=true]');
     submit.disabled = true;
     body.addEventListener('change', () => { submit.disabled = groups.some(g => !g.querySelector('input:checked')) });
@@ -111,16 +113,28 @@ MA.ui = (() => {
     if (!await result) return false;
     const missed = questions.filter((q, i) => groups[i].querySelector('input:checked')?.value !== q.answer);
     if (!missed.length) return true;
-    const review = h('div', null, h('p', null, (questions.length - missed.length) + ' / ' + questions.length + ' 정답 · 다시 도전할 수 있어요.'),
+    const review = h('div', null, h('p', null, (questions.length - missed.length) + ' / ' + questions.length + tr(' 정답 · 다시 도전할 수 있어요.', ' correct. You can try again.')),
       missed.map(q => h('section', null, h('h3', null, q.prompt), h('strong', null, q.answer), h('p', null, q.why))));
-    const retry = await dialog('오답 풀이', review, [{ label: '책으로', value: false }, { label: '다시 도전', value: true, primary: true }]);
+    const retry = await dialog(tr('오답 풀이', 'Review missed questions'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
     return retry ? chapterChallenge(book, stage) : false;
   }
 
   // ---- shared bits ----
-  const KIND = { prereq: '선수', next: '다음 단계', bridge: '연결' };
-  const STATUS = { cleared: '완주', 'in-progress': '진행 중', unexplored: '미탐험' };
-  const STATE = { open: '처음부터 열린 지역', unlocked: '개방된 지역', locked: '잠긴 지역' };
+  const KIND = {
+    get prereq() { return tr('선수', 'Prerequisite') },
+    get next() { return tr('다음 단계', 'Next step') },
+    get bridge() { return tr('연결', 'Related') }
+  };
+  const STATUS = {
+    get cleared() { return tr('완주', 'Cleared') },
+    get 'in-progress'() { return tr('진행 중', 'In progress') },
+    get unexplored() { return tr('미탐험', 'Unexplored') }
+  };
+  const STATE = {
+    get open() { return tr('처음부터 열린 지역', 'Open from the start') },
+    get unlocked() { return tr('개방된 지역', 'Unlocked') },
+    get locked() { return tr('잠긴 지역', 'Locked') }
+  };
   const author = b => (b.author || '').trim();
   function coverOf(A, id, size = 'list') { const s = A.map.books.get(id); return MA.covers.element(A.cat.byId.get(id), size, s.status === 'unexplored' ? null : s.status) }
   function bookLine(A, id, sub) {
@@ -129,9 +143,9 @@ MA.ui = (() => {
       coverOf(A, id), h('div', null, h('span', null, b.title), h('small', null, [author(b), b.edition, sub].filter(Boolean).join(' · '))));
   }
   function requirement(A, req) {
-    return req.groups.map((g, gi) => h('div', { class: 'req-group' }, gi ? h('small', null, '그리고') : null,
+    return req.groups.map((g, gi) => h('div', { class: 'req-group' }, gi ? h('small', null, tr('그리고', 'and')) : null,
       g.map((x, i) => h('div', { class: 'req' + (x.met ? ' met' : '') },
-        i ? h('small', null, '또는') : null,
+        i ? h('small', null, tr('또는', 'or')) : null,
         h('div', { class: 'row' }, x.atom.kind === 'book' && A.map.books.has(x.atom.book) ? h('button', { class: 'cover-btn', type: 'button', 'aria-label': x.label, onclick: () => A.openBook(x.atom.book, { push: true, fly: true }) }, coverOf(A, x.atom.book)) : null,
           h('span', null, (x.met ? '✓ ' : '') + x.text)),
         bar(x.have, x.need, x.label)))));
@@ -143,68 +157,74 @@ MA.ui = (() => {
     const b = A.map.books.get(id), cat = A.cat.byId.get(id), got = A.progress.cleared[id] || {}, field = b.primary, game = A.map.game;
     const locked = field && game.state(field) === 'locked';
     const ins = A.map.roads.filter(r => r.to === id), outs = A.map.roads.filter(r => r.from === id);
-    const roadLine = (r, other) => bookLine(A, other, KIND[r.kind] + (r.ahead ? ' · 앞길' : '') + (r.why ? ' — ' + r.why : ''));
+    const roadLine = (r, other) => bookLine(A, other, KIND[r.kind] + (r.ahead ? tr(' · 앞길', ' · Up next') : '') + (r.why ? ' — ' + r.why : ''));
     return [
       heading(b.title),
       h('div', { class: 'book-head' }, coverOf(A, id, 'big'),
         h('div', null,
           h('p', null, [author(b), b.edition].filter(Boolean).join(' · ')),
-          h('div', { class: 'chips' }, b.categories.map(k => h('button', { class: 'chip', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) }, A.cat.catByKey.get(k)?.ko || k))),
-          h('p', null, h('strong', null, STATUS[b.status]), b.scored ? ' · ' + b.done + '/' + b.chapters + '장 · ' + b.earnedXP + '/' + b.totalXP + ' XP' : ' · 장 정보 없음'),
-          cat.scope ? h('small', null, '범위: ' + cat.scope) : null)),
-      locked ? h('p', { class: 'notice' }, '잠긴 지역의 책입니다. 권장 선행: ' + game.fields.get(field).requirement.text) : null,
+          h('div', { class: 'chips' }, b.categories.map(k => h('button', { class: 'chip', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) }, fieldName(A, k)))),
+          h('p', null, h('strong', null, STATUS[b.status]), b.scored ? ' · ' + b.done + '/' + b.chapters + tr('장 · ', ' chapters · ') + b.earnedXP + '/' + b.totalXP + ' XP' : tr(' · 장 정보 없음', ' · No chapters listed')),
+          cat.scope ? h('small', null, tr('범위: ', 'Scope: ') + cat.scope) : null)),
+      locked ? h('p', { class: 'notice' }, tr('잠긴 지역의 책입니다. 권장 선행: ', 'This book is in a locked region. Recommended prerequisite: ') + game.fields.get(field).requirement.text) : null,
       h('div', { class: 'row' },
-        b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, '시작하기') : null,
-        b.next && MA.challenge.bank(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, '다음 장 도전 +' + b.next.xp + ' XP') : null,
-        h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToBook(id) }, '지도에서 보기')),
-      b.scored ? [h('h3', null, '단계 · Stages'),
+        b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
+        b.next && MA.challenge.bank(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, tr('다음 장 도전 +', 'Next chapter challenge +') + b.next.xp + ' XP') : null,
+        h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToBook(id) }, tr('지도에서 보기', 'Show on map'))),
+      b.scored ? [h('h3', null, tr('단계 · Stages', 'Stages')),
         cat.stages.map(s => h('div', { class: 'stage' + (s.n in got ? ' done' : '') },
           s.n in got
-            ? h('button', { type: 'button', class: 'chip', 'aria-label': s.title + ' 완료 취소', onclick: () => A.toggleStage(id, s.n, false) }, '완료 ✓')
+            ? h('button', { type: 'button', class: 'chip', 'aria-label': tr(s.title + ' 완료 취소', 'Undo completion of ' + s.title), onclick: () => A.toggleStage(id, s.n, false) }, tr('완료 ✓', 'Cleared ✓'))
             : MA.challenge.bank(id, s.n)
-              ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': s.title + ' 도전', onclick: () => A.toggleStage(id, s.n, true) }, '도전')
-              : h('small', { class: 'pending-bank' }, '출제 준비 중'),
+              ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 도전', 'Challenge: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('도전', 'Challenge'))
+              : h('small', { class: 'pending-bank' }, tr('출제 준비 중', 'Questions pending')),
           h('span', { class: 'name' }, (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
-      ins.length ? [h('h3', null, '들어오는 길 · Roads in'), ins.map(r => roadLine(r, r.from))] : null,
-      outs.length ? [h('h3', null, '나가는 길 · Roads out'), outs.map(r => roadLine(r, r.to))] : null,
-      (() => { const on = MA.friends.onBook(A.progress, id); return on.length ? [h('h3', null, '동료 · Friends'), on.map(({ f, status, r }) => h('button', { class: 'line', type: 'button', onclick: () => A.openPanel(() => compare(A, f.id), true) },
-        avatar(f.avatar, 2), h('div', null, h('span', null, f.nick), h('small', null, status === 'cleared' ? '완주' : '읽는 중 · ' + r[1] + '/' + r[2] + '장'))))] : null })(),
+      ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
+      outs.length ? [h('h3', null, tr('나가는 길 · Roads out', 'Roads out')), outs.map(r => roadLine(r, r.to))] : null,
+      (() => { const on = MA.friends.onBook(A.progress, id); return on.length ? [h('h3', null, tr('동료 · Friends', 'Friends')), on.map(({ f, status, r }) => h('button', { class: 'line', type: 'button', onclick: () => A.openPanel(() => compare(A, f.id), true) },
+        avatar(f.avatar, 2), h('div', null, h('span', null, f.nick), h('small', null, status === 'cleared' ? STATUS.cleared : tr(`읽는 중 · ${r[1]}/${r[2]}장`, `Reading · ${r[1]}/${r[2]} chapters`)))))] : null })(),
     ];
   }
   function field(A, key) {
     const r = A.map.region(key), f = A.map.game.fields.get(key), era = r.era;
+    const eraText = era && MA.fieldText.eras[era.key];
     const others = r.members.filter(id => !r.settled.includes(id));
     return [
-      heading(r.ko, r.en),
-      era ? h('div', { class: 'era' }, h('strong', null, era.ko + ' · ' + era.en), h('small', null, era.years), era.style ? h('small', null, era.style) : null) : null,
-      r.origin ? h('p', null, r.origin) : null,
+      heading(MA.lang.field(r), tr(r.en, null)),
+      era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
+      r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
       h('p', null, h('strong', { class: f.state === 'locked' ? 'ahead' : '' }, (f.state === 'locked' ? '🔒 ' : '') + STATE[f.state]), f.why ? ' — ' + f.why : ''),
-      f.requirement.groups.length ? [h('h3', null, '도전 조건 · Requirement'), requirement(A, f.requirement)] : null,
-      h('h3', null, '진행 · Progress'),
-      h('p', null, '정착 ' + r.settled.length + '권 · 완주 ' + r.cleared + ' · 진행 ' + r.inProgress + ' · ' + r.xp + ' XP'),
-      h('div', { class: 'req' }, bar(Math.round(r.progress * 1000), 1000, '장 진행률')),
-      (() => { const fr = fieldRanks(A, key); if (!fr) return null; return [h('h3', null, '등급 · Rank'), h('p', null, '현재 ' + fr.label + ' (' + fr.got + '/' + fr.total + ')'),
-        fr.next ? h('div', null, h('small', null, '다음 등급: ' + fr.next.name), requirement(A, fr.next.requirement)) : null,
-        fr.special ? h('p', null, "특별 칭호 '" + fr.special.title + "'" + (fr.special.done ? ' — 획득' : ' — ' + fr.special.requirement.text)) : null] })(),
-      r.members.length ? null : h('p', { class: 'notice' }, '곧 도착: 이 분야의 책을 고르는 중입니다.'),
-      h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToField(key) }, '지도에서 보기')),
-      r.suggestions.length ? [h('h3', null, r.suggestedByRoad ? '앞길의 추천 · Suggested' : '추천 출발점 · Suggested'), r.suggestions.map(id => bookLine(A, id, '추천'))] : null,
-      h('h3', null, '이 지역의 책 · Books'), r.settled.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status])),
-      others.length ? [h('h3', null, '다른 지역에서 걸쳐 온 책'), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
+      f.requirement.groups.length ? [h('h3', null, tr('도전 조건 · Requirement', 'Requirements')), requirement(A, f.requirement)] : null,
+      h('h3', null, tr('진행 · Progress', 'Progress')),
+      h('p', null, tr(`정착 ${r.settled.length}권 · 완주 ${r.cleared} · 진행 ${r.inProgress}`, `Books here: ${r.settled.length} · Cleared: ${r.cleared} · In progress: ${r.inProgress}`) + ' · ' + r.xp + ' XP'),
+      h('div', { class: 'req' }, bar(Math.round(r.progress * 1000), 1000, tr('장 진행률', 'Chapter progress'))),
+      (() => { const fr = fieldRanks(A, key); if (!fr) return null; return [h('h3', null, tr('등급 · Rank', 'Rank')), h('p', null, tr('현재 ', 'Current: ') + fr.label + ' (' + fr.got + '/' + fr.total + ')'),
+        fr.next ? h('div', null, h('small', null, tr('다음 등급: ', 'Next rank: ') + fr.next.name), requirement(A, fr.next.requirement)) : null,
+        fr.special ? h('p', null, tr("특별 칭호 '", "Special title '") + fr.special.displayTitle + "'" + (fr.special.done ? tr(' — 획득', ' — earned') : ' — ' + fr.special.requirement.text)) : null] })(),
+      r.members.length ? null : h('p', { class: 'notice' }, tr('곧 도착: 이 분야의 책을 고르는 중입니다.', 'Books for this field are being selected.')),
+      h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToField(key) }, tr('지도에서 보기', 'Show on map'))),
+      r.suggestions.length ? [h('h3', null, r.suggestedByRoad ? tr('앞길의 추천 · Suggested', 'Recommended next books') : tr('추천 출발점 · Suggested', 'Suggested starting points')), r.suggestions.map(id => bookLine(A, id, tr('추천', 'Recommended')))] : null,
+      h('h3', null, tr('이 지역의 책 · Books', 'Books in this region')), r.settled.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status])),
+      others.length ? [h('h3', null, tr('다른 지역에서 걸쳐 온 책', 'Books shared with other regions')), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
     ];
   }
-  const RANKS = ['입문자', '순례자', '학자', '대가', '정복자'];
-  const KIND_GROUP = { tutorial: '튜토리얼', quest: '도전 과제', rank: '분야 등급', field: '분야 칭호' };
+  const RANKS = [
+    ['입문자', 'Novice'], ['순례자', 'Pilgrim'], ['학자', 'Scholar'], ['대가', 'Master'], ['정복자', 'Conqueror']
+  ];
+  const KIND_GROUP = {
+    tutorial: ['튜토리얼', 'Tutorial'], quest: ['도전 과제', 'Quests'],
+    rank: ['분야 등급', 'Field ranks'], field: ['분야 칭호', 'Field titles']
+  };
   function titlePicker(A) {
     const g = A.map.game, chosen = g.titles.includes(A.progress.title) ? A.progress.title : '', seen = new Set();
     const groups = ['tutorial', 'quest', 'field', 'rank'].map(kind => {
       const ts = g.quests.filter(q => q.kind === kind && q.done && q.title && !seen.has(q.title) && seen.add(q.title)).map(q => q.title);
-      return ts.length ? h('optgroup', { label: KIND_GROUP[kind] }, ts.map(t => h('option', { value: t, selected: t === chosen }, t))) : null;
+      return ts.length ? h('optgroup', { label: tr(...KIND_GROUP[kind]) }, ts.map(t => h('option', { value: t, selected: t === chosen }, g.titleLabel(t)))) : null;
     });
-    return h('div', { class: 'row' }, h('label', { for: 'titleSelect' }, '칭호'),
+    return h('div', { class: 'row' }, h('label', { for: 'titleSelect' }, tr('칭호', 'Title')),
       h('select', { id: 'titleSelect', onchange: e => A.setTitle(e.target.value || null) },
-        h('option', { value: '' }, g.titles.length ? '칭호 없음' : '아직 얻은 칭호가 없습니다'), groups));
+        h('option', { value: '' }, g.titles.length ? tr('칭호 없음', 'No title') : tr('아직 얻은 칭호가 없습니다', 'No titles earned yet')), groups));
   }
   // Tutorial checklist: finished steps, the active step with its progress, later steps hidden.
   function tutorial(A, compact) {
@@ -216,89 +236,90 @@ MA.ui = (() => {
       : h('li', { class: 'tut later' }, '???'));
     return [
       h('ol', { class: 'tutorial' }, items),
-      t.active ? h('button', { class: 'px-link', type: 'button', onclick: () => A.skipTutorial(!skipped) }, skipped ? '튜토리얼 다시 보기' : '튜토리얼 건너뛰기') : h('p', null, '튜토리얼을 마쳤습니다.'),
+      t.active ? h('button', { class: 'px-link', type: 'button', onclick: () => A.skipTutorial(!skipped) }, skipped ? tr('튜토리얼 다시 보기', 'Show tutorial again') : tr('튜토리얼 건너뛰기', 'Skip tutorial')) : h('p', null, tr('튜토리얼을 마쳤습니다.', 'Tutorial complete.')),
     ];
   }
   function fieldRanks(A, key) {
     const g = A.map.game, ranks = g.ranks(key), sp = g.special(key);
     if (!ranks.length && !sp) return null;
     const got = ranks.filter(q => q.done).length, next = ranks.find(q => !q.done);
-    return { got, total: ranks.length, next, special: sp, label: got ? RANKS[got - 1] || ranks[got - 1].name : '등급 없음' };
+    return { got, total: ranks.length, next, special: sp, label: got ? (RANKS[got - 1] ? tr(...RANKS[got - 1]) : ranks[got - 1].name) : tr('등급 없음', 'Unranked') };
   }
   function quests(A) {
     const g = A.map.game;
-    const reason = { closest: '가장 가까운 잠긴 지역', unlocked: '새로 열린 지역', open: '아직 발을 들이지 않은 지역' };
+    const reason = { closest: tr('가장 가까운 잠긴 지역', 'Nearest locked region'), unlocked: tr('새로 열린 지역', 'Newly unlocked region'), open: tr('아직 발을 들이지 않은 지역', 'Unexplored region') };
     const main = g.quests.filter(q => q.kind === 'quest').sort((a, b) => a.done - b.done);
     return [
-      heading('퀘스트 · Quests'),
+      heading(tr('퀘스트 · Quests', 'Quests')),
       titlePicker(A),
-      g.tutorial.steps.length ? [h('h3', null, '튜토리얼 · Tutorial'), tutorial(A, false)] : null,
-      h('h3', null, '다음 도전 · Next challenges'),
+      g.tutorial.steps.length ? [h('h3', null, tr('튜토리얼 · Tutorial', 'Tutorial')), tutorial(A, false)] : null,
+      h('h3', null, tr('다음 도전 · Next challenges', 'Next challenges')),
       g.challenges.slice(0, 5).map(c => h('div', { class: 'quest' },
-        h('h4', null, h('button', { class: 'px-link', type: 'button', onclick: () => A.openField(c.field, { push: true, fly: true }) }, A.map.region(c.field).ko), ' · ', reason[c.reason]),
+        h('h4', null, h('button', { class: 'px-link', type: 'button', onclick: () => A.openField(c.field, { push: true, fly: true }) }, MA.lang.field(A.map.region(c.field))), ' · ', reason[c.reason]),
         c.reason === 'closest' ? requirement(A, g.fields.get(c.field).requirement) : null,
-        c.starter ? bookLine(A, c.starter, '시작 추천') : null)),
-      h('h3', null, '도전 과제 · Quests'),
+        c.starter ? bookLine(A, c.starter, tr('시작 추천', 'Suggested first book')) : null)),
+      h('h3', null, tr('도전 과제 · Quests', 'Quests')),
       main.map(q => h('div', { class: 'quest' + (q.done ? ' done' : '') },
-        h('h4', null, q.name), q.why ? h('p', null, q.why) : null, q.title ? h('small', null, "칭호 '" + q.title + "'") : null,
+        h('h4', null, q.name), q.why ? h('p', null, q.why) : null, q.title ? h('small', null, tr("칭호 '", "Title '") + q.displayTitle + "'") : null,
         q.done ? null : requirement(A, q.requirement))),
-      h('h3', null, '분야 등급과 칭호 · Field ranks'),
+      h('h3', null, tr('분야 등급과 칭호 · Field ranks', 'Field ranks and titles')),
       A.map.regions.map(r => {
         const fr = fieldRanks(A, r.key); if (!fr) return null;
-        return h('details', { class: 'ranks' }, h('summary', null, r.ko + ' — ' + fr.label + ' (' + fr.got + '/' + fr.total + ')' + (fr.special && fr.special.done ? ' ★' : '')),
+        return h('details', { class: 'ranks' }, h('summary', null, MA.lang.field(r) + ' — ' + fr.label + ' (' + fr.got + '/' + fr.total + ')' + (fr.special && fr.special.done ? ' ★' : '')),
           g.ranks(r.key).map(q => h('div', { class: 'quest' + (q.done ? ' done' : '') }, h('h4', null, q.name), q.done ? null : requirement(A, q.requirement))),
-          fr.special ? h('div', { class: 'quest' + (fr.special.done ? ' done' : '') }, h('h4', null, "특별 칭호 '" + fr.special.title + "'"), fr.special.why ? h('p', null, fr.special.why) : null, fr.special.done ? null : requirement(A, fr.special.requirement)) : null);
+          fr.special ? h('div', { class: 'quest' + (fr.special.done ? ' done' : '') }, h('h4', null, tr("특별 칭호 '", "Special title '") + fr.special.displayTitle + "'"), fr.special.why ? h('p', null, fr.special.why) : null, fr.special.done ? null : requirement(A, fr.special.requirement)) : null);
       }),
     ];
   }
   function shelf(A) {
     const books = [...A.map.books.values()], cleared = books.filter(b => b.status === 'cleared'), going = books.filter(b => b.status === 'in-progress');
     return [
-      heading('책장 · Bookshelf', '완주 ' + cleared.length + '권 · 진행 중 ' + going.length + '권'),
+      heading(tr('책장 · Bookshelf', 'Bookshelf'), tr(`완주 ${cleared.length}권 · 진행 중 ${going.length}권`, `Cleared: ${cleared.length} · In progress: ${going.length}`)),
       cleared.length ? h('div', { class: 'shelf' }, cleared.map(b => h('button', { class: 'cover-btn', type: 'button', title: b.title, 'aria-label': b.title, onclick: () => A.openBook(b.id, { push: true, fly: true }) }, coverOf(A, b.id))))
-        : h('p', null, '아직 완주한 책이 없습니다. 한 권을 끝까지 클리어하면 이 책장에 꽂힙니다.'),
-      going.length ? [h('h3', null, '진행 중 · In progress'), going.map(b => bookLine(A, b.id, b.done + '/' + b.chapters + '장 · ' + b.earnedXP + ' XP'))] : null,
+        : h('p', null, tr('아직 완주한 책이 없습니다. 한 권을 끝까지 클리어하면 이 책장에 꽂힙니다.', 'Clear every chapter of a book to add it to your shelf.')),
+      going.length ? [h('h3', null, tr('진행 중 · In progress', 'In progress')), going.map(b => bookLine(A, b.id, b.done + '/' + b.chapters + tr('장 · ', ' chapters · ') + b.earnedXP + ' XP'))] : null,
     ];
   }
   function list(A) {
     const areas = A.world.conts.map(c => ({ ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
     return [
-      heading('분야 목록 · Fields', '지도 대신 목록으로 둘러보기'),
-      areas.map(a => [h('h3', null, a.ko + ' · ' + a.en),
+      heading(tr('분야 목록 · Fields', 'Fields'), tr('지도 대신 목록으로 둘러보기', 'Browse the fields as a list')),
+      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en)),
         a.fields.filter(k => A.map.region(k)).map(k => {
           const r = A.map.region(k), st = A.map.game.state(k);
           return h('button', { class: 'line', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) },
-            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + r.ko + ' · ' + r.en),
-              h('small', null, STATE[st] + ' · 책 ' + r.settled.length + '권 · 완주 ' + r.cleared + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
+            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r))),
+              h('small', null, STATE[st] + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
         })]),
     ];
   }
   function data(A) {
-    const lv = A.map.level;
+    const lv = A.map.level, cleared = [...A.map.books.values()].filter(b => b.status === 'cleared').length;
     return [
-      heading('데이터 · Data'),
-      h('p', null, '진행 상황은 이 브라우저(localStorage)에만 저장됩니다. 계정도 서버도 없습니다.'),
-      h('p', null, 'Lv ' + lv.level + ' · 총 ' + lv.total + ' XP · 완주 ' + [...A.map.books.values()].filter(b => b.status === 'cleared').length + '권'),
+      heading(tr('데이터 · Data', 'Data')),
+      h('p', null, tr('책과 장별 진도는 이 브라우저에 저장됩니다. 동료 화면에서 계정으로 요약을 공유할 수 있습니다.', 'Book and chapter progress is saved in this browser. You can share a summary with your account from Friends.')),
+      h('p', null, tr(`Lv ${lv.level} · 총 ${lv.total} XP · 완주 ${cleared}권`, `Lv ${lv.level} · ${lv.total} XP total · Cleared: ${cleared}`)),
       h('div', { class: 'row' },
-        h('button', { class: 'px-btn', type: 'button', id: 'exportBtn', onclick: () => A.exportProgress() }, '파일로 내보내기'),
-        h('button', { class: 'px-btn', type: 'button', id: 'copyBtn', onclick: () => A.copyProgress() }, '복사'),
-        h('button', { class: 'px-btn', type: 'button', id: 'importBtn', onclick: () => document.getElementById('importFile').click() }, '파일 가져오기'),
-        h('button', { class: 'px-btn', type: 'button', id: 'resetBtn', onclick: () => A.resetProgress() }, '초기화')),
-      h('p', null, h('small', null, '내보내기에는 진행, 프로필, 친구 목록이 함께 들어갑니다.')),
-      h('label', { for: 'importText' }, '붙여넣어 가져오기'),
-      h('textarea', { id: 'importText', rows: '4', placeholder: '내보낸 JSON을 여기에 붙여넣으세요', spellcheck: 'false' }),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'importTextBtn', onclick: () => A.importText(document.getElementById('importText').value) }, '붙여넣은 내용 가져오기')),
-      h('h3', null, '단축키 · Keys'),
-      h('p', null, '+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기'),
-      h('h3', null, '표지 · Covers'),
-      h('p', null, '표지 그림이 있는 책은 그 그림을 픽셀화해 쓰고, 없는 책은 시리즈 색조와 분야 문양으로 만든 원본 표지를 씁니다. 출판사 로고는 그리지 않습니다.'),
-      h('h3', null, '글꼴 · Font'),
+        h('button', { class: 'px-btn', type: 'button', id: 'exportBtn', onclick: () => A.exportProgress() }, tr('파일로 내보내기', 'Export file')),
+        h('button', { class: 'px-btn', type: 'button', id: 'copyBtn', onclick: () => A.copyProgress() }, tr('복사', 'Copy')),
+        h('button', { class: 'px-btn', type: 'button', id: 'importBtn', onclick: () => document.getElementById('importFile').click() }, tr('파일 가져오기', 'Import file')),
+        h('button', { class: 'px-btn', type: 'button', id: 'resetBtn', onclick: () => A.resetProgress() }, tr('초기화', 'Reset'))),
+      h('p', null, h('small', null, tr('내보내기에는 진행, 프로필, 친구 목록이 함께 들어갑니다.', 'Your export includes progress, your profile, and your friends list.'))),
+      h('label', { for: 'importText' }, tr('붙여넣어 가져오기', 'Import by pasting')),
+      h('textarea', { id: 'importText', rows: '4', placeholder: tr('내보낸 JSON을 여기에 붙여넣으세요', 'Paste the exported JSON here'), spellcheck: 'false' }),
+      h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'importTextBtn', onclick: () => A.importText(document.getElementById('importText').value) }, tr('붙여넣은 내용 가져오기', 'Import pasted data'))),
+      h('h3', null, tr('단축키 · Keys', 'Keyboard shortcuts')),
+      h('p', null, tr('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
+      h('h3', null, tr('표지 · Covers', 'Book covers')),
+      h('p', null, tr('표지 그림이 있는 책은 그 그림을 픽셀화해 쓰고, 없는 책은 시리즈 색조와 분야 문양으로 만든 원본 표지를 씁니다. 출판사 로고는 그리지 않습니다.', 'Where available, books use pixel versions of their covers. Other covers use the series colors and field patterns.')),
+      h('h3', null, tr('글꼴 · Font', 'Font')),
       h('p', null, 'Galmuri (SIL Open Font License 1.1) — fonts/LICENSE.txt'),
     ];
   }
   // ---- friends ----
+  const avatarName = a => tr(a.ko, a.key[0].toUpperCase() + a.key.slice(1));
   const avatar = (i, scale = 3) => h('img', { class: 'avatar', src: MA.friends.avatarURL(i, scale), width: String(12 * scale), height: String(14 * scale), alt: '' });
-  const fieldName = (A, k) => A.cat.catByKey.get(k)?.ko || k;
+  const fieldName = (A, k) => MA.lang.field(A.cat.catByKey.get(k)) || k;
   const when = iso => { const d = new Date(iso); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') };
   // A friend card; every friend-supplied string goes in as a text node.
   function friendCard(A, f, actions) {
@@ -306,55 +327,55 @@ MA.ui = (() => {
     return h('div', { class: 'friend', style: 'border-left-color:' + MA.friends.colorOf(f.id) },
       avatar(f.avatar),
       h('div', { class: 'friend-body' },
-        h('strong', { class: 'nick' }, f.nick), f.title ? h('span', { class: 'title' }, " '" + f.title + "'") : null,
-        h('small', null, 'Lv ' + f.level + ' · ' + f.totalXP + ' XP · 완주 ' + f.cleared.length + '권 · 갱신 ' + when(f.updatedAt)),
+        h('strong', { class: 'nick' }, f.nick), f.title ? h('span', { class: 'title' }, " '" + A.map.game.titleLabel(f.title) + "'") : null,
+        h('small', null, 'Lv ' + f.level + ' · ' + f.totalXP + ' XP · ' + tr(`완주 ${f.cleared.length}권 · 갱신 `, `Cleared: ${f.cleared.length} · Updated `) + when(f.updatedAt)),
         top.length ? h('small', null, top.join(' · ')) : null,
         actions || null));
   }
   function friends(A) {
     const pr = MA.friends.profileOf(A.progress), fs = MA.friends.list(A.progress);
-    const me = { nick: pr.nick || '탐험가', level: A.map.level.level, totalXP: A.map.level.total, me: true };
+    const me = { nick: pr.nick || tr('탐험가', 'Explorer'), level: A.map.level.level, totalXP: A.map.level.total, me: true };
     const ranking = [me, ...fs].sort((a, b) => b.totalXP - a.totalXP || b.level - a.level);
     return [
-      heading('동료 · Friends'),
+      heading(tr('동료 · Friends', 'Friends')),
       MA.accounts.panel(A),
-      h('h3', null, '내 프로필'),
+      h('h3', null, tr('내 프로필', 'My profile')),
       h('div', { class: 'row' }, avatar(pr.avatar),
-        h('label', { for: 'nickInput' }, '닉네임'),
+        h('label', { for: 'nickInput' }, tr('닉네임', 'Nickname')),
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
-      h('div', { class: 'avatars', role: 'group', 'aria-label': '아바타' }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: a.ko, 'aria-label': a.ko, 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, '내 카드 공유')),
-      h('h3', null, '친구 코드 추가'),
-      h('label', { for: 'friendCode', class: 'sr' }, '친구 코드'),
-      h('textarea', { id: 'friendCode', rows: '3', placeholder: MA.friends.PREFIX + ' 로 시작하는 친구 코드를 붙여넣으세요', spellcheck: 'false' }),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'friendCheck', onclick: () => A.previewFriend(document.getElementById('friendCode').value) }, '코드 확인')),
+      h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
+      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
+      h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
+      h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
+      h('textarea', { id: 'friendCode', rows: '3', placeholder: tr(MA.friends.PREFIX + ' 로 시작하는 친구 코드를 붙여넣으세요', 'Paste a friend code starting with ' + MA.friends.PREFIX), spellcheck: 'false' }),
+      h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'friendCheck', onclick: () => A.previewFriend(document.getElementById('friendCode').value) }, tr('코드 확인', 'Check code'))),
       h('div', { id: 'friendPreview', 'aria-live': 'polite' }),
-      h('h3', null, '코드로 추가한 친구 (' + fs.length + ')'),
+      h('h3', null, tr('코드로 추가한 친구 (', 'Friends added by code (') + fs.length + ')'),
       fs.length ? fs.map(f => friendCard(A, f, h('div', { class: 'row' },
-        h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: MA.friends.shown(A.progress, f.id), 'data-friend-toggle': f.id, onchange: e => A.showFriend(f.id, e.target.checked) }), '지도에 표시'),
-        h('button', { class: 'px-btn', type: 'button', 'data-compare': f.id, onclick: () => A.openPanel(() => compare(A, f.id), true) }, '비교'),
-        h('button', { class: 'px-btn', type: 'button', 'data-remove': f.id, onclick: () => A.removeFriend(f.id) }, '삭제'))))
-        : h('p', null, '아직 친구가 없습니다. 서로 카드 코드를 주고받아 보세요.'),
-      fs.length ? [h('h3', null, '순위 · Ranking'), h('ol', { class: 'ranking' }, ranking.map(r => h('li', { class: r.me ? 'me' : '' }, r.nick + (r.me ? ' (나)' : '') + ' — Lv ' + r.level + ' · ' + r.totalXP + ' XP')))] : null,
-      h('p', null, h('small', null, '코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.')),
+        h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: MA.friends.shown(A.progress, f.id), 'data-friend-toggle': f.id, onchange: e => A.showFriend(f.id, e.target.checked) }), tr('지도에 표시', 'Show on map')),
+        h('button', { class: 'px-btn', type: 'button', 'data-compare': f.id, onclick: () => A.openPanel(() => compare(A, f.id), true) }, tr('비교', 'Compare')),
+        h('button', { class: 'px-btn', type: 'button', 'data-remove': f.id, onclick: () => A.removeFriend(f.id) }, tr('삭제', 'Remove')))))
+        : h('p', null, tr('아직 친구가 없습니다. 서로 카드 코드를 주고받아 보세요.', 'Exchange card codes to add your first friend.')),
+      fs.length ? [h('h3', null, tr('순위 · Ranking', 'Ranking')), h('ol', { class: 'ranking' }, ranking.map(r => h('li', { class: r.me ? 'me' : '' }, r.nick + (r.me ? tr(' (나)', ' (me)') : '') + ' — Lv ' + r.level + ' · ' + r.totalXP + ' XP')))] : null,
+      h('p', null, h('small', null, tr('코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.', 'Receive a new card to update a friend\'s progress.'))),
     ];
   }
   function share(A, c, code) {
-    const rows = [['닉네임', c.nick], ['아바타', MA.friends.AVATARS[c.avatar].ko], ['칭호', c.title || '없음'], ['레벨 · 총 XP', 'Lv ' + c.level + ' · ' + c.totalXP + ' XP'],
-      ['분야별 XP', Object.keys(c.fieldXP).length + '개 분야'], ['완주한 책', c.cleared.length + '권'], ['읽는 중', c.reading.length + '권 (장 진행 포함)'],
-      ['달성한 퀘스트', c.quests.length + '개'], ['카드 만든 시각', when(c.updatedAt)], ['카탈로그 책 수', c.books + '권'], ['프로필 ID', c.id]];
+    const rows = [[tr('닉네임', 'Nickname'), c.nick], [tr('아바타', 'Avatar'), avatarName(MA.friends.AVATARS[c.avatar])], [tr('칭호', 'Title'), A.map.game.titleLabel(c.title) || tr('없음', 'None')], [tr('레벨 · 총 XP', 'Level · total XP'), 'Lv ' + c.level + ' · ' + c.totalXP + ' XP'],
+      [tr('분야별 XP', 'XP by field'), tr(`${Object.keys(c.fieldXP).length}개 분야`, Object.keys(c.fieldXP).length)], [tr('완주한 책', 'Cleared books'), tr(`${c.cleared.length}권`, c.cleared.length)], [tr('읽는 중', 'Currently reading'), tr(`${c.reading.length}권 (장 진행 포함)`, `${c.reading.length} (includes chapter progress)`)],
+      [tr('달성한 퀘스트', 'Completed quests'), tr(`${c.quests.length}개`, c.quests.length)], [tr('카드 만든 시각', 'Card created'), when(c.updatedAt)], [tr('카탈로그 책 수', 'Catalog book count'), tr(`${c.books}권`, c.books)], [tr('프로필 ID', 'Profile ID'), c.id]];
     return [
-      heading('내 카드 공유', '아래 내용만 공유됩니다'),
+      heading(tr('내 카드 공유', 'Share my card'), tr('아래 내용만 공유됩니다', 'Only these details are shared')),
       h('table', { class: 'shared' }, rows.map(([k, v]) => h('tr', null, h('th', null, k), h('td', null, v)))),
-      h('details', null, h('summary', null, 'JSON 원문 보기'), h('pre', { class: 'json' }, JSON.stringify(c, null, 1))),
-      h('label', { for: 'shareCode' }, '친구 코드 (' + code.length + '자)'),
+      h('details', null, h('summary', null, tr('JSON 원문 보기', 'View raw JSON')), h('pre', { class: 'json' }, JSON.stringify(c, null, 1))),
+      h('label', { for: 'shareCode' }, tr(`친구 코드 (${code.length}자)`, `Friend code (${code.length} characters)`)),
       h('textarea', { id: 'shareCode', rows: '4', readonly: true, spellcheck: 'false' }, code),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'copyCode', onclick: () => A.copyText(code, document.getElementById('shareCode')) }, '코드 복사')),
-      h('p', null, h('small', null, '친구가 이 코드를 [동료 → 친구 코드 추가]에 붙여넣으면 됩니다. 진행이 바뀌면 다시 공유하세요. 노트, 설정, 다른 친구 정보는 들어가지 않습니다.')),
+      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'copyCode', onclick: () => A.copyText(code, document.getElementById('shareCode')) }, tr('코드 복사', 'Copy code'))),
+      h('p', null, h('small', null, tr('친구가 이 코드를 [동료 → 친구 코드 추가]에 붙여넣으면 됩니다. 진행이 바뀌면 다시 공유하세요. 노트, 설정, 다른 친구 정보는 들어가지 않습니다.', 'Your friend can paste this code in Friends → Add a friend code. Share a new card when your progress changes. Your notes, settings, and other friends stay private.'))),
     ];
   }
   function compare(A, id) {
-    const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return [heading('친구를 찾을 수 없습니다')];
+    const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return [heading(tr('친구를 찾을 수 없습니다', 'Friend not found'))];
     const pr = MA.friends.profileOf(A.progress), books = A.map.books, mineCleared = new Set([...books.values()].filter(b => b.status === 'cleared').map(b => b.id));
     const mineReading = new Set([...books.values()].filter(b => b.status === 'in-progress').map(b => b.id)), theirs = new Set(f.cleared), theirReading = new Set(f.reading.map(r => r[0]));
     const keys = [...new Set([...A.map.regions.filter(r => r.xp > 0).map(r => r.key), ...Object.keys(f.fieldXP)])];
@@ -365,13 +386,13 @@ MA.ui = (() => {
       h('div', { class: 'cmp-bar them' }, h('span', { style: 'width:' + Math.round(100 * their / max) + '%;background:' + MA.friends.colorOf(f.id) }), h('em', null, String(their))));
     const theyNotMe = f.cleared.filter(x => !mineCleared.has(x)), meNotThey = [...mineCleared].filter(x => !theirs.has(x)), together = [...mineReading].filter(x => theirReading.has(x));
     return [
-      heading('비교 · ' + f.nick),
-      h('div', { class: 'row vs' }, avatar(pr.avatar), h('strong', null, (pr.nick || '나') + ' Lv ' + A.map.level.level), h('span', null, ' vs '), avatar(f.avatar), h('strong', null, f.nick + ' Lv ' + f.level)),
-      h('p', null, h('small', null, '위 막대: 나 · 아래 막대: ' + f.nick)),
-      h('h3', null, '분야별 XP'), keys.length ? keys.map(k => pair(fieldName(A, k), A.map.region(k)?.xp || 0, f.fieldXP[k] || 0)) : h('p', null, '아직 둘 다 XP가 없습니다.'),
-      h('h3', null, '같이 가는 길 · 둘 다 읽는 중'), together.length ? together.map(x => bookLine(A, x, '함께 읽는 중')) : h('p', null, '없음'),
-      h('h3', null, f.nick + '은(는) 완주, 나는 아직'), theyNotMe.length ? theyNotMe.map(x => bookLine(A, x, STATUS[books.get(x).status])) : h('p', null, '없음'),
-      h('h3', null, '나는 완주, ' + f.nick + '은(는) 아직'), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, '없음'),
+      heading(tr('비교 · ', 'Compare · ') + f.nick),
+      h('div', { class: 'row vs' }, avatar(pr.avatar), h('strong', null, (pr.nick || tr('나', 'Me')) + ' Lv ' + A.map.level.level), h('span', null, ' vs '), avatar(f.avatar), h('strong', null, f.nick + ' Lv ' + f.level)),
+      h('p', null, h('small', null, tr('위 막대: 나 · 아래 막대: ', 'Upper bar: me · Lower bar: ') + f.nick)),
+      h('h3', null, tr('분야별 XP', 'XP by field')), keys.length ? keys.map(k => pair(fieldName(A, k), A.map.region(k)?.xp || 0, f.fieldXP[k] || 0)) : h('p', null, tr('아직 둘 다 XP가 없습니다.', 'Neither person has earned XP yet.')),
+      h('h3', null, tr('같이 가는 길 · 둘 다 읽는 중', 'Books we are both reading')), together.length ? together.map(x => bookLine(A, x, tr('함께 읽는 중', 'Reading together'))) : h('p', null, tr('없음', 'None')),
+      h('h3', null, tr(f.nick + '은(는) 완주, 나는 아직', 'Cleared only by ' + f.nick)), theyNotMe.length ? theyNotMe.map(x => bookLine(A, x, STATUS[books.get(x).status])) : h('p', null, tr('없음', 'None')),
+      h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
   return { chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };

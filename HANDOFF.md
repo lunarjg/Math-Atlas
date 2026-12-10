@@ -1,3 +1,10 @@
+## Player settings
+
+The toolbar gear switches the interface language and map theme. The settings use their own
+local storage key, separate from progress, player identifiers, and friend cards. Korean and
+the system theme are the defaults. Quiz prompts and source-edition book data keep their authored
+language. Public registration uses the separate account server described in `server/README.md`.
+
 ## Standalone repository
 
 The development branch carries the history of the `math-book-atlas/` directory from

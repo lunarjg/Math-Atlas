@@ -3,6 +3,7 @@
 // friends list) is separate from the transport (share codes today, maybe a backend later).
 'use strict';
 MA.friends = (() => {
+  const t = (ko, en) => MA.lang.t(ko, en);
   const { strHash } = MA.util;
   const PREFIX = 'MA1.', MAX_CODE = 16 * 1024, MAX_JSON = 96 * 1024;
   const COLORS = ['#a8321e', '#2f5d7a', '#4f6f2a', '#8a5a1e', '#6a3f7a', '#1f6f6a', '#9a4a6a', '#5a5a2a'];
@@ -23,7 +24,7 @@ MA.friends = (() => {
     ['queen', '여왕', ['............', '..g..g..g...', '..gkggkggk..', '..gggrgggg..', '..kkkkkkkk..'], 0xa8321e],
     ['wizard', '마법사', ['......k.....', '.....kok....', '....koook...', '...kgoooook.', 'kkkkkkkkkkkk'], 0x3a3a6a],
   ];
-  const AVATARS = HATS.map(([key, ko]) => ({ key, ko }));
+  const AVATARS = HATS.map(([key, ko]) => ({ key, ko, en: key[0].toUpperCase() + key.slice(1) }));
   const avatarCache = new Map();
   function avatarURL(i, scale = 3) {
     const k = i + ':' + scale; if (avatarCache.has(k)) return avatarCache.get(k);
@@ -46,7 +47,7 @@ MA.friends = (() => {
   function ensureProfile(p) {
     const pr = profileOf(p);
     if (pr.id) return p.profile && pr.nick === p.profile.nick ? p : { ...p, profile: pr };
-    return { ...p, profile: { ...pr, id: newId(), nick: pr.nick || '탐험가' } };
+    return { ...p, profile: { ...pr, id: newId(), nick: pr.nick || t('탐험가', 'Explorer') } };
   }
 
   // ---- card: exactly what is shared ----
@@ -55,7 +56,7 @@ MA.friends = (() => {
     for (const r of map.regions) if (r.xp > 0) fieldXP[r.key] = r.xp;
     const books = [...map.books.values()];
     return {
-      v: 1, id: pr.id, nick: pr.nick || '탐험가', avatar: pr.avatar,
+      v: 1, id: pr.id, nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar,
       title: map.game.titles.includes(p.title) ? p.title : '', level: map.level.level, totalXP: map.level.total, fieldXP,
       cleared: books.filter(b => b.status === 'cleared').map(b => b.id),
       reading: books.filter(b => b.status === 'in-progress').map(b => [b.id, b.done, b.chapters]),
@@ -68,7 +69,7 @@ MA.friends = (() => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw) || raw.v !== 1) return null;
     if (typeof raw.id !== 'string' || !/^[0-9a-f]{16}$/.test(raw.id)) return null;
     const int = (v, lo, hi) => Number.isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : lo;
-    const t = Date.parse(raw.updatedAt); if (!Number.isFinite(t)) return null;
+    const updatedAt = Date.parse(raw.updatedAt); if (!Number.isFinite(updatedAt)) return null;
     const known = id => typeof id === 'string' && cat.byId.has(id);
     const quests = new Set(cat.quests.map(q => q && q.id).filter(x => typeof x === 'string'));
     const fieldXP = {};
@@ -78,10 +79,10 @@ MA.friends = (() => {
     const reading = [], seen = new Set(cleared);
     for (const r of arr(raw.reading)) if (Array.isArray(r) && known(r[0]) && !seen.has(r[0])) { seen.add(r[0]); const total = cat.byId.get(r[0]).stages.length; reading.push([r[0], int(r[1], 0, total), total]) }
     return {
-      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || '이름 없음', avatar: int(raw.avatar, 0, HATS.length - 1), title: cleanText(raw.title, 30),
+      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || t('이름 없음', 'Unnamed'), avatar: int(raw.avatar, 0, HATS.length - 1), title: cleanText(raw.title, 30),
       level: int(raw.level, 1, 999), totalXP: int(raw.totalXP, 0, 1e7), fieldXP, cleared, reading,
       quests: [...new Set(arr(raw.quests).filter(q => typeof q === 'string' && quests.has(q)))],
-      updatedAt: new Date(Math.min(t, Date.now() + 864e5)).toISOString(), books: int(raw.books, 0, 1e5),
+      updatedAt: new Date(Math.min(updatedAt, Date.now() + 864e5)).toISOString(), books: int(raw.books, 0, 1e5),
     };
   }
 
@@ -104,17 +105,17 @@ MA.friends = (() => {
     try {
       code = String(code || '').trim();
       const m = code.match(/#friend=([^&\s]+)/); if (m) code = decodeURIComponent(m[1]);
-      if (code.length > MAX_CODE) return { error: '코드가 너무 깁니다.' };
-      if (!code.startsWith(PREFIX)) return { error: 'Math Atlas 친구 코드가 아닙니다.' };
+      if (code.length > MAX_CODE) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
+      if (!code.startsWith(PREFIX)) return { error: t('Math Atlas 친구 코드가 아닙니다.', 'Enter a Math Atlas friend code.') };
       const [kind, data] = [code.slice(PREFIX.length, PREFIX.length + 1), code.slice(PREFIX.length + 2)];
-      if (code[PREFIX.length + 1] !== '.' || !data) return { error: '코드 형식이 올바르지 않습니다.' };
+      if (code[PREFIX.length + 1] !== '.' || !data) return { error: t('코드 형식이 올바르지 않습니다.', 'The friend code has an invalid format.') };
       let bytes = unb64(data);
-      if (kind === 'z') { if (!canZip) return { error: '이 브라우저는 압축된 코드를 읽을 수 없습니다.' }; bytes = await pipe(bytes, new DecompressionStream('deflate-raw'), MAX_JSON) }
-      else if (kind !== 'j') return { error: '코드 형식이 올바르지 않습니다.' };
-      if (bytes.length > MAX_JSON) return { error: '코드가 너무 깁니다.' };
+      if (kind === 'z') { if (!canZip) return { error: t('이 브라우저는 압축된 코드를 읽을 수 없습니다.', 'This browser cannot read compressed friend codes.') }; bytes = await pipe(bytes, new DecompressionStream('deflate-raw'), MAX_JSON) }
+      else if (kind !== 'j') return { error: t('코드 형식이 올바르지 않습니다.', 'The friend code has an invalid format.') };
+      if (bytes.length > MAX_JSON) return { error: t('코드가 너무 깁니다.', 'The friend code is too long.') };
       const c = sanitize(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)), cat);
-      return c ? { card: c } : { error: '카드 내용이 올바르지 않습니다.' };
-    } catch { return { error: '코드를 읽을 수 없습니다. 잘렸거나 바뀐 코드일 수 있습니다.' } }
+      return c ? { card: c } : { error: t('카드 내용이 올바르지 않습니다.', 'The friend card contains invalid data.') };
+    } catch { return { error: t('코드를 읽을 수 없습니다. 잘렸거나 바뀐 코드일 수 있습니다.', 'Could not read the code. Copy the complete friend code and try again.') } }
   }
 
   // ---- friends list in progress ----
@@ -162,9 +163,9 @@ MA.friends = (() => {
       return { id, kind: 'quest', social: true, name, title, why, requirement: { groups: [[atom]], met, remaining: atom.remaining, text: met ? '' : atom.text }, done: met, step: null, field: null, level: null };
     };
     return [
-      q('social-first-friend', '첫 동료', '첫 동료', '친구 카드를 하나 추가한다.', fs.length, 1, '친구 1명'),
-      q('social-party', '원정대', '원정대장', '친구 셋과 함께 지도를 걷는다.', fs.length, 3, '친구 3명'),
-      q('social-same-road', '같은 길을 걷는 자', '같은 길을 걷는 자', '친구와 같은 책을 함께 읽는다.', shared, 1, '같이 읽는 책 1권'),
+      q('social-first-friend', t('첫 동료', 'First Companion'), '첫 동료', t('친구 카드를 하나 추가한다.', 'Add a friend card.'), fs.length, 1, t('친구 1명', '1 friend')),
+      q('social-party', t('원정대', 'Expedition Party'), '원정대장', t('친구 셋과 함께 지도를 걷는다.', 'Explore the map with three friends.'), fs.length, 3, t('친구 3명', '3 friends')),
+      q('social-same-road', t('같은 길을 걷는 자', 'Fellow Traveler'), '같은 길을 걷는 자', t('친구와 같은 책을 함께 읽는다.', 'Read the same book as a friend.'), shared, 1, t('같이 읽는 책 1권', '1 book in common')),
     ];
   }
 

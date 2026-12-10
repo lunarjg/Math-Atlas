@@ -3,6 +3,8 @@
 'use strict';
 MA.view = (() => {
   const { clamp } = MA.util;
+  const t = (ko, en) => MA.lang ? MA.lang.t(ko, en) : ko;
+  const fieldName = region => MA.lang ? MA.lang.field(region) : region.ko;
   const LOD = { far: 1, near: 2.5 }; // CSS px per art px: below far = continents; from near = book labels
 
   function create(canvas, minimap, hooks) {
@@ -195,23 +197,31 @@ MA.view = (() => {
         for (const c of world.conts) {
           const [x, y] = compact ? at(c.x + c.w / 2, c.y + c.h / 2) : at(c.label.x, c.label.y);
           if (compact) {
-            const size = v.w < 360 ? 11 : 12;
-            for (const shift of [0, -24, 24, -48, 48]) {
-              if (plaque(c.ko, x, y - 7 + shift, { size, bold: true, force: true, style: 'halo' })) break;
+            const text = fieldName(c), size = v.w < 360 ? 11 : 12;
+            ctx.font = font(size, true);
+            const half = ctx.measureText(text).width / (2 * d) + 5;
+            const labelX = z <= fitZoom() * 1.05 ? clamp(x, half, v.w - half) : x;
+            for (const shift of [0, -24, 24, -48, 48, -72, 72]) {
+              if (plaque(text, labelX, y - 7 + shift, { size, bold: true, force: true, style: 'halo' })) break;
             }
-          } else plaque([c.ko, spaced(c.en)], x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft });
+          } else {
+            const name = fieldName(c), lines = name === c.en ? [name] : [name, spaced(c.en)];
+            plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft });
+          }
         }
-        if (!compact) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (inView(x, y)) plaque(map.region(p.key).ko, x, y, { size: 11, style: 'halo', fg: map.game.state(p.key) === 'locked' ? INK().faint : undefined }) }
+        if (!compact) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.game.state(p.key) === 'locked' ? INK().faint : undefined }) }
       } else {
         for (const p of world.provinces) {
           const r = map.region(p.key), st = map.game.state(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
           if (!inView(x, y, 300)) continue;
-          const name = st === 'locked' ? [r.ko, '미지의 땅 · Terra Incognita'] : z >= 1.6 ? [r.ko, spaced(r.en)] : [r.ko];
+          const label = fieldName(r);
+          const name = st === 'locked' ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
+            : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
           plaque(name, x, y, { bold: true, sub: 11, fg: st === 'locked' ? INK().soft : undefined });
-          if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(['곧 도착', 'Coming soon'], cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
+          if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
           if (st === 'locked' && z >= 1.4) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;
-            plaque(['도전 조건', ...req.text.split(' · ')], lx, ly + 6, { size: 11, bg: INK().red, fg: INK().light, subFg: INK().light, edge: INK().ink, fold: v.night ? '#8a3a28' : '#7a2414' });
+            plaque([t('도전 조건', 'Requirements'), ...req.text.split(' · ')], lx, ly + 6, { size: 11, bg: INK().red, fg: INK().light, subFg: INK().light, edge: INK().ink, fold: v.night ? '#8a3a28' : '#7a2414' });
           }
         }
         if (z >= LOD.near) for (const st of world.books.values()) {

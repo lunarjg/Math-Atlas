@@ -8,9 +8,7 @@
   --font: Galmuri11, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; --bold: 'Galmuri11 Bold', Galmuri11, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --ink: #f0dcb0; --paper: #4a3420; --paper2: #3c2a18; --shade: #2a1c10; --accent: #e8745a; --gold: #e8c060; --ok: #a8c080; --sea: #120b06; color-scheme: dark }
-}
+:root[data-theme="dark"] { --ink: #f0dcb0; --paper: #4a3420; --paper2: #3c2a18; --shade: #2a1c10; --accent: #e8745a; --gold: #e8c060; --ok: #a8c080; --sea: #120b06; color-scheme: dark }
 * { box-sizing: border-box }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sea); color: var(--ink); font: 11px/1.5 var(--font); -webkit-font-smoothing: none; font-smooth: never; overscroll-behavior: none }
 #map { position: fixed; inset: 0; width: 100vw; height: 100dvh; display: block; touch-action: none; cursor: grab; image-rendering: pixelated }
@@ -102,7 +100,7 @@ details summary { cursor: pointer; min-height: 32px; font-family: var(--bold) }
   #searchBox { width: 100% }
   #tools .row { justify-content: space-between }
   #tools .row .px-btn span { display: none }
-  #tools .row .px-btn { flex: 1 }
+  #tools .row .px-btn { flex: 1; padding-inline: 0 }
   #zoom { bottom: 120px; right: 10px }
   #miniWrap { display: none }
   #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 62dvh; padding-bottom: calc(10px + env(safe-area-inset-bottom)) }
@@ -163,3 +161,9 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .quiz-question input { flex: none }
 .stage button { min-height: 44px; flex: none }
 .pending-bank { flex: none; max-width: 5em }
+
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--shade) }
+.setting-row select { min-height: 44px; min-width: 9em }
+@media (min-width: 701px) and (max-width: 1050px) {
+  #tools .row .px-btn span { display: none }
+}

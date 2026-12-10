@@ -111,3 +111,12 @@ The suite uses
 Screenshots go to `$SHOTS`: desktop and phone, light and dark, far/mid/near, a locked region, the
 quest log, the book panel, the friends panel, the compare view, the share card, friend pennants on
 the map and a cover gallery.
+
+## Settings
+
+Choose the gear on the toolbar to switch between Korean and English or select the system,
+light, or dark theme. Choices are stored in this browser independently of the progress backup.
+Chapter questions use their authored Korean text. Book and chapter titles follow the source edition.
+
+Run `node site/tests/settings.test.cjs` with the same Playwright and Chromium configuration
+to check preference changes, reloads and XP on desktop and mobile viewports.

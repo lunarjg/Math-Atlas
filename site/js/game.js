@@ -3,10 +3,15 @@
 'use strict';
 MA.game = (() => {
   const { sum, cmp } = MA.util;
+  const t = (ko, en) => MA.lang ? MA.lang.t(ko, en) : ko;
+  const fieldName = region => MA.lang ? MA.lang.field(region) : region.ko;
   const ROAD_KINDS = ['prereq', 'next', 'bridge'];
   const STORE_KEY = 'math-atlas-progress-v1';
   const QUEST_KINDS = ['quest', 'tutorial', 'rank', 'field'];
-  const ACHIEVED = { quest: '도전 과제 달성: ', tutorial: '튜토리얼 완료: ', rank: '등급 달성: ', field: '칭호 획득: ' };
+  const ACHIEVED = {
+    quest: ['도전 과제 달성: ', 'Quest complete: '], tutorial: ['튜토리얼 완료: ', 'Tutorial complete: '],
+    rank: ['등급 달성: ', 'Rank earned: '], field: ['칭호 획득: ', 'Title earned: '],
+  };
 
   // ---- catalog ----
   function prepare(raw) {
@@ -125,29 +130,29 @@ MA.game = (() => {
     return req.map(g => g.map(atomOf));
   }
   function progression(map, cat, extra = []) {
-    const names = new Map(cat.categories.map(k => [k.key, k.ko]));
+    const names = new Map(cat.categories.map(k => [k.key, fieldName(k)]));
     const xp = new Map(map.regions.map(r => [r.key, r.xp])), visited = map.regions.filter(r => r.xp > 0).length;
     const best = Math.max(0, ...map.regions.map(r => r.xp)), total = sum(map.regions.map(r => r.xp));
     const atom = (a, have, need, met, label) => ({ atom: a, have, need, met, label, remaining: met ? 0 : need <= 0 ? 1 : Math.max(0, Math.min(1, 1 - have / need)), text: label + ' (' + Math.min(have, need) + '/' + need + ')' });
     const evaluate = a => {
-      if (a.kind === 'field') { if (!names.has(a.field)) return atom(a, 0, Math.max(1, a.n), false, '알 수 없는 분야 ' + a.n + ' XP'); const have = xp.get(a.field) || 0; return atom(a, have, a.n, have >= a.n, names.get(a.field) + ' ' + a.n + ' XP') }
-      if (a.kind === 'book') { const b = map.books.get(a.book); if (!b) return atom(a, 0, 1, false, '알 수 없는 책 완주'); const need = Math.max(1, b.chapters); return atom(a, b.status === 'cleared' ? need : Math.min(b.done, need), need, b.status === 'cleared', '『' + b.title + '』 완주') }
-      if (a.kind === 'regions') return atom(a, visited, a.n, visited >= a.n, a.n + '개 분야에서 XP');
-      if (a.kind === 'any') return atom(a, best, a.n, best >= a.n, '한 분야에서 ' + a.n + ' XP');
-      if (a.kind === 'total') return atom(a, total, a.n, total >= a.n, '총 ' + a.n + ' XP');
-      return atom(a, 0, 1, false, '알 수 없는 조건');
+      if (a.kind === 'field') { if (!names.has(a.field)) return atom(a, 0, Math.max(1, a.n), false, t('알 수 없는 분야 ', 'Unknown field: ') + a.n + ' XP'); const have = xp.get(a.field) || 0; return atom(a, have, a.n, have >= a.n, names.get(a.field) + ' ' + a.n + ' XP') }
+      if (a.kind === 'book') { const b = map.books.get(a.book); if (!b) return atom(a, 0, 1, false, t('알 수 없는 책 완주', 'Finish unknown book')); const need = Math.max(1, b.chapters); return atom(a, b.status === 'cleared' ? need : Math.min(b.done, need), need, b.status === 'cleared', t('『' + b.title + '』 완주', 'Finish ' + b.title)) }
+      if (a.kind === 'regions') return atom(a, visited, a.n, visited >= a.n, t(a.n + '개 분야에서 XP', 'Earn XP in ' + a.n + ' fields'));
+      if (a.kind === 'any') return atom(a, best, a.n, best >= a.n, t('한 분야에서 ' + a.n + ' XP', a.n + ' XP in one field'));
+      if (a.kind === 'total') return atom(a, total, a.n, total >= a.n, t('총 ' + a.n + ' XP', a.n + ' total XP'));
+      return atom(a, 0, 1, false, t('알 수 없는 조건', 'Unknown requirement'));
     };
     const requirement = req => {
       const groups = groupsOf(req).map(g => g.map(evaluate));
       return { groups, met: groups.every(g => g.some(x => x.met)), remaining: groups.length ? sum(groups.map(g => g.length ? Math.min(...g.map(x => x.remaining)) : 1)) / groups.length : 0,
-        text: groups.filter(g => !g.some(x => x.met)).map(g => g.map(x => x.text).join(' 또는 ')).join(' · ') };
+        text: groups.filter(g => !g.some(x => x.met)).map(g => g.map(x => x.text).join(t(' 또는 ', ' or '))).join(' · ') };
     };
     const rules = new Map();
     for (const u of cat.unlocks) { const f = u && typeof u.field === 'string' ? u.field : ''; if (names.has(f) && !rules.has(f)) rules.set(f, u) }
     const fields = new Map();
     for (const r of map.regions) {
       const rule = rules.get(r.key), req = requirement(rule ? rule.requires : []);
-      fields.set(r.key, { key: r.key, state: req.groups.length === 0 ? 'open' : req.met ? 'unlocked' : 'locked', requirement: req, why: rule && typeof rule.why === 'string' ? rule.why : '' });
+      fields.set(r.key, { key: r.key, state: req.groups.length === 0 ? 'open' : req.met ? 'unlocked' : 'locked', requirement: req, why: rule?.why ? t(rule.why, MA.questText?.unlocks[r.key] ?? rule.why) : '' });
     }
     const quests = [], seen = new Set();
     for (const q of cat.quests) {
@@ -158,6 +163,15 @@ MA.game = (() => {
         step: Number.isInteger(q.step) ? q.step : null, field: typeof q.field === 'string' ? q.field : null, level: Number.isInteger(q.level) ? q.level : null });
     }
     quests.push(...extra);
+    const titleLabels = new Map();
+    for (const q of quests) {
+      const en = MA.questText?.quest(q, cat.catByKey.get(q.field)?.en);
+      q.displayTitle = t(q.title, en?.[1] ?? q.title);
+      q.name = t(q.name, en?.[0] ?? q.name);
+      q.why = t(q.why, en?.[2] ?? q.why);
+      if (q.title) titleLabels.set(q.title, q.displayTitle);
+    }
+    const titleLabel = value => titleLabels.get(value) ?? value;
     const state = k => fields.get(k)?.state || 'open';
     const order = map.regions.map(r => r.key), challenges = [];
     const lockedKeys = order.filter(k => state(k) === 'locked');
@@ -171,14 +185,14 @@ MA.game = (() => {
       if (r.cleared === 0 && r.inProgress === 0) challenges.push({ field: key, reason, starter: starter(key, map) });
     }
     const titles = [...new Set(quests.filter(q => q.done && q.title).map(q => q.title))];
-    const achieved = [...map.regions.filter(r => state(r.key) === 'unlocked').map(r => ({ id: 'field:' + r.key, kind: 'field', key: r.key, text: '새 지역 개방: ' + r.ko + '!' })),
-      ...quests.filter(q => q.done).map(q => ({ id: 'quest:' + q.id, kind: 'quest', key: q.id, text: ACHIEVED[q.kind] + q.name + (q.title && q.title !== q.name ? " — 칭호 '" + q.title + "'" : q.title ? ' — 칭호 획득' : '') }))];
+    const achieved = [...map.regions.filter(r => state(r.key) === 'unlocked').map(r => ({ id: 'field:' + r.key, kind: 'field', key: r.key, text: t('새 지역 개방: ', 'Region unlocked: ') + fieldName(r) + '!' })),
+      ...quests.filter(q => q.done).map(q => ({ id: 'quest:' + q.id, kind: 'quest', key: q.id, text: t(...ACHIEVED[q.kind]) + q.name + (q.displayTitle && q.displayTitle !== q.name ? t(" — 칭호 '", " — title '") + q.displayTitle + "'" : q.title ? t(' — 칭호 획득', ' — title earned') : '') }))];
     // Tutorial: steps in order; the first unfinished one is active.
     const steps = quests.filter(q => q.kind === 'tutorial').sort((a, b) => cmp([a.step ?? 99, a.id], [b.step ?? 99, b.id]));
     const tutorial = { steps, active: steps.find(q => !q.done) || null, done: steps.length > 0 && steps.every(q => q.done) };
     const ranks = key => quests.filter(q => q.kind === 'rank' && q.field === key).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
     const special = key => quests.find(q => q.kind === 'field' && q.field === key) || null;
-    return { fields, quests, challenges, state, titles, achieved, tutorial, ranks, special };
+    return { fields, quests, challenges, state, titles, titleLabel, achieved, tutorial, ranks, special };
   }
   function starter(key, map) {
     const r = map.region(key); if (!r) return null;

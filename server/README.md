@@ -48,3 +48,16 @@ the service rate-limits by the actual connecting address, which may be shared by
 
 `GET /api/health` returns a JSON health response. Back up the private database using SQLite's
 online backup facility or snapshot the entire data volume with the service stopped.
+
+### Link GitHub Pages to the account server
+
+After deploying the full game, open the repository’s **Settings → Secrets and variables →
+Actions → Variables** and set the repository variable `ATLAS_ACCOUNT_ORIGIN` to the server’s
+public HTTPS origin, such as `https://atlas.example.org`. Use the same origin as `PUBLIC_ORIGIN`.
+Run **Actions → Publish Math Atlas → Run workflow** to update Pages. The **Online friends**
+panel then links to the account server and shows its host name. Players enter credentials on
+that server. Existing Pages progress is stored under the Pages origin. To carry it over, export
+it from **Data** on Pages and import it under **Data** on the account server.
+
+Leaving the variable empty keeps friend codes available on Pages and explains where account
+features become available. Removing the variable and rerunning the workflow removes the link.

@@ -4,9 +4,78 @@
 (() => {
   const { game, ui } = MA, { h } = ui;
   const $ = id => document.getElementById(id);
-  const dark = matchMedia('(prefers-color-scheme: dark)'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const A = { cat: null, world: null, map: null, progress: null, view: null, night: dark.matches, base: {}, stack: [], canvas: null, mini: null };
+  const { t, field } = MA.lang;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const A = { cat: null, world: null, map: null, progress: null, view: null, night: document.documentElement.dataset.theme === 'dark', base: {}, stack: [], canvas: null, mini: null };
   window.MA.app = A; // for tests and debugging
+
+  function shellLabels() {
+    document.title = t('Math Atlas · 수학 전공서 지도', 'Math Atlas · Mathematics book map');
+    const tools = [
+      ['btnQuests', '퀘스트', 'Quests', ' (Q)'], ['btnShelf', '책장', 'Bookshelf', ' (B)'],
+      ['btnList', '목록', 'Fields', ' (L)'], ['btnFriends', '동료', 'Friends', ' (F)'],
+      ['btnData', '데이터', 'Data', ''], ['btnSettings', '설정', 'Settings', ''],
+    ];
+    for (const [id, ko, en, shortcut] of tools) {
+      const button = $(id);
+      button.querySelector('span').textContent = t(ko, en);
+      button.title = id === 'btnSettings' ? t('설정 / Settings', 'Settings / 설정') : t(ko, en) + shortcut;
+      button.setAttribute('aria-label', button.title);
+    }
+    $('search').placeholder = t('검색 · Search (/)', 'Search (/)');
+    document.querySelector('label[for="search"]').textContent = t('책, 저자, 장 제목, 분야 검색', 'Search books, authors, chapters, or fields');
+    $('map').setAttribute('aria-roledescription', t('지도', 'map'));
+    const labels = [
+      ['map', '수학 전공서 지도. 분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다.', 'Mathematics atlas. Fields are regions and books are towns. Explore using the field list.'],
+      ['hud', '레벨', 'Level'], ['xpbar', '다음 레벨까지의 경험치', 'XP toward next level'],
+      ['tutorialCard', '튜토리얼', 'Tutorial'], ['tools', '도구', 'Tools'],
+      ['zoomIn', '확대 (+)', 'Zoom in (+)'], ['zoomOut', '축소 (−)', 'Zoom out (−)'],
+      ['zoomFit', '전체 지도 (0)', 'Whole map (0)'], ['zoom', '확대 및 축소', 'Zoom'],
+      ['minimap', '미니맵. 클릭하면 이동합니다.', 'Minimap. Click to move the view.'],
+      ['panelClose', '닫기 (Esc)', 'Close (Esc)'], ['panelBack', '뒤로', 'Back'],
+    ];
+    for (const [id, ko, en] of labels) $(id).setAttribute('aria-label', t(ko, en));
+    $('loading').firstElementChild.textContent = t('지도를 그리는 중…', 'Drawing the map…');
+  }
+
+  function updatePalette() {
+    MA.settings.apply();
+    const night = document.documentElement.dataset.theme === 'dark';
+    if (night === A.night) return;
+    A.night = night;
+    ui.chrome(night);
+    paint();
+  }
+
+  function settingsPanel() {
+    const { prefs, set } = MA.settings;
+    function choice(id, label, value, options, change) {
+      const select = h('select', { id, onchange: event => change(event.target.value) },
+        options.map(([key, text]) => h('option', { value: key }, text)));
+      select.value = value;
+      return h('label', { class: 'setting-row' }, label, select);
+    }
+    return [
+      h('h2', { tabindex: '-1' }, t('설정', 'Settings')),
+      choice('atlasLanguage', t('언어 / Language', 'Language / 언어'), prefs.language,
+        [['ko', '한국어'], ['en', 'English']], language => {
+          set('language', language);
+          A.map = game.summarize(A.cat, A.progress);
+          A.view.v.map = A.map;
+          shellLabels();
+          hud(); tutorialCard(); scaleBar();
+          if (!$('results').hidden) search();
+          ui.hideTip();
+          renderPanel(false);
+          $('atlasLanguage').focus({ preventScroll: true });
+        }),
+      MA.settings.prefs.language === 'en' ? h('p', null, 'Chapter questions are currently in Korean.') : null,
+      choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
+        ['system', t('기기 설정 따르기', 'System default')],
+        ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
+      ], theme => { set('theme', theme); updatePalette(); }),
+    ];
+  }
 
   function fail(msg) { const l = $('loading'); l.hidden = false; l.textContent = msg }
 
@@ -32,23 +101,23 @@
   function hud() {
     const lv = A.map.level, g = A.map.game, title = g.titles.includes(A.progress.title) ? A.progress.title : '';
     $('lv').textContent = 'Lv ' + lv.level;
-    $('title').textContent = title ? "'" + title + "'" : '';
+    $('title').textContent = title ? "'" + g.titleLabel(title) + "'" : '';
     $('xpfill').style.width = Math.round(100 * lv.within / lv.needed) + '%';
     const xb = $('xpbar'); xb.setAttribute('aria-valuemax', lv.needed); xb.setAttribute('aria-valuenow', lv.within);
-    $('xptext').textContent = lv.within + ' / ' + lv.needed + ' XP · 총 ' + lv.total + ' XP';
+    $('xptext').textContent = lv.within + ' / ' + lv.needed + t(' XP · 총 ', ' XP · Total ') + lv.total + ' XP';
     const c = g.challenges[0], btn = $('nextChallenge');
     btn.hidden = !c;
     if (c) {
       const s = c.starter && A.map.books.get(c.starter);
-      const need = g.fields.get(c.field).requirement.groups.filter(x => !x.some(a => a.met)).map(x => x.map(a => a.label).join(' 또는 ')).join(' · ');
-      btn.textContent = '다음: ' + A.map.region(c.field).ko + (c.reason === 'closest' ? ' · ' + need : s ? ' · 『' + s.title + '』' : '');
+      const need = g.fields.get(c.field).requirement.groups.filter(x => !x.some(a => a.met)).map(x => x.map(a => a.label).join(t(' 또는 ', ' or '))).join(' · ');
+      btn.textContent = t('다음: ', 'Next: ') + field(A.map.region(c.field)) + (c.reason === 'closest' ? ' · ' + need : s ? ' · 『' + s.title + '』' : '');
       btn.title = c.reason === 'closest' ? g.fields.get(c.field).requirement.text : '';
       btn.onclick = () => openField(c.field, { fly: true });
     }
   }
   function scaleBar() {
     const z = A.view.scale() / A.view.v.dpr, L = [10, 20, 50, 100, 200, 500, 1000].find(l => l * z >= 60) || 1000;
-    const el = $('scale'); el.querySelector('span').style.width = Math.round(L * z) + 'px'; el.querySelector('small').textContent = (L / 10) + ' 리그';
+    const el = $('scale'); el.querySelector('span').style.width = Math.round(L * z) + 'px'; el.querySelector('small').textContent = (L / 10) + t(' 리그', ' leagues');
   }
 
   // ---- panels ----
@@ -101,14 +170,14 @@
     game.save(A.progress);
     paint(); hud(); tutorialCard();
     if (A.stack.length) renderPanel(false);
-    if (A.map.level.level > before) ui.toast('레벨 업! Lv ' + A.map.level.level, '총 ' + A.map.level.total + ' XP');
-    for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? '지도에서 안개가 걷혔습니다' : null, 5200);
+    if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
+    for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
   }
   // Soft locks: studying in a locked field is allowed; the first time, say what is recommended first.
   function warnLocked(id) {
     const f = A.cat.byId.get(id).primary;
     if (!f || A.map.game.state(f) !== 'locked' || A.progress.warned.includes(f)) return;
-    ui.toast('권장 선행 미충족', A.map.region(f).ko + ': ' + A.map.game.fields.get(f).requirement.text, 5200);
+    ui.toast(t('권장 선행 미충족', 'Recommended prerequisites pending'), field(A.map.region(f)) + ': ' + A.map.game.fields.get(f).requirement.text, 5200);
     A.progress = { ...A.progress, warned: [...A.progress.warned, f] };
   }
   async function toggleStage(id, n, on) {
@@ -116,8 +185,8 @@
     const stage = b?.stages.find(s => s.n === n);
     if (!stage || (n in (A.progress.cleared[id] || {})) === on || $('dialogWrap')) return;
     if (on && !await ui.chapterChallenge(b, stage)) return;
-    if (!on && !MA.challenge.bank(id, n) && !await ui.confirmBox('이 장의 완료 기록을 지울까요?',
-      '획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', '완료 취소')) return;
+    if (!on && !MA.challenge.bank(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+      t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
     if ((n in (A.progress.cleared[id] || {})) === on) return;
     warnLocked(id);
     setProgress(game.clearStage(A.progress, b, n, on));
@@ -130,7 +199,7 @@
   function tutorialCard() {
     const card = $('tutorialCard'), body = ui.tutorial(A, true);
     card.hidden = !body;
-    if (body) { const t = A.map.game.tutorial; card.replaceChildren(h('h2', null, '튜토리얼 ' + (t.steps.indexOf(t.active) + 1) + '/' + t.steps.length), ...[body].flat(Infinity).filter(Boolean)) }
+    if (body) { const tutorial = A.map.game.tutorial; card.replaceChildren(h('h2', null, t('튜토리얼 ', 'Tutorial ') + (tutorial.steps.indexOf(tutorial.active) + 1) + '/' + tutorial.steps.length), ...[body].flat(Infinity).filter(Boolean)) }
     measureInsets();
   }
   // Screen areas covered by the HUD and toolbars; the fit view and home view stay clear of them.
@@ -156,22 +225,22 @@
   const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(game.normalize(p), A.cat));
   async function importText(text) {
     let p; try { p = JSON.parse(text) } catch { p = null }
-    if (!game.validProgress(p)) { ui.toast('가져오기 실패', '올바른 Math Atlas 진행 데이터가 아닙니다.'); return false }
-    if (!await ui.confirmBox('가져오기', '가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', '덮어쓰기')) return false;
-    setProgress(tidy(p)); ui.toast('가져오기 완료', 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
+    if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
+    if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
+    setProgress(tidy(p)); ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
     return true;
   }
   const importProgress = async file => importText(await file.text());
   async function resetProgress() {
-    if (!await ui.confirmBox('초기화', '진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', '모두 지우기')) return;
-    setProgress(MA.friends.ensureProfile(game.empty())); ui.toast('초기화했습니다');
+    if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
+    setProgress(MA.friends.ensureProfile(game.empty())); ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
   async function copyText(text, field) {
-    try { await navigator.clipboard.writeText(text); ui.toast('복사했습니다'); return true }
+    try { await navigator.clipboard.writeText(text); ui.toast(t('복사했습니다', 'Copied')); return true }
     catch {
-      if (!field) { field = h('textarea', { rows: '6', readonly: true, class: 'copy-field' }, text); ui.dialog('직접 복사하기', [h('p', null, '자동 복사가 막혔습니다. 아래 내용을 선택해 복사하세요.'), field], [{ label: '닫기', value: true, primary: true }]) }
-      field.focus(); field.select(); ui.toast('자동 복사가 막혔습니다', '선택된 내용을 Ctrl+C(⌘C)로 복사하세요');
+      if (!field) { field = h('textarea', { rows: '6', readonly: true, class: 'copy-field' }, text); ui.dialog(t('직접 복사하기', 'Copy manually'), [h('p', null, t('자동 복사가 막혔습니다. 아래 내용을 선택해 복사하세요.', 'Select and copy the text below.')), field], [{ label: t('닫기', 'Close'), value: true, primary: true }]) }
+      field.focus(); field.select(); ui.toast(t('자동 복사가 막혔습니다', 'Clipboard unavailable'), t('선택된 내용을 Ctrl+C(⌘C)로 복사하세요', 'Copy the selection with Ctrl+C (⌘C).'));
       return false;
     }
   }
@@ -180,7 +249,7 @@
   // ---- friends ----
   function setProfile(patch) {
     const pr = MA.friends.profileOf(A.progress), next = { ...pr, ...patch };
-    next.nick = MA.friends.cleanText(next.nick, 20) || '탐험가';
+    next.nick = MA.friends.cleanText(next.nick, 20) || t('탐험가', 'Explorer');
     setProgress({ ...A.progress, profile: next });
   }
   async function openShare() {
@@ -192,19 +261,19 @@
     const r = await MA.friends.decode(text, A.cat);
     if (r.error) { box.replaceChildren(h('p', { class: 'notice', role: 'alert' }, r.error)); return }
     const old = MA.friends.list(A.progress).find(f => f.id === r.card.id);
-    box.replaceChildren(h('p', null, old ? '이미 있는 친구의 카드입니다. 더 새로운 카드면 갱신됩니다.' : '이 카드를 추가할까요?'),
-      ui.friendCard(A, r.card, h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'friendAdd', onclick: () => addFriend(r.card) }, old ? '갱신' : '추가'))));
+    box.replaceChildren(h('p', null, old ? t('이미 있는 친구의 카드입니다. 더 새로운 카드면 갱신됩니다.', 'This friend is already listed. A newer card will update their record.') : t('이 카드를 추가할까요?', 'Add this friend card?')),
+      ui.friendCard(A, r.card, h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'friendAdd', onclick: () => addFriend(r.card) }, old ? t('갱신', 'Update') : t('추가', 'Add')))));
   }
   function addFriend(card) {
     const r = MA.friends.add(A.progress, card);
-    const msg = { added: ['친구 추가: ' + card.nick], updated: ['업데이트됨: ' + card.nick], older: ['더 오래된 카드입니다', '갖고 있는 카드가 더 새롭습니다.'], same: ['이미 같은 카드가 있습니다'], self: ['내 카드입니다', '내 카드는 친구로 추가할 수 없습니다.'] }[r.result];
+    const msg = { added: [t('친구 추가: ', 'Friend added: ') + card.nick], updated: [t('업데이트됨: ', 'Updated: ') + card.nick], older: [t('더 오래된 카드입니다', 'Older card'), t('갖고 있는 카드가 더 새롭습니다.', 'You already have a newer card.')], same: [t('이미 같은 카드가 있습니다', 'You already have this card.')], self: [t('내 카드입니다', 'This is your card.'), t('내 카드는 친구로 추가할 수 없습니다.', 'You cannot add yourself as a friend.')] }[r.result];
     ui.toast(msg[0], msg[1]);
     if (r.progress !== A.progress) setProgress(r.progress);
     return r.result;
   }
   async function removeFriend(id) {
     const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return;
-    if (!await ui.confirmBox('친구 삭제', f.nick + ' 님을 친구 목록에서 지울까요?', '삭제')) return;
+    if (!await ui.confirmBox(t('친구 삭제', 'Remove friend'), t(f.nick + ' 님을 친구 목록에서 지울까요?', 'Remove ' + f.nick + ' from your friends?'), t('삭제', 'Remove'))) return;
     setProgress(MA.friends.remove(A.progress, id));
   }
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
@@ -215,9 +284,9 @@
     const q = $('search').value, box = $('results'), hits = game.search(A.cat, q, 30);
     if (!q.trim()) { box.hidden = true; box.replaceChildren(); return }
     box.hidden = false;
-    if (!hits.length) { box.replaceChildren(h('p', { style: 'padding:6px' }, '찾는 책이나 분야가 없습니다.')); return }
+    if (!hits.length) { box.replaceChildren(h('p', { style: 'padding:6px' }, t('찾는 책이나 분야가 없습니다.', 'No matching books or fields.'))); return }
     box.replaceChildren(...hits.map(x => {
-      if (x.kind === 'field') { const r = A.map.region(x.key); return h('button', { class: 'result', role: 'option', type: 'button', onclick: () => pick(() => openField(x.key, { fly: true })) }, h('div', null, '분야 · ' + r.ko, h('small', null, r.en))) }
+      if (x.kind === 'field') { const r = A.map.region(x.key); return h('button', { class: 'result', role: 'option', type: 'button', onclick: () => pick(() => openField(x.key, { fly: true })) }, h('div', null, t('분야 · ', 'Field · ') + field(r), h('small', null, t(r.en, r.ko)))) }
       const b = A.map.books.get(x.id), s = x.stage && A.cat.byId.get(x.id).stages.find(t => t.n === x.stage);
       return h('button', { class: 'result', role: 'option', type: 'button', onclick: () => pick(() => openBook(x.id, { fly: true })) }, ui.coverOf(A, x.id),
         h('div', null, b.title, h('small', null, [b.author, s ? (s.label || s.n) + '. ' + s.title : ''].filter(Boolean).join(' · '))));
@@ -228,7 +297,7 @@
   // ---- map hooks ----
   function roadTip(road) {
     const a = A.map.books.get(road.from), b = A.map.books.get(road.to), r = A.map.roads.find(x => x.from === road.from && x.to === road.to && x.kind === road.kind);
-    return [h('b', null, ui.KIND[road.kind] + (r && r.ahead ? ' · 앞길' : '')), h('div', null, (a.author ? a.author + ' 『' : '『') + a.title + '』'), h('div', null, '→ ' + (b.author ? b.author + ' 『' : '『') + b.title + '』'), road.why ? h('small', null, road.why) : null].filter(Boolean);
+    return [h('b', null, ui.KIND[road.kind] + (r && r.ahead ? t(' · 앞길', ' · Next road') : '')), h('div', null, (a.author ? a.author + ' 『' : '『') + a.title + '』'), h('div', null, '→ ' + (b.author ? b.author + ' 『' : '『') + b.title + '』'), road.why ? h('small', null, road.why) : null].filter(Boolean);
   }
   const hooks = {
     onTap(hit, road, p) {
@@ -265,8 +334,9 @@
   }
 
   async function boot() {
+    shellLabels();
     ui.chrome(A.night);
-    if (!window.CATALOG) return fail('catalog.js를 불러오지 못했습니다.');
+    if (!window.CATALOG) return fail(t('catalog.js를 불러오지 못했습니다.', 'Could not load the catalog.'));
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
     const loaded = tidy(game.load());
@@ -283,7 +353,7 @@
     $('loading').hidden = true;
     for (const x of first.fresh) ui.toast(x.text);
     wire();
-    const openInvitation = () => { if (MA.accounts.inviteToken()) $('btnFriends').click(); };
+    const openInvitation = () => { if (MA.accounts.inviteToken() || location.hash === '#account') $('btnFriends').click(); };
     window.addEventListener('hashchange', openInvitation);
     openInvitation();
     document.body.dataset.ready = '1';
@@ -296,6 +366,7 @@
     $('btnQuests').onclick = () => openPanel(() => ui.panels.quests(A));
     $('btnShelf').onclick = () => openPanel(() => ui.panels.shelf(A));
     $('btnList').onclick = () => openPanel(() => ui.panels.list(A));
+    $('btnSettings').onclick = () => openPanel(settingsPanel);
     $('btnData').onclick = () => openPanel(() => ui.panels.data(A));
     $('btnFriends').onclick = () => openPanel(() => ui.panels.friends(A));
     $('panelClose').onclick = closePanel;
@@ -331,10 +402,11 @@
       if (e.key.startsWith('Arrow') && e.target.closest('#panel,#results')) return;
       A.view.key(e);
     });
-    dark.addEventListener('change', () => { A.night = dark.matches; ui.chrome(A.night); paint() });
+    MA.settings.media.addEventListener('change', updatePalette);
+    updatePalette();
     still.addEventListener('change', () => { A.view.v.reduce = still.matches });
     window.addEventListener('resize', () => { measureInsets(); scaleBar() });
   }
 
-  boot().catch(err => { console.error(err); fail('지도를 그리지 못했습니다: ' + err.message) });
+  boot().catch(err => { console.error(err); fail(t('지도를 그리지 못했습니다: ', 'Could not draw the map: ') + err.message) });
 })();
