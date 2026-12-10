@@ -12,7 +12,7 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs']) require('../questions/' + name + '.js');
+for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory']) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();
@@ -29,7 +29,7 @@ for (const b of cat.books) {
     if (b.categories[0] === 'combinatorics') assert.ok(bank, 'Missing island chapter ' + b.id + '/' + s.n);
     if (!bank) continue;
     covered++;
-    assert.equal(bank.length, 5);
+    assert.ok(bank.length >= 3);
     bank.forEach(q => prompts.add(q.prompt));
     const round = MA.challenge.draw(b.id, s.n);
     assert.ok([2, 3].includes(round.length));
@@ -41,4 +41,35 @@ for (const b of cat.books) {
   }
 }
 assert.equal(MA.challenge.draw('unknown', -1).length, 0);
+for (const key of MA.challenge.assignments()) {
+  const [book,n]=key.split('/');
+  assert.ok(catalogStages.get(book)?.has(Number(n)), 'Unknown chapter '+key);
+}
+assert.ok(covered >= 643 && prompts.size >= 1660);
+const df=MA.challenge.bank('df',3), fr=MA.challenge.bank('fraleigh',14);
+assert.equal(df.length,15);
+assert.equal(fr.length,10);
+assert.ok(fr.every(q=>df.some(d=>d.id===q.id)));
+for(let seed=1;seed<=40;seed++){
+  let state=seed;
+  const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  const a=MA.challenge.draw('df',3,rng);
+  assert.equal(a.length,3);
+  assert.equal(new Set(a.map(q=>q.topic)).size,3);
+  assert.equal(new Set(MA.challenge.draw('fraleigh',14,rng).map(q=>q.topic)).size,2);
+}
+const api=MA.challenge;
+api.assignTopics('fixture',1,['group.normal','group.quotient'],{minDifficulty:2,maxDifficulty:3});
+assert.ok(api.bank('fixture',1).every(q=>q.difficulty>=2 && q.difficulty<=3));
+const rejects=f=>{let failed=false;try{f()}catch{failed=true}assert.ok(failed)};
+rejects(()=>api.assignTopics('fixture',1,['group.normal']));
+rejects(()=>api.assignTopics('fixture',2,['unknown']));
+rejects(()=>api.assignTopics('fixture',2,['group.normal','group.normal']));
+rejects(()=>api.assignTopics('fixture',2,['group.normal'],{minDifficulty:3}));
+rejects(()=>api.assignTopics('fixture',2,['group.normal'],{minDifficulty:0}));
+const literal='\\(\\lvert G\\rvert=4\\), |G|';
+api.registerTopic('test.literal',[1,2,3].map(i=>({id:'test.literal.q'+i,language:'en',difficulty:i,prompt:literal+i,choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
+api.assignTopics('fixture',3,['test.literal']);
+assert.equal(api.bank('fixture',3)[0].prompt,literal+'1');
+
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });

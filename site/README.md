@@ -32,6 +32,8 @@ fields. Combinatorics Island and Pugh are also fully playable. Books share quest
 awaiting questions. Earlier clears keep their recorded XP through reloads and imports.
 The question sources and explicit chapter assignments live in `questions/`.
 
+New authoring: `MA.challenge.registerTopic(topic, records)` accepts stable IDs prefixed by topic, difficulty 1–3, language (`ko`/`en`), prompt, choices (3–5), answerIndex and why. `assignTopics(bookId, stageNumber, [topicIds], {minDifficulty, maxDifficulty})` maps pools to a chapter. Each attempt covers each of two or three topics; for more than three, three distinct topics are sampled per attempt. Legacy `register`/`assign` remains supported. Do not reorder legacy rows or change book/stage IDs. Use original, reviewed content; chapter titles alone do not establish equivalence. The group-theory pilot covers shared fundamentals, not every theorem in the chapters. KaTeX rendering remains separate; structured records preserve pipes and LaTeX backslashes.
+
 ## Opening the map
 
 The loading bar follows catalog preparation, terrain generation, and drawing. The level display,
