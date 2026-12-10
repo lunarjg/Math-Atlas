@@ -122,12 +122,14 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const forwarded=req.headers['x-real-ip'];
         if (trustedProxy && ip===trustedProxy && typeof forwarded==='string' && isIP(forwarded)) ip=forwarded;
         const fresh=await store.authenticate(path.slice(5),data.username,data.password,ip,token,data.invite);
+        library.revokeInvalidStreams();
         res.setHeader('Set-Cookie',cookie(fresh));
         return json(res,route==='POST /api/signup'?201:200,store.session(store.getUser(fresh)));
       }
       if (route==='POST /api/logout') {
         await body(req,[]);
         store.logout(token);
+        library.revokeInvalidStreams();
         res.setHeader('Set-Cookie',cookie(''));
         return json(res,200,store.session(null));
       }
@@ -136,7 +138,7 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         // EventSource cannot send an Origin header; browsers that label requests must say same-origin.
         const site=req.headers['sec-fetch-site'];
         if (site!==undefined && site!=='same-origin') throw new HttpError(403,'이 사이트에서 다시 시도하세요.');
-        return library.events(req,res,user,new URL(req.url,origin));
+        return library.events(req,res,user,new URL(req.url,origin), () => store.getUser(token)?.id === user.id);
       }
       if (LIBRARY.has(route)) {
         const [keys,optional,action]=LIBRARY.get(route);

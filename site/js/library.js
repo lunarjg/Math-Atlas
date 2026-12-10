@@ -544,15 +544,17 @@ MA.library = (() => {
       const es = new EventSource('/api/library/events?conn=' + encodeURIComponent(L.conn));
       L.es = es;
       es.addEventListener('state', e => {
+        if (!active || L.es !== es) return;
         let data; try { data = JSON.parse(e.data) } catch { return }
         if (!Array.isArray(data.seats)) return;
         L.seats = data.seats; L.online = data.online; L.capacity = data.capacity; L.recvAt = Date.now();
         if (L.reason !== 'connected') setStatus('connected', t('다시 연결됐어요.', 'Reconnected.'), [[t('혼자 공부로 바꾸기', 'Switch to studying alone'), () => { leaveServer(); solo('chosen') }]]);
         else render();
       });
-      es.addEventListener('replaced', () => replaced());
-      es.addEventListener('expired', () => { es.close(); join() });
-      es.addEventListener('closing', () => { es.close(); reconnectLater() });
+      es.addEventListener('signed-out', () => { if (L.es === es) solo('signed-out') });
+      es.addEventListener('replaced', () => { if (L.es === es) replaced() });
+      es.addEventListener('expired', () => { if (L.es === es) { es.close(); join() } });
+      es.addEventListener('closing', () => { if (L.es === es) { es.close(); reconnectLater() } });
       es.onerror = () => { if (es.readyState === EventSource.CLOSED && L.es === es) reconnectLater() };
     }
     async function beat() {

@@ -45,6 +45,7 @@
     const page = Math.random().toString(36).slice(2, 12);
     let s = null, lastSave = 0;
     const owner = () => read(SESSION_KEY)?.owner;
+    function owns() { if (s && owner() !== page) s = null; return Boolean(s) }
     function valid(raw) {
       return raw && raw.v === 1 && BOOK.test(raw.book) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
         ['shared', 'solo'].includes(raw.mode) && Number.isFinite(raw.started) && Number.isFinite(raw.mark) &&
@@ -82,31 +83,31 @@
         if (!raw) { write(SESSION_KEY, null); return null }
         const t = now();
         s = { ...raw, acc: num(raw.acc), pending: 0 };
-        if (t - raw.mark > STALE || t < raw.started) { api.finish(); return null }
+        if (t - raw.mark > STALE || t < raw.started) { write(SESSION_KEY, { ...raw, owner: page }); api.finish(); return null }
         advance(t);
         save(t, true);
         return s;
       },
       peek() { return valid(read(SESSION_KEY)) },
       tick() {
-        if (s && owner() !== page) { s = null; return 0 }
+        if (!owns()) return 0
         const t = now(); advance(t); save(t, false); return s ? s.acc : 0;
       },
       // Lets go of the session without ending it, for the window that takes it over.
       release() { if (s && owner() === page) { api.flush() } s = null },
-      flush() { const t = now(); advance(t); save(t, true) },
-      pause() { if (!s || !s.running) return; api.flush(); s.running = false; save(now(), true) },
-      resume() { if (!s || s.running) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
+      flush() { if (!owns()) return; const t = now(); advance(t); save(t, true) },
+      pause() { if (!owns() || !s.running) return; api.flush(); s.running = false; save(now(), true) },
+      resume() { if (!owns() || s.running) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
       setChapter(book, chapter) {
-        if (!s) return;
+        if (!owns()) return;
         api.flush();
         s.book = book; s.chapter = chapter;
         save(now(), true);
       },
-      setMode(mode, seat) { if (!s) return; s.mode = mode; s.seat = seat; save(now(), true) },
+      setMode(mode, seat) { if (!owns()) return; s.mode = mode; s.seat = seat; save(now(), true) },
       // Ends the session and returns its summary.
       finish() {
-        if (!s) return null;
+        if (!owns()) return null;
         const t = now();
         advance(t); save(t, true);
         const done = { book: s.book, chapter: s.chapter, start: s.started, ms: s.acc };

@@ -308,3 +308,19 @@ test('closing the server ends open event streams', async t => {
   await new Promise(resolve => f.server.close(resolve));
   await s.until(e => e.event === 'end');
 });
+
+// Signing out must immediately revoke the existing SSE stream and release its seat.
+test('logout revokes a live library stream and removes its seat', async t => {
+  const f = await fixture(t);
+  const a = await f.user('lib_logout');
+  const joined = await a.join();
+  assert.equal(joined.status, 200);
+  const stream = f.stream(a.cookie, joined.data.conn);
+  assert.equal((await stream.ready).status, 200);
+  await stream.until(e => e.event === 'state');
+  assert.equal((await f.send('POST', '/api/logout', {}, a.cookie)).status, 200);
+  await stream.until(e => e.event === 'signed-out');
+  await stream.until(e => e.event === 'end');
+  assert.equal(f.server.library.snapshot('main').online, 0);
+  assert.equal((await a.post('heartbeat', {conn:joined.data.conn})).status, 401);
+});

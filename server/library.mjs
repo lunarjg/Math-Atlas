@@ -106,9 +106,18 @@ export function openLibrary(store, options = {}) {
     }));
     return { room, capacity: capacityOf(room), online: seats.length, at: now, seats };
   }
+  // An SSE request can outlive its session cookie. Revalidate before broadcasting and on sweeps.
+  function revokeInvalidStreams() {
+    for (const [uid, s] of streams) if (!s.authorized()) {
+      const gone = stmt('DELETE FROM library_seats WHERE user_id=? AND conn=? RETURNING room').get(uid, s.conn);
+      endStream(uid, 'signed-out');
+      if (gone) changed(gone.room);
+    }
+  }
   function flush() {
     flushing = null;
     if (closed) return;
+    revokeInvalidStreams();
     for (const room of dirty) {
       const snap = snapshot(room);
       for (const s of streams.values()) if (s.room === room) send(s.res, 'state', { ...snap, you: s.pid });
@@ -120,6 +129,7 @@ export function openLibrary(store, options = {}) {
     flushing ??= setImmediate(flush);
   }
   function expire() {
+    revokeInvalidStreams();
     const gone = stmt('DELETE FROM library_seats WHERE lease<=? RETURNING user_id, room, conn').all(Date.now());
     for (const g of gone) {
       const s = streams.get(g.user_id);
@@ -234,7 +244,7 @@ export function openLibrary(store, options = {}) {
   }
 
   // GET /api/library/events?conn=…: the live room for the player holding that connection.
-  function events(req, res, user, url) {
+  function events(req, res, user, url, authorized) {
     const conn = url.searchParams.get('conn');
     if (typeof conn !== 'string' || !CONN.test(conn)) throw new HttpError(400, '도서관 요청 값을 확인하세요.');
     const row = mine(user.id, conn);
@@ -244,12 +254,15 @@ export function openLibrary(store, options = {}) {
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store',
       'X-Accel-Buffering': 'no', Connection: 'keep-alive' });
     res.write('retry: 3000\n\n');
-    const entry = { res, conn, room: row.room, pid: row.pid };
+    const entry = { res, conn, room: row.room, pid: row.pid, authorized };
     streams.set(user.id, entry);
     send(res, 'state', { ...snapshot(row.room), you: row.pid });
     req.socket.setKeepAlive(true, 10000);
     res.on('close', () => {
-      if (streams.get(user.id) === entry) streams.delete(user.id);
+      // A superseded stream with the same conn must not shorten its replacement's lease.
+      const current = streams.get(user.id);
+      if (current && current !== entry) return;
+      if (current === entry) streams.delete(user.id);
       if (closed) return;
       // Lost stream: keep the seat only for the grace period unless the player reconnects.
       stmt('UPDATE library_seats SET lease=MIN(lease, ?) WHERE user_id=? AND conn=?').run(Date.now() + GRACE, user.id, conn);
@@ -260,6 +273,6 @@ export function openLibrary(store, options = {}) {
     for (const id of [...streams.keys()]) endStream(id, 'closing');
   }
   store.onClose(() => { closed = true; clearInterval(sweeper); clearInterval(pinger); if (flushing) clearImmediate(flushing); closeAll(); });
-  return { join, heartbeat, update, leave, befriend, events, snapshot, expire, closeAll,
+  return { join, heartbeat, update, leave, befriend, events, snapshot, expire, closeAll, revokeInvalidStreams,
     streams: () => streams.size, rooms: Object.keys(rooms), KEYS: PROFILE_KEYS };
 }
