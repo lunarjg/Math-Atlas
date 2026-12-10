@@ -19,7 +19,7 @@ const data=[
    ],
    [
     "refine",
-    2,
+    1,
     "partition을 refine하면 Darboux upper sum은?",
     [
      "증가하지 않는다",
@@ -30,7 +30,7 @@ const data=[
    ],
    [
     "lower",
-    2,
+    1,
     "partition을 refine하면 Darboux lower sum은?",
     [
      "감소하지 않는다",
@@ -41,7 +41,7 @@ const data=[
    ],
    [
     "criterion",
-    2,
+    3,
     "bounded f:[a,b]→ℝ가 Riemann integrable일 Lebesgue criterion은?",
     [
      "불연속점 집합이 Lebesgue null",
@@ -121,7 +121,7 @@ const data=[
   [
    [
     "triangle",
-    2,
+    1,
     "metric d가 만족해야 하는 triangle inequality는?",
     [
      "d(x,z)≤d(x,y)+d(y,z)",
@@ -132,7 +132,7 @@ const data=[
    ],
    [
     "cauchy",
-    2,
+    1,
     "complete metric space에서 모든 Cauchy sequence는?",
     [
      "공간 안에서 수렴",
@@ -154,7 +154,7 @@ const data=[
    ],
    [
     "compact",
-    2,
+    3,
     "metric space의 compactness와 동치인 것은?",
     [
      "complete이고 totally bounded",
@@ -208,7 +208,7 @@ const data=[
    ],
    [
     "equiv",
-    2,
+    3,
     "같은 위상을 유도하는 두 metric은?",
     [
      "수렴 수열은 같지만 Cauchy 수열은 다를 수 있음",
@@ -235,7 +235,7 @@ const data=[
   [
    [
     "t1",
-    2,
+    1,
     "T₁ 공간에서 singleton은?",
     [
      "closed",
@@ -246,7 +246,7 @@ const data=[
    ],
    [
     "haus",
-    2,
+    1,
     "Hausdorff 공간에서 서로 다른 두 점은?",
     [
      "서로소 열린 근방으로 분리 가능",
@@ -257,7 +257,7 @@ const data=[
    ],
    [
     "regular",
-    2,
+    1,
     "regular T₁ 공간의 분리 대상은?",
     [
      "점과 그 점을 포함하지 않는 closed set",
@@ -268,7 +268,7 @@ const data=[
    ],
    [
     "normal",
-    2,
+    1,
     "normal T₁ 공간의 분리 대상은?",
     [
      "서로소 closed sets",
@@ -279,7 +279,7 @@ const data=[
    ],
    [
     "urysohn",
-    2,
+    3,
     "normal T₁ 공간의 서로소 closed sets A,B에 대한 Urysohn lemma는?",
     [
      "f:X→[0,1] 연속, f(A)⊆{0}, f(B)⊆{1} 존재",
@@ -290,7 +290,7 @@ const data=[
    ],
    [
     "compacthaus",
-    2,
+    3,
     "compact Hausdorff 공간은?",
     [
      "normal",
@@ -350,7 +350,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "real-valued measurable f의 정의와 동치인 것은?",
     [
      "모든 a∈ℝ에 대해 {f>a}가 measurable",
@@ -361,7 +361,7 @@ const data=[
    ],
    [
     "indicator",
-    2,
+    1,
     "measurable space의 집합 A에 대해 1_A가 measurable일 조건은?",
     [
      "A가 measurable",
@@ -465,7 +465,7 @@ const data=[
   [
    [
     "measure",
-    2,
+    1,
     "f_n→f in measure의 정의는?",
     [
      "모든 ε>0에 대해 μ({∣f_n−f∣>ε})→0",
@@ -487,7 +487,7 @@ const data=[
    ],
    [
     "sub",
-    2,
+    3,
     "in-measure convergence를 하는 수열에서 얻을 수 있는 것은?",
     [
      "a.e. 수렴하는 subsequence",
@@ -498,7 +498,7 @@ const data=[
    ],
    [
     "egorov",
-    2,
+    3,
     "finite measure space에서 a.e. 수렴하는 유한 실수값 함수열에 Egorov theorem을 적용하면?",
     [
      "임의로 작은 측도의 예외 집합 밖에서 uniform convergence",
@@ -580,7 +580,7 @@ const data=[
   [
    [
     "rect",
-    2,
+    1,
     "product measure에서 measurable rectangle A×B의 측도는?",
     [
      "μ(A)ν(B) (0·∞=0)",
@@ -591,7 +591,7 @@ const data=[
    ],
    [
     "area",
-    2,
+    1,
     "Lebesgue rectangle [0,3]×[0,4]의 면적은?",
     [
      "integer",
@@ -612,7 +612,7 @@ const data=[
    ],
    [
     "fubini",
-    2,
+    3,
     "σ-finite product space에서 f∈L¹이면?",
     [
      "a.e. section 적분 가능, iterated integrals 동일",
@@ -691,7 +691,7 @@ const data=[
   [
    [
     "complete",
-    2,
+    1,
     "Hilbert space의 정의는?",
     [
      "complete inner product space",
@@ -848,7 +848,7 @@ const data=[
    ],
    [
     "embed",
-    2,
+    3,
     "canonical map J:X→X**의 norm 관계는?",
     [
      "∥Jx∥=∥x∥",
@@ -870,7 +870,7 @@ const data=[
    ],
    [
     "quotient",
-    2,
+    3,
     "closed proper subspace M⊊X와 x∉M에 대해?",
     [
      "M에서 0이고 x에서 nonzero인 bounded functional 존재",
@@ -881,7 +881,7 @@ const data=[
    ],
    [
     "unique",
-    2,
+    3,
     "Hahn–Banach extension은 항상 유일한가?",
     [
      "아니다",
@@ -984,7 +984,7 @@ const data=[
    ],
    [
     "spectrum",
-    2,
+    3,
     "복소 무한 차원 Banach space의 compact operator spectrum에 반드시 속하는 값은?",
     [
      "integer",
@@ -1005,7 +1005,7 @@ const data=[
    ],
    [
     "accum",
-    2,
+    3,
     "복소 Banach space의 compact operator에서 nonzero spectral values의 가능한 유일한 축적점은?",
     [
      "integer",
@@ -1031,7 +1031,7 @@ const data=[
   [
    [
     "weak",
-    2,
+    1,
     "normed space에서 x_n→x weakly라는 뜻은?",
     [
      "모든 f∈X*에 대해 f(x_n)→f(x)",
@@ -1064,7 +1064,7 @@ const data=[
    ],
    [
     "weakstar",
-    2,
+    1,
     "X*의 weak-* convergence 정의는?",
     [
      "각 x∈X에서 점별 수렴",
@@ -1075,7 +1075,7 @@ const data=[
    ],
    [
     "banachalaoglu",
-    2,
+    3,
     "Banach–Alaoglu theorem은 무엇의 compactness를 보장하는가?",
     [
      "dual closed unit ball의 weak-* compactness",
@@ -1086,7 +1086,7 @@ const data=[
    ],
    [
     "reflex",
-    2,
+    3,
     "reflexive Banach space의 closed unit ball은?",
     [
      "weakly compact",
@@ -1119,7 +1119,7 @@ const data=[
    ],
    [
     "weakclosed",
-    2,
+    3,
     "norm-closed convex subset of Banach space는?",
     [
      "weakly closed",
@@ -1145,7 +1145,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "based space (X,x₀)의 π_n(X,x₀)는 무엇의 homotopy classes인가?",
     [
      "based maps Sⁿ→X",
@@ -1189,7 +1189,7 @@ const data=[
    ],
    [
     "low",
-    2,
+    3,
     "0<k<n이면 π_k(Sⁿ)는?",
     [
      "trivial",
@@ -1233,7 +1233,7 @@ const data=[
    ],
    [
     "hopf",
-    2,
+    3,
     "Hopf fibration S¹→S³→S²의 LES로 π₃(S²)는?",
     [
      "ℤ",
@@ -1260,7 +1260,7 @@ const data=[
   [
    [
     "attach",
-    2,
+    1,
     "CW complex에 n-cell을 붙일 때 attaching map의 정의역은?",
     [
      "S^(n−1)",
@@ -1271,7 +1271,7 @@ const data=[
    ],
    [
     "skelet",
-    2,
+    1,
     "X^n의 의미는?",
     [
      "차수 ≤n인 cells의 union",
@@ -1371,7 +1371,7 @@ const data=[
   [
    [
     "chains",
-    2,
+    1,
     "relative singular chain group C_n(X,A)의 정의는?",
     [
      "C_n(X)/C_n(A)",
@@ -1394,17 +1394,17 @@ const data=[
    [
     "disk",
     2,
-    "H₂(D²,S¹;ℤ)는?",
+    "H₁(D²,S¹;ℤ)는?",
     [
-     "ℤ",
      "0",
+     "ℤ",
      "ℤ/2"
     ],
-    "LES에서 H₂(D²,S¹)≅H₁(S¹)이다."
+    "LES에서 H₁(D²)=0이고 H₀(S¹)→H₀(D²)가 동형이므로 상대 H₁=0이다."
    ],
    [
     "relativezero",
-    2,
+    1,
     "H_n(X,X;ℤ)는?",
     [
      "trivial",
@@ -1415,7 +1415,7 @@ const data=[
    ],
    [
     "empty",
-    2,
+    1,
     "H_n(X,∅;ℤ)는?",
     [
      "H_n(X;ℤ)",
@@ -1437,7 +1437,7 @@ const data=[
    ],
    [
     "excision",
-    2,
+    3,
     "Z⊆A⊆X이고 closure Z⊆int A이면 excision theorem은?",
     [
      "H_n(X∖Z,A∖Z)→H_n(X,A)가 동형",
@@ -1448,7 +1448,7 @@ const data=[
    ],
    [
     "quot",
-    2,
+    3,
     "CW pair (X,A)에서 A가 nonempty subcomplex이면 relative homology는?",
     [
      "reduced homology of X/A와 자연동형",
@@ -1485,7 +1485,7 @@ const data=[
   [
    [
     "tensor",
-    2,
+    3,
     "field k 계수 Künneth formula의 H_n(X×Y;k)는?",
     [
      "⊕_(i+j=n) H_i(X;k)⊗H_j(Y;k)",
@@ -1597,7 +1597,7 @@ const data=[
   [
    [
     "universal",
-    2,
+    1,
     "commutative ring R 위 tensor product M⊗N의 universal property는?",
     [
      "balanced bilinear maps M×N→P가 유일한 linear map으로 factor",
@@ -1639,7 +1639,7 @@ const data=[
    ],
    [
     "unit",
-    2,
+    1,
     "R⊗_R M은?",
     [
      "M과 자연동형",
@@ -1709,7 +1709,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "R-module M이 flat이라는 뜻은?",
     [
      "M⊗_R−가 exact",
@@ -1775,7 +1775,7 @@ const data=[
    ],
    [
     "pid",
-    2,
+    3,
     "PID 위 torsion-free module은?",
     [
      "flat",
@@ -1797,7 +1797,7 @@ const data=[
    ],
    [
     "base",
-    2,
+    3,
     "R→S에서 M이 R-flat이면 S⊗_R M은 S-module로?",
     [
      "flat",
@@ -1824,7 +1824,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "category C 위 monad의 데이터는?",
     [
      "endofunctor T, unit Id⇒T, multiplication T²⇒T",
@@ -1846,7 +1846,7 @@ const data=[
    ],
    [
     "assoc",
-    2,
+    3,
     "monad associativity 법칙은?",
     [
      "μ∘Tμ=μ∘μT",
@@ -1890,7 +1890,7 @@ const data=[
    ],
    [
     "kleisli",
-    2,
+    3,
     "Kleisli category에서 X→Y의 morphism은 C에서 무엇인가?",
     [
      "X→TY",
@@ -1939,7 +1939,7 @@ const data=[
   [
    [
     "presheaf",
-    2,
+    1,
     "topological space X 위 presheaf의 restriction map 방향은 U⊆V일 때?",
     [
      "F(V)→F(U)",
@@ -1950,7 +1950,7 @@ const data=[
    ],
    [
     "glue",
-    2,
+    1,
     "sheaf axiom의 gluing 조건은?",
     [
      "overlaps에서 일치하는 sections가 유일하게 glue",
@@ -2016,7 +2016,7 @@ const data=[
    ],
    [
     "iso",
-    2,
+    3,
     "sheaves of sets의 morphism이 isomorphism인지 판정하는 방법은?",
     [
      "모든 stalk maps가 bijective",
@@ -2085,7 +2085,7 @@ const data=[
    ],
    [
     "large",
-    2,
+    3,
     "genus 3 curve에서 deg D=8이면 ℓ(D)는?",
     [
      "integer",
@@ -2163,7 +2163,7 @@ const data=[
   [
    [
     "dcc",
-    2,
+    1,
     "Artinian ring의 정의는?",
     [
      "ideals의 descending chain condition",
@@ -2261,7 +2261,7 @@ const data=[
    ],
    [
     "decompose",
-    2,
+    3,
     "비영 commutative Artinian ring의 구조는?",
     [
      "유한 개 Artinian local rings의 product",
@@ -2277,7 +2277,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "I-adic completion of R의 정의는?",
     [
      "inverse limit of R/Iⁿ",
@@ -2375,7 +2375,7 @@ const data=[
    ],
    [
     "flat",
-    2,
+    3,
     "Noetherian local ring R의 m-adic completion R̂은 R 위에서?",
     [
      "faithfully flat",

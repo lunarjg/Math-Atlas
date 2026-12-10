@@ -8,7 +8,7 @@ const data=[
   [
    [
     "id",
-    2,
+    1,
     "범주의 각 대상 X에 존재해야 하는 특별한 사상은?",
     [
      "id_X",
@@ -19,7 +19,7 @@ const data=[
    ],
    [
     "assoc",
-    2,
+    1,
     "합성 가능한 f,g,h에 대해 범주의 결합법칙은?",
     [
      "(h∘g)∘f=h∘(g∘f)",
@@ -30,7 +30,7 @@ const data=[
    ],
    [
     "iso",
-    2,
+    1,
     "사상 f:X→Y가 동형이라는 조건은?",
     [
      "양쪽 역 g:Y→X 존재",
@@ -41,7 +41,7 @@ const data=[
    ],
    [
     "mono",
-    2,
+    1,
     "monomorphism m의 정의는?",
     [
      "m∘u=m∘v이면 u=v",
@@ -52,7 +52,7 @@ const data=[
    ],
    [
     "epi",
-    2,
+    1,
     "epimorphism e의 정의는?",
     [
      "u∘e=v∘e이면 u=v",
@@ -63,7 +63,7 @@ const data=[
    ],
    [
     "opp",
-    2,
+    1,
     "반대 범주 C^op에서 사상 X→Y는?",
     [
      "C의 사상 Y→X",
@@ -96,7 +96,7 @@ const data=[
    ],
    [
     "functor",
-    2,
+    1,
     "covariant functor F가 보존하는 것은?",
     [
      "identity와 합성",
@@ -123,7 +123,7 @@ const data=[
   [
    [
     "terminal",
-    2,
+    1,
     "Set의 terminal object는?",
     [
      "한 원소 집합",
@@ -134,7 +134,7 @@ const data=[
    ],
    [
     "initial",
-    2,
+    1,
     "Set의 initial object는?",
     [
      "공집합",
@@ -145,7 +145,7 @@ const data=[
    ],
    [
     "product",
-    2,
+    1,
     "Set에서 원소 3개, 5개인 두 집합의 categorical product 원소 수는?",
     [
      "integer",
@@ -155,7 +155,7 @@ const data=[
    ],
    [
     "coproduct",
-    2,
+    1,
     "Set에서 원소 4개와 6개인 두 집합의 coproduct 원소 수는?",
     [
      "integer",
@@ -236,7 +236,7 @@ const data=[
   [
    [
     "hom",
-    2,
+    1,
     "F:C→D가 G:D→C의 left adjoint이면?",
     [
      "Hom_D(FX,Y)≅Hom_C(X,GY) 자연동형",
@@ -247,7 +247,7 @@ const data=[
    ],
    [
     "unit",
-    2,
+    1,
     "F⊣G의 unit은?",
     [
      "Id_C⇒GF",
@@ -258,7 +258,7 @@ const data=[
    ],
    [
     "counit",
-    2,
+    1,
     "F⊣G의 counit은?",
     [
      "FG⇒Id_D",
@@ -323,7 +323,7 @@ const data=[
    ],
    [
     "reflect",
-    2,
+    3,
     "F⊣G에서 unit이 자연동형일 조건은?",
     [
      "F가 fully faithful",
@@ -334,7 +334,7 @@ const data=[
    ],
    [
     "triangle",
-    2,
+    3,
     "adjunction의 triangle identity 중 하나는?",
     [
      "ε_FX∘F(η_X)=id_FX",
@@ -350,7 +350,7 @@ const data=[
   [
    [
     "represent",
-    2,
+    1,
     "Set-valued covariant functor H가 A로 representable이면?",
     [
      "H≅Hom(A,−)",
@@ -383,7 +383,7 @@ const data=[
    ],
    [
     "embedding",
-    2,
+    3,
     "Yoneda embedding C→Set^(C^op)의 성질은?",
     [
      "fully faithful",
@@ -416,7 +416,7 @@ const data=[
    ],
    [
     "covar",
-    2,
+    3,
     "covariant representable Hom(A,−)에서 Hom(B,−)로의 자연변환은?",
     [
      "Hom(B,A)의 원소와 대응",
@@ -427,7 +427,7 @@ const data=[
    ],
    [
     "universal",
-    2,
+    3,
     "representable covariant functor H의 universal element는?",
     [
      "H(A)의 원소로 모든 원소가 유일한 A→X의 상",
@@ -443,7 +443,7 @@ const data=[
   [
    [
     "units",
-    2,
+    1,
     "localization S⁻¹R에서 s∈S의 상은?",
     [
      "unit",
@@ -454,7 +454,7 @@ const data=[
    ],
    [
     "fraction",
-    2,
+    1,
     "integral domain R에서 S=R∖{0}로 localization하면?",
     [
      "fraction field",
@@ -509,7 +509,7 @@ const data=[
    ],
    [
     "exact",
-    2,
+    3,
     "localization functor S⁻¹(−)의 성질은?",
     [
      "exact",
@@ -531,7 +531,7 @@ const data=[
    ],
    [
     "primecorr",
-    2,
+    3,
     "S⁻¹R의 prime ideals은 R의 어떤 prime ideals과 대응하는가?",
     [
      "S와 만나지 않는 것",
@@ -542,7 +542,7 @@ const data=[
    ],
    [
     "module",
-    2,
+    3,
     "ℤ/6ℤ를 2의 거듭제곱들로 localization한 module의 원소 수는?",
     [
      "integer",
@@ -557,7 +557,7 @@ const data=[
   [
    [
     "acc",
-    2,
+    1,
     "Noetherian module의 정의와 동치인 것은?",
     [
      "부분가군의 ascending chain condition",
@@ -579,7 +579,7 @@ const data=[
    ],
    [
     "quotient",
-    2,
+    1,
     "Noetherian ring R의 quotient R/I는?",
     [
      "Noetherian",
@@ -630,7 +630,7 @@ const data=[
      "모든 ideal이 principal",
      "영환이기 때문"
     ],
-    "엄밀히 증가하는 ideal chain이 있다."
+    "x_(n+1)이 앞 n개의 변수로 생성된 ideal에 속하지 않으므로 엄밀히 증가한다."
    ],
    [
     "sub",
@@ -645,7 +645,7 @@ const data=[
    ],
    [
     "extension",
-    2,
+    3,
     "0→A→B→C→0이 exact이고 A,C가 Noetherian이면?",
     [
      "B도 Noetherian",
@@ -672,7 +672,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "ring extension A⊆B에서 b∈B가 A 위 integral일 조건은?",
     [
      "A 계수 monic 다항식의 근",
@@ -727,7 +727,7 @@ const data=[
    ],
    [
     "lying",
-    2,
+    3,
     "integral extension A⊆B에서 lying-over theorem은?",
     [
      "A의 모든 prime 위에 B의 prime 존재",
@@ -738,7 +738,7 @@ const data=[
    ],
    [
     "going",
-    2,
+    3,
     "integral extension의 going-up 정리는?",
     [
      "prime chain을 위쪽으로 연장할 수 있다",
@@ -771,7 +771,7 @@ const data=[
    ],
    [
     "incomparability",
-    2,
+    3,
     "integral extension에서 P⊆Q인 두 prime의 contraction이 같으면?",
     [
      "P=Q",
@@ -787,7 +787,7 @@ const data=[
   [
    [
     "def",
-    2,
+    1,
     "Krull dimension의 정의는?",
     [
      "엄밀히 증가하는 prime ideal chain 길이의 supremum",
@@ -798,7 +798,7 @@ const data=[
    ],
    [
     "field",
-    2,
+    1,
     "field의 Krull dimension은?",
     [
      "integer",
@@ -869,7 +869,7 @@ const data=[
    ],
    [
     "integral",
-    2,
+    3,
     "integral extension A⊆B의 Krull dimension 관계는?",
     [
      "dim A=dim B",
@@ -895,7 +895,7 @@ const data=[
   [
    [
     "radical",
-    2,
+    1,
     "ideal I의 radical √I의 정의는?",
     [
      "어떤 n≥1에 대해 a^n∈I인 a들의 집합",
@@ -906,7 +906,7 @@ const data=[
    ],
    [
     "primary",
-    2,
+    1,
     "proper ideal Q가 primary라는 조건은 ab∈Q,a∉Q이면?",
     [
      "어떤 n≥1에 대해 b^n∈Q",
@@ -949,7 +949,7 @@ const data=[
    ],
    [
     "decomp",
-    2,
+    3,
     "Noetherian ring의 proper ideal에 대해 Lasker–Noether 정리는?",
     [
      "유한 primary ideal들의 교집합으로 표현 가능",
@@ -960,7 +960,7 @@ const data=[
    ],
    [
     "radprod",
-    2,
+    3,
     "√(IJ)와 √I,√J의 관계는?",
     [
      "√(IJ)=√I∩√J",
@@ -987,7 +987,7 @@ const data=[
   [
    [
     "uniform",
-    2,
+    1,
     "DVR에서 maximal ideal의 생성원을 무엇이라고 하는가?",
     [
      "uniformizer",
@@ -1019,7 +1019,7 @@ const data=[
    ],
    [
     "units",
-    2,
+    1,
     "DVR에서 비영 원소 a가 unit일 조건은?",
     [
      "v(a)=0",
@@ -1062,7 +1062,7 @@ const data=[
    ],
    [
     "length",
-    2,
+    3,
     "DVR R에서 R/(π⁴)의 module length는?",
     [
      "integer",
@@ -1077,7 +1077,7 @@ const data=[
   [
    [
     "zero",
-    2,
+    1,
     "대수적으로 닫힌 field k에서 V(I)⊆k^n의 정의는?",
     [
      "I의 모든 다항식이 동시에 0인 점들",
@@ -1110,7 +1110,7 @@ const data=[
    ],
    [
     "null",
-    2,
+    3,
     "대수적으로 닫힌 k에서 strong Nullstellensatz는?",
     [
      "I(V(I))=√I",
@@ -1132,7 +1132,7 @@ const data=[
    ],
    [
     "irreducible",
-    2,
+    3,
     "비어 있지 않은 affine algebraic set X의 irreducibility와 동치인 것은?",
     [
      "I(X)가 prime",
@@ -1164,7 +1164,7 @@ const data=[
    ],
    [
     "points",
-    2,
+    1,
     "ℂ에서 V(x²−1)의 원소 수는?",
     [
      "integer",
@@ -1190,7 +1190,7 @@ const data=[
   [
    [
     "points",
-    2,
+    1,
     "Spec R의 점은 무엇인가?",
     [
      "prime ideal",
@@ -1201,7 +1201,7 @@ const data=[
    ],
    [
     "closed",
-    2,
+    1,
     "Spec R의 Zariski closed subset의 형태는?",
     [
      "V(I)={p:I⊆p}",
@@ -1212,7 +1212,7 @@ const data=[
    ],
    [
     "basicopen",
-    2,
+    1,
     "Spec R에서 D(f)의 정의는?",
     [
      "{p:f∉p}",
@@ -1256,7 +1256,7 @@ const data=[
    ],
    [
     "generic",
-    2,
+    3,
     "integral domain R의 Spec에서 generic point는?",
     [
      "(0)",
@@ -1278,7 +1278,7 @@ const data=[
    ],
    [
     "map",
-    2,
+    3,
     "ring map f:A→B가 유도하는 spectrum 사상은?",
     [
      "Spec B→Spec A, p↦f⁻¹(p)",
@@ -1304,7 +1304,7 @@ const data=[
   [
    [
     "affine",
-    2,
+    1,
     "affine scheme의 표준 형태는?",
     [
      "(Spec R,O_Spec R)",
@@ -1315,7 +1315,7 @@ const data=[
    ],
    [
     "scheme",
-    2,
+    1,
     "scheme은 국소적으로 무엇과 동형인가?",
     [
      "affine scheme",
@@ -1359,7 +1359,7 @@ const data=[
    ],
    [
     "residue",
-    2,
+    3,
     "Spec R의 점 p에서 residue field는?",
     [
      "Frac(R/p)",
@@ -1392,7 +1392,7 @@ const data=[
    ],
    [
     "fiber",
-    2,
+    3,
     "affine schemes Spec B,Spec C over Spec A의 fiber product는?",
     [
      "Spec(B⊗_A C)",
@@ -1419,7 +1419,7 @@ const data=[
   [
    [
     "points",
-    2,
+    1,
     "projective space ℙⁿ(k)의 점은?",
     [
      "k^(n+1)의 1차원 부분공간",
@@ -1441,7 +1441,7 @@ const data=[
    ],
    [
     "homogeneous",
-    2,
+    1,
     "projective zero locus를 정의하는 다항식에 필요한 조건은?",
     [
      "homogeneous",
@@ -1508,7 +1508,7 @@ const data=[
   [
    [
     "jacobian",
-    2,
+    1,
     "affine hypersurface f=0의 p에서 Zariski tangent space는?",
     [
      "df_p의 kernel",
@@ -1561,7 +1561,7 @@ const data=[
    ],
    [
     "regular",
-    2,
+    3,
     "Noetherian local ring이 regular일 조건은?",
     [
      "dim_k m/m²=dim R",
@@ -1598,7 +1598,7 @@ const data=[
   [
    [
     "jacobi",
-    2,
+    1,
     "Lie bracket의 Jacobi identity는?",
     [
      "[x,[y,z]]+[y,[z,x]]+[z,[x,y]]=0",
@@ -1609,7 +1609,7 @@ const data=[
    ],
    [
     "comm",
-    2,
+    1,
     "matrix Lie algebra의 bracket은?",
     [
      "[A,B]=AB−BA",
@@ -1620,7 +1620,7 @@ const data=[
    ],
    [
     "gl",
-    2,
+    1,
     "gl₄(ℂ)의 차원은?",
     [
      "integer",
@@ -1630,7 +1630,7 @@ const data=[
    ],
    [
     "sl",
-    2,
+    1,
     "sl₄(ℂ)의 차원은?",
     [
      "integer",
@@ -1683,7 +1683,7 @@ const data=[
    ],
    [
     "abelian",
-    2,
+    1,
     "abelian Lie algebra의 bracket은?",
     [
      "항등적으로 0",
@@ -1710,7 +1710,7 @@ const data=[
   [
    [
     "derived",
-    2,
+    1,
     "derived series의 다음 항은?",
     [
      "g^(i+1)=[g^(i),g^(i)]",
@@ -1721,7 +1721,7 @@ const data=[
    ],
    [
     "lower",
-    2,
+    1,
     "lower central series의 다음 항은?",
     [
      "γ_(i+1)=[g,γ_i]",
@@ -1743,7 +1743,7 @@ const data=[
    ],
    [
     "engel",
-    2,
+    3,
     "유한 차원 Lie algebra의 모든 ad_x가 nilpotent이면 Engel 정리에 따라?",
     [
      "g는 nilpotent",
@@ -1754,7 +1754,7 @@ const data=[
    ],
    [
     "lie",
-    2,
+    3,
     "복소 유한 차원 solvable Lie algebra의 비영 유한 차원 representation에 대한 Lie 정리는?",
     [
      "공통 고유벡터가 존재",
@@ -1812,7 +1812,7 @@ const data=[
    ],
    [
     "weyl",
-    2,
+    1,
     "Weyl group은 무엇으로 생성되는가?",
     [
      "root reflections",
@@ -1911,7 +1911,7 @@ const data=[
   [
    [
     "bracket",
-    2,
+    1,
     "표준 sl₂ triple (e,f,h)에서 [e,f]는?",
     [
      "h",
@@ -1922,7 +1922,7 @@ const data=[
    ],
    [
     "he",
-    2,
+    1,
     "표준 sl₂ triple에서 [h,e]는?",
     [
      "2e",
@@ -1933,7 +1933,7 @@ const data=[
    ],
    [
     "hf",
-    2,
+    1,
     "표준 sl₂ triple에서 [h,f]는?",
     [
      "−2f",
@@ -1985,7 +1985,7 @@ const data=[
    ],
    [
     "tensor",
-    2,
+    3,
     "2차원 standard sl₂ module V의 V⊗V는 복소수 위에서?",
     [
      "3차원 기약과 1차원 trivial의 직합",
@@ -2001,7 +2001,7 @@ const data=[
   [
    [
     "definition",
-    2,
+    1,
     "algebraic integer의 정의는?",
     [
      "ℤ 계수 monic polynomial의 근",
@@ -2012,7 +2012,7 @@ const data=[
    ],
    [
     "closure",
-    2,
+    1,
     "algebraic integers의 합과 곱은?",
     [
      "다시 algebraic integers",
@@ -2173,7 +2173,7 @@ const data=[
    ],
    [
     "discbasis",
-    2,
+    3,
     "ℚ(√2)의 basis {1,√2}의 discriminant는?",
     [
      "integer",
@@ -2199,7 +2199,7 @@ const data=[
   [
    [
     "factor",
-    2,
+    1,
     "Dedekind domain의 모든 비영 proper ideal은?",
     [
      "비영 prime ideals의 유일한 유한 곱",
@@ -2264,7 +2264,7 @@ const data=[
    ],
    [
     "sum",
-    2,
+    3,
     "서로 다른 prime ideals p,q에 대해 I=p²q, J=pq³일 때 I+J에서 p,q 지수는?",
     [
      "integer-vector",
@@ -2274,7 +2274,7 @@ const data=[
    ],
    [
     "intersection",
-    2,
+    3,
     "I=p²q, J=pq³의 I∩J에서 p,q 지수는?",
     [
      "integer-vector",
@@ -2289,7 +2289,7 @@ const data=[
   [
    [
     "degree",
-    2,
+    3,
     "number field extension L/K에서 prime p의 e_i,f_i에 대한 기본 등식은?",
     [
      "Σ e_i f_i=[L:K]",
@@ -2300,7 +2300,7 @@ const data=[
    ],
    [
     "galois",
-    2,
+    3,
     "finite Galois extension에서 p 위 prime들의 ramification indices와 residue degrees는?",
     [
      "각각 서로 같다",
@@ -2379,7 +2379,7 @@ const data=[
   [
    [
     "val",
-    2,
+    1,
     "v₃(81/10)의 값은?",
     [
      "integer",
@@ -2451,7 +2451,7 @@ const data=[
    ],
    [
     "series",
-    2,
+    3,
     "ℚ₅에서 Σ_(n≥0)5ⁿ의 합은?",
     [
      "rational",
@@ -2471,7 +2471,7 @@ const data=[
    ],
    [
     "distance",
-    2,
+    3,
     "v_p(x)≠v_p(y)인 비영 x,y에 대해 v_p(x+y)는?",
     [
      "min(v_p(x),v_p(y))",
