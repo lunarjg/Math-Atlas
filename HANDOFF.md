@@ -24,6 +24,24 @@ The development branch carries the history of the `math-book-atlas/` directory f
 to the old repository. Work at the root here. See the README for the Pages deployment
 and the separate account server. Keep tests synthetic and commit on a development branch.
 
+## file:// reload check in `site/tests/site.test.cjs` (fixed 2026-12-10)
+
+"progress survives a reload" failed now and then from file:// (`685 vs 740 ["1",754]`) and never
+over HTTP. The cause was in the test harness, not the app. By default Chromium gives file:// pages
+an opaque origin (`self.origin === "null"`). A document loaded that way, usually the reloaded page,
+could get its own empty localStorage instead of the file:// store the context shares. The seeding
+init script saw no `test-seeded` marker and wrote the fixture again. Boot then built a new profile
+id and announced only the fixture's achievements, which looked like an older save coming back.
+
+Probes ruled out a lost or stale write. Another page in the same context, opened before the reload
+or after it, still read the imported state (same profile id, pugh 1–4). Only the reloaded document
+saw an empty store. The test now launches Chromium with `--allow-file-access-from-files` when it
+runs from file://. Pages then share a stable `file://` origin, and a new check asserts that origin.
+The site fetches no files and reads back no image-backed canvas, so the flag changes nothing else.
+The 3 s wait before the reload was an earlier guess and is gone. Results: the unchanged test failed
+10 of 32 and 11 of 32 runs (8 in parallel). With the fix, 12 consecutive
+sequential runs and 18 more (6 in parallel) passed all 64 checks, and the HTTP run passed 63.
+
 # Handoff: status and next steps
 
 Last updated: 2026-12-10 (chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.

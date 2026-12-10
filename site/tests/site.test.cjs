@@ -47,12 +47,18 @@ async function lookAt(page, key, z) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  // By default Chromium gives file:// pages an opaque ("null") origin, and a document loaded that
+  // way (seen after page.reload) can intermittently get its own empty localStorage instead of the
+  // shared file:// one; the seeding script then reseeds the fixture. A real file:// origin keeps
+  // one store for every page of the context. The site fetches no files, so nothing else changes.
+  const fileSite = SITE.startsWith('file:');
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: fileSite ? ['--allow-file-access-from-files'] : [] });
   const fixture = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 
   // ---- desktop, light: zoom levels, panels and the progress loop ----
   {
     const { ctx, page } = await open(browser, { progress: fixture, name: 'desktop-light' });
+    if (fileSite) check(await app(page, () => self.origin) === 'file://', 'file:// pages share one origin for localStorage', await app(page, () => self.origin));
     check(await app(page, () => document.documentElement.scrollHeight <= innerHeight && getComputedStyle(document.body).overflow === 'hidden'), 'no page scroll');
     const size = await app(page, () => { const c = document.getElementById('map'); return [c.clientWidth, c.clientHeight, innerWidth, innerHeight] });
     check(size[0] === size[2] && size[1] === size[3], 'map canvas fills the viewport', size.join(','));
@@ -196,7 +202,6 @@ async function lookAt(page, key, z) {
     await page.click('#btnData'); await wait(150);
     await page.fill('#importText', fs.readFileSync(file, 'utf8')); await page.click('#importTextBtn'); await page.click('[data-dialog=true]'); await wait(400);
     check(await total(page) === xp1, 'import from pasted text restores progress');
-    await wait(3000); // let Chromium commit localStorage before the reload (it may swap processes; slower on a busy machine)
     await page.reload(); await page.waitForSelector('body[data-ready]');
     { const t = await total(page); const dbg = await app(page, k => [localStorage.getItem('test-seeded'), (localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
     await ctx.close();
