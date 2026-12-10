@@ -373,7 +373,7 @@ const data=[
    [
     "element",
     2,
-    "위 Yoneda 대응에서 η에 대응하는 P(A)의 원소는?",
+    "presheaf P와 자연변환 η:Hom(−,A)⇒P에 대한 Yoneda 대응에서 η의 상은?",
     [
      "η_A(id_A)",
      "η_A의 정의역 전체",
@@ -1776,7 +1776,7 @@ const data=[
    [
     "deriveddim",
     2,
-    "위 Heisenberg Lie algebra의 derived algebra 차원은?",
+    "[x,y]=z, [x,z]=[y,z]=0인 3차원 Heisenberg Lie algebra의 derived algebra 차원은?",
     [
      "integer",
      "1"
@@ -2265,7 +2265,7 @@ const data=[
    [
     "sum",
     2,
-    "위 I=p²q, J=pq³의 I+J에서 p,q 지수는?",
+    "서로 다른 prime ideals p,q에 대해 I=p²q, J=pq³일 때 I+J에서 p,q 지수는?",
     [
      "integer-vector",
      "(1,1)"
