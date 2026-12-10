@@ -85,7 +85,7 @@
     ['annulus',3,'f(z)=1/z는 ℂ∖{0}에서 전역 원시함수를 갖는가?',['갖지 않는다','log|z|가 원시함수이다','주로그가 전역 원시함수이다'],'단위원 적분이 2πi≠0이다.'],
     ["poly",2,"양의 방향 원 |z|=2에서 ∮ (z²+3)/(z−1) dz를 2πi로 나눈 값은?",["integer","4"],"Cauchy 적분 공식에서 분자의 z=1 값은 4이다."],
     ["growth",3,"entire f가 모든 z에서 |f(z)|≤C(1+|z|²)를 만족하면?",["차수 2 이하의 다항식이다","항상 차수 2이다","반드시 상수이다"],"Cauchy estimate로 원점에서 3차 이상의 도함수가 모두 0이다."],
-    ["primitive",2,"영역 D에서 holomorphic 함수가 전역 원시함수를 가질 필요충분조건은?",["모든 닫힌 조각별 C¹ 경로 적분이 0이다","모든 점에서 실수값이다","모든 닫힌 원 내부에서만 적분이 0이다"],"경로 독립성으로 한 기준점에서 적분하여 원시함수를 구성한다."],
+    ["primitive",2,"영역 D에서 holomorphic 함수가 전역 원시함수를 가질 필요충분조건은?",["모든 닫힌 조각별 C¹ 경로 적분이 0이다","모든 점에서 실수값이다","D에 포함된 닫힌 원판의 경계에서만 적분이 0이면 충분하다"],"경로 독립성으로 한 기준점에서 적분하여 원시함수를 구성한다."],
     ["sin",3,"양의 방향 원 |z|=1에서 ∮ sin(z)/z⁴ dz를 2πi로 나눈 값은?",["rational","-1/6"],"sin z의 z³ 계수는 −1/3!이다."]
   ]);
   topic('cx.singularity',[
@@ -148,6 +148,6 @@
     ['stein-c',2,['cx.cauchy','cx.holomorphic']],['stein-c',3,['cx.singularity']],['stein-c',8,['cx.mapping']],['cartan-af',2,['cx.holomorphic','cx.cauchy']],['cartan-af',3,['cx.singularity']],['freitag1',1,['cx.holomorphic']],['freitag1',2,['cx.cauchy']],['freitag1',3,['cx.singularity']],['lang-ca',1,['cx.holomorphic']],['lang-ca',3,['cx.cauchy']],['lang-ca',4,['cx.cauchy']],['lang-ca',5,['cx.cauchy']],['lang-ca',6,['cx.singularity']],['lang-ca',7,['cx.mapping']],['lang-ca',10,['cx.mapping']],
     ['brown-churchill',2,['cx.holomorphic']],['brown-churchill',4,['cx.cauchy']],['brown-churchill',6,['cx.singularity']],['brown-churchill',7,['cx.singularity']],['brown-churchill',9,['cx.mapping']],['gamelin',2,['cx.holomorphic']],['gamelin',4,['cx.cauchy']],['gamelin',6,['cx.singularity']],['gamelin',7,['cx.singularity']],['gamelin',11,['cx.mapping']],['marshall',2,['cx.holomorphic']],['marshall',5,['cx.cauchy']],['marshall',9,['cx.singularity']],['narasimhan',1,['cx.holomorphic','cx.cauchy']],['narasimhan',3,['cx.singularity']],['narasimhan',7,['cx.mapping']]
   ];
-  maps.push(["hatcher",3,["at.cohomology"]],["munk-at",5,["at.cohomology"]],["dieck",17,["at.cohomology"]],["massey",12,["at.cohomology"]],["massey",9,["at.cellular"]],["dieck",12,["at.cellular"]],["may",13,["at.cellular"]],["bredon",5,["at.cohomology"]],["rotman",12,["at.cohomology"]],["fraleigh",41,["at.homology"]]);
+  maps.push(["hatcher",3,["at.cohomology"]],["munk-at",5,["at.cohomology"]],["dieck",17,["at.cohomology"]],["massey",12,["at.cohomology"]],["massey",9,["at.cellular"]],["dieck",12,["at.cellular"]],["may",13,["at.cellular"]],["bredon",5,["at.cohomology"]],["rotman",12,["at.cohomology"]]);
   for(const [b,n,t] of maps)assignTopics(b,n,t);
 })();

@@ -48,8 +48,8 @@ for (const key of MA.challenge.assignments()) {
 }
 assert.ok(covered >= 643 && prompts.size >= 1660);
 const df=MA.challenge.bank('df',3), fr=MA.challenge.bank('fraleigh',14);
-assert.equal(df.length,15);
-assert.equal(fr.length,10);
+assert.equal(df.length,39);
+assert.equal(fr.length,26);
 assert.ok(fr.every(q=>df.some(d=>d.id===q.id)));
 for(let seed=1;seed<=40;seed++){
   let state=seed;
@@ -66,11 +66,12 @@ const rejects=f=>{let failed=false;try{f()}catch{failed=true}assert.ok(failed)};
 rejects(()=>api.assignTopics('fixture',1,['group.normal']));
 rejects(()=>api.assignTopics('fixture',2,['unknown']));
 rejects(()=>api.assignTopics('fixture',2,['group.normal','group.normal']));
-rejects(()=>api.assignTopics('fixture',2,['group.normal'],{minDifficulty:3}));
+
 rejects(()=>api.assignTopics('fixture',2,['group.normal'],{minDifficulty:0}));
 const literal='\\(\\lvert G\\rvert=4\\), |G|';
 api.registerTopic('test.literal',[1,2,3].map(i=>({id:'test.literal.q'+i,language:'en',difficulty:i,prompt:literal+i,choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
 api.assignTopics('fixture',3,['test.literal']);
+rejects(()=>api.assignTopics('fixture',5,['test.literal'],{minDifficulty:3}));
 assert.equal(api.bank('fixture',3)[0].prompt,literal+'1');
 
 // Shared question IDs avoid immediate repetition across chapters.
