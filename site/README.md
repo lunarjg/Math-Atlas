@@ -63,7 +63,7 @@ territory tinted.
 | `js/library.js`, `library.css` | Study library: pixel reading room, shared room over SSE or personal room offline (`MA.library`) |
 | `js/main.js` | Boot and state; every progress change goes through `setProgress()` (`MA.app`) |
 | `fonts/` | Galmuri 11/9/14 (SIL OFL 1.1, see `fonts/LICENSE.txt`) |
-| `covers/` | Pixelated cover icons (48×64) |
+| `covers/` | Pixelated cover icons, 32×44 like the drawn covers (`tools/pixel_covers.py`) |
 | `tests/` | Playwright test and synthetic fixture progress |
 
 Scripts are classic `<script>` files sharing `window.MA`, because ES modules do not load from `file://`.
@@ -126,6 +126,12 @@ The suite uses
 Screenshots go to `$SHOTS`: desktop and phone, light and dark, far/mid/near, a locked region, the
 quest log, the book panel, the friends panel, the compare view, the share card, friend pennants on
 the map and a cover gallery.
+
+`node site/tests/covers.test.cjs` checks the shared cover grid: every shipped icon is 32×44, framed and
+at most 20 colours with a versioned URL; real and drawn covers measure 16×22 on the map, 32×44 in lists
+and 96×132 in the book panel before and after the image loads; a missing file falls back to the drawn
+cover in the same box; light, dark, phone and `file://`. It serves the site over a local HTTP server
+it starts itself so canvases can be read back.
 
 ## Study library
 
