@@ -1,0 +1,22 @@
+// Local ownership regression: a superseded page cannot flush or finish the current session.
+'use strict';
+const assert = require('node:assert/strict');
+const map = new Map();
+const storage = {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+global.window={localStorage:storage};
+require('../js/study.js');
+let now=100000;
+const create=window.MA.study.create;
+const first=create(storage,()=>now), second=create(storage,()=>now);
+first.start('pugh',1,'solo',0);
+now+=1000;
+second.recover();
+const before=storage.getItem(window.MA.study.SESSION_KEY);
+first.flush();
+first.finish();
+assert.equal(storage.getItem(window.MA.study.SESSION_KEY),before);
+now+=1000;
+assert.equal(second.tick(),2000);
+assert.equal(second.finish().ms,2000);
+assert.equal(second.totals('pugh').book,2000);
+console.log('PASS superseded page cannot overwrite current study session');

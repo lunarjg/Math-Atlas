@@ -85,16 +85,33 @@ MA.challenge = (() => {
     }
     return result;
   }
-  function draw(id,n,random=Math.random) {
+  // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
+  // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.
+  function draw(id,n,random=Math.random,history=[]) {
     const m=chapters.get(id+'/'+n);
     if(!m) return [];
-    // Cover every topic when <=3; uniformly sample three distinct topics otherwise.
+    const rank=new Map(history.slice(-4000).map((q,i)=>[q,i]));
+    const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(a.id)??-1)-(rank.get(b.id)??-1));
     const count=m.groups.length>=3?3:random()<0.5?2:3;
-    const chosen=shuffled(m.groups,random).slice(0,count).map(group=>shuffled(group,random)[0]);
+    const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
     const selected=new Set(chosen.map(q=>q.id));
-    const rest=shuffled(m.pool.filter(q=>!selected.has(q.id)),random);
+    const rest=ordered(m.pool.filter(q=>!selected.has(q.id)));
     return shuffled([...chosen,...rest.slice(0,count-chosen.length)],random)
       .map(q=>({...q,choices:shuffled(q.choices,random)}));
   }
-  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw};
+  const HISTORY_KEY='math-atlas-question-history-v1';
+  let fallbackHistory=[];
+  function drawForPlayer(id,n) {
+    let history=fallbackHistory;
+    try {
+      const raw=JSON.parse(window.localStorage.getItem(HISTORY_KEY)||'[]');
+      if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
+    } catch {}
+    const round=draw(id,n,Math.random,history);
+    const seen=new Set(round.map(q=>q.id));
+    fallbackHistory=[...history.filter(x=>!seen.has(x)),...seen].slice(-4000);
+    try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
+    return round;
+  }
+  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer};
 })();

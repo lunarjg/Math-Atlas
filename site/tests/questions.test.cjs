@@ -12,7 +12,7 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory']) require('../questions/' + name + '.js');
+for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology']) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();
@@ -72,4 +72,14 @@ api.registerTopic('test.literal',[1,2,3].map(i=>({id:'test.literal.q'+i,language
 api.assignTopics('fixture',3,['test.literal']);
 assert.equal(api.bank('fixture',3)[0].prompt,literal+'1');
 
+// Shared question IDs avoid immediate repetition across chapters.
+const seen=[];
+for(let i=0;i<3;i++){
+  const round=api.draw('fraleigh',5,()=>0.1,seen);
+  assert.ok(round.every(q=>!seen.includes(q.id)) || seen.length+round.length>api.bank('fraleigh',5).length);
+  seen.push(...round.map(q=>q.id));
+}
+const earlier=api.draw('munkres',3,()=>0.1);
+const later=api.draw('armstrong',3,()=>0.1,earlier.map(q=>q.id));
+assert.ok(later.every(q=>!earlier.some(r=>r.id===q.id)));
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });
