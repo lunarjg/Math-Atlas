@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "sourceCommit": "4ca7e160775c6dcf516ceb7fc9ea3e394f94c5ae",
+  "sourceCommit": "9968334ff46415bca618269f81998dfe216d8cce",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 4456,
-    "distinctPrompts": 4309,
+    "registeredIds": 4756,
+    "distinctPrompts": 4609,
     "rolesById": {
-      "chapter": 3153,
-      "shared": 1076,
-      "synthesis": 227
+      "chapter": 3333,
+      "shared": 1175,
+      "synthesis": 248
     },
     "distinctRole": {
-      "chapter": 3008,
-      "shared": 1076,
-      "synthesis": 225
+      "chapter": 3188,
+      "shared": 1175,
+      "synthesis": 246
     },
     "heldAliasGroups": 0,
     "legacyCandidates": 97,
@@ -23,14 +23,14 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
     "fieldsWithFiveCandidates": 53,
-    "assignedIds": 4451,
-    "assignedDistinctPrompts": 4305,
+    "assignedIds": 4751,
+    "assignedDistinctPrompts": 4605,
     "assignedDistinctRole": {
-      "chapter": 3004,
-      "shared": 1076,
-      "synthesis": 225
+      "chapter": 3184,
+      "shared": 1175,
+      "synthesis": 246
     },
-    "assignedBossWritten": 389,
+    "assignedBossWritten": 428,
     "unassignedIds": 5,
     "unassignedDistinctPrompts": 4
   },
@@ -327,8 +327,8 @@
       "id": "bor2",
       "field": "category",
       "totalChapters": 8,
-      "coveredChapters": 3,
-      "candidates": 11,
+      "coveredChapters": 4,
+      "candidates": 15,
       "synthesis": 3
     },
     {
@@ -343,9 +343,9 @@
       "id": "swan",
       "field": "k-theory",
       "totalChapters": 19,
-      "coveredChapters": 5,
-      "candidates": 13,
-      "synthesis": 3
+      "coveredChapters": 7,
+      "candidates": 17,
+      "synthesis": 4
     },
     {
       "id": "weibel",
@@ -623,9 +623,9 @@
       "id": "varolin",
       "field": "riemann-surfaces",
       "totalChapters": 14,
-      "coveredChapters": 8,
-      "candidates": 24,
-      "synthesis": 7
+      "coveredChapters": 11,
+      "candidates": 32,
+      "synthesis": 8
     },
     {
       "id": "freitag2",
@@ -679,9 +679,9 @@
       "id": "jost",
       "field": "diff-geom",
       "totalChapters": 11,
-      "coveredChapters": 6,
-      "candidates": 19,
-      "synthesis": 5
+      "coveredChapters": 8,
+      "candidates": 23,
+      "synthesis": 6
     },
     {
       "id": "steinberg",
@@ -839,9 +839,9 @@
       "id": "bh",
       "field": "commutative",
       "totalChapters": 10,
-      "coveredChapters": 2,
-      "candidates": 4,
-      "synthesis": 1
+      "coveredChapters": 5,
+      "candidates": 16,
+      "synthesis": 2
     },
     {
       "id": "borel",
@@ -895,9 +895,9 @@
       "id": "carmo-rg",
       "field": "diff-geom",
       "totalChapters": 14,
-      "coveredChapters": 9,
-      "candidates": 25,
-      "synthesis": 6
+      "coveredChapters": 11,
+      "candidates": 29,
+      "synthesis": 7
     },
     {
       "id": "conway-fa",
@@ -911,9 +911,9 @@
       "id": "dk",
       "field": "alg-top",
       "totalChapters": 11,
-      "coveredChapters": 7,
-      "candidates": 23,
-      "synthesis": 6
+      "coveredChapters": 9,
+      "candidates": 31,
+      "synthesis": 8
     },
     {
       "id": "duo",
@@ -983,9 +983,9 @@
       "id": "forster",
       "field": "riemann-surfaces",
       "totalChapters": 31,
-      "coveredChapters": 13,
-      "candidates": 31,
-      "synthesis": 7
+      "coveredChapters": 19,
+      "candidates": 51,
+      "synthesis": 11
     },
     {
       "id": "ft",
@@ -1263,9 +1263,9 @@
       "id": "petersen",
       "field": "diff-geom",
       "totalChapters": 12,
-      "coveredChapters": 4,
-      "candidates": 15,
-      "synthesis": 4
+      "coveredChapters": 6,
+      "candidates": 23,
+      "synthesis": 6
     },
     {
       "id": "pugh",
@@ -1319,8 +1319,8 @@
       "id": "rosenberg",
       "field": "k-theory",
       "totalChapters": 6,
-      "coveredChapters": 2,
-      "candidates": 7,
+      "coveredChapters": 3,
+      "candidates": 11,
       "synthesis": 2
     },
     {
@@ -2023,8 +2023,8 @@
       "id": "fomenko-fuchs",
       "field": "alg-top",
       "totalChapters": 6,
-      "coveredChapters": 4,
-      "candidates": 14,
+      "coveredChapters": 5,
+      "candidates": 18,
       "synthesis": 4
     },
     {
@@ -2055,9 +2055,9 @@
       "id": "gallot",
       "field": "diff-geom",
       "totalChapters": 5,
-      "coveredChapters": 4,
-      "candidates": 14,
-      "synthesis": 3
+      "coveredChapters": 5,
+      "candidates": 18,
+      "synthesis": 4
     },
     {
       "id": "gamelin",
@@ -2271,9 +2271,9 @@
       "id": "kallenberg",
       "field": "probability",
       "totalChapters": 35,
-      "coveredChapters": 12,
-      "candidates": 37,
-      "synthesis": 8
+      "coveredChapters": 13,
+      "candidates": 41,
+      "synthesis": 9
     },
     {
       "id": "karatzas-shreve",
@@ -2415,9 +2415,9 @@
       "id": "legall",
       "field": "probability",
       "totalChapters": 9,
-      "coveredChapters": 5,
-      "candidates": 18,
-      "synthesis": 4
+      "coveredChapters": 6,
+      "candidates": 22,
+      "synthesis": 5
     },
     {
       "id": "levin",
@@ -2431,9 +2431,9 @@
       "id": "levin-peres",
       "field": "probability",
       "totalChapters": 26,
-      "coveredChapters": 5,
-      "candidates": 10,
-      "synthesis": 2
+      "coveredChapters": 10,
+      "candidates": 18,
+      "synthesis": 4
     },
     {
       "id": "liberzon-cvoc",
@@ -2519,9 +2519,9 @@
       "id": "mccleary",
       "field": "alg-top",
       "totalChapters": 13,
-      "coveredChapters": 6,
-      "candidates": 10,
-      "synthesis": 3
+      "coveredChapters": 7,
+      "candidates": 14,
+      "synthesis": 4
     },
     {
       "id": "mcconnell-robson",
@@ -2575,8 +2575,8 @@
       "id": "milnor-k",
       "field": "k-theory",
       "totalChapters": 16,
-      "coveredChapters": 3,
-      "candidates": 9,
+      "coveredChapters": 4,
+      "candidates": 13,
       "synthesis": 2
     },
     {
@@ -2703,17 +2703,17 @@
       "id": "revuz-yor",
       "field": "probability",
       "totalChapters": 14,
-      "coveredChapters": 3,
-      "candidates": 10,
-      "synthesis": 2
+      "coveredChapters": 5,
+      "candidates": 18,
+      "synthesis": 3
     },
     {
       "id": "riehl-cht",
       "field": "category",
       "totalChapters": 18,
-      "coveredChapters": 1,
-      "candidates": 4,
-      "synthesis": 1
+      "coveredChapters": 5,
+      "candidates": 16,
+      "synthesis": 2
     },
     {
       "id": "rockafellar-ca",
@@ -2903,9 +2903,9 @@
       "id": "switzer",
       "field": "alg-top",
       "totalChapters": 21,
-      "coveredChapters": 12,
-      "candidates": 29,
-      "synthesis": 7
+      "coveredChapters": 15,
+      "candidates": 37,
+      "synthesis": 8
     },
     {
       "id": "taylor-pde1",
@@ -2959,9 +2959,9 @@
       "id": "vakil",
       "field": "alg-geom",
       "totalChapters": 29,
-      "coveredChapters": 12,
-      "candidates": 28,
-      "synthesis": 7
+      "coveredChapters": 19,
+      "candidates": 52,
+      "synthesis": 12
     },
     {
       "id": "vandervaart-as",
@@ -3624,7 +3624,7 @@
       "label": "가환대수",
       "books": 8,
       "booksWithCandidates": 8,
-      "distinctCandidates": 55,
+      "distinctCandidates": 67,
       "matchedBooks": 8,
       "missingBooks": [],
       "emptyBooks": [],
@@ -3652,7 +3652,7 @@
       "label": "대수적 K이론",
       "books": 7,
       "booksWithCandidates": 7,
-      "distinctCandidates": 37,
+      "distinctCandidates": 45,
       "matchedBooks": 7,
       "missingBooks": [],
       "emptyBooks": [],
@@ -3664,7 +3664,7 @@
       "label": "범주론",
       "books": 16,
       "booksWithCandidates": 14,
-      "distinctCandidates": 39,
+      "distinctCandidates": 51,
       "matchedBooks": 14,
       "missingBooks": [
         "adamek",
@@ -3722,7 +3722,7 @@
       "label": "리만 곡면",
       "books": 6,
       "booksWithCandidates": 6,
-      "distinctCandidates": 64,
+      "distinctCandidates": 84,
       "matchedBooks": 6,
       "missingBooks": [],
       "emptyBooks": [],
@@ -3776,7 +3776,7 @@
       "label": "대수적 위상수학",
       "books": 14,
       "booksWithCandidates": 14,
-      "distinctCandidates": 123,
+      "distinctCandidates": 139,
       "matchedBooks": 14,
       "missingBooks": [],
       "emptyBooks": [],
@@ -3788,7 +3788,7 @@
       "label": "미분기하",
       "books": 16,
       "booksWithCandidates": 13,
-      "distinctCandidates": 70,
+      "distinctCandidates": 86,
       "matchedBooks": 13,
       "missingBooks": [
         "kn1",
@@ -3918,7 +3918,7 @@
       "label": "대수기하",
       "books": 11,
       "booksWithCandidates": 11,
-      "distinctCandidates": 62,
+      "distinctCandidates": 86,
       "matchedBooks": 11,
       "missingBooks": [],
       "emptyBooks": [],
@@ -3958,7 +3958,7 @@
       "label": "확률론",
       "books": 12,
       "booksWithCandidates": 12,
-      "distinctCandidates": 55,
+      "distinctCandidates": 71,
       "matchedBooks": 12,
       "missingBooks": [],
       "emptyBooks": [],
@@ -4321,7 +4321,7 @@
       "label": "기초·논리",
       "books": 40,
       "booksWithCandidates": 38,
-      "distinctCandidates": 93,
+      "distinctCandidates": 105,
       "matchedBooks": 38,
       "missingBooks": [
         "adamek",
@@ -4351,7 +4351,7 @@
       "label": "대수학",
       "books": 63,
       "booksWithCandidates": 58,
-      "distinctCandidates": 248,
+      "distinctCandidates": 268,
       "matchedBooks": 58,
       "missingBooks": [
         "gm",
@@ -4395,7 +4395,7 @@
       "label": "해석학",
       "books": 106,
       "booksWithCandidates": 101,
-      "distinctCandidates": 391,
+      "distinctCandidates": 407,
       "matchedBooks": 100,
       "missingBooks": [
         "arnold-ode",
@@ -4420,7 +4420,7 @@
       "label": "기하·위상",
       "books": 82,
       "booksWithCandidates": 72,
-      "distinctCandidates": 355,
+      "distinctCandidates": 427,
       "matchedBooks": 72,
       "missingBooks": [
         "benedetti-petronio",

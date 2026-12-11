@@ -1,6 +1,6 @@
 # Boss question classification v1
 
-Source of truth: `site/questions/boss-classification.js`. Parent snapshot `4ca7e160775c6dcf516ceb7fc9ea3e394f94c5ae`.
+Source of truth: `site/questions/boss-classification.js`. Parent snapshot `9968334ff46415bca618269f81998dfe216d8cce`.
 
 - Chapter-only: standard definitions, standard characterizations, foundational theorem recall, basic practice and unreviewed material.
 - Shared boss candidate: selected application, calculation, or counterexample. Synthesis candidate: selected multi-step question, also eligible for field bosses. Roles are provisional author screening.
@@ -9,7 +9,7 @@ Source of truth: `site/questions/boss-classification.js`. Parent snapshot `4ca7e
 
 ## Current results
 
-Assigned distinct prompts: **4305** (3004 chapter-only, 1076 shared, 225 synthesis). 387 books and 54 fields have provisional candidates.
+Assigned distinct prompts: **4605** (3184 chapter-only, 1175 shared, 246 synthesis). 387 books and 54 fields have provisional candidates.
 
 | Area | Books | Candidate books | Distinct candidates | Matched books | Missing |
 |---|---:|---:|---:|---:|---:|
@@ -24,6 +24,14 @@ Assigned distinct prompts: **4305** (3004 chapter-only, 1076 shared, 225 synthes
 | 튜토리얼 섬 | 35 | 13 | 36 | 10 | 25 |
 
 Full data: `docs/BOSS_QUESTION_COVERAGE.json`.
+
+## 300-question chapter-depth expansion
+
+Added 300 distinct original questions across 30 topics and 51 previously unbanked chapters in 21 books. Types: 120 standard definitions/characterizations, 60 theorem recall, 90 exercises, 30 applications. 40 new written answers. Provisional roles: 180 chapter-only, 99 shared, 21 synthesis. All 300 assigned; exact-text duplicate screening against prior questions passed; prior mappings and IDs preserved.
+
+Totals: 4,605 distinct assigned prompts, 2,012/5,451 chapters, 432 playable books, 641 written answers, 1,421 distinct assigned boss candidates (1,175 shared + 246 synthesis). 387 books and 54/55 fields have provisional candidates. Continent allocation counts remain unchanged; chapter coverage is selective, not mastery.
+
+Repository question-test logic passed 77,978 assertions in isolated JavaScript with require/assert shim plus 1,120 explicit grading checks. Native CI and independent mathematical/editorial review pending. See docs/chapter-depth-2-types.json. New loaders: exp-chapter-depth-2.js and exp-chapter-depth-3.js. No merge/deployment.
 
 ## Chapter coverage expansion
 
