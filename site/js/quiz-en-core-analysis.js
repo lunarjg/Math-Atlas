@@ -576,5 +576,623 @@ MA.quizEnglish.register({
       "Let \\(u=(1,2,3)^T\\) and \\(v=(2,0,1)^T\\) in \\(\\mathbb R^3\\). What is \\(\\det(I+uv^T)\\)?",
       "The matrix determinant lemma gives \\(1+v^Tu=6\\)."
     ]
+  },
+  "la.eigen.distinct": {
+    "source": [
+      "서로 다른 고유값에 대응하는 고유벡터들의 성질은?",
+      "서로 다른 고유값에 대한 표준 선형독립 정리이다. 직교는 일반 행렬에서는 성립하지 않는다.",
+      "선형독립이다",
+      "항상 선형종속이다",
+      "반드시 직교한다"
+    ],
+    "en": [
+      "What is true of eigenvectors corresponding to distinct eigenvalues?",
+      "This is the standard linear independence theorem for distinct eigenvalues. Orthogonality need not hold for a general matrix.",
+      "They are linearly independent.",
+      "They are always linearly dependent.",
+      "They must be orthogonal."
+    ]
+  },
+  "la.eigen.diag": {
+    "source": [
+      "n차원 공간의 endomorphism이 대각화 가능할 필요충분조건은?",
+      "그 기저에서 변환 행렬이 대각행렬이다.",
+      "고유벡터로 이루어진 기저가 존재한다",
+      "특성다항식의 상수항이 0이다",
+      "모든 고유값이 0이다"
+    ],
+    "en": [
+      "When is an endomorphism of an \\(n\\)-dimensional vector space diagonalizable?",
+      "Its matrix in such a basis is diagonal.",
+      "There exists a basis consisting of eigenvectors.",
+      "The constant coefficient of its characteristic polynomial is zero.",
+      "All its eigenvalues are zero."
+    ]
+  },
+  "la.eigen.trace": {
+    "source": [
+      "복소 3×3 행렬의 고유값이 중복도 포함 2,−1,4라면 trace는?",
+      "trace는 고유값들의 합이다."
+    ],
+    "en": [
+      "If a complex \\(3\\times3\\) matrix has eigenvalues \\(2,-1,4\\), counted with multiplicity, what is its trace?",
+      "The trace is the sum of the eigenvalues."
+    ]
+  },
+  "la.eigen.char": {
+    "source": [
+      "행렬 [[2,1],[0,3]]의 고유값 집합을 입력하라.",
+      "삼각행렬의 고유값은 대각원소이다."
+    ],
+    "en": [
+      "Find the set of eigenvalues of \\(\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}\\).",
+      "The eigenvalues of a triangular matrix are its diagonal entries."
+    ]
+  },
+  "la.eigen.jordan": {
+    "source": [
+      "행렬 [[1,1],[0,1]]은 ℂ 위에서 대각화 가능한가?",
+      "유일한 고유값 1의 고유공간 차원이 1이므로 기저를 만들 수 없다.",
+      "불가능하다",
+      "가능하며 I와 닮음이다",
+      "고유값 0이 있어 불가능하다"
+    ],
+    "en": [
+      "Is \\(\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}\\) diagonalizable over \\(\\mathbb C\\)?",
+      "The eigenspace for its only eigenvalue \\(1\\) has dimension one, so there is no eigenbasis.",
+      "No.",
+      "Yes; it is similar to \\(I\\).",
+      "No, because zero is an eigenvalue."
+    ]
+  },
+  "la.eigen.real": {
+    "source": [
+      "실수행렬 [[0,−1],[1,0]]의 실수 고유값 개수는?",
+      "특성다항식은 x²+1이므로 실근이 없다."
+    ],
+    "en": [
+      "How many real eigenvalues does the real matrix \\(\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\) have?",
+      "Its characteristic polynomial is \\(x^2+1\\), which has no real roots."
+    ]
+  },
+  "la.eigen.power": {
+    "source": [
+      "T의 고유벡터 v의 고유값이 −2일 때 T³에서 v의 고유값은?",
+      "T³v=(−2)³v이다."
+    ],
+    "en": [
+      "If \\(v\\) is an eigenvector of \\(T\\) with eigenvalue \\(-2\\), what is its eigenvalue for \\(T^3\\)?",
+      "\\(T^3v=(-2)^3v\\)."
+    ]
+  },
+  "la.eigen.minimal": {
+    "source": [
+      "유한 차원 endomorphism이 F 위에서 대각화 가능할 필요충분조건은?",
+      "square-free split minimal polynomial 판정법이다.",
+      "최소다항식이 F 위 서로 다른 일차 인수들의 곱이다",
+      "특성다항식이 반드시 중근을 가진다",
+      "최소다항식의 차수가 항상 1이다"
+    ],
+    "en": [
+      "When is a finite-dimensional endomorphism diagonalizable over \\(F\\)?",
+      "Use the criterion that the minimal polynomial splits and is square-free.",
+      "Its minimal polynomial is a product of distinct linear factors over \\(F\\).",
+      "Its characteristic polynomial must have repeated roots.",
+      "Its minimal polynomial always has degree one."
+    ]
+  },
+  "la.eigen.zero": {
+    "source": [
+      "정사각행렬 A에서 0이 고유값이라는 조건과 동치인 것은?",
+      "Av=0인 비영 v가 존재한다는 뜻이다.",
+      "A가 특이행렬이다",
+      "A가 항등행렬이다",
+      "A가 반드시 nilpotent이다"
+    ],
+    "en": [
+      "Which condition is equivalent to zero being an eigenvalue of a square matrix \\(A\\)?",
+      "It means that \\(Av=0\\) for some nonzero \\(v\\).",
+      "\\(A\\) is singular.",
+      "\\(A\\) is the identity matrix.",
+      "\\(A\\) must be nilpotent."
+    ]
+  },
+  "la.eigen.cayley": {
+    "source": [
+      "특성다항식 p_A(x)에 대한 Cayley–Hamilton 정리는?",
+      "행렬은 자신의 특성다항식을 만족한다.",
+      "p_A(A)=0",
+      "p_A(A)=I",
+      "p_A(A)=A 항상"
+    ],
+    "en": [
+      "What does the Cayley–Hamilton theorem assert for the characteristic polynomial \\(p_A(x)\\)?",
+      "A matrix satisfies its own characteristic polynomial.",
+      "\\(p_A(A)=0\\)",
+      "\\(p_A(A)=I\\)",
+      "Always \\(p_A(A)=A\\)"
+    ]
+  },
+  "la.eigen.roots": {
+    "source": [
+      "행렬 [[0,1],[6,1]]의 실수 고유값 집합을 입력하라.",
+      "characteristic polynomial λ²−λ−6이다."
+    ],
+    "en": [
+      "Find the set of real eigenvalues of \\(\\begin{pmatrix}0&1\\\\6&1\\end{pmatrix}\\).",
+      "The characteristic polynomial is \\(\\lambda^2-\\lambda-6\\)."
+    ]
+  },
+  "la.eigen.multiplicity": {
+    "source": [
+      "유한차원 벡터공간의 linear endomorphism의 고유값 λ에 대해 geometric multiplicity와 algebraic multiplicity의 관계는?",
+      "eigenspace 기저를 확장한 matrix의 특성다항식을 이용한다.",
+      "geometric≤algebraic",
+      "geometric≥algebraic 항상",
+      "항상 동일"
+    ],
+    "en": [
+      "How are the geometric and algebraic multiplicities of an eigenvalue \\(\\lambda\\) of a finite-dimensional linear endomorphism related?",
+      "Extend a basis of the eigenspace and examine the characteristic polynomial of the resulting matrix.",
+      "Geometric multiplicity is at most algebraic multiplicity.",
+      "Geometric multiplicity is always at least algebraic multiplicity.",
+      "They are always equal."
+    ]
+  },
+  "la.eigen.jordan3": {
+    "source": [
+      "J₃(0)⊕J₂(0)의 nullity는?",
+      "Jordan block마다 kernel dimension 1이다."
+    ],
+    "en": [
+      "What is the nullity of \\(J_3(0)\\oplus J_2(0)\\)?",
+      "Each Jordan block contributes one dimension to the kernel."
+    ]
+  },
+  "la.eigen.minpoly": {
+    "source": [
+      "A=diag(2,2,−1)의 실수 위 monic minimal polynomial degree는?",
+      "(x−2)(x+1)이다."
+    ],
+    "en": [
+      "What is the degree of the monic minimal polynomial of \\(A=\\operatorname{diag}(2,2,-1)\\) over \\(\\mathbb R\\)?",
+      "The minimal polynomial is \\((x-2)(x+1)\\)."
+    ]
+  },
+  "la.eigen.projection-eig": {
+    "source": [
+      "실수 vector space의 projection P²=P가 가질 수 있는 고유값은?",
+      "λ²=λ이다.",
+      "0 또는 1",
+      "−1 또는 1만",
+      "2만"
+    ],
+    "en": [
+      "What eigenvalues can a projection \\(P\\), satisfying \\(P^2=P\\), on a real vector space have?",
+      "Every eigenvalue satisfies \\(\\lambda^2=\\lambda\\).",
+      "\\(0\\) or \\(1\\)",
+      "Only \\(-1\\) or \\(1\\)",
+      "Only \\(2\\)"
+    ]
+  },
+  "la.inner.inner.cs": {
+    "source": [
+      "실수 내적공간에서 Cauchy–Schwarz 부등식은?",
+      "내적의 양의 정부호성을 이용하는 기본 부등식이다.",
+      "|⟨u,v⟩|≤‖u‖‖v‖",
+      "|⟨u,v⟩|≥‖u‖‖v‖ 항상",
+      "⟨u,v⟩=0 항상"
+    ],
+    "en": [
+      "What is the Cauchy–Schwarz inequality in a real inner product space?",
+      "This fundamental inequality follows from positive definiteness of the inner product.",
+      "\\(|\\langle u,v\\rangle|\\le\\|u\\|\\|v\\|\\)",
+      "Always \\(|\\langle u,v\\rangle|\\ge\\|u\\|\\|v\\|\\)",
+      "Always \\(\\langle u,v\\rangle=0\\)"
+    ]
+  },
+  "la.inner.inner.orth": {
+    "source": [
+      "ℝ³의 표준 내적에서 (1,2,−1)과 (3,0,3)의 내적은?",
+      "1·3+2·0−1·3=0이다."
+    ],
+    "en": [
+      "What is the standard inner product of \\((1,2,-1)\\) and \\((3,0,3)\\) in \\(\\mathbb R^3\\)?",
+      "\\(1\\cdot3+2\\cdot0-1\\cdot3=0\\)."
+    ]
+  },
+  "la.inner.inner.projection": {
+    "source": [
+      "표준 내적 ℝ²에서 (3,1)을 (1,1)이 생성하는 직선 위로 직교사영한 벡터는?",
+      "계수는 ⟨(3,1),(1,1)⟩/‖(1,1)‖²=4/2=2이다."
+    ],
+    "en": [
+      "In \\(\\mathbb R^2\\) with its standard inner product, what is the orthogonal projection of \\((3,1)\\) onto the line spanned by \\((1,1)\\)?",
+      "The coefficient is \\(\\langle(3,1),(1,1)\\rangle/\\|(1,1)\\|^2=4/2=2\\)."
+    ]
+  },
+  "la.inner.inner.complement": {
+    "source": [
+      "유한 차원 내적공간 V의 부분공간 U에 대해 dim V=7, dim U=4일 때 dim U⊥는?",
+      "직교분해 V=U⊕U⊥를 적용한다."
+    ],
+    "en": [
+      "Let \\(U\\) be a subspace of a finite-dimensional inner product space \\(V\\), with \\(\\dim V=7\\) and \\(\\dim U=4\\). What is \\(\\dim U^\\perp\\)?",
+      "Use the orthogonal decomposition \\(V=U\\oplus U^\\perp\\)."
+    ]
+  },
+  "la.inner.inner.pyth": {
+    "source": [
+      "직교하는 u,v의 노름에 대해?",
+      "교차 내적 항들이 0이다.",
+      "‖u+v‖²=‖u‖²+‖v‖²",
+      "‖u+v‖=‖u‖+‖v‖ 항상",
+      "‖u+v‖=0 항상"
+    ],
+    "en": [
+      "What identity holds for the norms of orthogonal vectors \\(u,v\\)?",
+      "The cross terms in the inner product vanish.",
+      "\\(\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2\\)",
+      "Always \\(\\|u+v\\|=\\|u\\|+\\|v\\|\\)",
+      "Always \\(\\|u+v\\|=0\\)"
+    ]
+  },
+  "la.inner.inner.gram": {
+    "source": [
+      "Gram–Schmidt 과정은 선형독립인 벡터열로부터 무엇을 얻는가?",
+      "앞서 얻은 직교 성분을 빼고 정규화한다.",
+      "각 초기 span을 보존하는 정규직교 벡터열",
+      "모든 벡터가 원래와 같은 방향인 정규직교열",
+      "항상 고유벡터들"
+    ],
+    "en": [
+      "What does the Gram–Schmidt process produce from a linearly independent sequence of vectors?",
+      "Subtract the previously obtained orthogonal components and normalize.",
+      "An orthonormal sequence preserving each initial span",
+      "An orthonormal sequence in which every vector has its original direction",
+      "Always a sequence of eigenvectors"
+    ]
+  },
+  "la.inner.inner.norm": {
+    "source": [
+      "표준 내적 ℝ³에서 (2,−3,6)의 노름은?",
+      "√(4+9+36)=7이다."
+    ],
+    "en": [
+      "What is the norm of \\((2,-3,6)\\) in \\(\\mathbb R^3\\) with its standard inner product?",
+      "\\(\\sqrt{4+9+36}=7\\)."
+    ]
+  },
+  "la.inner.inner.orthbasis": {
+    "source": [
+      "정규직교기저 e₁,…,eₙ인 실수 내적공간에서 v의 eᵢ 방향 좌표는?",
+      "내적을 취하면 다른 기저 성분들이 사라진다.",
+      "⟨v,eᵢ⟩",
+      "‖v‖ 항상",
+      "⟨eᵢ,eᵢ⟩ 항상"
+    ],
+    "en": [
+      "In a real inner product space with orthonormal basis \\(e_1,\\ldots,e_n\\), what is the coordinate of \\(v\\) along \\(e_i\\)?",
+      "Taking the inner product eliminates all other basis components.",
+      "\\(\\langle v,e_i\\rangle\\)",
+      "Always \\(\\|v\\|\\)",
+      "Always \\(\\langle e_i,e_i\\rangle\\)"
+    ]
+  },
+  "la.inner.inner.distance": {
+    "source": [
+      "표준 내적 ℝ²에서 (3,4)와 x축 사이의 거리는?",
+      "직교사영은 (3,0)이고 차의 노름은 4이다."
+    ],
+    "en": [
+      "What is the distance from \\((3,4)\\) to the \\(x\\)-axis in \\(\\mathbb R^2\\) with the standard inner product?",
+      "The orthogonal projection is \\((3,0)\\), and the norm of the difference is four."
+    ]
+  },
+  "la.inner.inner.parallelogram": {
+    "source": [
+      "내적에서 유도된 노름이 항상 만족하는 항등식은?",
+      "두 제곱노름을 내적으로 전개하면 교차항이 상쇄된다.",
+      "‖u+v‖²+‖u−v‖²=2‖u‖²+2‖v‖²",
+      "‖u+v‖=‖u‖+‖v‖ 항상",
+      "‖u−v‖²=‖u‖²−‖v‖² 항상"
+    ],
+    "en": [
+      "Which identity is satisfied by every norm induced by an inner product?",
+      "Expanding the squared norms using the inner product cancels the cross terms.",
+      "\\(\\|u+v\\|^2+\\|u-v\\|^2=2\\|u\\|^2+2\\|v\\|^2\\)",
+      "Always \\(\\|u+v\\|=\\|u\\|+\\|v\\|\\)",
+      "Always \\(\\|u-v\\|^2=\\|u\\|^2-\\|v\\|^2\\)"
+    ]
+  },
+  "la.inner.inner.orthset": {
+    "source": [
+      "영벡터를 포함하지 않는 유한 직교집합은?",
+      "선형결합이 0일 때 각 벡터와 내적하여 해당 계수가 0임을 얻는다.",
+      "선형독립이다",
+      "항상 기저이다",
+      "항상 선형종속이다"
+    ],
+    "en": [
+      "What is true of a finite orthogonal set containing no zero vector?",
+      "Taking the inner product of a vanishing linear combination with each vector shows that its coefficient is zero.",
+      "It is linearly independent.",
+      "It is always a basis.",
+      "It is always linearly dependent."
+    ]
+  },
+  "la.inner.inner.double": {
+    "source": [
+      "유한 차원 내적공간의 부분공간 U에 대해 (U⊥)⊥는?",
+      "V=U⊕U⊥의 직교분해를 적용한다.",
+      "U",
+      "항상 {0}",
+      "항상 V"
+    ],
+    "en": [
+      "For a subspace \\(U\\) of a finite-dimensional inner product space \\(V\\), what is \\((U^\\perp)^\\perp\\)?",
+      "Use the orthogonal decomposition \\(V=U\\oplus U^\\perp\\).",
+      "\\(U\\)",
+      "Always \\(\\{0\\}\\)",
+      "Always \\(V\\)"
+    ]
+  },
+  "la.inner.operators.normal": {
+    "source": [
+      "복소 유한 차원 내적공간의 normal operator에 대한 spectral theorem은?",
+      "normal operator는 unitary diagonalizable이다.",
+      "정규직교 고유기저가 존재한다",
+      "모든 고유값이 실수이다",
+      "항상 자기수반이다"
+    ],
+    "en": [
+      "What does the spectral theorem state for a normal operator on a finite-dimensional complex inner product space?",
+      "A normal operator is unitarily diagonalizable.",
+      "There exists an orthonormal basis of eigenvectors.",
+      "All eigenvalues are real.",
+      "The operator is always self-adjoint."
+    ]
+  },
+  "la.inner.operators.hermitian": {
+    "source": [
+      "복소 Hermitian 행렬의 모든 고유값은?",
+      "Av=λv일 때 ⟨Av,v⟩가 실수임을 이용한다.",
+      "실수이다",
+      "순허수이다",
+      "양수이다"
+    ],
+    "en": [
+      "What is true of every eigenvalue of a complex Hermitian matrix?",
+      "If \\(Av=\\lambda v\\), use the fact that \\(\\langle Av,v\\rangle\\) is real.",
+      "It is real.",
+      "It is purely imaginary.",
+      "It is positive."
+    ]
+  },
+  "la.inner.operators.unitary": {
+    "source": [
+      "unitary 행렬의 모든 고유값의 절댓값은?",
+      "고유벡터의 노름이 unitary 변환으로 보존된다."
+    ],
+    "en": [
+      "What is the absolute value of every eigenvalue of a unitary matrix?",
+      "A unitary transformation preserves the norm of an eigenvector."
+    ]
+  },
+  "la.inner.operators.positive": {
+    "source": [
+      "복소 Hermitian 행렬이 positive definite일 필요충분조건은?",
+      "정규직교 고유기저에서 이차형식은 양의 고유값들로 가중된 제곱합이다.",
+      "모든 고유값이 양수이다",
+      "행렬식이 양수이기만 하다",
+      "trace가 양수이기만 하다"
+    ],
+    "en": [
+      "When is a complex Hermitian matrix positive definite?",
+      "In an orthonormal eigenbasis, the quadratic form is a sum of squares weighted by the eigenvalues.",
+      "All its eigenvalues are positive.",
+      "It suffices that its determinant is positive.",
+      "It suffices that its trace is positive."
+    ]
+  },
+  "la.inner.operators.adjoint": {
+    "source": [
+      "유한 차원 실수 내적공간의 정규직교기저에서 T의 adjoint 행렬은?",
+      "⟨Tx,y⟩=⟨x,T*y⟩를 행렬로 쓰면 transpose가 된다.",
+      "T 행렬의 전치",
+      "T 행렬의 역행렬 항상",
+      "T 행렬의 음수"
+    ],
+    "en": [
+      "In an orthonormal basis of a finite-dimensional real inner product space, what is the matrix of the adjoint of \\(T\\)?",
+      "Writing \\(\\langle Tx,y\\rangle=\\langle x,T^*y\\rangle\\) in matrix form gives the transpose.",
+      "The transpose of the matrix of \\(T\\)",
+      "Always its inverse",
+      "Its negative"
+    ]
+  },
+  "la.inner.operators.normaltest": {
+    "source": [
+      "복소 내적공간에서 T가 normal이라는 정의는?",
+      "자기수반성보다 약한 교환 조건이다.",
+      "TT*=T*T",
+      "T*=T 항상",
+      "T²=T"
+    ],
+    "en": [
+      "What is the defining condition for a normal operator \\(T\\) on a complex inner product space?",
+      "This commutation condition is weaker than self-adjointness.",
+      "\\(TT^*=T^*T\\)",
+      "Always \\(T^*=T\\)",
+      "\\(T^2=T\\)"
+    ]
+  },
+  "la.inner.operators.nilnormal": {
+    "source": [
+      "복소 유한 차원 내적공간의 nilpotent normal operator는?",
+      "normal이므로 unitary diagonalizable이며 nilpotent의 고유값은 모두 0이다.",
+      "영사상이다",
+      "항상 비영이다",
+      "항상 가역이다"
+    ],
+    "en": [
+      "What is true of a nilpotent normal operator on a finite-dimensional complex inner product space?",
+      "It is unitarily diagonalizable by normality, and nilpotence forces every eigenvalue to be zero.",
+      "It is the zero operator.",
+      "It is always nonzero.",
+      "It is always invertible."
+    ]
+  },
+  "la.inner.operators.selfadjoint": {
+    "source": [
+      "자기수반 연산자의 서로 다른 고유값에 대응하는 고유벡터들은?",
+      "자기수반성에서 (λ−μ)⟨v,w⟩=0을 얻는다.",
+      "서로 직교한다",
+      "반드시 같은 벡터이다",
+      "반드시 길이가 1이다"
+    ],
+    "en": [
+      "What is true of eigenvectors of a self-adjoint operator corresponding to distinct eigenvalues?",
+      "Self-adjointness gives \\((\\lambda-\\mu)\\langle v,w\\rangle=0\\).",
+      "They are orthogonal.",
+      "They must be the same vector.",
+      "They must have norm one."
+    ]
+  },
+  "la.inner.operators.unitadj": {
+    "source": [
+      "유한 차원 복소 내적공간의 unitary operator U의 adjoint는?",
+      "U*U=UU*=I이다.",
+      "U⁻¹",
+      "항상 U",
+      "항상 −U"
+    ],
+    "en": [
+      "What is the adjoint of a unitary operator \\(U\\) on a finite-dimensional complex inner product space?",
+      "\\(U^*U=UU^*=I\\).",
+      "\\(U^{-1}\\)",
+      "Always \\(U\\)",
+      "Always \\(-U\\)"
+    ]
+  },
+  "la.inner.operators.normeig": {
+    "source": [
+      "복소 유한 차원 내적공간에서 normal operator의 operator norm은?",
+      "정규직교 고유기저에서 대각행렬의 norm을 계산한다.",
+      "고유값 절댓값들의 최댓값",
+      "고유값들의 합",
+      "항상 행렬식의 절댓값"
+    ],
+    "en": [
+      "What is the operator norm of a normal operator on a finite-dimensional complex inner product space?",
+      "Compute the norm of the diagonal matrix in an orthonormal eigenbasis.",
+      "The maximum absolute value of its eigenvalues",
+      "The sum of its eigenvalues",
+      "Always the absolute value of its determinant"
+    ]
+  },
+  "ra.sequence.seq.monotone": {
+    "source": [
+      "위로 유계인 단조 증가 실수 수열은?",
+      "완비성으로 supremum이 존재하며 그것이 극한이다.",
+      "유한한 극한으로 수렴한다",
+      "항상 발산한다",
+      "항상 상수이다"
+    ],
+    "en": [
+      "What is true of a nondecreasing real sequence bounded above?",
+      "By completeness its supremum exists and is its limit.",
+      "It converges to a finite limit.",
+      "It always diverges.",
+      "It is always constant."
+    ]
+  },
+  "ra.sequence.seq.cauchy": {
+    "source": [
+      "실수 수열의 수렴성과 Cauchy 성질의 관계는?",
+      "ℝ은 완비 거리공간이다.",
+      "서로 동치이다",
+      "Cauchy이면 반드시 발산한다",
+      "유계성과 동치이다"
+    ],
+    "en": [
+      "How are convergence and the Cauchy property related for a real sequence?",
+      "The real numbers form a complete metric space.",
+      "They are equivalent.",
+      "A Cauchy sequence must diverge.",
+      "Both are equivalent to boundedness."
+    ]
+  },
+  "ra.sequence.seq.limsup": {
+    "source": [
+      "aₙ=(−1)ⁿ+1/n의 limsup과 liminf를 순서대로 입력하라.",
+      "짝수 부분수열은 1, 홀수 부분수열은 −1로 수렴한다."
+    ],
+    "en": [
+      "Find the limit superior and limit inferior, in that order, of \\(a_n=(-1)^n+1/n\\).",
+      "The even subsequence converges to \\(1\\) and the odd subsequence to \\(-1\\)."
+    ]
+  },
+  "ra.sequence.seq.subsequence": {
+    "source": [
+      "유계 실수 수열이 반드시 갖는 것은?",
+      "Bolzano–Weierstrass 정리이다.",
+      "수렴하는 부분수열",
+      "전체 수열의 극한",
+      "유일한 부분수열 극한"
+    ],
+    "en": [
+      "What must every bounded real sequence have?",
+      "This is the Bolzano–Weierstrass theorem.",
+      "A convergent subsequence",
+      "A limit of the entire sequence",
+      "A unique subsequential limit"
+    ]
+  },
+  "ra.sequence.seq.sup": {
+    "source": [
+      "집합 {1−1/n : n≥1}의 supremum은?",
+      "모든 원소가 1보다 작고 1에 임의로 가까워진다."
+    ],
+    "en": [
+      "What is the supremum of \\(\\{1-1/n:n\\ge1\\}\\)?",
+      "Every element is less than \\(1\\), and the elements approach \\(1\\) arbitrarily closely."
+    ]
+  },
+  "ra.sequence.seq.bounded-below": {
+    "source": [
+      "아래로 유계인 단조 감소 실수수열의 극한은 무엇인가?",
+      "완비성에 의해 하한들의 최대값이 존재하고 단조성으로 그 값에 수렴한다.",
+      "수열 값들의 infimum",
+      "수열 값들의 supremum 항상",
+      "항상 0"
+    ],
+    "en": [
+      "What is the limit of a nonincreasing real sequence bounded below?",
+      "Completeness gives a greatest lower bound, and monotonicity implies convergence to it.",
+      "The infimum of its terms",
+      "Always the supremum of its terms",
+      "Always zero"
+    ]
+  },
+  "ra.sequence.seq.recursive": {
+    "source": [
+      "a₁=1, aₙ₊₁=(aₙ+2)/2로 정의된 수열의 극한을 입력하라.",
+      "2−aₙ=2⁻⁽ⁿ⁻¹⁾이므로 차이는 0으로 간다."
+    ],
+    "en": [
+      "Find the limit of the sequence defined by \\(a_1=1,\\ a_{n+1}=(a_n+2)/2\\).",
+      "Since \\(2-a_n=2^{-(n-1)}\\), the difference tends to zero."
+    ]
+  },
+  "ra.sequence.seq.squeeze": {
+    "source": [
+      "모든 n에 대해 −1/n≤aₙ≤2/n이면 aₙ의 극한은?",
+      "양쪽 경계의 극한이 0이므로 squeeze theorem을 적용한다."
+    ],
+    "en": [
+      "If \\(-1/n\\le a_n\\le2/n\\) for every \\(n\\ge1\\), what is the limit of \\(a_n\\)?",
+      "Both bounds converge to zero, so apply the squeeze theorem."
+    ]
   }
 });
