@@ -554,7 +554,7 @@ const banks={
       "id": "next.transverse.q04",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "regular level set of F:M^m→R^k의 dimension은?",
+      "prompt": "경계 없는 smooth m-manifold M에서 smooth F:M^m→R^k의 nonempty regular level set의 dimension은?",
       "why": "preimage theorem이다.",
       "choices": [
         "m−k",
@@ -2540,7 +2540,7 @@ const banks={
       "id": "next.compact-lie.q07",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "compact group G에서 P=∫ρ(g)dg의 image는?",
+      "prompt": "compact group G의 유한차원 continuous complex representation ρ에 대해 normalized Haar measure로 P=∫ρ(g)dg를 정의하면 image는?",
       "why": "Haar invariance로 projection onto fixed vectors이다.",
       "choices": [
         "G-invariant vectors",
@@ -2794,7 +2794,7 @@ const banks={
       "id": "next.asymptotic.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "f(x)∼g(x)의 정의는?",
+      "prompt": "g가 eventually nonzero일 때 x→∞에서 f(x)∼g(x)의 정의는?",
       "why": "leading relative behavior가 같다.",
       "choices": [
         "f/g→1",
