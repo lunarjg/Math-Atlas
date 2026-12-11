@@ -508,5 +508,833 @@ MA.quizEnglish.register({
       "A chain map necessarily an isomorphism in every chain degree",
       "A chain map that is zero in every degree"
     ]
+  },
+  "ha.exact.les": {
+    "source": [
+      "사슬복합체 short exact sequence 0→A→B→C→0에서 연결 준동형의 방향은?",
+      "C의 사이클을 B로 올리고 경계를 취한 뒤 A의 사이클을 얻는다.",
+      "Hₙ(C)→Hₙ₋₁(A)",
+      "Hₙ(A)→Hₙ₊₁(C)",
+      "Hₙ(B)→Hₙ₋₁(B)"
+    ],
+    "en": [
+      "What is the direction of the connecting homomorphism associated with a short exact sequence \\(0\\to A\\to B\\to C\\to0\\) of chain complexes?",
+      "Lift a cycle of \\(C\\) to \\(B\\), take its boundary, and obtain a cycle in \\(A\\).",
+      "\\(H_n(C)\\to H_{n-1}(A)\\)",
+      "\\(H_n(A)\\to H_{n+1}(C)\\)",
+      "\\(H_n(B)\\to H_{n-1}(B)\\)"
+    ]
+  },
+  "ha.exact.homotopy": {
+    "source": [
+      "chain homotopic인 두 사슬사상은 호몰로지에서?",
+      "차이가 ∂h+h∂이면 사이클에서 그 차이는 경계이다.",
+      "동일한 사상을 유도한다",
+      "항상 사슬 수준에서 같다",
+      "항상 영사상을 유도한다"
+    ],
+    "en": [
+      "What is true of the maps induced on homology by two chain-homotopic chain maps?",
+      "If their difference is \\(\\partial h+h\\partial\\), their difference on cycles is a boundary.",
+      "They induce the same maps.",
+      "They are always equal at the chain level.",
+      "They always induce zero maps."
+    ]
+  },
+  "ha.exact.rank": {
+    "source": [
+      "체 위 사슬복합체 C₃→C₂→C₁에서 dim C₂=9, 두 미분의 랭크가 각각 2,4이면 dim H₂는?",
+      "dim ker ∂₂=9−4=5, 경계 공간의 차원은 2이다."
+    ],
+    "en": [
+      "In a chain complex \\(C_3\\to C_2\\to C_1\\) over a field, suppose \\(\\dim C_2=9\\) and the respective differential ranks are \\(2,4\\). What is \\(\\dim H_2\\)?",
+      "We have \\(\\dim\\ker\\partial_2=9-4=5\\), and the boundary space has dimension two."
+    ]
+  },
+  "ha.exact.contract": {
+    "source": [
+      "사슬복합체 C의 항등사상이 영사상과 chain homotopic이면?",
+      "호몰로지에서 항등사상과 영사상이 같아야 한다.",
+      "모든 호몰로지가 0이다",
+      "모든 사슬군이 0이다",
+      "모든 미분이 0이다"
+    ],
+    "en": [
+      "If the identity map on a chain complex \\(C\\) is chain homotopic to the zero map, what follows?",
+      "The identity map and zero map on homology must coincide.",
+      "All its homology groups vanish.",
+      "All its chain groups vanish.",
+      "All its differentials vanish."
+    ]
+  },
+  "ha.exact.composition": {
+    "source": [
+      "정확한 사상열 A→B→C에서 두 사상의 합성은?",
+      "앞 사상의 상이 뒤 사상의 핵에 포함된다.",
+      "영사상이다",
+      "항상 항등사상이다",
+      "항상 전사이다"
+    ],
+    "en": [
+      "In an exact sequence \\(A\\to B\\to C\\), what is the composition of the two maps?",
+      "The image of the first map is contained in the kernel of the second.",
+      "The zero map",
+      "Always the identity map",
+      "Always a surjection"
+    ]
+  },
+  "ha.exact.directsum": {
+    "source": [
+      "두 사슬복합체 C,D의 직합의 호몰로지는?",
+      "핵과 상이 각각 성분별 직합이다.",
+      "Hₙ(C)⊕Hₙ(D)",
+      "Hₙ(C)⊗Hₙ(D)",
+      "항상 0"
+    ],
+    "en": [
+      "What is the homology of the direct sum of two chain complexes \\(C,D\\)?",
+      "Kernels and images decompose componentwise as direct sums.",
+      "\\(H_n(C)\\oplus H_n(D)\\)",
+      "\\(H_n(C)\\otimes H_n(D)\\)",
+      "Always zero"
+    ]
+  },
+  "ha.exact.image": {
+    "source": [
+      "exact sequence 0→ℤ→ℤ→ℤ/7→0에서 첫 비영 사상의 image index는?",
+      "quotient의 위수가 index이다."
+    ],
+    "en": [
+      "In the exact sequence \\(0\\to\\mathbb Z\\to\\mathbb Z\\to\\mathbb Z/7\\mathbb Z\\to0\\), what is the index of the image of the first nonzero map?",
+      "The order of the quotient is the index."
+    ]
+  },
+  "ha.exact.complex": {
+    "source": [
+      "chain complex C₁→C₀ over ℚ의 차원이 4,6이고 미분 rank가 3이면 (dim H₀,dim H₁)은? 다른 chain groups는 0이다.",
+      "6−3=3,4−3=1이다."
+    ],
+    "en": [
+      "In a chain complex \\(C_1\\to C_0\\) over \\(\\mathbb Q\\), the respective dimensions are \\(4,6\\) and the differential has rank three. All other chain groups are zero. Find \\((\\dim H_0,\\dim H_1)\\).",
+      "The dimensions are \\(6-3=3\\) and \\(4-3=1\\)."
+    ]
+  },
+  "ha.exact.acyclic": {
+    "source": [
+      "exact chain complex의 각 homology group은?",
+      "ker d_n=im d_(n+1)이다.",
+      "zero group",
+      "반드시 ℤ",
+      "반드시 chain group 자체"
+    ],
+    "en": [
+      "What is each homology group of an exact chain complex?",
+      "\\(\\ker d_n=\\operatorname{im}d_{n+1}\\).",
+      "The zero group",
+      "Necessarily \\(\\mathbb Z\\)",
+      "Necessarily the chain group itself"
+    ]
+  },
+  "ha.exact.split": {
+    "source": [
+      "short exact sequence 0→A→B→C→0이 split이면 B는?",
+      "splitting map으로 직합을 얻는다.",
+      "A⊕C와 동형",
+      "반드시 A⊗C와 동형",
+      "항상 A와 동형"
+    ],
+    "en": [
+      "If a short exact sequence \\(0\\to A\\to B\\to C\\to0\\) splits, what is true of \\(B\\)?",
+      "A splitting map gives a direct sum decomposition.",
+      "It is isomorphic to \\(A\\oplus C\\).",
+      "It must be isomorphic to \\(A\\otimes C\\).",
+      "It is always isomorphic to \\(A\\)."
+    ]
+  },
+  "ha.exact.rank-contr": {
+    "source": [
+      "dim C₂=4인 chain complex over F에서 rank d₃=3, rank d₂=2가 가능한가?",
+      "im d₃⊆ker d₂이나 3>4−2이다.",
+      "불가능",
+      "항상 가능",
+      "F=ℝ일 때만 가능"
+    ],
+    "en": [
+      "In a chain complex over a field \\(F\\), suppose \\(\\dim C_2=4\\). Is it possible that \\(\\operatorname{rank}d_3=3\\) and \\(\\operatorname{rank}d_2=2\\)?",
+      "We must have \\(\\operatorname{im}d_3\\subseteq\\ker d_2\\), but \\(3>4-2\\).",
+      "No.",
+      "Always possible",
+      "Only possible when \\(F=\\mathbb R\\)"
+    ]
+  },
+  "ha.derived.projective": {
+    "source": [
+      "R-가군 P의 projectivity를 나타내는 조건은?",
+      "projective 가군의 올리기 성질이다.",
+      "모든 전사 M→N에 대해 P→N이 M으로 lift된다",
+      "모든 단사 P→N이 전사이다",
+      "P가 반드시 단순가군이다"
+    ],
+    "en": [
+      "Which condition characterizes a projective \\(R\\)-module \\(P\\)?",
+      "This is the lifting property of projective modules.",
+      "For every surjection \\(M\\to N\\), every map \\(P\\to N\\) lifts to \\(M\\).",
+      "Every injection \\(P\\to N\\) is surjective.",
+      "The module \\(P\\) must be simple."
+    ]
+  },
+  "ha.derived.injective": {
+    "source": [
+      "R-가군 I의 injectivity를 나타내는 조건은?",
+      "injective 가군의 연장 성질이다.",
+      "부분가군 A⊆B에서 I로 가는 모든 사상이 B 전체로 확장된다",
+      "I가 모든 가군의 부분가군이다",
+      "I가 반드시 자유가군이다"
+    ],
+    "en": [
+      "Which condition characterizes an injective \\(R\\)-module \\(I\\)?",
+      "This is the extension property of injective modules.",
+      "For every inclusion of modules \\(A\\subseteq B\\), every map \\(A\\to I\\) extends to \\(B\\).",
+      "The module \\(I\\) is a submodule of every module.",
+      "The module \\(I\\) must be free."
+    ]
+  },
+  "ha.derived.flat": {
+    "source": [
+      "가환 단위원 환 R 위 가군 F가 flat이라는 뜻은?",
+      "텐서곱의 right exactness에 left exactness를 더한다.",
+      "F⊗_R−가 exact functor이다",
+      "F⊗_R−가 영함자이다",
+      "F가 반드시 유한 생성이다"
+    ],
+    "en": [
+      "What does it mean for a module \\(F\\) over a commutative unital ring \\(R\\) to be flat?",
+      "Tensoring is already right exact; flatness additionally requires left exactness.",
+      "The functor \\(F\\otimes_R-\\) is exact.",
+      "The functor \\(F\\otimes_R-\\) is the zero functor.",
+      "The module \\(F\\) must be finitely generated."
+    ]
+  },
+  "ha.derived.ext": {
+    "source": [
+      "projective R-가군 P에 대해 n≥1인 Extⁿ_R(P,M)은?",
+      "길이 0의 projective resolution을 가진다.",
+      "0",
+      "항상 R",
+      "항상 M"
+    ],
+    "en": [
+      "For a projective \\(R\\)-module \\(P\\), what is \\(\\operatorname{Ext}_R^n(P,M)\\) for \\(n\\ge1\\)?",
+      "A projective module admits a projective resolution of length zero.",
+      "0",
+      "Always \\(R\\)",
+      "Always \\(M\\)"
+    ]
+  },
+  "ha.derived.tor": {
+    "source": [
+      "가환 단위원 환 R 위 flat 가군 F와 n≥1에 대해 Torₙ_R(F,M)은?",
+      "flatness 때문에 양의 차수 Tor가 소멸한다.",
+      "0",
+      "항상 R",
+      "항상 F"
+    ],
+    "en": [
+      "For a flat module \\(F\\) over a commutative unital ring \\(R\\) and \\(n\\ge1\\), what is \\(\\operatorname{Tor}_n^R(F,M)\\)?",
+      "Flatness implies that positive-degree Tor groups vanish.",
+      "0",
+      "Always \\(R\\)",
+      "Always \\(F\\)"
+    ]
+  },
+  "ha.derived.torz": {
+    "source": [
+      "Tor₁^ℤ(ℤ/6ℤ,ℤ/9ℤ)의 원소 수를 입력하라.",
+      "6배 사상의 핵을 구하면 ℤ/3ℤ이다."
+    ],
+    "en": [
+      "How many elements are in \\(\\operatorname{Tor}_1^{\\mathbb Z}(\\mathbb Z/6\\mathbb Z,\\mathbb Z/9\\mathbb Z)\\)?",
+      "The kernel of multiplication by six is isomorphic to \\(\\mathbb Z/3\\mathbb Z\\)."
+    ]
+  },
+  "ha.derived.extz": {
+    "source": [
+      "Ext¹_ℤ(ℤ/8ℤ,ℤ/12ℤ)의 원소 수를 입력하라.",
+      "8배 사상의 여핵 크기는 gcd(8,12)=4이다."
+    ],
+    "en": [
+      "How many elements are in \\(\\operatorname{Ext}_{\\mathbb Z}^1(\\mathbb Z/8\\mathbb Z,\\mathbb Z/12\\mathbb Z)\\)?",
+      "The cokernel of multiplication by eight has order \\(\\gcd(8,12)=4\\)."
+    ]
+  },
+  "ha.derived.derived0": {
+    "source": [
+      "right exact additive functor F의 왼쪽 유도함자가 projective resolution으로 정의될 때 L₀F는?",
+      "right exactness 때문에 0차 호몰로지가 F의 값과 일치한다.",
+      "F와 자연동형이다",
+      "항상 영함자이다",
+      "항상 항등함자이다"
+    ],
+    "en": [
+      "If the left derived functors of a right exact additive functor \\(F\\) are defined using projective resolutions, what is \\(L_0F\\)?",
+      "Right exactness identifies the degree-zero homology with the value of \\(F\\).",
+      "It is naturally isomorphic to \\(F\\).",
+      "It is always the zero functor.",
+      "It is always the identity functor."
+    ]
+  },
+  "ha.derived.homz": {
+    "source": [
+      "Hom_ℤ(ℤ/5ℤ,ℤ)의 원소 수는?",
+      "ℤ에는 비영 5-torsion 원소가 없으므로 영사상만 있다."
+    ],
+    "en": [
+      "How many elements are in \\(\\operatorname{Hom}_{\\mathbb Z}(\\mathbb Z/5\\mathbb Z,\\mathbb Z)\\)?",
+      "There is no nonzero 5-torsion element in \\(\\mathbb Z\\), so only the zero map exists."
+    ]
+  },
+  "ha.derived.tensorz": {
+    "source": [
+      "(ℤ/12ℤ)⊗_ℤ(ℤ/18ℤ)의 원소 수는?",
+      "두 순환 torsion 가군의 텐서곱은 위수 gcd(12,18)의 순환군이다."
+    ],
+    "en": [
+      "How many elements are in \\((\\mathbb Z/12\\mathbb Z)\\otimes_{\\mathbb Z}(\\mathbb Z/18\\mathbb Z)\\)?",
+      "The tensor product of the two cyclic torsion modules is cyclic of order \\(\\gcd(12,18)\\)."
+    ]
+  },
+  "ha.derived.flatnotfree": {
+    "source": [
+      "ℤ-가군 ℚ에 대해 옳은 것은?",
+      "ℚ는 국소화라 flat이다. ℤ 위 projective 가군은 자유인데 ℚ는 비영 divisible 가군이라 자유가 아니다.",
+      "flat이지만 projective가 아니다",
+      "projective이지만 flat이 아니다",
+      "torsion 가군이다"
+    ],
+    "en": [
+      "Which statement about \\(\\mathbb Q\\) as a \\(\\mathbb Z\\)-module is true?",
+      "The module \\(\\mathbb Q\\) is a localization, hence flat. Projective \\(\\mathbb Z\\)-modules are free, whereas the nonzero divisible module \\(\\mathbb Q\\) is not free.",
+      "It is flat but not projective.",
+      "It is projective but not flat.",
+      "It is a torsion module."
+    ]
+  },
+  "ha.derived.splitproj": {
+    "source": [
+      "short exact sequence 0→A→B→P→0에서 P가 projective이면?",
+      "P의 항등사상이 B로 lift되므로 section이 존재한다.",
+      "분할된다",
+      "항상 A=0이다",
+      "B가 반드시 projective이다"
+    ],
+    "en": [
+      "If \\(P\\) is projective in a short exact sequence \\(0\\to A\\to B\\to P\\to0\\), what follows?",
+      "The identity map of \\(P\\) lifts to \\(B\\), giving a section.",
+      "The sequence splits.",
+      "Necessarily \\(A=0\\).",
+      "The module \\(B\\) must be projective."
+    ]
+  },
+  "ha.derived.torfree": {
+    "source": [
+      "Tor₁^ℤ(ℤ³,ℤ/4)는?",
+      "free module은 flat이다.",
+      "0",
+      "ℤ/4",
+      "ℤ³"
+    ],
+    "en": [
+      "What is \\(\\operatorname{Tor}_1^{\\mathbb Z}(\\mathbb Z^3,\\mathbb Z/4\\mathbb Z)\\)?",
+      "Free modules are flat.",
+      "0",
+      "\\(\\mathbb Z/4\\mathbb Z\\)",
+      "\\(\\mathbb Z^3\\)"
+    ]
+  },
+  "ha.derived.ext-free": {
+    "source": [
+      "Ext¹_ℤ(ℤ,ℤ/9)의 원소 수는?",
+      "첫 인자가 projective이므로 zero group이다."
+    ],
+    "en": [
+      "How many elements are in \\(\\operatorname{Ext}_{\\mathbb Z}^1(\\mathbb Z,\\mathbb Z/9\\mathbb Z)\\)?",
+      "The first argument is projective, so this is the zero group."
+    ]
+  },
+  "ha.derived.ext-inj": {
+    "source": [
+      "Ext¹_ℤ(ℤ/5,ℚ/ℤ)는?",
+      "ℚ/ℤ는 divisible이며 injective이다.",
+      "0",
+      "ℤ/5",
+      "ℚ/ℤ"
+    ],
+    "en": [
+      "What is \\(\\operatorname{Ext}_{\\mathbb Z}^1(\\mathbb Z/5\\mathbb Z,\\mathbb Q/\\mathbb Z)\\)?",
+      "The module \\(\\mathbb Q/\\mathbb Z\\) is divisible and hence injective over \\(\\mathbb Z\\).",
+      "0",
+      "\\(\\mathbb Z/5\\mathbb Z\\)",
+      "\\(\\mathbb Q/\\mathbb Z\\)"
+    ]
+  },
+  "ha.derived.tor2": {
+    "source": [
+      "Tor₂^ℤ(ℤ/4,ℤ/6)는?",
+      "ℤ/4의 free resolution 길이는 1이다.",
+      "0",
+      "ℤ/2",
+      "ℤ/4"
+    ],
+    "en": [
+      "What is \\(\\operatorname{Tor}_2^{\\mathbb Z}(\\mathbb Z/4\\mathbb Z,\\mathbb Z/6\\mathbb Z)\\)?",
+      "The module \\(\\mathbb Z/4\\mathbb Z\\) has a free resolution of length one.",
+      "0",
+      "\\(\\mathbb Z/2\\mathbb Z\\)",
+      "\\(\\mathbb Z/4\\mathbb Z\\)"
+    ]
+  },
+  "ha.derived.ext-infinite": {
+    "source": [
+      "Ext¹_ℤ(ℤ/9,ℤ)의 원소 수는?",
+      "9배 사상의 cokernel은 ℤ/9이다."
+    ],
+    "en": [
+      "How many elements are in \\(\\operatorname{Ext}_{\\mathbb Z}^1(\\mathbb Z/9\\mathbb Z,\\mathbb Z)\\)?",
+      "The cokernel of multiplication by nine is \\(\\mathbb Z/9\\mathbb Z\\)."
+    ]
+  },
+  "cx.holomorphic.cr": {
+    "source": [
+      "u,v가 영역에서 C¹이고 f=u+iv일 때 holomorphic일 필요충분조건은?",
+      "Cauchy–Riemann 방정식과 연속인 일차 편미분 조건이다.",
+      "uₓ=vᵧ, uᵧ=−vₓ",
+      "uₓ=−vᵧ, uᵧ=vₓ",
+      "uₓ=vₓ, uᵧ=vᵧ"
+    ],
+    "en": [
+      "Suppose \\(u,v\\) are \\(C^1\\) on a domain and \\(f=u+iv\\). When is \\(f\\) holomorphic?",
+      "Use the Cauchy–Riemann equations and continuity of the first partial derivatives.",
+      "\\(u_x=v_y,\\ u_y=-v_x\\)",
+      "\\(u_x=-v_y,\\ u_y=v_x\\)",
+      "\\(u_x=v_x,\\ u_y=v_y\\)"
+    ]
+  },
+  "cx.holomorphic.conj": {
+    "source": [
+      "f(z)=복소켤레 z̄는 어디에서 복소미분 가능한가?",
+      "실수 방향 차분몫은 1, 허수 방향은 −1이다.",
+      "어느 점에서도 가능하지 않다",
+      "원점에서만 가능하다",
+      "모든 점에서 가능하다"
+    ],
+    "en": [
+      "At which points is \\(f(z)=\\overline z\\) complex differentiable?",
+      "The difference quotient in the real direction is \\(1\\), whereas in the imaginary direction it is \\(-1\\).",
+      "Nowhere",
+      "Only at the origin",
+      "Everywhere"
+    ]
+  },
+  "cx.holomorphic.harmonic": {
+    "source": [
+      "holomorphic 함수 f=u+iv의 실수부 u는?",
+      "CR 방정식과 혼합편미분 교환으로 Δu=0이다.",
+      "harmonic이다",
+      "항상 상수이다",
+      "항상 양수이다"
+    ],
+    "en": [
+      "What is true of the real part \\(u\\) of a holomorphic function \\(f=u+iv\\)?",
+      "The Cauchy–Riemann equations and equality of mixed partial derivatives give \\(\\Delta u=0\\).",
+      "It is harmonic.",
+      "It is always constant.",
+      "It is always positive."
+    ]
+  },
+  "cx.holomorphic.identity": {
+    "source": [
+      "연결 열린집합 D에서 holomorphic f,g가 D 내부의 집적점을 가진 집합에서 일치하면?",
+      "항등정리를 f−g에 적용한다.",
+      "D 전체에서 일치한다",
+      "그 집합에서만 일치한다",
+      "둘 다 상수이다"
+    ],
+    "en": [
+      "If holomorphic functions \\(f,g\\) on a connected open set \\(D\\) agree on a set having an accumulation point in \\(D\\), what follows?",
+      "Apply the identity theorem to \\(f-g\\).",
+      "They agree throughout \\(D\\).",
+      "They agree only on that set.",
+      "Both are constant."
+    ]
+  },
+  "cx.holomorphic.real": {
+    "source": [
+      "연결 영역에서 실수값만 갖는 holomorphic 함수는?",
+      "CR 방정식으로 모든 일차 편미분이 0이다.",
+      "상수이다",
+      "항상 일차함수이다",
+      "항상 0이다"
+    ],
+    "en": [
+      "What is true of a real-valued holomorphic function on a connected domain?",
+      "The Cauchy–Riemann equations imply that all first partial derivatives vanish.",
+      "It is constant.",
+      "It is always linear.",
+      "It is always zero."
+    ]
+  },
+  "cx.holomorphic.zero": {
+    "source": [
+      "f(z)=(eᶻ−1−z)/z²를 z=0에서 연속 확장한 값은?",
+      "Taylor 전개의 첫 남는 항은 z²/2이다."
+    ],
+    "en": [
+      "What value gives a continuous extension of \\(f(z)=(e^z-1-z)/z^2\\) at \\(z=0\\)?",
+      "The first remaining term of the Taylor expansion is \\(z^2/2\\)."
+    ]
+  },
+  "cx.holomorphic.derivative": {
+    "source": [
+      "f(z)=z⁵+3z²의 f′(1)을 입력하라.",
+      "f′(z)=5z⁴+6z이다."
+    ],
+    "en": [
+      "For \\(f(z)=z^5+3z^2\\), find \\(f'(1)\\).",
+      "\\(f'(z)=5z^4+6z\\)."
+    ]
+  },
+  "cx.holomorphic.constant": {
+    "source": [
+      "연결 영역의 holomorphic f가 |f|=1을 만족하면?",
+      "open mapping theorem을 적용한다.",
+      "상수이다",
+      "반드시 f=1이다",
+      "반드시 f=z이다"
+    ],
+    "en": [
+      "If a holomorphic function \\(f\\) on a connected domain satisfies \\(|f|=1\\), what follows?",
+      "Apply the open mapping theorem.",
+      "It is constant.",
+      "Necessarily \\(f=1\\).",
+      "Necessarily \\(f=z\\)."
+    ]
+  },
+  "cx.holomorphic.cr-failure": {
+    "source": [
+      "f(z)=|z|²는 어디에서 복소미분 가능한가?",
+      "원점에서 차분몫 |h|²/h→0이고 다른 점에서는 CR 조건이 실패한다.",
+      "원점에서만",
+      "모든 점에서",
+      "어느 점에서도 아니다"
+    ],
+    "en": [
+      "Where is \\(f(z)=|z|^2\\) complex differentiable?",
+      "At the origin, the difference quotient \\(|h|^2/h\\to0\\); elsewhere, the Cauchy–Riemann equations fail.",
+      "Only at the origin",
+      "Everywhere",
+      "Nowhere"
+    ]
+  },
+  "cx.holomorphic.expderiv": {
+    "source": [
+      "f(z)=e^(2z)의 f⁽³⁾(0)을 입력하라.",
+      "n차 도함수는 2ⁿe^(2z)이다."
+    ],
+    "en": [
+      "For \\(f(z)=e^{2z}\\), find \\(f^{(3)}(0)\\).",
+      "The \\(n\\)th derivative is \\(2^ne^{2z}\\)."
+    ]
+  },
+  "cx.holomorphic.zeros": {
+    "source": [
+      "연결 영역에서 항등적으로 0이 아닌 holomorphic 함수의 영점은?",
+      "항등정리에 의해 내부 집적점이 있을 수 없다.",
+      "영역 안에서 고립되어 있다",
+      "항상 한 개이다",
+      "항상 유한 개이다"
+    ],
+    "en": [
+      "What is true of the zeros of a holomorphic function on a connected domain that is not identically zero?",
+      "By the identity theorem, the zeros cannot have an accumulation point inside the domain.",
+      "They are isolated in the domain.",
+      "There is always exactly one zero.",
+      "There are always finitely many zeros."
+    ]
+  },
+  "cx.holomorphic.modulus": {
+    "source": [
+      "연결 영역의 holomorphic 함수 f,g에서 |f|=|g|이고 g가 항등적으로 0이 아니면?",
+      "g≠0인 작은 열린집합에서 f/g는 절댓값 1의 holomorphic 함수이므로 상수이고 항등정리로 전역 확장된다.",
+      "f=cg인 상수 |c|=1이 존재한다",
+      "항상 f=g이다",
+      "항상 f=−g이다"
+    ],
+    "en": [
+      "Suppose holomorphic functions \\(f,g\\) on a connected domain satisfy \\(|f|=|g|\\), and \\(g\\) is not identically zero. What follows?",
+      "On a small open set where \\(g\\ne0\\), the holomorphic function \\(f/g\\) has modulus one and is constant. The identity theorem extends the equality to the entire domain.",
+      "There is a constant \\(c\\) with \\(|c|=1\\) such that \\(f=cg\\).",
+      "Always \\(f=g\\).",
+      "Always \\(f=-g\\)."
+    ]
+  },
+  "cx.cauchy.theorem": {
+    "source": [
+      "단일연결 영역에서 holomorphic 함수의 닫힌 조각별 C¹ 경로 적분은?",
+      "Cauchy 정리이다.",
+      "0",
+      "항상 2πi",
+      "경로 길이와 같다"
+    ],
+    "en": [
+      "What is the integral of a holomorphic function around a closed piecewise \\(C^1\\) path in a simply connected domain?",
+      "This is Cauchy's theorem.",
+      "0",
+      "Always \\(2\\pi i\\)",
+      "Equal to the length of the path"
+    ]
+  },
+  "cx.cauchy.formula": {
+    "source": [
+      "양의 방향 원 |z|=2에서 ∮ eᶻ/z dz를 2πi로 나눈 값은?",
+      "Cauchy 적분 공식으로 e⁰=1이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=2}\\frac{e^z}{z}\\,dz\\), with the circle positively oriented.",
+      "By Cauchy's integral formula, the value is \\(e^0=1\\)."
+    ]
+  },
+  "cx.cauchy.derivative": {
+    "source": [
+      "양의 방향 원 |z|=1에서 ∮ eᶻ/z⁴ dz를 2πi로 나눈 값은?",
+      "Cauchy 미분 공식으로 1/3!이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=1}\\frac{e^z}{z^4}\\,dz\\), with the circle positively oriented.",
+      "Cauchy's formula for derivatives gives \\(1/3!\\)."
+    ]
+  },
+  "cx.cauchy.estimate": {
+    "source": [
+      "f가 닫힌 원판 |z−a|≤R의 근방에서 holomorphic이고 경계에서 |f|≤M이면?",
+      "Cauchy 미분 공식에 적분 상계를 적용한다.",
+      "|f⁽ⁿ⁾(a)|≤n!M/Rⁿ",
+      "|f⁽ⁿ⁾(a)|≤MRⁿ",
+      "|f⁽ⁿ⁾(a)|=M 항상"
+    ],
+    "en": [
+      "Suppose \\(f\\) is holomorphic on a neighborhood of the closed disk \\(|z-a|\\le R\\), with \\(|f|\\le M\\) on its boundary. What holds?",
+      "Apply an integral bound to Cauchy's formula for derivatives.",
+      "\\(|f^{(n)}(a)|\\le n!M/R^n\\)",
+      "\\(|f^{(n)}(a)|\\le MR^n\\)",
+      "Always \\(|f^{(n)}(a)|=M\\)"
+    ]
+  },
+  "cx.cauchy.liouville": {
+    "source": [
+      "ℂ 전체에서 holomorphic이고 유계인 함수는?",
+      "Liouville 정리이다.",
+      "상수이다",
+      "항상 영함수이다",
+      "항상 일차함수이다"
+    ],
+    "en": [
+      "What is true of a bounded entire function on \\(\\mathbb C\\)?",
+      "This is Liouville's theorem.",
+      "It is constant.",
+      "It is always identically zero.",
+      "It is always a polynomial of degree one."
+    ]
+  },
+  "cx.cauchy.morera": {
+    "source": [
+      "영역 D의 연속함수 f가 D에 포함된 모든 채워진 삼각형의 경계에서 적분값 0이면?",
+      "Morera 정리이다.",
+      "holomorphic이다",
+      "반드시 실수값이다",
+      "반드시 상수이다"
+    ],
+    "en": [
+      "Suppose a continuous function \\(f\\) on a domain \\(D\\) has integral zero around the boundary of every filled triangle contained in \\(D\\). What follows?",
+      "This is Morera's theorem.",
+      "It is holomorphic.",
+      "It must be real-valued.",
+      "It must be constant."
+    ]
+  },
+  "cx.cauchy.winding": {
+    "source": [
+      "양의 방향 원 |z|=3에서 ∮ 1/(z−5) dz를 2πi로 나눈 값은?",
+      "특이점 5는 원판 밖에 있다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=3}\\frac{dz}{z-5}\\), with the circle positively oriented.",
+      "The singularity at \\(5\\) lies outside the disk."
+    ]
+  },
+  "cx.cauchy.annulus": {
+    "source": [
+      "f(z)=1/z는 ℂ∖{0}에서 전역 원시함수를 갖는가?",
+      "단위원 적분이 2πi≠0이다.",
+      "갖지 않는다",
+      "log|z|가 원시함수이다",
+      "주로그가 전역 원시함수이다"
+    ],
+    "en": [
+      "Does \\(f(z)=1/z\\) have a global primitive on \\(\\mathbb C\\setminus\\{0\\}\\)?",
+      "Its integral around the unit circle is \\(2\\pi i\\ne0\\).",
+      "No.",
+      "The function \\(\\log|z|\\) is a primitive.",
+      "The principal logarithm is a global primitive."
+    ]
+  },
+  "cx.cauchy.poly": {
+    "source": [
+      "양의 방향 원 |z|=2에서 ∮ (z²+3)/(z−1) dz를 2πi로 나눈 값은?",
+      "Cauchy 적분 공식에서 분자의 z=1 값은 4이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=2}\\frac{z^2+3}{z-1}\\,dz\\), with the circle positively oriented.",
+      "By Cauchy's integral formula, the numerator evaluated at \\(z=1\\) is four."
+    ]
+  },
+  "cx.cauchy.growth": {
+    "source": [
+      "entire f가 모든 z에서 |f(z)|≤C(1+|z|²)를 만족하면?",
+      "Cauchy estimate로 원점에서 3차 이상의 도함수가 모두 0이다.",
+      "차수 2 이하의 다항식이다",
+      "항상 차수 2이다",
+      "반드시 상수이다"
+    ],
+    "en": [
+      "Suppose an entire function \\(f\\) satisfies \\(|f(z)|\\le C(1+|z|^2)\\) for every \\(z\\). What follows?",
+      "Cauchy's estimates imply that all derivatives of order at least three vanish at the origin.",
+      "It is a polynomial of degree at most two.",
+      "It always has degree exactly two.",
+      "It must be constant."
+    ]
+  },
+  "cx.cauchy.primitive": {
+    "source": [
+      "영역 D에서 holomorphic 함수가 전역 원시함수를 가질 필요충분조건은?",
+      "경로 독립성으로 한 기준점에서 적분하여 원시함수를 구성한다.",
+      "모든 닫힌 조각별 C¹ 경로 적분이 0이다",
+      "모든 점에서 실수값이다",
+      "D에 포함된 닫힌 원판의 경계에서만 적분이 0이면 충분하다"
+    ],
+    "en": [
+      "When does a holomorphic function on a domain \\(D\\) have a global primitive?",
+      "Path independence allows one to construct a primitive by integrating from a fixed point.",
+      "Its integral around every closed piecewise \\(C^1\\) path is zero.",
+      "It is real-valued everywhere.",
+      "It suffices that its integral vanishes only on the boundary of every closed disk contained in \\(D\\)."
+    ]
+  },
+  "cx.cauchy.sin": {
+    "source": [
+      "양의 방향 원 |z|=1에서 ∮ sin(z)/z⁴ dz를 2πi로 나눈 값은?",
+      "sin z의 z³ 계수는 −1/3!이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=1}\\frac{\\sin z}{z^4}\\,dz\\), with the circle positively oriented.",
+      "The coefficient of \\(z^3\\) in the Taylor expansion of \\(\\sin z\\) is \\(-1/3!\\)."
+    ]
+  },
+  "cx.cauchy.derivative2": {
+    "source": [
+      "양의 방향 원 ∣z∣=2에서 ∮ cos(z)/z³ dz를 2πi로 나눈 값은?",
+      "Taylor coefficient z²는 −1/2이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=2}\\frac{\\cos z}{z^3}\\,dz\\), with the circle positively oriented.",
+      "The Taylor coefficient of \\(z^2\\) is \\(-1/2\\)."
+    ]
+  },
+  "cx.cauchy.two-poles": {
+    "source": [
+      "양의 방향 원 ∣z∣=2에서 ∮ 1/(z(z−1)) dz를 2πi로 나눈 값은?",
+      "두 residue는 −1,1이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=2}\\frac{dz}{z(z-1)}\\), with the circle positively oriented.",
+      "The two residues are \\(-1\\) and \\(1\\)."
+    ]
+  },
+  "cx.cauchy.estimate-num": {
+    "source": [
+      "f가 ∣z∣≤2의 근방에서 holomorphic이고 경계에서 ∣f∣≤8이면 Cauchy estimate의 ∣f′(0)∣ 상한 M/R은?",
+      "8/2=4이다."
+    ],
+    "en": [
+      "Suppose \\(f\\) is holomorphic on a neighborhood of \\(|z|\\le2\\) and satisfies \\(|f|\\le8\\) on the boundary. What upper bound \\(M/R\\) for \\(|f'(0)|\\) is given by Cauchy's estimate?",
+      "\\(8/2=4\\)."
+    ]
+  },
+  "cx.cauchy.log": {
+    "source": [
+      "단일연결 영역 D에서 nowhere-zero holomorphic f는?",
+      "f′/f의 primitive로 구성한다.",
+      "holomorphic logarithm을 가짐",
+      "반드시 constant",
+      "반드시 bounded"
+    ],
+    "en": [
+      "What is true of a nowhere-zero holomorphic function \\(f\\) on a simply connected domain \\(D\\)?",
+      "Construct a logarithm using a primitive of \\(f'/f\\).",
+      "It has a holomorphic logarithm.",
+      "It must be constant.",
+      "It must be bounded."
+    ]
+  },
+  "cx.cauchy.shift": {
+    "source": [
+      "양의 방향 원 ∣z−2∣=1에서 ∮ z³/(z−2)² dz를 2πi로 나눈 값은?",
+      "Cauchy derivative formula로 3·2²이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z-2|=1}\\frac{z^3}{(z-2)^2}\\,dz\\), with the circle positively oriented.",
+      "Cauchy's formula for derivatives gives \\(3\\cdot2^2\\)."
+    ]
+  },
+  "cx.singularity.remove": {
+    "source": [
+      "고립특이점 a 근방의 punctured disk에서 holomorphic이고 유계인 함수의 특이점은?",
+      "Riemann 제거가능 특이점 정리이다.",
+      "제거가능",
+      "반드시 극",
+      "반드시 본질적"
+    ],
+    "en": [
+      "What kind of isolated singularity at \\(a\\) does a function have if it is holomorphic and bounded on a punctured disk around \\(a\\)?",
+      "This is Riemann's removable singularity theorem.",
+      "Removable",
+      "Necessarily a pole",
+      "Necessarily essential"
+    ]
+  },
+  "cx.singularity.pole": {
+    "source": [
+      "f(z)=(sin z)/z⁴의 z=0에서 극의 차수는?",
+      "sin z는 원점에서 1차 영점을 갖는다."
+    ],
+    "en": [
+      "What is the order of the pole of \\(f(z)=(\\sin z)/z^4\\) at zero?",
+      "The function \\(\\sin z\\) has a simple zero at the origin."
+    ]
+  },
+  "cx.singularity.essential": {
+    "source": [
+      "e^(1/z)의 z=0 특이점 종류는?",
+      "Laurent 전개의 음의 차수 항이 무한히 많다.",
+      "본질적 특이점",
+      "제거가능 특이점",
+      "1차 극"
+    ],
+    "en": [
+      "What type of singularity does \\(e^{1/z}\\) have at zero?",
+      "Its Laurent expansion contains infinitely many negative powers.",
+      "An essential singularity",
+      "A removable singularity",
+      "A simple pole"
+    ]
   }
 });
