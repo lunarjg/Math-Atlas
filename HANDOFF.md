@@ -13,6 +13,14 @@ accounts public/invite, friend links, loading, settings, study, questions, world
 `site.test.cjs` still stops at the existing "Coast is visible" navigation check, as it does on
 `development`. Not verified: real phones, Safari and Firefox, and the live Oracle server.
 
+## Friends by username and the level ranking
+
+On a server page the friends panel connects at once: add friends by username, opt-in level sharing
+that follows progress, and friends / everyone rankings. Settings show the account and sign out,
+which returns to the title screen. Sign-up checks whether a username is free. See
+`server/README.md` ("Level sharing and the ranking"). Branch `claude/friends-ranking`, built on
+`claude/login-screen`.
+
 ## Map visits and friend links
 
 A map visit stores the continent ID in `math-atlas-last-continent-v1`. Label targets use the
@@ -35,7 +43,7 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-11 (title screen with sign-in on `claude/login-screen`, not merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-11 (friends by username, level ranking and sign-out on `claude/friends-ranking`, on top of the title screen on `claude/login-screen`; neither merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 

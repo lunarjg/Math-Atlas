@@ -113,8 +113,11 @@ Scripts are classic `<script>` files sharing `window.MA`, because ES modules do 
   and a compare view shows field XP side by side, books one of you has cleared, and books you are
   both reading (같이 가는 길).
 - Social titles: 첫 동료 (1 friend), 원정대 (3 friends), 같은 길을 걷는 자 (a book you are both reading).
-- There is no live sync: friends must share a new code to update. A backend could later carry the
-  same card format.
+- There is no live sync: friends must share a new code to update.
+- On a page served by the account server, signed-in players add friends by username instead, and
+  the friend-code tools fold into **친구 코드로 주고받기 (계정 없이)**. Level sharing and the
+  friends / everyone ranking are described in `server/README.md` ("Level sharing and the ranking").
+  Screenshots: `docs/friends/`.
 
 ## Controls
 
