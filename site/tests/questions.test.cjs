@@ -12,7 +12,7 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced', 'core-analysis', 'core-geometry-number', 'core-manifolds', 'core-abstract', 'core-foundations', 'core-applied']) require('../questions/' + name + '.js');
+for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced', 'core-analysis', 'core-geometry-number', 'core-manifolds', 'core-abstract', 'core-foundations', 'core-applied', 'exp-analysis', 'exp-structure', 'standard-definitions']) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();

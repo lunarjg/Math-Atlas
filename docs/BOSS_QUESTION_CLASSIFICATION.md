@@ -1,32 +1,30 @@
 # Boss question classification v1
 
-Updated from parent snapshot `595784293d093d1b0bdc9322c60c894f274aab6d` and staged applied bank `805c8a7746f1bb27fbead031151bdbc79b3777b6`. Source of truth: `site/questions/boss-classification.js`.
+Updated from parent snapshot `4e525c28c981c4abb88cf3069762e0ed6a2b0f2e` with 660 new records. Source of truth: `site/questions/boss-classification.js`.
 
-- **Chapter only:** ordinary teaching and practice; includes legacy/basic or unreviewed items. Not a judgment that every item is easy.
-- **Shared boss candidate:** selected application, counterexample, or calculation; eligible for field and continent pools and ordinary chapters.
-- **Synthesis candidate:** selected cross-concept item; also shared with field bosses. Not a separate exclusive pool.
-- Candidate status is provisional and self-screened, not independently mathematically reviewed. No fight is unlocked by this classification. Future unknown IDs are chapter-only pending an explicit classification.
-- Exact duplicate prompts use a canonical stable ID. Answer/format disagreements are held out of boss pools. Book coverage uses only actually assigned chapters and primary field; continent matching allocates at most one distinct canonical prompt per required book.
-- Field boss target 5–8 questions is a design proposal; counts below are planning metrics. Nonempty fields without candidates and books without allocations must be filled, not silently omitted.
+- Chapter-only: standard definitions, foundational characterization, basic practice, theorem recall, unreviewed material. The dedicated definition bank tests generally accepted mathematical definitions, not text-specific terminology.
+- Shared boss candidate: selected transferable calculation, application, or counterexample. Synthesis candidate: selected multi-concept application; also eligible for field bosses.
+- All labels are provisional author screening, not independent mathematical verification or combat readiness. Exact duplicate prompts share a canonical ID; future unclassified IDs fail closed.
+- Book coverage uses assigned chapters and primary field. Continent matching uses distinct canonical prompts per book, not just the number available.
 
 ## Results
 
-Assigned distinct prompts: **2981** (2406 chapter-only, 477 shared, 98 synthesis). 167 assigned boss-candidate stable IDs have exact written grading. Registered: 3132 IDs, 2985 distinct prompts. 196 books and 32 fields have candidates; 30 fields have at least five.
+Assigned distinct prompts: **3641** (2639 chapter-only, 853 shared, 149 synthesis). 266 assigned boss-candidate IDs have written grading. 308 books and 52 fields have candidates; 50 fields have at least five.
 
-| Area | Books | Candidate books | Distinct candidate prompts | Distinct allocated books | Missing |
+| Area | Books | Candidate books | Distinct candidates | Matched books | Missing |
 |---|---:|---:|---:|---:|---:|
-| 기초·논리 | 40 | 11 | 20 | 11 | 29 |
+| 기초·논리 | 40 | 25 | 50 | 25 | 15 |
 | 조합론 섬 | 8 | 8 | 52 | 8 | 0 |
-| 대수학 | 63 | 31 | 154 | 31 | 32 |
-| 표현론 | 34 | 10 | 19 | 10 | 24 |
-| 해석학 | 106 | 38 | 100 | 37 | 69 |
-| 기하·위상 | 82 | 34 | 132 | 34 | 48 |
-| 정수론 | 31 | 15 | 54 | 15 | 16 |
+| 대수학 | 63 | 49 | 217 | 49 | 14 |
+| 표현론 | 34 | 20 | 43 | 20 | 14 |
+| 해석학 | 106 | 85 | 315 | 84 | 22 |
+| 기하·위상 | 82 | 48 | 194 | 48 | 34 |
+| 정수론 | 31 | 24 | 87 | 24 | 7 |
 | 응용수학 | 36 | 36 | 81 | 36 | 0 |
 | 튜토리얼 섬 | 35 | 13 | 36 | 10 | 25 |
 
-Full book and field breakdown: `docs/BOSS_QUESTION_COVERAGE.json`.
+Full results: `docs/BOSS_QUESTION_COVERAGE.json`.
 
-## 2026-12-11 applied expansion
+## 660-question expansion
 
-100 original questions across 25 topic pools, 102 previously unmapped chapters, 55 new exact written answers. Initial author-time classification: 25 chapter-only, 55 shared and 20 synthesis. One existing Stanley inclusion-exclusion question was re-reviewed and promoted. Roles remain provisional. 42,863 isolated JavaScript assertions checked actual catalog, prior/new banks, assignment preservation, exact prompts, grading, seeded rounds and matching. Area definitions were transcribed from world.js; the native test will recompute them directly. Native Node/browser CI and independent mathematical review remain pending. Mappings assess selected objectives, not full chapter scope. Do not auto-promote solely by difficulty label.
+270 analysis, 280 structure (algebra/geometry/number theory/logic), 110 dedicated standard definition and foundational characterization questions. 77 topics, 327 new chapter mappings, 101 exact written answers. New roles: 233 chapter-only, 376 shared, 51 synthesis. All `def.*` IDs are chapter-only. Existing mappings and stable IDs unchanged; all new prompts distinct against the complete previous bank. One staged duplicate was replaced with a compact-operator calculation. All 660 new questions are assigned. Chapter mapping assesses selective objectives, not complete mastery. Existing question-test logic passed 63113 assertions in isolated JS using an assertion/require shim. Native Node/browser CI and independent mathematical review remain pending.
