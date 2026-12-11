@@ -28,7 +28,14 @@ jobs:
           node site/tests/study.test.cjs
           node site/tests/questions.test.cjs
           node site/tests/math-text.test.cjs
-          node site/tests/katex.test.cjs
+          ATLAS_MATH_AUDIT_PATH="$RUNNER_TEMP/atlas-math-audit.json" node site/tests/katex.test.cjs
+      - name: Upload math migration audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-math-audit
+          path: ${{ runner.temp }}/atlas-math-audit.json
+          if-no-files-found: warn
       - name: Docker packaging
         run: docker build -f server/Dockerfile -t atlas-library-test .
       - name: Install browser
