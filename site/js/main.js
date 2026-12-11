@@ -89,7 +89,9 @@
           renderPanel(false);
         }),
       h('p', { class: 'setting-help' }, t('분야명과 지원되는 수학 용어만 바꿔요. 채점 기준은 그대로이며, 등록되지 않은 용어는 원문으로 표시돼요.', 'Changes field names and supported mathematical terms only. Grading stays unchanged; unlisted terms stay in the original language.')),
-      prefs.language === 'en' ? h('p', null, 'Chapter questions are primarily in Korean.') : null,
+      choice('atlasQuestionLanguage', t('수학 문제 언어', 'Math question language'), prefs.questionLanguage,
+        [['ko', '한국어'], ['en', 'English']], value => { set('questionLanguage', value); renderPanel(false); }),
+      h('p', { class: 'setting-help' }, t('영어 번역이 등록된 문제는 본문·선택지·해설을 영어로 표시해요. 미번역 문제는 원문을 유지해요.', 'Translated questions show English prompts, choices and explanations. Untranslated questions retain their original text.')),
       choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
