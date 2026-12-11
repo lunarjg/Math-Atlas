@@ -416,3 +416,6 @@ automatically but runs only `server/server.test.mjs`; add `server/library.test.m
   catalog separately?
 
 Release bank integration: copied the 100 depth-4 questions and authored types from PR #1 `8079d27`, regenerated kinds and boss coverage against this release. Keep PR #1 open as requested; this copy does not merge that branch. No boss combat is enabled.
+
+## KaTeX integration (2026-12-11)
+Explicit inline `\\( ... \\)` and display `\\[ ... \\]` use KaTeX 0.19.1; the existing Unicode renderer is retained for unconverted material. Build-time vendor script verifies SHA-512 of the npm tarball, copies JS/CSS/fonts/license; Pages and Docker serve only local assets. No runtime CDN. Offline source checkout requires the one-time bundle step. Full-bank explicit-TeX check added. Rendering failure falls back to literal text; CI rejects malformed explicit formulas. Existing questions have not all been converted or mathematically reviewed. npm DNS was unavailable in the editing environment; native KaTeX/Chromium and package integrity remain to be verified in CI. PR #10 has overlapping UI display work and must be reconciled before merge.
