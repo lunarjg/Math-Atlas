@@ -94,8 +94,8 @@ async function offline(browser) {
   await summary.waitFor();
   const text = await summary.textContent(), m = /이번 공부 (\d+):(\d\d):(\d\d)/.exec(text);
   check(m && +m[3] + 60 * +m[2] >= 3 && text.includes('3장') && text.includes(await page.evaluate(() => MA.app.cat.byId.get('pugh').title)), 'finishing shows the session summary with book and chapter', text);
-  check(text.includes('집중도를 확인한 기록은 아니에요') && text.includes('하루 최대 12시간(120 XP)'), 'the summary says study time is not verified focus and names the daily study-XP limit');
-  check(/공부 경험치 \+0 XP/.test(text), 'a session of a few seconds earns no study XP yet', text);
+  check(text.includes('집중도를 확인한 기록은 아니며 경험치는 주지 않아요'), 'summary explains study time is not verified focus and grants no XP');
+  check(await summary.locator('[data-lib=gained]').count() === 0, 'study XP reward UI is not released');
   await summary.locator('.px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
   check(await page.locator('#panel h2').textContent() === await page.evaluate(() => MA.app.cat.byId.get('pugh').title), 'leaving returns to the book panel');
@@ -103,7 +103,7 @@ async function offline(browser) {
   check(log.log.books.pugh >= 3000 && Object.values(log.log.days).some(v => v >= 3000) && log.session === null, 'per-book and daily totals are recorded and the session is closed', JSON.stringify(log));
   const after = await progressOf(page);
   check(after.total === before.total && after.cleared === before.cleared, 'a few seconds in the library change no XP or chapter progress');
-  // Study XP from a synthetic study log: 1 XP per 6 minutes, at most 12 hours (120 XP) a day.
+  // Long synthetic study logs are retained but never folded into XP or chapter progress.
   await page.evaluate(() => {
     const today = MA.study.dayKey(Date.now()), log = MA.study.log();
     log.days = { ...log.days, [today]: 13 * 3600000, '2020-01-02': 31 * 60000 };
@@ -111,20 +111,16 @@ async function offline(browser) {
   });
   await page.reload();
   await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
-  const sx = await page.evaluate(() => ({ study: MA.app.map.studyXP, book: MA.app.map.bookXP, total: MA.app.map.level.total, days: MA.app.progress.study }));
-  check(sx.study === 125 && sx.total === sx.book + 125, 'study time becomes level XP, 12 hours a day at most (13 h → 120 XP, 31 min → 5 XP)', JSON.stringify(sx));
-  check(Object.values(sx.days).every(m => m <= 720), 'stored study minutes never exceed 12 hours a day', JSON.stringify(sx.days));
-  check(after.cleared === (await progressOf(page)).cleared, 'study XP does not clear chapters');
+  const sx = await progressOf(page);
+  check(sx.total === after.total && sx.cleared === after.cleared, 'long study logs never award XP or clear chapters');
   await page.evaluate(() => MA.app.study('pugh', 1));
-  await page.locator('#library [data-lib=study-xp]').waitFor();
+  await page.locator('#library').waitFor();
+  check(await page.locator('#library [data-lib=study-xp]').count() === 0, 'study XP UI is deferred');
   await sleep(1200);
-  const xpLine = await page.locator('#library [data-lib=study-xp]').textContent();
-  check(xpLine.includes('120/120') && xpLine.includes('한도에 도달'), 'the library shows that today’s study XP is at the 12-hour limit', xpLine);
-  await sleep(1200);
-  check(await page.evaluate(() => MA.app.map.studyXP) === 125, 'time beyond 12 hours in a day earns nothing more');
+  check((await progressOf(page)).total === after.total, 'timer tick grants no XP');
   await page.click('[data-lib=finish]');
   await page.locator('.dialog-wrap').waitFor();
-  check((await page.locator('.dialog-wrap').textContent()).includes('오늘 12시간 한도 도달'), 'the summary notes the daily limit');
+  check((await page.locator('.dialog-wrap').textContent()).includes('경험치는 주지 않아요'), 'summary explains no study XP');
   await page.locator('.dialog-wrap .px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
   check(api.length === 0, 'the offline library makes no network requests', api.join());

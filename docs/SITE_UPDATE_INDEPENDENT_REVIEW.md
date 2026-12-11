@@ -170,3 +170,7 @@ Keep PR #1 open; do not integrate conquest combat. No push or PR Actions runs we
 ec09fea; the new study-xp browser test is wired to library-validation but the full browser
 matrix and native Node 24 server tests have not been independently run. The original review's
 math sample remains a sample only. This documentation-only review does not modify implementation.
+
+## Release scope decision (2026-12-11)
+
+MA-10 (high): an isolated execution of the real creditStudy/game.save code with two page snapshots showed a stale timer tab overwriting leon chapter 1 (+20 XP) saved by another tab. Owner opted to ship all other features without study-time XP. This release removes boot/tick/finish credit calls, keeps chapter-only level XP, retains raw study logs, and replaces the release's study-XP browser assertions with a negative regression including an HTTP two-tab scenario. Original positive XP regression tests remain on PR #8. MA-10 is deferred, not fixed in the original implementation. Existing manual multi-tab write conflicts remain a pre-existing limitation. No Oracle deployment or boss combat is included.

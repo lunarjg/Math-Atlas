@@ -17,8 +17,6 @@
 .lib-controls { margin: 10px 0 6px }
 .lib-controls .px-btn { flex: 1 }
 .lib-totals { display: block; font-variant-numeric: tabular-nums; margin: 4px 0 }
-.lib-xp { display: block; margin: 0 0 4px; color: var(--accent, #8a5a14); font-variant-numeric: tabular-nums }
-.lib-xp[data-capped="true"] { font-weight: 700 }
 .lib-note { display: block; opacity: .8; margin: 4px 0 }
 .lib-status { margin: 8px 0 4px; padding-top: 6px; border-top: 2px solid var(--ink) }
 .lib-status:empty { display: none }

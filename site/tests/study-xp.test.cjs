@@ -1,100 +1,62 @@
-// Study XP stays consistent with the local study log across reset, backup import, reload and
-// further study (review item MA-03). Synthetic progress and a synthetic study log only.
+// Release gate: study-time XP is held back (MA-10), not the library timer.
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
-const { pathToFileURL } = require('node:url');
+const { createServer } = require('node:http');
+const fs = require('node:fs');
 const path = require('node:path');
 const skipTitle = require('./skip-title.cjs');
-
-const results = [];
-function check(ok, name, detail = '') {
-  results.push(ok);
-  console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail && !ok ? ' — ' + detail : ''));
-  if (!ok) process.exitCode = 1;
-}
-
-(async () => {
-  const browser = await chromium.launch();
+const root = path.resolve(__dirname, '..');
+const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.woff2':'font/woff2','.png':'image/png','.svg':'image/svg+xml'};
+const server = createServer((req,res) => {
+  const name = decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  const file = path.resolve(root, '.' + (name === '/' ? '/index.html' : name));
+  if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
+  fs.readFile(file,(err,buf)=>{if(err){res.writeHead(404).end();return;}res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'}).end(buf);});
+});
+(async()=>{
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  let browser;
   try {
-    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    browser=await chromium.launch();
+    const ctx=await browser.newContext({viewport:{width:1280,height:900}});
     await skipTitle(ctx);
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(e.message));
-    const ready = async () => { await page.locator('body[data-ready]').waitFor({ timeout: 90000 }); await page.locator('#loading').waitFor({ state: 'hidden' }) };
-    const reload = async () => { await page.reload(); await ready() };
-    const xp = () => page.evaluate(() => MA.app.map.studyXP);
-    // Adds study time to the local log the way the timer does (days only grow).
-    const study = minutes => page.evaluate(m => {
-      const log = MA.study.log(), day = MA.study.dayKey(Date.now());
-      log.days[day] = (log.days[day] || 0) + m * 60000;
-      localStorage.setItem(MA.study.LOG_KEY, JSON.stringify(log));
-    }, minutes);
-    // Opens the library, reads its study-XP line, and leaves again.
-    const libraryLine = async () => {
-      await page.evaluate(() => MA.app.study('pugh', 1));
-      await page.locator('#library [data-lib=study-xp]').waitFor();
-      await page.waitForTimeout(1200);
-      const line = await page.locator('#library [data-lib=study-xp]').textContent();
-      await page.click('[data-lib=finish]');
-      await page.locator('.dialog-wrap .px-btn.primary').click();
-      await page.locator('#library').waitFor({ state: 'detached' });
-      return line;
-    };
-    const confirm = async label => { const d = page.locator('.dialog-wrap [role=dialog]'); await d.getByRole('button', { name: label }).click() };
-
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
-    await ready();
-    await page.evaluate(() => {
-      const log = MA.study.log(), day = MA.study.dayKey(Date.now());
-      log.days = { [day]: 13 * 3600000, '2020-01-02': 31 * 60000 };
-      localStorage.setItem(MA.study.LOG_KEY, JSON.stringify(log));
-    });
-    await reload();
-    check(await xp() === 125, 'a log from before is credited once on load (13 h → 120 XP, 31 min → 5 XP)', String(await xp()));
-    await reload();
-    check(await xp() === 125, 'a reload does not credit the same time twice');
-
-    // Reset: the log stays (it drives the library totals) but its time does not come back.
-    page.evaluate(() => MA.app.resetProgress());
-    await confirm('모두 지우기');
-    check(await xp() === 0, 'a reset clears study XP');
-    await reload();
-    check(await xp() === 0, 'after a reset, a reload does not restore study XP from the log', String(await xp()));
-    check(await page.evaluate(() => Object.values(MA.study.log().days).reduce((a, b) => a + b, 0)) > 0, 'the study log itself is kept');
-    const resetLine = await libraryLine();
-    check(resetLine.includes('0/120') && !resetLine.includes('한도에 도달'), 'after a reset the library shows today\u2019s credited study XP, not the 13-hour log (MA-08)', resetLine);
-
-    // New study after a reset counts from zero.
-    await study(12);
-    await page.evaluate(() => MA.app.creditStudy());
-    check(await xp() === 2, 'study after a reset adds only the new time (12 min → 2 XP)', String(await xp()));
-    await reload();
-    check(await xp() === 2, 'and survives a reload unchanged', String(await xp()));
-
-    // Import a backup from another device with more study time today than this log.
-    const backup = await page.evaluate(() => {
-      const p = structuredClone(MA.app.progress), day = MA.study.dayKey(Date.now());
-      p.study = { [day]: 600, '2020-01-02': 31 };
-      return JSON.stringify(p);
-    });
-    page.evaluate(text => MA.app.importText(text), backup);
-    await confirm('덮어쓰기');
-    await page.waitForFunction(() => MA.app.map.studyXP === 105);
-    check(true, 'an imported backup brings its own study XP (600 min → 100 XP, 31 min → 5 XP)');
-    await reload();
-    check(await xp() === 105, 'the local log is not added on top of an imported backup', String(await xp()));
-
-    // Further study on this device adds to the imported day.
-    await study(12);
-    await page.evaluate(() => MA.app.creditStudy());
-    check(await xp() === 107, 'study after an import adds to the imported day (600 + 12 min → 102 XP)', String(await xp()));
-    await reload();
-    const importLine = await libraryLine();
-    check(importLine.includes('102/120') && !importLine.includes('한도에 도달'), 'after an import the library shows the imported day plus new study (MA-08)', importLine);
-    check(await xp() === 107 && await page.evaluate(() => Object.values(MA.app.progress.study).every(m => m <= 720)), 'and survives a reload, within 12 hours a day');
-    check(errors.length === 0, 'no page errors', errors.join(' | '));
-  } finally { await browser.close() }
-  console.log(process.exitCode ? 'FAILED' : 'ALL PASSED ' + results.length + '/' + results.length);
-})().catch(e => { console.error(e); process.exitCode = 1 });
+    const a=await ctx.newPage(), b=await ctx.newPage();
+    const errors=[]; for(const page of [a,b]) page.on('pageerror',e=>errors.push(e.message));
+    const url='http://127.0.0.1:'+server.address().port+'/';
+    const ready=async page=>{await page.locator('body[data-ready]').waitFor({timeout:90000});await page.locator('#loading').waitFor({state:'hidden'});};
+    for(const page of [a,b]){await page.goto(url);await ready(page);}
+    const stored=page=>page.evaluate(()=>localStorage.getItem(MA.game.STORE_KEY));
+    const initial=await stored(b);
+    await a.evaluate(()=>MA.app.study('pugh',1));
+    await a.locator('#library').waitFor();
+    assert.equal(await a.locator('[data-lib=study-xp]').count(),0);
+    await b.evaluate(()=>{const p=MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('leon'),1,true);MA.app.setProgress(p);});
+    const completed=await stored(b);
+    assert.notEqual(completed,initial);
+    assert.ok(JSON.parse(completed).cleared.leon['1']>0);
+    await a.evaluate(()=>{const log=MA.study.log(),day=MA.study.dayKey(Date.now());log.days[day]=13*3600000;localStorage.setItem(MA.study.LOG_KEY,JSON.stringify(log));});
+    await a.waitForTimeout(2500);
+    assert.equal(await stored(b),completed,'timer must not overwrite newer chapter completion (MA-10)');
+    assert.equal(await a.evaluate(()=>MA.app.map.studyXP),0);
+    await a.click('[data-lib=finish]');
+    await a.locator('.dialog-wrap .px-btn.primary').click();
+    await a.locator('#library').waitFor({state:'detached'});
+    assert.equal(await stored(b),completed,'finishing must not overwrite progress');
+    await b.reload();await ready(b);
+    assert.ok(await b.evaluate(()=>MA.app.progress.cleared.leon['1']>0));
+    assert.equal(await b.evaluate(()=>MA.app.map.studyXP),0,'boot must not grant XP from logs');
+    const backup=await b.evaluate(()=>JSON.stringify({...MA.app.progress,study:{'2020-01-01':600}}));
+    const imported=b.evaluate(text=>MA.app.importText(text),backup);
+    await b.locator('.dialog-wrap [role=dialog]').getByRole('button',{name:'덮어쓰기'}).click();await imported;
+    assert.equal(await b.evaluate(()=>MA.app.map.studyXP),0,'preview backup must not grant study XP');
+    assert.equal(await b.evaluate(()=>MA.app.progress.study['2020-01-01']),600,'preview backup metadata is retained');
+    const reset=b.evaluate(()=>MA.app.resetProgress());
+    await b.locator('.dialog-wrap [role=dialog]').getByRole('button',{name:'모두 지우기'}).click();await reset;
+    await b.reload();await ready(b);
+    assert.equal(await b.evaluate(()=>MA.app.map.level.total),0);
+    assert.ok(await b.evaluate(()=>Object.values(MA.study.log().days).some(ms=>ms>=13*3600000)));
+    assert.deepEqual(errors,[]);
+    console.log('PASS study XP deferred: HTTP two-tab timer, finish, reload, backup and reset');
+  }finally{if(browser)await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

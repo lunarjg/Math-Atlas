@@ -58,6 +58,10 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Release without study-time XP (2026-12-11)
+
+Owner requested release of the rest of site-update while holding study-time XP because MA-10 can overwrite newer chapter progress from another tab. This release preserves the library timer and local log, removes automatic XP writes from main/library, excludes study XP from levels and rankings, and hides XP reward UI. Preview study metadata is retained in backups; the dormant helpers are not invoked by the app. The original PR #8 retains the full study-XP implementation and tests for future development. Release CI still runs study-xp.test.cjs, now testing absence of XP and HTTP two-tab data integrity. The existing site reload test uses page-based fixture seeding (PR #7 approach), without dropping assertions. Do not merge PR #8 as-is; MA-10 must be fixed and validated before enabling XP. Existing manual multi-tab whole-progress writes are not redesigned here.
+
 ## Independent review of site-update: read docs/SITE_UPDATE_INDEPENDENT_REVIEW.md first
 
 Second independent review of `ec09fea`: P0 core changes confirmed, but MA-03 has follow-ups MA-08 (library XP display uses raw log) and MA-09 (conditional legacy-preview double credit). Study unit logic passed 19 assertions in an isolated JS harness; native CI not verified. No merge/deploy; see review document.

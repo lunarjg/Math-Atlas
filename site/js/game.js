@@ -51,7 +51,7 @@ MA.game = (() => {
   }
   function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) } }
 
-  // ---- study-time XP: minutes studied in the library per local day, at most 12 hours a day ----
+  // ---- dormant study-XP helpers for preview backup compatibility; not invoked by the release app ----
   // Library time earns STUDY_XP_PER_HOUR (1 XP for every 6 minutes), so a day gives at most 120 XP.
   // It counts toward the level and total XP only; field XP, unlocks and quests still come from chapters.
   const STUDY_DAY_MINUTES = 12 * 60, STUDY_MINUTES_PER_XP = 6, STUDY_XP_PER_HOUR = 60 / STUDY_MINUTES_PER_XP;
@@ -144,8 +144,8 @@ MA.game = (() => {
       }
       return r;
     });
-    const study = studyXP(p);
-    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp: xp + study, bookXP: xp, studyXP: study, level: level(xp + study) };
+    // Study-time XP is deferred. Retain preview backup metadata, but never award it in this release.
+    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
     return map;
   }

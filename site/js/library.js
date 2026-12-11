@@ -364,10 +364,6 @@ MA.library = (() => {
     const pauseBtn = h('button', { class: 'px-btn', type: 'button', 'data-lib': 'pause', onclick: () => setRunning(!MA.study.session?.running) });
     const finishBtn = h('button', { class: 'px-btn primary', type: 'button', 'data-lib': 'finish', onclick: () => finish(true) }, t('공부 마치기', 'Finish'));
     const totalsEl = h('small', { class: 'lib-totals' });
-    const xpEl = h('small', { class: 'lib-xp', 'data-lib': 'study-xp' });
-    const startXP = A.map.studyXP || 0;
-    // Today's study XP as credited to progress (reset and import make it differ from the timer log).
-    const creditedDayXP = () => MA.game.studyDayXP((A.progress.study || {})[MA.study.dayKey(Date.now())] || 0);
     const peopleEl = h('div', { class: 'lib-people' });
     const card = h('div', { class: 'px-panel lib-card', role: 'dialog', 'aria-modal': 'false', hidden: true });
     const chapterSel = h('select', { id: 'libChapter', onchange: e => setChapter(bookNow(), e.target.value === '' ? null : Number(e.target.value)) });
@@ -378,8 +374,8 @@ MA.library = (() => {
         h('label', { class: 'lib-field' }, h('span', null, t('책', 'Book')), bookSel),
         h('label', { class: 'lib-field' }, h('span', null, t('장', 'Chapter')), chapterSel))),
       h('div', { class: 'row lib-controls' }, pauseBtn, finishBtn),
-      totalsEl, xpEl,
-      h('small', { class: 'lib-note' }, t('공부 시간은 도서관에 머문 시간을 기록할 뿐, 실제 집중 여부를 확인하지 않아요. 공부 경험치는 레벨에만 더해지고, 분야 경험치와 지역 해금은 장 도전으로 얻어요.', 'Study time records how long this session was open; it does not verify focus. Study XP adds to your level only; field XP and unlocks still come from chapter challenges.')),
+      totalsEl,
+      h('small', { class: 'lib-note' }, t('공부 시간은 도서관에 머문 시간을 기록할 뿐, 실제 집중 여부를 확인하지 않아요. 경험치는 장 도전으로만 얻어요.', 'Study time records how long this session was open; it does not verify focus. XP still comes only from chapter challenges.')),
       status, actions,
       h('details', { class: 'lib-more' }, h('summary', null, t('열람실 사람들', 'Readers in this room')), peopleEl),
       sharingBox());
@@ -457,12 +453,6 @@ MA.library = (() => {
       timeEl.textContent = MA.study.clock(ms);
       const tot = MA.study.totals(bookNow());
       totalsEl.textContent = t('오늘 ', 'Today ') + MA.study.clock(tot.today) + t(' · 이 책 ', ' · This book ') + MA.study.clock(tot.book);
-      A.creditStudy();
-      const dayXP = creditedDayXP();
-      xpEl.textContent = dayXP >= MA.game.STUDY_DAY_XP
-        ? t(`오늘 공부 경험치 ${dayXP}/${MA.game.STUDY_DAY_XP} XP · 하루 12시간 한도에 도달했어요`, `Study XP today ${dayXP}/${MA.game.STUDY_DAY_XP} · the 12-hour daily limit is reached`)
-        : t(`오늘 공부 경험치 ${dayXP}/${MA.game.STUDY_DAY_XP} XP · 6분마다 1 XP, 하루 12시간까지`, `Study XP today ${dayXP}/${MA.game.STUDY_DAY_XP} · 1 XP every 6 minutes, up to 12 hours a day`);
-      xpEl.dataset.capped = dayXP >= MA.game.STUDY_DAY_XP ? 'true' : 'false';
       if (!card.hidden && card.dataset.pid) {
         const who = currentSeats().find(x => x.pid === card.dataset.pid);
         const el = card.querySelector('[data-time]');
@@ -700,17 +690,14 @@ MA.library = (() => {
       L.closing = true;
       const done = MA.study.finish();
       leaveServer();
-      A.creditStudy();
-      const gained = Math.max(0, (A.map.studyXP || 0) - startXP);
       if (summary && done) {
         await dialog(t('공부 기록', 'Study record'), h('div', { class: 'lib-summary' },
           h('p', null, A.cat.byId.get(done.book)?.title, done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
           h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
-          h('p', { 'data-lib': 'gained' }, t('공부 경험치 +', 'Study XP +') + gained + ' XP' + (creditedDayXP() >= MA.game.STUDY_DAY_XP ? t(' (오늘 12시간 한도 도달)', ' (today’s 12-hour limit reached)') : '')),
-          h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니에요. 6분마다 1 XP, 하루 최대 12시간(120 XP)까지 레벨 경험치가 쌓여요.', 'This records the time the session was open; it does not verify focus. Every 6 minutes earns 1 XP toward your level, up to 12 hours (120 XP) a day.'))),
+          h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
           [{ label: t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
-      } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms) + (gained ? ' · +' + gained + ' XP' : ''), A.cat.byId.get(done.book)?.title, 2600);
+      } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
       close();
       if (done) A.openBook(done.book, { fly: true });
     }

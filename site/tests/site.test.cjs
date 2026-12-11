@@ -24,10 +24,6 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 async function open(browser, { viewport = DESKTOP, scheme = 'light', progress = null, phone = false, name }) {
   const ctx = await browser.newContext({ viewport, colorScheme: scheme, deviceScaleFactor: phone ? 2 : 1, isMobile: phone, hasTouch: phone, acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] });
-  // Seed progress once per context (a marker in localStorage stops reseeding on reload).
-  await ctx.addInitScript(([key, json, site]) => {
-    if (location.href === site && !localStorage.getItem('test-seeded')) { localStorage.setItem('test-seeded', '1'); if (json) localStorage.setItem(key, json); else localStorage.removeItem(key) }
-  }, [KEY, progress ? JSON.stringify(progress) : null, SITE]);
   await skipTitle(ctx);
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') errors.push(name + ': ' + m.text()) });
@@ -35,6 +31,12 @@ async function open(browser, { viewport = DESKTOP, scheme = 'light', progress = 
   page.on('dialog', d => { errors.push(name + ': native dialog used: ' + d.message()); d.dismiss() });
   await page.goto(SITE);
   await page.waitForSelector('body[data-ready]', { timeout: 60000 });
+  // Seed only from the page; file:// init-script storage access caused reload flakes (PR #7).
+  if (progress) {
+    await page.evaluate(([key,json]) => { localStorage.clear(); localStorage.setItem(key,json); }, [KEY,JSON.stringify(progress)]);
+    await page.reload();
+    await page.waitForSelector('body[data-ready]', { timeout: 60000 });
+  }
   await wait(300);
   return { ctx, page };
 }
@@ -201,9 +203,8 @@ async function lookAt(page, key, z) {
     await page.click('#btnData'); await wait(150);
     await page.fill('#importText', fs.readFileSync(file, 'utf8')); await page.click('#importTextBtn'); await page.click('[data-dialog=true]'); await wait(400);
     check(await total(page) === xp1, 'import from pasted text restores progress');
-    await wait(3000); // let Chromium commit localStorage before the reload (it may swap processes; slower on a busy machine)
     await page.reload(); await page.waitForSelector('body[data-ready]');
-    { const t = await total(page); const dbg = await app(page, k => [localStorage.getItem('test-seeded'), (localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
+    { const t = await total(page); const dbg = await app(page, k => [(localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
     await ctx.close();
   }
 
