@@ -5344,5 +5344,1061 @@ MA.quizEnglish.register({
       "It must converge to a constant function.",
       "It must diverge."
     ]
+  },
+  "ca-function-space.legacy-1": {
+    "source": [
+      "C([0,1])에 상한노름을 주면 f(x)=x²와 g(x)=x의 거리는?",
+      "x−x²=1/4−(x−1/2)²의 최댓값은 1/4이다.",
+      "1/4",
+      "1",
+      "1/2"
+    ],
+    "en": [
+      "With the supremum norm on \\(C([0,1])\\), what is the distance between \\(f(x)=x^2\\) and \\(g(x)=x\\)?",
+      "On \\([0,1]\\), \\(x-x^2=1/4-(x-1/2)^2\\) has maximum \\(1/4\\).",
+      "\\(1/4\\)",
+      "\\(1\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ca-function-space.legacy-2": {
+    "source": [
+      "콤팩트 거리공간에서 아르첼라–아스콜리 정리로 실수 연속함수열의 균등수렴 부분열을 얻는 충분조건은?",
+      "정의역 전체에 공통인 유계성과 연속성 제어가 필요하다.",
+      "균등유계이고 동등연속이다",
+      "함수 하나하나가 유계이다",
+      "모든 함수가 미분 가능하다"
+    ],
+    "en": [
+      "On a compact metric space, which condition lets the Arzelà–Ascoli theorem yield a uniformly convergent subsequence of real-valued continuous functions?",
+      "The theorem uses bounds and continuity control common to the sequence on the whole domain.",
+      "The sequence is uniformly bounded and equicontinuous.",
+      "Each function is bounded individually.",
+      "Each function is differentiable."
+    ]
+  },
+  "ca-function-space.legacy-3": {
+    "source": [
+      "[0,1]에서 임의의 실수 연속함수를 상한노름으로 원하는 만큼 가깝게 근사할 수 있는 것은?",
+      "바이어슈트라스 다항 근사 정리를 적용한다.",
+      "다항함수",
+      "상수함수만",
+      "정수값 연속함수만"
+    ],
+    "en": [
+      "Which class of functions can approximate any real continuous function on \\([0,1]\\) arbitrarily closely in the supremum norm?",
+      "Apply the Weierstrass approximation theorem.",
+      "Polynomials",
+      "Only constant functions",
+      "Only integer-valued continuous functions"
+    ]
+  },
+  "ca-function-space.legacy-4": {
+    "source": [
+      "C([0,1])에서 상한노름 코시 수열의 극한은 어디에 속하는가?",
+      "점별로 극한을 만들면 코시 조건이 균등수렴을 주고 극한도 연속이다.",
+      "C([0,1])",
+      "반드시 유한차 다항식 공간",
+      "반드시 미분 가능한 함수 공간"
+    ],
+    "en": [
+      "Where does the limit of a supremum-norm Cauchy sequence in \\(C([0,1])\\) belong?",
+      "Take the pointwise limit first. The Cauchy condition gives uniform convergence, so the limit is continuous.",
+      "\\(C([0,1])\\)",
+      "Necessarily a finite-dimensional polynomial space",
+      "Necessarily the space of differentiable functions"
+    ]
+  },
+  "ca-function-space.legacy-5": {
+    "source": [
+      "비어 있지 않은 완비 거리공간에서 가산 개의 조밀한 열린집합의 교집합은?",
+      "베르 범주 정리의 조밀한 열린집합 형태다.",
+      "조밀하다",
+      "반드시 열린집합이다",
+      "항상 공집합이다"
+    ],
+    "en": [
+      "In a nonempty complete metric space, what can be said about a countable intersection of dense open sets?",
+      "This is the dense-open-set form of the Baire category theorem.",
+      "It is dense.",
+      "It is necessarily open.",
+      "It is always empty."
+    ]
+  },
+  "ca-real.legacy-1": {
+    "source": [
+      "실수 a,b에 대해 a²+b²≥2ab임을 바로 보여 주는 항등식은?",
+      "실수의 제곱은 항상 음이 아니다.",
+      "a²+b²−2ab=(a−b)²",
+      "a²+b²−2ab=(a+b)²",
+      "a²+b²=(a−b)²"
+    ],
+    "en": [
+      "Which identity immediately proves \\(a^2+b^2\\ge2ab\\) for real \\(a,b\\)?",
+      "The square of a real number is nonnegative.",
+      "\\(a^2+b^2-2ab=(a-b)^2\\)",
+      "\\(a^2+b^2-2ab=(a+b)^2\\)",
+      "\\(a^2+b^2=(a-b)^2\\)"
+    ]
+  },
+  "ca-real.legacy-2": {
+    "source": [
+      "x²<4를 만족하는 실수 x의 범위는?",
+      "제곱의 부등식은 ∣x∣<2와 같다.",
+      "−2<x<2",
+      "x<2",
+      "x>−2"
+    ],
+    "en": [
+      "Which real numbers \\(x\\) satisfy \\(x^2<4\\)?",
+      "The squared inequality is equivalent to \\(\\lvert x\\rvert<2\\).",
+      "\\(-2<x<2\\)",
+      "\\(x<2\\)",
+      "\\(x>-2\\)"
+    ]
+  },
+  "ca-numbers.legacy-1": {
+    "source": [
+      "x²<4를 만족하는 실수 x의 범위는?",
+      "제곱의 부등식은 ∣x∣<2와 같다.",
+      "−2<x<2",
+      "x<2",
+      "x>−2"
+    ],
+    "en": [
+      "Which real numbers \\(x\\) satisfy \\(x^2<4\\)?",
+      "The squared inequality is equivalent to \\(\\lvert x\\rvert<2\\).",
+      "\\(-2<x<2\\)",
+      "\\(x<2\\)",
+      "\\(x>-2\\)"
+    ]
+  },
+  "ca-real.legacy-3": {
+    "source": [
+      "a<b이고 c<0일 때 항상 성립하는 것은?",
+      "음수를 곱하면 순서가 뒤집힌다.",
+      "ac>bc",
+      "ac<bc",
+      "ac=bc"
+    ],
+    "en": [
+      "If \\(a<b\\) and \\(c<0\\), what is always true?",
+      "Multiplying by a negative number reverses the inequality.",
+      "\\(ac>bc\\)",
+      "\\(ac<bc\\)",
+      "\\(ac=bc\\)"
+    ]
+  },
+  "ca-sets-real.legacy-3": {
+    "source": [
+      "a<b이고 c<0일 때 항상 성립하는 것은?",
+      "음수를 곱하면 순서가 뒤집힌다.",
+      "ac>bc",
+      "ac<bc",
+      "ac=bc"
+    ],
+    "en": [
+      "If \\(a<b\\) and \\(c<0\\), what is always true?",
+      "Multiplying by a negative number reverses the inequality.",
+      "\\(ac>bc\\)",
+      "\\(ac<bc\\)",
+      "\\(ac=bc\\)"
+    ]
+  },
+  "ca-real.legacy-4": {
+    "source": [
+      "모든 실수 a,b에 대한 삼각부등식은?",
+      "합의 거리는 각 항이 기여하는 거리의 합을 넘지 못한다.",
+      "∣a+b∣≤∣a∣+∣b∣",
+      "∣a+b∣≥∣a∣+∣b∣",
+      "∣a+b∣=∣a∣+∣b∣"
+    ],
+    "en": [
+      "What is the triangle inequality for real numbers \\(a,b\\)?",
+      "The absolute value of the sum cannot exceed the sum of the absolute values.",
+      "\\(\\lvert a+b\\rvert\\le\\lvert a\\rvert+\\lvert b\\rvert\\)",
+      "\\(\\lvert a+b\\rvert\\ge\\lvert a\\rvert+\\lvert b\\rvert\\)",
+      "\\(\\lvert a+b\\rvert=\\lvert a\\rvert+\\lvert b\\rvert\\)"
+    ]
+  },
+  "ca-numbers.legacy-5": {
+    "source": [
+      "모든 실수 a,b에 대한 삼각부등식은?",
+      "합의 거리는 각 항이 기여하는 거리의 합을 넘지 못한다.",
+      "∣a+b∣≤∣a∣+∣b∣",
+      "∣a+b∣≥∣a∣+∣b∣",
+      "∣a+b∣=∣a∣+∣b∣"
+    ],
+    "en": [
+      "What is the triangle inequality for real numbers \\(a,b\\)?",
+      "The absolute value of the sum cannot exceed the sum of the absolute values.",
+      "\\(\\lvert a+b\\rvert\\le\\lvert a\\rvert+\\lvert b\\rvert\\)",
+      "\\(\\lvert a+b\\rvert\\ge\\lvert a\\rvert+\\lvert b\\rvert\\)",
+      "\\(\\lvert a+b\\rvert=\\lvert a\\rvert+\\lvert b\\rvert\\)"
+    ]
+  },
+  "ca-real.legacy-5": {
+    "source": [
+      "자연수 n≥1에 대해 n개 항의 합 공식을 귀납으로 증명할 때 필요한 것은?",
+      "시작점과 계승 단계가 모든 자연수로 명제를 확장한다.",
+      "n=1인 경우와 n에서 n+1로의 함의",
+      "n이 큰 하나의 예",
+      "n=2와 n=3의 예"
+    ],
+    "en": [
+      "What is needed to prove a formula for a sum of \\(n\\) terms by induction for every integer \\(n\\ge1\\)?",
+      "The base case and the induction step extend the claim to every positive integer.",
+      "The case \\(n=1\\) and the implication from \\(n\\) to \\(n+1\\)",
+      "One example with large \\(n\\)",
+      "The cases \\(n=2\\) and \\(n=3\\)"
+    ]
+  },
+  "ca-sets-real.legacy-5": {
+    "source": [
+      "자연수 n≥1에 대해 n개 항의 합 공식을 귀납으로 증명할 때 필요한 것은?",
+      "시작점과 계승 단계가 모든 자연수로 명제를 확장한다.",
+      "n=1인 경우와 n에서 n+1로의 함의",
+      "n이 큰 하나의 예",
+      "n=2와 n=3의 예"
+    ],
+    "en": [
+      "What is needed to prove a formula for a sum of \\(n\\) terms by induction for every integer \\(n\\ge1\\)?",
+      "The base case and the induction step extend the claim to every positive integer.",
+      "The case \\(n=1\\) and the implication from \\(n\\) to \\(n+1\\)",
+      "One example with large \\(n\\)",
+      "The cases \\(n=2\\) and \\(n=3\\)"
+    ]
+  },
+  "ca-sup.legacy-1": {
+    "source": [
+      "S={1−1/n : n≥1}의 상한은?",
+      "모든 항이 1 미만이며 1보다 작은 수는 결국 항들보다 작다.",
+      "1",
+      "0",
+      "2"
+    ],
+    "en": [
+      "What is the supremum of \\(S=\\{1-1/n:n\\ge1\\}\\)?",
+      "Every term is below \\(1\\), and any number less than \\(1\\) is smaller than the terms eventually.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-sup.legacy-2": {
+    "source": [
+      "S=(0,1)에서 최대원소와 상한은?",
+      "1은 집합 밖의 최소 상계다.",
+      "최대원소는 없고 상한은 1",
+      "최대원소와 상한 모두 1",
+      "상한도 없다"
+    ],
+    "en": [
+      "What are the maximum and supremum of \\(S=(0,1)\\)?",
+      "The least upper bound, \\(1\\), lies outside the set.",
+      "There is no maximum; the supremum is \\(1\\).",
+      "Both the maximum and supremum are \\(1\\).",
+      "There is no supremum either."
+    ]
+  },
+  "ca-sup.legacy-3": {
+    "source": [
+      "비어 있지 않고 위로 유계인 실수 집합에 실수 상한이 존재한다는 성질은?",
+      "이는 실수의 최소상계 성질이다.",
+      "완비성",
+      "분배법칙",
+      "곱셈 교환법칙"
+    ],
+    "en": [
+      "What property guarantees a real supremum for every nonempty subset of the reals bounded above?",
+      "This is the least-upper-bound property of the real numbers.",
+      "Completeness",
+      "Distributivity",
+      "Commutativity of multiplication"
+    ]
+  },
+  "ca-numbers.legacy-2": {
+    "source": [
+      "비어 있지 않고 위로 유계인 실수 집합에 실수 상한이 존재한다는 성질은?",
+      "이는 실수의 최소상계 성질이다.",
+      "완비성",
+      "분배법칙",
+      "곱셈 교환법칙"
+    ],
+    "en": [
+      "What property guarantees a real supremum for every nonempty subset of the reals bounded above?",
+      "This is the least-upper-bound property of the real numbers.",
+      "Completeness",
+      "Distributivity",
+      "Commutativity of multiplication"
+    ]
+  },
+  "ca-sets-real.legacy-4": {
+    "source": [
+      "비어 있지 않고 위로 유계인 실수 집합에 실수 상한이 존재한다는 성질은?",
+      "이는 실수의 최소상계 성질이다.",
+      "완비성",
+      "분배법칙",
+      "곱셈 교환법칙"
+    ],
+    "en": [
+      "What property guarantees a real supremum for every nonempty subset of the reals bounded above?",
+      "This is the least-upper-bound property of the real numbers.",
+      "Completeness",
+      "Distributivity",
+      "Commutativity of multiplication"
+    ]
+  },
+  "ca-general-intro.legacy-2": {
+    "source": [
+      "비어 있지 않고 위로 유계인 실수 집합에 실수 상한이 존재한다는 성질은?",
+      "이는 실수의 최소상계 성질이다.",
+      "완비성",
+      "분배법칙",
+      "곱셈 교환법칙"
+    ],
+    "en": [
+      "What property guarantees a real supremum for every nonempty subset of the reals bounded above?",
+      "This is the least-upper-bound property of the real numbers.",
+      "Completeness",
+      "Distributivity",
+      "Commutativity of multiplication"
+    ]
+  },
+  "ca-sup.legacy-4": {
+    "source": [
+      "유계 비공집합 S와 실수 c에 대해 sup{x+c : x∈S}는?",
+      "모든 상계가 c만큼 평행 이동한다.",
+      "sup S+c",
+      "c·sup S",
+      "sup S−c"
+    ],
+    "en": [
+      "For a nonempty bounded set \\(S\\) and real \\(c\\), what is \\(\\sup\\{x+c:x\\in S\\}\\)?",
+      "All upper bounds translate by \\(c\\).",
+      "\\(\\sup S+c\\)",
+      "\\(c\\cdot\\sup S\\)",
+      "\\(\\sup S-c\\)"
+    ]
+  },
+  "ca-sup.legacy-5": {
+    "source": [
+      "s=sup S이고 ε>0일 때 반드시 존재하는 것은?",
+      "s−ε는 상계가 될 수 없지만 s는 상계다.",
+      "s−ε<x≤s인 x∈S",
+      "x>s인 x∈S",
+      "x=s인 x∈S"
+    ],
+    "en": [
+      "If \\(s=\\sup S\\) and \\(\\varepsilon>0\\), what must exist?",
+      "\\(s\\) is an upper bound, but \\(s-\\varepsilon\\) cannot be one.",
+      "An \\(x\\in S\\) with \\(s-\\varepsilon<x\\le s\\)",
+      "An \\(x\\in S\\) with \\(x>s\\)",
+      "An \\(x\\in S\\) with \\(x=s\\)"
+    ]
+  },
+  "ca-complete.legacy-1": {
+    "source": [
+      "데데킨트 절단에서 실수 r을 나타내는 유리수 하집합은?",
+      "r보다 작은 모든 유리수가 속하며 최대원소가 없다.",
+      "{q∈ℚ : q<r}",
+      "{q∈ℚ : q=r}",
+      "{q∈ℚ : q>r}"
+    ],
+    "en": [
+      "Which lower set of rationals is the Dedekind cut representing the real number \\(r\\)?",
+      "It contains all rationals strictly below \\(r\\), and it has no largest element.",
+      "\\(\\{q\\in\\mathbb Q:q<r\\}\\)",
+      "\\(\\{q\\in\\mathbb Q:q=r\\}\\)",
+      "\\(\\{q\\in\\mathbb Q:q>r\\}\\)"
+    ]
+  },
+  "ca-complete.legacy-2": {
+    "source": [
+      "코시 수열로 실수를 구성할 때 같은 실수를 나타내는 두 유리수 코시 수열의 조건은?",
+      "유한한 초기 차이나 사라지는 근사 오차를 같은 수로 본다.",
+      "차가 0으로 수렴한다",
+      "모든 항이 같다",
+      "첫 항이 같다"
+    ],
+    "en": [
+      "When constructing the reals from Cauchy sequences, when do two rational Cauchy sequences represent the same real number?",
+      "Changing finitely many initial terms or adding a vanishing error does not change the represented number.",
+      "Their difference converges to zero.",
+      "They agree at every term.",
+      "They have the same first term."
+    ]
+  },
+  "ca-complete.legacy-3": {
+    "source": [
+      "유리수 공간의 완비화에서 상수수열 (q,q,…)은 무엇을 나타내는가?",
+      "유리수를 완비화 속에 넣는 표준 매장이다.",
+      "유리수 q의 실수상",
+      "항상 실수 0",
+      "무리수 하나"
+    ],
+    "en": [
+      "What does the constant sequence \\((q,q,\\dots)\\) represent in the completion of the rationals?",
+      "Constant sequences give the standard embedding of the rationals into the completion.",
+      "The image of \\(q\\) in the reals",
+      "Always the real number \\(0\\)",
+      "An irrational number"
+    ]
+  },
+  "ca-numbers.legacy-4": {
+    "source": [
+      "유리수 공간의 완비화에서 상수수열 (q,q,…)은 무엇을 나타내는가?",
+      "유리수를 완비화 속에 넣는 표준 매장이다.",
+      "유리수 q의 실수상",
+      "항상 실수 0",
+      "무리수 하나"
+    ],
+    "en": [
+      "What does the constant sequence \\((q,q,\\dots)\\) represent in the completion of the rationals?",
+      "Constant sequences give the standard embedding of the rationals into the completion.",
+      "The image of \\(q\\) in the reals",
+      "Always the real number \\(0\\)",
+      "An irrational number"
+    ]
+  },
+  "ca-complete.legacy-4": {
+    "source": [
+      "완비 순서체들 사이의 순서체 동형사상은 유리수 q를 어떻게 보내는가?",
+      "1과 사칙연산을 보존하므로 정수와 그 몫이 고정된다.",
+      "해당 체의 같은 유리수 q로",
+      "항상 −q로",
+      "임의의 양수로"
+    ],
+    "en": [
+      "Where does an ordered-field isomorphism between complete ordered fields send a rational number \\(q\\)?",
+      "Preserving \\(1\\) and the field operations fixes the integers and their ratios.",
+      "To the corresponding rational \\(q\\) in the target field",
+      "Always to \\(-q\\)",
+      "To an arbitrary positive number"
+    ]
+  },
+  "ca-complete.legacy-5": {
+    "source": [
+      "두 실수의 아래쪽 유리수 집합이 일치하면 두 실수는?",
+      "서로 다른 두 실수 사이에는 유리수가 있어 절단이 달라진다.",
+      "같다",
+      "서로 반대다",
+      "각각 유리수다"
+    ],
+    "en": [
+      "If two real numbers have exactly the same rationals strictly below them, how are they related?",
+      "A rational between any two different real numbers would distinguish their cuts.",
+      "They are equal.",
+      "They are negatives of each other.",
+      "They are both rational."
+    ]
+  },
+  "ca-field.legacy-1": {
+    "source": [
+      "체에서 곱셈의 역원이 보장되는 원소는?",
+      "0에는 곱해서 1이 되는 원소가 없다.",
+      "0 이외의 모든 원소",
+      "0을 포함한 모든 원소",
+      "1만"
+    ],
+    "en": [
+      "Which elements of a field are guaranteed to have a multiplicative inverse?",
+      "No element can multiply \\(0\\) to give \\(1\\).",
+      "Every nonzero element",
+      "Every element, including \\(0\\)",
+      "Only \\(1\\)"
+    ]
+  },
+  "ca-field.legacy-2": {
+    "source": [
+      "체에서 ab=0이고 a≠0이면?",
+      "양변에 a의 곱셈 역원을 곱한다.",
+      "b=0",
+      "b=1",
+      "a=1"
+    ],
+    "en": [
+      "In a field, if \\(ab=0\\) and \\(a\\ne0\\), what follows?",
+      "Multiply both sides by the multiplicative inverse of \\(a\\).",
+      "\\(b=0\\)",
+      "\\(b=1\\)",
+      "\\(a=1\\)"
+    ]
+  },
+  "ca-field.legacy-3": {
+    "source": [
+      "표준 덧셈과 곱셈을 쓰는 다음 집합 중 체인 것은?",
+      "유리수는 0이 아닌 원소의 역수와 사칙연산에 대해 닫혀 있다.",
+      "유리수 ℚ",
+      "정수 ℤ",
+      "자연수 ℕ"
+    ],
+    "en": [
+      "Which of these sets is a field under ordinary addition and multiplication?",
+      "The rational numbers are closed under taking reciprocals of nonzero elements and under the field operations.",
+      "The rational numbers \\(\\mathbb Q\\)",
+      "The integers \\(\\mathbb Z\\)",
+      "The natural numbers \\(\\mathbb N\\)"
+    ]
+  },
+  "ca-field.legacy-4": {
+    "source": [
+      "소수 5를 법으로 하는 체에서 2의 곱셈 역원은?",
+      "2·3≡1 mod 5이다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "What is the multiplicative inverse of \\(2\\) in the field modulo \\(5\\)?",
+      "\\(2\\cdot3\\equiv1\\pmod5\\).",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ca-field.legacy-5": {
+    "source": [
+      "체 F에서 x+a=b의 해가 유일한 이유는?",
+      "덧셈 역원과 결합법칙으로 항을 소거할 수 있다.",
+      "양변에 −a를 더하면 x=b−a로 결정된다",
+      "항상 a를 나눌 수 있다",
+      "항상 b가 0이기 때문이다"
+    ],
+    "en": [
+      "Why does \\(x+a=b\\) have a unique solution in a field \\(F\\)?",
+      "The additive inverse and associativity allow cancellation.",
+      "Adding \\(-a\\) to both sides forces \\(x=b-a\\).",
+      "You can always divide by \\(a\\).",
+      "The element \\(b\\) is always zero."
+    ]
+  },
+  "ca-trig-fourier.legacy-1": {
+    "source": [
+      "주기 2π인 푸리에 급수에서 짝함수의 모든 사인 계수가 사라지는 이유는?",
+      "대칭 구간에서 홀함수의 적분이 0이다.",
+      "짝함수와 사인의 곱이 홀함수다",
+      "사인이 항상 0이다",
+      "짝함수의 평균이 항상 0이다"
+    ],
+    "en": [
+      "Why do all sine coefficients of an even function vanish in its \\(2\\pi\\)-periodic Fourier series?",
+      "An odd function integrates to zero over a symmetric interval.",
+      "The product of the even function and a sine term is odd.",
+      "The sine function is identically zero.",
+      "An even function always has mean zero."
+    ]
+  },
+  "ca-trig-fourier.legacy-2": {
+    "source": [
+      "0이 아닌 정수 n에 대해 ∫₋π^π cos(nx) dx는?",
+      "원시함수 sin(nx)/n의 양 끝값이 0이다.",
+      "0",
+      "π",
+      "2π"
+    ],
+    "en": [
+      "For a nonzero integer \\(n\\), what is \\(\\int_{-\\pi}^{\\pi}\\cos(nx)\\,dx\\)?",
+      "The antiderivative \\(\\sin(nx)/n\\) vanishes at both endpoints.",
+      "\\(0\\)",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)"
+    ]
+  },
+  "ca-trig-fourier.legacy-3": {
+    "source": [
+      "함수 sin(3x)의 최소 양의 주기는?",
+      "각도가 2π 변하려면 x가 2π/3만큼 변해야 한다.",
+      "2π/3",
+      "3π",
+      "6π"
+    ],
+    "en": [
+      "What is the least positive period of \\(\\sin(3x)\\)?",
+      "Increasing the angle by \\(2\\pi\\) requires increasing \\(x\\) by \\(2\\pi/3\\).",
+      "\\(2\\pi/3\\)",
+      "\\(3\\pi\\)",
+      "\\(6\\pi\\)"
+    ]
+  },
+  "ca-trig-fourier.legacy-4": {
+    "source": [
+      "조각별 매끄러운 주기함수의 점프에서 푸리에 급수가 수렴하는 값은?",
+      "디리클레 수렴 정리를 적용한다.",
+      "좌우 극한의 산술평균",
+      "항상 오른쪽 극한",
+      "항상 0"
+    ],
+    "en": [
+      "At a jump of a piecewise smooth periodic function, to what value does the Fourier series converge?",
+      "Apply Dirichlet's convergence theorem.",
+      "The arithmetic mean of the one-sided limits",
+      "Always the right-hand limit",
+      "Always zero"
+    ]
+  },
+  "ca-trig-fourier.legacy-5": {
+    "source": [
+      "n,m이 서로 다른 양의 정수일 때 ∫₋π^π sin(nx)sin(mx) dx는?",
+      "곱을 두 코사인의 차로 바꾸면 비상수 정수 주파수 성분의 적분이 0이다.",
+      "0",
+      "π",
+      "2π"
+    ],
+    "en": [
+      "For distinct positive integers \\(n,m\\), what is \\(\\int_{-\\pi}^\\pi\\sin(nx)\\sin(mx)\\,dx\\)?",
+      "The product-to-sum identity gives a difference of cosine terms with nonzero integer frequencies, each with integral zero.",
+      "\\(0\\)",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)"
+    ]
+  },
+  "ca-complex.legacy-1": {
+    "source": [
+      "(1+i)²의 값은?",
+      "i²=−1이므로 실수항이 상쇄된다.",
+      "2i",
+      "2",
+      "1+2i"
+    ],
+    "en": [
+      "What is \\((1+i)^2\\)?",
+      "The real terms cancel because \\(i^2=-1\\).",
+      "\\(2i\\)",
+      "\\(2\\)",
+      "\\(1+2i\\)"
+    ]
+  },
+  "ca-complex.legacy-2": {
+    "source": [
+      "3−4i의 절댓값은?",
+      "복소평면에서 원점까지의 거리는 √(3²+4²)이다.",
+      "5",
+      "7",
+      "−1"
+    ],
+    "en": [
+      "What is the modulus of \\(3-4i\\)?",
+      "The distance from the origin in the complex plane is \\(\\sqrt{3^2+4^2}\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-polar-complex.legacy-3": {
+    "source": [
+      "3−4i의 절댓값은?",
+      "복소평면에서 원점까지의 거리는 √(3²+4²)이다.",
+      "5",
+      "7",
+      "−1"
+    ],
+    "en": [
+      "What is the modulus of \\(3-4i\\)?",
+      "The distance from the origin in the complex plane is \\(\\sqrt{3^2+4^2}\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-complex.legacy-3": {
+    "source": [
+      "1/(1+i)의 값은?",
+      "분자와 분모에 켤레 1−i를 곱한다.",
+      "(1−i)/2",
+      "1−i",
+      "(1+i)/2"
+    ],
+    "en": [
+      "What is \\(1/(1+i)\\)?",
+      "Multiply the numerator and denominator by the conjugate \\(1-i\\).",
+      "\\((1-i)/2\\)",
+      "\\(1-i\\)",
+      "\\((1+i)/2\\)"
+    ]
+  },
+  "ca-complex.legacy-4": {
+    "source": [
+      "e^(iπ/2)의 값은?",
+      "오일러 공식에서 cos(π/2)=0, sin(π/2)=1이다.",
+      "i",
+      "−1",
+      "−i"
+    ],
+    "en": [
+      "What is \\(e^{i\\pi/2}\\)?",
+      "Euler's formula gives \\(\\cos(\\pi/2)=0\\) and \\(\\sin(\\pi/2)=1\\).",
+      "\\(i\\)",
+      "\\(-1\\)",
+      "\\(-i\\)"
+    ]
+  },
+  "ca-polar-complex.legacy-4": {
+    "source": [
+      "e^(iπ/2)의 값은?",
+      "오일러 공식에서 cos(π/2)=0, sin(π/2)=1이다.",
+      "i",
+      "−1",
+      "−i"
+    ],
+    "en": [
+      "What is \\(e^{i\\pi/2}\\)?",
+      "Euler's formula gives \\(\\cos(\\pi/2)=0\\) and \\(\\sin(\\pi/2)=1\\).",
+      "\\(i\\)",
+      "\\(-1\\)",
+      "\\(-i\\)"
+    ]
+  },
+  "ca-complex.legacy-5": {
+    "source": [
+      "절댓값이 1인 복소수 z에 대해 켤레복소수는?",
+      "z와 켤레의 곱은 절댓값의 제곱 1이다.",
+      "1/z",
+      "−z",
+      "z²"
+    ],
+    "en": [
+      "If a complex number \\(z\\) has modulus \\(1\\), what is its conjugate?",
+      "The product of \\(z\\) and its conjugate is the squared modulus, which equals \\(1\\).",
+      "\\(1/z\\)",
+      "\\(-z\\)",
+      "\\(z^2\\)"
+    ]
+  },
+  "ca-polar-complex.legacy-5": {
+    "source": [
+      "절댓값이 1인 복소수 z에 대해 켤레복소수는?",
+      "z와 켤레의 곱은 절댓값의 제곱 1이다.",
+      "1/z",
+      "−z",
+      "z²"
+    ],
+    "en": [
+      "If a complex number \\(z\\) has modulus \\(1\\), what is its conjugate?",
+      "The product of \\(z\\) and its conjugate is the squared modulus, which equals \\(1\\).",
+      "\\(1/z\\)",
+      "\\(-z\\)",
+      "\\(z^2\\)"
+    ]
+  },
+  "ca-complex-functions.legacy-1": {
+    "source": [
+      "복소함수 f(z)=z²의 z=i에서의 복소도함수는?",
+      "차분몫은 2z+h이므로 극한은 2z이다.",
+      "2i",
+      "−1",
+      "2"
+    ],
+    "en": [
+      "What is the complex derivative of \\(f(z)=z^2\\) at \\(z=i\\)?",
+      "The difference quotient is \\(2z+h\\), with limit \\(2z\\).",
+      "\\(2i\\)",
+      "\\(-1\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-complex-functions.legacy-2": {
+    "source": [
+      "f(z)=켤레(z)가 복소미분 가능하지 않은 이유는?",
+      "켤레(h)/h가 실수 h에서는 1, 순허수 h에서는 −1이다.",
+      "실축과 허축 방향 차분몫이 다르다",
+      "복소평면에서 연속이 아니다",
+      "값이 항상 실수다"
+    ],
+    "en": [
+      "Why is \\(f(z)=\\bar z\\) not complex differentiable?",
+      "The quotient \\(\\bar h/h\\) is \\(1\\) for nonzero real \\(h\\) and \\(-1\\) for nonzero purely imaginary \\(h\\).",
+      "The difference quotients in the real and imaginary directions disagree.",
+      "The function is discontinuous on the complex plane.",
+      "Its values are always real."
+    ]
+  },
+  "ca-complex-functions.legacy-3": {
+    "source": [
+      "해석함수 u+iv의 코시–리만 방정식은?",
+      "두 좌표축을 따라 얻은 복소 차분몫이 일치한다.",
+      "uₓ=vᵧ, uᵧ=−vₓ",
+      "uₓ=−vᵧ, uᵧ=vₓ",
+      "uₓ=uᵧ, vₓ=vᵧ"
+    ],
+    "en": [
+      "What are the Cauchy–Riemann equations for an analytic function \\(u+iv\\)?",
+      "The complex difference quotients obtained along the two coordinate directions have the same limit.",
+      "\\(u_x=v_y,\\ u_y=-v_x\\)",
+      "\\(u_x=-v_y,\\ u_y=v_x\\)",
+      "\\(u_x=u_y,\\ v_x=v_y\\)"
+    ]
+  },
+  "ca-complex-functions.legacy-4": {
+    "source": [
+      "복소지수 eᶻ의 허수 방향 주기 하나는?",
+      "e^(z+2πi)=eᶻ·1이다.",
+      "2πi",
+      "2π",
+      "πi"
+    ],
+    "en": [
+      "Which is an imaginary period of \\(e^z\\)?",
+      "We have \\(e^{z+2\\pi i}=e^z\\cdot1\\).",
+      "\\(2\\pi i\\)",
+      "\\(2\\pi\\)",
+      "\\(\\pi i\\)"
+    ]
+  },
+  "ca-complex-functions.legacy-5": {
+    "source": [
+      "실수 x,y에 대해 e^(x+iy)의 절댓값은?",
+      "인수 e^(iy)는 단위원 위에 있다.",
+      "eˣ",
+      "eʸ",
+      "1"
+    ],
+    "en": [
+      "For real \\(x,y\\), what is the modulus of \\(e^{x+iy}\\)?",
+      "The factor \\(e^{iy}\\) lies on the unit circle.",
+      "\\(e^x\\)",
+      "\\(e^y\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-complex-power.legacy-1": {
+    "source": [
+      "복소 멱급수 Σₙ₌₀^∞ (z/2)ⁿ이 절대수렴하는 영역은?",
+      "등비급수의 공비 z/2의 절댓값이 1보다 작아야 한다.",
+      "원점에서 거리 2 미만인 열린 원판",
+      "실수축의 구간 (−2,2)만",
+      "허수축 전체"
+    ],
+    "en": [
+      "Where does the complex power series \\(\\sum_{n=0}^\\infty(z/2)^n\\) converge absolutely?",
+      "The common ratio \\(z/2\\) of this geometric series must have modulus less than \\(1\\).",
+      "The open disk of radius \\(2\\) centered at the origin",
+      "Only the interval \\((-2,2)\\) on the real axis",
+      "The entire imaginary axis"
+    ]
+  },
+  "ca-complex-power.legacy-2": {
+    "source": [
+      "복소 급수 Σₙ₌₀^∞ zⁿ/n!은 어디에서 절대수렴하는가?",
+      "인접항 크기의 비가 고정된 z에 대해 0으로 간다.",
+      "복소평면 전체",
+      "단위원 내부만",
+      "실수축만"
+    ],
+    "en": [
+      "Where does \\(\\sum_{n=0}^\\infty z^n/n!\\) converge absolutely?",
+      "For each fixed \\(z\\), the ratio of consecutive term magnitudes tends to zero.",
+      "The entire complex plane",
+      "Only inside the unit circle",
+      "Only on the real axis"
+    ]
+  },
+  "ca-complex-power.legacy-3": {
+    "source": [
+      "중심 i, 반경 2인 멱급수가 반드시 절대수렴하는 점은?",
+      "0은 중심에서 거리 1이고 두 다른 점은 경계 위다.",
+      "z=0",
+      "z=3i",
+      "z=−i"
+    ],
+    "en": [
+      "At which point must a power series centered at \\(i\\) with radius of convergence \\(2\\) converge absolutely?",
+      "The origin is \\(1\\) unit from the center; the other two points lie on the boundary.",
+      "\\(z=0\\)",
+      "\\(z=3i\\)",
+      "\\(z=-i\\)"
+    ]
+  },
+  "ca-complex-power.legacy-4": {
+    "source": [
+      "Σaₙzⁿ을 항별 미분하면 수렴반경은?",
+      "계수에 곱해지는 n은 수렴반경을 정하는 지수적 성장률을 바꾸지 않는다.",
+      "원래와 같다",
+      "항상 절반이 된다",
+      "항상 두 배가 된다"
+    ],
+    "en": [
+      "What happens to the radius of convergence when \\(\\sum a_nz^n\\) is differentiated term by term?",
+      "The factor \\(n\\) introduced into the coefficients does not alter the exponential growth rate that determines the radius.",
+      "It stays the same.",
+      "It is always halved.",
+      "It always doubles."
+    ]
+  },
+  "ca-complex-power.legacy-5": {
+    "source": [
+      "복소지수의 0 중심 멱급수에서 z³의 계수는?",
+      "eᶻ=Σ zⁿ/n!이고 3!=6이다.",
+      "1/6",
+      "i/6",
+      "−1/6"
+    ],
+    "en": [
+      "What is the coefficient of \\(z^3\\) in the Maclaurin series of the complex exponential?",
+      "The series is \\(e^z=\\sum_{n=0}^\\infty z^n/n!\\), and \\(3!=6\\).",
+      "\\(1/6\\)",
+      "\\(i/6\\)",
+      "\\(-1/6\\)"
+    ]
+  },
+  "ca-pi.legacy-1": {
+    "source": [
+      "π의 무리성을 귀류법으로 증명할 때 출발하는 가정은?",
+      "π가 양수이므로 유리성의 가정을 양의 분수 표현으로 쓸 수 있다.",
+      "π=a/b인 양의 정수 a,b가 존재한다",
+      "π²가 무리수이다",
+      "모든 실수가 유리수이다"
+    ],
+    "en": [
+      "Which assumption begins a proof by contradiction that \\(\\pi\\) is irrational?",
+      "Because \\(\\pi\\) is positive, the assumption that it is rational gives a fraction of positive integers.",
+      "There exist positive integers \\(a,b\\) such that \\(\\pi=a/b\\).",
+      "\\(\\pi^2\\) is irrational.",
+      "All real numbers are rational."
+    ]
+  },
+  "ca-pi.legacy-2": {
+    "source": [
+      "0<I<1인 I가 정수라는 결론이 왜 모순인가?",
+      "작지만 양수인 정수를 만들어 내는 것이 적분 증명의 핵심 모순이다.",
+      "연속된 정수 0과 1 사이에는 정수가 없다",
+      "I는 자연로그여야 한다",
+      "1보다 작은 실수가 없기 때문이다"
+    ],
+    "en": [
+      "Why is it a contradiction for a number \\(I\\) with \\(0<I<1\\) to be an integer?",
+      "Obtaining a positive integer strictly below \\(1\\) is the key contradiction in the integral proof.",
+      "There is no integer strictly between the consecutive integers \\(0\\) and \\(1\\).",
+      "\\(I\\) would have to be a natural logarithm.",
+      "There are no real numbers less than \\(1\\)."
+    ]
+  },
+  "ca-pi.legacy-3": {
+    "source": [
+      "0<x<π에서 xⁿ(π−x)ⁿ sin x는 n≥1일 때 어떤 부호인가?",
+      "모든 인수가 구간 내부에서 양수이므로 적분도 양수다.",
+      "양수",
+      "음수",
+      "항상 0"
+    ],
+    "en": [
+      "For \\(n\\ge1\\), what is the sign of \\(x^n(\\pi-x)^n\\sin x\\) on \\(0<x<\\pi\\)?",
+      "All factors are positive in the interior of the interval, so the integral is positive as well.",
+      "Positive",
+      "Negative",
+      "Identically zero"
+    ]
+  },
+  "ca-pi.legacy-4": {
+    "source": [
+      "고정된 C>0에 대해 Cⁿ/n!의 n→∞ 극한은?",
+      "인접항의 비 C/(n+1)는 결국 1/2 미만이 된다.",
+      "0",
+      "1",
+      "∞"
+    ],
+    "en": [
+      "For fixed \\(C>0\\), what is the limit of \\(C^n/n!\\) as \\(n\\to\\infty\\)?",
+      "The ratio \\(C/(n+1)\\) of consecutive terms is eventually less than \\(1/2\\).",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(\\infty\\)"
+    ]
+  },
+  "ca-pi.legacy-5": {
+    "source": [
+      "0≤x≤π에서 x(π−x)의 최댓값은?",
+      "π²/4−(x−π/2)²로 완전제곱한다. 적분의 크기를 제한하는 데 쓰인다.",
+      "π²/4",
+      "π²/2",
+      "π²"
+    ],
+    "en": [
+      "What is the maximum of \\(x(\\pi-x)\\) on \\(0\\le x\\le\\pi\\)?",
+      "Complete the square: \\(x(\\pi-x)=\\pi^2/4-(x-\\pi/2)^2\\). This bounds the size of the integral.",
+      "\\(\\pi^2/4\\)",
+      "\\(\\pi^2/2\\)",
+      "\\(\\pi^2\\)"
+    ]
+  },
+  "ca-transcend.legacy-1": {
+    "source": [
+      "실수 α가 초월수라는 뜻은?",
+      "대수적 수의 정의를 부정한 것이다.",
+      "영이 아닌 어떤 정수계수 다항식의 근도 아니다",
+      "단지 유리수가 아니다",
+      "α가 모든 다항식의 근이다"
+    ],
+    "en": [
+      "What does it mean for a real number \\(\\alpha\\) to be transcendental?",
+      "It is the negation of the definition of an algebraic number.",
+      "It is not a root of any nonzero polynomial with integer coefficients.",
+      "It is merely irrational.",
+      "It is a root of every polynomial."
+    ]
+  },
+  "ca-transcend.legacy-2": {
+    "source": [
+      "e의 초월성을 귀류법으로 보이려 할 때 가정할 식은?",
+      "대수적 관계가 있다고 가정하고 모순을 이끌어 낸다.",
+      "서로 모두 0은 아닌 정수 a₀,…,aₘ에 대해 Σaₖeᵏ=0",
+      "e가 정수다",
+      "eᵐ>m이다"
+    ],
+    "en": [
+      "To prove by contradiction that \\(e\\) is transcendental, what relation should you assume?",
+      "Assume a nontrivial algebraic relation and derive a contradiction.",
+      "\\(\\sum_{k=0}^m a_ke^k=0\\) for integers \\(a_0,\\dots,a_m\\) not all zero.",
+      "\\(e\\) is an integer.",
+      "\\(e^m>m\\)."
+    ]
+  },
+  "ca-transcend.legacy-3": {
+    "source": [
+      "e가 무리수임을 이미 알아도 초월성 증명이 더 필요한 이유는?",
+      "예를 들어 √2는 무리수지만 x²−2의 근이다.",
+      "무리수 중에도 대수적 수가 있기 때문이다",
+      "초월수는 유리수이기 때문이다",
+      "모든 무리수는 정수이기 때문이다"
+    ],
+    "en": [
+      "Why is a separate proof of transcendence needed even if \\(e\\) is already known to be irrational?",
+      "For example, \\(\\sqrt2\\) is irrational but is a root of \\(x^2-2\\).",
+      "Some irrational numbers are algebraic.",
+      "Transcendental numbers are rational.",
+      "All irrational numbers are integers."
+    ]
+  },
+  "ca-transcend.legacy-4": {
+    "source": [
+      "어떤 고정 상수 C>0와 정수 N에 대해 0<∣N∣≤Cⁿ/n!이 임의로 큰 n에 대해 성립할 수 있는가?",
+      "우변은 0으로 가고 0이 아닌 정수의 절댓값은 1 이상이다.",
+      "없다",
+      "C≥1이면 항상 있다",
+      "N이 음수이면 있다"
+    ],
+    "en": [
+      "For fixed \\(C>0\\) and integer \\(N\\), can \\(0<\\lvert N\\rvert\\le C^n/n!\\) hold for arbitrarily large \\(n\\)?",
+      "The right-hand side tends to zero, while a nonzero integer has absolute value at least \\(1\\).",
+      "No.",
+      "Yes, whenever \\(C\\ge1\\).",
+      "Yes, if \\(N\\) is negative."
+    ]
+  },
+  "ca-transcend.legacy-5": {
+    "source": [
+      "유리계수 다항식 관계가 있을 때 정수계수 관계로 바꾸는 표준 조작은?",
+      "0이 아닌 상수배는 근을 그대로 보존한다.",
+      "모든 계수 분모의 공배수를 곱한다",
+      "모든 계수에 1을 더한다",
+      "각 계수를 소수 첫째 자리에서 반올림한다"
+    ],
+    "en": [
+      "How do you turn a polynomial relation with rational coefficients into one with integer coefficients?",
+      "Multiplying a polynomial by a nonzero constant preserves its roots.",
+      "Multiply by a common multiple of all coefficient denominators.",
+      "Add \\(1\\) to every coefficient.",
+      "Round each coefficient to one decimal place."
+    ]
   }
 });
