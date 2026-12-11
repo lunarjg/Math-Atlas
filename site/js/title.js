@@ -6,6 +6,7 @@
 (() => {
   const MA = window.MA;
   const KEY = 'math-atlas-title-v1';
+  const REMEMBER_KEY = 'math-atlas-remember-v1';
   const USERNAME = /^[A-Za-z0-9_]{3,32}$/;
   const t = (ko, en) => MA.lang.t(ko, en);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -211,8 +212,19 @@
       return [el('label', { for: id }, label), el('input', { id, name, ...attrs })];
     }
 
+    // "Remember me": keeps the username on this device and the session for 30 days. Off, the
+    // username is forgotten and the session ends when the browser closes. Passwords are never
+    // stored by the page (the browser's own password manager may offer to).
+    function remembered() {
+      try { const r = JSON.parse(localStorage.getItem(REMEMBER_KEY)); return r && typeof r === 'object' ? { on: r.on !== false, username: typeof r.username === 'string' && USERNAME.test(r.username) ? r.username : '' } : { on: true, username: '' } }
+      catch { return { on: true, username: '' } }
+    }
+    function remember(on, username) {
+      try { localStorage.setItem(REMEMBER_KEY, JSON.stringify(on ? { on: true, username } : { on: false })) } catch { }
+    }
+
     function form(signup) {
-      const invite = MA.accounts.inviteToken();
+      const invite = MA.accounts.inviteToken(), saved = remembered();
       const rows = [
         ...input('username', t('아이디', 'Username'), { type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', maxlength: '32', required: true }),
         ...input('password', t('비밀번호', 'Password'), { type: 'password', autocomplete: signup ? 'new-password' : 'current-password', maxlength: '128', required: true }),
@@ -220,9 +232,14 @@
       ];
       // Sign-up says at once whether the username is free; the server checks again on submit.
       if (signup) rows.splice(2, 0, MA.accounts.nameHint(rows[1], { id: 'intro-name-hint', className: 'intro-name-hint' }));
+      if (!signup && saved.on && saved.username) rows[1].value = saved.username;
       const go = el('button', { class: 'intro-btn primary intro-go', type: 'submit' }, signup ? t('가입', 'Sign up') : t('로그인', 'Sign in'));
+      const keep = el('input', { id: 'intro-remember', name: 'remember', type: 'checkbox' });
+      keep.checked = saved.on;
+      const keepRow = el('label', { class: 'intro-remember', for: 'intro-remember', title: t('아이디를 이 기기에 기억하고 30일 동안 로그인 상태를 유지해요. 끄면 브라우저를 닫을 때 로그아웃돼요.', 'Remember your username on this device and stay signed in for 30 days. Off, you are signed out when the browser closes.') },
+        keep, el('span', null, t('로그인 정보 기억하기', 'Remember me')));
       const message = status();
-      const f = el('form', { class: 'intro-form' + (signup ? ' signup' : ''), novalidate: true, 'aria-label': signup ? t('새 계정 만들기', 'Create an account') : t('로그인', 'Sign in') }, rows, go);
+      const f = el('form', { class: 'intro-form' + (signup ? ' signup' : ''), novalidate: true, 'aria-label': signup ? t('새 계정 만들기', 'Create an account') : t('로그인', 'Sign in') }, rows, go, keepRow);
       f.addEventListener('submit', async event => {
         event.preventDefault();
         const username = f.elements.username.value.trim(), password = f.elements.password.value;
@@ -235,7 +252,8 @@
         message.textContent = '';
         f.inert = true; card.setAttribute('aria-busy', 'true'); go.textContent = t('확인 중…', 'Checking…');
         try {
-          const session = await MA.accounts.api(signup ? 'signup' : 'login', 'POST', { username, password, ...(signup && invite ? { invite } : {}) });
+          const session = await MA.accounts.api(signup ? 'signup' : 'login', 'POST', { username, password, remember: keep.checked, ...(signup && invite ? { invite } : {}) });
+          remember(keep.checked, session.user ? session.user.username : username);
           if (signup && invite) history.replaceState(history.state, '', location.pathname + location.search);
           state.user = session.user;
           state.values = {};
@@ -303,13 +321,17 @@
     }
 
     function render(focus = true) {
-      for (const node of card.querySelectorAll('input')) state.values[node.name] = node.value;
+      for (const node of card.querySelectorAll('input')) state.values[node.name] = node.type === 'checkbox' ? node.checked : node.value;
       card.replaceChildren(...views().filter(Boolean));
-      for (const node of card.querySelectorAll('input')) if (state.values[node.name]) node.value = state.values[node.name];
+      for (const node of card.querySelectorAll('input')) {
+        const v = state.values[node.name];
+        if (node.type === 'checkbox') { if (typeof v === 'boolean') node.checked = v }
+        else if (v) node.value = v;
+      }
       card.dataset.view = state.view;
       if (state.view === 'waiting') progress(state.percent);
       if (focus && finePointer.matches) {
-        const first = [...card.querySelectorAll('input')].find(node => !node.value) || card.querySelector('.intro-btn.primary');
+        const first = [...card.querySelectorAll('input:not([type=checkbox])')].find(node => !node.value) || card.querySelector('.intro-btn.primary');
         if (first) first.focus({ preventScroll: true });
       }
     }

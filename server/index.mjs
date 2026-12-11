@@ -97,9 +97,11 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
     ['POST /api/library/friend',[['conn','pid'],[],library.befriend]],
   ]);
   const cookieName = secure ? '__Host-atlas_session' : 'atlas_session';
-  function cookie(token) {
-    return cookieName+'='+token+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+
-      (token ? SESSION_DAYS*86400 : 0)+(secure ? '; Secure' : '');
+  // A remembered session lasts SESSION_DAYS; otherwise the cookie has no Max-Age and ends with the
+  // browser session (the server forgets it after SHORT_SESSION_HOURS either way).
+  function cookie(token, remember = true) {
+    const age = !token ? '; Max-Age=0' : remember ? '; Max-Age='+SESSION_DAYS*86400 : '';
+    return cookieName+'='+token+'; Path=/; HttpOnly; SameSite=Lax'+age+(secure ? '; Secure' : '');
   }
 
   function clientIp(req) {
@@ -128,10 +130,12 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const signup = route === 'POST /api/signup';
         const keys = ['username','password'];
         if (signup && registrationMode === 'invite') keys.push('invite');
-        const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite'] : []);
-        const fresh=await store.authenticate(path.slice(5),data.username,data.password,clientIp(req),token,data.invite);
+        const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite','remember'] : ['remember']);
+        if (data.remember !== undefined && typeof data.remember !== 'boolean') throw new HttpError(400, '허용된 항목만 보내 주세요.');
+        const remember = data.remember !== false;
+        const fresh=await store.authenticate(path.slice(5),data.username,data.password,clientIp(req),token,data.invite,remember);
         library.revokeInvalidStreams();
-        res.setHeader('Set-Cookie',cookie(fresh));
+        res.setHeader('Set-Cookie',cookie(fresh,remember));
         return json(res,route==='POST /api/signup'?201:200,store.session(store.getUser(fresh)));
       }
       if (route==='POST /api/username') {

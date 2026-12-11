@@ -72,6 +72,19 @@ test('accounts persist across restart; session rotation, logout and credential s
   assert.equal((await f.send('GET','/api/session',undefined,s.cookie)).data.user,null);
   assert.equal((await f.send('POST','/api/logout',{},login.cookie)).status,200);
   assert.equal((await f.send('GET','/api/session',undefined,login.cookie)).data.user,null);
+  // Remember me: on (the default) keeps the cookie 30 days; off makes a browser-session cookie
+  // that the server also drops after a day.
+  assert.match(login.headers['set-cookie'][0],/Max-Age=2592000/);
+  const once=await f.send('POST','/api/login',{username:'atlas_123',password,remember:false});
+  assert.equal(once.status,200);
+  assert.ok(!/Max-Age/.test(once.headers['set-cookie'][0]),'an unremembered session cookie ends with the browser');
+  assert.equal((await f.send('GET','/api/session',undefined,once.cookie)).data.user.username,'atlas_123');
+  assert.equal((await f.send('POST','/api/login',{username:'atlas_123',password,remember:'yes'})).status,400);
+  await f.stop();
+  const check=new DatabaseSync(database);
+  const expires=check.prepare('SELECT expires FROM sessions').all().map(r=>r.expires-Date.now());
+  check.close();
+  assert.ok(expires.some(ms=>ms>0&&ms<=24*3600000+60000),'the unremembered session expires within a day');
 });
 
 test('friend actions are scoped to sender/recipient and profile sharing needs consent',async t=>{

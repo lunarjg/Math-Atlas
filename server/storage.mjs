@@ -5,6 +5,8 @@ import { promisify } from 'node:util';
 const derive = promisify(scrypt);
 const DAY = 86400000;
 export const SESSION_DAYS = 30;
+// A session the player chose not to remember: a browser-session cookie, kept on the server for a day.
+export const SHORT_SESSION_HOURS = 24;
 const dummySalt = randomBytes(16);
 const dummyKey = randomBytes(32);
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -96,9 +98,9 @@ export function openStore(filename, registrationMode = 'public') {
     try { const result = fn(); db.exec('COMMIT'); return result; }
     catch (error) { db.exec('ROLLBACK'); throw error; }
   }
-  function issueSession(userId) {
+  function issueSession(userId, remember = true) {
     const token = randomBytes(32).toString('hex');
-    stmt('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, Date.now() + SESSION_DAYS * DAY);
+    stmt('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, Date.now() + (remember ? SESSION_DAYS * DAY : SHORT_SESSION_HOURS * 3600000));
     return token;
   }
   function getUser(token) {
@@ -114,7 +116,7 @@ export function openStore(filename, registrationMode = 'public') {
     stmt('INSERT INTO signup_invites(digest,expires) VALUES (?,?)').run(hash(token), Date.now() + 7 * DAY);
     return token;
   }
-  async function authenticate(action, name, password, ip, previous, invite) {
+  async function authenticate(action, name, password, ip, previous, invite, remember = true) {
     limit('auth-ip:' + ip, 60, 15 * 60000);
     name = username(name);
     if (typeof password !== 'string' || [...password].length < 10 || [...password].length > 128) {
@@ -139,7 +141,7 @@ export function openStore(filename, registrationMode = 'public') {
           .get(name, salt, key);
         if (!row) throw new HttpError(409, '이미 사용 중인 아이디예요.');
         logout(previous);
-        return issueSession(row.id);
+        return issueSession(row.id, remember);
       });
     }
     limit('login-name:' + name, 40, 15 * 60000);
@@ -148,7 +150,7 @@ export function openStore(filename, registrationMode = 'public') {
     if (!timingSafeEqual(supplied, row?.password_hash || dummyKey) || !row) {
       throw new HttpError(401, '아이디 또는 비밀번호를 확인하세요.');
     }
-    return transaction(() => { logout(previous); return issueSession(row.id); });
+    return transaction(() => { logout(previous); return issueSession(row.id, remember); });
   }
   function profile(id) {
     const row = stmt('SELECT nick,title,level,total_xp AS totalXP,ranked FROM profiles WHERE user_id=?').get(id);

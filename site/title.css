@@ -125,6 +125,9 @@
 }
 .intro-go { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; min-width: 92px; font-size: 22px; line-height: 1 }
 .intro-form.signup .intro-go { grid-row: 1 / span 4 }
+.intro-remember { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; font: 12px/1.3 var(--bold) }
+.intro-form .intro-remember { white-space: normal }
+.intro-remember input { width: 18px; height: 18px; min-height: 0; margin: 0; flex: none; accent-color: var(--gold, #c9952b) }
 .intro-name-hint { grid-column: 2; margin: -4px 0 0; font-size: 11px; line-height: 1.3 }
 .intro-name-hint:empty { display: none }
 .intro-name-hint[data-state="ok"] { color: var(--ok) }

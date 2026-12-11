@@ -116,6 +116,9 @@ async function main() {
       await page.locator('#intro .intro-form').waitFor();
       check(await page.locator('.intro-world.shown').count() === 1 && /완료/.test(await page.locator('.intro-foot-label').textContent()), 'signing out returns to the title over the loaded map');
       check(!(await page.evaluate(() => MA.accounts.api('session'))).user, 'signing out ends the server session');
+      check(await page.locator('#intro-remember').isChecked(), '"remember me" is on by default');
+      check(await page.locator('#intro-username').inputValue() === 'title_alice', 'a remembered username is filled in after signing out');
+      check(await page.evaluate(() => !localStorage.getItem('math-atlas-remember-v1').includes('PASSWORD') && !JSON.parse(localStorage.getItem('math-atlas-remember-v1')).password), 'the password is never stored by the page');
       await page.fill('#intro-username', 'title_alice');
       await page.fill('#intro-password', PASSWORD);
       await page.click('.intro-go');
@@ -155,6 +158,25 @@ async function main() {
       await tab.keyboard.press('Enter');
       await gone(tab); await ready(tab);
       check(true, 'signing in opens the map');
+      const kept = (await ctx.cookies()).find(c => c.name.includes('atlas_session'));
+      check(kept && kept.expires > Date.now() / 1000 + 29 * 86400, 'a remembered sign-in keeps its cookie for 30 days', JSON.stringify(kept && kept.expires));
+      // Remember me off: the username is forgotten and the cookie ends with the browser session.
+      await tab.evaluate(() => MA.accounts.logout());
+      await tab.evaluate(() => sessionStorage.clear());
+      await tab.reload();
+      await tab.locator('#intro-remember').waitFor();
+      await tab.locator('#intro-remember').uncheck();
+      await tab.fill('#intro-password', PASSWORD);
+      await tab.click('.intro-go');
+      await gone(tab);
+      const brief = (await ctx.cookies()).find(c => c.name.includes('atlas_session'));
+      check(brief && brief.expires === -1, 'without "remember me" the sign-in cookie ends with the browser', JSON.stringify(brief && brief.expires));
+      check(await tab.evaluate(() => JSON.parse(localStorage.getItem('math-atlas-remember-v1')).on === false && !localStorage.getItem('math-atlas-remember-v1').includes('title_alice')), 'without "remember me" the username is forgotten');
+      await tab.evaluate(() => MA.accounts.logout());
+      await tab.evaluate(() => sessionStorage.clear());
+      await tab.reload();
+      await tab.locator('#intro-remember').waitFor();
+      check(!await tab.locator('#intro-remember').isChecked() && await tab.locator('#intro-username').inputValue() === '', 'the choice is kept and no username is filled in');
       await ctx.close();
     }
 
