@@ -339,7 +339,7 @@ const banks={
       "id": "ex.wave.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "실수선의 파동방정식 u_tt=c²u_xx에서 초기 변위와 속도가 모두 [−1,1] 밖에서 0이면 t≥0의 해는 어디서 반드시 0인가?",
+      "prompt": "c>0인 실수선의 파동방정식 u_tt=c²u_xx에서 초기 변위와 속도가 모두 [−1,1] 밖에서 0이면 t≥0의 해는 어디서 반드시 0인가?",
       "why": "유한 전파 속도로부터 따른다.",
       "choices": [
         "|x|>1+ct",
@@ -684,7 +684,7 @@ const banks={
       "id": "ex.elliptic.q04",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "균일 타원형 대칭행렬 A(x)의 조건은?",
+      "prompt": "실대칭 계수행렬 A(x)의 uniform ellipticity에 필요한 균일한 양의 하계 조건은?",
       "why": "이차형식의 균일 양의 하계이다.",
       "choices": [
         "ξᵀA(x)ξ≥λ|ξ|²인 λ>0 존재",
@@ -723,7 +723,7 @@ const banks={
       "id": "ex.elliptic.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "Lax–Milgram에서 coercivity의 전형적 조건은?",
+      "prompt": "실수 Hilbert space에서 bilinear form a의 Lax–Milgram coercivity 조건은?",
       "why": "쌍선형형식이 norm을 제어한다.",
       "choices": [
         "a(u,u)≥α‖u‖², α>0",
@@ -1165,7 +1165,7 @@ const banks={
       "id": "ex.convolution.q01",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "L¹ 함수 f,g의 convolution f*g(x)는?",
+      "prompt": "ℝⁿ 위 L¹ 함수 f,g의 convolution f*g(x)의 a.e. 정의는?",
       "why": "이동 적분으로 정의한다.",
       "choices": [
         "∫f(x−y)g(y)dy",
