@@ -188,3 +188,57 @@ test('operators can open and close registration on the same database', async t =
   assert.equal((await f.send('POST','/api/login',credentials)).status,200);
   assert.throws(() => createAtlasServer({database:':memory:',origin,registrationMode:'typo'}), /ATLAS_REGISTRATION/);
 });
+
+test('sign-up can check whether a username is free, case-insensitively and rate-limited',async t=>{
+  const f=await fixture(t);
+  assert.deepEqual((await f.send('POST','/api/username',{username:'Free_Name'})).data,{available:true});
+  await f.signup('taken_name');
+  assert.deepEqual((await f.send('POST','/api/username',{username:'TAKEN_name'})).data,{available:false});
+  assert.equal((await f.send('POST','/api/username',{username:'no'})).status,400);
+  assert.equal((await f.send('POST','/api/username',{username:'x_y_z',extra:1})).status,400);
+  assert.equal((await f.send('POST','/api/username',{username:'cross_site'},'',{origin:'https://elsewhere.example'})).status,403);
+  let limited;
+  for (let i=0;i<130 && !limited;i++) if ((await f.send('POST','/api/username',{username:'probe_'+i})).status===429) limited=i;
+  assert.ok(limited>=110,'name checks are limited per address, after '+limited);
+});
+
+test('the level ranking lists only players who opted in, in XP order, with the caller\'s place',async t=>{
+  const f=await fixture(t);
+  const players={};
+  for (const [name,level,totalXP,ranked] of [['rank_a',5,900,true],['rank_b',7,1500,true],['rank_c',9,3000,false],['rank_d',5,900,true],['rank_e',2,50,undefined]]) {
+    players[name]=(await f.signup(name)).cookie;
+    const data={nick:name.toUpperCase(),title:'',level,totalXP,...(ranked===undefined?{}:{ranked})};
+    assert.equal((await f.send('PUT','/api/profile',data,players[name])).status,200);
+  }
+  assert.equal((await f.send('GET','/api/ranking')).status,401);
+  const view=(await f.send('GET','/api/ranking',undefined,players.rank_d)).data;
+  assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),[[1,'rank_b',7,1500],[2,'rank_a',5,900],[3,'rank_d',5,900]]);
+  assert.equal(view.total,3);
+  assert.deepEqual([view.me.rank,view.me.username],[3,'rank_d']);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_c)).data.me,null,'an unranked player has no place');
+  // Updating the summary without `ranked` keeps the choice; leaving the ranking takes effect at once.
+  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000},players.rank_a);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me.rank,1);
+  assert.equal((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile.ranked,true);
+  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_a);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_b)).data.top.map(r=>r.username),['rank_b','rank_d']);
+  assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
+  // Stopping sharing removes the player from the ranking too.
+  await f.send('DELETE','/api/profile',{},players.rank_b);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
+});
+
+test('databases made before the ranking gain the opt-in column with nobody ranked',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'atlas-migrate-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const database=join(dir,'old.sqlite');
+  const old=new DatabaseSync(database);
+  old.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt BLOB NOT NULL, password_hash BLOB NOT NULL) STRICT;
+    CREATE TABLE profiles (user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      nick TEXT NOT NULL, title TEXT NOT NULL, level INTEGER NOT NULL, total_xp INTEGER NOT NULL) STRICT;
+    INSERT INTO users VALUES (1,'old_user',x'00',x'00'); INSERT INTO profiles VALUES (1,'Old','',4,400);`);
+  old.close();
+  const f=await fixture(t,database);
+  const s=await f.signup('new_user');
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,s.cookie)).data,{top:[],total:0,me:null});
+});

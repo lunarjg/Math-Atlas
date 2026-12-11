@@ -96,6 +96,11 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
       (token ? SESSION_DAYS*86400 : 0)+(secure ? '; Secure' : '');
   }
 
+  function clientIp(req) {
+    const ip=req.socket.remoteAddress||'', forwarded=req.headers['x-real-ip'];
+    return trustedProxy && ip===trustedProxy && typeof forwarded==='string' && isIP(forwarded) ? forwarded : ip;
+  }
+
   const server = createServer({maxHeaderSize:16384,headersTimeout:15000,requestTimeout:30000}, async (req,res) => {
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','same-origin');
@@ -118,13 +123,14 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const keys = ['username','password'];
         if (signup && registrationMode === 'invite') keys.push('invite');
         const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite'] : []);
-        let ip=req.socket.remoteAddress||'';
-        const forwarded=req.headers['x-real-ip'];
-        if (trustedProxy && ip===trustedProxy && typeof forwarded==='string' && isIP(forwarded)) ip=forwarded;
-        const fresh=await store.authenticate(path.slice(5),data.username,data.password,ip,token,data.invite);
+        const fresh=await store.authenticate(path.slice(5),data.username,data.password,clientIp(req),token,data.invite);
         library.revokeInvalidStreams();
         res.setHeader('Set-Cookie',cookie(fresh));
         return json(res,route==='POST /api/signup'?201:200,store.session(store.getUser(fresh)));
+      }
+      if (route==='POST /api/username') {
+        const data=await body(req,['username']);
+        return json(res,200,{available:store.usernameFree(data.username,clientIp(req))});
       }
       if (route==='POST /api/logout') {
         await body(req,[]);
@@ -149,8 +155,9 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const data=await body(req,['username']);
         return json(res,200,store.changeTie(user.id,data.username,ACTIONS.get(route)));
       }
+      if (route==='GET /api/ranking') return json(res,200,store.ranking(user.id));
       if (route==='PUT /api/profile' || route==='DELETE /api/profile') {
-        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP']));
+        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked']));
         else { await body(req,[]); store.unshare(user.id); }
         return json(res,200,store.session(user));
       }
