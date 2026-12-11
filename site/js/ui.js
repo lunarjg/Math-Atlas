@@ -374,6 +374,10 @@ MA.ui = (() => {
     const preview = h('div', { id: 'friendPreview', 'aria-live': 'polite' });
     const hash = location.hash.startsWith('#friend=') ? location.hash : '';
     if (hash) queueMicrotask(() => previewFriend(A, hash, preview, hash));
+    // Signed-in players add friends by username; friend codes, which work without an account, fold away.
+    const codes = (...nodes) => MA.accounts.signedIn() && !hash
+      ? h('details', { class: 'code-friends' }, h('summary', null, tr('친구 코드로 주고받기 (계정 없이)', 'Friend codes (no account needed)')), nodes)
+      : nodes;
     return [
       heading(tr('동료 · Friends', 'Friends')),
       hash ? preview : null,
@@ -383,7 +387,7 @@ MA.ui = (() => {
         h('label', { for: 'nickInput' }, tr('닉네임', 'Nickname')),
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
       h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
+      codes(h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
       hash ? null : [
         h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
         h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
@@ -397,7 +401,7 @@ MA.ui = (() => {
         h('button', { class: 'px-btn', type: 'button', 'data-remove': f.id, onclick: () => A.removeFriend(f.id) }, tr('삭제', 'Remove')))))
         : h('p', null, tr('아직 친구가 없습니다. 서로 카드 코드를 주고받아 보세요.', 'Exchange card codes to add your first friend.')),
       fs.length ? [h('h3', null, tr('순위 · Ranking', 'Ranking')), h('ol', { class: 'ranking' }, ranking.map(r => h('li', { class: r.me ? 'me' : '' }, r.nick + (r.me ? tr(' (나)', ' (me)') : '') + ' — Lv ' + r.level + ' · ' + r.totalXP + ' XP')))] : null,
-      h('p', null, h('small', null, tr('코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.', 'Receive a new card to update a friend\'s progress.'))),
+      h('p', null, h('small', null, tr('코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.', 'Receive a new card to update a friend\'s progress.')))),
     ];
   }
   function share(A, c, code) {

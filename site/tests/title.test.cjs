@@ -87,6 +87,8 @@ async function main() {
       await page.locator('#intro-confirm').waitFor();
       check(await page.locator('#intro-password').getAttribute('autocomplete') === 'new-password', 'sign-up asks for a new password');
       await page.fill('#intro-username', 'title_alice');
+      await page.waitForFunction(() => document.getElementById('intro-name-hint')?.dataset.state === 'ok');
+      check(/사용할 수 있는/.test(await page.locator('#intro-name-hint').textContent()), 'sign-up says a free username is available');
       await page.fill('#intro-password', 'short');
       await page.fill('#intro-confirm', 'short');
       await page.click('.intro-go');
@@ -104,6 +106,25 @@ async function main() {
       await page.reload();
       await ready(page);
       check(!await page.locator('#intro').count(), 'a reload in the same tab skips the title');
+      await page.waitForFunction(() => MA.accounts.currentUser()?.username === 'title_alice');
+      check(true, 'the player stays signed in after a reload');
+      await page.click('#btnSettings');
+      await page.locator('#settingsSignOut').waitFor();
+      check(/@title_alice/.test(await page.locator('#panel').textContent()), 'settings show who is signed in');
+      await page.click('#settingsSignOut');
+      await page.locator('.dialog-wrap [role=dialog]').getByRole('button', { name: '로그아웃' }).click();
+      await page.locator('#intro .intro-form').waitFor();
+      check(await page.locator('.intro-world.shown').count() === 1 && /완료/.test(await page.locator('.intro-foot-label').textContent()), 'signing out returns to the title over the loaded map');
+      check(!(await page.evaluate(() => MA.accounts.api('session'))).user, 'signing out ends the server session');
+      await page.fill('#intro-username', 'title_alice');
+      await page.fill('#intro-password', PASSWORD);
+      await page.click('.intro-go');
+      await gone(page);
+      check(!await page.evaluate(() => document.getElementById('game').inert), 'signing in again from the title opens the map at once');
+      await page.click('#btnSettings');
+      await page.locator('#settingsSignOut').waitFor();
+      check(true, 'settings show the new sign-in');
+      await page.click('#panelClose');
 
       // A new tab with the account cookie greets the player.
       const tab = await ctx.newPage();
@@ -114,6 +135,15 @@ async function main() {
       await tab.getByRole('button', { name: '다른 계정으로 로그인' }).click();
       await tab.locator('#intro-username').waitFor();
       check(true, 'signing out returns to the sign-in form');
+      await tab.getByRole('button', { name: '새 계정 만들기' }).click();
+      await tab.fill('#intro-username', 'TITLE_Alice');
+      await tab.waitForFunction(() => document.getElementById('intro-name-hint')?.dataset.state === 'taken');
+      check(true, 'sign-up says a taken username is in use, whatever the letter case');
+      await tab.fill('#intro-password', PASSWORD); await tab.fill('#intro-confirm', PASSWORD);
+      await tab.click('.intro-go');
+      check(/이미 사용 중/.test(await tab.locator('.intro-status').textContent()) && await tab.locator('#intro').count() === 1, 'a taken username stops sign-up before sending');
+      await tab.getByRole('button', { name: '로그인으로' }).click();
+      await tab.locator('#intro-username').waitFor();
       // Wrong password, then the right one.
       await tab.fill('#intro-username', 'title_alice');
       await tab.fill('#intro-password', 'wrong-password-123');

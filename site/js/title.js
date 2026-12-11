@@ -218,6 +218,8 @@
         ...input('password', t('비밀번호', 'Password'), { type: 'password', autocomplete: signup ? 'new-password' : 'current-password', maxlength: '128', required: true }),
         ...(signup ? input('confirm', t('비밀번호 확인', 'Confirm'), { type: 'password', autocomplete: 'new-password', maxlength: '128', required: true }) : []),
       ];
+      // Sign-up says at once whether the username is free; the server checks again on submit.
+      if (signup) rows.splice(2, 0, MA.accounts.nameHint(rows[1], { id: 'intro-name-hint', className: 'intro-name-hint' }));
       const go = el('button', { class: 'intro-btn primary intro-go', type: 'submit' }, signup ? t('가입', 'Sign up') : t('로그인', 'Sign in'));
       const message = status();
       const f = el('form', { class: 'intro-form' + (signup ? ' signup' : ''), novalidate: true, 'aria-label': signup ? t('새 계정 만들기', 'Create an account') : t('로그인', 'Sign in') }, rows, go);
@@ -227,6 +229,8 @@
         const problem = !USERNAME.test(username) ? t('아이디는 영문, 숫자, 밑줄 3~32자로 입력하세요.', 'Use 3–32 English letters, digits or underscores for your username.')
           : password.length < 10 ? t('비밀번호는 10~128자로 입력하세요.', 'Use 10–128 characters for your password.')
             : signup && f.elements.confirm.value !== password ? t('두 비밀번호가 달라요.', 'The two passwords do not match.') : '';
+        const hint = f.querySelector('.intro-name-hint');
+        if (!problem && hint && hint.dataset.state === 'taken') { message.textContent = hint.textContent; f.elements.username.focus(); return }
         if (problem) { message.textContent = problem; (problem.includes('비밀번호') || problem.includes('password') ? f.elements.password : f.elements.username).focus(); return }
         message.textContent = '';
         f.inert = true; card.setAttribute('aria-busy', 'true'); go.textContent = t('확인 중…', 'Checking…');
@@ -376,7 +380,8 @@
     };
   }
 
-  MA.title = { KEY, wanted, current: null };
+  // open() is also used to return to the title after signing out, over the map that is already loaded.
+  MA.title = { KEY, wanted, open, current: null };
   if (wanted()) {
     try { MA.title.current = open() } catch (err) { console.error(err) }
   }

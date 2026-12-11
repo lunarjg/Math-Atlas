@@ -4,3 +4,17 @@
 .online-person { margin-bottom: 6px; overflow-wrap: anywhere }
 .online-person small { display: block }
 .online-status:empty { margin: 0 }
+.online-add input { font: inherit; color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); padding: 4px 6px; min-height: 36px; min-width: 0 }
+.online-ranking { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px }
+.rank-row { display: grid; grid-template-columns: 4.5em 1fr; gap: 6px; align-items: baseline; padding: 3px 6px; border: 2px solid transparent; overflow-wrap: anywhere }
+.rank-row:nth-child(-n+3) .rank-n { color: var(--accent) }
+.rank-row small { display: block }
+.rank-row.me { border-color: var(--ink); background: var(--paper2) }
+.online-toggle { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; margin: 6px 0; min-height: 44px }
+.online-toggle input { width: 20px; height: 20px; margin: 2px 0 0 }
+.online-toggle small { display: block; opacity: .85 }
+.name-hint { display: block; min-height: 1.4em; margin-top: -3px }
+.name-hint[data-state="ok"] { color: var(--ok) }
+.name-hint[data-state="taken"], .name-hint[data-state="bad"] { color: var(--accent) }
+.code-friends { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 4px }
+.code-friends > summary { min-height: 44px; display: flex; align-items: center }

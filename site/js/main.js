@@ -85,7 +85,43 @@
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
       ], theme => { set('theme', theme); updatePalette(); }),
+      accountSettings(),
     ];
+  }
+
+  // Account: who is signed in, with sign-out, on pages served by the account server.
+  function accountSettings() {
+    if (MA.accounts.access().kind !== 'server') return null;
+    const user = MA.accounts.currentUser();
+    return [
+      h('h3', null, t('계정', 'Account')),
+      user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
+        : h('p', null, t('로그인하지 않았어요. 진행 상황은 이 기기에 저장돼요.', 'Not signed in. Progress is saved on this device.')),
+      h('div', { class: 'row' }, user
+        ? h('button', { class: 'px-btn', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
+        : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
+    ];
+  }
+  async function signOut() {
+    if (!await ui.confirmBox(t('로그아웃', 'Sign out'), t('로그아웃하고 시작 화면으로 돌아갈까요? 진행 상황은 이 기기에 그대로 남아요.', 'Sign out and return to the title screen? Your progress stays on this device.'), t('로그아웃', 'Sign out'))) return;
+    try { await MA.accounts.logout() } catch (err) { ui.toast(err.message); return }
+    ui.toast(t('로그아웃했어요.', 'Signed out.'));
+    backToTitle();
+  }
+  // The title screen over the loaded map: the faint world is the map itself and it opens at once.
+  async function backToTitle() {
+    if (intro) return;
+    closePanel();
+    try {
+      intro = MA.title.open();
+      intro.attach({ relabel, palette() { updatePalette(); if (intro && A.canvas) intro.world(A.canvas) } });
+      intro.world(A.canvas);
+      intro.ready();
+      await intro.entered;
+      intro.close();
+    } catch (err) { console.error(err) } finally { intro = null }
+    MA.accounts.sync(MA.accounts.snapshotOf(A));
+    $('map').focus({ preventScroll: true });
   }
 
   function loadingProgress(percent, label) {
@@ -235,6 +271,7 @@
     A.progress = next; A.map = game.summarize(A.cat, next);
     const a = game.announce(A.progress, A.map); A.progress = a.progress;
     game.save(A.progress);
+    MA.accounts.sync(MA.accounts.snapshotOf(A));
     paint(); hud(); tutorialCard();
     if (A.stack.length) renderPanel(false);
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
@@ -481,6 +518,7 @@
     }
     revealMap();
     for (const x of first.fresh) ui.toast(x.text);
+    MA.accounts.start(() => MA.accounts.snapshotOf(A));
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
