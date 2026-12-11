@@ -38,7 +38,7 @@ async function study(page, book, n) {
 async function accept(page, friendRequests) {
   const dialog = page.locator('.dialog-wrap [role=dialog]');
   await dialog.waitFor();
-  if (friendRequests) await dialog.locator('input[type=checkbox]').nth(2).check();
+  if (friendRequests) await dialog.locator('input[type=checkbox]').first().check();
   await dialog.locator('.px-btn.primary').click();
 }
 async function shot(page, name) { await page.screenshot({ path: path.join(OUT, name + '.png') }) }
@@ -51,6 +51,12 @@ async function offline(browser) {
   const api = [];
   page.on('request', r => { if (r.url().includes('/api/')) api.push(r.url()) });
   await ready(page, FILE);
+  await page.click('#btnLibrary');
+  await page.locator('#library').waitFor();
+  check((await state(page)).session.book === null && !(await state(page)).session.running, 'HUD opens the library without a book or running timer');
+  check(await page.locator('[data-lib=pause]').isDisabled(), 'study timer requires a selected book');
+  await page.click('[data-lib=exit]');
+  await page.locator('#library').waitFor({ state: 'detached' });
   await page.evaluate(() => MA.app.openBook('pugh'));
   check(await page.locator('#panel [data-study]').count() === await page.evaluate(() => MA.app.cat.byId.get('pugh').stages.length), 'every chapter of a scored book has a Study button');
   const before = await progressOf(page);
@@ -192,6 +198,14 @@ async function online(browser) {
     check((await state(anon)).drawn === 1, 'signed-out players get the personal room with only themselves');
     await anon.close();
 
+    // Complete Dummit & Foote on Bob's synthetic profile and equip its title.
+    await bob.evaluate(() => {
+      const A = MA.app, book = A.cat.byId.get('df');
+      let p = A.progress;
+      for (const stage of book.stages) p = MA.game.clearStage(p, book, stage.n);
+      A.setProgress(p);
+      A.setTitle('대수 백과사전');
+    });
     // Two players press Study at the same moment.
     await Promise.all([study(alice, 'pugh', 2), study(bob, 'pugh', 3)]);
     await Promise.all([accept(alice, false), accept(bob, true)]);
@@ -202,7 +216,7 @@ async function online(browser) {
     check(new Set(seats).size === 2 && JSON.stringify(seats) === JSON.stringify(sb.seats.map(s => s.seat)), 'simultaneous entry gives two different seats, seen the same by both', JSON.stringify([sa.seats, sb.seats]));
     check(await alice.locator('.lib-online').textContent() === '온라인 2/3', 'HUD shows the online count');
     const bobSeat = sa.seats.find(s => s.pid !== sa.me);
-    check(bobSeat.nick === '<b onclick=x>밥' && bobSeat.book === 'pugh' && bobSeat.chapter === 3, 'the other reader’s nickname, book and chapter arrive', JSON.stringify(bobSeat));
+    check(bobSeat.nick === '<b onclick=x>밥' && bobSeat.title === '대수 백과사전' && bobSeat.book === null && bobSeat.chapter === null && bobSeat.level === null, 'the other reader’s nickname and equipped title arrive, without book or level', JSON.stringify(bobSeat));
     check(!JSON.stringify(sa).includes('syn_bob'), 'presence never includes the account name');
     // Bob's card from Alice's view of the canvas.
     await alice.waitForTimeout(300);
@@ -211,7 +225,7 @@ async function online(browser) {
     const card = alice.locator('.lib-card');
     await card.waitFor();
     const cardText = await card.textContent();
-    check(cardText.includes('<b onclick=x>밥') && cardText.includes('Lv ') && cardText.includes('3장') && cardText.includes('이번 자리'), 'clicking a reader opens their card with nickname, level, book, chapter and time', cardText);
+    check(cardText.includes('<b onclick=x>밥') && cardText.includes('대수 백과사전') && !cardText.includes('Lv ') && !cardText.includes('3장') && cardText.includes('이번 자리'), 'clicking a reader opens their card with nickname, title and time', cardText);
     check(await alice.locator('#library b').count() === 0 && await bob.locator('#library b').count() === 0, 'a nickname containing markup is shown as text, not HTML');
     await shot(alice, 'shared-desktop-card');
     await card.locator('[data-lib=friend]').click();
@@ -224,8 +238,7 @@ async function online(browser) {
     await until(alice, () => MA.library.state().seats.some(s => s.pid !== MA.library.state().me && !s.running));
     check(true, 'pausing is shown to the other reader');
     await bob.selectOption('#libChapter', '4');
-    await until(alice, () => MA.library.state().seats.some(s => s.chapter === 4));
-    check(true, 'changing chapter is shown to the other reader');
+    check((await state(bob)).session.chapter === 4 && (await state(alice)).seats.every(s => s.chapter === null), 'changing chapter remains private');
     await bob.click('[data-lib=pause]');
     await sleep(2200);
     const bobTime = await bob.locator('.lib-time').textContent(), bobAcc = (await state(bob)).session.acc;

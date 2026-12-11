@@ -57,3 +57,35 @@ log.start('pugh', 1, 'solo', 0); for (let i = 0; i < 6; i++) { now += 10000; log
 assert.equal(log.uncredited()[day], 60000, 'new time after a reset is offered');
 assert.equal(log.totals('pugh').today, 31 * 60000, 'the log keeps its own totals');
 console.log('PASS study time becomes level XP, at most 12 hours a day; reset and import keep credit consistent');
+
+// A library visit without a book never starts a timer, even after recovery.
+map.clear();
+const direct = create(storage, () => now);
+direct.start(null, null, 'solo', 0, true);
+now += 1000;
+direct.resume();
+assert.equal(direct.tick(), 0);
+const resumed = create(storage, () => now);
+assert.equal(resumed.recover().direct, true);
+assert.equal(resumed.session.book, null);
+assert.equal(resumed.session.running, false);
+resumed.setChapter('pugh', 1);
+resumed.resume();
+now += 1000;
+assert.equal(resumed.finish().ms, 1000);
+assert.equal(resumed.totals('pugh').book, 1000);
+assert.equal(Object.hasOwn(resumed.log().books, 'null'), false);
+console.log('PASS direct library entry has no phantom study time');
+
+// Completion titles: every Dummit & Foote stage is required, and the title is legendary.
+require('../catalog.js');
+const cat = game.prepare(window.CATALOG), df = cat.byId.get('df');
+let titleProgress = game.empty();
+assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수 백과사전'), false);
+for (const s of df.stages.slice(0, -1)) titleProgress = game.clearStage(titleProgress, df, s.n);
+assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수 백과사전'), false);
+titleProgress = game.clearStage(titleProgress, df, df.stages.at(-1).n);
+const completed = game.summarize(cat, titleProgress).game;
+assert.equal(completed.titles.includes('대수 백과사전'), true);
+assert.equal(completed.titleRarity('대수 백과사전'), 'legendary');
+console.log('PASS Dummit and Foote completion unlocks the legendary title');

@@ -90,7 +90,7 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
   const store = openStore(database, registrationMode);
   const library = openLibrary(store, libraryOptions);
   const LIBRARY = new Map([
-    ['POST /api/library/join',[['room',...library.KEYS],[],library.join]],
+    ['POST /api/library/join',[['room',...library.KEYS.filter(k => k !== 'title')],['title'],library.join]],
     ['POST /api/library/heartbeat',[['conn'],[],library.heartbeat]],
     ['POST /api/library/update',[['conn'],library.KEYS,library.update]],
     ['POST /api/library/leave',[['conn'],[],library.leave]],

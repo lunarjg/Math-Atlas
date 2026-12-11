@@ -80,15 +80,15 @@
       if (!s || (!force && t - lastSave < SAVE_EVERY)) return;
       credit(s.book, s.pending, t);
       s.pending = 0; lastSave = t;
-      write(SESSION_KEY, { v: 1, owner: page, book: s.book, chapter: s.chapter, mode: s.mode, seat: s.seat, started: s.started, acc: s.acc, mark: s.mark, running: s.running });
+      write(SESSION_KEY, { v: 1, owner: page, book: s.book, chapter: s.chapter, mode: s.mode, seat: s.seat, direct: Boolean(s.direct), started: s.started, acc: s.acc, mark: s.mark, running: s.running });
     }
     const api = {
       get session() { return s },
       // Starts a new session; an unfinished earlier one is closed and kept in the log first.
-      start(book, chapter, mode, seat) {
+      start(book, chapter, mode, seat, direct = false) {
         if (s) api.finish();
         const t = now();
-        s = { book, chapter, mode, seat, started: t, acc: 0, pending: 0, mark: t, running: Boolean(book) };
+        s = { book, chapter, mode, seat, direct, started: t, acc: 0, pending: 0, mark: t, running: Boolean(book) };
         save(t, true);
         return s;
       },

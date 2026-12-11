@@ -148,22 +148,25 @@ test('presence shows only shared fields and is pushed to everyone in the room', 
   const sa = f.stream(a.cookie, ja.conn);
   assert.equal((await sa.ready).status, 200);
   await sa.until(e => e.event === 'state' && e.data.online === 1);
-  const jb = (await b.join({ nick: '밥', book: null, chapter: 7 })).data;
+  const jb = (await b.join({ nick: '밥', book: null, chapter: 7, title: '대수 백과사전' })).data;
   const state = await sa.until(e => e.event === 'state' && e.data.online === 2);
   const raw = JSON.stringify(state.data);
   assert.ok(!raw.includes('lib_alice') && !raw.includes('lib_bob'), 'account names never appear');
   const bob = state.data.seats.find(s => s.pid === jb.you);
-  assert.deepEqual(Object.keys(bob).sort(), ['avatar', 'book', 'chapter', 'friendRequests', 'level', 'ms', 'nick', 'pid', 'running', 'seat']);
+  assert.deepEqual(Object.keys(bob).sort(), ['avatar', 'book', 'chapter', 'friendRequests', 'level', 'ms', 'nick', 'pid', 'running', 'seat', 'title']);
+  assert.equal(bob.title, '대수 백과사전');
   assert.equal(bob.book, null);
   assert.equal(bob.chapter, null, 'a chapter without its book is not shown');
   assert.equal(state.data.seats.find(s => s.pid === ja.you).level, null);
   assert.equal(state.data.you, ja.you);
   // Changing the current book and nickname is pushed.
-  const upd = await b.post('update', { conn: jb.conn, book: 'kim-calc2', chapter: 2, nick: '밥2', avatar: 5 });
+  const upd = await b.post('update', { conn: jb.conn, book: 'kim-calc2', chapter: 2, nick: '밥2', avatar: 5, title: null });
   assert.equal(upd.status, 200, upd.raw);
   const changed = await sa.until(e => e.event === 'state' && e.data.seats.some(s => s.nick === '밥2'));
   const bob2 = changed.data.seats.find(s => s.pid === jb.you);
   assert.deepEqual([bob2.book, bob2.chapter, bob2.avatar], ['kim-calc2', 2, 5]);
+  assert.equal(bob2.title, null);
+  assert.equal((await b.post('update', { conn: jb.conn, title: 'x'.repeat(81) })).status, 400);
   await b.post('leave', { conn: jb.conn });
   await sa.until(e => e.event === 'state' && e.data.online === 1);
   await sa.close();

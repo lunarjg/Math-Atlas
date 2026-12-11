@@ -243,7 +243,7 @@ MA.library = (() => {
       const [ox, oy] = toScreen(0, 0);
       ctx.drawImage(S.art, ox, oy, S.L.W * S.cam.z, S.L.H * S.cam.z);
       // name tags above each reader, in screen space so the pixel font stays sharp
-      const z = S.cam.z, room = 46 * z - 6, full = z >= 2.2;
+      const z = S.cam.z, room = 46 * z - 6;
       for (const s of S.L.seats) {
         const who = S.seats.get(s.i); if (!who) continue;
         const [x, y] = toScreen(s.cx, s.dy - 16);
@@ -366,8 +366,8 @@ MA.library = (() => {
     if (session) { bookId = session.book; chapter = session.chapter }
     const book = A.cat.byId.get(bookId);
     if (bookId != null && !book) { if (session) MA.study.finish(); return null }
-    const direct = bookId == null || Boolean(opts.recover);
-    if (!session) session = MA.study.start(bookId ?? null, chapter ?? null, 'solo', Math.floor(Math.random() * SOLO_CAPACITY));
+    const direct = session?.direct ?? (bookId == null);
+    if (!session) session = MA.study.start(bookId ?? null, chapter ?? null, 'solo', Math.floor(Math.random() * SOLO_CAPACITY), direct);
 
     const prefs = readPrefs();
     const L = {
@@ -665,7 +665,7 @@ MA.library = (() => {
         }, 'aria-pressed': String(i === MA.friends.profileOf(A.progress).avatar) }, avatar(i, 2)))),
         h('label', { class: 'lib-field' }, h('span', null, t('장착 칭호', 'Equipped title')),
           h('select', { 'aria-label': t('장착 칭호', 'Equipped title'), onchange: e => { A.setTitle(e.target.value || null); push({ title: myCard().title }); render() } },
-            h('option', { value: '' }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))),
+            h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))),
         box('friendRequests', t('도서관에서 친구 요청 받기', 'Accept friend requests here')),
         h('small', null, t('공동 열람실에서만 다른 사람에게 보여요.', 'Shown only to readers in the shared room.')));
     }
@@ -716,7 +716,7 @@ MA.library = (() => {
           h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
           h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
           [{ label: direct ? t('지도로 돌아가기', 'Back to map') : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
-      } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
+      } else if (done?.book) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
       close();
       if (done?.book && !direct) A.openBook(done.book, { fly: true });
     }
