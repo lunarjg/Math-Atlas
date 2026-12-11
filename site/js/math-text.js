@@ -4457,6 +4457,423 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Whole-expression migration: vector and multivariable calculus.
+  for(const [raw,tex] of [
+  [
+    "x−x²",
+    "x-x^2"
+  ],
+  [
+    "πx²",
+    "\\pi x^2"
+  ],
+  [
+    "1+1/3+1/9+⋯",
+    "1+\\frac13+\\frac19+\\cdots"
+  ],
+  [
+    "Σaₙ",
+    "\\sum a_n"
+  ],
+  [
+    "1/n−1/(n+1)",
+    "\\frac1n-\\frac1{n+1}"
+  ],
+  [
+    "1−1/(N+1)",
+    "1-\\frac1{N+1}"
+  ],
+  [
+    "1/(1−x)²",
+    "\\frac1{(1-x)^2}"
+  ],
+  [
+    "−1/(1−x)²",
+    "-\\frac1{(1-x)^2}"
+  ],
+  [
+    "1+x+x²/2",
+    "1+x+\\frac{x^2}2"
+  ],
+  [
+    "1+x+x²",
+    "1+x+x^2"
+  ],
+  [
+    "x+x²/2",
+    "x+\\frac{x^2}2"
+  ],
+  [
+    "f(a)+f′(a)x",
+    "f(a)+f'(a)x"
+  ],
+  [
+    "f′(a)+f(a)(x−a)",
+    "f'(a)+f(a)(x-a)"
+  ],
+  [
+    "(3/5,0,4/5)",
+    "(\\frac35,0,\\frac45)"
+  ],
+  [
+    "(3/25,0,4/25)",
+    "(\\frac3{25},0,\\frac4{25})"
+  ],
+  [
+    "60°",
+    "60^\\circ"
+  ],
+  [
+    "u·v",
+    "u\\cdot v"
+  ],
+  [
+    "(x−1)²+y²+(z+1)²=4",
+    "(x-1)^2+y^2+(z+1)^2=4"
+  ],
+  [
+    "(x+1)²+y²+(z−1)²=4",
+    "(x+1)^2+y^2+(z-1)^2=4"
+  ],
+  [
+    "(x−1)²+y²+(z+1)²=2",
+    "(x-1)^2+y^2+(z+1)^2=2"
+  ],
+  [
+    "(r,θ,z)=(2,π/2,3)",
+    "(r,\\theta,z)=(2,\\frac\\pi2,3)"
+  ],
+  [
+    "x=r cosθ",
+    "x=r\\cos\\theta"
+  ],
+  [
+    "y=r sinθ",
+    "y=r\\sin\\theta"
+  ],
+  [
+    "e₁,e₂,e₃",
+    "e_1,e_2,e_3"
+  ],
+  [
+    "e₂×e₁",
+    "e_2\\times e_1"
+  ],
+  [
+    "−e₃",
+    "-e_3"
+  ],
+  [
+    "1·2·4",
+    "1\\cdot2\\cdot4"
+  ],
+  [
+    "(1,√3)",
+    "(1,\\sqrt3)"
+  ],
+  [
+    "(√3,1)",
+    "(\\sqrt3,1)"
+  ],
+  [
+    "(2,√3)",
+    "(2,\\sqrt3)"
+  ],
+  [
+    "r²=2r cosθ",
+    "r^2=2r\\cos\\theta"
+  ],
+  [
+    "(x−1)²+y²=1",
+    "(x-1)^2+y^2=1"
+  ],
+  [
+    "0≤θ≤π/2",
+    "0\\le\\theta\\le\\frac\\pi2"
+  ],
+  [
+    "(1/2)∫ r²dθ",
+    "\\frac12\\int r^2\\,d\\theta"
+  ],
+  [
+    "(dy/dt)/(dx/dt)=3t²/(2t)",
+    "\\frac{dy/dt}{dx/dt}=\\frac{3t^2}{2t}"
+  ],
+  [
+    "x=cos t",
+    "x=\\cos t"
+  ],
+  [
+    "y=sin t",
+    "y=\\sin t"
+  ],
+  [
+    "(−sin t,cos t)",
+    "(-\\sin t,\\cos t)"
+  ],
+  [
+    "r(t)=(t,t²,0)",
+    "r(t)=(t,t^2,0)"
+  ],
+  [
+    "r′(t)=(1,2t,0)",
+    "r'(t)=(1,2t,0)"
+  ],
+  [
+    "r(t)=(3cos t,3sin t,4t)",
+    "r(t)=(3\\cos t,3\\sin t,4t)"
+  ],
+  [
+    "9sin²t+9cos²t+16=25",
+    "9\\sin^2t+9\\cos^2t+16=25"
+  ],
+  [
+    "R>0",
+    "R>0"
+  ],
+  [
+    "r(t)=(cos t,sin t)",
+    "r(t)=(\\cos t,\\sin t)"
+  ],
+  [
+    "−r(t)",
+    "-r(t)"
+  ],
+  [
+    "r′(t)",
+    "r'(t)"
+  ],
+  [
+    "f(x,y)=x²y+sin y",
+    "f(x,y)=x^2y+\\sin y"
+  ],
+  [
+    "x²+cos y",
+    "x^2+\\cos y"
+  ],
+  [
+    "2x+cos y",
+    "2x+\\cos y"
+  ],
+  [
+    "f=x²+y²",
+    "f=x^2+y^2"
+  ],
+  [
+    "∇f=(y,x)",
+    "\\nabla f=(y,x)"
+  ],
+  [
+    "z=x²+y²",
+    "z=x^2+y^2"
+  ],
+  [
+    "1+2(x−1)+0(y−0)",
+    "1+2(x-1)+0(y-0)"
+  ],
+  [
+    "z=x²+y",
+    "z=x^2+y"
+  ],
+  [
+    "x=t²",
+    "x=t^2"
+  ],
+  [
+    "y=t³",
+    "y=t^3"
+  ],
+  [
+    "dz/dt",
+    "\\frac{dz}{dt}"
+  ],
+  [
+    "t²+t³",
+    "t^2+t^3"
+  ],
+  [
+    "2t+3t²",
+    "2t+3t^2"
+  ],
+  [
+    "f=x²+2y²",
+    "f=x^2+2y^2"
+  ],
+  [
+    "f=x²−y²",
+    "f=x^2-y^2"
+  ],
+  [
+    "x²+y²=1",
+    "x^2+y^2=1"
+  ],
+  [
+    "x=y=1/√2",
+    "x=y=\\frac1{\\sqrt2}"
+  ],
+  [
+    "f=x²y",
+    "f=x^2y"
+  ],
+  [
+    "∂²f/(∂y∂x)",
+    "\\frac{\\partial^2f}{\\partial y\\partial x}"
+  ],
+  [
+    "F(x,y)=(x²,y²)",
+    "F(x,y)=(x^2,y^2)"
+  ],
+  [
+    "F∘G",
+    "F\\circ G"
+  ],
+  [
+    "DF(G(x))·DG(x)",
+    "DF(G(x))\\cdot DG(x)"
+  ],
+  [
+    "DG(x)·DF(x)",
+    "DG(x)\\cdot DF(x)"
+  ],
+  [
+    "DF(x)+DG(x)",
+    "DF(x)+DG(x)"
+  ],
+  [
+    "F:ℝ²→ℝ²",
+    "F:\\mathbb R^2\\to\\mathbb R^2"
+  ],
+  [
+    "[0,2]×[0,3]",
+    "[0,2]\\times[0,3]"
+  ],
+  [
+    "r dr dθ",
+    "r\\,dr\\,d\\theta"
+  ],
+  [
+    "dr dθ",
+    "dr\\,d\\theta"
+  ],
+  [
+    "r² dr dθ",
+    "r^2\\,dr\\,d\\theta"
+  ],
+  [
+    "dx dy",
+    "dx\\,dy"
+  ],
+  [
+    "6 du dv",
+    "6\\,du\\,dv"
+  ],
+  [
+    "5 du dv",
+    "5\\,du\\,dv"
+  ],
+  [
+    "du dv/6",
+    "\\frac{du\\,dv}{6}"
+  ],
+  [
+    "ρ²sinφ dρ dφ dθ",
+    "\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta"
+  ],
+  [
+    "ρ sinφ dρ dφ dθ",
+    "\\rho\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta"
+  ],
+  [
+    "ρ²cosφ dρ dφ dθ",
+    "\\rho^2\\cos\\phi\\,d\\rho\\,d\\phi\\,d\\theta"
+  ],
+  [
+    "ρ²sinφ",
+    "\\rho^2\\sin\\phi"
+  ],
+  [
+    "x²/4+y²/9≤1",
+    "\\frac{x^2}4+\\frac{y^2}9\\le1"
+  ],
+  [
+    "F=∇(x²+y)",
+    "F=\\nabla(x^2+y)"
+  ],
+  [
+    "F=(2,3)",
+    "F=(2,3)"
+  ],
+  [
+    "√3 dx dy",
+    "\\sqrt3\\,dx\\,dy"
+  ],
+  [
+    "2 dx dy",
+    "2\\,dx\\,dy"
+  ],
+  [
+    "rᵤ×rᵥ",
+    "r_u\\times r_v"
+  ],
+  [
+    "rᵤ·rᵥ",
+    "r_u\\cdot r_v"
+  ],
+  [
+    "rᵤ+rᵥ",
+    "r_u+r_v"
+  ],
+  [
+    "F·n",
+    "F\\cdot n"
+  ],
+  [
+    "4πr²",
+    "4\\pi r^2"
+  ],
+  [
+    "∂x/∂x=1",
+    "\\frac{\\partial x}{\\partial x}=1"
+  ],
+  [
+    "(x²,xy)",
+    "(x^2,xy)"
+  ],
+  [
+    "1−(−1)=2",
+    "1-(-1)=2"
+  ],
+  [
+    "[0,1]³",
+    "[0,1]^3"
+  ],
+  [
+    "F=(x²,0,0)",
+    "F=(x^2,0,0)"
+  ],
+  [
+    "∭2x dV=1",
+    "\\iiint 2x\\,dV=1"
+  ],
+  [
+    "F=(−y,x,0)",
+    "F=(-y,x,0)"
+  ],
+  [
+    "∇×F",
+    "\\nabla\\times F"
+  ],
+  [
+    "∂x/∂x−∂(−y)/∂y=2",
+    "\\frac{\\partial x}{\\partial x}-\\frac{\\partial(-y)}{\\partial y}=2"
+  ],
+  [
+    "F=(0,x,0)",
+    "F=(0,x,0)"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
