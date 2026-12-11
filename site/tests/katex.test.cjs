@@ -26,7 +26,7 @@ const migrations=[
  ['C₂×C₂','C_2\\times C_2'],['Lᴴ','L^{H}'],
  ['ℤ/12ℤ','\\mathbb Z/12\\mathbb Z'],['n/gcd(n,k)','\\frac{n}{\\gcd(n,k)}'],
  ['Ext¹_ℤ','\\operatorname{Ext}^1_{\\mathbb Z}'],['x^16','x^{16}'],['C_G','C_{G}'],
- ['F₂₅','F_{25}'],['xₙ²','x_{n}^{2}']
+ ['F₂₅','F_{25}'],['xₙ²','x_{n}^{2}'],['ℝP²','\\mathbb{R}P^{2}']
 ];
 for(const [raw,expected] of migrations){
  const spans=tex.migratedParts(raw,true);
@@ -35,6 +35,13 @@ for(const [raw,expected] of migrations){
  assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);
 }
 
+assert.equal(tex.writtenTex({written:{type:'rational'},answer:'-1/6'}),'-\\frac{1}{6}');
+assert.equal(tex.writtenTex({written:{type:'integer-set'},answer:'{0,2}'}),'\\{0,2\\}');
+assert.equal(tex.writtenTex({written:{type:'integer-vector'},answer:'(1,2,1)'}),'(1,2,1)');
+assert.equal(tex.writtenTex({written:{type:'rational'},answer:'1/0'}),null);
+assert.ok(tex.cyclicNotation({topic:'group.cyclic',prompt:'C₁₂',choices:[],why:''}));
+assert.ok(!tex.cyclicNotation({topic:'group.action',prompt:'C_G(x)',choices:[],why:''}));
+assert.ok(!tex.cyclicNotation({topic:'at.homology',prompt:'Cₙ',choices:[],why:''}));
 require('../js/challenge.js');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
@@ -44,10 +51,11 @@ for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g
 let count=0,converted=0,legacy=0;const failures=[];
 for(const q of MA.challenge.allQuestions()){
  let n=0;
- for(const [name,value] of [['prompt',q.prompt],['why',q.why],...q.choices.map((x,i)=>['choice '+i,x])]){
+ for(const [name,value] of [['prompt',q.prompt],['why',q.why],['answer',q.answer],...q.choices.map((x,i)=>['choice '+i,x])]){
   try{const spans=tex.migratedParts(value,true);assert.equal(spans.map(p=>p.raw??p.text).join(''),value);for(const p of spans.filter(p=>p.kind==='tex')){katex.renderToString(p.tex,tex.options(p.display));if(p.converted)converted++;else count++;n++;}}
   catch(e){failures.push(q.id+' '+name+': '+e.message);}
  }
+ const written=tex.writtenTex(q);if(written!==null){try{katex.renderToString(written,tex.options(false));}catch(e){failures.push(q.id+' written answer: '+e.message);}}
  if(!n)legacy++;
 }
 assert.deepEqual(failures,[]);
