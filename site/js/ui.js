@@ -385,7 +385,7 @@ MA.ui = (() => {
     const me = { nick: pr.nick || tr('탐험가', 'Explorer'), level: A.map.level.level, totalXP: A.map.level.total, me: true };
     const ranking = [me, ...fs].sort((a, b) => b.totalXP - a.totalXP || b.level - a.level);
     const preview = h('div', { id: 'friendPreview', 'aria-live': 'polite' });
-    const hash = location.hash.startsWith('#friend=') ? location.hash : '';
+    const hash = MA.friends.isFriendHash(location.hash) ? location.hash : '';
     if (hash) queueMicrotask(() => previewFriend(A, hash, preview, hash));
     // Signed-in players add friends by username; friend codes, which work without an account, fold away.
     const codes = (...nodes) => MA.accounts.signedIn() && !hash
@@ -404,7 +404,7 @@ MA.ui = (() => {
       hash ? null : [
         h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
         h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
-        h('textarea', { id: 'friendCode', rows: '3', placeholder: tr(MA.friends.PREFIX + ' 로 시작하는 친구 코드를 붙여넣으세요', 'Paste a friend code starting with ' + MA.friends.PREFIX), spellcheck: 'false' }),
+        h('textarea', { id: 'friendCode', rows: '3', placeholder: tr('MA1/MA2 친구 코드 또는 링크를 붙여넣으세요', 'Paste an MA1/MA2 friend code or link'), spellcheck: 'false' }),
         h('div', { class: 'row' }, h('button', { class: 'px-btn', type: 'button', id: 'friendCheck', onclick: () => A.previewFriend(document.getElementById('friendCode').value) }, tr('코드 확인', 'Check code'))),
         preview],
       h('h3', null, tr('코드로 추가한 친구 (', 'Friends added by code (') + fs.length + ')'),

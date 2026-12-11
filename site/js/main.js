@@ -372,8 +372,11 @@
     setProgress({ ...A.progress, profile: next });
   }
   async function openShare() {
-    const card = MA.friends.card(A.cat, A.map, A.progress), code = await MA.friends.encode(card);
-    openPanel(() => ui.panels.share(A, card, code), true);
+    const card = MA.friends.card(A.cat, A.map, A.progress);
+    try {
+      const code = await MA.friends.encode(card);
+      openPanel(() => ui.panels.share(A, card, code), true);
+    } catch { ui.toast(t('친구 카드를 공유할 수 없어요.', 'Unable to share this friend card.'), t('코드가 너무 길거나 인코딩할 수 없어요.', 'The code is too long or could not be encoded.')) }
   }
   const previewFriend = text => ui.previewFriend(A, text);
   function addFriend(card) {
@@ -504,9 +507,9 @@
     if (intro) intro.world(A.canvas);
     wire();
     function routeFriendLink(event) {
-      if (location.hash.startsWith('#friend=') || MA.accounts.inviteToken() || location.hash === '#account') {
+      if (MA.friends.isFriendHash(location.hash) || MA.accounts.inviteToken() || location.hash === '#account') {
         $('btnFriends').click();
-      } else if (event && new URL(event.oldURL).hash.startsWith('#friend=')) {
+      } else if (event && MA.friends.isFriendHash(new URL(event.oldURL).hash)) {
         closePanel();
       }
     }

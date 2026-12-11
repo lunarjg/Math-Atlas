@@ -278,7 +278,7 @@ async function lookAt(page, key, z) {
     const T1 = '2026-12-01T10:00:00.000Z', T2 = '2026-12-05T10:00:00.000Z', T0 = '2026-11-20T10:00:00.000Z';
     const a = mk('a1b2c3d4e5f60718', '수학하는 고양이', T1);
     const rt = await app(page, async c => { const code = await MA.friends.encode(c), r = await MA.friends.decode(code, MA.app.cat); return { code, card: r.card, want: MA.friends.sanitize(c, MA.app.cat) } }, a);
-    check(rt.code.startsWith('MA1.z.') && JSON.stringify(rt.card) === JSON.stringify(rt.want), 'friend code round trip (compressed)', rt.code.slice(0, 20));
+    check(/^MA2\.[zj]\./.test(rt.code) && JSON.stringify(rt.card) === JSON.stringify(rt.want), 'friend code round trip (compact)', rt.code.slice(0, 20));
     const bad = await app(page, async code => {
       const D = c => MA.friends.decode(c, MA.app.cat).then(r => !!r.error);
       const mid = Math.floor(code.length / 2), flip = code.slice(0, mid) + (code[mid] === 'A' ? 'B' : 'A') + code.slice(mid + 1);
@@ -314,7 +314,7 @@ async function lookAt(page, key, z) {
     await page.keyboard.press('f'); await wait(150);
     await page.click('#shareBtn'); await wait(400);
     const code = await page.inputValue('#shareCode');
-    check(code.startsWith('MA1.') && (await page.textContent('#panelBody')).includes('아래 내용만 공유됩니다'), 'share card shows what is shared and the code');
+    check(code.startsWith('MA2.') && (await page.textContent('#panelBody')).includes('아래 내용만 공유됩니다'), 'share card shows what is shared and the code');
     const mine = await app(page, async c => (await MA.friends.decode(c, MA.app.cat)).card, code);
     check(mine && Object.keys(mine).sort().join() === 'avatar,books,cleared,fieldXP,id,level,nick,quests,reading,title,totalXP,updatedAt,v', 'shared card holds only the listed fields');
     await shot(page, 'desktop-light-share.png');

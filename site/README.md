@@ -104,8 +104,7 @@ Scripts are classic `<script>` files sharing `window.MA`, because ES modules do 
   previews the sender’s card. **수락** saves it on the recipient's device. The recipient
   can send their card back to share their own progress. Devices with native sharing
   can send the link directly to a messaging app.
-- Code format: `MA1.z.<base64url(deflate-raw(JSON))>`, or `MA1.j.<base64url(JSON)>` where
-  `CompressionStream` is missing.
+- Code format: `MA2.z.<base64url(deflate-raw(compact JSON array) + CRC32)>` or `MA2.j` for plain compact JSON + CRC32. New hosted links use `#f=`. Old `MA1.z` / `MA1.j` and `#friend=` links remain readable. CRC32 detects accidental corruption, not fraud; cards are self-reported. The versioned wire array preserves string book/field/quest IDs, timestamps at millisecond precision and all fields of the existing sanitized card. Reading totals are reconstructed from the recipient's catalog as before.
 - **친구 추가**: paste a code, check the preview, add. Codes are capped at 16 KB (96 KB inflated),
   every field is type-checked and clamped, and unknown book, field and quest ids are dropped. Names
   are only ever inserted as text. A newer card with the same id replaces the old one; an older one is
