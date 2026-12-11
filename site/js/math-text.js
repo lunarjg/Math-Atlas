@@ -726,8 +726,8 @@ MA.mathText = (() => {
     "u_x=v_x,\\ u_y=v_y"
   ],
   [
-    "f(z)=",
-    "z|²|f(z)=|z|^2"
+    "f(z)=|z|²",
+    "f(z)=|z|^2"
   ],
   [
     "∮ eᶻ/z dz",
@@ -11834,6 +11834,34 @@ MA.mathText = (() => {
     const ops={'−':'-','×':'\\times ','·':'\\cdot ','≠':'\\ne ','≤':'\\le ','≥':'\\ge ','∈':'\\in ','∉':'\\notin ','⊆':'\\subseteq ','⊂':'\\subset ','→':'\\to ','↦':'\\mapsto ','≅':'\\cong ','≡':'\\equiv '};
     return [...raw].map(c=>Object.hasOwn(ops,c)?ops[c]:Object.hasOwn(bb,c)||Object.hasOwn(greek,c)?translateBase(c)+' ':c).join('').trim();
   }
+  // Review complete arithmetic runs, including decimals, before isolated atoms.
+  // A narrow grammar and explicit boundary checks avoid guessing prose syntax.
+  const compactOperand='(?:\\d+(?:\\.\\d+)?(?:[A-Za-z'+letters.replace('Σ','').replace('Π','')+'])?|[A-Za-z'+letters.replace('Σ','').replace('Π','')+'])';
+  const compactExpression='[+−-]?'+compactOperand+'(?:\\s*[+−×·/]\\s*'+compactOperand+')*';
+  const compactOperator='(?:=|≠|≤|≥|<|>|∈|∉|⊆|⊂|→|↦|≅|≡)';
+  const compactRun=new RegExp(compactExpression+'(?:\\s*'+compactOperator+'\\s*'+compactExpression+')*','gu');
+  const compactMathNeighbor=/[A-Za-z0-9_\u0370-\u03ff\u2070-\u209f\u2100-\u214f\\^{}'′″+−×·/∪∩⊕⊗⊥∥∣|=≠≤≥<>∈∉⊆⊂→↦≅≡∂∫√∞()[\]]/u;
+  function reviewedEmbedded(source,from,to){
+    const text=source.slice(from,to),out=[];let last=0;
+    for(const m of text.matchAll(compactRun)){
+      const raw=m[0],start=m.index,end=start+raw.length;
+      const left=source.slice(0,from+start),right=source.slice(from+end);
+      if(compactMathNeighbor.test(left.at(-1)||'')||compactMathNeighbor.test(right[0]||''))continue;
+      if(Object.hasOwn(sub,left.at(-1))||Object.hasOwn(sup,left.at(-1))||Object.hasOwn(sub,right[0])||Object.hasOwn(sup,right[0]))continue;
+      if(/\d\.$/u.test(left)||/^\.\d/u.test(right))continue;
+      if(/(?:\b(?:dim|det|rank|ker|im|tr|deg|mod|lim|log|sin|cos|sup|inf|ord|char|gcd|exp|Re|Im)\s+|[=+−×·/∪∩⊕⊗→↦]\s*)$/u.test(left))continue;
+      if(/^\s*(?:mod\b|[=+−×·/∪∩⊕⊗→↦])/u.test(right))continue;
+      const greekAtom=raw.length===1&&Object.hasOwn(greek,raw)&&raw!=='Σ'&&raw!=='Π';
+      if(!greekAtom&&!/[−×·≠≤≥∈∉⊆⊂→↦≅≡=<>]/u.test(raw))continue;
+      const tex=algebraFieldTex(raw)??(greekAtom?translateBase(raw):/^−\d+(?:\.\d+)?$/u.test(raw)?numericFieldTex(raw):null);
+      if(tex===null)continue;
+      if(start>last)out.push(...atomicParts(text.slice(last,start)));
+      out.push({kind:'tex',raw,tex,display:false,converted:true});
+      last=end;
+    }
+    if(last<text.length)out.push(...atomicParts(text.slice(last)));
+    return out;
+  }
   // Embedded relations: accept only complete, narrowly bounded expressions.
   // Reject partial matches adjacent to another mathematical token or operator.
   const embeddedRelation=new RegExp('[A-Za-z0-9'+letters+'](?:[A-Za-z0-9'+letters+'()]|[+−×·/]|\\s*[=≠≤≥<>∈∉⊆⊂→↦≅≡]\\s*)*','gu');
@@ -11844,18 +11872,18 @@ MA.mathText = (() => {
       const raw=m[0],start=m.index,end=start+raw.length;
       if(!/[=≠≤≥<>∈∉⊆⊂→↦≅≡]/u.test(raw))continue;
       const left=source.slice(0,from+start),right=source.slice(from+end);
-      if(mathBoundary.test(left.at(-1)||'')||mathBoundary.test(right[0]||''))continue;
+      if(mathBoundary.test(left.at(-1)||'')||mathBoundary.test(right[0]||'')||/\d\.$/u.test(left)||/^\.\d/u.test(right))continue;
       if(Object.hasOwn(sub,right[0])||Object.hasOwn(sup,right[0])||Object.hasOwn(sub,left.at(-1))||Object.hasOwn(sup,left.at(-1)))continue;
       // Operators such as det A, dim V, and congruences need whole-expression review.
       if(/(?:\b(?:dim|det|rank|ker|im|tr|deg|mod|lim|log|sin|cos|sup|inf|ord|char|gcd)\s+|[=+−×·/∪∩⊕⊗→↦]\s*)$/u.test(left))continue;
       if(/^\s*(?:mod\b|[=+−×·/∪∩⊕⊗→↦])/u.test(right))continue;
       const tex=algebraFieldTex(raw);
       if(tex===null)continue;
-      if(start>last)out.push(...atomicParts(text.slice(last,start)));
+      if(start>last)out.push(...reviewedEmbedded(source,from+last,from+start));
       out.push({kind:'tex',raw,tex,display:false,converted:true});
       last=end;
     }
-    if(last<text.length)out.push(...atomicParts(text.slice(last)));
+    if(last<text.length)out.push(...reviewedEmbedded(source,from+last,to));
     return out;
   }
   function migratedParts(text, strict=false) {
