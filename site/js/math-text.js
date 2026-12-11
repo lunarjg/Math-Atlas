@@ -5753,6 +5753,267 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed probability and analysis expressions (integrals, gradients and series).
+  for(const [raw,tex] of [
+  [
+    "M′(0)",
+    "M'(0)"
+  ],
+  [
+    "√y",
+    "\\sqrt y"
+  ],
+  [
+    "−√y",
+    "-\\sqrt y"
+  ],
+  [
+    "√100",
+    "\\sqrt{100}"
+  ],
+  [
+    "G′(1−)",
+    "G'(1^-)"
+  ],
+  [
+    "T(F)=∫x dF(x)",
+    "T(F)=\\int x\\,dF(x)"
+  ],
+  [
+    "aᵀΣa",
+    "a^T\\Sigma a"
+  ],
+  [
+    "∫K=1",
+    "\\int K=1"
+  ],
+  [
+    "f̂(x)=ΣK((x−Xᵢ)/h)/(nh)",
+    "\\hat f(x)=\\frac{\\sum K((x-X_i)/h)}{nh}"
+  ],
+  [
+    "∫φⱼ(x)f(x)dx",
+    "\\int\\phi_j(x)f(x)\\,dx"
+  ],
+  [
+    "√n(Tₙ−θ)",
+    "\\sqrt n(T_n-\\theta)"
+  ],
+  [
+    "g′(θ)=3",
+    "g'(\\theta)=3"
+  ],
+  [
+    "√n(g(Tₙ)−g(θ))",
+    "\\sqrt n(g(T_n)-g(\\theta))"
+  ],
+  [
+    "√(4+9+36)=7",
+    "\\sqrt{4+9+36}=7"
+  ],
+  [
+    "Σ|aₙ|",
+    "\\sum|a_n|"
+  ],
+  [
+    "Σbₙ",
+    "\\sum b_n"
+  ],
+  [
+    "Σaₙ=Σbₙ",
+    "\\sum a_n=\\sum b_n"
+  ],
+  [
+    "Σa_(2ᵏ)",
+    "\\sum a_{2^k}"
+  ],
+  [
+    "Σa_n",
+    "\\sum a_n"
+  ],
+  [
+    "|√x−√y|≤√|x−y|",
+    "|\\sqrt x-\\sqrt y|\\le\\sqrt{|x-y|}"
+  ],
+  [
+    "|√x−0|/x=1/√x",
+    "\\frac{|\\sqrt x-0|}{x}=\\frac1{\\sqrt x}"
+  ],
+  [
+    "f′(a)=f′(b)",
+    "f'(a)=f'(b)"
+  ],
+  [
+    "f′=0",
+    "f'=0"
+  ],
+  [
+    "f″(c)>0",
+    "f''(c)>0"
+  ],
+  [
+    "f′(0)=0",
+    "f'(0)=0"
+  ],
+  [
+    "|f′|≤4",
+    "|f'|\\le4"
+  ],
+  [
+    "f″≥0",
+    "f''\\ge0"
+  ],
+  [
+    "f′",
+    "f'"
+  ],
+  [
+    "ΣMₙ<∞",
+    "\\sum M_n<\\infty"
+  ],
+  [
+    "Σfₙ",
+    "\\sum f_n"
+  ],
+  [
+    "fₙ′(0)=1",
+    "f_n'(0)=1"
+  ],
+  [
+    "μ(A)=Σμ(Aₙ)",
+    "\\mu(A)=\\sum\\mu(A_n)"
+  ],
+  [
+    "μ(∩Aₙ)=Σμ(Aₙ)",
+    "\\mu(\\cap A_n)=\\sum\\mu(A_n)"
+  ],
+  [
+    "∫liminf fₙ≥liminf∫fₙ",
+    "\\int\\liminf f_n\\ge\\liminf\\int f_n"
+  ],
+  [
+    "∫f⁺=∫f⁻=∞",
+    "\\int f^+=\\int f^-=\\infty"
+  ],
+  [
+    "√9",
+    "\\sqrt9"
+  ],
+  [
+    "f(x)=√(12x)",
+    "f(x)=\\sqrt{12x}"
+  ],
+  [
+    "Δ(uv)=2∇u·∇v",
+    "\\Delta(uv)=2\\nabla u\\cdot\\nabla v"
+  ],
+  [
+    "∇u·∇v=0",
+    "\\nabla u\\cdot\\nabla v=0"
+  ],
+  [
+    "∫u² dx",
+    "\\int u^2\\,dx"
+  ],
+  [
+    "−2∫u_x² dx",
+    "-2\\int u_x^2\\,dx"
+  ],
+  [
+    "2∫u_x² dx",
+    "2\\int u_x^2\\,dx"
+  ],
+  [
+    "E=∫(u_t²+c²u_x²)/2",
+    "E=\\int\\frac{u_t^2+c^2u_x^2}{2}"
+  ],
+  [
+    "∇u=0",
+    "\\nabla u=0"
+  ],
+  [
+    "∫uv=∫∇f·∇v",
+    "\\int uv=\\int\\nabla f\\cdot\\nabla v"
+  ],
+  [
+    "∫∇u·∇v=−∫fv",
+    "\\int\\nabla u\\cdot\\nabla v=-\\int fv"
+  ],
+  [
+    "∫|∇u|²+∫fu",
+    "\\int|\\nabla u|^2+\\int fu"
+  ],
+  [
+    "∫u",
+    "\\int u"
+  ],
+  [
+    "∂νu=0",
+    "\\partial_\\nu u=0"
+  ],
+  [
+    "∫Ω f=1",
+    "\\int_\\Omega f=1"
+  ],
+  [
+    "cₙ=∫f(x)eⁱⁿˣdx",
+    "c_n=\\int f(x)e^{inx}\\,dx"
+  ],
+  [
+    "∫f",
+    "\\int f"
+  ],
+  [
+    "∫f'",
+    "\\int f'"
+  ],
+  [
+    "∫f(y)g(y)dy",
+    "\\int f(y)g(y)\\,dy"
+  ],
+  [
+    "Σn²|xₙ|²<∞",
+    "\\sum n^2|x_n|^2<\\infty"
+  ],
+  [
+    "∮Γ A dz",
+    "\\oint_\\Gamma A\\,dz"
+  ],
+  [
+    "(1/2πi)∮Γ zA dz",
+    "\\frac1{2\\pi i}\\oint_\\Gamma zA\\,dz"
+  ],
+  [
+    "y'=√|y|",
+    "y'=\\sqrt{|y|}"
+  ],
+  [
+    "∫y(s)ds",
+    "\\int y(s)\\,ds"
+  ],
+  [
+    "det Φ(t)=det Φ(0) exp(∫tr A)",
+    "\\det\\Phi(t)=\\det\\Phi(0)\\exp(\\int\\operatorname{tr} A)"
+  ],
+  [
+    "∇V·f=2x(−x)",
+    "\\nabla V\\cdot f=2x(-x)"
+  ],
+  [
+    "Γ(1/2)=√π",
+    "\\Gamma(1/2)=\\sqrt\\pi"
+  ],
+  [
+    "∫f dμ",
+    "\\int f\\,d\\mu"
+  ],
+  [
+    "J=∂K",
+    "J=\\partial K"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
