@@ -36,6 +36,22 @@ const young = MA.world.generate(fixture('mid-c20', 3));
 const old = MA.world.generate(fixture('ancient', 3));
 const large = MA.world.generate(fixture('mid-c20', 30));
 const baseline = land(young);
+const relief = MA.world.workloadRelief;
+assert(relief(0) < relief(500));
+assert(relief(500) < relief(5000));
+assert(relief(5000) < relief(25000));
+assert(relief(1000000) <= 0.20 + 1e-12);
+assert.equal(young.provinces[0].workloadXP, 450);
+assert.equal(large.provinces[0].workloadXP, 1125);
+assert.equal(MA.world.peakHeight(0.72), 6);
+assert.equal(MA.world.peakHeight(0.80), 10);
+assert.equal(MA.world.peakHeight(0.90), 14);
+for (const model of [young, old, large]) {
+  for (const m of model.decor.mountains) {
+    assert([6, 10, 14].includes(m.height));
+    assert.equal(m.big, m.height >= 10);
+  }
+}
 assert(land(old).area > baseline.area, 'An older continent has more land with the same books and roads');
 assert(land(large).area > baseline.area, 'Adding chapters expands the actual land in the same field');
 assert(baseline.fill < 0.8, 'The synthetic single-field continent leaves substantial sea in its bounding box');
@@ -64,12 +80,17 @@ for (const road of large.roads) {
 }
 const repeat = MA.world.generate(fixture('mid-c20', 3));
 assert.deepEqual(repeat.prov, young.prov, 'Regenerating the map preserves coastlines and field ownership');
+assert.deepEqual(repeat.decor.mountains, young.decor.mountains, 'Mountain heights are deterministic');
 console.log('PASS continent outlines, era and workload, book importance, map hits, roads and repeatability');
 
 // The catalog can gain settlements. Every primary combinatorics book, including the original
 // eight, belongs on the independent island while introductory discrete math stays on Tutorial.
 const catalog = MA.game.prepare(require('../../catalog.json'));
 const world = MA.world.generate(catalog);
+for (const p of world.provinces) {
+  assert.equal(p.workloadXP, catalog.books.filter(b => b.primary === p.key).reduce((sum, b) => sum + b.totalXP, 0));
+}
+assert(world.decor.mountains.some(m => m.height === 14), 'Full catalog has high peaks');
 const island = world.conts.find(c => c.key === 'combinatorics');
 assert(island);
 assert.deepEqual(island.provinces.map(p => p.key), ['combinatorics']);
