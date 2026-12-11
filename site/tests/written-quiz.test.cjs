@@ -100,10 +100,10 @@ const skipTitle=require('./skip-title.cjs');
     });
     const gal=dialog.locator('fieldset.quiz-question');
     assert.equal(await gal.count(),3);
-    assert.equal(await gal.nth(0).locator('legend sub').first().textContent(),'81');
-    assert.equal(await gal.nth(0).locator('legend sub').nth(1).textContent(),'3');
-    assert.ok(await gal.nth(1).locator('label sub').count()>0);
-    assert.equal(await gal.nth(2).locator('legend sup').textContent(),'H');
+    assert.equal(await gal.nth(0).locator('legend .katex-mathml msub').first().locator('mn').textContent(),'81');
+    assert.equal(await gal.nth(0).locator('legend .katex-mathml msub').nth(1).locator('mn').textContent(),'3');
+    assert.ok(await gal.nth(1).locator('label .katex-mathml msub').count()>0);
+    assert.ok(await gal.nth(2).locator('legend .katex-mathml msup').count()>0);
     const originals=await page.evaluate(()=>MA.challenge.bank('df',14).map(q=>[q.prompt,q.answer]));
     for(const group of await gal.all()){
       const raw=await group.locator('legend').getAttribute('data-raw-prompt');
@@ -114,8 +114,8 @@ const skipTitle=require('./skip-title.cjs');
     }
     await grade.click();
     await dialog.getByRole('heading',{name:'채점 결과 · 통과'}).waitFor();
-    assert.ok(await dialog.locator('.quiz-result sub').count()>0);
-    assert.ok(await dialog.locator('.quiz-result sup').count()>0);
+    assert.ok(await dialog.locator('.quiz-result .katex-mathml msub').count()>0);
+    assert.ok(await dialog.locator('.quiz-result .katex-mathml msup').count()>0);
     await dialog.getByRole('button',{name:'확인'}).click();
     await page.waitForFunction(()=>window.quizResult===true);
     assert.deepEqual(errors,[]);
