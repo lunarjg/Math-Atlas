@@ -1,0 +1,6131 @@
+{
+  "baseline": "5593c2cc918bf642425bf76f0d22d5bae4b67934",
+  "revision": "20158a4b9541d378e86ff26e3552db4d059b33bc",
+  "scope": [
+    "standard-definitions",
+    "exp-core-concepts",
+    "exp-core-concepts-2",
+    "exp-core-concepts-3",
+    "exp-chapter-depth",
+    "exp-chapter-depth-2",
+    "exp-chapter-depth-3",
+    "exp-chapter-depth-4"
+  ],
+  "method": "Automated scan of every registered field against prior and current converter; exact grading contract, not mathematical correctness. Residual marker heuristic is incomplete.",
+  "stats": {
+    "registered": 1174,
+    "originalCandidates": 266,
+    "currentCandidates": 206,
+    "resolvedOriginal": 60,
+    "fields": 6519,
+    "gradeChecks": 3172,
+    "parityErrors": 0,
+    "gradeErrors": 0,
+    "convertedSpans": 1461,
+    "affected": 528
+  },
+  "audit": [
+    {
+      "id": "def.filter.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "집합 X 위 proper filter F에서 A∈F, A⊆B⊆X이면?"
+          ],
+          "current": [
+            "집합 X 위 proper filter F에서 A∈F, A⊆B⊆X이면?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "B∈F"
+          ],
+          "current": [
+            "B∈F"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "B∈F"
+          ],
+          "current": [
+            "B∈F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.choice.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "m≤x이면 x=m"
+          ],
+          "current": [
+            "m≤x이면 x=m"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "m≤x이면 x=m"
+          ],
+          "current": [
+            "m≤x이면 x=m"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.choice.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 x에 대해 x≤g"
+          ],
+          "current": [
+            "모든 x에 대해 x≤g"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 x에 대해 x≤g"
+          ],
+          "current": [
+            "모든 x에 대해 x≤g"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "모든 x에 대해 g≤x"
+          ],
+          "current": [
+            "모든 x에 대해 g≤x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.module.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 surjection M→N과 P→N에 대해 P→M lift가 존재"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 surjection M→N과 P→N에 대해 P→M lift가 존재"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 injection M→N에 대해 P→M이 유일"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "def.module.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 injection A→B와 A→I에 대해 B→I extension이 존재"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 injection A→B와 A→I에 대해 B→I extension이 존재"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 B→I가 단사"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "def.module.q04",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "M=N⊕N'인 부분모듈 N'이 존재하는 N"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "M=N⊕N'인 부분모듈 N'이 존재하는 N"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "def.flat.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "F⊗_R−가 exact functor"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "F⊗_R−가 exact functor"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "def.flat.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "module M의 projective dimension이 ≤n이라는 뜻은?"
+          ],
+          "current": [
+            "module M의 projective dimension이 ≤n이라는 뜻은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.lie-alg.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Lie algebra homomorphism g→gl(V)"
+          ],
+          "current": [
+            "Lie algebra homomorphism g→gl(V)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Lie algebra homomorphism g→gl(V)"
+          ],
+          "current": [
+            "Lie algebra homomorphism g→gl(V)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "arbitrary set map g→V"
+          ],
+          "current": [
+            "arbitrary set map g→V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.hardy.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sup_{y>0}∫_R |f(x+iy)|^p dx<∞"
+          ],
+          "current": [
+            "sup_{y>0}∫_R |f(x+iy)|^p dx<∞"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sup_{y>0}∫_R |f(x+iy)|^p dx<∞"
+          ],
+          "current": [
+            "sup_{y>0}∫_R |f(x+iy)|^p dx<∞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.hardy.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sup_{0<r<1}(1/2π)∫|f(re^{iθ})|²dθ<∞"
+          ],
+          "current": [
+            "sup_{0<r<1}(1/2π)∫|f(re^{iθ})|²dθ<∞"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sup_{0<r<1}(1/2π)∫|f(re^{iθ})|²dθ<∞"
+          ],
+          "current": [
+            "sup_{0<r<1}(1/2π)∫|f(re^{iθ})|²dθ<∞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.hardy.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sup_Q (1/|Q|)∫_Q |f−"
+          ],
+          "current": [
+            "sup_Q (1/|Q|)∫_Q |f−"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sup_Q (1/|Q|)∫_Q |f−"
+          ],
+          "current": [
+            "sup_Q (1/|Q|)∫_Q |f−"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "sup_Q ∫_Q |f|²"
+          ],
+          "current": [
+            "sup_Q ∫_Q |f|²"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "∫_R |f|"
+          ],
+          "current": [
+            "∫_R |f|"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.hardy.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "=|Q|⁻¹∫_Q f이다."
+          ],
+          "current": [
+            "=|Q|⁻¹∫_Q f이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.hardy.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "한 cube에 지지, ∫a=0, ‖a‖∞≤1/|Q|"
+          ],
+          "current": [
+            "한 cube에 지지, ∫a=0, ‖a‖∞≤1/|Q|"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "한 cube에 지지, ∫a=0, ‖a‖∞≤1/|Q|"
+          ],
+          "current": [
+            "한 cube에 지지, ∫a=0, ‖a‖∞≤1/|Q|"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "항상 양의 함수, ∫a=1"
+          ],
+          "current": [
+            "항상 양의 함수, ∫a=1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.weight.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "∫w=1만"
+          ],
+          "current": [
+            "∫w=1만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.weight.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Mw≤Cw a.e.인 C 존재"
+          ],
+          "current": [
+            "Mw≤Cw a.e.인 C 존재"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Mw≤Cw a.e.인 C 존재"
+          ],
+          "current": [
+            "Mw≤Cw a.e.인 C 존재"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "w≤0"
+          ],
+          "current": [
+            "w≤0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.weight.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(w)의 norm (p≥1)은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "(∫|f|^p w)^(1/p)"
+          ],
+          "current": [
+            "(∫|f|^p w)^(1/p)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(∫|f|^p w)^(1/p)"
+          ],
+          "current": [
+            "(∫|f|^p w)^(1/p)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫|f|"
+          ],
+          "current": [
+            "∫|f|"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.weight.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "μ(B(x,2r))≤Cμ(B(x,r))인 균일 C 존재"
+          ],
+          "current": [
+            "μ(B(x,2r))≤Cμ(B(x,r))인 균일 C 존재"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "μ(B(x,2r))≤Cμ(B(x,r))인 균일 C 존재"
+          ],
+          "current": [
+            "μ(B(x,2r))≤Cμ(B(x,r))인 균일 C 존재"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.weight.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 compact subset에서 ∫|w|가 유한"
+          ],
+          "current": [
+            "모든 compact subset에서 ∫|w|가 유한"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 compact subset에서 ∫|w|가 유한"
+          ],
+          "current": [
+            "모든 compact subset에서 ∫|w|가 유한"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "전체공간에서 반드시 ∫w=1"
+          ],
+          "current": [
+            "전체공간에서 반드시 ∫w=1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.conservation.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∂_tη(u)+∂_x q(u)≤0"
+          ],
+          "current": [
+            "∂_tη(u)+∂_x q(u)≤0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∂_tη(u)+∂_x q(u)≤0"
+          ],
+          "current": [
+            "∂_tη(u)+∂_x q(u)≤0"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "항상 ≥1"
+          ],
+          "current": [
+            "항상 ≥1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "def.lagrangian.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 w∈W에 대해 ω(v,w)=0인 v들의 집합"
+          ],
+          "current": [
+            "모든 w∈W에 대해 ω(v,w)=0인 v들의 집합"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 w∈W에 대해 ω(v,w)=0인 v들의 집합"
+          ],
+          "current": [
+            "모든 w∈W에 대해 ω(v,w)=0인 v들의 집합"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.riemann-metric.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Riemannian manifolds 사이 diffeomorphism F:M→N이 isometry인 조건은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.riemann-metric.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "√det g=6이다."
+          ],
+          "current": [
+            "√det g=6이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.geodesic.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "constant speed 3인 geodesic을 t∈[0,2]에서 따라갈 때 length는?"
+          ],
+          "current": [
+            "constant speed 3인 geodesic을 t∈[0,2]에서 따라갈 때 length는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.smooth.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "smooth map F:M→N이 immersion이라는 조건은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.smooth.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "submersion F:M→N의 defining condition은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.smooth.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.smooth.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→R, F(x,y,z)="
+          ],
+          "current": [
+            "→R, F(x,y,z)="
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.smooth.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "injective immersion R→"
+          ],
+          "current": [
+            "injective immersion R→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.transverse.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "F:M→N이 submanifold S⊂N에 transverse하다는 조건은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "F(p)∈S일 때 dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "F(p)∈S일 때 dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.transverse.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "smooth map F:M→N의 regular value y란?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 p∈"
+          ],
+          "current": [
+            "모든 p∈"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 p∈"
+          ],
+          "current": [
+            "모든 p∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.transverse.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.transverse.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.forms.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.forms.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "unit disk의 standard orientation에서 ∫_∂D (x dy−y dx)는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.derham.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "compact oriented boundaryless n-manifold에서 ∫α≠0인 n-form α는 exact인가?"
+          ],
+          "current": [
+            "compact oriented boundaryless n-manifold에서 ∫α≠0인 n-form α는 exact인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.spectral-sequence.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "가 E₃^{2,5}에서 가는 bidegree는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.spectral-sequence.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "first-quadrant cohomological spectral sequence에서 E₂^{p,q}가 q=0 row에만 있으면?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "r≥2에서 출발·도착 row를 동시에 0으로 둘 수 없다."
+          ],
+          "current": [
+            "r≥2에서 출발·도착 row를 동시에 0으로 둘 수 없다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.fibration.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "fiber over b of p:E→B의 정의는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.fibration.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "product fibration F×B→B에서 fiber over b는?"
+          ],
+          "current": [
+            "product fibration F×B→B에서 fiber over b는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.fibration.q06",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.fibration.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "fibration F→E→B에서 연결된 base와 path-connected fiber를 가정한다. ",
+            "(E)→"
+          ],
+          "current": [
+            "fibration F→",
+            "(E)→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.homotopy.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")→(Y,"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.homotopy.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→X의 based homotopy classes"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→X의 based homotopy classes"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 continuous functions X→R"
+          ],
+          "current": [
+            "모든 continuous functions X→R"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.homotopy.q04",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥2의 homotopy group "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.homotopy.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            ")≅Z를 준다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.kzero.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "[P⊕Q]=[P]+[Q]"
+          ],
+          "current": [
+            "[P⊕Q]=[P]+[Q]"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "[P⊕Q]=[P]+[Q]"
+          ],
+          "current": [
+            "[P⊕Q]=[P]+[Q]"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "[P⊕Q]=[P][Q] 항상"
+          ],
+          "current": [
+            "[P⊕Q]=[P][Q] 항상"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "[P⊕Q]=0 항상"
+          ],
+          "current": [
+            "[P⊕Q]=0 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kzero.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(X)→"
+          ],
+          "current": [
+            "(X)→"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(X)→"
+          ],
+          "current": [
+            "(X)→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kzero.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(k)≅Z에서 ["
+          ],
+          "current": [
+            "(k)≅Z에서 ["
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kzero.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "P⊕",
+            "≅"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.vector-bundle.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(U)≅U×"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(U)≅U×"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.vector-bundle.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "rank 4 bundle의 determinant line bundle Λ⁴E의 rank는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.abelian-cat.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "biproduct A⊕B는 어떤 universal constructions를 결합하는가?"
+          ],
+          "current": [
+            "biproduct A⊕B는 어떤 universal constructions를 결합하는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.abelian-cat.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Ab에서 Z→Z, n↦3n의 cokernel은?"
+          ],
+          "current": [
+            "Ab에서 Z→Z, n↦3n의 cokernel은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.abelian-cat.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Ab에서 Z→Z/4 자연사상의 kernel은?"
+          ],
+          "current": [
+            "Ab에서 Z→Z/4 자연사상의 kernel은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.abelian-cat.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "short exact sequence 0→A→B→C→0에서 A의 image와 B→C의 kernel은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.kan.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "F→(Lan_K F)∘K"
+          ],
+          "current": [
+            "F→(Lan_K F)∘K"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "F→(Lan_K F)∘K"
+          ],
+          "current": [
+            "F→(Lan_K F)∘K"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(Lan_K F)→F∘K"
+          ],
+          "current": [
+            "(Lan_K F)→F∘K"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "K→F 항상"
+          ],
+          "current": [
+            "K→F 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kan.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(Ran_K F)∘K→F"
+          ],
+          "current": [
+            "(Ran_K F)∘K→F"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(Ran_K F)∘K→F"
+          ],
+          "current": [
+            "(Ran_K F)∘K→F"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "F→(Ran_K F)∘K"
+          ],
+          "current": [
+            "F→(Ran_K F)∘K"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "K→Ran_K F 항상"
+          ],
+          "current": [
+            "K→Ran_K F 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kan.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "K(a)→b인 comma category이다."
+          ],
+          "current": [
+            "K(a)→b인 comma category이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kan.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "K가 fully faithful이고 pointwise Lan_K F가 존재하면 unit F→(Lan_K F)K는?"
+          ],
+          "current": [
+            "K가 fully faithful이고 pointwise Lan_K F가 존재하면 unit F→(Lan_K F)K는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.poset-adj.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "x≤y이면 f(x)≤f(y)"
+          ],
+          "current": [
+            "이면 f(x)≤f(y)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x≤y이면 f(x)≤f(y)"
+          ],
+          "current": [
+            "이면 f(x)≤f(y)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "x≤y이면 f(x)>f(y)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.poset-adj.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Galois connection f:P→Q, g:Q→P에서 f left adjoint의 조건은?"
+          ],
+          "current": [
+            "Galois connection f:P→Q, g:Q→P에서 f left adjoint의 조건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "f(p)≤q iff p≤g(q)"
+          ],
+          "current": [
+            "f(p)≤q iff p≤g(q)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f(p)≤q iff p≤g(q)"
+          ],
+          "current": [
+            "f(p)≤q iff p≤g(q)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.poset-adj.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "x≤c(x), "
+          ],
+          "current": [
+            "x≤c(x), "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.poset-adj.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "2n≤m iff n≤floor(m/2)."
+          ],
+          "current": [
+            "2n≤m iff n≤floor(m/2)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.poset-adj.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            ")≤q와 각 f(",
+            ")≤q가 동치이다."
+          ],
+          "current": [
+            ")≤q와 각 f(",
+            ")≤q가 동치이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.martingale.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "s≤t이면 "
+          ],
+          "current": [
+            "s≤t이면 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.martingale.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "]≥"
+          ],
+          "current": [
+            "]≥"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "]≥"
+          ],
+          "current": [
+            "]≥"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "≤"
+          ],
+          "current": [
+            "≤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.brownian.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "s≤t에서 stationary Gaussian increments이다."
+          ],
+          "current": [
+            "s≤t에서 stationary Gaussian increments이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Itô integral ∫H dB의 "
+          ],
+          "current": [
+            "Itô integral ∫H dB의 "
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "predictable이고 E∫H²dt<∞"
+          ],
+          "current": [
+            "predictable이고 E∫H²dt<∞"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "predictable이고 E∫H²dt<∞"
+          ],
+          "current": [
+            "predictable이고 E∫H²dt<∞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "mesh→0인 partitions에서 increment squares 합의 확률극한"
+          ],
+          "current": [
+            "mesh→0인 partitions에서 increment squares 합의 확률극한"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "mesh→0인 partitions에서 increment squares 합의 확률극한"
+          ],
+          "current": [
+            "mesh→0인 partitions에서 increment squares 합의 확률극한"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "E[(∫H dB)²]=E∫H²dt"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "E[(∫H dB)²]=E∫H²dt"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "E∫H dB=E∫H dt"
+          ],
+          "current": [
+            "E∫H dB=E∫H dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀² 3 dB_t의 variance는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀ᵗ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.ito.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "square-integrable predictable H에 대한 ∫₀ᵀH dB의 expectation은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.markov.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "entries≥0이고 각 row sum=1"
+          ],
+          "current": [
+            "entries≥0이고 각 row sum=1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "entries≥0이고 각 row sum=1"
+          ],
+          "current": [
+            "entries≥0이고 각 row sum=1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.rep-char.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "group homomorphism G→GL(V)"
+          ],
+          "current": [
+            "group homomorphism G→GL(V)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "group homomorphism G→GL(V)"
+          ],
+          "current": [
+            "group homomorphism G→GL(V)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "arbitrary map G→V"
+          ],
+          "current": [
+            "arbitrary map G→V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.rep-char.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "intertwiner T:V→W의 조건은?"
+          ],
+          "current": [
+            "intertwiner T:V→W의 조건은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.rep-char.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "V,W의 characters χ,ψ에 대해 V⊕W의 character는?"
+          ],
+          "current": [
+            "V,W의 characters χ,ψ에 대해 V⊕W의 character는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.compact-lie.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "compact group G에서 P=∫ρ(g)dg의 image는?"
+          ],
+          "current": [
+            "compact group G에서 P=∫ρ(g)dg의 image는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.induced.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "kG⊗_{kH}V"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "kG⊗_{kH}V"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "kH⊗_{kG}V"
+          ],
+          "current": [
+            "kH⊗_{kG}V"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.induced.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(Ind_H^G V,W)≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(Ind_H^G V,W)≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(V,W)≅"
+          ],
+          "current": [
+            "(V,W)≅"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.induced.q06",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "kG⊗_k k≅kG이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f(x)=O(g(x)) as x→∞의 정의는?"
+          ],
+          "current": [
+            "f(x)=O(g(x)) as x→∞의 정의는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "충분히 큰 x에서 |f(x)|≤C|g(x)|인 C 존재"
+          ],
+          "current": [
+            "충분히 큰 x에서 |f(x)|≤C|g(x)|인 C 존재"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "충분히 큰 x에서 |f(x)|≤C|g(x)|인 C 존재"
+          ],
+          "current": [
+            "충분히 큰 x에서 |f(x)|≤C|g(x)|인 C 존재"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "f/g→0만"
+          ],
+          "current": [
+            "f/g→0만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f(x)=o(g(x)) as x→∞의 의미는?"
+          ],
+          "current": [
+            "f(x)=o(g(x)) as x→∞의 의미는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "f/g→0 (g eventually nonzero)"
+          ],
+          "current": [
+            "f/g→0 (g eventually nonzero)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f/g→0 (g eventually nonzero)"
+          ],
+          "current": [
+            "f/g→0 (g eventually nonzero)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "f/g→1"
+          ],
+          "current": [
+            "f/g→1"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "f/g→∞"
+          ],
+          "current": [
+            "f/g→∞"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "f/g→1"
+          ],
+          "current": [
+            "f/g→1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f/g→1"
+          ],
+          "current": [
+            "f/g→1"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "f−g→0만"
+          ],
+          "current": [
+            "f−g→0만"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "f/g→0"
+          ],
+          "current": [
+            "f/g→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "의 x→∞ 극한은?"
+          ],
+          "current": [
+            "의 x→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "sin x∼x는 x→0에서 성립하는가?"
+          ],
+          "current": [
+            "sin x∼x는 x→0에서 성립하는가?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "sin x/x→1이다."
+          ],
+          "current": [
+            "sin x/x→1이다."
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "x→∞에서만"
+          ],
+          "current": [
+            "x→∞에서만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "f/h→2"
+          ],
+          "current": [
+            "f/h→2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.asymptotic.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "는 x→∞에서 "
+          ],
+          "current": [
+            "는 x→∞에서 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.projective.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "RP⁴의 real dimension은?"
+          ],
+          "current": [
+            "RP⁴의 real dimension은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.euclid.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "a≡b mod m (m≥1)의 정의는?"
+          ],
+          "current": [
+            "a≡b mod m (m≥1)의 정의는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.euclid.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "7의 mod 26 multiplicative inverse 중 0≤x<26인 것은?"
+          ],
+          "current": [
+            "7의 mod 26 multiplicative inverse 중 0≤x<26인 것은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.depth.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∈m이 M/("
+          ],
+          "current": [
+            "∈m이 M/("
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∈m이 M/("
+          ],
+          "current": [
+            "∈m이 M/("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.foundation-set.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "x∈A이면 x⊆A"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x∈A이면 x⊆A"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.foundation-set.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "x∈x"
+          ],
+          "current": [
+            "x∈x"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x∈x"
+          ],
+          "current": [
+            "x∈x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.foundation-set.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Foundation 아래 x∈y와 y∈x가 동시에 성립할 수 있는가?"
+          ],
+          "current": [
+            "Foundation 아래 x∈y와 y∈x가 동시에 성립할 수 있는가?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "{x,y}가 ∈-minimal element를 갖지 못한다."
+          ],
+          "current": [
+            "{x,y}가 ∈-minimal element를 갖지 못한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.holomorphic.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "h→0 complex h에서 (f(z+h)−f(z))/h의 극한 존재"
+          ],
+          "current": [
+            "h→0 complex h에서 (f(z+h)−f(z))/h의 극한 존재"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "h→0 complex h에서 (f(z+h)−f(z))/h의 극한 존재"
+          ],
+          "current": [
+            "h→0 complex h에서 (f(z+h)−f(z))/h의 극한 존재"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.group-coh.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "모든 functions G→M"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.group-coh.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "additive notation의 1-cocycle f:G→M의 조건은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.fuchsian.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "γ∈"
+          ],
+          "current": [
+            "γ∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.mobius.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "z₁z₂z₃"
+          ],
+          "current": [
+            "z₁z₂z₃"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.locally-convex.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "p≥0, subadditivity, p(λx)=|λ|p(x)"
+          ],
+          "current": [
+            "p≥0, subadditivity, p(λx)=|λ|p(x)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "p≥0, subadditivity, p(λx)=|λ|p(x)"
+          ],
+          "current": [
+            "p≥0, subadditivity, p(λx)=|λ|p(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            ")∮γ dz/(z−a)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            ")∮γ dz/(z−a)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∮γ (z−a)dz"
+          ],
+          "current": [
+            "∮γ (z−a)dz"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "curve integral ∫γ f(z)dz의 parametrized definition은?"
+          ],
+          "current": [
+            "curve integral ∫γ f(z)dz의 parametrized definition은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "∫f(γ(t))γ'(t)dt"
+          ],
+          "current": [
+            "∫f(γ(t))γ'(t)dt"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫f(γ(t))γ'(t)dt"
+          ],
+          "current": [
+            "∫f(γ(t))γ'(t)dt"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫f(γ(t))|γ'(t)|dt"
+          ],
+          "current": [
+            "∫f(γ(t))|γ'(t)|dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "positive unit circle에서 ∮ dz/z는?"
+          ],
+          "current": [
+            "positive unit circle에서 ∮ dz/z는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "positive unit circle에서 ∮ "
+          ],
+          "current": [
+            "positive unit circle에서 ∮ "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")∮ f(z)/"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.cauchy.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "positive unit circle에서 ∮ dz/(z−2)는?"
+          ],
+          "current": [
+            "positive unit circle에서 ∮ dz/(z−2)는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.qinteger.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∏_{j=1}^n [j]_q"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∏_{j=1}^n [j]_q"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.qinteger.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "q를 indeterminate로 볼 때 0≤k≤n인 Gaussian binomial coefficient [n choose k]_q의 product formula는?"
+          ],
+          "current": [
+            "q를 indeterminate로 볼 때 0≤k≤n인 Gaussian binomial coefficient [n choose k]_q의 product formula는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "∏_{j=0}^{k−1}(1−q^(n−j))/(1−q^(k−j))"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∏_{j=0}^{k−1}(1−q^(n−j))/(1−q^(k−j))"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.qinteger.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "geometric-sum q-integer [n]_q의 q→1 극한은?"
+          ],
+          "current": [
+            "geometric-sum q-integer [n]_q의 q→1 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.functional-dual.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sup_{‖x‖≤1}|ℓ(x)|"
+          ],
+          "current": [
+            "sup_{‖x‖≤1}|ℓ(x)|"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sup_{‖x‖≤1}|ℓ(x)|"
+          ],
+          "current": [
+            "sup_{‖x‖≤1}|ℓ(x)|"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.functional-dual.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 ℓ∈X*에 대해 ℓ(",
+            ")→ℓ(x)"
+          ],
+          "current": [
+            "모든 ℓ∈X*에 대해 ℓ(",
+            ")→ℓ(x)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 ℓ∈X*에 대해 ℓ(",
+            ")→ℓ(x)"
+          ],
+          "current": [
+            "모든 ℓ∈X*에 대해 ℓ(",
+            ")→ℓ(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.morse.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²"
+          ],
+          "current": [
+            "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²"
+          ],
+          "current": [
+            "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.gauss-bonnet.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫_M K dA"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫_M K dA"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫_M dA만"
+          ],
+          "current": [
+            "∫_M dA만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.gauss-bonnet.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫K dA=2πχ(M)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫K dA=2πχ(M)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫K dA=area(M) 항상"
+          ],
+          "current": [
+            "∫K dA=area(M) 항상"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "∫K dA=0 항상"
+          ],
+          "current": [
+            "∫K dA=0 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.gauss-bonnet.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "∫K>0이므로 χ=2−2g>0이다."
+          ],
+          "current": [
+            "∫K>0이므로 χ=2−2g>0이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.monad.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "endofunctor T, unit η:Id→T, multiplication μ:",
+            "→T"
+          ],
+          "current": [
+            "endofunctor T, unit η:Id→T, multiplication μ:",
+            "→T"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "endofunctor T, unit η:Id→T, multiplication μ:",
+            "→T"
+          ],
+          "current": [
+            "endofunctor T, unit η:Id→T, multiplication μ:",
+            "→T"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "functor C→Set 하나만"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.monad.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "TX→X"
+          ],
+          "current": [
+            "TX→X"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "TX→X"
+          ],
+          "current": [
+            "TX→X"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "X→TX만"
+          ],
+          "current": [
+            "X→TX만"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "T²X→X만"
+          ],
+          "current": [
+            "T²X→X만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.monad.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "unit은 Id→GF이고 multiplication은 counit에서 온다."
+          ],
+          "current": [
+            "unit은 Id→GF이고 multiplication은 counit에서 온다."
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "F⊕G"
+          ],
+          "current": [
+            "F⊕G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.monad.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→T는?"
+          ],
+          "current": [
+            "→T는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cw.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "CW complex의 cell attachment에서 n-cell (n≥1)을 붙이는 map의 domain은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.cw.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "dimension ≤n인 cells의 union"
+          ],
+          "current": [
+            "dimension ≤n인 cells의 union"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "dimension ≤n인 cells의 union"
+          ],
+          "current": [
+            "dimension ≤n인 cells의 union"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "dimension ≥n인 cells의 union"
+          ],
+          "current": [
+            "dimension ≥n인 cells의 union"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cw.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "connected CW complex에 dimension ≥3인 cell을 붙이면 "
+          ],
+          "current": [
+            "connected CW complex에 dimension ≥3인 cell을 붙이면 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.cw.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ", n≥1의 standard two-cell CW structure에서 χ는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.conditional.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "G-measurable이고 모든 A∈G에서 ∫_A Y=∫_A X인 integrable Y"
+          ],
+          "current": [
+            "G-measurable이고 모든 A∈G에서 ∫_A Y=∫_A X인 integrable Y"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "G-measurable이고 모든 A∈G에서 ∫_A Y=∫_A X인 integrable Y"
+          ],
+          "current": [
+            "G-measurable이고 모든 A∈G에서 ∫_A Y=∫_A X인 integrable Y"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.conditional.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 A∈G,B∈H에서 P(A∩B)=P(A)P(B)"
+          ],
+          "current": [
+            "모든 A∈G,B∈H에서 P(A∩B)=P(A)P(B)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 A∈G,B∈H에서 P(A∩B)=P(A)P(B)"
+          ],
+          "current": [
+            "모든 A∈G,B∈H에서 P(A∩B)=P(A)P(B)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.conditional.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "fair die outcome X∈{1,…,6}, G가 parity만 알려주면 even event에서 E[X|G]는?"
+          ],
+          "current": [
+            "fair die outcome X∈{1,…,6}, G가 parity만 알려주면 even event에서 E[X|G]는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.conditional.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "E|E[X|G]|≤E|X|"
+          ],
+          "current": [
+            "E|E[X|G]|≤E|X|"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "E|E[X|G]|≤E|X|"
+          ],
+          "current": [
+            "E|E[X|G]|≤E|X|"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.kone.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "행렬 I+3E₁₂의 determinant는?"
+          ],
+          "current": [
+            "행렬 I+3E₁₂의 determinant는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.serre-ss.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "표준 Serre cohomology spectral sequence에서 path-connected base, trivial monodromy 및 field coefficients k의 E₂^{p,q}는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.serre-ss.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            ")⊗"
+          ],
+          "current": [
+            ")⊗"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.coverings.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "covering map p:E→B의 evenly covered neighborhood U의 정의는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.coverings.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ", n≥2에 대해 무엇을 유도하는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.coverings.q06",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.coverings.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "R→"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "t↦t+n, n∈Z"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "t↦t+n, n∈Z"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.coverings.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "path-connected covering E→B의 deck transformation이 한 점을 고정하면?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "−X|>ε)→0"
+          ],
+          "current": [
+            "−X|>ε)→0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "−X|>ε)→0"
+          ],
+          "current": [
+            "−X|>ε)→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(ω)→X(ω)})=1"
+          ],
+          "current": [
+            "(ω)→X(ω)})=1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(ω)→X(ω)})=1"
+          ],
+          "current": [
+            "(ω)→X(ω)})=1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(x)→F(x)"
+          ],
+          "current": [
+            "(x)→F(x)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(x)→F(x)"
+          ],
+          "current": [
+            "(x)→F(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "−X|²→0"
+          ],
+          "current": [
+            "−X|²→0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "−X|²→0"
+          ],
+          "current": [
+            "−X|²→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→X in "
+          ],
+          "current": [
+            "→X in "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.limit-laws.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→0 in probability인가?"
+          ],
+          "current": [
+            "→0 in probability인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next.regular-cat.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Set에서 f:{1,2,3}→{a,b}, f(1)=f(2)=a,f(3)=b일 때 kernel pair의 cardinality는?"
+          ],
+          "current": [
+            "Set에서 f:{1,2,3}→{a,b}, f(1)=f(2)=a,f(3)=b일 때 kernel pair의 cardinality는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.submanifold.q01",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "isometric immersion F:M→N의 metric 조건은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.characteristic.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "w(E⊕F)=w(E)w(F)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "w(E⊕F)=w(E)w(F)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "w(E⊕F)=w(E)+w(F)"
+          ],
+          "current": [
+            "w(E⊕F)=w(E)+w(F)"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "w(E⊕F)=0"
+          ],
+          "current": [
+            "w(E⊕F)=0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.characteristic.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(L⊕M)는?"
+          ],
+          "current": [
+            "(L⊕M)는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.chain.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "chain map f:C→D의 differential compatibility는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.chain.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "chain complex 0→Z --×4→ Z→0에서 오른쪽 Z가 degree 0이면 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.cup.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "→H^{p−q}"
+          ],
+          "current": [
+            "→H^{p−q}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.duality.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→H_(n−k)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→H_(n−k)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "→H_(n+k)"
+          ],
+          "current": [
+            "→H_(n+k)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.duality.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(M;Z)→H_(n−k)(M;Z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(M;Z)→H_(n−k)(M;Z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(M)→"
+          ],
+          "current": [
+            "(M)→"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "(M)→"
+          ],
+          "current": [
+            "(M)→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.uniformization.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "genus g≥2 compact connected Riemann surface의 universal cover는?"
+          ],
+          "current": [
+            "genus g≥2 compact connected Riemann surface의 universal cover는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.rr.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{f meromorphic nonzero: div(f)+D≥0}와 zero"
+          ],
+          "current": [
+            "{f meromorphic nonzero: div(f)+D≥0}와 zero"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{f meromorphic nonzero: div(f)+D≥0}와 zero"
+          ],
+          "current": [
+            "{f meromorphic nonzero: div(f)+D≥0}와 zero"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.elliptic-functions.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Zω₁+Zω₂ with "
+          ],
+          "current": [
+            "Zω₁+Zω₂ with "
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Zω₁+Zω₂ with "
+          ],
+          "current": [
+            "Zω₁+Zω₂ with "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.elliptic-functions.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "2−3i∈Λ이다."
+          ],
+          "current": [
+            "2−3i∈Λ이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.holomorphic-bundle.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "line bundles L,M의 tensor transition이 각각 g,h이면 L⊗M의 transition은?"
+          ],
+          "current": [
+            "line bundles L,M의 tensor transition이 각각 g,h이면 L⊗M의 transition은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.holomorphic-bundle.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "L⊗L*는 어떤 holomorphic line bundle인가?"
+          ],
+          "current": [
+            "L⊗L*는 어떤 holomorphic line bundle인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.localizations.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "r/s, r∈R,s∈S"
+          ],
+          "current": [
+            "r/s, r∈R,"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "r/s, r∈R,s∈S"
+          ],
+          "current": [
+            "r/s, r∈R,"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.localizations.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "localization map R→S⁻¹R에서 r/1=0이 되는 조건은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "어떤 s∈S에 대해 sr=0"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "어떤 s∈S에 대해 sr=0"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.dedekind.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{x∈K:xI⊂R}"
+          ],
+          "current": [
+            "{x∈K:xI⊂R}"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{x∈K:xI⊂R}"
+          ],
+          "current": [
+            "{x∈K:xI⊂R}"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "{1/a:a∈I}만"
+          ],
+          "current": [
+            "{1/a:a∈I}만"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.poisson-process.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "에서 t≥s인 increment "
+          ],
+          "current": [
+            "에서 t≥s인 increment "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.levy.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 n≥1에 대해 어떤 probability law의 n-fold convolution"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 n≥1에 대해 어떤 probability law의 n-fold convolution"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.banach-algebra.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "‖ab‖≤‖a‖‖b‖"
+          ],
+          "current": [
+            "‖ab‖≤‖a‖‖b‖"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "‖ab‖≤‖a‖‖b‖"
+          ],
+          "current": [
+            "‖ab‖≤‖a‖‖b‖"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.residue.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "pole of order m≥1의 Laurent 조건은?"
+          ],
+          "current": [
+            "pole of order m≥1의 Laurent 조건은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.residue.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "lim_{z→a}(z−a)f(z)"
+          ],
+          "current": [
+            "lim_{z→a}(z−a)f(z)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "lim_{z→a}(z−a)f(z)"
+          ],
+          "current": [
+            "lim_{z→a}(z−a)f(z)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.residue.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "positive circle |z|=2에서 ∮ dz/("
+          ],
+          "current": [
+            "positive circle |z|=2에서 ∮ dz/("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.affine-morphism.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "affine schemes의 morphism Spec B→Spec A에 대응하는 ring map 방향은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "A→B"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "A→B"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "B→A"
+          ],
+          "current": [
+            "B→A"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "A→A 항상"
+          ],
+          "current": [
+            "A→A 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.affine-morphism.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "basic open immersion D(f)→Spec A의 ring map은?"
+          ],
+          "current": [
+            "basic open immersion D(f)→Spec A의 ring map은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "A→"
+          ],
+          "current": [
+            "A→"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "A→"
+          ],
+          "current": [
+            "A→"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "A→A/(f)"
+          ],
+          "current": [
+            "A→A/(f)"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "→A 항상"
+          ],
+          "current": [
+            "→A 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.affine-morphism.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Spec(k[x]/(x))→Spec k[x]의 image는?"
+          ],
+          "current": [
+            "Spec(k[x]/(x))→Spec k[x]의 image는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.affine-morphism.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")→k[x]/(x)가 유도하는 closed immersion의 방향은?"
+          ],
+          "current": [
+            ")→k[x]/(x)가 유도하는 closed immersion의 방향은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "Spec k[x]/(x)→Spec k[x]/("
+          ],
+          "current": [
+            "Spec k[x]/(x)→Spec k[x]/("
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Spec k[x]/(x)→Spec k[x]/("
+          ],
+          "current": [
+            "Spec k[x]/(x)→Spec k[x]/("
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            ")→Spec k[x]/(x)"
+          ],
+          "current": [
+            ")→Spec k[x]/(x)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.fiber-product.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "S로의 composites가 같은 maps T→X,T→Y에 대해 unique T→X×_S Y"
+          ],
+          "current": [
+            "S로의 composites가 같은 maps T→X,T→Y에 대해 unique T→X×_S Y"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "S로의 composites가 같은 maps T→X,T→Y에 대해 unique T→X×_S Y"
+          ],
+          "current": [
+            "S로의 composites가 같은 maps T→X,T→Y에 대해 unique T→X×_S Y"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 T→X,Y에 compatibility 없이 unique map"
+          ],
+          "current": [
+            "모든 T→X,Y에 compatibility 없이 unique map"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.fiber-product.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Spec(A⊗_R B)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Spec(A⊗_R B)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.fiber-product.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "base change of X→S along S'→S의 source는?"
+          ],
+          "current": [
+            "base change of X→S along S'→S의 source는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.fiber-product.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "fiber product X×_S S with identity S→S는?"
+          ],
+          "current": [
+            "fiber product X×_S S with identity S→S는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.fiber-product.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "k[x]⊗_k k[y]는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.coupling.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "‖μ−ν‖_TV≤P(X≠Y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "‖μ−ν‖_TV≤P(X≠Y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "‖μ−ν‖_TV≥P(X≠Y) 항상"
+          ],
+          "current": [
+            "‖μ−ν‖_TV≥P(X≠Y) 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.coupling.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")≤1/10이면 "
+          ],
+          "current": [
+            ")≤1/10이면 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.hitting.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "inf{n≥0:",
+            "∈A}"
+          ],
+          "current": [
+            "∈A}"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "inf{n≥0:",
+            "∈A}"
+          ],
+          "current": [
+            "∈A}"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∈A}"
+          ],
+          "current": [
+            "∈A}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.hitting.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "inf{n≥1:"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "inf{n≥1:"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "inf{n≥0:"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.eilenberg-maclane.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "n≥1이며 n≥2에서는 G abelian이다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "≅G, 다른 positive-degree "
+          ],
+          "current": [
+            "≅G, 다른 positive-degree "
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "≅G, 다른 positive-degree "
+          ],
+          "current": [
+            "≅G, 다른 positive-degree "
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "≅G"
+          ],
+          "current": [
+            "≅G"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fill.eilenberg-maclane.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥2에서 K(G,n)의 G가 abelian이어야 하는 이유는?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "은 n≥2에서 commutative이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.eilenberg-maclane.q04",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "abelian group A와 n≥1에 대해 CW complexes 위 K(A,n)이 represent하는 ordinary cohomology functor는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "fill.eilenberg-maclane.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "→S^∞→CP^∞의 long exact sequence를 이용한다."
+          ],
+          "current": [
+            "→S^∞→CP^∞의 long exact sequence를 이용한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "smooth curve γ:[a,b]→M의 energy E(γ)의 표준 정규화는?"
+          ],
+          "current": [
+            "smooth curve γ:[a,b]→M의 energy E(γ)의 표준 정규화는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "½∫_a^b |γ'|²dt"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "½∫_a^b |γ'|²dt"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫_a^b |γ'|dt"
+          ],
+          "current": [
+            "∫_a^b |γ'|dt"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "∫_a^b γ'dt"
+          ],
+          "current": [
+            "∫_a^b γ'dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫(⟨D_tV,D_tW⟩−⟨R(V,γ')γ',W⟩)dt"
+          ],
+          "current": [
+            "∫(⟨D_tV,D_tW⟩−⟨R(V,γ')γ',W⟩)dt"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫(⟨D_tV,D_tW⟩−⟨R(V,γ')γ',W⟩)dt"
+          ],
+          "current": [
+            "∫(⟨D_tV,D_tW⟩−⟨R(V,γ')γ',W⟩)dt"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫⟨V,W⟩dt만"
+          ],
+          "current": [
+            "∫⟨V,W⟩dt만"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "∫⟨D_tV,W⟩dt"
+          ],
+          "current": [
+            "∫⟨D_tV,W⟩dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "≤2TE"
+          ],
+          "current": [
+            "≤2TE"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "≤2TE"
+          ],
+          "current": [
+            "≤2TE"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "≥2TE 항상"
+          ],
+          "current": [
+            "≥2TE 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Euclidean curve γ(t)=(t,2t), 0≤t≤2의 energy는?"
+          ],
+          "current": [
+            "Euclidean curve γ(t)=(t,2t), 0≤t≤2의 energy는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "½∫₀²5dt=5이다."
+          ],
+          "current": [
+            "½∫₀²5dt=5이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "L≥endpoint distance와 ",
+            "≤2TE의 등호를 동시에 달성"
+          ],
+          "current": [
+            "L≥endpoint distance와 ",
+            "≤2TE의 등호를 동시에 달성"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "L≥endpoint distance와 ",
+            "≤2TE의 등호를 동시에 달성"
+          ],
+          "current": [
+            "L≥endpoint distance와 ",
+            "≤2TE의 등호를 동시에 달성"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.energy.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫|V'|²dt"
+          ],
+          "current": [
+            "∫|V'|²dt"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫|V'|²dt"
+          ],
+          "current": [
+            "∫|V'|²dt"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "−∫|V|²dt"
+          ],
+          "current": [
+            "−∫|V|²dt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Ricci tensor의 lower bound Ric≥(n−1)kg 의미는?"
+          ],
+          "current": [
+            "Ricci tensor의 lower bound Ric≥(n−1)kg 의미는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 tangent vector v에 대해 Ric(v,v)≥(n−1)k g(v,v)"
+          ],
+          "current": [
+            "모든 tangent vector v에 대해 Ric(v,v)≥(n−1)k g(v,v)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 tangent vector v에 대해 Ric(v,v)≥(n−1)k g(v,v)"
+          ],
+          "current": [
+            "모든 tangent vector v에 대해 Ric(v,v)≥(n−1)k g(v,v)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√det(g_ij)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√det(g_ij)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sup_{x,y∈X}d(x,y)"
+          ],
+          "current": [
+            "sup_{x,y∈X}d(x,y)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sup_{x,y∈X}d(x,y)"
+          ],
+          "current": [
+            "sup_{x,y∈X}d(x,y)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "complete connected n-manifold에서 Ric≥(n−1)kg, k>0, n≥2이면 Bonnet–Myers의 diameter bound는?"
+          ],
+          "current": [
+            "complete connected n-manifold에서 Ric≥(n−1)kg, k>0, "
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "π/√k"
+          ],
+          "current": [
+            "π/√k"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "π/√k"
+          ],
+          "current": [
+            "π/√k"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "complete manifold에서 Ric≥0이면 Bishop–Gromov의 Vol B(p,r)/"
+          ],
+          "current": [
+            "complete manifold에서 Ric≥0이면 Bishop–Gromov의 Vol B(p,r)/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.ricci.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "완비 연결 4차원 Riemannian manifold에서 Ric≥12g이면 Bonnet–Myers diameter bound는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.harmonic-map.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "smooth map f:(M,g)→(N,h)의 Dirichlet energy density는?"
+          ],
+          "current": [
+            "smooth map f:(M,g)→(N,h)의 Dirichlet energy density는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.harmonic-map.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "f*h=λg, λ≥0"
+          ],
+          "current": [
+            "f*h=λg, λ≥0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f*h=λg, λ≥0"
+          ],
+          "current": [
+            "f*h=λg, λ≥0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.harmonic-map.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.local-coeff.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "M⊗M"
+          ],
+          "current": [
+            "M⊗M"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.local-coeff.q09",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.bordism.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "compact smooth (n+1)-manifold W with ∂W≅M⊔N"
+          ],
+          "current": [
+            "compact smooth (n+1)-manifold W with ∂W≅M⊔N"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "compact smooth (n+1)-manifold W with ∂W≅M⊔N"
+          ],
+          "current": [
+            "compact smooth (n+1)-manifold W with ∂W≅M⊔N"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.steenrod.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "→H^{n−i}"
+          ],
+          "current": [
+            "→H^{n−i}"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.steenrod.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Sq⁰는?"
+          ],
+          "current": [
+            "Sq⁰는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.bockstein.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0→Z --×m→ Z→Z/m→0에서 integral Bockstein의 방향은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "(X;Z/m)→"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(X;Z/m)→"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(X;Z)→"
+          ],
+          "current": [
+            "(X;Z)→"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.bockstein.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0→Z --×2→Z→Z/2→0에서 β의 image에 있는 x에 대해 2x는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.analytic-cont.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "∮dz/z="
+          ],
+          "current": [
+            "∮dz/z="
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.serre-dual.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "⊗"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "⊗"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "⊗"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "L⊕"
+          ],
+          "current": [
+            "L⊕"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.serre-dual.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "deg(ω⊗"
+          ],
+          "current": [
+            "deg(ω⊗"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.abel.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Pic⁰(X)의 표준 정의는?"
+          ],
+          "current": [
+            "Pic⁰(X)의 표준 정의는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.abel.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "degree map에서 tensor product L⊗M의 degree는?"
+          ],
+          "current": [
+            "degree map에서 tensor product L⊗M의 degree는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.runge.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 polynomials p에 대해 |p(z)|≤sup_K|p|인 점들"
+          ],
+          "current": [
+            "모든 polynomials p에 대해 |p(z)|≤sup_K|p|인 점들"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 polynomials p에 대해 |p(z)|≤sup_K|p|인 점들"
+          ],
+          "current": [
+            "모든 polynomials p에 대해 |p(z)|≤sup_K|p|인 점들"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.runge.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "모든 polynomial의 contour integral은 0이지만 ∮1/z="
+          ],
+          "current": [
+            "모든 polynomial의 contour integral은 0이지만 ∮1/z="
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.proper.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "separated morphism of schemes X→S의 defining diagonal 조건은?"
+          ],
+          "current": [
+            "separated morphism of schemes X→S의 defining diagonal 조건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "Δ:X→X×_S X가 closed immersion"
+          ],
+          "current": [
+            "Δ:X→X×_S X가 closed immersion"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Δ:X→X×_S X가 closed immersion"
+          ],
+          "current": [
+            "Δ:X→X×_S X가 closed immersion"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.proper.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→Spec k는 proper인가?"
+          ],
+          "current": [
+            "→Spec k는 proper인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.proper.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→Spec k는 proper인가?"
+          ],
+          "current": [
+            "→Spec k는 proper인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.differentials.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "A-algebra B에서 A-derivation D:B→M의 Leibniz rule은?"
+          ],
+          "current": [
+            "A-algebra B에서 A-derivation D:B→M의 Leibniz rule은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.differentials.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "universal derivation d:B→Ω가 존재한다."
+          ],
+          "current": [
+            "universal derivation d:B→Ω가 존재한다."
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "Der_A(B,M)≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Der_A(B,M)≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(B,M)≅M 항상"
+          ],
+          "current": [
+            "(B,M)≅M 항상"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.differentials.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "relative differential d:B→Ω_{B/A}는 A의 image에서?"
+          ],
+          "current": [
+            "relative differential d:B→Ω_{B/A}는 A의 image에서?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.differentials.q05",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "basis dx₁,…,dx_n인 free B-module"
+          ],
+          "current": [
+            "basis dx₁,…,dx_n인 free B-module"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "basis dx₁,…,dx_n인 free B-module"
+          ],
+          "current": [
+            "basis dx₁,…,dx_n인 free B-module"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.blowup.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "⊕_{n≥0} "
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "⊕_{n≥0} "
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "⊕_{n≥0} A/"
+          ],
+          "current": [
+            "⊕_{"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.hilbert.q02",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Σ_{n≥0}(dim_k "
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Σ_{n≥0}(dim_k "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.hilbert.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "finite-dimensional graded pieces를 갖는 graded exact sequence 0→M'→M→M''→0에서 Hilbert series 관계는?"
+          ],
+          "current": [
+            "finite-dimensional graded pieces를 갖는 graded exact sequence 0→M'→M→M''→0에서 Hilbert series 관계는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.hilbert.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "x^iy^(5−i), 0≤i≤5이다."
+          ],
+          "current": [
+            "x^iy^(5−i), 0≤i≤5이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.stanley.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(x₁"
+          ],
+          "current": [
+            "(x₁"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(x₁"
+          ],
+          "current": [
+            "(x₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.stanley.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(x₁x₂"
+          ],
+          "current": [
+            "(x₁x₂"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(x₁x₂"
+          ],
+          "current": [
+            "(x₁x₂"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(x₁",
+            ",x₂",
+            ",x₁"
+          ],
+          "current": [
+            "(x₁",
+            ",x₂",
+            ",x₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.stanley.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "triangle boundary face ring에서 x₁²"
+          ],
+          "current": [
+            "triangle boundary face ring에서 x₁²"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.determinantal.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "generic 2×2 matrix [[a,b],[c,d]]의 rank≤1 equation은?"
+          ],
+          "current": [
+            "의 rank≤1 equation은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.milnor-k2.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "F×⊗_Z F× modulo the subgroup generated by a⊗(1−a), a≠0,1"
+          ],
+          "current": [
+            "F×⊗_Z F× modulo the subgroup generated by a⊗(1−a), a≠0,1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "F×⊗_Z F× modulo the subgroup generated by a⊗(1−a), a≠0,1"
+          ],
+          "current": [
+            "F×⊗_Z F× modulo the subgroup generated by a⊗(1−a), a≠0,1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.gzero.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "[M]=[M']+[M''] for 0→M'→M→M''→0"
+          ],
+          "current": [
+            "[M]=[M']+[M''] for 0→M'→M→M''→0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "[M]=[M']+[M''] for 0→M'→M→M''→0"
+          ],
+          "current": [
+            "[M]=[M']+[M''] for 0→M'→M→M''→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.gzero.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(R)→"
+          ],
+          "current": [
+            "(R)→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.gzero.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "0→Z --×7→Z→Z/7→0을 적용한다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.gzero.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "0→(ε)→R→k→0에서 (ε)≅k이다."
+          ],
+          "current": [
+            "0→(ε)→R→k→0에서 (ε)≅k이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.enriched.q02",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "C(y,z)⊗C(x,y)→C(x,z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "C(y,z)⊗C(x,y)→C(x,z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "C(x,z)→C(y,z)⊗C(x,y) 항상"
+          ],
+          "current": [
+            "C(x,z)→C(y,z)⊗C(x,y) 항상"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "C(x,y)→unit only"
+          ],
+          "current": [
+            "C(x,y)→unit only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.enriched.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "I→C(x,x)로 identity를 준다."
+          ],
+          "current": [
+            "I→C(x,x)로 identity를 준다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.enriched.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "preadditive category의 biproduct가 있으면 f:A→C와 g:B→C에서 induced A⊕B→C의 formula는?"
+          ],
+          "current": [
+            "preadditive category의 biproduct가 있으면 f:A→C와 g:",
+            "에서 induced A⊕"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.factorization.q03",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 f=p∘i with i∈L,p∈R"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 f=p∘i with i∈L,p∈R"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.reedy.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Δ의 [2]→[1], 0↦0,1↦0,2↦1은?"
+          ],
+          "current": [
+            "Δ의 [2]→[1], 0↦0,1↦0,2↦1은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.reedy.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Δ의 [0]→[3]인 모든 maps는?"
+          ],
+          "current": [
+            "Δ의 [0]→[3]인 모든 maps는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.reedy.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Δ의 [2]→[3]에서 images가 1,1,3이면 Reedy factorization의 intermediate ordinal은?"
+          ],
+          "current": [
+            "Δ의 [2]→[3]에서 images가 1,1,3이면 Reedy factorization의 intermediate ordinal은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.mixing.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(x,·),π)≤ε인 최소 t"
+          ],
+          "current": [
+            "(x,·),π)≤ε인 최소 t"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(x,·),π)≤ε인 최소 t"
+          ],
+          "current": [
+            "(x,·),π)≤ε인 최소 t"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.mixing.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 state x에서 P(x,x)≥1/2"
+          ],
+          "current": [
+            "모든 state x에서 P(x,x)≥1/2"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 state x에서 P(x,x)≥1/2"
+          ],
+          "current": [
+            "모든 state x에서 P(x,x)≥1/2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.networks.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "r₁"
+          ],
+          "current": [
+            "r₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.girsanov.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "Q(A)=∫_A Z dP"
+          ],
+          "current": [
+            "Q(A)=∫_A Z dP"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Q(A)=∫_A Z dP"
+          ],
+          "current": [
+            "Q(A)=∫_A Z dP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.girsanov.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "fixed horizon T≥4에서 dQ=exp(3B_T−9T/2)dP이면 "
+          ],
+          "current": [
+            "fixed horizon T≥4에서 dQ=exp(3B_T−9T/2)dP이면 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.localtime.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫₀ᵗ f(",
+            ")ds=∫_R f(a)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫₀ᵗ f(",
+            ")ds=∫_R f(a)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫₀ᵗ f("
+          ],
+          "current": [
+            "∫₀ᵗ f("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth.localtime.q05",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "|=∫₀ᵗ sign("
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "|=∫₀ᵗ sign("
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.localtime.q06",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Brownian local time의 spatial integral ∫_R "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.localtime.q07",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "time 5에서 ∫_R "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth.localtime.q09",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "Tanaka의 martingale term 평균이 0이고 E|N(0,t)|=√(2t/π)이다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "√(2t/π)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√(2t/π)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth4.product.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "product topology를 준 곱공간 ∏"
+          ],
+          "current": [
+            "product topology를 준 곱공간 ∏"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.product.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "compact product ∏[0,1]에서 각 닫힌 조건의 유한 부분족이 해를 가진다. 전체 조건은?"
+          ],
+          "current": [
+            "compact product ∏[0,1]에서 각 닫힌 조건의 유한 부분족이 해를 가진다. 전체 조건은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.paracompact.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "의 열린집합족 { (n−1,n+1):n∈"
+          ],
+          "current": [
+            "의 열린집합족 { (n−1,n+1):n∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.paracompact.q08",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "에서 { (−1/n,1/n):n≥1 }는 0에서 locally finite인가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth4.uniform.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합"
+          ],
+          "current": [
+            "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합"
+          ],
+          "current": [
+            "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.uniform.q08",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.alexander.q01",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(X)→",
+            ")≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(X)→",
+            ")≅"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(X)→"
+          ],
+          "current": [
+            "(X)→"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "(X)→0"
+          ],
+          "current": [
+            "(X)→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.alexander.q06",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "≤2g"
+          ],
+          "current": [
+            "≤2g"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "≤2g"
+          ],
+          "current": [
+            "≤2g"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "≥4g"
+          ],
+          "current": [
+            "≥4g"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.alexander.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "g≥4"
+          ],
+          "current": [
+            "g≥4"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "g≥4"
+          ],
+          "current": [
+            "g≥4"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "g≤4"
+          ],
+          "current": [
+            "g≤4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.branched.q09",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")≅",
+            "/9⊕"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth4.groupcoh.q03",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 g∈G에 대해 gm=m인 m들의 집합"
+          ],
+          "current": [
+            "모든 g∈G에 대해 gm=m인 m들의 집합"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 g∈G에 대해 gm=m인 m들의 집합"
+          ],
+          "current": [
+            "모든 g∈G에 대해 gm=m인 m들의 집합"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.groupcoh.q04",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "group 1-cocycle f:G→M의 표준 additive condition은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "depth4.normal.q04",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(f)=sup_{z∈K} abs(f(z)) for compact K"
+          ],
+          "current": [
+            "(f)=sup_{z∈K} abs(f(z)) for compact K"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(f)=sup_{z∈K} abs(f(z)) for compact K"
+          ],
+          "current": [
+            "(f)=sup_{z∈K} abs(f(z)) for compact K"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(f)=inf_{z∈K} abs(f(z))"
+          ],
+          "current": [
+            "(f)=inf_{z∈K} abs(f(z))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.normal.q07",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "각 compact에서 abs(z)≤r<1이다."
+          ],
+          "current": [
+            "각 compact에서 abs(z)≤r<1이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.normal.q09",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "nr^(n−1)→0 for 0<r<1이다."
+          ],
+          "current": [
+            "nr^(n−1)→0 for 0<r<1이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "depth4.normal.q10",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")≤1이고 disk 내부에 accumulation point가 있는 부분집합에서 pointwise converge한다면?"
+          ],
+          "current": [
+            ")≤1이고 disk 내부에 accumulation point가 있는 부분집합에서 pointwise converge한다면?"
+          ]
+        }
+      ]
+    }
+  ]
+}
