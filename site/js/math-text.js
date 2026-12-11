@@ -6829,6 +6829,623 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed group, topology, manifold and category-theory notation.
+  for(const [raw,tex] of [
+  [
+    "ab⁻¹",
+    "ab^{-1}"
+  ],
+  [
+    "nℤ",
+    "n\\mathbb Z"
+  ],
+  [
+    "ℤ∖nℤ",
+    "\\mathbb Z\\setminus n\\mathbb Z"
+  ],
+  [
+    "±1",
+    "\\pm1"
+  ],
+  [
+    "n∣kr",
+    "n\\mid kr"
+  ],
+  [
+    "12ℤ",
+    "12\\mathbb Z"
+  ],
+  [
+    "420ℤ",
+    "420\\mathbb Z"
+  ],
+  [
+    "I∩J",
+    "I\\cap J"
+  ],
+  [
+    "p∣ab",
+    "p\\mid ab"
+  ],
+  [
+    "p∣a",
+    "p\\mid a"
+  ],
+  [
+    "p∣b",
+    "p\\mid b"
+  ],
+  [
+    "[F(α):F]",
+    "[F(\\alpha):F]"
+  ],
+  [
+    "1,α,…,αⁿ⁻¹",
+    "1,\\alpha,\\ldots,\\alpha^{n-1}"
+  ],
+  [
+    "α⁻¹=√3−√2",
+    "\\alpha^{-1}=\\sqrt3-\\sqrt2"
+  ],
+  [
+    "gN = N",
+    "gN=N"
+  ],
+  [
+    "G∖H",
+    "G\\setminus H"
+  ],
+  [
+    "eN = N",
+    "eN=N"
+  ],
+  [
+    "6ℤ",
+    "6\\mathbb Z"
+  ],
+  [
+    "18∣6n",
+    "18\\mid6n"
+  ],
+  [
+    "2ℤ",
+    "2\\mathbb Z"
+  ],
+  [
+    "8ℤ",
+    "8\\mathbb Z"
+  ],
+  [
+    "ker f∩ker g",
+    "\\ker f\\cap\\ker g"
+  ],
+  [
+    "10∣4n",
+    "10\\mid4n"
+  ],
+  [
+    "5∣n",
+    "5\\mid n"
+  ],
+  [
+    "5ℤ",
+    "5\\mathbb Z"
+  ],
+  [
+    "10ℤ",
+    "10\\mathbb Z"
+  ],
+  [
+    "4ℤ",
+    "4\\mathbb Z"
+  ],
+  [
+    "g↦(x↦gxg⁻¹)",
+    "g\\mapsto(x\\mapsto gxg^{-1})"
+  ],
+  [
+    "∅",
+    "\\varnothing"
+  ],
+  [
+    "f:X→Y×Z",
+    "f:X\\to Y\\times Z"
+  ],
+  [
+    "g∘q",
+    "g\\circ q"
+  ],
+  [
+    "f(cl A)⊆cl f(A)",
+    "f(\\operatorname{cl} A)\\subseteq\\operatorname{cl} f(A)"
+  ],
+  [
+    "cl f(A)⊆f(cl A)",
+    "\\operatorname{cl} f(A)\\subseteq f(\\operatorname{cl} A)"
+  ],
+  [
+    "ℝ∖{0}",
+    "\\mathbb R\\setminus\\{0\\}"
+  ],
+  [
+    "ℝ²∖{0}",
+    "\\mathbb R^2\\setminus\\{0\\}"
+  ],
+  [
+    "ℝ→S¹",
+    "\\mathbb R\\to S^1"
+  ],
+  [
+    "S¹∨S¹",
+    "S^1\\vee S^1"
+  ],
+  [
+    "π₁(A,a)→π₁(X,a)",
+    "\\pi_1(A,a)\\to\\pi_1(X,a)"
+  ],
+  [
+    "r∘i=id_A",
+    "r\\circ i=\\operatorname{id}_A"
+  ],
+  [
+    "r_*∘i_*=id",
+    "r_*\\circ i_*=\\operatorname{id}"
+  ],
+  [
+    "S¹×[0,1]",
+    "S^1\\times[0,1]"
+  ],
+  [
+    "S¹×{0}",
+    "S^1\\times\\{0\\}"
+  ],
+  [
+    "S¹∨S²",
+    "S^1\\vee S^2"
+  ],
+  [
+    "F₂×ℤ",
+    "F_2\\times\\mathbb Z"
+  ],
+  [
+    "π₁(U)×π₁(V)",
+    "\\pi_1(U)\\times\\pi_1(V)"
+  ],
+  [
+    "aba⁻¹b⁻¹",
+    "aba^{-1}b^{-1}"
+  ],
+  [
+    "aba⁻¹b=1",
+    "aba^{-1}b=1"
+  ],
+  [
+    "⟨a,b | aba⁻¹=b⁻¹⟩",
+    "\\langle a,b\\mid aba^{-1}=b^{-1}\\rangle"
+  ],
+  [
+    "γ(0)",
+    "\\gamma(0)"
+  ],
+  [
+    "ℂ→ℂ, z↦z²",
+    "\\mathbb C\\to\\mathbb C,\\ z\\mapsto z^2"
+  ],
+  [
+    "S¹→S¹, z↦z²",
+    "S^1\\to S^1,\\ z\\mapsto z^2"
+  ],
+  [
+    "ℝ→S¹, t↦e^(2πit)",
+    "\\mathbb R\\to S^1,\\ t\\mapsto e^{2\\pi it}"
+  ],
+  [
+    "[γ]∈p_*π₁(E,e)",
+    "[\\gamma]\\in p_*\\pi_1(E,e)"
+  ],
+  [
+    "[γ]",
+    "[\\gamma]"
+  ],
+  [
+    "7ℤ",
+    "7\\mathbb Z"
+  ],
+  [
+    "C₂→C₁",
+    "C_2\\to C_1"
+  ],
+  [
+    "Hₙ≅Cₙ",
+    "H_n\\cong C_n"
+  ],
+  [
+    "Hₙ≅Cₙ₊₁",
+    "H_n\\cong C_{n+1}"
+  ],
+  [
+    "S²×S³",
+    "S^2\\times S^3"
+  ],
+  [
+    "H₂(S²)⊗H₃(S³)≅ℤ",
+    "H_2(S^2)\\otimes H_3(S^3)\\cong\\mathbb Z"
+  ],
+  [
+    "‖dγ/ds‖=1",
+    "\\|d\\gamma/ds\\|=1"
+  ],
+  [
+    "γ(t)=(3t,4t)",
+    "\\gamma(t)=(3t,4t)"
+  ],
+  [
+    "γ(t)=(cos t,sin t,t)",
+    "\\gamma(t)=(\\cos t,\\sin t,t)"
+  ],
+  [
+    "κN",
+    "\\kappa N"
+  ],
+  [
+    "τB",
+    "\\tau B"
+  ],
+  [
+    "κT",
+    "\\kappa T"
+  ],
+  [
+    "k₁k₂",
+    "k_1k_2"
+  ],
+  [
+    "k₁−k₂",
+    "k_1-k_2"
+  ],
+  [
+    "k₂=−k₁",
+    "k_2=-k_1"
+  ],
+  [
+    "K=−k₁²",
+    "K=-k_1^2"
+  ],
+  [
+    "diag(−1,4)",
+    "\\operatorname{diag}(-1,4)"
+  ],
+  [
+    "∫_M K dA=χ(M)",
+    "\\int_M K\\,dA=\\chi(M)"
+  ],
+  [
+    "χ(S²)=2",
+    "\\chi(S^2)=2"
+  ],
+  [
+    "χ(T²)=0",
+    "\\chi(T^2)=0"
+  ],
+  [
+    "α,β,γ",
+    "\\alpha,\\beta,\\gamma"
+  ],
+  [
+    "αβγ",
+    "\\alpha\\beta\\gamma"
+  ],
+  [
+    "dfₚ=0",
+    "df_p=0"
+  ],
+  [
+    "diag(−2,−1,3,4)",
+    "\\operatorname{diag}(-2,-1,3,4)"
+  ],
+  [
+    "f(p)−x₁²−…−xλ²+x_(λ+1)²+…+xₙ²",
+    "f(p)-x_1^2-\\cdots-x_\\lambda^2+x_{\\lambda+1}^2+\\cdots+x_n^2"
+  ],
+  [
+    "f(θ,φ)=cos θ+2cos φ",
+    "f(\\theta,\\phi)=\\cos\\theta+2\\cos\\phi"
+  ],
+  [
+    "sin θ=sin φ=0",
+    "\\sin\\theta=\\sin\\phi=0"
+  ],
+  [
+    "diag(2,−2)",
+    "\\operatorname{diag}(2,-2)"
+  ],
+  [
+    "m_k≥b_k",
+    "m_k\\ge b_k"
+  ],
+  [
+    "m_k≤b_k",
+    "m_k\\le b_k"
+  ],
+  [
+    "M⁷→N⁵",
+    "M^7\\to N^5"
+  ],
+  [
+    "f⁻¹(S)",
+    "f^{-1}(S)"
+  ],
+  [
+    "dim A+dim B−dim ambient=2+2−3",
+    "\\dim A+\\dim B-\\dim\\text{ ambient}=2+2-3"
+  ],
+  [
+    "f(M)∩S",
+    "f(M)\\cap S"
+  ],
+  [
+    "dim M=1",
+    "\\dim M=1"
+  ],
+  [
+    "Hᵏ(M;ℤ)≅Hₖ(M;ℤ)",
+    "H^k(M;\\mathbb Z)\\cong H_k(M;\\mathbb Z)"
+  ],
+  [
+    "Hᵏ(M;ℤ)=0",
+    "H^k(M;\\mathbb Z)=0"
+  ],
+  [
+    "H⁰(M;ℤ)≅ℤ",
+    "H^0(M;\\mathbb Z)\\cong\\mathbb Z"
+  ],
+  [
+    "a↦[M]∩a",
+    "a\\mapsto[M]\\cap a"
+  ],
+  [
+    "H_(n+1)(M;ℤ)",
+    "H_{n+1}(M;\\mathbb Z)"
+  ],
+  [
+    "H²(M;ℚ)×H²(M;ℚ)",
+    "H^2(M;\\mathbb Q)\\times H^2(M;\\mathbb Q)"
+  ],
+  [
+    "H⁰×H¹",
+    "H^0\\times H^1"
+  ],
+  [
+    "H⁴×H⁴",
+    "H^4\\times H^4"
+  ],
+  [
+    "b₁=2,b₂=5",
+    "b_1=2,b_2=5"
+  ],
+  [
+    "H_(n−k)",
+    "H_{n-k}"
+  ],
+  [
+    "(h∘g)∘f=h∘(g∘f)",
+    "(h\\circ g)\\circ f=h\\circ(g\\circ f)"
+  ],
+  [
+    "h∘g=g∘h",
+    "h\\circ g=g\\circ h"
+  ],
+  [
+    "f∘f=f",
+    "f\\circ f=f"
+  ],
+  [
+    "g∘f=id_X",
+    "g\\circ f=\\operatorname{id}_X"
+  ],
+  [
+    "f∘g=id_Y",
+    "f\\circ g=\\operatorname{id}_Y"
+  ],
+  [
+    "m∘u=m∘v",
+    "m\\circ u=m\\circ v"
+  ],
+  [
+    "u∘m=v∘m",
+    "u\\circ m=v\\circ m"
+  ],
+  [
+    "u∘e=v∘e",
+    "u\\circ e=v\\circ e"
+  ],
+  [
+    "e∘u=e∘v",
+    "e\\circ u=e\\circ v"
+  ],
+  [
+    "F(g∘f)=F(g)∘F(f)",
+    "F(g\\circ f)=F(g)\\circ F(f)"
+  ],
+  [
+    "η:F⇒G",
+    "\\eta:F\\Rightarrow G"
+  ],
+  [
+    "G(f)∘η_X=η_Y∘F(f)",
+    "G(f)\\circ\\eta_X=\\eta_Y\\circ F(f)"
+  ],
+  [
+    "X⊔Y",
+    "X\\sqcup Y"
+  ],
+  [
+    "Hom_D(Y,FX)≅Hom_C(X,GY)",
+    "\\operatorname{Hom}_D(Y,FX)\\cong\\operatorname{Hom}_C(X,GY)"
+  ],
+  [
+    "F⊣G",
+    "F\\dashv G"
+  ],
+  [
+    "Id_C⇒GF",
+    "\\operatorname{Id}_C\\Rightarrow GF"
+  ],
+  [
+    "FG⇒Id_D",
+    "FG\\Rightarrow\\operatorname{Id}_D"
+  ],
+  [
+    "G⇒F",
+    "G\\Rightarrow F"
+  ],
+  [
+    "Id_D⇒FG",
+    "\\operatorname{Id}_D\\Rightarrow FG"
+  ],
+  [
+    "ε_FX∘F(η_X)=id_FX",
+    "\\varepsilon_{FX}\\circ F(\\eta_X)=\\operatorname{id}_{FX}"
+  ],
+  [
+    "ε_FX∘F(η_X)=0",
+    "\\varepsilon_{FX}\\circ F(\\eta_X)=0"
+  ],
+  [
+    "η:Hom(−,A)⇒P",
+    "\\eta:\\operatorname{Hom}(-,A)\\Rightarrow P"
+  ],
+  [
+    "S⁻¹R",
+    "S^{-1}R"
+  ],
+  [
+    "S=R∖{0}",
+    "S=R\\setminus\\{0\\}"
+  ],
+  [
+    "±2^k",
+    "\\pm2^k"
+  ],
+  [
+    "S⁻¹(−)",
+    "S^{-1}(-)"
+  ],
+  [
+    "(x₁)⊊(x₁,x₂)⊊…",
+    "(x_1)\\subsetneq(x_1,x_2)\\subsetneq\\cdots"
+  ],
+  [
+    "(x)⊋(x²)⊋…",
+    "(x)\\supsetneq(x^2)\\supsetneq\\cdots"
+  ],
+  [
+    "P⊊Q",
+    "P\\subsetneq Q"
+  ],
+  [
+    "(0)⊊(p)",
+    "(0)\\subsetneq(p)"
+  ],
+  [
+    "(0)⊊(x)⊊(x,y)",
+    "(0)\\subsetneq(x)\\subsetneq(x,y)"
+  ],
+  [
+    "(0)⊊(x)⊊(x,y)⊊(x,y,z)",
+    "(0)\\subsetneq(x)\\subsetneq(x,y)\\subsetneq(x,y,z)"
+  ],
+  [
+    "dim A=dim B",
+    "\\dim A=\\dim B"
+  ],
+  [
+    "dim B=dim A+1",
+    "\\dim B=\\dim A+1"
+  ],
+  [
+    "a^n∈I",
+    "a^n\\in I"
+  ],
+  [
+    "b^n∈Q",
+    "b^n\\in Q"
+  ],
+  [
+    "v(π⁷)",
+    "v(\\pi^7)"
+  ],
+  [
+    "V(I)⊆k^n",
+    "V(I)\\subseteq k^n"
+  ],
+  [
+    "V(y−x²)",
+    "V(y-x^2)"
+  ],
+  [
+    "V(0)=Spec R",
+    "V(0)=\\operatorname{Spec}R"
+  ],
+  [
+    "p↦f⁻¹(p)",
+    "p\\mapsto f^{-1}(p)"
+  ],
+  [
+    "(Spec R,O_Spec R)",
+    "(\\operatorname{Spec}R,O_{\\operatorname{Spec}R})"
+  ],
+  [
+    "X=Spec R",
+    "X=\\operatorname{Spec}R"
+  ],
+  [
+    "Spec(k[ε]/(ε²))",
+    "\\operatorname{Spec}(k[\\varepsilon]/(\\varepsilon^2))"
+  ],
+  [
+    "Spec(B×C)",
+    "\\operatorname{Spec}(B\\times C)"
+  ],
+  [
+    "ℙ²(k)",
+    "\\mathbb P^2(k)"
+  ],
+  [
+    "𝔸ⁿ",
+    "\\mathbb A^n"
+  ],
+  [
+    "(2³−1)/(2−1)=7",
+    "\\frac{2^3-1}{2-1}=7"
+  ],
+  [
+    "(5²−1)/(5−1)=6",
+    "\\frac{5^2-1}{5-1}=6"
+  ],
+  [
+    "y²−x³=0",
+    "y^2-x^3=0"
+  ],
+  [
+    "y−x²=0",
+    "y-x^2=0"
+  ],
+  [
+    "dim_k m/m²=dim R",
+    "\\dim_k m/m^2=\\dim R"
+  ],
+  [
+    "𝔸⁴_k",
+    "\\mathbb A_k^4"
+  ],
+  [
+    "[A,B]=AB−BA",
+    "[A,B]=AB-BA"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
