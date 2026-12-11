@@ -84,7 +84,25 @@
     "ga.priority.splitting.q03": "theorem",
     "ga.priority.splitting.q04": "calculation",
     "ga.priority.splitting.q05": "calculation",
-    "ga.priority.splitting.q06": "counterexample"
+    "ga.priority.splitting.q06": "counterexample",
+    "ga.priority.free-abelian.q01": "definition",
+    "ga.priority.free-abelian.q02": "theorem",
+    "ga.priority.free-abelian.q03": "calculation",
+    "ga.priority.free-abelian.q04": "calculation",
+    "ga.priority.free-abelian.q05": "counterexample",
+    "ga.priority.free-abelian.q06": "application",
+    "ga.priority.separable.q01": "definition",
+    "ga.priority.separable.q02": "theorem",
+    "ga.priority.separable.q03": "calculation",
+    "ga.priority.separable.q04": "calculation",
+    "ga.priority.separable.q05": "counterexample",
+    "ga.priority.separable.q06": "application",
+    "ga.priority.cyclotomic.q01": "definition",
+    "ga.priority.cyclotomic.q02": "theorem",
+    "ga.priority.cyclotomic.q03": "calculation",
+    "ga.priority.cyclotomic.q04": "calculation",
+    "ga.priority.cyclotomic.q05": "application",
+    "ga.priority.cyclotomic.q06": "counterexample"
   },
   "mappings": {
     "df/0": [
@@ -133,7 +151,7 @@
       "ga.priority.finitefield"
     ],
     "fraleigh/38": [
-      "ga.priority.freegroups"
+      "ga.priority.free-abelian"
     ],
     "fraleigh/39": [
       "ga.priority.freegroups"
@@ -169,10 +187,10 @@
       "ga.priority.splitting"
     ],
     "fraleigh/51": [
-      "ga.priority.splitting"
+      "ga.priority.separable"
     ],
     "fraleigh/55": [
-      "ga.priority.splitting"
+      "ga.priority.cyclotomic"
     ]
   },
   "coverage": [
