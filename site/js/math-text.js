@@ -4925,7 +4925,36 @@ MA.mathText = (() => {
     if(plain<text.length)out.push({kind:'text',text:text.slice(plain)});
     return out;
   }
+  // Complete numeric fields have unambiguous boundaries.
+  // Never apply this rule to a fragment of a prose sentence.
+  function numericFieldTex(raw) {
+    const s=raw.replace(/−/g,'-');
+    const n='[+-]?\\d+(?:\\.\\d+)?';
+    const f='[+-]?\\d+\\s*/\\s*[1-9]\\d*';
+    const num=new RegExp('^(?:'+n+')$');
+    const frac=new RegExp('^([+-]?)(\\d+)\\s*/\\s*([1-9]\\d*)$');
+    const item=new RegExp('^(?:'+n+'|'+f+')$');
+    const format=v=>{
+      const m=frac.exec(v);
+      return m?m[1]+'\\frac{'+m[2]+'}{'+m[3]+'}':v;
+    };
+    if(num.test(s)||frac.test(s))return format(s);
+    if(/^[+-]?\d+(?:\.\d+)?%$/.test(s))return s.slice(0,-1)+'\\%';
+    const left=s[0],right=s.at(-1);
+    if((left==='('||left==='[')&&(right===')'||right===']')||left==='{'&&right==='}'){
+      const values=s.slice(1,-1).split(',').map(v=>v.trim());
+      if(values.length<2&&left!=='{')return null;
+      if(!values.every(v=>item.test(v)))return null;
+      return (left==='{'?'\\{':left)+values.map(format).join(',')+(right==='}'?'\\}':right);
+    }
+    return null;
+  }
   function migratedParts(text, strict=false) {
+    const raw=String(text??'');
+    if(!authored.has(raw)){
+      const numeric=numericFieldTex(raw);
+      if(numeric!==null)return [{kind:'tex',raw,tex:numeric,display:false,converted:true}];
+    }
     return texParts(text,strict).flatMap(p=>{
       if(p.kind==='tex')return [p];
       const out=[];let last=0;
