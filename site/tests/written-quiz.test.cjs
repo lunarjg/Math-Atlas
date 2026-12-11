@@ -14,6 +14,25 @@ const skipTitle=require('./skip-title.cjs');
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
     await page.locator('body[data-ready]').waitFor({timeout:90000});
+    // Real offline KaTeX, including accessible MathML, scripts, fonts and graceful fallback.
+    const math=await page.evaluate(async()=>{
+      const box=document.createElement('div');document.body.append(box);
+      box.append(MA.mathText.render('한국어 \\(\\operatorname{Gal}(\\mathbb F_{p^n}/\\mathbb F_p)\\) \\[\\frac{1}{2}\\]'));
+      const mathml=box.querySelectorAll('.katex-mathml math').length;
+      const hasScripts=!!box.querySelector('msup,msub,msubsup');
+      await document.fonts.ready;
+      const fonts=await document.fonts.load('16px KaTeX_Main');
+      const fallback=MA.mathText.render('\\(\\frac{1}{\\)').querySelector('.math-fallback')?.textContent;
+      const forbidden=MA.mathText.render('\\(\\href{https://example.org}{x}\\)').querySelector('a');
+      box.remove();
+      return {version:katex.version,mathml,hasScripts,fontLoaded:fonts.some(f=>f.status==='loaded'),fallback,forbidden:!!forbidden};
+    });
+    assert.equal(math.version,'0.19.1');
+    assert.equal(math.mathml,2);
+    assert.ok(math.hasScripts&&math.fontLoaded);
+    assert.equal(math.fallback,'\\(\\frac{1}{\\)');
+    assert.equal(math.forbidden,false);
+
     await page.evaluate(()=>{
       const book=MA.app.cat.byId.get('conway'),stage=book.stages.find(s=>s.n===4);
       const bank=MA.challenge.bank(book.id,stage.n);
