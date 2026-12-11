@@ -1,3 +1,9 @@
+## 100-question chapter-depth expansion (2026-12-11)
+
+Added 100 original questions in 10 topics across 13 previously unmapped chapters in 8 books: Munkres (products, paracompactness, Baire), Kelley (uniform spaces), Lickorish/Rolfsen (Jones, Alexander, branched covers), Weibel/Vermani (group (co)homology), Conway/Lang (normal families, harmonic functions). Types: 40 standard definitions/characterizations, 20 theorem recall, 30 exercises, 10 applications; 9 written integers. Roles: 69 chapter-only, 26 shared, 5 synthesis; provisional only. Existing mappings and IDs preserved; exact-prompt collision screening against all 25 previous loaders passed.
+
+Totals: 4705 distinct assigned prompts, 2025/5451 playable chapters, 432 playable books, 650 written answers, 1452 assigned distinct boss candidates. 387 books and 54/55 fields have candidates. Coverage report regenerated from the actual catalog and world memberships. Existing repository question-test logic passed 79119 assertions in isolated JavaScript using a require/assert shim; 400 explicit grading checks passed. Native CI and independent mathematical review pending. No merge or deployment. See docs/chapter-depth-4-types.json.
+
 ## Startup
 
 The initial loading layer owns the screen until the game has rendered. Native progress follows

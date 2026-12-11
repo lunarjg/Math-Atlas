@@ -1164,7 +1164,7 @@ const banks={
       "id": "depth4.normal.q10",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "unit disk의 holomorphic functions f_n이 모든 n에서 abs(f_n)≤1이고 한 점 집합에서 서로 같은 pointwise limit를 갖는다. 그 집합이 disk 내부 accumulation point를 가지면?",
+      "prompt": "unit disk의 holomorphic functions f_n이 모든 n에서 abs(f_n)≤1이고 disk 내부에 accumulation point가 있는 부분집합에서 pointwise converge한다면?",
       "why": "Montel로 subsequential limits를 얻고 identity theorem으로 유일성을 보인다.",
       "choices": [
         "전체 수열이 locally uniformly 한 holomorphic limit로 수렴한다",

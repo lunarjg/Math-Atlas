@@ -1,19 +1,19 @@
 {
   "version": 1,
-  "sourceCommit": "9968334ff46415bca618269f81998dfe216d8cce",
+  "sourceCommit": "705267866c49aa1935eb186b630e45c67e3c8920",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 4756,
-    "distinctPrompts": 4609,
+    "registeredIds": 4856,
+    "distinctPrompts": 4709,
     "rolesById": {
-      "chapter": 3333,
-      "shared": 1175,
-      "synthesis": 248
+      "chapter": 3402,
+      "shared": 1201,
+      "synthesis": 253
     },
     "distinctRole": {
-      "chapter": 3188,
-      "shared": 1175,
-      "synthesis": 246
+      "chapter": 3257,
+      "shared": 1201,
+      "synthesis": 251
     },
     "heldAliasGroups": 0,
     "legacyCandidates": 97,
@@ -23,14 +23,14 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
     "fieldsWithFiveCandidates": 53,
-    "assignedIds": 4751,
-    "assignedDistinctPrompts": 4605,
+    "assignedIds": 4851,
+    "assignedDistinctPrompts": 4705,
     "assignedDistinctRole": {
-      "chapter": 3184,
-      "shared": 1175,
-      "synthesis": 246
+      "chapter": 3253,
+      "shared": 1201,
+      "synthesis": 251
     },
-    "assignedBossWritten": 428,
+    "assignedBossWritten": 434,
     "unassignedIds": 5,
     "unassignedDistinctPrompts": 4
   },
@@ -143,9 +143,9 @@
       "id": "munkres",
       "field": "point-set",
       "totalChapters": 14,
-      "coveredChapters": 6,
-      "candidates": 26,
-      "synthesis": 4
+      "coveredChapters": 9,
+      "candidates": 34,
+      "synthesis": 5
     },
     {
       "id": "lee-top",
@@ -271,9 +271,9 @@
       "id": "conway",
       "field": "complex",
       "totalChapters": 12,
-      "coveredChapters": 3,
-      "candidates": 21,
-      "synthesis": 4
+      "coveredChapters": 5,
+      "candidates": 26,
+      "synthesis": 6
     },
     {
       "id": "folland",
@@ -351,8 +351,8 @@
       "id": "weibel",
       "field": "homological",
       "totalChapters": 10,
-      "coveredChapters": 3,
-      "candidates": 12,
+      "coveredChapters": 4,
+      "candidates": 16,
       "synthesis": 3
     },
     {
@@ -567,8 +567,8 @@
       "id": "vermani",
       "field": "homological",
       "totalChapters": 12,
-      "coveredChapters": 5,
-      "candidates": 16,
+      "coveredChapters": 6,
+      "candidates": 20,
       "synthesis": 3
     },
     {
@@ -1103,8 +1103,8 @@
       "id": "kelley",
       "field": "point-set",
       "totalChapters": 8,
-      "coveredChapters": 2,
-      "candidates": 7,
+      "coveredChapters": 3,
+      "candidates": 11,
       "synthesis": 0
     },
     {
@@ -1159,9 +1159,9 @@
       "id": "lang-ca",
       "field": "complex",
       "totalChapters": 16,
-      "coveredChapters": 7,
-      "candidates": 24,
-      "synthesis": 4
+      "coveredChapters": 8,
+      "candidates": 27,
+      "synthesis": 5
     },
     {
       "id": "loh",
@@ -3279,9 +3279,9 @@
       "id": "lickorish-kt",
       "field": "geom-top",
       "totalChapters": 16,
-      "coveredChapters": 3,
-      "candidates": 16,
-      "synthesis": 2
+      "coveredChapters": 6,
+      "candidates": 26,
+      "synthesis": 4
     },
     {
       "id": "marker-mt",
@@ -3391,8 +3391,8 @@
       "id": "rolfsen-kl",
       "field": "geom-top",
       "totalChapters": 11,
-      "coveredChapters": 3,
-      "candidates": 16,
+      "coveredChapters": 4,
+      "candidates": 19,
       "synthesis": 2
     },
     {
@@ -3636,7 +3636,7 @@
       "label": "호몰로지 대수",
       "books": 7,
       "booksWithCandidates": 6,
-      "distinctCandidates": 20,
+      "distinctCandidates": 24,
       "matchedBooks": 6,
       "missingBooks": [
         "gm"
@@ -3706,7 +3706,7 @@
       "label": "복소해석",
       "books": 14,
       "booksWithCandidates": 13,
-      "distinctCandidates": 40,
+      "distinctCandidates": 45,
       "matchedBooks": 13,
       "missingBooks": [
         "silver"
@@ -3746,7 +3746,7 @@
       "label": "점집합 위상수학",
       "books": 8,
       "booksWithCandidates": 8,
-      "distinctCandidates": 44,
+      "distinctCandidates": 56,
       "matchedBooks": 8,
       "missingBooks": [],
       "emptyBooks": [],
@@ -4295,7 +4295,7 @@
       "label": "기하적 위상수학",
       "books": 8,
       "booksWithCandidates": 3,
-      "distinctCandidates": 16,
+      "distinctCandidates": 26,
       "matchedBooks": 3,
       "missingBooks": [
         "benedetti-petronio",
@@ -4351,7 +4351,7 @@
       "label": "대수학",
       "books": 63,
       "booksWithCandidates": 58,
-      "distinctCandidates": 268,
+      "distinctCandidates": 272,
       "matchedBooks": 58,
       "missingBooks": [
         "gm",
@@ -4395,7 +4395,7 @@
       "label": "해석학",
       "books": 106,
       "booksWithCandidates": 101,
-      "distinctCandidates": 407,
+      "distinctCandidates": 412,
       "matchedBooks": 100,
       "missingBooks": [
         "arnold-ode",
@@ -4420,7 +4420,7 @@
       "label": "기하·위상",
       "books": 82,
       "booksWithCandidates": 72,
-      "distinctCandidates": 427,
+      "distinctCandidates": 449,
       "matchedBooks": 72,
       "missingBooks": [
         "benedetti-petronio",
