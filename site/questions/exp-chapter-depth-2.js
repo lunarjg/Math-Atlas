@@ -343,7 +343,7 @@ const banks={
       "id": "depth.ricci.q07",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "n=4, Ric≥12g이면 Bonnet–Myers bound는?",
+      "prompt": "완비 연결 4차원 Riemannian manifold에서 Ric≥12g이면 Bonnet–Myers diameter bound는?",
       "why": "(n−1)k=12에서 k=4이다.",
       "choices": [
         "π/2",

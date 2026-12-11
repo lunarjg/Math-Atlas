@@ -4,6 +4,7 @@ on:
     branches: [development]
     paths:
       - 'site/**'
+      - 'tools/vendor_katex.mjs'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -24,13 +25,18 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/vendor_katex.mjs
+      - run: node site/tests/katex.test.cjs
       - uses: actions/configure-pages@v5
       - name: Stage the public game
         env:
           ATLAS_ACCOUNT_ORIGIN: ${{ vars.ATLAS_ACCOUNT_ORIGIN }}
         run: |
           mkdir _site
-          cp -R site/{index.html,style.css,accounts.css,library.css,title.css,catalog.js,covers,fonts,js,questions} _site/
+          cp -R site/{index.html,style.css,accounts.css,library.css,title.css,catalog.js,covers,fonts,js,questions,vendor} _site/
           node --input-type=module <<'NODE'
           import { readFileSync, writeFileSync } from 'node:fs';
           import { createHash } from 'node:crypto';

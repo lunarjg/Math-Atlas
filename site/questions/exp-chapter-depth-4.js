@@ -33,7 +33,7 @@ const banks={
       "id": "depth4.product.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "곱공간 ∏X_i로 가는 연속함수 f의 표준 판정 조건은?",
+      "prompt": "product topology를 준 곱공간 ∏X_i로 가는 함수 f가 연속일 필요충분조건은?",
       "why": "product topology는 projection들을 연속으로 만드는 가장 약한 위상이다.",
       "choices": [
         "모든 π_i∘f가 연속이다",
@@ -663,7 +663,7 @@ const banks={
       "id": "depth4.alexander.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "knot exterior X의 infinite cyclic cover를 정하는 표준 homomorphism은?",
+      "prompt": "S³ 안의 knot exterior X의 infinite cyclic cover를 정하는 표준 homomorphism은?",
       "why": "abelianization에서 meridian을 1로 보낸다.",
       "choices": [
         "π₁(X)→H₁(X;ℤ)≅ℤ",
@@ -728,7 +728,7 @@ const banks={
       "id": "depth4.alexander.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "knot Alexander polynomial의 breadth와 Seifert genus g의 표준 부등식은?",
+      "prompt": "S³ 안의 knot의 Alexander polynomial breadth와 Seifert genus g의 표준 부등식은?",
       "why": "minimal genus Seifert surface의 matrix는 크기 2g이다.",
       "choices": [
         "breadth Δ_K≤2g",
@@ -776,7 +776,7 @@ const banks={
       "id": "depth4.alexander.q10",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "어떤 knot의 Alexander polynomial breadth가 8이다. Seifert genus에 대한 결론은?",
+      "prompt": "S³ 안의 어떤 knot의 Alexander polynomial breadth가 8이다. Seifert genus에 대한 결론은?",
       "why": "breadth bound는 하한만 주며 equality는 자동이 아니다.",
       "choices": [
         "g≥4",

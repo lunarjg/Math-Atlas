@@ -1072,7 +1072,7 @@ const banks={
       "id": "next.fuchsian.q04",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "γ∈SL₂(R)의 action에서 Im γz는?",
+      "prompt": "γ=[[a,b],[c,d]]∈SL₂(R)이고 z가 upper half-plane에 있을 때 Möbius action의 Im γz는?",
       "why": "determinant 1을 이용한다.",
       "choices": [
         "Im z/|cz+d|²",

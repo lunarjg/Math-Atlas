@@ -419,7 +419,7 @@ const banks={
       "id": "depth.hilbert.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "standard graded k-algebra의 standard grading 조건은?",
+      "prompt": "finitely generated nonnegatively graded k-algebra의 standard grading 조건은?",
       "why": "degree one generators가 전체를 생성한다.",
       "choices": [
         "A₀=k이고 A₁이 algebra를 생성",
@@ -432,7 +432,7 @@ const banks={
       "id": "depth.hilbert.q04",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "Hilbert polynomial of standard graded algebra의 정의적 특징은?",
+      "prompt": "finitely generated standard graded k-algebra의 Hilbert polynomial이 갖는 정의적 특징은?",
       "why": "eventual polynomial behavior이다.",
       "choices": [
         "충분히 큰 정수 n에서 Hilbert function과 일치",
@@ -458,7 +458,7 @@ const banks={
       "id": "depth.hilbert.q06",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "finite-dimensional graded pieces를 갖는 graded exact sequence 0→M'→M→M''→0에서 Hilbert series 관계는?",
+      "prompt": "각 graded piece가 유한차원이고 모든 사상이 degree 0인 exact sequence 0→M'→M→M''→0에서 Hilbert series 관계는?",
       "why": "degreewise dimension의 additivity이다.",
       "choices": [
         "H_M=H_M'+H_M''",
@@ -597,7 +597,7 @@ const banks={
       "id": "depth.stanley.q07",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "서로 연결되지 않은 두 vertices의 Stanley–Reisner ideal은?",
+      "prompt": "정확히 두 vertices와 공집합 및 두 singleton faces만 갖는 simplicial complex의 Stanley–Reisner ideal은?",
       "why": "두 vertex를 포함하는 edge가 없다.",
       "choices": [
         "(x₁x₂)",
@@ -936,7 +936,7 @@ const banks={
       "prompt": "Cartan homomorphism K₀(R)→G₀(R)의 기본 작용은?",
       "why": "inclusion of projective modules이다.",
       "choices": [
-        "projective module class를 그 module의 G₀ class로 보냄",
+        "finitely generated projective module class를 그 module의 G₀ class로 보냄",
         "모든 module을 its dual로",
         "모든 class를 0으로"
       ],

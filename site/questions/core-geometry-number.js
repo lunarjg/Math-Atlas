@@ -111,7 +111,7 @@
     ["trivial",2,"trivial 실수 bundle의 양의 차수 Stiefel–Whitney class는?",["모두 0","모두 1","모두 비영"],"점 위 bundle의 pullback이다."],
     ["section",3,"paracompact Hausdorff 기저 위 랭크 r>0 실수 bundle이 nowhere-zero section을 가지면?",["wᵣ(E)=0","w₁(E)≠0 반드시","wᵣ(E)≠0 반드시"],"trivial line summand를 분리하고 Whitney 공식과 랭크 조건을 사용한다."],
     ["rp",3,"ℝP²의 tautological real line bundle γ의 w₁은?",["H¹(ℝP²;F₂)의 비영 생성원","0","H²(ℝP²;F₂)의 생성원"],"표준 차수 1 생성원이다."],
-    ["sum2",3,"w(E)=1+a, w(F)=1+b (a,b는 차수 1)일 때 w₂(E⊕F)는?",["a∪b","a+b","0 항상"],"곱 (1+a)(1+b)의 차수 2 성분이다."],
+    ["sum2",3,"같은 base space 위 real bundles E,F에서 w(E)=1+a, w(F)=1+b (a,b는 차수 1)일 때 w₂(E⊕F)는?",["a∪b","a+b","0 항상"],"곱 (1+a)(1+b)의 차수 2 성분이다."],
     ["rpsum",3,"ℝP²의 tautological real line γ 두 개를 Whitney sum하면 w₂(γ⊕γ)는?",["t² (t=w₁(γ))","0","t"],"(1+t)²=1+t² over F₂이다."],
     ["natural",2,"continuous f:B′→B와 real vector bundle E→B에 대해 wᵢ(f*E)는?",["f*wᵢ(E)","wᵢ(E)와 무관","항상 0"],"naturality이다."],
     ["stable",3,"E⊕ε^k가 trivial이면 E의 positive-degree Stiefel–Whitney classes는?",["모두 0","모두 nonzero","w₁만 반드시 nonzero"],"w(ε^k)=1이다."],
@@ -142,7 +142,7 @@
     ["underlying",3,"복소 랭크 r인 E의 underlying real bundle에 complex orientation을 주면 Euler class는?",["cᵣ(E)","c₁(E) 항상","0 항상"],"top Chern class와 Euler class의 일치이다."],
     ["mod2",3,"complex bundle E의 underlying real bundle E_ℝ에 대해?",["w₂ₖ는 cₖ의 mod 2 환원이고 홀수 차수 w는 0","w₁은 c₁과 항상 같다","모든 wᵢ가 0이다"],"line bundle에서 성립하고 splitting principle로 일반화한다."],
     ["cp",3,"ℂP¹의 tautological complex line bundle L의 c₁을 complex orientation의 fundamental class와 pairing한 값은?",["integer","-1"],"L=O(−1)이고 O(1)의 c₁이 양의 생성원이다."],
-    ["sum2",3,"line bundles L,M에서 c₁(L)=a,c₁(M)=b이면 c₂(L⊕M)는?",["a∪b","a+b","0 항상"],"(1+a)(1+b)의 차수 4 성분이다."],
+    ["sum2",3,"같은 base space 위 complex line bundles L,M에서 c₁(L)=a,c₁(M)=b이면 c₂(L⊕M)는?",["a∪b","a+b","0 항상"],"(1+a)(1+b)의 차수 4 성분이다."],
     ["cpdual",2,"ℂP¹의 O(1)의 first Chern number는? complex orientation을 사용한다.",["integer","1"],"tautological bundle의 dual이다."],
     ["stable",2,"E⊕ε^k가 trivial complex bundle이면 positive-degree Chern classes는?",["모두 0","모두 1","c₁만 반드시 nonzero"],"Whitney formula와 c(ε^k)=1이다."],
     ["dual-general",3,"complex vector bundle E의 dual에서 cᵢ(E*)는?",["(-1)^i cᵢ(E)","cᵢ(E) 항상","0 항상"],"각 Chern root의 부호를 반전한다."],
@@ -160,8 +160,8 @@
   ]);
   topic("rep.character",[
     ["degree",1,"유한군의 유한 차원 복소 representation V의 character χ(e)는?",["dim V","0 항상","|G| 항상"],"항등행렬의 trace이다."],
-    ["sum",2,"V⊕W의 character는?",["χ_V+χ_W","χ_Vχ_W","χ_V−χ_W"],"블록 대각행렬 trace의 합이다."],
-    ["tensor",2,"V⊗W의 character는?",["χ_Vχ_W","χ_V+χ_W","0 항상"],"텐서곱 선형변환의 trace는 trace의 곱이다."],
+    ["sum",2,"같은 군의 유한차원 representations V,W에 대해 V⊕W의 character는?",["χ_V+χ_W","χ_Vχ_W","χ_V−χ_W"],"블록 대각행렬 trace의 합이다."],
+    ["tensor",2,"같은 군과 같은 체 위 유한차원 representations V,W에 대해 V⊗W의 character는?",["χ_Vχ_W","χ_V+χ_W","0 항상"],"텐서곱 선형변환의 trace는 trace의 곱이다."],
     ["class",2,"character가 class function인 이유는?",["켤레 원소의 표현행렬이 닮음이다","모든 표현행렬이 항등행렬이다","군이 반드시 아벨군이다"],"trace는 similarity invariant이다."],
     ["ortho",3,"유한군 G의 서로 다른 복소 기약 characters의 표준 내적은?",["integer","0"],"character orthogonality이다."],
     ["sumdim",3,"위수 12인 유한군의 서로 동형이 아닌 복소 기약 representations의 차원 제곱합은?",["integer","12"],"regular representation의 각 기약 중복도는 그 차원이다."],

@@ -148,7 +148,7 @@ const banks={
       "id": "ex.heat.q02",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "u_t=u_xx, u(x,0)=sin(2x)의 해는?",
+      "prompt": "열방정식 u_t=u_xx, u(x,0)=sin(2x)의 해 중 하나는?",
       "why": "공간 이차미분은 −4를 곱한다.",
       "choices": [
         "e⁻⁴ᵗsin(2x)",
@@ -339,7 +339,7 @@ const banks={
       "id": "ex.wave.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "실수선의 파동방정식 u_tt=c²u_xx에서 초기 변위와 속도가 모두 [−1,1] 밖에서 0이면 t≥0의 해는 어디서 반드시 0인가?",
+      "prompt": "c>0인 실수선의 파동방정식 u_tt=c²u_xx에서 초기 변위와 속도가 모두 [−1,1] 밖에서 0이면 t≥0의 해는 어디서 반드시 0인가?",
       "why": "유한 전파 속도로부터 따른다.",
       "choices": [
         "|x|>1+ct",
@@ -684,7 +684,7 @@ const banks={
       "id": "ex.elliptic.q04",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "균일 타원형 대칭행렬 A(x)의 조건은?",
+      "prompt": "실대칭 계수행렬 A(x)의 uniform ellipticity에 필요한 균일한 양의 하계 조건은?",
       "why": "이차형식의 균일 양의 하계이다.",
       "choices": [
         "ξᵀA(x)ξ≥λ|ξ|²인 λ>0 존재",
@@ -697,7 +697,7 @@ const banks={
       "id": "ex.elliptic.q05",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "H₀¹에서 ∫|∇u|²=0인 약해는?",
+      "prompt": "유계 Lipschitz 영역 Ω에서 u∈H₀¹(Ω)이고 ∫|∇u|²=0이면?",
       "why": "Poincaré 부등식에 따른다.",
       "choices": [
         "0",
@@ -723,7 +723,7 @@ const banks={
       "id": "ex.elliptic.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "Lax–Milgram에서 coercivity의 전형적 조건은?",
+      "prompt": "실수 Hilbert space에서 bilinear form a의 Lax–Milgram coercivity 조건은?",
       "why": "쌍선형형식이 norm을 제어한다.",
       "choices": [
         "a(u,u)≥α‖u‖², α>0",
@@ -912,7 +912,7 @@ const banks={
       "prompt": "2π 주기 복소 Fourier 계수의 정규화는?",
       "why": "기저 eⁱⁿˣ의 직교성을 사용한다.",
       "choices": [
-        "cₙ=(1/2π)∫f(x)e⁻ⁱⁿˣdx",
+        "cₙ=(1/2π)∫₀²π f(x)e⁻ⁱⁿˣ dx",
         "cₙ=∫f(x)eⁱⁿˣdx",
         "cₙ=f(n)"
       ],
@@ -1165,7 +1165,7 @@ const banks={
       "id": "ex.convolution.q01",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "L¹ 함수 f,g의 convolution f*g(x)는?",
+      "prompt": "ℝⁿ 위 L¹ 함수 f,g의 convolution f*g(x)의 a.e. 정의는?",
       "why": "이동 적분으로 정의한다.",
       "choices": [
         "∫f(x−y)g(y)dy",
@@ -2676,10 +2676,10 @@ const banks={
       "id": "ex.ode-existence.q08",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "연립 ODE를 적분방정식으로 표현할 때 y(t)는?",
+      "prompt": "초기값 y(0)=y₀인 연립 ODE y′=f(t,y)의 적분방정식에서 y(t)는?",
       "why": "초기시점에서 적분한다.",
       "choices": [
-        "y₀+∫f(s,y(s))ds",
+        "y₀+∫₀ᵗ f(s,y(s)) ds",
         "∫y(s)ds만",
         "f(t,y(t))"
       ],

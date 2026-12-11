@@ -624,7 +624,7 @@ const data=[
    [
     "tensor",
     2,
-    "∫f dμ=2, ∫g dν=3이고 f,g integrable이면 ∫f(x)g(y)d(μ×ν)는?",
+    "두 σ-finite measure spaces에서 ∫f dμ=2, ∫g dν=3이고 f,g integrable이면 ∫f(x)g(y)d(μ×ν)는?",
     [
      "integer",
      "6"
@@ -1245,7 +1245,7 @@ const data=[
    [
     "degree",
     2,
-    "Sⁿ→Sⁿ의 degree가 −3인 map이 homotopy class로 identity와 같은가?",
+    "n≥1일 때 Sⁿ→Sⁿ의 degree가 −3인 map이 identity와 homotopic한가?",
     [
      "아니다",
      "그렇다",

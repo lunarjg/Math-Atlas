@@ -76,7 +76,7 @@ const PICKS = [
       // Choices are shown in a shuffled order; the correct one is found by its text.
       let shuffledSeen = false;
       for (const group of await groups.all()) {
-        const prompt = (await group.locator('legend').textContent()).replace(/^\d+\. /, '');
+        const prompt = await group.locator('legend').getAttribute('data-raw-prompt');
         const q = bank.find(x => x.prompt === prompt);
         assert.ok(q, 'drawn prompt is in the chapter bank: ' + prompt);
         if (q.written) await group.locator('input[type=text]').fill(q.answer);

@@ -1,0 +1,3427 @@
+{
+  "date": "2026-12-11",
+  "sourceAuditRevision": "20158a4b9541d378e86ff26e3552db4d059b33bc",
+  "reviewedRevision": "23b47b079256f0f5f5a33527ae2ce4f2d1ed2210",
+  "scope": "Every residual-symbol candidate in math-migration-audit-{1,2,3}.json, not all 4856 registered questions.",
+  "method": "Read complete prompt, answer, distractors and explanation for every listed ID; identical legacy records reviewed together. Check theorem hypotheses, choice uniqueness as a general claim, calculations and explanation. This is author self-review, not independent proof certification or exhaustive TeX migration.",
+  "counts": {
+    "reviewed": 682,
+    "amendedInThisPass": 33,
+    "noNewAmendmentInThisPass": 649,
+    "registeredAfterEdits": 4856,
+    "isolatedGradeChecks": 13268,
+    "gradeContractErrors": 0
+  },
+  "records": [
+    {
+      "id": "ca-functions.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-derivative.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-integral.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-int-app.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-int-app.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-series.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-power.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-polar.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-jacobian.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-change.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-matrix.legacy-2",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-matrix.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-matrix.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-ode1.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-odesys.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-trig.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-inverse.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-sequences.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-sequences.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-uniform.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-real.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-complete.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-complex.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-pi.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-pi.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-transcend.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-distribution.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-series-product.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-series-product.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-mvt.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-construction.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-calculus-intro.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-calculus-intro.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-extended-apps.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-extended-apps.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-deriv.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-deriv.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-deriv.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-deriv.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-cont.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-cont.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-limits-cont.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-function-model.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-series-improper.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-series-mixed.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-vectors-matrices.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-polar-complex.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-elem-trans.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-inverse-int.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-ode-linear.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-general-intro.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-general-intro.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-apostol-intro-ode.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-openstax-int.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-deriv-theory.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-deriv-theory.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-mdiff.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca-lebesgue.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-induction.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-induction.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-binomial.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-binomial.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-generating.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-generating.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-planar.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-planar.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-ramsey.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-order.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-sums.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-asymptotics.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-asymptotics.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-basics.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-quantifiers.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-quantifiers.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-functions.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-advanced-counting.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-advanced-counting.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-running-time.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-running-time.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-machines.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-alteration.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-second-moment.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-second-moment.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-lll.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-lll.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-correlation.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-correlation.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-correlation.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-concentration.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-poisson.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-randomgraph.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-phase.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-entropy.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-mapcolor.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-hamilton.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-hamilton.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-minors.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-connected.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-tutte-matching.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-rational-apps.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-transfer.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-transfer.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-catalan.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-catalan.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-saddle.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-mobius.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-rational-series.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "di-rational-series.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-turan.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-vdw.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-hadamard.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-design.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-gaussian.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-gaussian.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-gaussian.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-mobius.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "vw-symmetric.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-axioms.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-variable.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-density.legacy-4",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-transform.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-transform.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-ineq.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-ineq.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-clt.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-clt.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-sampling.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-sim.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-ecdf.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-bootstrap.legacy-2",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-dag.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-dag.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-dag.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-smooth.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-orthosmooth.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-mixed.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pr-renewal.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-models.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-second.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-higher.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-linsys.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-linsys.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-planar-system.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-global.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-cycles.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-circuits.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-mechanics.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-mechanics.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-lorenz.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-maps.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-maps.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-homoclinic.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-homoclinic.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-exist.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-exist.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-exist.legacy-5",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-bifurcate.legacy-1",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-bifurcate.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-bifurcate.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-circle.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-circle.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-hopf.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-hopf.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ode-proof.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-direct.legacy-5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-induction.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-strong.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-strong.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-functions.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-functions.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-relations.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-setproof.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-setproof.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-setproof.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-cases.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-unique.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-def.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-reading.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-reading.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-pythagoras.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-analysis.legacy-4",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-algebra.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-general.legacy-3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-general.legacy-4",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-extrema.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-forward.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-specialize.legacy-2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "pf-negate.legacy-1",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "group.homomorphism.kernel",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "group.subgroup.indexone",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "top.continuity.quotient",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "top.continuity.bijection",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "top.compact.extreme",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.pi1.circle",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.pi1.retract",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.vankampen.higher",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.covering.lift",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.covering.circle",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.covering.cover-not",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.covering.looplift",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.homology.cycles",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.homology.rp2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.homology.chain",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.homology.boundary",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.homology.sphere-product",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.holomorphic.derivative",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.holomorphic.cr-failure",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.cauchy.estimate",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.cauchy.growth",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.cauchy.estimate-num",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.singularity.rouche-inner",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cx.mapping.schwarz",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cohomology.cp-ring",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cohomology.rp-square",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cellular.rp-boundary",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cellular.pair",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cellular.rp5",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.basis.quotient",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.basis.sum",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.basis.hyperplane",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.rank-null",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.inject",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.surj",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.comp",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.matrix",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.projection",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.basis-image",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.kernel",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.image",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.maps.change",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.eigen.multiplicity",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.eigen.jordan3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.inner.inner.cs",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.inner.inner.complement",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.inner.inner.norm",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "la.inner.inner.double",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.seq.squeeze",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.series.necessary",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.series.ratio",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.series.comparison",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.series.ratio-fast",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.sequence.series.alternating-error",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.sqrt",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.ivt",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.sequence",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.extension",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.lipschitz",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.extreme",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.continuity.counter",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.derivative.mvt",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.derivative.boundedderiv",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.continuity.derivative.convex",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.definition",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.mtest",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.counter",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.geometric",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.sup",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.cauchybound",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.powerseries",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.uniform.product",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.basic.cantor",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.integration.fatou",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.integration.dct",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.integration.zero",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.integration.integrable",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.minkowski",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.complete",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.embedding",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.indicator",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.convergence",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.lp.norm-l2",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.banach.bounded",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.banach.operatornorm",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "nt.congruence.linear",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "nt.congruence.square",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "nt.congruence.square3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.smooth.rank",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.smooth.chain",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.derham.zero",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.derham.circle",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.derham.stokes",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.bundle.local",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.sw.whitney",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.sw.sum2",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.sw.rpsum",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.sw.natural",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.sw.stable",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.euler.sum",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.whitney",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.dual",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.tensor",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.sum2",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.stable",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.chern.tensor3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.basic.definition",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.basic.invariant",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.basic.quotient",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.character.sum",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.character.tensor",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "rep.induction.transitive",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.curves.length",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.curves.helix",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.curvature.gauss",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.curvature.mean",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.metric.length",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dg.metric.metric-scale",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.morse.weakineq",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.transverse.definition",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "dt.transverse.codim",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.duality.pd",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.duality.top",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.basic.id",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.basic.iso",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.basic.opp",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.basic.poset",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.adjoint.hom",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.localization.universal",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.primary.radical",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.primary.primary",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.primary.radprod",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.primary.nil",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ag.tangent.affine",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.basic.gl",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.basic.sl",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.solvable.derived",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.root.a3",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.bracket",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.he",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.hf",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.dim",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.weights",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.trivial",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.adjoint",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "lie.sl2.tensor",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ant.padic.abs",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ant.padic.series",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.riemann.criterion",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ra.riemann.bound",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "top.separation.urysohn",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.measurable.def",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.measurable.compose",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.convergence.measure",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.convergence.lp",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.product.fubini",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "measure.product.tensor",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hilbert.projection",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hilbert.bessel",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hilbert.sum",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hahnbanach.real",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hahnbanach.embed",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hahnbanach.surj",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.hahnbanach.unique",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.weak.weak",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.weak.strong",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.weak.normlsc",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fa.weak.seq",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.higher.def",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.higher.degree",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cw.skelet",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.cw.cellular",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.chains",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.boundary",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.disk",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.empty",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.interval",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.excision",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.relative.h0",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.product.tensor",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.product.cupdegree",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.product.commute",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "at.product.sphere",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ha.tensor.universal",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ha.tensor.counter",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ha.tensor.homadj",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ha.flat.torsion",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.monad.alg",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.monad.free",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "cat.monad.kleisli",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ag.sheaf.presheaf",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ca.completion.kernel",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.duality.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.lp.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.lp.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.lp.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.lp.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.interp.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.quad.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.matrixsolve.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.ode.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.channel.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.channel.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.sourcecode.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.asympt.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ap.forms.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.laplace.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.heat.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.heat.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.heat.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.wave.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.wave.q07",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.sobolev.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q04",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q07",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.elliptic.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.distributions.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.distributions.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.distributions.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.fseries.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.ftransform.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.convolution.q01",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.convolution.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.convolution.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.convolution.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.maximal.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.maximal.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.maximal.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.maximal.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.maximal.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.interpolation.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.interpolation.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.compact-op.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.selfadjoint.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.perturb.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.scattering.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.scattering.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.ode-existence.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.ode-existence.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.ode-existence.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.linear-ode.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.gamma.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.ergodic.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.complex-dyn.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.complex-dyn.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.semisimple.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.galois.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.hopf.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.hopf.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.braided.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.braided.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.braided.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.braided.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.dirichlet.q06",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.zeta.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.modular.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.modular.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.length.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.length.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.metric-map.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.metric-map.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.symplectic.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.capacity.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.capacity.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.capacity.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.moment.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.cardinal.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.computability.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "ex.scv.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.filter.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.choice.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.choice.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.flat.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.lie-alg.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.hardy.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.hardy.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.hardy.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.hardy.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.hardy.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.weight.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.weight.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.weight.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.weight.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.weight.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.conservation.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "def.lagrangian.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.riemann-metric.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.geodesic.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.smooth.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.smooth.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.smooth.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.transverse.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.transverse.q04",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.transverse.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.forms.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.derham.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.spectral-sequence.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.fibration.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.fibration.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.homotopy.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kzero.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kzero.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kzero.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.abelian-cat.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.abelian-cat.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.abelian-cat.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kan.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kan.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kan.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kan.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.poset-adj.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.poset-adj.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.poset-adj.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.poset-adj.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.poset-adj.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.martingale.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.martingale.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.brownian.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.ito.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.ito.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.ito.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.markov.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.rep-char.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.rep-char.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.rep-char.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.compact-lie.q07",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.induced.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.induced.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q03",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.asymptotic.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.projective.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.euclid.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.euclid.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.depth.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.foundation-set.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.foundation-set.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.holomorphic.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.fuchsian.q04",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.mobius.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.locally-convex.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cauchy.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cauchy.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cauchy.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cauchy.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cauchy.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.qinteger.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.qinteger.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.functional-dual.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.functional-dual.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.morse.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.gauss-bonnet.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.gauss-bonnet.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.gauss-bonnet.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.monad.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.monad.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.monad.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.monad.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cw.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.cw.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.conditional.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.conditional.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.conditional.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.conditional.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.kone.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.serre-ss.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.limit-laws.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "next.regular-cat.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.characteristic.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.characteristic.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.cup.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.duality.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.duality.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.uniformization.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.rr.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.elliptic-functions.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.elliptic-functions.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.holomorphic-bundle.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.holomorphic-bundle.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.localizations.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.dedekind.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.poisson-process.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.banach-algebra.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.residue.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.residue.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.residue.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.affine-morphism.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.affine-morphism.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.affine-morphism.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.affine-morphism.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.fiber-product.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.fiber-product.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.fiber-product.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.coupling.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.coupling.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.hitting.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.eilenberg-maclane.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "fill.eilenberg-maclane.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.energy.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.ricci.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.ricci.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.ricci.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.ricci.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.harmonic-map.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.harmonic-map.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.harmonic-map.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.local-coeff.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.bordism.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.steenrod.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.steenrod.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.bockstein.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.analytic-cont.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.serre-dual.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.serre-dual.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.abel.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.abel.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.runge.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.runge.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.proper.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.proper.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.proper.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.differentials.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.differentials.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.differentials.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.differentials.q05",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.blowup.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.hilbert.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.hilbert.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.stanley.q07",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.stanley.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.stanley.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.determinantal.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.milnor-k2.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.gzero.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.gzero.q03",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.gzero.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.enriched.q02",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.enriched.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.enriched.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.reedy.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.reedy.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.reedy.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.mixing.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.mixing.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.networks.q06",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.girsanov.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.girsanov.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth.localtime.q01",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.product.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.product.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.paracompact.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.uniform.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.uniform.q08",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.alexander.q01",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.alexander.q06",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.alexander.q10",
+      "contentReview": "self-reviewed-amended",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.groupcoh.q03",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.normal.q04",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.normal.q07",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.normal.q09",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    },
+    {
+      "id": "depth4.normal.q10",
+      "contentReview": "self-reviewed-no-new-amendment",
+      "formulaMigration": "not certified complete"
+    }
+  ]
+}

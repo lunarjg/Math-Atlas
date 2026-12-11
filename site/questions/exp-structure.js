@@ -804,7 +804,7 @@ const banks={
       "id": "ex.galois.q04",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "Q(i,√2)의 Galois group은?",
+      "prompt": "Q(i,√2)/Q의 Galois group은?",
       "why": "두 제곱근의 부호를 독립적으로 바꾼다.",
       "choices": [
         "C₂×C₂",
@@ -830,7 +830,7 @@ const banks={
       "id": "ex.galois.q06",
       "difficulty": 3,
       "language": "ko",
-      "prompt": "Gal(L/K)≅S₃일 때 index 2 중간체에 대응하는 subgroup의 위수는?",
+      "prompt": "유한 Galois extension L/K에서 Gal(L/K)≅S₃이고 중간체 E가 [E:K]=2이면 Gal(L/E)의 위수는?",
       "why": "[E:K]=[G:H]=2이다.",
       "written": {
         "type": "integer",
@@ -879,7 +879,7 @@ const banks={
       "difficulty": 2,
       "language": "ko",
       "prompt": "characteristic p에서 xᵖ−a의 도함수는?",
-      "why": "p=0인 계수체이다.",
+      "why": "characteristic p인 체에서 정수 p의 상은 0이다.",
       "choices": [
         "0",
         "px^(p−1)≠0",
@@ -1580,7 +1580,7 @@ const banks={
       "id": "ex.dirichlet.q06",
       "difficulty": 3,
       "language": "ko",
-      "prompt": "mod q의 모든 character에 대해 Σχ χ(a) over χ는 a∈(Z/q)×일 때?",
+      "prompt": "양의 정수 q에 대해 a∈(Z/q)×이고 χ가 모든 Dirichlet characters mod q를 돌 때 Σχ χ(a)는?",
       "why": "dual group orthogonality이다.",
       "choices": [
         "a=1이면 φ(q), 아니면 0",
