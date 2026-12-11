@@ -20,6 +20,7 @@ Read this file to continue the review work. It records the independent review (r
 | MA-09 | — | Pre-fix study logs without `credited` (preview users only) | Open |
 | MA-02 | P1 | Midnight split of study time | Open |
 | Flaky | — | `loading.test.cjs` "HUD … stay invisible" fails intermittently | Open; also on `development` (1 of 4 runs), so not in CI |
+| Flaky | — | `site.test.cjs` "Coast is visible" and "progress survives a reload" | Open. PR 8 CI attempt 1 failed both, attempt 2 passed; locally Coast failed 1 of 3 runs. In the failed reload the page came back with the progress from its first load (685 XP, 765-character JSON), so the localStorage writes made later in that session were lost across the reload in headless Chromium. In-session reads were correct. Root cause not yet confirmed |
 | MA-04 | P1 | Definition-first / kind mix fails in multi-topic chapters | Open |
 | MA-05 | P1 | Study day validation | Open |
 | Banks | P1 | PR #1 commit `8079d27` not yet integrated | Open |
