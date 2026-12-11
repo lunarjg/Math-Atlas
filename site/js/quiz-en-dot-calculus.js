@@ -4240,5 +4240,1109 @@ MA.quizEnglish.register({
       "\\(9\\)",
       "\\(2\\)"
     ]
+  },
+  "ca-ode1.legacy-1": {
+    "source": [
+      "y′=2y, y(0)=3의 해는?",
+      "분리형 방정식의 해 Ce²ˣ에 초기조건을 적용한다.",
+      "3e²ˣ",
+      "2e³ˣ",
+      "3+2x"
+    ],
+    "en": [
+      "What is the solution of \\(y'=2y\\) with \\(y(0)=3\\)?",
+      "Apply the initial condition to the separable equation's general solution \\(Ce^{2x}\\).",
+      "\\(3e^{2x}\\)",
+      "\\(2e^{3x}\\)",
+      "\\(3+2x\\)"
+    ]
+  },
+  "ca-apostol-intro-ode.legacy-1": {
+    "source": [
+      "y′=2y, y(0)=3의 해는?",
+      "분리형 방정식의 해 Ce²ˣ에 초기조건을 적용한다.",
+      "3e²ˣ",
+      "2e³ˣ",
+      "3+2x"
+    ],
+    "en": [
+      "What is the solution of \\(y'=2y\\) with \\(y(0)=3\\)?",
+      "Apply the initial condition to the separable equation's general solution \\(Ce^{2x}\\).",
+      "\\(3e^{2x}\\)",
+      "\\(2e^{3x}\\)",
+      "\\(3+2x\\)"
+    ]
+  },
+  "ca-ode1.legacy-2": {
+    "source": [
+      "y′=y(1−y)의 평형해는?",
+      "상수해는 우변의 영점이다.",
+      "y=0과 y=1",
+      "y=1만",
+      "y=eˣ"
+    ],
+    "en": [
+      "What are the equilibrium solutions of \\(y'=y(1-y)\\)?",
+      "Constant solutions occur at the zeros of the right-hand side.",
+      "\\(y=0\\) and \\(y=1\\)",
+      "Only \\(y=1\\)",
+      "\\(y=e^x\\)"
+    ]
+  },
+  "ca-apostol-intro-ode.legacy-2": {
+    "source": [
+      "y′=y(1−y)의 평형해는?",
+      "상수해는 우변의 영점이다.",
+      "y=0과 y=1",
+      "y=1만",
+      "y=eˣ"
+    ],
+    "en": [
+      "What are the equilibrium solutions of \\(y'=y(1-y)\\)?",
+      "Constant solutions occur at the zeros of the right-hand side.",
+      "\\(y=0\\) and \\(y=1\\)",
+      "Only \\(y=1\\)",
+      "\\(y=e^x\\)"
+    ]
+  },
+  "ca-ode1.legacy-3": {
+    "source": [
+      "y′+2y=x를 풀 때 쓸 적분인자는?",
+      "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다.",
+      "e²ˣ",
+      "eˣ²",
+      "2x"
+    ],
+    "en": [
+      "Which integrating factor can be used to solve \\(y'+2y=x\\)?",
+      "The integrating factor is \\(\\exp(\\int 2\\,dx)\\), which turns the left-hand side into \\((e^{2x}y)'\\).",
+      "\\(e^{2x}\\)",
+      "\\(e^{x^2}\\)",
+      "\\(2x\\)"
+    ]
+  },
+  "ca-ode-linear.legacy-1": {
+    "source": [
+      "y′+2y=x를 풀 때 쓸 적분인자는?",
+      "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다.",
+      "e²ˣ",
+      "eˣ²",
+      "2x"
+    ],
+    "en": [
+      "Which integrating factor can be used to solve \\(y'+2y=x\\)?",
+      "The integrating factor is \\(\\exp(\\int 2\\,dx)\\), which turns the left-hand side into \\((e^{2x}y)'\\).",
+      "\\(e^{2x}\\)",
+      "\\(e^{x^2}\\)",
+      "\\(2x\\)"
+    ]
+  },
+  "ca-apostol-intro-ode.legacy-3": {
+    "source": [
+      "y′+2y=x를 풀 때 쓸 적분인자는?",
+      "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다.",
+      "e²ˣ",
+      "eˣ²",
+      "2x"
+    ],
+    "en": [
+      "Which integrating factor can be used to solve \\(y'+2y=x\\)?",
+      "The integrating factor is \\(\\exp(\\int 2\\,dx)\\), which turns the left-hand side into \\((e^{2x}y)'\\).",
+      "\\(e^{2x}\\)",
+      "\\(e^{x^2}\\)",
+      "\\(2x\\)"
+    ]
+  },
+  "ca-ode1.legacy-4": {
+    "source": [
+      "y′=x+y의 방향장에서 점 (1,2)의 선분 기울기는?",
+      "방정식의 우변에 점의 좌표를 대입한다.",
+      "3",
+      "2",
+      "−1"
+    ],
+    "en": [
+      "In the slope field of \\(y'=x+y\\), what is the slope at \\((1,2)\\)?",
+      "Substitute the coordinates of the point into the right-hand side.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-ode1.legacy-5": {
+    "source": [
+      "y′=−y, y(0)=2를 간격 h=0.1의 오일러법으로 한 번 전진하면?",
+      "y₁=y₀+h(−y₀)=2−0.2이다.",
+      "1.8",
+      "2.2",
+      "0.2"
+    ],
+    "en": [
+      "Starting from \\(y(0)=2\\) for the equation \\(y'=-y\\), what value does one Euler step of size \\(h=0.1\\) give?",
+      "The update is \\(y_1=y_0+h(-y_0)=2-0.2\\).",
+      "\\(1.8\\)",
+      "\\(2.2\\)",
+      "\\(0.2\\)"
+    ]
+  },
+  "ca-ode2.legacy-1": {
+    "source": [
+      "y″−3y′+2y=0의 특성근은?",
+      "r²−3r+2=(r−1)(r−2)이다.",
+      "1, 2",
+      "−1, −2",
+      "0, 3"
+    ],
+    "en": [
+      "What are the characteristic roots of \\(y''-3y'+2y=0\\)?",
+      "The characteristic polynomial factors as \\(r^2-3r+2=(r-1)(r-2)\\).",
+      "\\(1,2\\)",
+      "\\(-1,-2\\)",
+      "\\(0,3\\)"
+    ]
+  },
+  "ca-ode-linear.legacy-2": {
+    "source": [
+      "y″−3y′+2y=0의 특성근은?",
+      "r²−3r+2=(r−1)(r−2)이다.",
+      "1, 2",
+      "−1, −2",
+      "0, 3"
+    ],
+    "en": [
+      "What are the characteristic roots of \\(y''-3y'+2y=0\\)?",
+      "The characteristic polynomial factors as \\(r^2-3r+2=(r-1)(r-2)\\).",
+      "\\(1,2\\)",
+      "\\(-1,-2\\)",
+      "\\(0,3\\)"
+    ]
+  },
+  "ca-after-calc.legacy-3": {
+    "source": [
+      "y″−3y′+2y=0의 특성근은?",
+      "r²−3r+2=(r−1)(r−2)이다.",
+      "1, 2",
+      "−1, −2",
+      "0, 3"
+    ],
+    "en": [
+      "What are the characteristic roots of \\(y''-3y'+2y=0\\)?",
+      "The characteristic polynomial factors as \\(r^2-3r+2=(r-1)(r-2)\\).",
+      "\\(1,2\\)",
+      "\\(-1,-2\\)",
+      "\\(0,3\\)"
+    ]
+  },
+  "ca-apostol-intro-ode.legacy-4": {
+    "source": [
+      "y″−3y′+2y=0의 특성근은?",
+      "r²−3r+2=(r−1)(r−2)이다.",
+      "1, 2",
+      "−1, −2",
+      "0, 3"
+    ],
+    "en": [
+      "What are the characteristic roots of \\(y''-3y'+2y=0\\)?",
+      "The characteristic polynomial factors as \\(r^2-3r+2=(r-1)(r-2)\\).",
+      "\\(1,2\\)",
+      "\\(-1,-2\\)",
+      "\\(0,3\\)"
+    ]
+  },
+  "ca-ode2.legacy-2": {
+    "source": [
+      "y″+4y=0, y(0)=1, y′(0)=0의 해는?",
+      "y″=−4y이며 두 초기조건이 코사인 항을 선택한다.",
+      "cos(2x)",
+      "sin(2x)",
+      "cos(4x)"
+    ],
+    "en": [
+      "What is the solution of \\(y''+4y=0\\) with \\(y(0)=1\\) and \\(y'(0)=0\\)?",
+      "Because \\(y''=-4y\\), the angular frequency is \\(2\\), and the initial conditions select the cosine term.",
+      "\\(\\cos(2x)\\)",
+      "\\(\\sin(2x)\\)",
+      "\\(\\cos(4x)\\)"
+    ]
+  },
+  "ca-ode-linear.legacy-3": {
+    "source": [
+      "y″+4y=0, y(0)=1, y′(0)=0의 해는?",
+      "y″=−4y이며 두 초기조건이 코사인 항을 선택한다.",
+      "cos(2x)",
+      "sin(2x)",
+      "cos(4x)"
+    ],
+    "en": [
+      "What is the solution of \\(y''+4y=0\\) with \\(y(0)=1\\) and \\(y'(0)=0\\)?",
+      "Because \\(y''=-4y\\), the angular frequency is \\(2\\), and the initial conditions select the cosine term.",
+      "\\(\\cos(2x)\\)",
+      "\\(\\sin(2x)\\)",
+      "\\(\\cos(4x)\\)"
+    ]
+  },
+  "ca-apostol-intro-ode.legacy-5": {
+    "source": [
+      "y″+4y=0, y(0)=1, y′(0)=0의 해는?",
+      "y″=−4y이며 두 초기조건이 코사인 항을 선택한다.",
+      "cos(2x)",
+      "sin(2x)",
+      "cos(4x)"
+    ],
+    "en": [
+      "What is the solution of \\(y''+4y=0\\) with \\(y(0)=1\\) and \\(y'(0)=0\\)?",
+      "Because \\(y''=-4y\\), the angular frequency is \\(2\\), and the initial conditions select the cosine term.",
+      "\\(\\cos(2x)\\)",
+      "\\(\\sin(2x)\\)",
+      "\\(\\cos(4x)\\)"
+    ]
+  },
+  "ca-ode2.legacy-3": {
+    "source": [
+      "y″−2y′+y=0에서 eˣ와 독립인 해 하나는?",
+      "특성근 1이 중근이므로 두 번째 해가 xeˣ이다.",
+      "xeˣ",
+      "2eˣ",
+      "e⁻ˣ"
+    ],
+    "en": [
+      "Which solution of \\(y''-2y'+y=0\\) is linearly independent of \\(e^x\\)?",
+      "The characteristic root \\(1\\) is repeated, so a second independent solution is \\(xe^x\\).",
+      "\\(xe^x\\)",
+      "\\(2e^x\\)",
+      "\\(e^{-x}\\)"
+    ]
+  },
+  "ca-ode-linear.legacy-4": {
+    "source": [
+      "y″−2y′+y=0에서 eˣ와 독립인 해 하나는?",
+      "특성근 1이 중근이므로 두 번째 해가 xeˣ이다.",
+      "xeˣ",
+      "2eˣ",
+      "e⁻ˣ"
+    ],
+    "en": [
+      "Which solution of \\(y''-2y'+y=0\\) is linearly independent of \\(e^x\\)?",
+      "The characteristic root \\(1\\) is repeated, so a second independent solution is \\(xe^x\\).",
+      "\\(xe^x\\)",
+      "\\(2e^x\\)",
+      "\\(e^{-x}\\)"
+    ]
+  },
+  "ca-ode2.legacy-4": {
+    "source": [
+      "m x″+k x=0 (m,k>0)의 진동 각진동수는?",
+      "표준형 x″+ω²x=0과 계수를 비교한다.",
+      "√(k/m)",
+      "k/m",
+      "√(m/k)"
+    ],
+    "en": [
+      "What is the angular frequency of \\(mx''+kx=0\\) when \\(m,k>0\\)?",
+      "Compare coefficients after writing the equation as \\(x''+\\omega^2x=0\\).",
+      "\\(\\sqrt{k/m}\\)",
+      "\\(k/m\\)",
+      "\\(\\sqrt{m/k}\\)"
+    ]
+  },
+  "ca-ode2.legacy-5": {
+    "source": [
+      "y″+y=1의 특정해 하나는?",
+      "상수 1은 좌변에 대입하면 그대로 1이다.",
+      "y=1",
+      "y=sin x",
+      "y=0"
+    ],
+    "en": [
+      "Which is a particular solution of \\(y''+y=1\\)?",
+      "Substituting the constant function \\(1\\) into the left-hand side gives \\(1\\).",
+      "\\(y=1\\)",
+      "\\(y=\\sin x\\)",
+      "\\(y=0\\)"
+    ]
+  },
+  "ca-ode-linear.legacy-5": {
+    "source": [
+      "y″+y=1의 특정해 하나는?",
+      "상수 1은 좌변에 대입하면 그대로 1이다.",
+      "y=1",
+      "y=sin x",
+      "y=0"
+    ],
+    "en": [
+      "Which is a particular solution of \\(y''+y=1\\)?",
+      "Substituting the constant function \\(1\\) into the left-hand side gives \\(1\\).",
+      "\\(y=1\\)",
+      "\\(y=\\sin x\\)",
+      "\\(y=0\\)"
+    ]
+  },
+  "ca-odesys.legacy-1": {
+    "source": [
+      "X′=AX에서 Av=λv이면 v에서 출발하는 해는?",
+      "미분하면 λe^(λt)v이고 AX와 일치한다.",
+      "e^(λt)v",
+      "eᵗλv",
+      "v+tλ"
+    ],
+    "en": [
+      "For \\(X'=AX\\), if \\(Av=\\lambda v\\), what is the solution with \\(X(0)=v\\)?",
+      "Differentiation gives \\(\\lambda e^{\\lambda t}v\\), which equals \\(AX\\).",
+      "\\(e^{\\lambda t}v\\)",
+      "\\(e^t\\lambda v\\)",
+      "\\(v+t\\lambda\\)"
+    ]
+  },
+  "ca-odesys.legacy-2": {
+    "source": [
+      "x′=x, y′=−y의 원점은?",
+      "한 방향에서는 멀어지고 다른 방향에서는 접근한다.",
+      "안장점",
+      "점근 안정 결절점",
+      "중심점"
+    ],
+    "en": [
+      "How is the origin classified for \\(x'=x,\\ y'=-y\\)?",
+      "Solutions move away from the origin in one eigendirection and toward it in the other.",
+      "A saddle point",
+      "An asymptotically stable node",
+      "A center"
+    ]
+  },
+  "ca-odesys.legacy-3": {
+    "source": [
+      "x′=−y, y′=x인 해에서 일정한 양은?",
+      "시간 미분하면 2x(−y)+2yx=0이다.",
+      "x²+y²",
+      "x+y",
+      "x−y"
+    ],
+    "en": [
+      "Which quantity is constant along solutions of \\(x'=-y,\\ y'=x\\)?",
+      "Differentiating with respect to time gives \\(2x(-y)+2yx=0\\).",
+      "\\(x^2+y^2\\)",
+      "\\(x+y\\)",
+      "\\(x-y\\)"
+    ]
+  },
+  "ca-odesys.legacy-4": {
+    "source": [
+      "대각행렬 diag(−1,−3)이 주는 X′=AX의 모든 해는 t→∞에서?",
+      "각 성분은 초기값에 각각 e⁻ᵗ 또는 e⁻³ᵗ를 곱한 것이므로 t→∞에서 0으로 수렴한다.",
+      "원점에 접근",
+      "무한히 커짐",
+      "원점 둘레로 등속 회전"
+    ],
+    "en": [
+      "What happens to every solution of \\(X'=AX\\) as \\(t\\to\\infty\\) if \\(A=\\operatorname{diag}(-1,-3)\\)?",
+      "The components are the initial components multiplied by \\(e^{-t}\\) and \\(e^{-3t}\\), respectively, so both tend to zero.",
+      "It approaches the origin.",
+      "It grows without bound.",
+      "It rotates about the origin at constant speed."
+    ]
+  },
+  "ca-odesys.legacy-5": {
+    "source": [
+      "y″+y=0을 u=y,v=y′로 1계 연립식으로 바꾸면?",
+      "새 변수의 정의와 y″=−y를 사용한다.",
+      "u′=v, v′=−u",
+      "u′=−v, v′=u",
+      "u′=u, v′=v"
+    ],
+    "en": [
+      "What first-order system results from setting \\(u=y,\\ v=y'\\) in \\(y''+y=0\\)?",
+      "Use the definitions of the new variables and \\(y''=-y\\).",
+      "\\(u'=v,\\ v'=-u\\)",
+      "\\(u'=-v,\\ v'=u\\)",
+      "\\(u'=u,\\ v'=v\\)"
+    ]
+  },
+  "ca-numeric.legacy-1": {
+    "source": [
+      "f(x)=x²−2의 영점을 뉴턴법으로 x₀=1에서 한 번 근사하면?",
+      "x₁=x₀−f(x₀)/f′(x₀)=1+1/2이다.",
+      "3/2",
+      "2",
+      "1/2"
+    ],
+    "en": [
+      "What is the result of one Newton step from \\(x_0=1\\) to approximate a zero of \\(f(x)=x^2-2\\)?",
+      "The update is \\(x_1=x_0-f(x_0)/f'(x_0)=1+1/2\\).",
+      "\\(3/2\\)",
+      "\\(2\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ca-after-calc.legacy-1": {
+    "source": [
+      "f(x)=x²−2의 영점을 뉴턴법으로 x₀=1에서 한 번 근사하면?",
+      "x₁=x₀−f(x₀)/f′(x₀)=1+1/2이다.",
+      "3/2",
+      "2",
+      "1/2"
+    ],
+    "en": [
+      "What is the result of one Newton step from \\(x_0=1\\) to approximate a zero of \\(f(x)=x^2-2\\)?",
+      "The update is \\(x_1=x_0-f(x_0)/f'(x_0)=1+1/2\\).",
+      "\\(3/2\\)",
+      "\\(2\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ca-numeric.legacy-2": {
+    "source": [
+      "길이 8인 초기 구간을 이분법으로 세 번 줄인 뒤 남는 구간의 길이는?",
+      "매번 길이가 절반이 되어 8/2³이다.",
+      "1",
+      "2",
+      "4"
+    ],
+    "en": [
+      "Starting with an interval of length \\(8\\), what interval length remains after three bisection steps?",
+      "Each step halves the length, leaving \\(8/2^3\\).",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ca-numeric.legacy-3": {
+    "source": [
+      "[0,1]에서 x²의 적분을 한 구간 사다리꼴 공식으로 근사하면?",
+      "양 끝 함숫값 0과 1의 평균에 길이 1을 곱한다.",
+      "1/2",
+      "1/3",
+      "1/4"
+    ],
+    "en": [
+      "What does the single-panel trapezoidal rule give for the integral of \\(x^2\\) over \\([0,1]\\)?",
+      "Multiply the average of the endpoint values \\(0,1\\) by the interval length \\(1\\).",
+      "\\(1/2\\)",
+      "\\(1/3\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "ca-numeric.legacy-4": {
+    "source": [
+      "중점법 하나의 구간으로 [0,2]에서 x²의 적분을 근사하면?",
+      "중점 x=1의 함수값 1에 구간 길이 2를 곱한다.",
+      "2",
+      "4",
+      "8/3"
+    ],
+    "en": [
+      "What does the single-panel midpoint rule give for the integral of \\(x^2\\) over \\([0,2]\\)?",
+      "The value at the midpoint \\(x=1\\) is \\(1\\); multiply it by the interval length \\(2\\).",
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(8/3\\)"
+    ]
+  },
+  "ca-numeric.legacy-5": {
+    "source": [
+      "심프슨 공식이 한 패널에서 항상 정확히 적분하는 다항식의 최대 차수는?",
+      "중점과 양 끝점의 가중합은 3차 항까지 적분값과 일치한다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "Up to what degree does single-panel Simpson's rule integrate all polynomials exactly?",
+      "The weighted sum of the midpoint and endpoint values agrees with the integral for terms through degree \\(3\\).",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ca-trig.legacy-1": {
+    "source": [
+      "라디안 단위에서 sin x의 x=0에서의 도함수는?",
+      "도함수 cos x를 0에서 계산한다.",
+      "1",
+      "0",
+      "−1"
+    ],
+    "en": [
+      "With angles measured in radians, what is the derivative of \\(\\sin x\\) at \\(x=0\\)?",
+      "Evaluate its derivative \\(\\cos x\\) at \\(0\\).",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-trig.legacy-2": {
+    "source": [
+      "cos²x+sin²x의 값은?",
+      "단위원 위의 점 (cos x,sin x)에 피타고라스 정리를 적용한다.",
+      "1",
+      "cos(2x)",
+      "2"
+    ],
+    "en": [
+      "What is \\(\\cos^2x+\\sin^2x\\)?",
+      "Apply the Pythagorean theorem to the point \\((\\cos x,\\sin x)\\) on the unit circle.",
+      "\\(1\\)",
+      "\\(\\cos(2x)\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-trig.legacy-3": {
+    "source": [
+      "tan x가 정의되는 곳에서 그 도함수는?",
+      "sin x/cos x에 몫의 법칙을 쓴다.",
+      "1/cos²x",
+      "1/sin²x",
+      "−1/cos²x"
+    ],
+    "en": [
+      "Where \\(\\tan x\\) is defined, what is its derivative?",
+      "Apply the quotient rule to \\(\\sin x/\\cos x\\).",
+      "\\(1/\\cos^2x\\)",
+      "\\(1/\\sin^2x\\)",
+      "\\(-1/\\cos^2x\\)"
+    ]
+  },
+  "ca-trig.legacy-4": {
+    "source": [
+      "∫₀^π sin x dx는?",
+      "원시함수 −cos x의 양 끝값 차다.",
+      "2",
+      "0",
+      "π"
+    ],
+    "en": [
+      "What is \\(\\int_0^\\pi\\sin x\\,dx\\)?",
+      "Evaluate the antiderivative \\(-\\cos x\\) at the endpoints and subtract.",
+      "\\(2\\)",
+      "\\(0\\)",
+      "\\(\\pi\\)"
+    ]
+  },
+  "ca-trig.legacy-5": {
+    "source": [
+      "x→0일 때 (1−cos x)/x²의 극한은?",
+      "1−cos x=2sin²(x/2)와 sin u/u→1을 쓴다.",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "What is \\(\\lim_{x\\to0}(1-\\cos x)/x^2\\)?",
+      "Use \\(1-\\cos x=2\\sin^2(x/2)\\) and \\(\\sin u/u\\to1\\) as \\(u\\to0\\).",
+      "\\(1/2\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-explog.legacy-1": {
+    "source": [
+      "x>0에서 ln x의 도함수는?",
+      "ln은 지수함수의 역함수다.",
+      "1/x",
+      "ln x/x",
+      "eˣ"
+    ],
+    "en": [
+      "For \\(x>0\\), what is the derivative of \\(\\ln x\\)?",
+      "Use the inverse function rule, since \\(\\ln\\) is the inverse of the exponential.",
+      "\\(1/x\\)",
+      "\\((\\ln x)/x\\)",
+      "\\(e^x\\)"
+    ]
+  },
+  "ca-elem-trans.legacy-1": {
+    "source": [
+      "x>0에서 ln x의 도함수는?",
+      "ln은 지수함수의 역함수다.",
+      "1/x",
+      "ln x/x",
+      "eˣ"
+    ],
+    "en": [
+      "For \\(x>0\\), what is the derivative of \\(\\ln x\\)?",
+      "Use the inverse function rule, since \\(\\ln\\) is the inverse of the exponential.",
+      "\\(1/x\\)",
+      "\\((\\ln x)/x\\)",
+      "\\(e^x\\)"
+    ]
+  },
+  "ca-explog.legacy-2": {
+    "source": [
+      "2ˣ의 도함수는?",
+      "2ˣ=e^(x ln 2)에 연쇄법칙을 쓴다.",
+      "2ˣ ln 2",
+      "x·2ˣ⁻¹",
+      "2ˣ/ln 2"
+    ],
+    "en": [
+      "What is the derivative of \\(2^x\\)?",
+      "Write \\(2^x=e^{x\\ln2}\\) and use the chain rule.",
+      "\\(2^x\\ln2\\)",
+      "\\(x\\cdot2^{x-1}\\)",
+      "\\(2^x/\\ln2\\)"
+    ]
+  },
+  "ca-elem-trans.legacy-2": {
+    "source": [
+      "2ˣ의 도함수는?",
+      "2ˣ=e^(x ln 2)에 연쇄법칙을 쓴다.",
+      "2ˣ ln 2",
+      "x·2ˣ⁻¹",
+      "2ˣ/ln 2"
+    ],
+    "en": [
+      "What is the derivative of \\(2^x\\)?",
+      "Write \\(2^x=e^{x\\ln2}\\) and use the chain rule.",
+      "\\(2^x\\ln2\\)",
+      "\\(x\\cdot2^{x-1}\\)",
+      "\\(2^x/\\ln2\\)"
+    ]
+  },
+  "ca-explog.legacy-3": {
+    "source": [
+      "∫₁ᵉ (1/x)dx의 값은?",
+      "원시함수 ln x의 차 ln e−ln 1이다.",
+      "1",
+      "e−1",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\int_1^e (1/x)\\,dx\\)?",
+      "The antiderivative \\(\\ln x\\) gives \\(\\ln e-\\ln1\\).",
+      "\\(1\\)",
+      "\\(e-1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-elem-trans.legacy-3": {
+    "source": [
+      "∫₁ᵉ (1/x)dx의 값은?",
+      "원시함수 ln x의 차 ln e−ln 1이다.",
+      "1",
+      "e−1",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\int_1^e (1/x)\\,dx\\)?",
+      "The antiderivative \\(\\ln x\\) gives \\(\\ln e-\\ln1\\).",
+      "\\(1\\)",
+      "\\(e-1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-inverse-int.legacy-1": {
+    "source": [
+      "∫₁ᵉ (1/x)dx의 값은?",
+      "원시함수 ln x의 차 ln e−ln 1이다.",
+      "1",
+      "e−1",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\int_1^e (1/x)\\,dx\\)?",
+      "The antiderivative \\(\\ln x\\) gives \\(\\ln e-\\ln1\\).",
+      "\\(1\\)",
+      "\\(e-1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-explog.legacy-4": {
+    "source": [
+      "ln(ab)=ln a+ln b가 실수 로그로 성립하는 표준 조건은?",
+      "우변의 두 로그가 각각 실수로 정의되어야 한다.",
+      "a>0, b>0",
+      "ab<0",
+      "a+b>0이면 충분하다"
+    ],
+    "en": [
+      "Under what standard condition does \\(\\ln(ab)=\\ln a+\\ln b\\) hold for real logarithms?",
+      "Both logarithms on the right must be defined over the reals.",
+      "\\(a>0,\\ b>0\\)",
+      "\\(ab<0\\)",
+      "It is enough that \\(a+b>0\\)."
+    ]
+  },
+  "ca-explog.legacy-5": {
+    "source": [
+      "y=e^(−2x)의 x=0에서의 기울기는?",
+      "y′=−2e^(−2x)이다.",
+      "−2",
+      "−1",
+      "2"
+    ],
+    "en": [
+      "What is the slope of \\(y=e^{-2x}\\) at \\(x=0\\)?",
+      "The derivative is \\(y'=-2e^{-2x}\\).",
+      "\\(-2\\)",
+      "\\(-1\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-inverse.legacy-1": {
+    "source": [
+      "f가 미분 가능하고 f(2)=7, f′(2)=3이며 미분 가능한 역함수가 있다. (f⁻¹)′(7)은?",
+      "역함수 도함수는 대응하는 원래 기울기의 역수다.",
+      "1/3",
+      "3",
+      "1/7"
+    ],
+    "en": [
+      "Suppose \\(f(2)=7\\), \\(f'(2)=3\\), and \\(f\\) and its inverse are differentiable. What is \\((f^{-1})'(7)\\)?",
+      "The slope of the inverse is the reciprocal of the original slope at the corresponding point.",
+      "\\(1/3\\)",
+      "\\(3\\)",
+      "\\(1/7\\)"
+    ]
+  },
+  "ca-inverse.legacy-2": {
+    "source": [
+      "x>0에서 f(x)=x²의 역함수는?",
+      "양의 가지로 제한한 제곱함수에는 양의 제곱근이 대응한다.",
+      "√x",
+      "±√x",
+      "1/x²"
+    ],
+    "en": [
+      "What is the inverse of \\(f(x)=x^2\\) restricted to \\(x>0\\)?",
+      "Restricting the square function to its positive branch yields the positive square root as inverse.",
+      "\\(\\sqrt x\\)",
+      "\\(\\pm\\sqrt x\\)",
+      "\\(1/x^2\\)"
+    ]
+  },
+  "ca-inverse.legacy-3": {
+    "source": [
+      "arctan x의 도함수는?",
+      "tan y=x에서 (1+tan²y)y′=1이다.",
+      "1/(1+x²)",
+      "1/√(1−x²)",
+      "−1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arctan x\\)?",
+      "Implicit differentiation of \\(\\tan y=x\\) gives \\((1+\\tan^2y)y'=1\\).",
+      "\\(1/(1+x^2)\\)",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/(1+x^2)\\)"
+    ]
+  },
+  "ca-elem-trans.legacy-4": {
+    "source": [
+      "arctan x의 도함수는?",
+      "tan y=x에서 (1+tan²y)y′=1이다.",
+      "1/(1+x²)",
+      "1/√(1−x²)",
+      "−1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arctan x\\)?",
+      "Implicit differentiation of \\(\\tan y=x\\) gives \\((1+\\tan^2y)y'=1\\).",
+      "\\(1/(1+x^2)\\)",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/(1+x^2)\\)"
+    ]
+  },
+  "ca-inverse-int.legacy-3": {
+    "source": [
+      "arctan x의 도함수는?",
+      "tan y=x에서 (1+tan²y)y′=1이다.",
+      "1/(1+x²)",
+      "1/√(1−x²)",
+      "−1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arctan x\\)?",
+      "Implicit differentiation of \\(\\tan y=x\\) gives \\((1+\\tan^2y)y'=1\\).",
+      "\\(1/(1+x^2)\\)",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/(1+x^2)\\)"
+    ]
+  },
+  "ca-inverse.legacy-4": {
+    "source": [
+      "−1<x<1에서 arcsin x의 도함수는?",
+      "주값 범위에서 cos(arcsin x)=√(1−x²)이다.",
+      "1/√(1−x²)",
+      "−1/√(1−x²)",
+      "1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arcsin x\\) on \\(-1<x<1\\)?",
+      "On the principal branch, \\(\\cos(\\arcsin x)=\\sqrt{1-x^2}\\).",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/\\sqrt{1-x^2}\\)",
+      "\\(1/(1+x^2)\\)"
+    ]
+  },
+  "ca-elem-trans.legacy-5": {
+    "source": [
+      "−1<x<1에서 arcsin x의 도함수는?",
+      "주값 범위에서 cos(arcsin x)=√(1−x²)이다.",
+      "1/√(1−x²)",
+      "−1/√(1−x²)",
+      "1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arcsin x\\) on \\(-1<x<1\\)?",
+      "On the principal branch, \\(\\cos(\\arcsin x)=\\sqrt{1-x^2}\\).",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/\\sqrt{1-x^2}\\)",
+      "\\(1/(1+x^2)\\)"
+    ]
+  },
+  "ca-inverse-int.legacy-4": {
+    "source": [
+      "−1<x<1에서 arcsin x의 도함수는?",
+      "주값 범위에서 cos(arcsin x)=√(1−x²)이다.",
+      "1/√(1−x²)",
+      "−1/√(1−x²)",
+      "1/(1+x²)"
+    ],
+    "en": [
+      "What is the derivative of \\(\\arcsin x\\) on \\(-1<x<1\\)?",
+      "On the principal branch, \\(\\cos(\\arcsin x)=\\sqrt{1-x^2}\\).",
+      "\\(1/\\sqrt{1-x^2}\\)",
+      "\\(-1/\\sqrt{1-x^2}\\)",
+      "\\(1/(1+x^2)\\)"
+    ]
+  },
+  "ca-inverse.legacy-5": {
+    "source": [
+      "엄격히 감소하는 실수 함수가 갖는 역함수는 치역에서 어떻게 변하는가?",
+      "입력 순서의 역전을 되돌리는 역함수 역시 순서를 뒤집는다.",
+      "엄격히 감소한다",
+      "엄격히 증가한다",
+      "상수이다"
+    ],
+    "en": [
+      "How does the inverse of a strictly decreasing real function behave on the original function's range?",
+      "The inverse of a strictly order-reversing function also reverses order.",
+      "It is strictly decreasing.",
+      "It is strictly increasing.",
+      "It is constant."
+    ]
+  },
+  "ca-sequences.legacy-1": {
+    "source": [
+      "aₙ=(2n+1)/(n+3)의 n→∞ 극한은?",
+      "분자와 분모를 n으로 나눈다.",
+      "2",
+      "1/3",
+      "∞"
+    ],
+    "en": [
+      "If \\(a_n=(2n+1)/(n+3)\\), what is its limit as \\(n\\to\\infty\\)?",
+      "Divide the numerator and denominator by \\(n\\).",
+      "\\(2\\)",
+      "\\(1/3\\)",
+      "\\(\\infty\\)"
+    ]
+  },
+  "ca-series-improper.legacy-1": {
+    "source": [
+      "aₙ=(2n+1)/(n+3)의 n→∞ 극한은?",
+      "분자와 분모를 n으로 나눈다.",
+      "2",
+      "1/3",
+      "∞"
+    ],
+    "en": [
+      "If \\(a_n=(2n+1)/(n+3)\\), what is its limit as \\(n\\to\\infty\\)?",
+      "Divide the numerator and denominator by \\(n\\).",
+      "\\(2\\)",
+      "\\(1/3\\)",
+      "\\(\\infty\\)"
+    ]
+  },
+  "ca-series-mixed.legacy-1": {
+    "source": [
+      "aₙ=(2n+1)/(n+3)의 n→∞ 극한은?",
+      "분자와 분모를 n으로 나눈다.",
+      "2",
+      "1/3",
+      "∞"
+    ],
+    "en": [
+      "If \\(a_n=(2n+1)/(n+3)\\), what is its limit as \\(n\\to\\infty\\)?",
+      "Divide the numerator and denominator by \\(n\\).",
+      "\\(2\\)",
+      "\\(1/3\\)",
+      "\\(\\infty\\)"
+    ]
+  },
+  "ca-sequences.legacy-2": {
+    "source": [
+      "aₙ=(−1)ⁿ은 어떤 수열인가?",
+      "짝수 부분수열과 홀수 부분수열의 극한이 다르다.",
+      "유계이지만 수렴하지 않는다",
+      "0으로 수렴한다",
+      "유계가 아니다"
+    ],
+    "en": [
+      "Which statement describes \\(a_n=(-1)^n\\)?",
+      "The even and odd subsequences have different limits.",
+      "It is bounded but does not converge.",
+      "It converges to \\(0\\).",
+      "It is unbounded."
+    ]
+  },
+  "ca-sequences.legacy-3": {
+    "source": [
+      "실수의 단조증가수열이 위로 유계이면?",
+      "실수의 완비성에 의해 항들의 상한으로 수렴한다.",
+      "수렴한다",
+      "반드시 결국 상수다",
+      "반드시 0으로 간다"
+    ],
+    "en": [
+      "What can be said about a nondecreasing real sequence bounded above?",
+      "Completeness of the real numbers implies convergence to the supremum of its terms.",
+      "It converges.",
+      "It must eventually be constant.",
+      "It must converge to zero."
+    ]
+  },
+  "ca-series-improper.legacy-2": {
+    "source": [
+      "실수의 단조증가수열이 위로 유계이면?",
+      "실수의 완비성에 의해 항들의 상한으로 수렴한다.",
+      "수렴한다",
+      "반드시 결국 상수다",
+      "반드시 0으로 간다"
+    ],
+    "en": [
+      "What can be said about a nondecreasing real sequence bounded above?",
+      "Completeness of the real numbers implies convergence to the supremum of its terms.",
+      "It converges.",
+      "It must eventually be constant.",
+      "It must converge to zero."
+    ]
+  },
+  "ca-numbers.legacy-3": {
+    "source": [
+      "실수의 단조증가수열이 위로 유계이면?",
+      "실수의 완비성에 의해 항들의 상한으로 수렴한다.",
+      "수렴한다",
+      "반드시 결국 상수다",
+      "반드시 0으로 간다"
+    ],
+    "en": [
+      "What can be said about a nondecreasing real sequence bounded above?",
+      "Completeness of the real numbers implies convergence to the supremum of its terms.",
+      "It converges.",
+      "It must eventually be constant.",
+      "It must converge to zero."
+    ]
+  },
+  "ca-sequences.legacy-4": {
+    "source": [
+      "aₙ→a인 실수 수열의 모든 부분수열은?",
+      "임의의 ε 근방에 원수열의 꼬리가 들어가면 부분수열의 꼬리도 들어간다.",
+      "a로 수렴한다",
+      "항상 단조이다",
+      "상수이다"
+    ],
+    "en": [
+      "If a real sequence satisfies \\(a_n\\to a\\), what is true of every subsequence?",
+      "Once the original sequence stays in an arbitrary \\(\\varepsilon\\)-neighborhood of \\(a\\), so does every subsequence eventually.",
+      "It converges to \\(a\\).",
+      "It is always monotone.",
+      "It is constant."
+    ]
+  },
+  "ca-sequences.legacy-5": {
+    "source": [
+      "aₙ=1/n에 대해 ε=0.01일 때 모든 n>N에서 aₙ<ε임을 보장하는 N은?",
+      "n>100이면 1/n<1/100이다.",
+      "100",
+      "10",
+      "1"
+    ],
+    "en": [
+      "For \\(a_n=1/n\\) and \\(\\varepsilon=0.01\\), which \\(N\\) guarantees \\(a_n<\\varepsilon\\) whenever \\(n>N\\)?",
+      "If \\(n>100\\), then \\(1/n<1/100\\).",
+      "\\(100\\)",
+      "\\(10\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-uniform.legacy-1": {
+    "source": [
+      "fₙ(x)=xⁿ이 [0,1]에서 점별로 수렴하는 함수는?",
+      "0≤x<1에서 거듭제곱이 작아지지만 1ⁿ=1이다.",
+      "x<1이면 0, x=1이면 1",
+      "항상 0",
+      "항상 1"
+    ],
+    "en": [
+      "To which function does \\(f_n(x)=x^n\\) converge pointwise on \\([0,1]\\)?",
+      "For \\(0\\le x<1\\) the powers tend to zero, whereas \\(1^n=1\\).",
+      "\\(0\\) for \\(x<1\\) and \\(1\\) for \\(x=1\\)",
+      "The constant function \\(0\\)",
+      "The constant function \\(1\\)"
+    ]
+  },
+  "ca-uniform.legacy-2": {
+    "source": [
+      "[0,1]에서 연속함수들이 균등수렴하면 극한함수는?",
+      "균등수렴은 구간 전체에 공통인 오차 제어를 준다.",
+      "연속이다",
+      "항상 미분 가능하다",
+      "항상 다항식이다"
+    ],
+    "en": [
+      "If a sequence of continuous functions converges uniformly on \\([0,1]\\), what is true of its limit?",
+      "Uniform convergence gives error control that is common to the entire interval.",
+      "It is continuous.",
+      "It is always differentiable.",
+      "It is always a polynomial."
+    ]
+  },
+  "ca-uniform.legacy-3": {
+    "source": [
+      "[0,1]에서 fₙ(x)=x/n과 영함수 사이의 상한노름 거리는?",
+      "절댓값의 최댓값이 x=1에서 1/n이다.",
+      "1/n",
+      "1/n²",
+      "1"
+    ],
+    "en": [
+      "On \\([0,1]\\), what is the supremum-norm distance from \\(f_n(x)=x/n\\) to the zero function?",
+      "The maximum absolute value is \\(1/n\\), attained at \\(x=1\\).",
+      "\\(1/n\\)",
+      "\\(1/n^2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-uniform.legacy-4": {
+    "source": [
+      "함수열의 균등수렴에서 정해진 ε>0에 대한 N은 무엇에 독립적인가?",
+      "모든 x에 대해 같은 N 이후 오차가 ε 미만이어야 한다.",
+      "정의역의 점 x",
+      "ε",
+      "함수열 자체"
+    ],
+    "en": [
+      "In uniform convergence of a sequence of functions, what is the index \\(N\\) chosen for a fixed \\(\\varepsilon>0\\) independent of?",
+      "The same \\(N\\) must keep the error below \\(\\varepsilon\\) for all \\(x\\) beyond that index.",
+      "The point \\(x\\) in the domain",
+      "\\(\\varepsilon\\)",
+      "The sequence of functions itself"
+    ]
+  },
+  "ca-uniform.legacy-5": {
+    "source": [
+      "모든 x에서 ∣gₙ(x)∣≤2⁻ⁿ (n≥1)이면 함수급수 Σgₙ은?",
+      "수렴 양항급수 Σ2⁻ⁿ이 있으므로 바이어슈트라스 M-판정을 적용한다.",
+      "균등수렴한다",
+      "반드시 상수함수로 수렴한다",
+      "반드시 발산한다"
+    ],
+    "en": [
+      "Suppose \\(\\lvert g_n(x)\\rvert\\le2^{-n}\\) for every \\(x\\) and every \\(n\\ge1\\). How does \\(\\sum g_n\\) behave?",
+      "Apply the Weierstrass M-test with the convergent positive series \\(\\sum 2^{-n}\\).",
+      "It converges uniformly.",
+      "It must converge to a constant function.",
+      "It must diverge."
+    ]
   }
 });
