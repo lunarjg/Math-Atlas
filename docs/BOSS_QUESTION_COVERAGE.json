@@ -3,15 +3,15 @@
   "sourceCommit": "8079d27aa914f6cd2fc7783b2954a5f95bb50389",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 4856,
-    "distinctPrompts": 4709,
+    "registeredIds": 4940,
+    "distinctPrompts": 4793,
     "rolesById": {
-      "chapter": 3402,
+      "chapter": 3486,
       "shared": 1201,
       "synthesis": 253
     },
     "distinctRole": {
-      "chapter": 3257,
+      "chapter": 3341,
       "shared": 1201,
       "synthesis": 251
     },
@@ -23,10 +23,10 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
     "fieldsWithFiveCandidates": 53,
-    "assignedIds": 4851,
-    "assignedDistinctPrompts": 4705,
+    "assignedIds": 4935,
+    "assignedDistinctPrompts": 4789,
     "assignedDistinctRole": {
-      "chapter": 3253,
+      "chapter": 3337,
       "shared": 1201,
       "synthesis": 251
     },
@@ -111,7 +111,7 @@
       "id": "fraleigh",
       "field": "general-algebra",
       "totalChapters": 57,
-      "coveredChapters": 17,
+      "coveredChapters": 26,
       "candidates": 51,
       "synthesis": 12
     },
@@ -119,7 +119,7 @@
       "id": "df",
       "field": "general-algebra",
       "totalChapters": 20,
-      "coveredChapters": 13,
+      "coveredChapters": 20,
       "candidates": 66,
       "synthesis": 18
     },
@@ -127,7 +127,7 @@
       "id": "hunger",
       "field": "general-algebra",
       "totalChapters": 11,
-      "coveredChapters": 4,
+      "coveredChapters": 7,
       "candidates": 30,
       "synthesis": 5
     },
@@ -135,7 +135,7 @@
       "id": "lang",
       "field": "general-algebra",
       "totalChapters": 21,
-      "coveredChapters": 7,
+      "coveredChapters": 11,
       "candidates": 47,
       "synthesis": 13
     },
@@ -519,7 +519,7 @@
       "id": "rotman-ama",
       "field": "general-algebra",
       "totalChapters": 10,
-      "coveredChapters": 2,
+      "coveredChapters": 3,
       "candidates": 5,
       "synthesis": 2
     },
@@ -527,7 +527,7 @@
       "id": "grillet",
       "field": "general-algebra",
       "totalChapters": 16,
-      "coveredChapters": 7,
+      "coveredChapters": 9,
       "candidates": 33,
       "synthesis": 6
     },
@@ -799,7 +799,7 @@
       "id": "aluffi",
       "field": "general-algebra",
       "totalChapters": 9,
-      "coveredChapters": 4,
+      "coveredChapters": 7,
       "candidates": 33,
       "synthesis": 8
     },
