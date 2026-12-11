@@ -58,6 +58,18 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Site update branch (claude/site-update, 2026-12-11)
+
+`claude/site-update` = `claude/friends-ranking` (title screen, friends by username, level ranking,
+sign-out, "remember me", study-time XP) merged with `claude/question-banks` (PR 1 banks in the
+game). Ready for review into `development`; not merged. Full run in headless Chromium with
+synthetic accounts and progress, all passed: questions, written-quiz, study, server 11 + library
+tests, world, loading, settings, friend links, accounts public and invite, title 58/58,
+question-banks 10/10, library 52/52, site 64/64 (the "Coast is visible" check, which fails
+intermittently on `development`, passed in this run). Not verified: real phones, Safari, Firefox,
+the GitHub Pages build of this branch, and the Oracle server, which needs a redeploy from the
+merged branch for the account features.
+
 ## Question banks in the game (claude/question-banks, 2026-12-11)
 
 Branch `claude/question-banks` = `chatgpt/topic-banks` at `7ae420e` (PR 1) plus three commits. It
