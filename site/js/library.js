@@ -1,4 +1,4 @@
-// The study library: a pixel-art reading room entered from a chapter's Study button.
+// The study library: a pixel-art reading room entered from the HUD or a chapter.
 //
 // Online (signed in on the account server) players sit in one shared room. The server assigns
 // seats and pushes the room over Server-Sent Events (see server/library.mjs). Without an account
@@ -16,7 +16,7 @@ MA.library = (() => {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(PREFS_KEY)) } catch { }
     const flag = (v, d) => typeof v === 'boolean' ? v : d;
-    return { consent: flag(raw?.consent, false), showBook: flag(raw?.showBook, true), showLevel: flag(raw?.showLevel, true), friendRequests: flag(raw?.friendRequests, false) };
+    return { consent: flag(raw?.consent, false), showBook: false, showLevel: false, friendRequests: flag(raw?.friendRequests, false) };
   }
   function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify({ v: 1, ...p })) } catch { } }
 
@@ -243,13 +243,13 @@ MA.library = (() => {
       const [ox, oy] = toScreen(0, 0);
       ctx.drawImage(S.art, ox, oy, S.L.W * S.cam.z, S.L.H * S.cam.z);
       // name tags above each reader, in screen space so the pixel font stays sharp
-      const z = S.cam.z, room = 46 * z - 6, full = z >= 2.2;
+      const z = S.cam.z, room = 46 * z - 6;
       for (const s of S.L.seats) {
         const who = S.seats.get(s.i); if (!who) continue;
         const [x, y] = toScreen(s.cx, s.dy - 16);
         if (x < -120 || x > w + 120 || y < -40 || y > h + 60) continue;
         const lines = [who.nick];
-        if (full) lines.push(hooks.describe(who));
+        lines.push(hooks.describe(who));
         ctx.font = '11px "Galmuri11 Bold", Galmuri11, sans-serif';
         const top = ellipsize(lines[0], Math.max(40, room));
         ctx.font = '11px Galmuri11, sans-serif';
@@ -265,7 +265,26 @@ MA.library = (() => {
         ctx.fillStyle = P.label; ctx.fillRect(bx, by, bw, bh);
         ctx.fillStyle = P.labelInk; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.font = '11px "Galmuri11 Bold", Galmuri11, sans-serif'; ctx.fillText(top, x, by + 3);
-        if (sub) { ctx.font = '11px Galmuri11, sans-serif'; ctx.fillText(sub, x, by + 16) }
+        if (sub) {
+          const rarity = hooks.rarity(who);
+          const colors = {
+            common: ['#344457','#a6c4d5','#ecf6ff'], rare: ['#154d7c','#63dfff','#fff'],
+            epic: ['#50246f','#ebadff','#fff6ff'], legendary: ['#783d13','#ffe08b','#fff8d2'],
+          }[rarity] || ['#344457','#a6c4d5','#ecf6ff'];
+          const left = bx - 1, topY = by + 15, wide = bw + 2;
+          ctx.fillStyle = colors[1]; ctx.fillRect(left, topY, wide, 15);
+          const grad = ctx.createLinearGradient(0, topY, 0, topY + 15);
+          grad.addColorStop(0, colors[0]); grad.addColorStop(.45, '#182035'); grad.addColorStop(1, colors[0]);
+          ctx.fillStyle = grad; ctx.fillRect(left + 1, topY + 1, wide - 2, 13);
+          if (rarity === 'epic' || rarity === 'legendary') {
+            ctx.fillStyle = colors[1];
+            for (const side of [left, left + wide]) {
+              ctx.beginPath(); ctx.moveTo(side, topY + 2); ctx.lineTo(side + 4, topY + 7);
+              ctx.lineTo(side, topY + 12); ctx.lineTo(side - 4, topY + 7); ctx.closePath(); ctx.fill();
+            }
+          }
+          ctx.fillStyle = colors[2]; ctx.font = '11px Galmuri11, sans-serif'; ctx.fillText(sub, x, topY + 2);
+        }
       }
       S.dirty = false;
     }
@@ -346,8 +365,9 @@ MA.library = (() => {
     if (opts.recover && !session) return null;
     if (session) { bookId = session.book; chapter = session.chapter }
     const book = A.cat.byId.get(bookId);
-    if (!book) { if (session) MA.study.finish(); return null }
-    if (!session) session = MA.study.start(bookId, chapter ?? null, 'solo', Math.floor(Math.random() * SOLO_CAPACITY));
+    if (bookId != null && !book) { if (session) MA.study.finish(); return null }
+    const direct = session?.direct ?? (bookId == null);
+    if (!session) session = MA.study.start(bookId ?? null, chapter ?? null, 'solo', Math.floor(Math.random() * SOLO_CAPACITY), direct);
 
     const prefs = readPrefs();
     const L = {
@@ -367,7 +387,7 @@ MA.library = (() => {
     const peopleEl = h('div', { class: 'lib-people' });
     const card = h('div', { class: 'px-panel lib-card', role: 'dialog', 'aria-modal': 'false', hidden: true });
     const chapterSel = h('select', { id: 'libChapter', onchange: e => setChapter(bookNow(), e.target.value === '' ? null : Number(e.target.value)) });
-    const bookSel = h('select', { id: 'libBook', onchange: e => { const b = A.cat.byId.get(e.target.value); if (b) setChapter(b.id, nextChapter(b.id)) } });
+    const bookSel = h('select', { id: 'libBook', onchange: e => { const b = A.cat.byId.get(e.target.value); setChapter(b?.id ?? null, b ? nextChapter(b.id) : null) } });
     const coverBox = h('div', { class: 'lib-cover' });
     const desk = h('aside', { class: 'px-panel lib-desk', 'aria-label': t('공부 패널', 'Study panel') },
       h('div', { class: 'lib-book' }, coverBox, h('div', null,
@@ -388,9 +408,9 @@ MA.library = (() => {
       h('button', { class: 'px-btn', type: 'button', 'aria-label': t('열람실 전체', 'Whole room'), onclick: () => sc.fit() }, h('i', { class: 'ic ic-fit' })));
     const root = h('section', { id: 'library', 'aria-label': t('도서관', 'Library'), 'data-mode': 'solo' }, canvas, hud, zoom, desk, card);
     document.body.append(root);
-    const sc = scene(canvas, { describe, open: openCard });
+    const sc = scene(canvas, { describe, rarity, open: openCard });
 
-    function bookNow() { return MA.study.session?.book || bookId }
+    function bookNow() { return MA.study.session ? MA.study.session.book : bookId }
     function chapterNow() { return MA.study.session ? MA.study.session.chapter : chapter }
     function nextChapter(id) {
       const b = A.cat.byId.get(id), got = A.progress.cleared[id] || {};
@@ -405,34 +425,34 @@ MA.library = (() => {
       return s ? t((s.label || s.n) + '장', 'Ch. ' + (s.label || s.n)) : null;
     }
     function describe(who) {
-      if (!who.book) return who.running ? t('공부 중', 'Studying') : t('쉬는 중', 'On a break');
-      const b = A.cat.byId.get(who.book);
-      const title = b ? b.title : t('알 수 없는 책', 'Unknown book');
-      return [who.running ? null : t('쉬는 중', 'Break'), who.chapter !== null ? chapterShort(who.book, who.chapter) : null, title].filter(Boolean).join(' · ');
+      return who.title && A.map.game.knownTitle(who.title) ? A.map.game.titleLabel(who.title) : t('칭호 없음', 'No title');
     }
+    function rarity(who) { return A.map.game.titleRarity(who.title) }
+    function medal(who) { return h('span', { class: 'atlas-medal', 'data-rarity': rarity(who) }, describe(who)) }
     function myCard() {
       const pr = MA.friends.profileOf(A.progress);
-      return { nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, level: L.prefs.showLevel ? A.map.level.level : null,
-        book: L.prefs.showBook ? bookNow() : null, chapter: L.prefs.showBook ? chapterNow() : null,
+      return { nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, level: null, title: A.map.game.titles.includes(A.progress.title) ? A.progress.title : null,
+        book: null, chapter: null,
         friendRequests: L.prefs.friendRequests, paused: !MA.study.session?.running };
     }
     function soloSeats() {
       const c = myCard(), s = MA.study.session;
-      return [{ seat: s ? s.seat % SOLO_CAPACITY : 0, pid: 'me', nick: c.nick, avatar: c.avatar, level: A.map.level.level, book: bookNow(), chapter: chapterNow(), running: Boolean(s?.running), ms: s?.acc || 0, friendRequests: false }];
+      return [{ seat: s ? s.seat % SOLO_CAPACITY : 0, pid: 'me', nick: c.nick, avatar: c.avatar, title: c.title, level: null, book: null, chapter: null, running: Boolean(s?.running), ms: s?.acc || 0, friendRequests: false }];
     }
 
     function fillSelectors() {
       const id = bookNow(), b = A.cat.byId.get(id);
-      const reading = [...A.map.books.values()].filter(x => x.status === 'in-progress' && A.cat.byId.get(x.id)?.stages.length).map(x => x.id);
-      const ids = [...new Set([id, ...reading])];
-      bookSel.replaceChildren(...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
-      bookSel.value = id;
-      chapterSel.replaceChildren(h('option', { value: '' }, t('장 선택 안 함', 'No chapter')), ...b.stages.map(s => h('option', { value: String(s.n) }, stageLabel(id, s.n))));
+      const ids = A.cat.books.filter(x => x.stages.length).map(x => x.id);
+      bookSel.replaceChildren(h('option', { value: '' }, t('책 선택 안 함', 'No book selected')), ...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
+      bookSel.value = id ?? '';
+      chapterSel.replaceChildren(h('option', { value: '' }, t('장 선택 안 함', 'No chapter')), ...(b?.stages || []).map(s => h('option', { value: String(s.n) }, stageLabel(id, s.n))));
+      chapterSel.disabled = !b;
       chapterSel.value = chapterNow() === null ? '' : String(chapterNow());
-      coverBox.replaceChildren(MA.covers.element(b, 'list', null));
+      coverBox.replaceChildren(...(b ? [MA.covers.element(b, 'list', null)] : []));
     }
     function render() {
       const s = MA.study.session, running = Boolean(s?.running);
+      pauseBtn.disabled = !bookNow();
       pauseBtn.textContent = running ? t('일시정지', 'Pause') : t('계속하기', 'Resume');
       pauseBtn.setAttribute('aria-pressed', String(!running));
       root.dataset.mode = L.mode;
@@ -444,7 +464,7 @@ MA.library = (() => {
       sc.setCapacity(L.mode === 'shared' ? L.capacity : SOLO_CAPACITY);
       sc.set(seats, L.mode === 'shared' && L.reason === 'connected' ? L.me : 'me');
       peopleEl.replaceChildren(...seats.map(who => h('button', { type: 'button', class: 'line lib-person', onclick: e => openCard(who, e.clientX, e.clientY) },
-        avatar(who.avatar, 2), h('div', null, h('span', null, who.nick + (who.pid === (L.mode === 'shared' ? L.me : 'me') ? t(' (나)', ' (me)') : '')), h('small', null, describe(who))))));
+        avatar(who.avatar, 2), h('div', null, h('span', null, who.nick + (who.pid === (L.mode === 'shared' ? L.me : 'me') ? t(' (나)', ' (me)') : '')), medal(who)))));
       tick();
     }
     function tick() {
@@ -452,7 +472,7 @@ MA.library = (() => {
       if (!MA.study.session) { if (!L.closing) elsewhere(); return }
       timeEl.textContent = MA.study.clock(ms);
       const tot = MA.study.totals(bookNow());
-      totalsEl.textContent = t('오늘 ', 'Today ') + MA.study.clock(tot.today) + t(' · 이 책 ', ' · This book ') + MA.study.clock(tot.book);
+      totalsEl.textContent = t('오늘 ', 'Today ') + MA.study.clock(tot.today) + (bookNow() ? t(' · 이 책 ', ' · This book ') + MA.study.clock(tot.book) : '');
       if (!card.hidden && card.dataset.pid) {
         const who = currentSeats().find(x => x.pid === card.dataset.pid);
         const el = card.querySelector('[data-time]');
@@ -495,9 +515,7 @@ MA.library = (() => {
     async function consent() {
       const box = (key, label) => h('label', { class: 'lib-check' }, h('input', { type: 'checkbox', checked: L.prefs[key], onchange: e => { L.prefs[key] = e.target.checked } }), label);
       const body = h('div', { class: 'lib-consent' },
-        h('p', null, t('공동 열람실에서는 같은 방에 앉은 사람들에게 닉네임, 아바타와 이번 자리의 공부 시간이 보여요. 아래에서 고른 정보만 함께 보여요.', 'In the shared room, readers in the same room see your nickname, avatar and the time you have been seated. They also see only what you choose below.')),
-        box('showBook', t('지금 읽는 책과 장', 'The book and chapter I am reading')),
-        box('showLevel', t('레벨', 'My level')),
+        h('p', null, t('공동 열람실에서는 같은 방에 앉은 사람들에게 닉네임, 아바타, 장착한 칭호와 이번 자리의 공부 시간이 보여요. 읽는 책과 레벨은 공개하지 않아요.', 'In the shared room, readers see your nickname, avatar, equipped title and time seated. Your book and level are not shared.')),
         box('friendRequests', t('도서관에서 친구 요청 받기 (요청을 수락하거나 거절할 때까지 보낸 사람의 목록에 내 계정 아이디가 보여요)', 'Accept friend requests in the library (the sender sees my username in their sent requests)')),
         h('small', null, t('이메일, 계정 아이디, 메모, 진도 기록은 보이지 않아요. 나가면 자리 정보는 지워져요.', 'Your email, username, notes and progress history are never shown. Your seat details are removed when you leave.')));
       const ok = await dialog(t('공동 열람실에 앉기', 'Sit in the shared room'), body,
@@ -591,7 +609,7 @@ MA.library = (() => {
     }
     function takeBack() {
       const s = MA.study.recover();
-      if (!s) { L.closing = true; close(); A.openBook(bookId, { fly: true }); return }
+      if (!s) { L.closing = true; close(); if (bookId && !direct) A.openBook(bookId, { fly: true }); return }
       fillSelectors();
       if (s.mode === 'shared' || L.mode === 'shared') { L.mode = 'shared'; join() } else solo('chosen');
     }
@@ -616,6 +634,7 @@ MA.library = (() => {
 
     // ---- controls ----
     function setRunning(run) {
+      if (run && !bookNow()) return;
       if (run) MA.study.resume(); else MA.study.pause();
       push({ paused: !run });
       render();
@@ -623,7 +642,7 @@ MA.library = (() => {
     function setChapter(id, n) {
       MA.study.setChapter(id, n);
       fillSelectors();
-      push({ book: L.prefs.showBook ? id : null, chapter: L.prefs.showBook ? n : null });
+      push({ paused: !MA.study.session?.running });
       render();
     }
     function sharingBox() {
@@ -644,8 +663,9 @@ MA.library = (() => {
           for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
           push({ avatar: i }); render();
         }, 'aria-pressed': String(i === MA.friends.profileOf(A.progress).avatar) }, avatar(i, 2)))),
-        box('showBook', t('지금 읽는 책과 장 공개', 'Show my book and chapter')),
-        box('showLevel', t('레벨 공개', 'Show my level')),
+        h('label', { class: 'lib-field' }, h('span', null, t('장착 칭호', 'Equipped title')),
+          h('select', { 'aria-label': t('장착 칭호', 'Equipped title'), onchange: e => { A.setTitle(e.target.value || null); push({ title: myCard().title }); render() } },
+            h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))),
         box('friendRequests', t('도서관에서 친구 요청 받기', 'Accept friend requests here')),
         h('small', null, t('공동 열람실에서만 다른 사람에게 보여요.', 'Shown only to readers in the shared room.')));
     }
@@ -655,8 +675,7 @@ MA.library = (() => {
       const meNow = who.pid === (L.mode === 'shared' ? L.me : 'me');
       const lines = [
         h('div', { class: 'row' }, avatar(who.avatar, 3), h('div', null, h('strong', { class: 'lib-nick' }, who.nick + (meNow ? t(' (나)', ' (me)') : '')),
-          h('small', null, who.level !== null && who.level !== undefined ? 'Lv ' + who.level : t('레벨 비공개', 'Level not shared')))),
-        h('p', null, who.book ? describe(who) : t('읽는 책 비공개', 'Book not shared')),
+          medal(who))),
         h('p', null, t('이번 자리 ', 'Seated for '), h('span', { 'data-time': '' }, MA.study.clock(seatMs(who))), who.running ? '' : t(' · 쉬는 중', ' · on a break')),
         h('small', null, t('앉아 있던 시간이며 집중 여부는 확인하지 않아요.', 'Time seated; focus is not verified.')),
       ];
@@ -690,16 +709,16 @@ MA.library = (() => {
       L.closing = true;
       const done = MA.study.finish();
       leaveServer();
-      if (summary && done) {
+      if (summary && done && done.book) {
         await dialog(t('공부 기록', 'Study record'), h('div', { class: 'lib-summary' },
           h('p', null, A.cat.byId.get(done.book)?.title, done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
           h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
           h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
-          [{ label: t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
-      } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
+          [{ label: direct ? t('지도로 돌아가기', 'Back to map') : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
+      } else if (done?.book) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
       close();
-      if (done) A.openBook(done.book, { fly: true });
+      if (done?.book && !direct) A.openBook(done.book, { fly: true });
     }
     function close() {
       clearInterval(L.timer);

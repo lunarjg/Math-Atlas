@@ -24,6 +24,8 @@
       button.title = id === 'btnSettings' ? t('설정 / Settings', 'Settings / 설정') : t(ko, en) + shortcut;
       button.setAttribute('aria-label', button.title);
     }
+    $('btnLibrary').textContent = t('도서관', 'Library');
+    $('btnLibrary').setAttribute('aria-label', t('도서관 입장', 'Enter library'));
     $('search').placeholder = t('검색 · Search (/)', 'Search (/)');
     document.querySelector('label[for="search"]').textContent = t('책, 저자, 장 제목, 분야 검색', 'Search books, authors, chapters, or fields');
     $('map').setAttribute('aria-roledescription', t('지도', 'map'));
@@ -207,7 +209,9 @@
   function hud() {
     const lv = A.map.level, g = A.map.game, title = g.titles.includes(A.progress.title) ? A.progress.title : '';
     $('lv').textContent = 'Lv ' + lv.level;
-    $('title').textContent = title ? "'" + g.titleLabel(title) + "'" : '';
+    $('title').textContent = title ? g.titleLabel(title) : '';
+    $('title').classList.toggle('atlas-medal', Boolean(title));
+    $('title').dataset.rarity = title ? g.titleRarity(title) : 'common';
     $('xpfill').style.width = Math.round(100 * lv.within / lv.needed) + '%';
     const xb = $('xpbar'); xb.setAttribute('aria-valuemax', lv.needed); xb.setAttribute('aria-valuenow', lv.within);
     $('xptext').textContent = lv.within + ' / ' + lv.needed + t(' XP · 총 ', ' XP · Total ') + lv.total + ' XP';
@@ -548,6 +552,7 @@
     $('zoomIn').onclick = () => A.view.zoomBy(1.5);
     $('zoomOut').onclick = () => A.view.zoomBy(1 / 1.5);
     $('zoomFit').onclick = () => A.view.fit();
+    $('btnLibrary').onclick = () => { closePanel(); study(null, null) };
     $('btnQuests').onclick = () => openPanel(() => ui.panels.quests(A));
     $('btnShelf').onclick = () => openPanel(() => ui.panels.shelf(A));
     $('btnList').onclick = () => openPanel(() => ui.panels.list(A));

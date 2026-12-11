@@ -48,3 +48,12 @@
   .lib-zoom { left: auto; right: 6px; bottom: auto; top: 70px }
   .lib-card { left: 8px !important; right: 8px; top: 70px !important; width: auto }
 }
+
+/* Original pixel-art achievement medals: visual rarity follows catalog XP. */
+.atlas-medal { --medal-edge:#a6c4d5; --medal-base:#344457; --medal-ink:#ecf6ff; display:inline-block; width:fit-content; max-width:100%; box-sizing:border-box; padding:2px 9px; border:1px solid var(--medal-edge); box-shadow:inset 0 0 0 1px #182035, 0 1px 2px #0008; background:linear-gradient(180deg,var(--medal-base),#182035 48%,var(--medal-base)); color:var(--medal-ink); font-weight:bold; overflow-wrap:anywhere; text-shadow:0 1px #000; }
+.atlas-medal[data-rarity=rare] { --medal-edge:#63dfff; --medal-base:#154d7c; --medal-ink:#fff; }
+.atlas-medal[data-rarity=epic] { --medal-edge:#ebadff; --medal-base:#50246f; --medal-ink:#fff6ff; border-width:2px; }
+.atlas-medal[data-rarity=legendary] { --medal-edge:#ffe08b; --medal-base:#783d13; --medal-ink:#fff8d2; border-width:2px; box-shadow:inset 0 0 0 1px #482000,0 0 6px #ffce6977; }
+.atlas-medal:is([data-rarity=epic],[data-rarity=legendary])::before { content:"◆ "; color:var(--medal-edge); }
+.atlas-medal:is([data-rarity=epic],[data-rarity=legendary])::after { content:" ◆"; color:var(--medal-edge); }
+#btnLibrary { margin-top:4px; }
