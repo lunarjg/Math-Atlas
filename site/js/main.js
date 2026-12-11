@@ -80,7 +80,15 @@
           renderPanel(false);
           $('atlasLanguage').focus({ preventScroll: true });
         }),
-      MA.settings.prefs.language === 'en' ? h('p', null, 'Chapter questions are currently in Korean.') : null,
+      choice('atlasQuizLanguage', t('문제 언어', 'Question language'), prefs.quizLanguage,
+        [['auto', t('인터페이스 언어 따르기','Follow interface language')], ['ko','한국어'], ['en','English']], value => {
+          set('quizLanguage', value);
+          renderPanel(false);
+          $('atlasQuizLanguage').focus({ preventScroll: true });
+        }),
+      h('p', {class:'setting-help'}, t('영어 번역: ', 'English translations: ') +
+        MA.quizEnglish.counts().english + ' / ' + MA.quizEnglish.counts().total +
+        t('문제 · 미번역 문제는 원문으로 표시됩니다.', ' questions. Untranslated questions use the original text.')),
       choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],

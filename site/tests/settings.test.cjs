@@ -58,6 +58,10 @@ async function checkSettings(browser, origin, phone) {
     assert(xp > 0);
     await settings();
     await assertLanguage('ko');
+    assert.equal(await page.inputValue('#atlasQuizLanguage'), 'auto');
+    await page.selectOption('#atlasQuizLanguage', 'en');
+    assert.equal(await page.evaluate(() => MA.quizEnglish.mode()),true);
+    assert.equal(await page.evaluate(() => MA.settings.prefs.language),'ko');
     assert.equal(await page.inputValue('#atlasTheme'), 'system');
     await assertTheme('dark');
     await changeOS('light');
@@ -82,6 +86,9 @@ async function checkSettings(browser, origin, phone) {
     await assertLanguage('en');
     await settings();
     assert.equal(await page.inputValue('#atlasLanguage'), 'en');
+    assert.equal(await page.inputValue('#atlasQuizLanguage'), 'en');
+    await page.selectOption('#atlasQuizLanguage', 'ko');
+    assert.equal(await page.evaluate(() => MA.quizEnglish.mode()),false);
     assert.equal(await page.inputValue('#atlasTheme'), 'light');
 
     await page.selectOption('#atlasTheme', 'system');
@@ -95,6 +102,7 @@ async function checkSettings(browser, origin, phone) {
     await ready();
     await settings();
     assert.equal(await page.inputValue('#atlasLanguage'), 'ko');
+    assert.equal(await page.inputValue('#atlasQuizLanguage'), 'ko');
     assert.equal(await page.inputValue('#atlasTheme'), 'system');
     assert.deepEqual(await progress(), saved);
     assert.equal(await page.evaluate(() => MA.app.map.level.total), xp);
