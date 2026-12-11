@@ -434,3 +434,6 @@ All 4,856 registered IDs and 27,186 fields checked against baseline 5593c2c and 
 
 ### Targeted advanced algebra content review (2026-12-11)
 Read 197 records across selected representation, Galois, Hopf, category, commutative algebra, K-theory and related topics (including normal families). 9 wording/hypothesis/distractor amendments; all IDs retained. 2311 isolated grading contract checks across four edited bank files passed. This is a targeted self-review, not independent review of all residual candidates. PR #13 separately self-reviewed all 102 newly authored records.
+
+### Full remaining-candidate content self-review (2026-12-11)
+All 682 IDs marked residual-symbols in the three audit snapshots were read in full (prompt, answer, distractors, explanation; exact duplicate legacy records grouped). 33 further amendments to question hypotheses/wording and explanations, no ID or numeric expected-answer changes. After edits, all 4,856 registrations and 13,268 grading-contract checks passed in isolated batches. Per-ID status in docs/residual-math-content-review.json. Scope is the 682 residual candidates only; neither independent mathematical certification of all 4,856 questions nor full explicit LaTeX migration or English translation is complete. Native CI pending; no merge or deployment.
