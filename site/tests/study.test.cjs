@@ -77,15 +77,32 @@ assert.equal(resumed.totals('pugh').book, 1000);
 assert.equal(Object.hasOwn(resumed.log().books, 'null'), false);
 console.log('PASS direct library entry has no phantom study time');
 
-// Completion titles: every Dummit & Foote stage is required, and the title is legendary.
+// Completion titles: every Dummit & Foote stage is required, and the title is epic.
 require('../catalog.js');
 const cat = game.prepare(window.CATALOG), df = cat.byId.get('df');
 let titleProgress = game.empty();
-assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수 백과사전'), false);
+assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수의 정복자'), false);
 for (const s of df.stages.slice(0, -1)) titleProgress = game.clearStage(titleProgress, df, s.n);
-assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수 백과사전'), false);
+assert.equal(game.summarize(cat, titleProgress).game.titles.includes('대수의 정복자'), false);
 titleProgress = game.clearStage(titleProgress, df, df.stages.at(-1).n);
 const completed = game.summarize(cat, titleProgress).game;
-assert.equal(completed.titles.includes('대수 백과사전'), true);
-assert.equal(completed.titleRarity('대수 백과사전'), 'legendary');
-console.log('PASS Dummit and Foote completion unlocks the legendary title');
+assert.equal(completed.titles.includes('대수의 정복자'), true);
+assert.equal(completed.titleRarity('대수의 정복자'), 'epic');
+console.log('PASS Dummit and Foote completion unlocks the epic title');
+
+for (const [id, title, rarity] of [
+  ['lang', '대수 백과사전', 'legendary'],
+  ['munkres', '위상 공간의 설계자', 'rare'],
+  ['hatcher', '공간의 해독자', 'epic'],
+  ['milnor-mt', '임계점의 탐험가', 'epic'],
+  ['rca', '해석학의 거장', 'rare'],
+]) {
+  let progress = game.empty();
+  const book = cat.byId.get(id);
+  assert.equal(game.summarize(cat, progress).game.titles.includes(title), false);
+  for (const stage of book.stages) progress = game.clearStage(progress, book, stage.n);
+  const rules = game.summarize(cat, progress).game;
+  assert.ok(rules.titles.includes(title), title);
+  assert.equal(rules.titleRarity(title), rarity, title);
+}
+console.log('PASS individually curated book title rarities');

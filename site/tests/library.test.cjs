@@ -204,7 +204,7 @@ async function online(browser) {
       let p = A.progress;
       for (const stage of book.stages) p = MA.game.clearStage(p, book, stage.n);
       A.setProgress(p);
-      A.setTitle('대수 백과사전');
+      A.setTitle('대수의 정복자');
     });
     // Two players press Study at the same moment.
     await Promise.all([study(alice, 'pugh', 2), study(bob, 'pugh', 3)]);
@@ -216,7 +216,7 @@ async function online(browser) {
     check(new Set(seats).size === 2 && JSON.stringify(seats) === JSON.stringify(sb.seats.map(s => s.seat)), 'simultaneous entry gives two different seats, seen the same by both', JSON.stringify([sa.seats, sb.seats]));
     check(await alice.locator('.lib-online').textContent() === '온라인 2/3', 'HUD shows the online count');
     const bobSeat = sa.seats.find(s => s.pid !== sa.me);
-    check(bobSeat.nick === '<b onclick=x>밥' && bobSeat.title === '대수 백과사전' && bobSeat.book === null && bobSeat.chapter === null && bobSeat.level === null, 'the other reader’s nickname and equipped title arrive, without book or level', JSON.stringify(bobSeat));
+    check(bobSeat.nick === '<b onclick=x>밥' && bobSeat.title === '대수의 정복자' && bobSeat.book === null && bobSeat.chapter === null && bobSeat.level === null, 'the other reader’s nickname and equipped title arrive, without book or level', JSON.stringify(bobSeat));
     check(!JSON.stringify(sa).includes('syn_bob'), 'presence never includes the account name');
     // Bob's card from Alice's view of the canvas.
     await alice.waitForTimeout(300);
@@ -225,7 +225,7 @@ async function online(browser) {
     const card = alice.locator('.lib-card');
     await card.waitFor();
     const cardText = await card.textContent();
-    check(cardText.includes('<b onclick=x>밥') && cardText.includes('대수 백과사전') && !cardText.includes('Lv ') && !cardText.includes('3장') && cardText.includes('이번 자리'), 'clicking a reader opens their card with nickname, title and time', cardText);
+    check(cardText.includes('<b onclick=x>밥') && cardText.includes('대수의 정복자') && !cardText.includes('Lv ') && !cardText.includes('3장') && cardText.includes('이번 자리'), 'clicking a reader opens their card with nickname, title and time', cardText);
     check(await alice.locator('#library b').count() === 0 && await bob.locator('#library b').count() === 0, 'a nickname containing markup is shown as text, not HTML');
     await shot(alice, 'shared-desktop-card');
     await card.locator('[data-lib=friend]').click();
