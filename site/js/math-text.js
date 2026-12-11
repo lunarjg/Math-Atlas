@@ -12389,6 +12389,287 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed remaining short-bank formulas and mixed notation.
+  for(const [raw,tex] of [
+  [
+    "{h ∈ H : h=f(g)인 g가 존재}",
+    "\\{h\\in H:h=f(g)\\text{인 }g\\text{가 존재}\\}"
+  ],
+  [
+    "Euclidean domain ⇒ PID ⇒ UFD",
+    "\\text{Euclidean domain}\\Rightarrow\\mathrm{PID}\\Rightarrow\\mathrm{UFD}"
+  ],
+  [
+    "UFD ⇒ PID ⇒ Euclidean domain",
+    "\\mathrm{UFD}\\Rightarrow\\mathrm{PID}\\Rightarrow\\text{Euclidean domain}"
+  ],
+  [
+    "PID ⇒ field",
+    "\\mathrm{PID}\\Rightarrow\\text{field}"
+  ],
+  [
+    "p∣ab ⇒ p∣a",
+    "p\\mid ab\\Rightarrow p\\mid a"
+  ],
+  [
+    "f(x,y)=x²−y²",
+    "f(x,y)=x^2-y^2"
+  ],
+  [
+    "e_ij(a)",
+    "e_{ij}(a)"
+  ],
+  [
+    "f(1)=f(2)=a,f(3)=b",
+    "f(1)=f(2)=a,\\ f(3)=b"
+  ],
+  [
+    "dim U=3",
+    "\\dim U=3"
+  ],
+  [
+    "dim W=7",
+    "\\dim W=7"
+  ],
+  [
+    "f=cg",
+    "f=cg"
+  ],
+  [
+    "f(z)=(sin z)/z⁴",
+    "f(z)=\\frac{\\sin z}{z^4}"
+  ],
+  [
+    "∞",
+    "\\infty"
+  ],
+  [
+    "cos θ",
+    "\\cos\\theta"
+  ],
+  [
+    "v(0,0)=0",
+    "v(0,0)=0"
+  ],
+  [
+    "a∪b=(−1)^(pq)b∪a",
+    "a\\cup b=(-1)^{pq}b\\cup a"
+  ],
+  [
+    "a∪b=(−1)^(p+q)b∪a",
+    "a\\cup b=(-1)^{p+q}b\\cup a"
+  ],
+  [
+    "a∪a=−a∪a",
+    "a\\cup a=-a\\cup a"
+  ],
+  [
+    "f*(a∪b)=f*(a)+f*(b)",
+    "f^*(a\\cup b)=f^*(a)+f^*(b)"
+  ],
+  [
+    "Hom(ℤ/2,ℤ)=0",
+    "\\operatorname{Hom}(\\mathbb Z/2,\\mathbb Z)=0"
+  ],
+  [
+    "Ext(H₀,ℤ)=0",
+    "\\operatorname{Ext}(H_0,\\mathbb Z)=0"
+  ],
+  [
+    "x∈H²",
+    "x\\in H^2"
+  ],
+  [
+    "H²(−;ℤ)",
+    "H^2(-;\\mathbb Z)"
+  ],
+  [
+    "t∈H¹",
+    "t\\in H^1"
+  ],
+  [
+    "f:S²→S²",
+    "f:S^2\\to S^2"
+  ],
+  [
+    "χ=8−13=−5=1−rank H₁",
+    "\\chi=8-13=-5=1-\\operatorname{rank}H_1"
+  ],
+  [
+    "H₂(D²,S¹)≅H₁(S¹)",
+    "H_2(D^2,S^1)\\cong H_1(S^1)"
+  ],
+  [
+    "H₃(−;ℤ)",
+    "H_3(-;\\mathbb Z)"
+  ],
+  [
+    "≤n",
+    "\\le n"
+  ],
+  [
+    "g→gl(V)",
+    "g\\to gl(V)"
+  ],
+  [
+    "≥1",
+    "\\ge1"
+  ],
+  [
+    "T^{1,0}",
+    "T^{1,0}"
+  ],
+  [
+    "W^ω⊂W",
+    "W^\\omega\\subset W"
+  ],
+  [
+    "W⊂W^ω",
+    "W\\subset W^\\omega"
+  ],
+  [
+    "W∩W^ω=0",
+    "W\\cap W^\\omega=0"
+  ],
+  [
+    "surface×[0,1]",
+    "\\text{surface}\\times[0,1]"
+  ],
+  [
+    "gK∩K≠∅",
+    "gK\\cap K\\ne\\varnothing"
+  ],
+  [
+    "D^k×D^(n−k)",
+    "D^k\\times D^{n-k}"
+  ],
+  [
+    "S^k×S^(n−k)",
+    "S^k\\times S^{n-k}"
+  ],
+  [
+    "D^n×D^k",
+    "D^n\\times D^k"
+  ],
+  [
+    "D^k×{0}",
+    "D^k\\times\\{0\\}"
+  ],
+  [
+    "b_m=na_m",
+    "b_m=na_m"
+  ],
+  [
+    "U={(x,y):거리(x,y)<2}",
+    "U=\\{(x,y):\\text{거리}(x,y)<2\\}"
+  ],
+  [
+    "거리(x,z)<4",
+    "\\text{거리}(x,z)<4"
+  ],
+  [
+    "거리(x,z)<2",
+    "\\text{거리}(x,z)<2"
+  ],
+  [
+    "거리(x,z)<1",
+    "\\text{거리}(x,z)<1"
+  ],
+  [
+    "disk×interval",
+    "\\text{disk}\\times\\text{interval}"
+  ],
+  [
+    "S²×S¹",
+    "S^2\\times S^1"
+  ],
+  [
+    "gm=m",
+    "gm=m"
+  ],
+  [
+    "gm=0",
+    "gm=0"
+  ],
+  [
+    "f(gh)=f(g)f(h)",
+    "f(gh)=f(g)f(h)"
+  ],
+  [
+    "f(gh)=f(g)−f(h)",
+    "f(gh)=f(g)-f(h)"
+  ],
+  [
+    "p_K(f)=sup_{z∈K} abs(f(z))",
+    "p_K(f)=\\sup_{z\\in K}\\operatorname{abs}(f(z))"
+  ],
+  [
+    "p_K(f)=inf_{z∈K} abs(f(z))",
+    "p_K(f)=\\inf_{z\\in K}\\operatorname{abs}(f(z))"
+  ],
+  [
+    "p_K(f)=f(0)",
+    "p_K(f)=f(0)"
+  ],
+  [
+    "abs(z)≤r<1",
+    "\\operatorname{abs}(z)\\le r<1"
+  ],
+  [
+    "f_n(z)=nz",
+    "f_n(z)=nz"
+  ],
+  [
+    "nr^(n−1)→0",
+    "nr^{n-1}\\to0"
+  ],
+  [
+    "abs(f_n)≤1",
+    "\\operatorname{abs}(f_n)\\le1"
+  ],
+  [
+    "u_xx+u_yy=0",
+    "u_{xx}+u_{yy}=0"
+  ],
+  [
+    "u_xx−u_yy=0",
+    "u_{xx}-u_{yy}=0"
+  ],
+  [
+    "v_y=u_x, v_x=−u_y",
+    "v_y=u_x,\\ v_x=-u_y"
+  ],
+  [
+    "P_r(θ)",
+    "P_r(\\theta)"
+  ],
+  [
+    "(1−r²)/(1−2r cos θ+r²)",
+    "\\frac{1-r^2}{1-2r\\cos\\theta+r^2}"
+  ],
+  [
+    "(1+r²)/(1−2r cos θ+r²)",
+    "\\frac{1+r^2}{1-2r\\cos\\theta+r^2}"
+  ],
+  [
+    "(1−r)/(1+2r cos θ+r²)",
+    "\\frac{1-r}{1+2r\\cos\\theta+r^2}"
+  ],
+  [
+    "−2xy",
+    "-2xy"
+  ],
+  [
+    "1<abs(z)<2",
+    "1<\\operatorname{abs}(z)<2"
+  ],
+  [
+    "u(z)=log abs(z)",
+    "u(z)=\\log\\operatorname{abs}(z)"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
