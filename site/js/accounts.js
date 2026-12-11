@@ -66,34 +66,45 @@ MA.accounts = (() => {
     }
   }
 
+  // Where accounts can be used from this page: the server that served it ('server'), a separate game
+  // server linked from a static copy ('linked', with its URL), a static copy with none ('pages'), or
+  // a page that cannot talk to a server at all, such as file:// or an insecure address ('local').
+  function access() {
+    if (document.documentElement.dataset.host === 'pages') {
+      const origin = document.documentElement.dataset.accountOrigin;
+      if (origin) {
+        try {
+          const url = new URL(origin);
+          if (url.protocol === 'https:' && /^[a-z0-9.:[\]\-]+$/i.test(url.host) &&
+              url.origin === origin && url.origin !== location.origin) return { kind: 'linked', url: url.href };
+        } catch { /* An invalid host setting leaves offline friend codes available. */ }
+      }
+      return { kind: 'pages' };
+    }
+    if (!['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) return { kind: 'local' };
+    return { kind: 'server' };
+  }
   function panel(A) {
     const { h, confirmBox } = MA.ui;
     const section = h('section', { 'aria-label': t("온라인 친구", "Online friends") });
     const body = h('div', { class: 'online-body' });
     const status = h('p', { role: 'status', 'aria-live': 'polite', class: 'online-status' });
     section.append(h('h3', null, t("온라인 친구", "Online friends")), body, status);
-    if (document.documentElement.dataset.host === 'pages') {
-      const origin = document.documentElement.dataset.accountOrigin;
-      let game;
-      if (origin) {
-        try {
-          const url = new URL(origin);
-          if (url.protocol === 'https:' && /^[a-z0-9.:[\]\-]+$/i.test(url.host) &&
-              url.origin === origin && url.origin !== location.origin) game = url;
-        } catch { /* An invalid host setting leaves offline friend codes available. */ }
-      }
-      if (game) {
-        game.hash = 'account';
-        body.append(
-          h('p', null, t('가입하거나 아이디로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by username.')),
-          h('a', { class: 'px-btn', href: game.href, rel: 'noreferrer' }, t('계정 서버에서 열기', 'Open game on account server')),
-          h('small', null, game.host));
-        return section;
-      }
+    const where = access();
+    if (where.kind === 'linked') {
+      const game = new URL(where.url);
+      game.hash = 'account';
+      body.append(
+        h('p', null, t('가입하거나 아이디로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by username.')),
+        h('a', { class: 'px-btn', href: game.href, rel: 'noreferrer' }, t('계정 서버에서 열기', 'Open game on account server')),
+        h('small', null, game.host));
+      return section;
+    }
+    if (where.kind === 'pages') {
       body.append(h('p', null, t("이 지도에서는 친구 코드로 학습 기록을 주고받을 수 있어요. 계정 가입과 아이디로 친구 추가는 계정 서버 연결 후 열려요.", "Use friend codes below to exchange study summaries. Account signup and friend requests will be available once a game server is connected.")));
       return section;
     }
-    if (!['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) {
+    if (where.kind === 'local') {
       body.append(h('p', null, t("계정 친구는 HTTPS로 열린 Math Atlas에서 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.", "Open Math Atlas over HTTPS to use account friends. You can exchange friend codes below on this device.")));
       return section;
     }
@@ -240,5 +251,5 @@ MA.accounts = (() => {
     if (inviteToken() || location.hash === '#account') run(connect);
     return section;
   }
-  return { panel, inviteToken, api };
+  return { panel, inviteToken, api, access };
 })();
