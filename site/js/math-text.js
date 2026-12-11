@@ -12670,6 +12670,47 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Whole-field arithmetic also needs explicit coverage within prose.
+  for(const [raw,tex] of [
+  [
+    "6+18ℤ",
+    "6+18\\mathbb Z"
+  ],
+  [
+    "ℤ/60ℤ",
+    "\\mathbb Z/60\\mathbb Z"
+  ],
+  [
+    "(2,−1)",
+    "(2,-1)"
+  ],
+  [
+    "ℤ/15ℤ",
+    "\\mathbb Z/15\\mathbb Z"
+  ],
+  [
+    "2ℤ⊂ℤ",
+    "2\\mathbb Z\\subset\\mathbb Z"
+  ],
+  [
+    "1↦2",
+    "1\\mapsto2"
+  ],
+  [
+    "A⊆B⊆X",
+    "A\\subseteq B\\subseteq X"
+  ],
+  [
+    "ω(v,w)=0",
+    "\\omega(v,w)=0"
+  ],
+  [
+    "(−1,1)",
+    "(-1,1)"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
@@ -12773,8 +12814,15 @@ MA.mathText = (() => {
   const compactMathNeighbor=/[A-Za-z0-9_\u0370-\u03ff\u2070-\u209f\u2100-\u214f\\^{}'′″+−×·/∪∩⊕⊗⊥∥∣|=≠≤≥<>∈∉⊆⊂→↦≅≡∂∫√∞()[\]]/u;
   function reviewedEmbedded(source,from,to){
     const text=source.slice(from,to),out=[];let last=0;
-    for(const m of text.matchAll(compactRun)){
+    // These prose descriptors have a signed numeric argument, not an operator expression.
+    const candidates=[...text.matchAll(compactRun)];
+    for(const m of text.matchAll(/(?<=(?:degree|curvature) )−\d+(?:\.\d+)?(?![A-Za-z0-9.]|\^)/gu)){
+      if(!candidates.some(x=>x.index===m.index&&x[0]===m[0]))candidates.push(m);
+    }
+    candidates.sort((a,b)=>a.index-b.index||b[0].length-a[0].length);
+    for(const m of candidates){
       const raw=m[0],start=m.index,end=start+raw.length;
+      if(start<last)continue;
       const left=source.slice(0,from+start),right=source.slice(from+end);
       if(compactMathNeighbor.test(left.at(-1)||'')||compactMathNeighbor.test(right[0]||''))continue;
       if(Object.hasOwn(sub,left.at(-1))||Object.hasOwn(sup,left.at(-1))||Object.hasOwn(sub,right[0])||Object.hasOwn(sup,right[0]))continue;
