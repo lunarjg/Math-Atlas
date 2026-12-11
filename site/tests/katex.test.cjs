@@ -2406,3 +2406,17 @@ for(const q of MA.challenge.allQuestions()){
  for(const choice of q.choices)if(choice!==q.answer){assert.equal(MA.challenge.grade(q,choice),false,q.id+' incorrect choice');wrongChoicesChecked++;}
 }
 console.log({gradingChecked,wrongChoicesChecked});
+
+// New priority-bank content is reviewed separately; fail if a future edit
+// leaves any of its currently supported mathematical notation unconverted.
+const priority=MA.challenge.allQuestions().filter(q=>q.id.startsWith('ga.priority.'));
+assert.equal(priority.length,102);
+assert.equal(priority.filter(q=>q.written).length,29);
+for(const q of priority) {
+ for(const s of [q.prompt,q.why,q.answer,...q.choices]){
+  const spans=tex.migratedParts(s,true);
+  assert.equal(spans.map(p=>p.raw??p.text).join(''),s,q.id);
+  assert.ok(!spans.some(p=>p.kind==='text'&&residualPattern.test(p.text)),q.id+': '+s);
+ }
+}
+console.log({generalAlgebraQuestions:priority.length,generalAlgebraResidualFields:0});

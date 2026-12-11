@@ -12711,6 +12711,578 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // General Algebra priority bank: reviewed formulas, including distractors.
+  for(const [raw,tex] of [
+  [
+    "aℤ+bℤ",
+    "a\\mathbb Z+b\\mathbb Z"
+  ],
+  [
+    "aℤ+bℤ=gcd(a,b)ℤ",
+    "a\\mathbb Z+b\\mathbb Z=\\gcd(a,b)\\mathbb Z"
+  ],
+  [
+    "gcd(a,b)",
+    "\\gcd(a,b)"
+  ],
+  [
+    "lcm(a,b)",
+    "\\operatorname{lcm}(a,b)"
+  ],
+  [
+    "ax+by=1",
+    "ax+by=1"
+  ],
+  [
+    "gcd(252,198)",
+    "\\gcd(252,198)"
+  ],
+  [
+    "252=198+54",
+    "252=198+54"
+  ],
+  [
+    "198=3·54+36",
+    "198=3\\cdot54+36"
+  ],
+  [
+    "54=36+18",
+    "54=36+18"
+  ],
+  [
+    "7x≡1 (mod 26)",
+    "7x\\equiv1\\pmod{26}"
+  ],
+  [
+    "7·15=105=4·26+1",
+    "7\\cdot15=105=4\\cdot26+1"
+  ],
+  [
+    "gcd(2,6)=2",
+    "\\gcd(2,6)=2"
+  ],
+  [
+    "gcd(3,6)=3",
+    "\\gcd(3,6)=3"
+  ],
+  [
+    "gcd(5,6)=1",
+    "\\gcd(5,6)=1"
+  ],
+  [
+    "ℤ/(mn)ℤ",
+    "\\mathbb Z/(mn)\\mathbb Z"
+  ],
+  [
+    "ℤ/mℤ × ℤ/nℤ",
+    "\\mathbb Z/m\\mathbb Z\\times\\mathbb Z/n\\mathbb Z"
+  ],
+  [
+    "ℤ/(m+n)ℤ",
+    "\\mathbb Z/(m+n)\\mathbb Z"
+  ],
+  [
+    "ℤ/mℤ",
+    "\\mathbb Z/m\\mathbb Z"
+  ],
+  [
+    "G=NH",
+    "G=NH"
+  ],
+  [
+    "G=N⋊H",
+    "G=N\\rtimes H"
+  ],
+  [
+    "N⋊H",
+    "N\\rtimes H"
+  ],
+  [
+    "N◁G, N∩H={e}",
+    "N\\triangleleft G,\\ N\\cap H=\\{e\\}"
+  ],
+  [
+    "H◁G, N=H",
+    "H\\triangleleft G,\\ N=H"
+  ],
+  [
+    "N∩H=G",
+    "N\\cap H=G"
+  ],
+  [
+    "H→Aut(N)",
+    "H\\to\\operatorname{Aut}(N)"
+  ],
+  [
+    "N→Aut(N)",
+    "N\\to\\operatorname{Aut}(N)"
+  ],
+  [
+    "[N,H]⊂N∩H={e}",
+    "[N,H]\\subset N\\cap H=\\{e\\}"
+  ],
+  [
+    "G≅N×H",
+    "G\\cong N\\times H"
+  ],
+  [
+    "C₈×C₁₂",
+    "C_8\\times C_{12}"
+  ],
+  [
+    "C₄×C₂",
+    "C_4\\times C_2"
+  ],
+  [
+    "C₃⋊C₂",
+    "C_3\\rtimes C_2"
+  ],
+  [
+    "V*",
+    "V^*"
+  ],
+  [
+    "Hom_F(V,F)",
+    "\\operatorname{Hom}_F(V,F)"
+  ],
+  [
+    "End_F(V)",
+    "\\operatorname{End}_F(V)"
+  ],
+  [
+    "dim(V/W)",
+    "\\dim(V/W)"
+  ],
+  [
+    "dim V−dim W",
+    "\\dim V-\\dim W"
+  ],
+  [
+    "dim V+dim W",
+    "\\dim V+\\dim W"
+  ],
+  [
+    "dim W",
+    "\\dim W"
+  ],
+  [
+    "W=span{(1,0,0),(0,1,0)}",
+    "W=\\operatorname{span}\\{(1,0,0),(0,1,0)\\}"
+  ],
+  [
+    "W⁰",
+    "W^0"
+  ],
+  [
+    "F[x]",
+    "F[x]"
+  ],
+  [
+    "f↦xf",
+    "f\\mapsto xf"
+  ],
+  [
+    "f↦f",
+    "f\\mapsto f"
+  ],
+  [
+    "f↦0",
+    "f\\mapsto0"
+  ],
+  [
+    "ab∈p",
+    "ab\\in p"
+  ],
+  [
+    "a∈p",
+    "a\\in p"
+  ],
+  [
+    "b∈p",
+    "b\\in p"
+  ],
+  [
+    "k[x,y]",
+    "k[x,y]"
+  ],
+  [
+    "V(I)⊆k²",
+    "V(I)\\subseteq k^2"
+  ],
+  [
+    "I⊂k[x₁,…,xₙ]",
+    "I\\subset k[x_1,\\ldots,x_n]"
+  ],
+  [
+    "V(xy)⊆k²",
+    "V(xy)\\subseteq k^2"
+  ],
+  [
+    "xy=0",
+    "xy=0"
+  ],
+  [
+    "(πⁿ)",
+    "(\\pi^n)"
+  ],
+  [
+    "(π)",
+    "(\\pi)"
+  ],
+  [
+    "v(t⁷/t³)",
+    "v(t^7/t^3)"
+  ],
+  [
+    "(π²)+(π⁵)=(πⁿ)",
+    "(\\pi^2)+(\\pi^5)=(\\pi^n)"
+  ],
+  [
+    "(π⁵)⊂(π²)",
+    "(\\pi^5)\\subset(\\pi^2)"
+  ],
+  [
+    "(π²)",
+    "(\\pi^2)"
+  ],
+  [
+    "ρ:G→GL(V)",
+    "\\rho:G\\to\\operatorname{GL}(V)"
+  ],
+  [
+    "ρ:G→V",
+    "\\rho:G\\to V"
+  ],
+  [
+    "ρ:G→k[V]",
+    "\\rho:G\\to k[V]"
+  ],
+  [
+    "ρ(g)W=W",
+    "\\rho(g)W=W"
+  ],
+  [
+    "ρ(g)W⊂W",
+    "\\rho(g)W\\subset W"
+  ],
+  [
+    "ρ(g)W={0}",
+    "\\rho(g)W=\\{0\\}"
+  ],
+  [
+    "char(k)=0",
+    "\\operatorname{char}(k)=0"
+  ],
+  [
+    "char(k)=p>0",
+    "\\operatorname{char}(k)=p>0"
+  ],
+  [
+    "p∤|G|",
+    "p\\nmid |G|"
+  ],
+  [
+    "p∣|G|",
+    "p\\mid |G|"
+  ],
+  [
+    "[[1,1],[0,1]]",
+    "\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}"
+  ],
+  [
+    "χ(g)",
+    "\\chi(g)"
+  ],
+  [
+    "tr(ρ(g))",
+    "\\operatorname{tr}(\\rho(g))"
+  ],
+  [
+    "det(ρ(g))",
+    "\\det(\\rho(g))"
+  ],
+  [
+    "rank(ρ(g))",
+    "\\operatorname{rank}(\\rho(g))"
+  ],
+  [
+    "⟨χ_V,χ_W⟩",
+    "\\langle\\chi_V,\\chi_W\\rangle"
+  ],
+  [
+    "dim_C Hom_G(V,W)",
+    "\\dim_{\\mathbb C}\\operatorname{Hom}_G(V,W)"
+  ],
+  [
+    "dim_C(V)+dim_C(W)",
+    "\\dim_{\\mathbb C}(V)+\\dim_{\\mathbb C}(W)"
+  ],
+  [
+    "F_{p^n}⊆F_{p^m}",
+    "F_{p^n}\\subseteq F_{p^m}"
+  ],
+  [
+    "x^(p^n)−x",
+    "x^{p^n}-x"
+  ],
+  [
+    "F_{p^m}",
+    "F_{p^m}"
+  ],
+  [
+    "gcd(n,m)=1",
+    "\\gcd(n,m)=1"
+  ],
+  [
+    "F₂[x]",
+    "F_2[x]"
+  ],
+  [
+    "x⁸−x",
+    "x^8-x"
+  ],
+  [
+    "x^(2³)−x",
+    "x^{2^3}-x"
+  ],
+  [
+    "⟨X | R⟩",
+    "\\langle X\\mid R\\rangle"
+  ],
+  [
+    "⟨a,b | ab=ba⟩",
+    "\\langle a,b\\mid ab=ba\\rangle"
+  ],
+  [
+    "2ℤ³",
+    "2\\mathbb Z^3"
+  ],
+  [
+    "F(id_X)=id_{F(X)}",
+    "F(\\mathrm{id}_X)=\\mathrm{id}_{F(X)}"
+  ],
+  [
+    "G∩H",
+    "G\\cap H"
+  ],
+  [
+    "{0}↪{0,1}",
+    "\\{0\\}\\hookrightarrow\\{0,1\\}"
+  ],
+  [
+    "{0,1}→{0}",
+    "\\{0,1\\}\\to\\{0\\}"
+  ],
+  [
+    "{0,1}→{0,1}",
+    "\\{0,1\\}\\to\\{0,1\\}"
+  ],
+  [
+    "M⊗_R N",
+    "M\\otimes_R N"
+  ],
+  [
+    "M×N→P",
+    "M\\times N\\to P"
+  ],
+  [
+    "M⊗N→P",
+    "M\\otimes N\\to P"
+  ],
+  [
+    "−⊗_R M",
+    "-\\otimes_R M"
+  ],
+  [
+    "ℤ/12ℤ ⊗_ℤ ℤ/18ℤ",
+    "\\mathbb Z/12\\mathbb Z\\otimes_{\\mathbb Z}\\mathbb Z/18\\mathbb Z"
+  ],
+  [
+    "(ℤ/m)⊗(ℤ/n)≅ℤ/gcd(m,n)",
+    "(\\mathbb Z/m)\\otimes(\\mathbb Z/n)\\cong\\mathbb Z/\\gcd(m,n)"
+  ],
+  [
+    "∧²V",
+    "\\bigwedge^2 V"
+  ],
+  [
+    "e_i∧e_j",
+    "e_i\\wedge e_j"
+  ],
+  [
+    "i<j",
+    "i<j"
+  ],
+  [
+    "binomial(6,2)=15",
+    "\\binom62=15"
+  ],
+  [
+    "∧ⁿT",
+    "\\bigwedge^n T"
+  ],
+  [
+    "∧ⁿV",
+    "\\bigwedge^n V"
+  ],
+  [
+    "det(T)",
+    "\\det(T)"
+  ],
+  [
+    "tr(T)",
+    "\\operatorname{tr}(T)"
+  ],
+  [
+    "rank(T)",
+    "\\operatorname{rank}(T)"
+  ],
+  [
+    "M₃(F₅)",
+    "M_3(F_5)"
+  ],
+  [
+    "M₂(k)e₁₁",
+    "M_2(k)e_{11}"
+  ],
+  [
+    "M₂(k)e₂₂",
+    "M_2(k)e_{22}"
+  ],
+  [
+    "eᵢⱼ",
+    "e_{ij}"
+  ],
+  [
+    "f∈F[x]",
+    "f\\in F[x]"
+  ],
+  [
+    "φ(15)=15(1−1/3)(1−1/5)=8",
+    "\\phi(15)=15(1-1/3)(1-1/5)=8"
+  ],
+  [
+    "ℚ(∛2)",
+    "\\mathbb Q(\\sqrt[3]{2})"
+  ],
+  [
+    "ℚ(∛2)/ℚ",
+    "\\mathbb Q(\\sqrt[3]{2})/\\mathbb Q"
+  ],
+  [
+    "ℚ(i)/ℚ",
+    "\\mathbb Q(i)/\\mathbb Q"
+  ],
+  [
+    "ℚ(√2)/ℚ",
+    "\\mathbb Q(\\sqrt2)/\\mathbb Q"
+  ],
+  [
+    "3ℤ×2ℤ×ℤ×5ℤ",
+    "3\\mathbb Z\\times2\\mathbb Z\\times\\mathbb Z\\times5\\mathbb Z"
+  ],
+  [
+    "ℤ=2ℤ⊕H",
+    "\\mathbb Z=2\\mathbb Z\\oplus H"
+  ],
+  [
+    "H≅ℤ/2ℤ",
+    "H\\cong\\mathbb Z/2\\mathbb Z"
+  ],
+  [
+    "ℤ³→A",
+    "\\mathbb Z^3\\to A"
+  ],
+  [
+    "gcd(f,f′)=1",
+    "\\gcd(f,f')=1"
+  ],
+  [
+    "gcd(f,f′)=f",
+    "\\gcd(f,f')=f"
+  ],
+  [
+    "F₅[x]",
+    "F_5[x]"
+  ],
+  [
+    "x⁵−2=(x−2)⁵",
+    "x^5-2=(x-2)^5"
+  ],
+  [
+    "x⁵−2",
+    "x^5-2"
+  ],
+  [
+    "F_p(t)",
+    "F_p(t)"
+  ],
+  [
+    "F_p[t]",
+    "F_p[t]"
+  ],
+  [
+    "x^p−t",
+    "x^p-t"
+  ],
+  [
+    "x^p−x−t",
+    "x^p-x-t"
+  ],
+  [
+    "Φ_n(x)",
+    "\\Phi_n(x)"
+  ],
+  [
+    "x^n−1",
+    "x^n-1"
+  ],
+  [
+    "ℚ(ζ_n)/ℚ",
+    "\\mathbb Q(\\zeta_n)/\\mathbb Q"
+  ],
+  [
+    "ζ_n^a",
+    "\\zeta_n^a"
+  ],
+  [
+    "(ℤ/nℤ)×",
+    "(\\mathbb Z/n\\mathbb Z)^\\times"
+  ],
+  [
+    "ℤ/nℤ",
+    "\\mathbb Z/n\\mathbb Z"
+  ],
+  [
+    "φ(12)=12·(1−1/2)·(1−1/3)=4",
+    "\\phi(12)=12\\cdot(1-1/2)\\cdot(1-1/3)=4"
+  ],
+  [
+    "Φ₁₂(x)",
+    "\\Phi_{12}(x)"
+  ],
+  [
+    "Φ₈(x)",
+    "\\Phi_8(x)"
+  ],
+  [
+    "x⁸−1=(x⁴−1)(x⁴+1)",
+    "x^8-1=(x^4-1)(x^4+1)"
+  ],
+  [
+    "ℚ(ζ₇)",
+    "\\mathbb Q(\\zeta_7)"
+  ],
+  [
+    "ζ₇↦ζ₇³",
+    "\\zeta_7\\mapsto\\zeta_7^3"
+  ],
+  [
+    "(ℤ/8ℤ)×≅C₂×C₂",
+    "(\\mathbb Z/8\\mathbb Z)^\\times\\cong C_2\\times C_2"
+  ]
+]) if(!authored.has(raw))authored.set(raw,tex);
+  if(!authored.has("n∣m"))authored.set("n∣m","n\\mid m");
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
