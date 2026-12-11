@@ -38,6 +38,30 @@ The loading bar follows catalog preparation, terrain generation, and drawing. Th
 toolbar and map appear when loading reaches 100%. Pixel fog parts to reveal the current continent.
 Reduced motion opens the map immediately once it is ready.
 
+## Title screen
+
+A new tab opens on the title screen (`js/title.js`, `title.css`). The title screen loads before the
+1.2 MB catalog, so the sign-in form shows while the catalog downloads and the world is generated
+behind it. The faint continent appears behind the fog once the map has been painted, and the map
+opens when the player has entered and the map is ready. If the player enters early, the card shows
+the map's progress until then.
+
+- On a page served by the account server, the card offers sign-in, sign-up (public mode or an
+  `#invite=` link, which opens sign-up directly) and "계정 없이 시작". A player who is already
+  signed in is welcomed back by name. If the server does not answer, the card offers retry and a
+  guest start.
+- A Pages copy with `ATLAS_ACCOUNT_ORIGIN` links to the game server. A Pages copy without it, or
+  `file://`, shows a single start button. Progress always stays on the device.
+- A tab that has passed the title skips it on reload (`sessionStorage` key `math-atlas-title-v1`).
+  `#friend=`, `#account` and a library session being resumed also skip it.
+- The language and theme buttons in the corner change the same settings as the gear in the game.
+- The drifting symbols are hand-drawn bitmaps on a canvas. Reduced motion stops the symbols, fog
+  and world drift.
+- World generation yields through a posted message rather than `scheduler.yield()`, so network
+  replies (session check, sign-in) are not held back until the map is done.
+
+Screenshots: `docs/title/` (desktop light, welcome back, dark English, phone).
+
 ## Map scale
 
 The world has seven continents, Tutorial Island and Combinatorics Island. Discrete mathematics
@@ -61,8 +85,9 @@ territory tinted.
 | `js/ui.js` | Pixel chrome, toasts, tooltip, panel contents (book, field, quests, shelf, list, data) (`MA.ui`) |
 | `js/study.js` | Study timer and local study log (daily and per-book totals); never grants XP (`MA.study`) |
 | `js/library.js`, `library.css` | Study library: pixel reading room, shared room over SSE or personal room offline (`MA.library`) |
+| `js/title.js`, `title.css` | Title screen with sign-in, loaded before the catalog (`MA.title`) |
 | `js/main.js` | Boot and state; every progress change goes through `setProgress()` (`MA.app`) |
-| `fonts/` | Galmuri 11/9/14 (SIL OFL 1.1, see `fonts/LICENSE.txt`) |
+| `fonts/` | Galmuri 11/9/14 (SIL OFL 1.1, see `fonts/LICENSE.txt`); title logo `atlas-title.woff2`, an ASCII subset of Metal Mania renamed for its Reserved Font Name (SIL OFL 1.1, see `fonts/LICENSE-AtlasTitle.txt`) |
 | `covers/` | Pixelated cover icons (48×64) |
 | `tests/` | Playwright test and synthetic fixture progress |
 
@@ -105,6 +130,10 @@ Double-tap the map to zoom around the tapped spot. Hover or tap a road to see wh
 ```bash
 NODE_PATH=$(npm root -g) SHOTS=/path/for/screenshots node site/tests/site.test.cjs
 ```
+
+The title screen has its own test, `node site/tests/title.test.cjs`, run against a real in-memory
+account server with synthetic accounts. Other browser tests skip the title through
+`tests/skip-title.cjs`.
 
 Check question coverage with `node site/tests/questions.test.cjs`, and map geometry with
 `node site/tests/world.test.cjs`. The browser suite needs Node and Playwright with Chromium. The default opens the local HTML file.

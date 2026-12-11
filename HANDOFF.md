@@ -4,6 +4,15 @@ The initial loading layer owns the screen until the game has rendered. Native pr
 completed work, including the async world generator. The synchronous generator is used by the
 existing map and catalog checks. Run `site/tests/loading.test.cjs` to verify startup in Chromium.
 
+## Title screen
+
+A new tab opens on a title screen with sign-in, shown before the catalog loads, while the map is
+generated behind it. See "Title screen" in `site/README.md`. Run `site/tests/title.test.cjs`.
+Verified in headless Chromium (synthetic accounts, in-memory server): title 42/42, server 20/20,
+accounts public/invite, friend links, loading, settings, study, questions, world, library 45/45.
+`site.test.cjs` still stops at the existing "Coast is visible" navigation check, as it does on
+`development`. Not verified: real phones, Safari and Firefox, and the live Oracle server.
+
 ## Map visits and friend links
 
 A map visit stores the continent ID in `math-atlas-last-continent-v1`. Label targets use the
@@ -26,7 +35,7 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-11 (title screen with sign-in on `claude/login-screen`, not merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
