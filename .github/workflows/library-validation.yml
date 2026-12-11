@@ -24,6 +24,7 @@ jobs:
           node --test server/server.test.mjs server/library.test.mjs
           node site/tests/study.test.cjs
           node site/tests/questions.test.cjs
+          node site/tests/math-text.test.cjs
       - name: Docker packaging
         run: docker build -f server/Dockerfile -t atlas-library-test .
       - name: Install browser

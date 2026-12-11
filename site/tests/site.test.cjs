@@ -134,7 +134,7 @@ async function lookAt(page, key, z) {
     async function answerQuiz(shouldPass) {
       const keys = await app(page, () => MA.challenge.bank('pugh', 4).map(q => [q.prompt, q.answer]));
       for (const [i, group] of (await questions.all()).entries()) {
-        const prompt = (await group.locator('legend').textContent()).replace(/^\d+\. /, '');
+        const prompt = await group.locator('legend').getAttribute('data-raw-prompt');
         const correct = keys.find(([text]) => text === prompt)[1];
         for (const choice of await group.getByRole('radio').all()) {
           if (((await choice.inputValue()) === correct) === (shouldPass || i > 0)) {

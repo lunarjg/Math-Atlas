@@ -69,6 +69,36 @@ const skipTitle=require('./skip-title.cjs');
     await grade.click();
     await dialog.getByRole('button',{name:'확인'}).click();
     await page.waitForFunction(()=>window.quizResult===true);
+    // Exercise the reported Dummit & Foote chapter 14 cases, using real question IDs.
+    await page.evaluate(()=>{
+      const book=MA.app.cat.byId.get('df'),stage=book.stages.find(s=>s.n===14);
+      const bank=MA.challenge.bank(book.id,stage.n);
+      const questions=['field.galois.finite','field.galois.biquad','field.galois.degree'].map(id=>bank.find(q=>q.id===id));
+      if(questions.some(q=>!q))throw Error('Missing Galois fixture question');
+      MA.challenge.drawForPlayer=()=>questions;
+      window.quizResult=null;
+      MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x);
+    });
+    const gal=dialog.locator('fieldset.quiz-question');
+    assert.equal(await gal.count(),3);
+    assert.equal(await gal.nth(0).locator('legend sub').first().textContent(),'81');
+    assert.equal(await gal.nth(0).locator('legend sub').nth(1).textContent(),'3');
+    assert.ok(await gal.nth(1).locator('label sub').count()>0);
+    assert.equal(await gal.nth(2).locator('legend sup').textContent(),'H');
+    const originals=await page.evaluate(()=>MA.challenge.bank('df',14).map(q=>[q.prompt,q.answer]));
+    for(const group of await gal.all()){
+      const raw=await group.locator('legend').getAttribute('data-raw-prompt');
+      const answer=originals.find(x=>x[0]===raw)[1];
+      const radio=group.locator('input[type=radio]');
+      const values=await radio.evaluateAll(els=>els.map(e=>e.value));
+      await radio.nth(values.indexOf(answer)).check();
+    }
+    await grade.click();
+    await dialog.getByRole('heading',{name:'채점 결과 · 통과'}).waitFor();
+    assert.ok(await dialog.locator('.quiz-result sub').count()>0);
+    assert.ok(await dialog.locator('.quiz-result sup').count()>0);
+    await dialog.getByRole('button',{name:'확인'}).click();
+    await page.waitForFunction(()=>window.quizResult===true);
     assert.deepEqual(errors,[]);
     console.log('PASS mixed quiz: required input, zero denominator rejected, exact equivalent fraction, retry and cancellation');
   }finally{await browser.close()}

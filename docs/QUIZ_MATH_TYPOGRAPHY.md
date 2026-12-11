@@ -1,0 +1,3 @@
+# Quiz math typography
+
+Dummit & Foote Chapter 14 uses Unicode subscripts and superscripts (e.g. F₈₁, C₂, S₃, Lᴴ). The pixel font previously rendered the whole quiz as ordinary text. A dependency-free presentation layer now splits known script sequences into actual sub/sup elements, uses a math-capable fallback font for math runs, and preserves Korean UI/prose. Simple x^2, F_p and braced indices are supported, not arbitrary LaTeX. Unknown syntax remains literal. Text nodes only: no innerHTML. Raw question IDs, prompts, radio values, written answers, grading and XP are unchanged. Browser regression covers Dummit & Foote 14 and correct grading. This patch does not alter the map or the terminology setting PR.
