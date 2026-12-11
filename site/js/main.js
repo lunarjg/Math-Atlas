@@ -8,6 +8,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const A = { cat: null, world: null, map: null, progress: null, view: null, night: document.documentElement.dataset.theme === 'dark', base: {}, stack: [], canvas: null, mini: null };
   window.MA.app = A; // for tests and debugging
+  // The title screen (title.js) is already up when this runs; the map loads behind it.
+  let intro = null;
 
   function shellLabels() {
     document.title = t('Math Atlas · 수학 전공서 지도', 'Math Atlas · Mathematics book map');
@@ -43,7 +45,17 @@
     if (night === A.night) return;
     A.night = night;
     ui.chrome(night);
-    paint();
+    if (A.view) paint();
+  }
+
+  // Language changes made on the title screen, possibly before the map exists.
+  function relabel() {
+    shellLabels();
+    if (!A.progress) return;
+    A.map = game.summarize(A.cat, A.progress);
+    if (!A.view) return;
+    A.view.v.map = A.map;
+    hud(); tutorialCard(); scaleBar();
   }
 
   function settingsPanel() {
@@ -77,6 +89,7 @@
   }
 
   function loadingProgress(percent, label) {
+    if (intro) intro.progress(percent);
     const bar = $('loadingBar');
     if (bar.value !== percent) {
       bar.value = percent;
@@ -110,6 +123,7 @@
   }
 
   function fail(msg) {
+    if (intro) { intro.fail(); intro = null }
     const overlay = $('loading');
     overlay.hidden = false;
     overlay.setAttribute('role', 'alert');
@@ -422,6 +436,8 @@
   }
 
   async function boot() {
+    intro = MA.title ? MA.title.current : null;
+    if (intro) intro.attach({ relabel, palette() { updatePalette(); if (A.canvas) intro.world(A.canvas) } });
     shellLabels();
     ui.chrome(A.night);
     if (!window.CATALOG) return fail(t('catalog.js를 불러오지 못했습니다.', 'Could not load the catalog.'));
@@ -446,7 +462,7 @@
     loadingProgress(94, t('책과 탐험 기록을 놓는 중…', 'Placing books and progress markers…'));
     await nextPaint();
     paint(); hud(); tutorialCard(); home();
-    for (const x of first.fresh) ui.toast(x.text);
+    if (intro) intro.world(A.canvas);
     wire();
     function routeFriendLink(event) {
       if (location.hash.startsWith('#friend=') || MA.accounts.inviteToken() || location.hash === '#account') {
@@ -457,7 +473,14 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
+    if (intro) {
+      intro.ready();
+      await intro.entered;
+      intro.close();
+      intro = null;
+    }
     revealMap();
+    for (const x of first.fresh) ui.toast(x.text);
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
@@ -489,7 +512,7 @@
     });
     $('map').addEventListener('pointerleave', ui.hideTip);
     window.addEventListener('keydown', e => {
-      if ($('dialogWrap') || MA.library.open()) return;
+      if (intro || $('dialogWrap') || MA.library.open()) return;
       if (e.key === 'Escape') {
         if (!$('results').hidden) { $('results').hidden = true; s.focus() }
         else if (!$('tip').hidden) ui.hideTip();

@@ -12,7 +12,7 @@ import { openLibrary } from './library.mjs';
 const SITE = realpathSync(fileURLToPath(new URL('../site/', import.meta.url)));
 const TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'application/javascript; charset=utf-8', '.png':'image/png', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8' };
-const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE\.txt))$/;
+const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|title\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE(?:-\w+)?\.txt))$/;
 const ACTIONS = new Map([
   ['POST /api/friends/requests','request'],['DELETE /api/friends/requests','cancel'],
   ['POST /api/friends/accept','accept'],['POST /api/friends/reject','reject'],['DELETE /api/friends','remove'],
