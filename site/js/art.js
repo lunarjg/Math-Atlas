@@ -117,15 +117,14 @@ MA.art = (() => {
 
   // ---- pictograms ----
   // Molehill mountain: ink outline, paper on the lit side, hatching on the shaded side.
-  function mountain(s, x, y, big, P) {
-    const h = big ? 10 : 6;
+  function mountain(s, x, y, h, P) {
     for (let r = 0; r < h; r++) for (let dx = -r; dx <= r; dx++) {
       const yy = y - h + r + 1;
       s.set(x + dx, yy, dx > 0 && (dx + r) % 2 === 0 ? P.inkSoft : dx > 0 ? mix(P.paper, P.inkFaint, 0.35) : P.light);
     }
     for (let r = 0; r < h; r++) { s.set(x - r - 1, y - h + r + 1, P.ink); s.set(x + r, y - h + r + 1, P.ink) }
     s.set(x, y - h, P.ink); s.set(x - 1, y - h + 1, P.ink);
-    if (big) { s.set(x - h, y + 1, P.inkSoft); s.set(x + h, y + 1, P.inkSoft) }
+    if (h >= 10) { s.set(x - h, y + 1, P.inkSoft); s.set(x + h, y + 1, P.inkSoft) }
   }
   function hill(s, x, y, P) { s.sprite(['..kkk..', '.k...k.', 'k....hk'], x - 3, y - 2, { k: P.inkSoft, h: P.inkFaint }) }
   function tree(s, x, y, kind, P) {
@@ -198,7 +197,7 @@ MA.art = (() => {
     }
     for (const v of world.decor.waves) for (const [dx, dy] of [[0, 0], [1, -1], [2, -1], [3, 0], [4, 0], [5, -1]]) s.set(v.x + dx, v.y + dy, P.inkSoft);
     for (const h of world.decor.hills) hill(s, h.x, h.y, P);
-    for (const m of world.decor.mountains.slice().sort((a, b) => a.y - b.y || a.x - b.x)) mountain(s, m.x, m.y, m.big, P);
+    for (const m of world.decor.mountains.slice().sort((a, b) => a.y - b.y || a.x - b.x)) mountain(s, m.x, m.y, m.height || (m.big ? 10 : 6), P);
     for (const t of world.decor.trees.slice().sort((a, b) => a.y - b.y || a.x - b.x)) tree(s, t.x, t.y, t.kind, P);
     for (const r of world.roads) paintRoad(s, r, P, false);
     for (const sh of world.decor.ships) s.sprite(SHIP, sh.x - 8, sh.y - 10, { k: P.ink, w: P.light, m: P.inkFaint });
