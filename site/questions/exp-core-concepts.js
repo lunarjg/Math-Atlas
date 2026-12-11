@@ -1655,7 +1655,7 @@ const banks={
       "why": "precomposition의 left adjoint이다.",
       "choices": [
         "F→(Lan_K F)∘K",
-        "(Lan_K F)→F∘K",
+        "(Lan_K F)∘K→F",
         "K→F 항상"
       ],
       "answerIndex": 0
@@ -2297,7 +2297,7 @@ const banks={
       "id": "next.rep-char.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "intertwiner T:V→W의 조건은?",
+      "prompt": "같은 군 G의 두 표현 (V,ρ_V),(W,ρ_W) 사이의 linear map T:V→W가 intertwiner일 조건은?",
       "why": "G-action과 교환하는 linear map이다.",
       "choices": [
         "Tρ_V(g)=ρ_W(g)T",
