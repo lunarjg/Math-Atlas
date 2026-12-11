@@ -2435,8 +2435,11 @@ assert.equal(translatedTopology.length,94);
 require('../js/quiz-en-core-manifolds.js');
 const translatedManifolds=MA.challenge.allQuestions().filter(q=>/^(?:dg\.(?:curves|curvature|metric|gaussbonnet)|dt\.(?:morse|transverse)|at\.duality)\./.test(q.id));
 assert.equal(translatedManifolds.length,71);
+require('../js/quiz-en-core-analysis.js');
+const translatedAnalysis=MA.challenge.allQuestions().filter(q=>/^(?:la\.(?:basis|maps|det|eigen|inner)|ra\.(?:sequence|continuity|uniform)|measure\.(?:basic|integration|lp)|fa\.banach)\./.test(q.id));
+assert.equal(translatedAnalysis.length,192);
 let englishFields=0,englishSpans=0;
-for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds]){
+for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis]){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
