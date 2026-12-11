@@ -9,6 +9,7 @@
   const prefs = {
     language: saved?.language === 'en' ? 'en' : 'ko',
     mathTerms: saved?.mathTerms === 'en' ? 'en' : 'ko',
+    questionLanguage: saved?.questionLanguage === 'en' ? 'en' : 'ko',
     theme: ['light', 'dark'].includes(saved?.theme) ? saved.theme : 'system',
   };
   function apply() {
@@ -18,7 +19,7 @@
       ? (media.matches ? 'dark' : 'light') : prefs.theme;
   }
   function set(name, value) {
-    const choices = { language: ['ko', 'en'], mathTerms: ['ko', 'en'], theme: ['system', 'light', 'dark'] };
+    const choices = { language: ['ko', 'en'], mathTerms: ['ko', 'en'], questionLanguage: ['ko', 'en'], theme: ['system', 'light', 'dark'] };
     if (!choices[name]?.includes(value)) return;
     prefs[name] = value;
     apply();
@@ -221,7 +222,23 @@
     return region ? (englishMath() ? region.en || region.ko : t(region.ko || region.en, region.en || region.ko)) : '';
   }
   function question(q) {
-    if (!englishMath() || !q || q.language === 'en') return q;
+    if (!q) return q;
+    if (prefs.questionLanguage === 'en') {
+      if (q.language === 'en') return q;
+      const tr = atlas.questionTranslations?.[q.id];
+      if (tr && typeof tr.prompt === 'string' && typeof tr.why === 'string') {
+        // Translate by the original value, not the shuffled position. Never change grading.
+        const translated = value => Object.hasOwn(tr.options || {}, value) ? tr.options[value] : undefined;
+        const choices = q.choices.map(translated);
+        if (choices.every(x => typeof x === 'string' && x.length) &&
+            new Set(choices).size === choices.length &&
+            (q.written || typeof translated(q.answer) === 'string')) {
+          return { ...q, language: 'en', prompt: tr.prompt, why: tr.why, choices,
+            answer: q.written ? q.answer : translated(q.answer) };
+        }
+      }
+    }
+    if (!englishMath() || q.language === 'en') return q;
     const choices = q.choices.map(math);
     // Distinct original options must never become identical displayed options.
     if (new Set(choices).size !== choices.length) return q;
