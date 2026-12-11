@@ -8872,6 +8872,763 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed PDE, algebraic structures and number theory expressions.
+  for(const [raw,tex] of [
+  [
+    "Δ(x²−y²)",
+    "\\Delta(x^2-y^2)"
+  ],
+  [
+    "Δ(x²+y²+z²)",
+    "\\Delta(x^2+y^2+z^2)"
+  ],
+  [
+    "cos(3θ)",
+    "\\cos(3\\theta)"
+  ],
+  [
+    "r³cos(3θ)",
+    "r^3\\cos(3\\theta)"
+  ],
+  [
+    "r cos(3θ)",
+    "r\\cos(3\\theta)"
+  ],
+  [
+    "r⁻³cos(3θ)",
+    "r^{-3}\\cos(3\\theta)"
+  ],
+  [
+    "Δu=0",
+    "\\Delta u=0"
+  ],
+  [
+    "Δu=1",
+    "\\Delta u=1"
+  ],
+  [
+    "Δu=r⁻²",
+    "\\Delta u=r^{-2}"
+  ],
+  [
+    "u_t=u_xx",
+    "u_t=u_{xx}"
+  ],
+  [
+    "u(x,0)=sin(2x)",
+    "u(x,0)=\\sin(2x)"
+  ],
+  [
+    "e⁻⁴ᵗsin(2x)",
+    "e^{-4t}\\sin(2x)"
+  ],
+  [
+    "e⁴ᵗsin(2x)",
+    "e^{4t}\\sin(2x)"
+  ],
+  [
+    "sin(2x−t)",
+    "\\sin(2x-t)"
+  ],
+  [
+    "ce⁻ᵗ",
+    "ce^{-t}"
+  ],
+  [
+    "[0,π]",
+    "[0,\\pi]"
+  ],
+  [
+    "sin x+sin 3x",
+    "\\sin x+\\sin 3x"
+  ],
+  [
+    "e⁻ᵗsin x",
+    "e^{-t}\\sin x"
+  ],
+  [
+    "e⁻⁹ᵗsin 3x",
+    "e^{-9t}\\sin3x"
+  ],
+  [
+    "G_(s+t)",
+    "G_{s+t}"
+  ],
+  [
+    "G_(st)",
+    "G_{st}"
+  ],
+  [
+    "G_(s−t)",
+    "G_{s-t}"
+  ],
+  [
+    "x±ct",
+    "x\\pm ct"
+  ],
+  [
+    "u_t(x,0)=0",
+    "u_t(x,0)=0"
+  ],
+  [
+    "(f(x−ct)+f(x+ct))/2",
+    "\\frac{f(x-ct)+f(x+ct)}2"
+  ],
+  [
+    "f(x−ct)",
+    "f(x-ct)"
+  ],
+  [
+    "f(x+ct)−f(x−ct)",
+    "f(x+ct)-f(x-ct)"
+  ],
+  [
+    "u_tt=9u_xx",
+    "u_{tt}=9u_{xx}"
+  ],
+  [
+    "u(x,0)=0,u_t(x,0)=2",
+    "u(x,0)=0,\\ u_t(x,0)=2"
+  ],
+  [
+    "f(x−ct),g(x+ct)",
+    "f(x-ct),g(x+ct)"
+  ],
+  [
+    "u(x,0)=sin x",
+    "u(x,0)=\\sin x"
+  ],
+  [
+    "(nπ/L)²",
+    "(n\\pi/L)^2"
+  ],
+  [
+    "nπc/L",
+    "n\\pi c/L"
+  ],
+  [
+    "n²πc/L",
+    "n^2\\pi c/L"
+  ],
+  [
+    "L/(nπc)",
+    "\\frac L{n\\pi c}"
+  ],
+  [
+    "du/dt=0",
+    "\\frac{du}{dt}=0"
+  ],
+  [
+    "u_t+2u_x=0",
+    "u_t+2u_x=0"
+  ],
+  [
+    "u(x,0)=x²",
+    "u(x,0)=x^2"
+  ],
+  [
+    "(5−2)²",
+    "(5-2)^2"
+  ],
+  [
+    "u_t−3u_x=0",
+    "u_t-3u_x=0"
+  ],
+  [
+    "u(x,0)=eˣ",
+    "u(x,0)=e^x"
+  ],
+  [
+    "e^(x+3t)",
+    "e^{x+3t}"
+  ],
+  [
+    "e^(x−3t)",
+    "e^{x-3t}"
+  ],
+  [
+    "e^(3x+t)",
+    "e^{3x+t}"
+  ],
+  [
+    "u_t+uu_x=0",
+    "u_t+uu_x=0"
+  ],
+  [
+    "du/dt=u_t+uu_x",
+    "\\frac{du}{dt}=u_t+uu_x"
+  ],
+  [
+    "u₀(ξ)=−ξ",
+    "u_0(\\xi)=-\\xi"
+  ],
+  [
+    "x(t)=ξ(1−t)",
+    "x(t)=\\xi(1-t)"
+  ],
+  [
+    "sin(x−y)",
+    "\\sin(x-y)"
+  ],
+  [
+    "du/dt=u",
+    "\\frac{du}{dt}=u"
+  ],
+  [
+    "W^{1,p}(Ω)",
+    "W^{1,p}(\\Omega)"
+  ],
+  [
+    "2δ₀",
+    "2\\delta_0"
+  ],
+  [
+    "H¹(Ω)",
+    "H^1(\\Omega)"
+  ],
+  [
+    "W^{1,2}(Ω)",
+    "W^{1,2}(\\Omega)"
+  ],
+  [
+    "W^{2,1}(Ω)",
+    "W^{2,1}(\\Omega)"
+  ],
+  [
+    "W^{0,∞}(Ω)",
+    "W^{0,\\infty}(\\Omega)"
+  ],
+  [
+    "W^{1,2}→Lᵖ",
+    "W^{1,2}\\to L^p"
+  ],
+  [
+    "2n/(n−2)=6",
+    "\\frac{2n}{n-2}=6"
+  ],
+  [
+    "2·5/(5−2)=10/3",
+    "\\frac{2\\cdot5}{5-2}=\\frac{10}3"
+  ],
+  [
+    "Ω⊂R³",
+    "\\Omega\\subset R^3"
+  ],
+  [
+    "H¹→L²",
+    "H^1\\to L^2"
+  ],
+  [
+    "W₀^{1,p}(Ω)",
+    "W_0^{1,p}(\\Omega)"
+  ],
+  [
+    "C_c^∞",
+    "C_c^\\infty"
+  ],
+  [
+    "u∈H₀¹",
+    "u\\in H_0^1"
+  ],
+  [
+    "|u(x)−u(y)|≤‖u'‖₂|x−y|^(1/2)",
+    "|u(x)-u(y)|\\le\\|u'\\|_2|x-y|^{1/2}"
+  ],
+  [
+    "|u(x)−u(y)|≤‖u'‖₂|x−y|²",
+    "|u(x)-u(y)|\\le\\|u'\\|_2|x-y|^2"
+  ],
+  [
+    "−u''=2",
+    "-u''=2"
+  ],
+  [
+    "u(0)=u(1)=0",
+    "u(0)=u(1)=0"
+  ],
+  [
+    "{g:g·x=x}",
+    "\\{g:g\\cdot x=x\\}"
+  ],
+  [
+    "{g:g·x≠x}",
+    "\\{g:g\\cdot x\\ne x\\}"
+  ],
+  [
+    "gx=x",
+    "gx=x"
+  ],
+  [
+    "C₅×C₇",
+    "C_5\\times C_7"
+  ],
+  [
+    "aa⁻¹b",
+    "aa^{-1}b"
+  ],
+  [
+    "1+4(3−1)",
+    "1+4(3-1)"
+  ],
+  [
+    "[a,b]≠e",
+    "[a,b]\\ne e"
+  ],
+  [
+    "M₂(C)×M₃(C)",
+    "M_2(C)\\times M_3(C)"
+  ],
+  [
+    "C⊕C",
+    "C\\oplus C"
+  ],
+  [
+    "JM=M",
+    "JM=M"
+  ],
+  [
+    "Gal(L/K)≅S₃",
+    "\\operatorname{Gal}(L/K)\\cong S_3"
+  ],
+  [
+    "[E:K]=2",
+    "[E:K]=2"
+  ],
+  [
+    "φ(5)=4",
+    "\\phi(5)=4"
+  ],
+  [
+    "xᵖ−a",
+    "x^p-a"
+  ],
+  [
+    "px^(p−1)≠0",
+    "px^{p-1}\\ne0"
+  ],
+  [
+    "F_{p^n}/F_p",
+    "F_{p^n}/F_p"
+  ],
+  [
+    "x↦xᵖ",
+    "x\\mapsto x^p"
+  ],
+  [
+    "F_{2^6}",
+    "F_{2^6}"
+  ],
+  [
+    "C₂×C₄",
+    "C_2\\times C_4"
+  ],
+  [
+    "C₃×C₃",
+    "C_3\\times C_3"
+  ],
+  [
+    "x^(q−1)=1",
+    "x^{q-1}=1"
+  ],
+  [
+    "F_{p^m},F_{p^n}",
+    "F_{p^m},F_{p^n}"
+  ],
+  [
+    "F_{p^gcd(m,n)}",
+    "F_{p^{\\gcd(m,n)}}"
+  ],
+  [
+    "F_{p^(m+n)}",
+    "F_{p^{m+n}}"
+  ],
+  [
+    "t det A=1",
+    "t\\det A=1"
+  ],
+  [
+    "g⊗1+1⊗g",
+    "g\\otimes1+1\\otimes g"
+  ],
+  [
+    "x⊗x",
+    "x\\otimes x"
+  ],
+  [
+    "1⊗1",
+    "1\\otimes1"
+  ],
+  [
+    "Δ(gh)=Δ(g)Δ(h)",
+    "\\Delta(gh)=\\Delta(g)\\Delta(h)"
+  ],
+  [
+    "S(ab)=S(b)S(a)",
+    "S(ab)=S(b)S(a)"
+  ],
+  [
+    "S(ab)=S(a)S(b)",
+    "S(ab)=S(a)S(b)"
+  ],
+  [
+    "S(ab)=0",
+    "S(ab)=0"
+  ],
+  [
+    "c_{X,Y}",
+    "c_{X,Y}"
+  ],
+  [
+    "X⊗Y→X⊗Y",
+    "X\\otimes Y\\to X\\otimes Y"
+  ],
+  [
+    "c_{Y,X}c_{X,Y}",
+    "c_{Y,X}c_{X,Y}"
+  ],
+  [
+    "−id",
+    "-\\operatorname{id}"
+  ],
+  [
+    "v⊗w↦v⊗w",
+    "v\\otimes w\\mapsto v\\otimes w"
+  ],
+  [
+    "v⊗w↦0",
+    "v\\otimes w\\mapsto0"
+  ],
+  [
+    "|i−j|≥2",
+    "|i-j|\\ge2"
+  ],
+  [
+    "σ_iσ_j=σ_jσ_i",
+    "\\sigma_i\\sigma_j=\\sigma_j\\sigma_i"
+  ],
+  [
+    "σ_iσ_j=1",
+    "\\sigma_i\\sigma_j=1"
+  ],
+  [
+    "X⊗1",
+    "X\\otimes1"
+  ],
+  [
+    "f(mn)=f(m)f(n)",
+    "f(mn)=f(m)f(n)"
+  ],
+  [
+    "f(m+n)=f(m)+f(n)",
+    "f(m+n)=f(m)+f(n)"
+  ],
+  [
+    "μ(30)",
+    "\\mu(30)"
+  ],
+  [
+    "μ(18)",
+    "\\mu(18)"
+  ],
+  [
+    "τ(72)",
+    "\\tau(72)"
+  ],
+  [
+    "72=2³3²",
+    "72=2^3 3^2"
+  ],
+  [
+    "φ(36)",
+    "\\phi(36)"
+  ],
+  [
+    "36(1−1/2)(1−1/3)",
+    "36(1-1/2)(1-1/3)"
+  ],
+  [
+    "Λ(27)",
+    "\\Lambda(27)"
+  ],
+  [
+    "id(n)=n",
+    "\\operatorname{id}(n)=n"
+  ],
+  [
+    "id*μ",
+    "\\operatorname{id}*\\mu"
+  ],
+  [
+    "φ=id*μ",
+    "\\phi=\\operatorname{id}*\\mu"
+  ],
+  [
+    "φ(5)",
+    "\\phi(5)"
+  ],
+  [
+    "χ(3)",
+    "\\chi(3)"
+  ],
+  [
+    "χ(2)",
+    "\\chi(2)"
+  ],
+  [
+    "gcd(2,6)>1",
+    "\\gcd(2,6)>1"
+  ],
+  [
+    "a∈(Z/q)×",
+    "a\\in(Z/q)^\\times"
+  ],
+  [
+    "gcd(a,b)=d",
+    "\\gcd(a,b)=d"
+  ],
+  [
+    "d=ax+by",
+    "d=ax+by"
+  ],
+  [
+    "gcd(14,21)=7",
+    "\\gcd(14,21)=7"
+  ],
+  [
+    "gcd(a,b)lcm(a,b)=ab",
+    "\\gcd(a,b)\\operatorname{lcm}(a,b)=ab"
+  ],
+  [
+    "5·7=35≡1 mod 17",
+    "5\\cdot7=35\\equiv1\\pmod{17}"
+  ],
+  [
+    "2x≡1 mod 3",
+    "2x\\equiv1\\pmod3"
+  ],
+  [
+    "x≡2 mod 3",
+    "x\\equiv2\\pmod3"
+  ],
+  [
+    "ax≡b (mod n)",
+    "ax\\equiv b\\pmod n"
+  ],
+  [
+    "ax+ny=b",
+    "ax+ny=b"
+  ],
+  [
+    "gcd(a,n)∣b",
+    "\\gcd(a,n)\\mid b"
+  ],
+  [
+    "n∣a",
+    "n\\mid a"
+  ],
+  [
+    "5∣2(x−y)",
+    "5\\mid2(x-y)"
+  ],
+  [
+    "5∣x−y",
+    "5\\mid x-y"
+  ],
+  [
+    "x²≡1 (mod 8)",
+    "x^2\\equiv1\\pmod8"
+  ],
+  [
+    "x≡8 mod 15",
+    "x\\equiv8\\pmod{15}"
+  ],
+  [
+    "6x≡5 mod 9",
+    "6x\\equiv5\\pmod9"
+  ],
+  [
+    "gcd(6,9)=3",
+    "\\gcd(6,9)=3"
+  ],
+  [
+    "2³≡−1,2⁶≡1",
+    "2^3\\equiv-1,\\ 2^6\\equiv1"
+  ],
+  [
+    "x²≡1 mod 15",
+    "x^2\\equiv1\\pmod{15}"
+  ],
+  [
+    "p∤a",
+    "p\\nmid a"
+  ],
+  [
+    "a^p≡1 (mod p)",
+    "a^p\\equiv1\\pmod p"
+  ],
+  [
+    "a^(p−1)≡0 (mod p)",
+    "a^{p-1}\\equiv0\\pmod p"
+  ],
+  [
+    "2³≡1",
+    "2^3\\equiv1"
+  ],
+  [
+    "100≡1 mod 3",
+    "100\\equiv1\\pmod3"
+  ],
+  [
+    "10!≡−1 mod 11",
+    "10!\\equiv-1\\pmod{11}"
+  ],
+  [
+    "2^(n−1)≡1 (mod n)",
+    "2^{n-1}\\equiv1\\pmod n"
+  ],
+  [
+    "2¹⁰−1=3·341",
+    "2^{10}-1=3\\cdot341"
+  ],
+  [
+    "a^p≡a (mod p)",
+    "a^p\\equiv a\\pmod p"
+  ],
+  [
+    "a^p≡0 (mod p)",
+    "a^p\\equiv0\\pmod p"
+  ],
+  [
+    "a·a^(p−2)≡1",
+    "a\\cdot a^{p-2}\\equiv1"
+  ],
+  [
+    "a^(p−2)",
+    "a^{p-2}"
+  ],
+  [
+    "a^(p−1)",
+    "a^{p-1}"
+  ],
+  [
+    "x²=1",
+    "x^2=1"
+  ],
+  [
+    "(x−1)(x+1)=0",
+    "(x-1)(x+1)=0"
+  ],
+  [
+    "φ(72)",
+    "\\phi(72)"
+  ],
+  [
+    "72(1−1/2)(1−1/3)=24",
+    "72(1-1/2)(1-1/3)=24"
+  ],
+  [
+    "μ(12)",
+    "\\mu(12)"
+  ],
+  [
+    "360=2³·3²·5",
+    "360=2^3\\cdot3^2\\cdot5"
+  ],
+  [
+    "(3+1)(2+1)(1+1)=24",
+    "(3+1)(2+1)(1+1)=24"
+  ],
+  [
+    "(1+2+4)(1+7)=56",
+    "(1+2+4)(1+7)=56"
+  ],
+  [
+    "a^φ(n)≡1 (mod n)",
+    "a^{\\phi(n)}\\equiv1\\pmod n"
+  ],
+  [
+    "a^n≡1 (mod n)",
+    "a^n\\equiv1\\pmod n"
+  ],
+  [
+    "a^φ(n)≡0 (mod n)",
+    "a^{\\phi(n)}\\equiv0\\pmod n"
+  ],
+  [
+    "φ(125)",
+    "\\phi(125)"
+  ],
+  [
+    "(μ*1)(n)",
+    "(\\mu*1)(n)"
+  ],
+  [
+    "σ(3⁴)",
+    "\\sigma(3^4)"
+  ],
+  [
+    "μ*1=ε",
+    "\\mu*1=\\varepsilon"
+  ],
+  [
+    "f(n)=μ(n)F(n)",
+    "f(n)=\\mu(n)F(n)"
+  ],
+  [
+    "(−1/7)",
+    "(-1/7)"
+  ],
+  [
+    "(−1/p)=(−1)^((p−1)/2)",
+    "(-1/p)=(-1)^{(p-1)/2}"
+  ],
+  [
+    "17≡1 mod 8",
+    "17\\equiv1\\pmod8"
+  ],
+  [
+    "Fₚ×",
+    "F_p^\\times"
+  ],
+  [
+    "a^((p−1)/2)≡(a/p) (mod p)",
+    "a^{(p-1)/2}\\equiv(a/p)\\pmod p"
+  ],
+  [
+    "a^p≡(a/p) (mod p)",
+    "a^p\\equiv(a/p)\\pmod p"
+  ],
+  [
+    "a^(p−1)≡(a/p) (mod p)",
+    "a^{p-1}\\equiv(a/p)\\pmod p"
+  ],
+  [
+    "5²≡3 mod 11",
+    "5^2\\equiv3\\pmod{11}"
+  ],
+  [
+    "dim TₚM",
+    "\\dim T_pM"
+  ],
+  [
+    "f:Mᵐ→Nⁿ",
+    "f:M^m\\to N^n"
+  ],
+  [
+    "rank df=m",
+    "\\operatorname{rank}df=m"
+  ],
+  [
+    "rank df=n",
+    "\\operatorname{rank}df=n"
+  ],
+  [
+    "d(g∘f)ₚ=dg_f(p)∘dfₚ",
+    "d(g\\circ f)_p=dg_{f(p)}\\circ df_p"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
