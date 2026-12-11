@@ -64,9 +64,9 @@
   topic('ha.derived',[
     ['projective',1,'R-가군 P의 projectivity를 나타내는 조건은?',['모든 전사 M→N에 대해 P→N이 M으로 lift된다','모든 단사 P→N이 전사이다','P가 반드시 단순가군이다'],'projective 가군의 올리기 성질이다.'],
     ['injective',1,'R-가군 I의 injectivity를 나타내는 조건은?',['부분가군 A⊆B에서 I로 가는 모든 사상이 B 전체로 확장된다','I가 모든 가군의 부분가군이다','I가 반드시 자유가군이다'],'injective 가군의 연장 성질이다.'],
-    ['flat',2,'가환 단위원 환 R 위 가군 F가 flat이라는 뜻은?',['F⊗ᵣ−가 exact functor이다','F⊗ᵣ−가 영함자이다','F가 반드시 유한 생성이다'],'텐서곱의 right exactness에 left exactness를 더한다.'],
-    ['ext',2,'projective R-가군 P에 대해 n≥1인 Extⁿᵣ(P,M)은?',['0','항상 R','항상 M'],'길이 0의 projective resolution을 가진다.'],
-    ['tor',2,'가환 단위원 환 R 위 flat 가군 F와 n≥1에 대해 Torₙᵣ(F,M)은?',['0','항상 R','항상 F'],'flatness 때문에 양의 차수 Tor가 소멸한다.'],
+    ['flat',2,'가환 단위원 환 R 위 가군 F가 flat이라는 뜻은?',['F⊗_R−가 exact functor이다','F⊗_R−가 영함자이다','F가 반드시 유한 생성이다'],'텐서곱의 right exactness에 left exactness를 더한다.'],
+    ['ext',2,'projective R-가군 P에 대해 n≥1인 Extⁿ_R(P,M)은?',['0','항상 R','항상 M'],'길이 0의 projective resolution을 가진다.'],
+    ['tor',2,'가환 단위원 환 R 위 flat 가군 F와 n≥1에 대해 Torₙ_R(F,M)은?',['0','항상 R','항상 F'],'flatness 때문에 양의 차수 Tor가 소멸한다.'],
     ['torz',3,'Tor₁^ℤ(ℤ/6ℤ,ℤ/9ℤ)의 원소 수를 입력하라.',['integer','3'],'6배 사상의 핵을 구하면 ℤ/3ℤ이다.'],
     ['extz',3,'Ext¹_ℤ(ℤ/8ℤ,ℤ/12ℤ)의 원소 수를 입력하라.',['integer','4'],'8배 사상의 여핵 크기는 gcd(8,12)=4이다.'],
     ['derived0',2,'right exact additive functor F의 왼쪽 유도함자가 projective resolution으로 정의될 때 L₀F는?',['F와 자연동형이다','항상 영함자이다','항상 항등함자이다'],'right exactness 때문에 0차 호몰로지가 F의 값과 일치한다.'],
