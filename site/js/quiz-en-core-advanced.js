@@ -2050,5 +2050,257 @@ MA.quizEnglish.register({
       "Find the rank of \\(H_1\\) of a CW complex consisting of one vertex and five loop edges.",
       "The boundary of each loop edge is zero."
     ]
+  },
+  "nt.divisibility.bezout": {
+    "source": [
+      "정수 a,b가 동시에 0이 아닐 때 gcd(a,b)=d이면?",
+      "Bézout 항등식이다.",
+      "d=ax+by인 정수 x,y가 존재한다",
+      "d=ab이다",
+      "d=a+b이다"
+    ],
+    "en": [
+      "Let \\(a,b\\) be integers, not both zero, with \\(\\gcd(a,b)=d\\). What follows?",
+      "This is Bézout's identity.",
+      "There exist integers \\(x,y\\) such that \\(d=ax+by\\).",
+      "\\(d=ab\\)",
+      "\\(d=a+b\\)"
+    ]
+  },
+  "nt.divisibility.euclid": {
+    "source": [
+      "gcd(252,198)을 입력하라.",
+      "252=198+54, 198=3·54+36, 54=36+18이다."
+    ],
+    "en": [
+      "Compute \\(\\gcd(252,198)\\).",
+      "\\(252=198+54,\\quad198=3\\cdot54+36,\\quad54=36+18\\)."
+    ]
+  },
+  "nt.divisibility.lemma": {
+    "source": [
+      "소수 p가 정수 ab를 나누면?",
+      "Euclid 보조정리이다.",
+      "p∣a 또는 p∣b",
+      "p∣a와 p∣b 모두",
+      "p∣a+b 항상"
+    ],
+    "en": [
+      "If a prime \\(p\\) divides the product of integers \\(ab\\), what follows?",
+      "This is Euclid's lemma.",
+      "\\(p\\mid a\\) or \\(p\\mid b\\)",
+      "Both \\(p\\mid a\\) and \\(p\\mid b\\)",
+      "Always \\(p\\mid a+b\\)"
+    ]
+  },
+  "nt.divisibility.linear": {
+    "source": [
+      "14x+21y=10에 정수해가 존재하는가?",
+      "gcd(14,21)=7이 10을 나누지 않는다.",
+      "존재하지 않는다",
+      "유일하게 존재한다",
+      "무한히 많다"
+    ],
+    "en": [
+      "Does \\(14x+21y=10\\) have an integer solution?",
+      "\\(\\gcd(14,21)=7\\) does not divide 10.",
+      "No solution exists.",
+      "There is exactly one solution.",
+      "There are infinitely many solutions."
+    ]
+  },
+  "nt.divisibility.lcm": {
+    "source": [
+      "양의 정수 a,b의 gcd가 6이고 lcm이 180이면 ab는?",
+      "gcd(a,b)lcm(a,b)=ab이다."
+    ],
+    "en": [
+      "If positive integers \\(a,b\\) have greatest common divisor 6 and least common multiple 180, find \\(ab\\).",
+      "\\(\\gcd(a,b)\\operatorname{lcm}(a,b)=ab\\)."
+    ]
+  },
+  "nt.divisibility.valuation": {
+    "source": [
+      "100!의 소인수 5의 지수를 입력하라.",
+      "Legendre 공식으로 ⌊100/5⌋+⌊100/25⌋=24이다."
+    ],
+    "en": [
+      "Find the exponent of 5 in the prime factorization of \\(100!\\).",
+      "Legendre's formula gives \\(\\lfloor100/5\\rfloor+\\lfloor100/25\\rfloor=24\\)."
+    ]
+  },
+  "nt.divisibility.prime": {
+    "source": [
+      "소수 p>3에 대해 가능한 mod 6 나머지의 집합은?",
+      "2와 3의 배수인 나머지 0,2,3,4를 제외한다."
+    ],
+    "en": [
+      "Enter the set of possible residues modulo 6 of primes \\(p>3\\).",
+      "Exclude residues 0, 2, 3, and 4, which are divisible by 2 or 3."
+    ]
+  },
+  "nt.divisibility.unique": {
+    "source": [
+      "정수 n>1의 소인수분해에 관한 산술의 기본정리는?",
+      "존재성과 유일성을 보장한다.",
+      "인수의 순서를 제외하면 유일하다",
+      "모든 소인수는 서로 달라야 한다",
+      "모든 지수는 1이다"
+    ],
+    "en": [
+      "What does the fundamental theorem of arithmetic say about the prime factorization of an integer \\(n>1\\)?",
+      "It guarantees existence and uniqueness.",
+      "It is unique up to the order of the factors.",
+      "All prime factors must be distinct.",
+      "All exponents are one."
+    ]
+  },
+  "nt.congruence.inverse": {
+    "source": [
+      "mod 17에서 5의 곱셈 역원의 최소 비음 대표는?",
+      "5·7=35≡1 mod 17이다."
+    ],
+    "en": [
+      "Find the least nonnegative representative of the multiplicative inverse of 5 modulo 17.",
+      "\\(5\\cdot7=35\\equiv1\\pmod{17}\\)."
+    ]
+  },
+  "nt.congruence.linear": {
+    "source": [
+      "0≤x<12인 정수 중 8x≡4 (mod 12)의 해 집합은?",
+      "2x≡1 mod 3이므로 x≡2 mod 3이다."
+    ],
+    "en": [
+      "Enter the set of integers \\(0\\le x<12\\) satisfying \\(8x\\equiv4\\pmod{12}\\).",
+      "\\(2x\\equiv1\\pmod3\\), so \\(x\\equiv2\\pmod3\\)."
+    ]
+  },
+  "nt.congruence.crt": {
+    "source": [
+      "x≡2 (mod 3), x≡3 (mod 5)를 만족하는 최소 비음 정수는?",
+      "8은 두 합동을 만족하며 mod 15에서 유일하다."
+    ],
+    "en": [
+      "Find the least nonnegative integer satisfying \\(x\\equiv2\\pmod3\\) and \\(x\\equiv3\\pmod5\\).",
+      "The integer 8 satisfies both congruences and is unique modulo 15."
+    ]
+  },
+  "nt.congruence.exist": {
+    "source": [
+      "ax≡b (mod n), n>0의 정수해 존재 조건은?",
+      "ax+ny=b인 정수해의 존재 조건이다.",
+      "gcd(a,n)∣b",
+      "n∣a 항상",
+      "gcd(a,b)=1 항상"
+    ],
+    "en": [
+      "For \\(n>0\\), when does \\(ax\\equiv b\\pmod n\\) have an integer solution?",
+      "Use the solvability criterion for \\(ax+ny=b\\).",
+      "\\(\\gcd(a,n)\\mid b\\)",
+      "Always \\(n\\mid a\\)",
+      "Always \\(\\gcd(a,b)=1\\)"
+    ]
+  },
+  "nt.congruence.cancel": {
+    "source": [
+      "6x≡6y (mod 15)이면 반드시?",
+      "5∣2(x−y)이므로 5∣x−y이다.",
+      "x≡y (mod 5)",
+      "x≡y (mod 15)",
+      "x≡y (mod 2)"
+    ],
+    "en": [
+      "If \\(6x\\equiv6y\\pmod{15}\\), what must hold?",
+      "\\(5\\mid2(x-y)\\), hence \\(5\\mid x-y\\).",
+      "\\(x\\equiv y\\pmod5\\)",
+      "\\(x\\equiv y\\pmod{15}\\)",
+      "\\(x\\equiv y\\pmod2\\)"
+    ]
+  },
+  "nt.congruence.square": {
+    "source": [
+      "0≤x<8에서 x²≡1 (mod 8)의 해 집합은?",
+      "홀수의 제곱은 mod 8에서 1이고 짝수의 제곱은 0 또는 4이다."
+    ],
+    "en": [
+      "Enter the set of integers \\(0\\le x<8\\) satisfying \\(x^2\\equiv1\\pmod8\\).",
+      "Odd squares are congruent to 1 modulo 8, while even squares are congruent to 0 or 4."
+    ]
+  },
+  "nt.congruence.noncoprime": {
+    "source": [
+      "x≡1 (mod 6), x≡3 (mod 4)의 최소 비음 해는?",
+      "mod 2에서 일치하고 7이 해이며 mod 12에서 유일하다."
+    ],
+    "en": [
+      "Find the least nonnegative solution to \\(x\\equiv1\\pmod6\\) and \\(x\\equiv3\\pmod4\\).",
+      "The congruences agree modulo 2. The integer 7 is a solution, unique modulo 12."
+    ]
+  },
+  "nt.congruence.units": {
+    "source": [
+      "ℤ/nℤ (n≥2)에서 [a]가 가역일 필요충분조건은?",
+      "Bézout 항등식이 역원을 제공한다.",
+      "gcd(a,n)=1",
+      "a가 소수이다",
+      "a가 n의 약수이다"
+    ],
+    "en": [
+      "For \\(n\\ge2\\), when is \\([a]\\) a unit in \\(\\mathbb Z/n\\mathbb Z\\)?",
+      "Bézout's identity provides the inverse.",
+      "\\(\\gcd(a,n)=1\\)",
+      "\\(a\\) is prime.",
+      "\\(a\\) divides \\(n\\)."
+    ]
+  },
+  "nt.congruence.crt3": {
+    "source": [
+      "x≡1 mod 2,x≡2 mod 3,x≡3 mod 5인 최소 비음 정수는?",
+      "x≡8 mod 15이고 홀수인 최소 대표는 23이다."
+    ],
+    "en": [
+      "Find the least nonnegative integer satisfying \\(x\\equiv1\\pmod2,\\ x\\equiv2\\pmod3,\\ x\\equiv3\\pmod5\\).",
+      "\\(x\\equiv8\\pmod{15}\\), and the least nonnegative odd representative is 23."
+    ]
+  },
+  "nt.congruence.none": {
+    "source": [
+      "6x≡5 mod 9의 서로 다른 mod 9 해 개수는?",
+      "gcd(6,9)=3이 5를 나누지 않는다."
+    ],
+    "en": [
+      "How many distinct solutions modulo 9 does \\(6x\\equiv5\\pmod9\\) have?",
+      "\\(\\gcd(6,9)=3\\) does not divide 5."
+    ]
+  },
+  "nt.congruence.order": {
+    "source": [
+      "2의 mod 9 곱셈 위수는?",
+      "2³≡−1,2⁶≡1이다."
+    ],
+    "en": [
+      "Find the multiplicative order of 2 modulo 9.",
+      "\\(2^3\\equiv-1,\\quad2^6\\equiv1\\pmod9\\)."
+    ]
+  },
+  "nt.congruence.inverse2": {
+    "source": [
+      "mod 26에서 7의 곱셈 역원의 최소 비음 대표는?",
+      "7·15≡1이다."
+    ],
+    "en": [
+      "Find the least nonnegative representative of the multiplicative inverse of 7 modulo 26.",
+      "\\(7\\cdot15\\equiv1\\pmod{26}\\)."
+    ]
+  },
+  "nt.congruence.square3": {
+    "source": [
+      "0≤x<15에서 x²≡1 mod 15인 정수들의 집합은?",
+      "mod 3,5의 ±1을 CRT로 결합한다."
+    ],
+    "en": [
+      "Enter the set of integers \\(0\\le x<15\\) satisfying \\(x^2\\equiv1\\pmod{15}\\).",
+      "Combine the residues \\(\\pm1\\) modulo 3 and 5 using the Chinese remainder theorem."
+    ]
   }
 });
