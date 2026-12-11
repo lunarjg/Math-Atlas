@@ -24,6 +24,11 @@ MA.world = (() => {
   const T = { DEEP: 0, SEA: 1, SHALLOW: 2, FOAM: 3, SAND: 4, GRASS: 5, GRASS2: 6, FOREST_FLOOR: 7, HILL_FLOOR: 8, ROCK: 9, LAKE: 10, RIVER: 11, BORDER: 12, MARSH: 13 };
   const isWater = c => c <= T.FOAM || c === T.LAKE || c === T.RIVER;
 
+  // Total primary-field curriculum XP is a workload proxy, not research prestige or player XP.
+  // A fixed, saturating scale keeps existing fields comparable when new books are added.
+  const workloadRelief = xp => -0.06 + 0.26 * (1 - Math.exp(-Math.max(0, xp) / 5000));
+  const peakHeight = elevation => elevation >= 0.88 ? 14 : elevation >= 0.77 ? 10 : 6;
+
   const tierOf = b => !b.scored ? 0 : b.totalXP < 300 ? 1 : b.totalXP < 600 ? 2 : b.totalXP < 1000 ? 3 : 4;
 
   // How close two fields are, for placing them on the map: weights 1–4, hand-made from how the
@@ -118,7 +123,7 @@ MA.world = (() => {
       s.x *= stretch;
     }
     return { key, area, era, w: Math.ceil(2 * extent * stretch), h: Math.ceil(2 * extent),
-      books: order.map(b => b.id), x: 0, y: 0 };
+      books: order.map(b => b.id), workloadXP: order.reduce((sum, b) => sum + b.totalXP, 0), x: 0, y: 0 };
   }
 
   // Place provinces like a world map: provinces of a continent cling together, related fields pull
@@ -405,11 +410,14 @@ MA.world = (() => {
     mark('coast');
     // Land cover.
     const elev = new Float32Array(N);
+    const relief = [0, ...provinces.map(p => workloadRelief(p.workloadXP))];
     yield* batches(H, 12, 0.25, 0.345, (start, end) => {
       for (let y = start; y < end; y++) for (let x = 0; x < W; x++) {
         const i = y * W + x, c = coast[i];
         if (c < 0) { const d = -c; cls[i] = d <= 2 && hash(x, y, 3) % 3 === 0 ? T.FOAM : d <= 7 ? T.SHALLOW : d <= 26 ? T.SEA : T.DEEP; continue }
-        const e = nf1(x, y) * 0.8 + Math.min(c, 80) / 80 * 0.15;
+        // Blend the workload effect out near the coast; settlements remain protected below.
+        const e = Math.max(0, Math.min(1, nf1(x, y) * 0.8 + Math.min(c, 80) / 80 * 0.15
+          + relief[prov[i]] * Math.min(c / 40, 1)));
         elev[i] = e;
         if (c <= 2 + (nf8(x, y) > 0.55 ? 2 : 0)) { cls[i] = T.SAND; continue }
         if (!protect[i] && c > 12 && nf4(x, y) > 0.70) { cls[i] = T.LAKE; continue }
@@ -460,7 +468,7 @@ MA.world = (() => {
     const decor = { mountains: [], hills: [], trees: [], ships: [], monsters: [], waves: [] };
     for (let y = 8; y < H - 8; y += 9) for (let x = 6; x < W - 6; x += 11) {
       const jx = x + (hash(x, y, 51) % 6), jy = y + (hash(x, y, 52) % 5), i = jy * W + jx, c = cls[i];
-      if (c === T.ROCK) decor.mountains.push({ x: jx, y: jy, big: elev[i] > 0.77 });
+      if (c === T.ROCK) decor.mountains.push({ x: jx, y: jy, height: peakHeight(elev[i]), big: elev[i] >= 0.77 });
       else if (c === T.HILL_FLOOR && hash(x, y, 53) % 2 === 0) decor.hills.push({ x: jx, y: jy });
     }
     for (let y = 4; y < H - 4; y += 5) for (let x = 3; x < W - 3; x += 6) {
@@ -646,5 +654,5 @@ MA.world = (() => {
     }
     return found;
   }
-  return { AREAS, TUTORIAL, generate, generateAsync, hit, nearRoad, T, tierOf };
+  return { AREAS, TUTORIAL, generate, generateAsync, hit, nearRoad, T, tierOf, workloadRelief, peakHeight };
 })();
