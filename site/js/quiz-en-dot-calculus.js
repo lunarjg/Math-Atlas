@@ -6400,5 +6400,853 @@ MA.quizEnglish.register({
       "Add \\(1\\) to every coefficient.",
       "Round each coefficient to one decimal place."
     ]
+  },
+  "ca-orbit.legacy-1": {
+    "source": [
+      "중심력에서 위치 r와 힘 F가 평행할 때 토크 r×F는?",
+      "평행한 두 벡터의 벡터곱은 0이다.",
+      "0",
+      "힘의 크기",
+      "반지름의 제곱"
+    ],
+    "en": [
+      "For a central force, the position \\(\\mathbf r\\) and force \\(\\mathbf F\\) are parallel. What is the torque \\(\\mathbf r\\times\\mathbf F\\)?",
+      "The cross product of parallel vectors is zero.",
+      "\\(0\\)",
+      "The magnitude of the force",
+      "The square of the radius"
+    ]
+  },
+  "ca-orbit.legacy-2": {
+    "source": [
+      "중심력 아래서 질점의 각운동량이 일정한 이유는?",
+      "각운동량 변화율은 위치에 대한 힘의 모멘트다.",
+      "그 시간 미분인 토크가 0이다",
+      "속력이 항상 일정하다",
+      "가속도가 항상 0이다"
+    ],
+    "en": [
+      "Why is a particle's angular momentum constant under a central force?",
+      "The rate of change of angular momentum is the moment of the force about the origin.",
+      "Its time derivative, the torque, is zero.",
+      "Its speed is always constant.",
+      "Its acceleration is always zero."
+    ]
+  },
+  "ca-orbit.legacy-3": {
+    "source": [
+      "행성과 태양을 잇는 선분이 같은 시간 동안 같은 넓이를 쓸어 간다는 법칙은?",
+      "면적속도는 단위질량당 각운동량 크기의 절반이다.",
+      "케플러 제2법칙",
+      "뉴턴 제1법칙",
+      "케플러 제3법칙"
+    ],
+    "en": [
+      "Which law states that the line segment from the Sun to a planet sweeps out equal areas in equal times?",
+      "The areal velocity is half the magnitude of the angular momentum per unit mass.",
+      "Kepler's second law",
+      "Newton's first law",
+      "Kepler's third law"
+    ]
+  },
+  "ca-orbit.legacy-4": {
+    "source": [
+      "원운동에서 반지름이 R, 속력이 v이면 중심을 향하는 가속도 크기는?",
+      "속도의 방향 변화율 v/R에 속력 v를 곱한다.",
+      "v²/R",
+      "v/R²",
+      "Rv²"
+    ],
+    "en": [
+      "For circular motion of radius \\(R\\) at speed \\(v\\), what is the magnitude of the acceleration toward the center?",
+      "Multiply the rate \\(v/R\\) at which the direction of velocity changes by the speed \\(v\\).",
+      "\\(v^2/R\\)",
+      "\\(v/R^2\\)",
+      "\\(Rv^2\\)"
+    ]
+  },
+  "ca-physics-geometry.legacy-5": {
+    "source": [
+      "원운동에서 반지름이 R, 속력이 v이면 중심을 향하는 가속도 크기는?",
+      "속도의 방향 변화율 v/R에 속력 v를 곱한다.",
+      "v²/R",
+      "v/R²",
+      "Rv²"
+    ],
+    "en": [
+      "For circular motion of radius \\(R\\) at speed \\(v\\), what is the magnitude of the acceleration toward the center?",
+      "Multiply the rate \\(v/R\\) at which the direction of velocity changes by the speed \\(v\\).",
+      "\\(v^2/R\\)",
+      "\\(v/R^2\\)",
+      "\\(Rv^2\\)"
+    ]
+  },
+  "ca-orbit.legacy-5": {
+    "source": [
+      "중력의 크기가 거리의 역제곱에 비례할 때 거리를 두 배로 하면 힘의 크기는?",
+      "거리 제곱이 4배가 되어 힘은 4분의 1이다.",
+      "1/4배",
+      "1/2배",
+      "4배"
+    ],
+    "en": [
+      "If the magnitude of a gravitational force is proportional to the inverse square of the distance, what happens when the distance doubles?",
+      "The squared distance quadruples, so the force magnitude is one-quarter of its original value.",
+      "It becomes one-quarter as large.",
+      "It becomes half as large.",
+      "It becomes four times as large."
+    ]
+  },
+  "ca-prob.legacy-1": {
+    "source": [
+      "공정한 주사위에서 A={짝수}, B={5 이상}일 때 P(A∩B)는?",
+      "교집합은 결과 6 하나다.",
+      "1/6",
+      "1/3",
+      "1/2"
+    ],
+    "en": [
+      "A fair die is rolled. Let \\(A\\) be the event of rolling an even number and \\(B\\) the event of rolling at least \\(5\\). What is \\(P(A\\cap B)\\)?",
+      "Only the outcome \\(6\\) belongs to both events.",
+      "\\(1/6\\)",
+      "\\(1/3\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ca-prob.legacy-2": {
+    "source": [
+      "P(A)=0.3, P(B)=0.4, P(A∩B)=0.1이면 P(A∪B)는?",
+      "두 번 센 교집합의 확률을 한 번 뺀다.",
+      "0.6",
+      "0.7",
+      "0.8"
+    ],
+    "en": [
+      "If \\(P(A)=0.3,\\ P(B)=0.4\\), and \\(P(A\\cap B)=0.1\\), what is \\(P(A\\cup B)\\)?",
+      "Subtract the probability of the intersection once, because it was counted twice.",
+      "\\(0.6\\)",
+      "\\(0.7\\)",
+      "\\(0.8\\)"
+    ]
+  },
+  "ca-prob.legacy-3": {
+    "source": [
+      "P(B)=0.4와 P(A∩B)=0.1이 주어질 때 P(A∣B)는?",
+      "조건부 확률은 교집합 확률을 B의 확률로 나눈다.",
+      "1/4",
+      "0.04",
+      "4"
+    ],
+    "en": [
+      "If \\(P(B)=0.4\\) and \\(P(A\\cap B)=0.1\\), what is \\(P(A\\mid B)\\)?",
+      "Divide the probability of the intersection by \\(P(B)\\).",
+      "\\(1/4\\)",
+      "\\(0.04\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ca-prob.legacy-4": {
+    "source": [
+      "독립인 두 사건의 확률이 각각 1/3, 1/2이면 둘 다 발생할 확률은?",
+      "독립이면 교집합 확률은 주변 확률의 곱이다.",
+      "1/6",
+      "5/6",
+      "1/3"
+    ],
+    "en": [
+      "Two independent events have probabilities \\(1/3\\) and \\(1/2\\). What is the probability that both occur?",
+      "For independent events, the probability of the intersection is the product of the two probabilities.",
+      "\\(1/6\\)",
+      "\\(5/6\\)",
+      "\\(1/3\\)"
+    ]
+  },
+  "ca-prob.legacy-5": {
+    "source": [
+      "공정한 동전을 독립적으로 두 번 던져 앞면이 한 번 이상 나올 확률은?",
+      "여사건인 두 번 모두 뒷면의 확률 1/4을 1에서 뺀다.",
+      "3/4",
+      "1/2",
+      "1/4"
+    ],
+    "en": [
+      "A fair coin is tossed twice independently. What is the probability of at least one head?",
+      "The complementary event is two tails; subtract its probability \\(1/4\\) from \\(1\\).",
+      "\\(3/4\\)",
+      "\\(1/2\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "ca-distribution.legacy-1": {
+    "source": [
+      "[0,2]의 균등분포에서 P(X≤1/2)는?",
+      "전체 구간 길이 2에 대한 부분 길이 1/2의 비다.",
+      "1/4",
+      "1/2",
+      "3/4"
+    ],
+    "en": [
+      "If \\(X\\) is uniform on \\([0,2]\\), what is \\(P(X\\le1/2)\\)?",
+      "The probability is the subinterval length \\(1/2\\) divided by the total length \\(2\\).",
+      "\\(1/4\\)",
+      "\\(1/2\\)",
+      "\\(3/4\\)"
+    ]
+  },
+  "ca-distribution.legacy-2": {
+    "source": [
+      "연속 확률밀도 f가 만족해야 하는 조건은?",
+      "확률은 밀도의 적분이고 표본공간 전체의 확률은 1이다.",
+      "음이 아니며 전체 적분이 1",
+      "항상 1 이하이며 전체 적분이 0",
+      "항상 증가함"
+    ],
+    "en": [
+      "What condition must a continuous probability density \\(f\\) satisfy?",
+      "Probabilities come from integrating the density, and the total probability is \\(1\\).",
+      "It is nonnegative and its integral over the whole domain is \\(1\\).",
+      "It is always at most \\(1\\) and its integral over the whole domain is zero.",
+      "It is always increasing."
+    ]
+  },
+  "ca-after-calc.legacy-4": {
+    "source": [
+      "연속 확률밀도 f가 만족해야 하는 조건은?",
+      "확률은 밀도의 적분이고 표본공간 전체의 확률은 1이다.",
+      "음이 아니며 전체 적분이 1",
+      "항상 1 이하이며 전체 적분이 0",
+      "항상 증가함"
+    ],
+    "en": [
+      "What condition must a continuous probability density \\(f\\) satisfy?",
+      "Probabilities come from integrating the density, and the total probability is \\(1\\).",
+      "It is nonnegative and its integral over the whole domain is \\(1\\).",
+      "It is always at most \\(1\\) and its integral over the whole domain is zero.",
+      "It is always increasing."
+    ]
+  },
+  "ca-distribution.legacy-3": {
+    "source": [
+      "X가 확률 p로 1, 나머지는 0이면 E[X]는?",
+      "두 가능한 값을 각 확률로 가중평균한다.",
+      "p",
+      "1−p",
+      "p²"
+    ],
+    "en": [
+      "If \\(X\\) equals \\(1\\) with probability \\(p\\) and \\(0\\) otherwise, what is \\(\\mathbb E[X]\\)?",
+      "Average the two possible values using their probabilities as weights.",
+      "\\(p\\)",
+      "\\(1-p\\)",
+      "\\(p^2\\)"
+    ]
+  },
+  "ca-distribution.legacy-4": {
+    "source": [
+      "독립인 X,Y의 분산이 각각 2,3일 때 Var(X+Y)는?",
+      "독립이므로 공분산 항이 0이다.",
+      "5",
+      "6",
+      "1"
+    ],
+    "en": [
+      "If \\(X,Y\\) are independent with variances \\(2,3\\), respectively, what is \\(\\operatorname{Var}(X+Y)\\)?",
+      "Independence makes the covariance term zero.",
+      "\\(5\\)",
+      "\\(6\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-distribution.legacy-5": {
+    "source": [
+      "독립 여부와 상관없이 기댓값이 유한한 X,Y에 대해 E[2X+Y]는?",
+      "기댓값은 적분 또는 가중합이므로 선형이다.",
+      "2E[X]+E[Y]",
+      "2E[X]E[Y]",
+      "E[X]+2E[Y]"
+    ],
+    "en": [
+      "For \\(X,Y\\) with finite expectations, whether or not they are independent, what is \\(\\mathbb E[2X+Y]\\)?",
+      "Expectation is linear because it is an integral or a weighted sum.",
+      "\\(2\\mathbb E[X]+\\mathbb E[Y]\\)",
+      "\\(2\\mathbb E[X]\\mathbb E[Y]\\)",
+      "\\(\\mathbb E[X]+2\\mathbb E[Y]\\)"
+    ]
+  },
+  "ca-graphs.legacy-1": {
+    "source": [
+      "y=f(x)에서 y=f(−x)로 바꾸면 어떤 대칭이 되는가?",
+      "입력의 부호만 바뀐다.",
+      "y축 대칭",
+      "x축 대칭",
+      "원점 대칭"
+    ],
+    "en": [
+      "Which reflection transforms the graph of \\(y=f(x)\\) into the graph of \\(y=f(-x)\\)?",
+      "Only the sign of the input changes.",
+      "Reflection across the \\(y\\)-axis",
+      "Reflection across the \\(x\\)-axis",
+      "Reflection through the origin"
+    ]
+  },
+  "ca-graphs.legacy-2": {
+    "source": [
+      "y=x² 그래프의 꼭짓점을 (2,−3)으로 옮긴 식은?",
+      "x=2에서 최솟값 −3이 나타나야 한다.",
+      "y=(x−2)²−3",
+      "y=(x+2)²−3",
+      "y=(x−2)²+3"
+    ],
+    "en": [
+      "What equation results from moving the vertex of \\(y=x^2\\) to \\((2,-3)\\)?",
+      "The minimum value must be \\(-3\\) at \\(x=2\\).",
+      "\\(y=(x-2)^2-3\\)",
+      "\\(y=(x+2)^2-3\\)",
+      "\\(y=(x-2)^2+3\\)"
+    ]
+  },
+  "ca-function-model.legacy-4": {
+    "source": [
+      "y=x² 그래프의 꼭짓점을 (2,−3)으로 옮긴 식은?",
+      "x=2에서 최솟값 −3이 나타나야 한다.",
+      "y=(x−2)²−3",
+      "y=(x+2)²−3",
+      "y=(x−2)²+3"
+    ],
+    "en": [
+      "What equation results from moving the vertex of \\(y=x^2\\) to \\((2,-3)\\)?",
+      "The minimum value must be \\(-3\\) at \\(x=2\\).",
+      "\\(y=(x-2)^2-3\\)",
+      "\\(y=(x+2)^2-3\\)",
+      "\\(y=(x-2)^2+3\\)"
+    ]
+  },
+  "ca-graphs.legacy-3": {
+    "source": [
+      "실수 함수의 그래프가 갖추어야 할 성질은?",
+      "같은 입력에 서로 다른 출력이 있으면 함수가 아니다.",
+      "각 수직선과 최대 한 점에서 만난다",
+      "각 수평선과 최대 한 점에서 만난다",
+      "항상 한 곡선으로 이어진다"
+    ],
+    "en": [
+      "Which property must the graph of a real-valued function of one real variable have?",
+      "A function cannot give different outputs for the same input.",
+      "Every vertical line meets it at most once.",
+      "Every horizontal line meets it at most once.",
+      "It is always one connected curve."
+    ]
+  },
+  "ca-graphs.legacy-4": {
+    "source": [
+      "정의역이 실수 전체인 홀함수의 그래프는 어떤 대칭을 갖는가?",
+      "f(−x)=−f(x)이므로 (x,y)에 대응하는 (−x,−y)가 있다.",
+      "원점 대칭",
+      "y축 대칭",
+      "직선 y=x 대칭"
+    ],
+    "en": [
+      "What symmetry does the graph of an odd function with domain \\(\\mathbb R\\) have?",
+      "Since \\(f(-x)=-f(x)\\), the graph contains \\((-x,-y)\\) whenever it contains \\((x,y)\\).",
+      "Symmetry about the origin",
+      "Symmetry about the \\(y\\)-axis",
+      "Symmetry about the line \\(y=x\\)"
+    ]
+  },
+  "ca-function-model.legacy-5": {
+    "source": [
+      "정의역이 실수 전체인 홀함수의 그래프는 어떤 대칭을 갖는가?",
+      "f(−x)=−f(x)이므로 (x,y)에 대응하는 (−x,−y)가 있다.",
+      "원점 대칭",
+      "y축 대칭",
+      "직선 y=x 대칭"
+    ],
+    "en": [
+      "What symmetry does the graph of an odd function with domain \\(\\mathbb R\\) have?",
+      "Since \\(f(-x)=-f(x)\\), the graph contains \\((-x,-y)\\) whenever it contains \\((x,y)\\).",
+      "Symmetry about the origin",
+      "Symmetry about the \\(y\\)-axis",
+      "Symmetry about the line \\(y=x\\)"
+    ]
+  },
+  "ca-graphs.legacy-5": {
+    "source": [
+      "y=f(x)와 역함수의 그래프는 무엇에 대해 대칭인가?",
+      "함수와 역함수의 대응점은 두 좌표를 서로 바꾼 것이다.",
+      "직선 y=x",
+      "x축",
+      "직선 y=−x"
+    ],
+    "en": [
+      "Across what line are the graph of \\(y=f(x)\\) and the graph of its inverse reflections of each other?",
+      "Corresponding points have their two coordinates exchanged.",
+      "The line \\(y=x\\)",
+      "The \\(x\\)-axis",
+      "The line \\(y=-x\\)"
+    ]
+  },
+  "ca-three-theorems.legacy-1": {
+    "source": [
+      "[0,1]에서 연속이고 f(0)=−1, f(1)=2일 때 0인 함수값이 존재함을 보이는 정리는?",
+      "두 끝점 사이의 모든 값이 함수값으로 나타난다.",
+      "중간값 정리",
+      "롤의 정리",
+      "테일러 정리"
+    ],
+    "en": [
+      "If \\(f\\) is continuous on \\([0,1]\\), \\(f(0)=-1\\), and \\(f(1)=2\\), which theorem guarantees a zero of \\(f\\)?",
+      "Every value between the two endpoint values is attained.",
+      "The intermediate value theorem",
+      "Rolle's theorem",
+      "Taylor's theorem"
+    ]
+  },
+  "ca-three-theorems.legacy-2": {
+    "source": [
+      "닫힌구간에서 연속인 실수 함수가 최댓값을 갖는다는 것은 어떤 뜻인가?",
+      "함수값이 위로 유계인 데 더해 그 상계가 실제로 달성된다.",
+      "어떤 점에서 함수값이 치역의 상한과 같다",
+      "모든 점이 극댓점이다",
+      "함수가 상수다"
+    ],
+    "en": [
+      "What does it mean that a real-valued continuous function on a closed bounded interval has a maximum?",
+      "Its range is bounded above, and the least upper bound is attained.",
+      "At some point, the function equals the supremum of its range.",
+      "Every point is a local maximum.",
+      "The function is constant."
+    ]
+  },
+  "ca-three-theorems.legacy-3": {
+    "source": [
+      "(0,1)에서 f(x)=1/x는 연속인데도 왜 유계성 정리에 어긋나지 않는가?",
+      "빠진 끝점 0에 가까워지며 위로 발산할 수 있다.",
+      "정의역이 닫힌 유계 구간이 아니다",
+      "함수가 1에서만 연속이 아니다",
+      "함수가 증가하기 때문이다"
+    ],
+    "en": [
+      "Why does the continuous function \\(f(x)=1/x\\) on \\((0,1)\\) not contradict the boundedness theorem?",
+      "The function can grow without bound near the excluded endpoint \\(0\\).",
+      "Its domain is not a closed bounded interval.",
+      "It is discontinuous only at \\(1\\).",
+      "It is increasing."
+    ]
+  },
+  "ca-three-theorems.legacy-4": {
+    "source": [
+      "f가 [a,b]에서 연속이고 영점을 갖지 않으면 보장되는 것은?",
+      "양수와 음수를 모두 취한다면 중간에 영점이 생긴다.",
+      "구간 전체에서 부호가 일정하다",
+      "최솟값이 항상 양수다",
+      "일대일이다"
+    ],
+    "en": [
+      "If \\(f\\) is continuous on \\([a,b]\\) and has no zero, what is guaranteed?",
+      "If it took both a positive and a negative value, it would vanish somewhere in between.",
+      "Its sign is constant on the interval.",
+      "Its minimum is always positive.",
+      "It is one-to-one."
+    ]
+  },
+  "ca-three-theorems.legacy-5": {
+    "source": [
+      "(0,1)에서 f(x)=x가 보이는 현상은?",
+      "1은 상계이나 정의역 안에서 도달하지 않는다.",
+      "유계이지만 최댓값이 없다",
+      "유계가 아니다",
+      "최댓값이 1이다"
+    ],
+    "en": [
+      "Which statement holds for \\(f(x)=x\\) on \\((0,1)\\)?",
+      "\\(1\\) is an upper bound but is not attained in the domain.",
+      "It is bounded but has no maximum.",
+      "It is unbounded.",
+      "Its maximum is \\(1\\)."
+    ]
+  },
+  "ca-unique-real.legacy-1": {
+    "source": [
+      "완비 순서체 사이의 순서체 동형이 1을 1로 보내면 자연수 n은 어디로 가는가?",
+      "덧셈 보존으로 자연수상이 결정된다.",
+      "대상 체에서 1을 n번 더한 원소",
+      "항상 1",
+      "임의의 양수"
+    ],
+    "en": [
+      "If an ordered-field isomorphism between complete ordered fields sends \\(1\\) to \\(1\\), where does it send the natural number \\(n\\)?",
+      "Preservation of addition determines the image of every natural number.",
+      "To the sum of \\(n\\) copies of \\(1\\) in the target field",
+      "Always to \\(1\\)",
+      "To an arbitrary positive number"
+    ]
+  },
+  "ca-unique-real.legacy-2": {
+    "source": [
+      "실수체에서 q<x인 모든 유리수 q의 집합의 상한은?",
+      "유리수의 조밀성에 의해 더 작은 수는 상계일 수 없다.",
+      "x",
+      "x+1",
+      "x/2"
+    ],
+    "en": [
+      "In the real field, what is the supremum of the set of rationals \\(q<x\\)?",
+      "Density of the rationals means no smaller number can be an upper bound.",
+      "\\(x\\)",
+      "\\(x+1\\)",
+      "\\(x/2\\)"
+    ]
+  },
+  "ca-unique-real.legacy-3": {
+    "source": [
+      "순서를 보존하는 전단사 h에 대해 상한이 존재하는 집합 S에는 어떤 등식이 성립하는가?",
+      "순서와 역순서 대응이 상계들의 최소원소를 보존한다.",
+      "h(sup S)=sup h(S)",
+      "h(sup S)=inf h(S)",
+      "h(sup S)=0"
+    ],
+    "en": [
+      "For an order-preserving bijection \\(h\\) between ordered sets, which equality holds if \\(S\\) has a supremum?",
+      "The map and its inverse preserve order, so they preserve the least element of the upper bounds.",
+      "\\(h(\\sup S)=\\sup h(S)\\)",
+      "\\(h(\\sup S)=\\inf h(S)\\)",
+      "\\(h(\\sup S)=0\\)"
+    ]
+  },
+  "ca-unique-real.legacy-4": {
+    "source": [
+      "완비 순서체의 유일성에서 두 체의 원소를 대응시키는 핵심 자료는?",
+      "유리수의 위치와 완비성이 원소를 유일하게 정한다.",
+      "그 원소보다 작은 유리수들의 절단",
+      "체의 원소에 붙인 이름",
+      "십진 전개의 유한한 첫 두 자리"
+    ],
+    "en": [
+      "In proving uniqueness of the complete ordered field, what data are used to match an element of one such field to an element of another?",
+      "The relative position of the rationals and completeness uniquely identify the element.",
+      "The cut of rationals strictly below the element",
+      "The name given to the element",
+      "The first two digits of its decimal expansion"
+    ]
+  },
+  "ca-unique-real.legacy-5": {
+    "source": [
+      "실수체에서 순서를 보존하는 체 자기동형 h가 존재하면?",
+      "유리수가 고정되고 모든 실수가 아래 유리수들의 상한이다.",
+      "모든 실수 x에 대해 h(x)=x",
+      "h(x)=−x가 가능하다",
+      "h(2)는 임의의 양수다"
+    ],
+    "en": [
+      "If \\(h\\) is an order-preserving automorphism of the real field, what must hold?",
+      "It fixes the rationals, and each real is the supremum of the rationals below it.",
+      "\\(h(x)=x\\) for every real \\(x\\).",
+      "The map \\(h(x)=-x\\) is possible.",
+      "\\(h(2)\\) is an arbitrary positive number."
+    ]
+  },
+  "ca-multilimit.legacy-1": {
+    "source": [
+      "f(x,y)=xy/(x²+y²)의 원점 극한을 검사할 때 y=0과 y=x를 비교하면?",
+      "각각 0과 1/2로 서로 다른 경로 극한이 나온다.",
+      "극한이 존재하지 않는다",
+      "극한이 0이다",
+      "극한이 1/2이다"
+    ],
+    "en": [
+      "What do you conclude about the limit of \\(f(x,y)=xy/(x^2+y^2)\\) at the origin by comparing \\(y=0\\) and \\(y=x\\)?",
+      "The two path limits differ: \\(0\\) on the first path and \\(1/2\\) on the second.",
+      "The limit does not exist.",
+      "The limit is \\(0\\).",
+      "The limit is \\(1/2\\)."
+    ]
+  },
+  "ca-several-vars.legacy-1": {
+    "source": [
+      "f(x,y)=xy/(x²+y²)의 원점 극한을 검사할 때 y=0과 y=x를 비교하면?",
+      "각각 0과 1/2로 서로 다른 경로 극한이 나온다.",
+      "극한이 존재하지 않는다",
+      "극한이 0이다",
+      "극한이 1/2이다"
+    ],
+    "en": [
+      "What do you conclude about the limit of \\(f(x,y)=xy/(x^2+y^2)\\) at the origin by comparing \\(y=0\\) and \\(y=x\\)?",
+      "The two path limits differ: \\(0\\) on the first path and \\(1/2\\) on the second.",
+      "The limit does not exist.",
+      "The limit is \\(0\\).",
+      "The limit is \\(1/2\\)."
+    ]
+  },
+  "ca-multilimit.legacy-2": {
+    "source": [
+      "(x,y)→(0,0)에서 x²+y²의 극한은?",
+      "이 식은 원점까지 거리의 제곱이다.",
+      "0",
+      "1",
+      "경로에 따라 다르다"
+    ],
+    "en": [
+      "What is the limit of \\(x^2+y^2\\) as \\((x,y)\\to(0,0)\\)?",
+      "The expression is the squared distance to the origin.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "It depends on the path."
+    ]
+  },
+  "ca-multilimit.legacy-3": {
+    "source": [
+      "두 변수 함수가 원점 근방의 모든 직선을 따라 같은 극한을 가지면?",
+      "곡선 경로를 따라 다른 거동이 있을 수 있다.",
+      "그 사실만으로 전체 극한은 결정되지 않는다",
+      "반드시 원점에서 연속이다",
+      "반드시 원점에서 미분 가능하다"
+    ],
+    "en": [
+      "If a function of two variables has the same limit along every line through the origin, what can you conclude about its limit at the origin?",
+      "The function may behave differently along a curved path.",
+      "The line limits alone do not determine the full limit.",
+      "It must be continuous at the origin.",
+      "It must be differentiable at the origin."
+    ]
+  },
+  "ca-multilimit.legacy-4": {
+    "source": [
+      "x²+y²<δ²는 어떤 근방을 나타내는가? (δ>0)",
+      "유클리드 거리가 δ보다 작은 점들의 집합이다.",
+      "원점 중심 반지름 δ인 열린 원판",
+      "한 변이 δ인 정사각형",
+      "반지름 δ²인 구면"
+    ],
+    "en": [
+      "What neighborhood is described by \\(x^2+y^2<\\delta^2\\) for \\(\\delta>0\\)?",
+      "It consists of the points at Euclidean distance strictly less than \\(\\delta\\) from the origin.",
+      "The open disk of radius \\(\\delta\\) centered at the origin",
+      "A square of side length \\(\\delta\\)",
+      "A sphere of radius \\(\\delta^2\\)"
+    ]
+  },
+  "ca-multilimit.legacy-5": {
+    "source": [
+      "f와 g가 원점에서 연속이고 g(0,0)≠0이면 f/g는 원점에서?",
+      "분모가 0이 아닌 점에서 연속함수의 몫은 연속이다.",
+      "연속이다",
+      "반드시 상수이다",
+      "반드시 미분 가능하다"
+    ],
+    "en": [
+      "If \\(f,g\\) are continuous at the origin and \\(g(0,0)\\ne0\\), what is true of \\(f/g\\) at the origin?",
+      "A quotient of continuous functions is continuous wherever its denominator is nonzero.",
+      "It is continuous.",
+      "It is necessarily constant.",
+      "It is necessarily differentiable."
+    ]
+  },
+  "ca-several-vars.legacy-2": {
+    "source": [
+      "f와 g가 원점에서 연속이고 g(0,0)≠0이면 f/g는 원점에서?",
+      "분모가 0이 아닌 점에서 연속함수의 몫은 연속이다.",
+      "연속이다",
+      "반드시 상수이다",
+      "반드시 미분 가능하다"
+    ],
+    "en": [
+      "If \\(f,g\\) are continuous at the origin and \\(g(0,0)\\ne0\\), what is true of \\(f/g\\) at the origin?",
+      "A quotient of continuous functions is continuous wherever its denominator is nonzero.",
+      "It is continuous.",
+      "It is necessarily constant.",
+      "It is necessarily differentiable."
+    ]
+  },
+  "ca-notation.legacy-1": {
+    "source": [
+      "집합 A∩B의 원소 조건은?",
+      "교집합은 두 조건의 논리곱이다.",
+      "A와 B 모두에 속한다",
+      "A와 B 중 정확히 하나에 속한다",
+      "A에 속하고 B에 속하지 않는다"
+    ],
+    "en": [
+      "What is the membership condition for \\(A\\cap B\\)?",
+      "An intersection uses the logical conjunction of the two membership conditions.",
+      "Belonging to both \\(A\\) and \\(B\\)",
+      "Belonging to exactly one of \\(A\\) and \\(B\\)",
+      "Belonging to \\(A\\) but not \\(B\\)"
+    ]
+  },
+  "ca-sets-real.legacy-1": {
+    "source": [
+      "집합 A∩B의 원소 조건은?",
+      "교집합은 두 조건의 논리곱이다.",
+      "A와 B 모두에 속한다",
+      "A와 B 중 정확히 하나에 속한다",
+      "A에 속하고 B에 속하지 않는다"
+    ],
+    "en": [
+      "What is the membership condition for \\(A\\cap B\\)?",
+      "An intersection uses the logical conjunction of the two membership conditions.",
+      "Belonging to both \\(A\\) and \\(B\\)",
+      "Belonging to exactly one of \\(A\\) and \\(B\\)",
+      "Belonging to \\(A\\) but not \\(B\\)"
+    ]
+  },
+  "ca-notation.legacy-2": {
+    "source": [
+      "명제 “모든 x에 대해 P(x)”의 부정은?",
+      "보편명제를 깨는 데는 한 반례면 충분하다.",
+      "어떤 x에 대해 P(x)가 거짓이다",
+      "모든 x에 대해 P(x)가 거짓이다",
+      "어떤 x에 대해 P(x)가 참이다"
+    ],
+    "en": [
+      "What is the negation of the statement “for every \\(x\\), \\(P(x)\\) holds”?",
+      "A single counterexample is enough to refute a universal statement.",
+      "For some \\(x\\), \\(P(x)\\) is false.",
+      "For every \\(x\\), \\(P(x)\\) is false.",
+      "For some \\(x\\), \\(P(x)\\) is true."
+    ]
+  },
+  "ca-sets-real.legacy-2": {
+    "source": [
+      "명제 “모든 x에 대해 P(x)”의 부정은?",
+      "보편명제를 깨는 데는 한 반례면 충분하다.",
+      "어떤 x에 대해 P(x)가 거짓이다",
+      "모든 x에 대해 P(x)가 거짓이다",
+      "어떤 x에 대해 P(x)가 참이다"
+    ],
+    "en": [
+      "What is the negation of the statement “for every \\(x\\), \\(P(x)\\) holds”?",
+      "A single counterexample is enough to refute a universal statement.",
+      "For some \\(x\\), \\(P(x)\\) is false.",
+      "For every \\(x\\), \\(P(x)\\) is false.",
+      "For some \\(x\\), \\(P(x)\\) is true."
+    ]
+  },
+  "ca-notation.legacy-3": {
+    "source": [
+      "f:A→B와 S⊂B에서 역상 f⁻¹(S)의 원소는?",
+      "역함수의 존재와 무관하게 원상을 정의할 수 있다.",
+      "f(x)∈S인 x∈A",
+      "x∈S인 모든 f(x)",
+      "S의 원소의 역수"
+    ],
+    "en": [
+      "For \\(f:A\\to B\\) and \\(S\\subseteq B\\), what are the elements of \\(f^{-1}(S)\\)?",
+      "The preimage is defined whether or not \\(f\\) has an inverse function.",
+      "The \\(x\\in A\\) with \\(f(x)\\in S\\)",
+      "All \\(f(x)\\) for \\(x\\in S\\)",
+      "The reciprocals of the elements of \\(S\\)"
+    ]
+  },
+  "ca-notation.legacy-4": {
+    "source": [
+      "명제 P⇒Q의 대우는?",
+      "대우는 원명제와 논리적으로 동치이다.",
+      "¬Q⇒¬P",
+      "Q⇒P",
+      "¬P⇒¬Q"
+    ],
+    "en": [
+      "What is the contrapositive of \\(P\\Rightarrow Q\\)?",
+      "The contrapositive is logically equivalent to the original implication.",
+      "\\(\\neg Q\\Rightarrow\\neg P\\)",
+      "\\(Q\\Rightarrow P\\)",
+      "\\(\\neg P\\Rightarrow\\neg Q\\)"
+    ]
+  },
+  "ca-notation.legacy-5": {
+    "source": [
+      "f:A→B가 전사라는 조건은?",
+      "공역 전체가 상에 포함되어야 한다.",
+      "모든 b∈B에 대해 f(a)=b인 a∈A가 있다",
+      "서로 다른 입력은 서로 다른 값을 낸다",
+      "A와 B는 반드시 유한집합이다"
+    ],
+    "en": [
+      "What does it mean for \\(f:A\\to B\\) to be surjective?",
+      "Its image must contain the entire codomain.",
+      "For every \\(b\\in B\\), there is an \\(a\\in A\\) with \\(f(a)=b\\).",
+      "Distinct inputs give distinct outputs.",
+      "\\(A\\) and \\(B\\) must be finite sets."
+    ]
+  },
+  "ca-series-product.legacy-1": {
+    "source": [
+      "양의 항 bₙ의 부분곱 Pₙ이 양의 L로 수렴할 때 bₙ의 극한은?",
+      "bₙ=Pₙ/Pₙ₋₁의 극한은 L/L이다.",
+      "1",
+      "0",
+      "L²"
+    ],
+    "en": [
+      "Let \\(P_n\\) be the partial products of the positive terms \\(b_n\\). If \\(P_n\\) tends to a positive limit \\(L\\), what is the limit of \\(b_n\\)?",
+      "Since \\(b_n=P_n/P_{n-1}\\), the limit is \\(L/L\\).",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(L^2\\)"
+    ]
+  },
+  "ca-series-product.legacy-2": {
+    "source": [
+      "양수 bₙ의 유한곱에 로그를 취한 log(∏bₖ)는?",
+      "곱셈을 덧셈으로 바꾸므로 무한곱을 급수로 조사할 수 있다.",
+      "Σlog bₖ",
+      "∏log bₖ",
+      "log(Σbₖ)"
+    ],
+    "en": [
+      "For positive terms \\(b_k\\), what is \\(\\log(\\prod_{k=1}^n b_k)\\)?",
+      "Logarithms turn products into sums, allowing a series to be used to analyze an infinite product.",
+      "\\(\\sum_{k=1}^n\\log b_k\\)",
+      "\\(\\prod_{k=1}^n\\log b_k\\)",
+      "\\(\\log(\\sum_{k=1}^n b_k)\\)"
+    ]
+  },
+  "ca-series-product.legacy-3": {
+    "source": [
+      "∏ₖ₌₂ᴺ (1−1/k²)의 N→∞ 극한은?",
+      "(k−1)(k+1)/k²로 인수분해하면 부분곱은 (N+1)/(2N)이다.",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "What is \\(\\lim_{N\\to\\infty}\\prod_{k=2}^N(1-1/k^2)\\)?",
+      "Factoring the terms as \\((k-1)(k+1)/k^2\\) makes the product telescope to \\((N+1)/(2N)\\).",
+      "\\(1/2\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-series-product.legacy-4": {
+    "source": [
+      "급수 Σaₙ이 절대수렴하면 어떤 재배열에서도?",
+      "절대수렴 급수는 항의 순서를 바꾸어도 합이 보존된다.",
+      "같은 합으로 수렴한다",
+      "합이 두 배가 된다",
+      "발산한다"
+    ],
+    "en": [
+      "If \\(\\sum a_n\\) converges absolutely, what happens under any rearrangement?",
+      "Changing the order of an absolutely convergent series does not change its sum.",
+      "It converges to the same sum.",
+      "The sum doubles.",
+      "It diverges."
+    ]
+  },
+  "ca-series-product.legacy-5": {
+    "source": [
+      "무한급수의 수렴 여부를 정의하는 대상은?",
+      "부분합 Sₙ이 유한한 극한을 가지는지가 정의다.",
+      "부분합 수열",
+      "항의 최댓값",
+      "항의 제곱합"
+    ],
+    "en": [
+      "Which sequence is used to define the convergence of an infinite series?",
+      "Convergence means that the partial sums \\(S_n\\) tend to a finite limit.",
+      "The sequence of partial sums",
+      "The maximum term",
+      "The sum of squared terms"
+    ]
   }
 });
