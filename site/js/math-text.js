@@ -6032,6 +6032,8 @@ MA.mathText = (() => {
     const emit=(raw,tex)=>{if(pos>plain)out.push({kind:'text',text:text.slice(plain,pos)});out.push({kind:'tex',raw,tex,display:false,converted:true});pos+=raw.length;plain=pos;};
     while(pos<text.length){
       const ch=text[pos], before=text[pos-1]||'';
+      // In the probability bank, a standalone capital Sigma denotes covariance.
+      if(ch==='Σ'&&/^(?:이면|의 행렬식)/u.test(text.slice(pos+1))&&!/[A-Za-z0-9]/u.test(before)){emit(ch,'\\Sigma');continue;}
       if(!/[A-Za-z0-9_\\^{}]/.test(before)){
         const m=atom.exec(text.slice(pos));
         if(m){
