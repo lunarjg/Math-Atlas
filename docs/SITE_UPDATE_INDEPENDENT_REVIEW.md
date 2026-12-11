@@ -116,3 +116,47 @@ Read this file to continue the review work. It records the independent review (r
 - `question-kinds.js` matches its 964 source labels; the other 3,792 kinds are wording-based guesses.
 - A 25-question mathematical sample found no clear errors. This is not a full mathematical review.
 - The Pages copy list includes `title.css` and `fonts`.
+
+## Second independent review — 2026-12-11, ec09fea
+
+**Disposition: request changes; no merge or deployment.** The P0 fixes are present.
+- MA-01: Korean and English self-report notices appear in both rankings (accounts.js 280–285).
+  Mitigation accepted for a casual ranking only; server-side verification remains open.
+- MA-06: both forms use the shared remember preference and submit a Boolean; omitted means
+  false on the server (index.mjs 133–139). Code review passed; native browser/server tests not rerun independently.
+- MA-07: ordinary PUT now UPDATEs only existing rows; explicit share:true creates rows
+  (storage.mjs 162–184). This closes the late automatic re-creation path. Explicit actions
+  arriving out of order remain an acknowledged residual risk; no live concurrency test performed.
+- MA-03: independent execution of study.test.cjs with an isolated JS require/assert shim:
+  all 19 assertions passed. Additional synthetic checks: 60 min -> 10 XP, re-credit -> 10,
+  reset -> 0, 12 new min -> 2, import 600 min then 12 new min -> 102. Core delta logic works.
+  However, the following follow-up defects prevent calling the full study experience fixed.
+
+### MA-08 (medium): library XP display still uses raw timer totals
+
+site/js/library.js 452–463 and 696–709 compute daily XP/capped from local log minutes,
+not progress.study, which is now intentionally independent after reset/import.
+Reproduction: import a backup with 600 credited minutes today and use a clean local log;
+study 12 minutes. Actual credited day is 612 minutes (102 XP); the library displays 2/120.
+Conversely, reset after a 13-hour local log: actual progress becomes 0, but library shows
+120/120 and falsely claims the cap was reached. The completion dialog has the same cap mismatch.
+Use progress.study[MA.study.dayKey(Date.now())] for daily XP and cap status; retain raw totals
+for the timer. Add UI assertions for reset/import and reaching the cap.
+
+### MA-09 (medium, conditional): migration of already-credited pre-fix study logs
+
+site/js/study.js 25–35 and 46–55, main.js 498–503: an old log without credited is treated
+as wholly uncredited even when a pre-fix progress.study already contains those minutes.
+Independent synthetic reproduction: old progress 60 min and old log 60 min without credited
+become 120 min (20 XP instead of 10). Development adb76c6 did not persist study XP, so this
+is relevant to users of the earlier site-update preview, not a normal development upgrade.
+If that preview was used with real data, migrate overlapping minutes once (preserve actual
+uncredited minutes and cap); distinguish legacy progress without study. Test both upgrade paths.
+
+### Release gate and remaining items
+
+MA-02, MA-04, MA-05, PR #1 extra 100 questions and Oracle issues are unchanged.
+Keep PR #1 open; do not integrate conquest combat. No push or PR Actions runs were returned for
+ec09fea; the new study-xp browser test is wired to library-validation but the full browser
+matrix and native Node 24 server tests have not been independently run. The original review's
+math sample remains a sample only. This documentation-only review does not modify implementation.

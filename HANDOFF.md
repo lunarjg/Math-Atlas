@@ -60,6 +60,8 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 ## Independent review of site-update: read docs/SITE_UPDATE_INDEPENDENT_REVIEW.md first
 
+Second independent review of `ec09fea`: P0 core changes confirmed, but MA-03 has follow-ups MA-08 (library XP display uses raw log) and MA-09 (conditional legacy-preview double credit). Study unit logic passed 19 assertions in an isolated JS harness; native CI not verified. No merge/deploy; see review document.
+
 The independent review of `c7ffa49` and the status of every item are in
 `docs/SITE_UPDATE_INDEPENDENT_REVIEW.md`. Fixed on `claude/site-update`: MA-01 (rankings now say
 scores are self-reported; a server-verified ranking is not built), MA-03 (study log credit vs
