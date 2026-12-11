@@ -1,7 +1,12 @@
 // Topic-based question banks. Existing five-row banks remain compatible.
 'use strict';
 MA.challenge = (() => {
-  const banks = new Map(), chapters = new Map(), ids = new Set();
+  const banks = new Map(), chapters = new Map(), ids = new Set(), authoredKinds = new Map();
+  // Kinds a chapter round tries to mix: definition, theorem or property, calculation, application,
+  // counterexample. Authored kinds come from question-kinds.js (generated from the review files);
+  // other questions get a kind inferred from their wording. Both only steer the mix of a round:
+  // neither is a mathematical review.
+  const KINDS = ['definition','theorem','calculation','application','counterexample'];
   const exposureById=new Map(), firstIdByPrompt=new Map();
   const text = s => typeof s === 'string' && s.trim().length > 0;
   const validId = s => typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*$/.test(s);
@@ -88,6 +93,27 @@ MA.challenge = (() => {
     });
     store(topic, questions);
   }
+  function registerKinds(map) {
+    for (const [id,kind] of Object.entries(map||{})) {
+      if (!validId(id) || !KINDS.includes(kind)) throw Error('Invalid question kind: ' + id);
+      authoredKinds.set(id,kind);
+    }
+  }
+  const inferredKinds = new Map();
+  function inferKind(q) {
+    const p=q.prompt;
+    if (/반례|counterexample/i.test(p)) return 'counterexample';
+    if (q.topic.startsWith('def.') || /정의|이란|뜻은|의미하는|definition|defined/i.test(p)) return 'definition';
+    if (q.written || (/\d/.test(p) && /(값|구하|계산|몇|=|compute|evaluate|value|how many)/i.test(p))) return 'calculation';
+    if (/모델|실험|응용|물리|관측|통계량|application|model/i.test(p)) return 'application';
+    return 'theorem';
+  }
+  function kindOf(q) {
+    if (authoredKinds.has(q.id)) return authoredKinds.get(q.id);
+    if (!inferredKinds.has(q.id)) inferredKinds.set(q.id,inferKind(q));
+    return inferredKinds.get(q.id);
+  }
+  const kindSource = q => authoredKinds.has(q.id) ? 'authored' : 'inferred';
   function keyFor(book,n) {
     if (!validId(book) || !Number.isSafeInteger(n) || n < 0) throw Error('Invalid chapter: ' + book + '/' + n);
     return book + '/' + n;
@@ -135,6 +161,8 @@ MA.challenge = (() => {
   }
   // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
   // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.
+  // A round first takes one question from each mapped topic, then fills the remaining slots so that
+  // kinds differ, with a standard definition included whenever the chapter has an unseen one.
   function draw(id,n,random=Math.random,history=[]) {
     const m=chapters.get(id+'/'+n);
     if(!m) return [];
@@ -142,10 +170,15 @@ MA.challenge = (() => {
     const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
     const count=m.groups.length>=3?3:random()<0.5?2:3;
     const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
-    const selected=new Set(chosen.map(q=>q.id));
-    const rest=ordered(m.pool.filter(q=>!selected.has(q.id)));
-    return shuffled([...chosen,...rest.slice(0,count-chosen.length)],random)
-      .map(q=>({...q,choices:shuffled(q.choices,random)}));
+    const taken=new Set(chosen.map(q=>exposureById.get(q.id))), kinds=new Set(chosen.map(kindOf));
+    const rest=ordered(m.pool.filter(q=>!taken.has(exposureById.get(q.id))));
+    const add=q=>{if(chosen.length<count&&!taken.has(exposureById.get(q.id))){chosen.push(q);taken.add(exposureById.get(q.id));kinds.add(kindOf(q))}};
+    // Mixing kinds never brings back a recently seen question while unseen ones remain.
+    const fresh=rest.filter(q=>!rank.has(exposureById.get(q.id)));
+    if(!kinds.has('definition')){const d=fresh.find(q=>kindOf(q)==='definition');if(d)add(d)}
+    for(const q of fresh)if(!kinds.has(kindOf(q)))add(q);
+    for(const q of rest)add(q);
+    return shuffled(chosen,random).map(q=>({...q,choices:shuffled(q.choices,random)}));
   }
   const HISTORY_KEY='math-atlas-question-history-v1';
   let fallbackHistory=[];
@@ -162,5 +195,5 @@ MA.challenge = (() => {
     return round;
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
+  return {KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
 })();

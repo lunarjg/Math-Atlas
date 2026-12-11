@@ -12,7 +12,16 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-for (const name of ['calculus', 'discrete', 'vanlint', 'equations', 'probability', 'proofs', 'group-theory', 'core-algebra', 'core-topology', 'core-advanced', 'core-analysis', 'core-geometry-number', 'core-manifolds', 'core-abstract', 'core-foundations', 'core-applied', 'exp-analysis', 'exp-structure', 'standard-definitions', 'exp-core-concepts', 'exp-core-concepts-2', 'exp-core-concepts-3', 'exp-chapter-depth', 'exp-chapter-depth-2', 'exp-chapter-depth-3']) require('../questions/' + name + '.js');
+// Banks load in the order index.html lists them, and every file in site/questions must be listed:
+// a new bank is added by dropping its data file in and listing it, with no change to game logic.
+const fs = require('node:fs'), path = require('node:path');
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const listed = [...html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
+const shippedFiles = fs.readdirSync(path.join(__dirname, '..', 'questions')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
+assert.deepEqual([...listed].sort(), [...shippedFiles].sort(), 'index.html must list every question file exactly once');
+assert.equal(new Set(listed).size, listed.length);
+assert.equal(listed.at(-1), 'boss-classification', 'the boss manifest loads after every bank');
+for (const name of listed.filter(n => n !== 'boss-classification')) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
 const prompts = new Set();
@@ -115,6 +124,40 @@ for(const q of allQuestions.values()){
   assert.ok(q.why.trim().length>0);
 }
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });
+
+// Kinds: authored kinds are kept; a round mixes kinds and includes a definition when it can.
+const kindCount = { authored: 0, inferred: 0 }, byKind = {};
+for (const q of allQuestions.values()) {
+  const k = api.kindOf(q);
+  assert.ok(api.KINDS.includes(k), 'Unknown kind for ' + q.id);
+  kindCount[api.kindSource(q)]++; byKind[k] = (byKind[k] || 0) + 1;
+}
+assert.ok(kindCount.authored >= 900, 'authored kinds are loaded');
+assert.equal(api.kindOf({ id: 'depth.energy.q01', topic: 'depth.energy', prompt: 'x' }), 'definition');
+let withDefinition = 0, roundsWithDefinitionAvailable = 0, mixed = 0, rounds = 0;
+for (const key of api.assignments()) {
+  const [b, n] = key.split('/');
+  if (b === 'fixture') continue;
+  const pool = api.bank(b, Number(n)), kindsInPool = new Set(pool.map(api.kindOf));
+  let state = 7;
+  const rng = () => ((state = (Math.imul(state, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const round = api.draw(b, Number(n), rng);
+  rounds++;
+  const kinds = new Set(round.map(api.kindOf));
+  if (kindsInPool.has('definition') && round.length > api.chapterTopics(b, Number(n)).length) {
+    roundsWithDefinitionAvailable++;
+    if (kinds.has('definition')) withDefinition++;
+  }
+  if (round.length <= api.chapterTopics(b, Number(n)).length || kinds.size >= Math.min(2, kindsInPool.size)) mixed++;
+  for (const q of round) {
+    const source = pool.find(x => x.id === q.id);
+    assert.ok(source, 'Round question outside its chapter bank: ' + q.id);
+    assert.deepEqual([...q.choices].sort(), [...source.choices].sort(), 'Shuffling keeps the choices: ' + q.id);
+  }
+}
+assert.equal(withDefinition, roundsWithDefinitionAvailable, 'every round with a free slot includes a definition when the chapter has one');
+assert.equal(mixed, rounds, 'every round mixes kinds when the chapter has more than one');
+console.log({ kinds: kindCount, byKind, roundsWithDefinitionAvailable, rounds });
 
 // Every shipped question ID must be explicitly classified. Future questions require an
 // author-time manifest decision, even if the decision is chapter-only pending review.
