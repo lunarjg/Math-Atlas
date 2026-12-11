@@ -7248,5 +7248,597 @@ MA.quizEnglish.register({
       "The maximum term",
       "The sum of squared terms"
     ]
+  },
+  "ca-riemann.legacy-1": {
+    "source": [
+      "한 분할에서 각 부분구간의 함수 하한으로 만든 합을 무엇이라고 하는가?",
+      "하한에 각 구간 길이를 곱해 더한다.",
+      "하합",
+      "상합",
+      "항상 정적분값"
+    ],
+    "en": [
+      "What is the sum formed from the function's infimum on each subinterval of a partition called?",
+      "Multiply each infimum by the corresponding subinterval length and add.",
+      "The lower sum",
+      "The upper sum",
+      "Always the value of the definite integral"
+    ]
+  },
+  "ca-riemann.legacy-2": {
+    "source": [
+      "유계함수의 분할을 더 잘게 쪼개면 다르부 하합은 어떻게 변하는가?",
+      "작아진 각 부분구간의 하한은 원래 하한 이상이다.",
+      "줄어들지 않는다",
+      "언제나 줄어든다",
+      "항상 정확히 2배가 된다"
+    ],
+    "en": [
+      "How does refining a partition affect the Darboux lower sum of a bounded function?",
+      "The infimum on each smaller subinterval is at least the original infimum.",
+      "It cannot decrease.",
+      "It always decreases.",
+      "It always exactly doubles."
+    ]
+  },
+  "ca-riemann.legacy-3": {
+    "source": [
+      "유계함수의 상적분과 하적분이 같으면?",
+      "두 값의 일치가 다르부 적분 가능성의 조건이다.",
+      "리만 적분 가능하다",
+      "반드시 연속이다",
+      "반드시 단조이다"
+    ],
+    "en": [
+      "What follows if the upper and lower integrals of a bounded function agree?",
+      "Equality of these two integrals is the Darboux integrability criterion.",
+      "The function is Riemann integrable.",
+      "It must be continuous.",
+      "It must be monotone."
+    ]
+  },
+  "ca-riemann.legacy-4": {
+    "source": [
+      "[0,1]의 유리수에서 1, 무리수에서 0인 함수의 모든 다르부 상합과 하합은?",
+      "길이가 양수인 모든 부분구간이 두 종류의 수를 모두 포함한다.",
+      "상합 1, 하합 0",
+      "상합과 하합 모두 1/2",
+      "상합 0, 하합 1"
+    ],
+    "en": [
+      "A function on \\([0,1]\\) is \\(1\\) at rational points and \\(0\\) at irrational points. What are its Darboux upper and lower sums for any partition?",
+      "Every subinterval of positive length contains both rational and irrational numbers.",
+      "The upper sum is \\(1\\); the lower sum is \\(0\\).",
+      "Both sums are \\(1/2\\).",
+      "The upper sum is \\(0\\); the lower sum is \\(1\\)."
+    ]
+  },
+  "ca-riemann.legacy-5": {
+    "source": [
+      "[0,1]에서 높이 2인 계단이 [0,1/4)에 있고 나머지 높이가 0이면 적분은?",
+      "각 계단의 높이와 길이를 곱해 합한다.",
+      "1/2",
+      "1/4",
+      "2"
+    ],
+    "en": [
+      "A step function on \\([0,1]\\) has height \\(2\\) on \\([0,1/4)\\) and is \\(0\\) elsewhere. What is its integral?",
+      "Add the products of the height and length of each step.",
+      "\\(1/2\\)",
+      "\\(1/4\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-mvt.legacy-1": {
+    "source": [
+      "f가 [a,b]에서 연속, (a,b)에서 미분 가능하고 두 끝값이 같을 때 롤의 정리의 결론은? (a<b)",
+      "평균변화율이 0인 경우의 평균값 정리다.",
+      "어떤 내부점에서 도함수가 0이다",
+      "함수가 반드시 상수다",
+      "모든 내부점에서 도함수가 0이다"
+    ],
+    "en": [
+      "What does Rolle's theorem conclude when \\(f\\) is continuous on \\([a,b]\\), differentiable on \\((a,b)\\), and has equal endpoint values, with \\(a<b\\)?",
+      "This is the mean value theorem in the case of zero average rate of change.",
+      "The derivative vanishes at some interior point.",
+      "The function must be constant.",
+      "The derivative vanishes at every interior point."
+    ]
+  },
+  "ca-mvt.legacy-2": {
+    "source": [
+      "한 구간 전체에서 미분 가능한 f의 도함수가 0이면?",
+      "평균값 정리로 임의의 두 점에서 함수값이 같음을 얻는다.",
+      "f는 그 구간에서 상수다",
+      "f는 항등함수다",
+      "f는 반드시 0이다"
+    ],
+    "en": [
+      "If a differentiable function \\(f\\) has derivative zero throughout an interval, what follows?",
+      "The mean value theorem shows that the function values at any two points of the interval are equal.",
+      "\\(f\\) is constant on the interval.",
+      "\\(f\\) is the identity function.",
+      "\\(f\\) must be identically zero."
+    ]
+  },
+  "ca-deriv-theory.legacy-4": {
+    "source": [
+      "한 구간 전체에서 미분 가능한 f의 도함수가 0이면?",
+      "평균값 정리로 임의의 두 점에서 함수값이 같음을 얻는다.",
+      "f는 그 구간에서 상수다",
+      "f는 항등함수다",
+      "f는 반드시 0이다"
+    ],
+    "en": [
+      "If a differentiable function \\(f\\) has derivative zero throughout an interval, what follows?",
+      "The mean value theorem shows that the function values at any two points of the interval are equal.",
+      "\\(f\\) is constant on the interval.",
+      "\\(f\\) is the identity function.",
+      "\\(f\\) must be identically zero."
+    ]
+  },
+  "ca-mvt.legacy-3": {
+    "source": [
+      "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?",
+      "평균값 정리에 의해 변화량의 절댓값은 구간 길이와 도함수 상한의 곱 이하이다.",
+      "6",
+      "3",
+      "2"
+    ],
+    "en": [
+      "If \\(f\\) is continuous on \\([0,2]\\), differentiable on its interior, and \\(\\lvert f'\\rvert\\le3\\), what upper bound does this give for \\(\\lvert f(2)-f(0)\\rvert\\)?",
+      "By the mean value theorem, the absolute change is at most the interval length times the derivative bound.",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-deriv-theory.legacy-5": {
+    "source": [
+      "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?",
+      "평균값 정리에 의해 변화량의 절댓값은 구간 길이와 도함수 상한의 곱 이하이다.",
+      "6",
+      "3",
+      "2"
+    ],
+    "en": [
+      "If \\(f\\) is continuous on \\([0,2]\\), differentiable on its interior, and \\(\\lvert f'\\rvert\\le3\\), what upper bound does this give for \\(\\lvert f(2)-f(0)\\rvert\\)?",
+      "By the mean value theorem, the absolute change is at most the interval length times the derivative bound.",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-mvt.legacy-4": {
+    "source": [
+      "f(x)=∣x∣에 [−1,1]에서 롤의 정리를 적용하지 못하는 이유는?",
+      "좌우 미분계수가 다르므로 내부 미분가능성 가정이 빠진다.",
+      "0에서 미분 불가능하다",
+      "양 끝값이 다르다",
+      "끝점에서 불연속이다"
+    ],
+    "en": [
+      "Why does Rolle's theorem not apply to \\(f(x)=\\lvert x\\rvert\\) on \\([-1,1]\\)?",
+      "The left and right derivatives differ at an interior point, so the differentiability hypothesis fails.",
+      "\\(f\\) is not differentiable at \\(0\\).",
+      "The endpoint values differ.",
+      "\\(f\\) is discontinuous at an endpoint."
+    ]
+  },
+  "ca-mvt.legacy-5": {
+    "source": [
+      "두 함수가 한 구간에서 같은 도함수를 갖는다면?",
+      "차의 도함수에 평균값 정리를 적용한다.",
+      "그 차가 상수다",
+      "두 함수는 반드시 같다",
+      "두 함수의 합이 상수다"
+    ],
+    "en": [
+      "If two functions have the same derivative throughout an interval, what follows?",
+      "Apply the mean value theorem to their difference.",
+      "Their difference is constant.",
+      "The functions must be equal.",
+      "Their sum is constant."
+    ]
+  },
+  "ca-construction.legacy-1": {
+    "source": [
+      "유리수 코시 수열 (aₙ)의 코시 조건은?",
+      "특정한 유리수 극한을 미리 요구하지 않고 꼬리의 항들끼리 가까움을 요구한다.",
+      "모든 ε>0에 대해 충분히 뒤의 임의의 두 항 차의 절댓값이 ε보다 작다",
+      "모든 항이 양수다",
+      "모든 부분합이 유리수다"
+    ],
+    "en": [
+      "What is the Cauchy condition for a sequence of rationals \\((a_n)\\)?",
+      "The condition requires the terms in the tail to be close to one another without first requiring a rational limit.",
+      "For each \\(\\varepsilon>0\\), any two sufficiently late terms differ in absolute value by less than \\(\\varepsilon\\).",
+      "All terms are positive.",
+      "All partial sums are rational."
+    ]
+  },
+  "ca-construction.legacy-2": {
+    "source": [
+      "유리수 코시 수열로 실수를 만들 때 (aₙ)과 (bₙ)을 동치로 보는 조건은?",
+      "차가 사라지면 같은 실수를 근사한다.",
+      "aₙ−bₙ→0",
+      "a₁=b₁",
+      "두 수열의 모든 항이 같다"
+    ],
+    "en": [
+      "When constructing the reals from rational Cauchy sequences, when are \\((a_n)\\) and \\((b_n)\\) equivalent?",
+      "If their difference tends to zero, they approximate the same real number.",
+      "\\(a_n-b_n\\to0\\)",
+      "\\(a_1=b_1\\)",
+      "They agree at every index."
+    ]
+  },
+  "ca-construction.legacy-3": {
+    "source": [
+      "코시 수열의 동치류에 유리수 q를 매장하는 표준 대표는?",
+      "상수수열의 극한은 해당 유리수다.",
+      "상수수열 q,q,…",
+      "수열 q,2q,3q,…",
+      "수열 q,q/2,q/3,…"
+    ],
+    "en": [
+      "Which representative gives the standard embedding of \\(q\\in\\mathbb Q\\) into the equivalence classes of Cauchy sequences?",
+      "The constant sequence converges to the given rational.",
+      "The constant sequence \\(q,q,\\dots\\)",
+      "The sequence \\(q,2q,3q,\\dots\\)",
+      "The sequence \\(q,q/2,q/3,\\dots\\)"
+    ]
+  },
+  "ca-construction.legacy-4": {
+    "source": [
+      "수열로 구성한 실수 [aₙ]와 [bₙ]의 합의 대표는?",
+      "항별 합을 취하면 대표를 바꾸어 생기는 오차도 0으로 간다.",
+      "수열 (aₙ+bₙ)",
+      "수열 (aₙbₙ)",
+      "각 수열의 첫 항의 합만 반복한 수열"
+    ],
+    "en": [
+      "Which sequence represents the sum of the reals \\([a_n]\\) and \\([b_n]\\) in the Cauchy-sequence construction?",
+      "For termwise addition, the errors from changing the representatives still tend to zero.",
+      "\\((a_n+b_n)\\)",
+      "\\((a_nb_n)\\)",
+      "The constant sequence with term \\(a_1+b_1\\)"
+    ]
+  },
+  "ca-construction.legacy-5": {
+    "source": [
+      "유리수 코시 수열을 사용하는 구성이 ℚ의 어떤 결함을 메우는가?",
+      "예를 들어 √2를 근사하는 유리수열의 극한을 새 원소로 표현한다.",
+      "ℚ 안에서 극한을 갖지 않는 코시 수열이 있다",
+      "ℚ에서 덧셈을 할 수 없다",
+      "ℚ에는 순서가 없다"
+    ],
+    "en": [
+      "What deficiency of \\(\\mathbb Q\\) does the construction using rational Cauchy sequences address?",
+      "For example, the limit of a rational sequence approximating \\(\\sqrt2\\) can be represented as a new element.",
+      "Some Cauchy sequences have no limit in \\(\\mathbb Q\\).",
+      "Addition is not possible in \\(\\mathbb Q\\).",
+      "There is no order on \\(\\mathbb Q\\)."
+    ]
+  },
+  "ca-induction.legacy-1": {
+    "source": [
+      "1+⋯+n=n(n+1)/2의 귀납 단계에서 양변에 무엇을 더하는가?",
+      "n개 항의 합에서 n+1개 항의 합으로 간다.",
+      "n+1",
+      "n",
+      "2n"
+    ],
+    "en": [
+      "In the induction step for \\(1+\\cdots+n=n(n+1)/2\\), what is added to both sides?",
+      "We pass from the sum of \\(n\\) terms to the sum of \\(n+1\\) terms.",
+      "\\(n+1\\)",
+      "\\(n\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "ca-induction.legacy-2": {
+    "source": [
+      "√2의 무리성 증명에서 기약분수 p/q=√2라 가정하면 어떤 모순이 나오는가?",
+      "p²=2q²에서 p가 짝수이고 대입하면 q도 짝수가 된다.",
+      "p와 q가 모두 짝수이다",
+      "p와 q가 모두 양수이다",
+      "q가 1이 아니다"
+    ],
+    "en": [
+      "When proving that \\(\\sqrt2\\) is irrational, assume that \\(\\sqrt2=p/q\\) is a fraction in lowest terms. What contradiction follows?",
+      "From \\(p^2=2q^2\\), we find that \\(p\\) is even; substituting back shows that \\(q\\) is even too.",
+      "Both \\(p\\) and \\(q\\) are even.",
+      "Both \\(p\\) and \\(q\\) are positive.",
+      "\\(q\\ne1\\)."
+    ]
+  },
+  "ca-induction.legacy-3": {
+    "source": [
+      "서로 다른 두 유리수 a<b 사이에 있는 유리수 한 개는?",
+      "산술평균은 양 끝점 사이에 있고 유리수의 사칙연산에 닫혀 있다.",
+      "(a+b)/2",
+      "a+b가 항상 사이에 있다",
+      "b−a가 항상 사이에 있다"
+    ],
+    "en": [
+      "Which expression always gives a rational number strictly between distinct rationals \\(a<b\\)?",
+      "The arithmetic mean lies strictly between the endpoints and is rational.",
+      "\\((a+b)/2\\)",
+      "\\(a+b\\)",
+      "\\(b-a\\)"
+    ]
+  },
+  "ca-induction.legacy-4": {
+    "source": [
+      "임의의 실수 x에 대해 x보다 큰 자연수가 존재한다는 것은?",
+      "자연수들이 실수 안에서 위로 유계이지 않음을 뜻한다.",
+      "아르키메데스 성질",
+      "배중률",
+      "교환법칙"
+    ],
+    "en": [
+      "Which property says that, for every real number \\(x\\), there is a natural number larger than \\(x\\)?",
+      "It says that the natural numbers are not bounded above in the reals.",
+      "The Archimedean property",
+      "The law of excluded middle",
+      "The commutative law"
+    ]
+  },
+  "ca-induction.legacy-5": {
+    "source": [
+      "자연수 n에 관한 강한 귀납법의 단계에서 가정할 수 있는 것은?",
+      "이전 단계 전체를 사용해 다음 단계를 보일 수 있다.",
+      "시작점부터 n까지의 모든 경우",
+      "목표인 n+1인 경우 자체",
+      "무한히 큰 한 사례"
+    ],
+    "en": [
+      "In the step of strong induction for a statement about \\(n\\), what can you assume to prove the case \\(n+1\\)?",
+      "The induction step can use every earlier case to prove the next one.",
+      "All cases from the starting index through \\(n\\)",
+      "The target case \\(n+1\\) itself",
+      "One infinitely large case"
+    ]
+  },
+  "ca-wavelet.legacy-1": {
+    "source": [
+      "푸리에 급수에서 신호를 분석하는 기본 함수는?",
+      "주기함수를 주파수별 성분으로 나눈다.",
+      "사인과 코사인 같은 주기함수",
+      "상수함수만",
+      "임의의 유한집합의 지시함수만"
+    ],
+    "en": [
+      "Which functions form the basis of signal analysis by Fourier series?",
+      "Fourier series decompose a periodic function into frequency components.",
+      "Periodic functions such as sines and cosines",
+      "Only constant functions",
+      "Only indicator functions of arbitrary finite sets"
+    ]
+  },
+  "ca-wavelet.legacy-2": {
+    "source": [
+      "국소적 변화가 어디에서 일어났는지 표현하는 웨이블릿의 두 매개변수는?",
+      "이동과 확대·축소로 서로 다른 위치와 해상도를 본다.",
+      "위치와 스케일",
+      "주기와 전체 평균만",
+      "진폭과 전체 최댓값만"
+    ],
+    "en": [
+      "What two parameters allow a wavelet to locate changes in a signal?",
+      "Translation and dilation probe different locations and resolutions.",
+      "Position and scale",
+      "Only period and overall mean",
+      "Only amplitude and overall maximum"
+    ]
+  },
+  "ca-wavelet.legacy-3": {
+    "source": [
+      "하르 웨이블릿이 [0,1/2)에서 1, [1/2,1)에서 −1이고 나머지에서 0이라면 전체 적분은?",
+      "같은 길이의 지지 구간에서 양과 음의 넓이가 상쇄된다.",
+      "0",
+      "1",
+      "−1"
+    ],
+    "en": [
+      "A Haar wavelet equals \\(1\\) on \\([0,1/2)\\), \\(-1\\) on \\([1/2,1)\\), and \\(0\\) elsewhere. What is its integral over the real line?",
+      "The positive and negative contributions have equal lengths and cancel.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-wavelet.legacy-4": {
+    "source": [
+      "상수 신호와 평균이 0인 하르 웨이블릿의 전체 실수축에서의 내적은?",
+      "적분에서 상수를 꺼내면 웨이블릿의 적분이 0이다.",
+      "0",
+      "항상 1",
+      "상수의 제곱"
+    ],
+    "en": [
+      "What is the integral inner product of a constant signal and a mean-zero Haar wavelet over the real line?",
+      "Factor out the constant; the integral of the wavelet is zero.",
+      "\\(0\\)",
+      "Always \\(1\\)",
+      "The square of the constant"
+    ]
+  },
+  "ca-wavelet.legacy-5": {
+    "source": [
+      "푸리에 사인 계수가 짝함수에서 모두 사라지는 이유는?",
+      "짝함수에 홀함수를 곱하면 홀함수다.",
+      "대칭 구간에서 적분할 곱이 홀함수다",
+      "사인함수가 짝함수다",
+      "신호의 평균이 1이다"
+    ],
+    "en": [
+      "Why do all Fourier sine coefficients of an even function vanish?",
+      "The product of an even function and an odd function is odd.",
+      "The integrand is odd on a symmetric interval.",
+      "The sine function is even.",
+      "The signal has mean \\(1\\)."
+    ]
+  },
+  "ca-metric-topology.legacy-1": {
+    "source": [
+      "거리공간에서 닫힌집합 F를 수열로 판정하는 조건은?",
+      "거리공간에서는 폐포의 모든 점을 집합 안의 수열로 근사할 수 있다.",
+      "F의 점들로 된 모든 수렴수열의 극한이 F에 속한다",
+      "F의 모든 수열이 수렴한다",
+      "F가 유한하다"
+    ],
+    "en": [
+      "What sequential condition characterizes a closed subset \\(F\\) of a metric space?",
+      "In a metric space, each point in the closure is the limit of a sequence from the set.",
+      "Every convergent sequence of points in \\(F\\) has its limit in \\(F\\).",
+      "Every sequence in \\(F\\) converges.",
+      "\\(F\\) is finite."
+    ]
+  },
+  "ca-metric-topology.legacy-2": {
+    "source": [
+      "ℝ의 부분집합 중 콤팩트한 것은?",
+      "첫 집합은 유계이며 유일한 집적점 0을 포함해 닫혀 있다.",
+      "{0}∪{1/n : n≥1인 정수}",
+      "(0,1)",
+      "양의 정수 전체"
+    ],
+    "en": [
+      "Which subset of \\(\\mathbb R\\) is compact?",
+      "The first set is bounded and closed, since it contains its only accumulation point, \\(0\\).",
+      "\\(\\{0\\}\\cup\\{1/n:n\\in\\mathbb Z,\\ n\\ge1\\}\\)",
+      "\\((0,1)\\)",
+      "The positive integers"
+    ]
+  },
+  "ca-metric-topology.legacy-3": {
+    "source": [
+      "연속함수에 의해 보존되는 연결성의 방향은?",
+      "상의 분리는 연속성에 의해 원래 집합의 분리를 유도한다.",
+      "연결집합의 상은 연결이다",
+      "연결집합의 원상은 항상 연결이다",
+      "연결집합의 부분집합은 모두 연결이다"
+    ],
+    "en": [
+      "What does continuity preserve about connectedness?",
+      "A separation of the image would pull back to a separation of the original set.",
+      "The image of a connected set is connected.",
+      "The preimage of a connected set is always connected.",
+      "Every subset of a connected set is connected."
+    ]
+  },
+  "ca-metric-topology.legacy-4": {
+    "source": [
+      "보통 거리로 (0,1)이 완비가 아님을 보이는 코시수열은?",
+      "첫 수열의 실수 극한 0은 해당 공간 밖에 있다.",
+      "1/(n+1), n≥1",
+      "상수수열 1/2",
+      "1/2와 1/3을 교대로 갖는 수열"
+    ],
+    "en": [
+      "Which Cauchy sequence shows that \\((0,1)\\) is not complete under the usual metric?",
+      "The first sequence tends to \\(0\\) in \\(\\mathbb R\\), but \\(0\\) is not in the space.",
+      "\\(1/(n+1)\\) for \\(n\\ge1\\)",
+      "The constant sequence \\(1/2\\)",
+      "The sequence alternating between \\(1/2\\) and \\(1/3\\)"
+    ]
+  },
+  "ca-metric-topology.legacy-5": {
+    "source": [
+      "두 거리 d와 2d가 같은 위상을 주는 이유는?",
+      "각 열린 공을 다른 거리에서도 같은 점들의 공으로 쓸 수 있다.",
+      "d에서 반지름 r인 공은 2d에서 반지름 2r인 공이다",
+      "모든 공의 반지름이 같다",
+      "모든 거리가 0이다"
+    ],
+    "en": [
+      "Why do the metrics \\(d\\) and \\(2d\\) induce the same topology?",
+      "Each open ball can be written as the same set of points in the other metric.",
+      "A ball of radius \\(r\\) for \\(d\\) is a ball of radius \\(2r\\) for \\(2d\\), with the same center.",
+      "All balls have the same radius.",
+      "All distances are zero."
+    ]
+  },
+  "ca-lebesgue.legacy-1": {
+    "source": [
+      "[0,1]의 유리수 지시함수의 르베그 적분은?",
+      "유리수는 가산집합이므로 르베그 측도가 0이다.",
+      "0",
+      "1",
+      "존재하지 않는다"
+    ],
+    "en": [
+      "What is the Lebesgue integral of the indicator of the rationals in \\([0,1]\\)?",
+      "The rationals are countable and thus have Lebesgue measure zero.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "It does not exist."
+    ]
+  },
+  "ca-lebesgue.legacy-2": {
+    "source": [
+      "0≤fₙ↑f인 가측함수열에서 적분의 극한과 f의 적분을 연결하는 정리는?",
+      "비음수 단조증가 조건 아래 두 값은 무한대까지 허용해 같다.",
+      "단조수렴정리",
+      "평균값 정리",
+      "롤의 정리"
+    ],
+    "en": [
+      "For measurable functions with \\(0\\le f_n\\uparrow f\\), which theorem identifies the limit of the integrals with the integral of \\(f\\)?",
+      "For nonnegative functions increasing pointwise, the two values agree, possibly at infinity.",
+      "The monotone convergence theorem",
+      "The mean value theorem",
+      "Rolle's theorem"
+    ]
+  },
+  "ca-lebesgue.legacy-3": {
+    "source": [
+      "[0,1]에서 fₙ=n·1_(0,1/n)이다. 점별극한과 적분값은 각각?",
+      "각 점에서는 결국 0이지만 직사각형 넓이는 항상 1이다.",
+      "0과 1",
+      "1과 0",
+      "0과 0"
+    ],
+    "en": [
+      "On \\([0,1]\\), let \\(f_n=n\\mathbf1_{(0,1/n)}\\). What are its pointwise limit and the value of \\(\\int_0^1 f_n\\,dx\\), respectively?",
+      "At each point the function is eventually zero, but the rectangle always has area \\(1\\).",
+      "\\(0\\) and \\(1\\)",
+      "\\(1\\) and \\(0\\)",
+      "\\(0\\) and \\(0\\)"
+    ]
+  },
+  "ca-lebesgue.legacy-4": {
+    "source": [
+      "지배수렴정리에서 거의 모든 점에서의 수렴과 함께 충분한 지배 조건은?",
+      "적분 가능한 하나의 상계가 질량이 좁은 구간에 집중되는 현상을 제어한다.",
+      "모든 n에 공통인 적분 가능 함수 g가 abs(fₙ) 이상이다",
+      "각 fₙ이 각자 유계이다",
+      "공통의 하한만 있다"
+    ],
+    "en": [
+      "In the dominated convergence theorem, what domination condition suffices in addition to almost-everywhere convergence?",
+      "A single integrable upper bound prevents the mass from concentrating on shrinking sets.",
+      "One integrable function \\(g\\) bounds \\(\\lvert f_n\\rvert\\) for every \\(n\\).",
+      "Each \\(f_n\\) is bounded individually.",
+      "There is only a common lower bound."
+    ]
+  },
+  "ca-lebesgue.legacy-5": {
+    "source": [
+      "서로소인 가측집합 A₁,A₂,…의 합집합의 측도는?",
+      "측도는 서로소인 가측집합에 대해 가산가법적이다.",
+      "각 측도의 합",
+      "각 측도의 최댓값",
+      "항상 1"
+    ],
+    "en": [
+      "What is the measure of the union of pairwise disjoint measurable sets \\(A_1,A_2,\\dots\\)?",
+      "A measure is countably additive on pairwise disjoint measurable sets.",
+      "The sum of their measures",
+      "The largest of their measures",
+      "Always \\(1\\)"
+    ]
   }
 });
