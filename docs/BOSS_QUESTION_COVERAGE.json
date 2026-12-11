@@ -22,7 +22,17 @@
     "nonemptyFields": 55,
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
-    "fieldsWithFiveCandidates": 26
+    "fieldsWithFiveCandidates": 26,
+    "assignedIds": 3027,
+    "assignedDistinctPrompts": 2881,
+    "assignedDistinctRole": {
+      "chapter": 2382,
+      "shared": 421,
+      "synthesis": 78
+    },
+    "assignedBossWritten": 127,
+    "unassignedIds": 5,
+    "unassignedDistinctPrompts": 4
   },
   "byBook": [
     {

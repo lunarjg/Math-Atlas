@@ -115,3 +115,75 @@ for(const q of allQuestions.values()){
   assert.ok(q.why.trim().length>0);
 }
 console.log({ tutorialBooks, tutorialStages, playableBooks, covered, distinctPrompts: prompts.size });
+
+// Every shipped question ID must be explicitly classified. Future questions require an
+// author-time manifest decision, even if the decision is chapter-only pending review.
+require('../questions/boss-classification.js');
+const boss=MA.bossQuestions;
+const shipped=api.allQuestions().filter(q=>!q.topic.startsWith('test.'));
+assert.equal(boss.classifiedIds().length,shipped.length);
+const classified=new Set(boss.classifiedIds());
+const exact=new Map(), idRoles={chapter:0,shared:0,synthesis:0};
+for(const q of shipped){
+  assert.ok(classified.has(q.id),'Missing classification: '+q.id);
+  const e=boss.eligibility(q.id);
+  assert.ok(['chapter','shared','synthesis'].includes(e.role));
+  assert.ok(e.eligibleFor.includes('chapter'));
+  assert.equal(e.eligibleFor.includes('fieldBoss'),e.role!=='chapter');
+  assert.equal(e.eligibleFor.includes('continentBoss'),e.role!=='chapter');
+  idRoles[e.role]++;
+  if(exact.has(q.prompt)){
+    const prior=exact.get(q.prompt);
+    assert.equal(prior.canonicalId,e.canonicalId,'Exact-prompt alias: '+q.id);
+    assert.equal(prior.role,e.role,'Alias role: '+q.id);
+  }else exact.set(q.prompt,e);
+  assert.ok(api.grade(q,q.answer));
+}
+assert.equal(new Set([...exact.values()].map(e=>e.canonicalId)).size,exact.size);
+assert.equal(boss.eligibility('unregistered.question').role,'unclassified');
+assert.ok(!boss.eligibility('unregistered.question').eligibleFor.includes('fieldBoss'));
+assert.equal(boss.eligibility('constructor').canonicalId,'constructor');
+const distinctRoles={chapter:0,shared:0,synthesis:0};
+for(const e of exact.values())distinctRoles[e.role]++;
+const report=require('../../docs/BOSS_QUESTION_COVERAGE.json');
+assert.equal(report.summary.registeredIds,shipped.length);
+assert.equal(report.summary.distinctPrompts,exact.size);
+assert.deepEqual(report.summary.rolesById,idRoles);
+assert.deepEqual(report.summary.distinctRole,distinctRoles);
+// Recompute against the actual world area membership, including tutorial's fallback fields.
+global.window=global;
+require('../js/util.js');
+require('../js/world.js');
+const actualAreas=MA.world.AREAS.map(a=>({...a,fields:a.fields.filter(k=>cat.categories.some(c=>c.key===k))}));
+const placed=new Set(actualAreas.flatMap(a=>a.fields));
+actualAreas.push({...MA.world.TUTORIAL,fields:cat.categories.filter(c=>c.tutorial).map(c=>c.key).concat(cat.categories.filter(c=>!placed.has(c.key)&&!c.tutorial).map(c=>c.key))});
+const coverage=boss.coverage(cat,actualAreas);
+assert.deepEqual(coverage.byBook,report.byBook);
+assert.deepEqual(coverage.fields,report.fields);
+assert.deepEqual(coverage.areas,report.areas);
+const byBook=new Map(cat.books.map(b=>[b.id,b]));
+for(const b of cat.books){
+  const pool=boss.bookPool(b),allowed=new Set(b.stages.flatMap(s=>(api.bank(b.id,s.n)||[]).map(q=>q.id)));
+  assert.equal(new Set(pool.map(q=>boss.eligibility(q.id).canonicalId)).size,pool.length);
+  assert.ok(pool.every(q=>allowed.has(q.id)&&boss.isCandidate(q)));
+}
+for(const area of actualAreas){
+  const books=cat.books.filter(b=>area.fields.includes(b.categories[0]));
+  const a=boss.allocate(books),selected=new Set(a.allocated.map(x=>x.canonicalId));
+  assert.equal(selected.size,a.allocated.length);
+  assert.equal(a.allocated.length+a.missing.length,books.length);
+  assert.equal(a.allocated.length,coverage.areas.find(x=>x.key===area.key).matchedBooks);
+  for(const item of a.allocated)assert.ok(boss.bookPool(byBook.get(item.bookId)).some(q=>q.id===item.questionId));
+  assert.ok(a.empty.every(id=>a.missing.includes(id)));
+}
+// Oversubscribed topic: no question may clear more than one book.
+const baseTopic='group.normal';
+const fixtureBooks=Array.from({length:30},(_,i)=>({id:'boss-fixture-'+i,stages:[{n:1}]}));
+for(const b of fixtureBooks)api.assignTopics(b.id,1,[baseTopic]);
+const poolSize=boss.bookPool(fixtureBooks[0]).length;
+assert.ok(poolSize>0);
+const allocation=boss.allocate(fixtureBooks);
+assert.equal(allocation.allocated.length,poolSize);
+assert.equal(allocation.missing.length,fixtureBooks.length-poolSize);
+assert.equal(new Set(allocation.allocated.map(a=>a.canonicalId)).size,poolSize);
+console.log({bossClassification:distinctRoles,booksWithCandidates:report.summary.booksWithCandidates});

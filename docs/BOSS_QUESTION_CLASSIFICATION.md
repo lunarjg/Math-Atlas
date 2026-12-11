@@ -11,6 +11,8 @@ Generated from question-bank commit `cbaed413ba39fb1e3da1e5a0f0647004bbc0f8de`. 
 
 ## Results
 
+The assigned/live bank contains **2,881 distinct prompts**: 2,382 chapter-only, 421 shared boss candidates, 78 synthesis candidates. The registered totals additionally include the five unassigned `ca-complete` IDs (four distinct prompts not otherwise present); they are chapter-only and are not counted as playable boss coverage. Of the assigned boss candidates, 127 stable IDs have exact written-answer grading.
+
 - registeredIds: 3032
 - distinctPrompts: 2885
 - rolesById: {"chapter":2531,"shared":421,"synthesis":80}
