@@ -1,0 +1,7445 @@
+{
+  "baseline": "5593c2cc918bf642425bf76f0d22d5bae4b67934",
+  "revision": "20158a4b9541d378e86ff26e3552db4d059b33bc",
+  "scope": [
+    "calculus",
+    "discrete",
+    "vanlint",
+    "probability",
+    "equations",
+    "proofs",
+    "group-theory",
+    "core-algebra",
+    "core-topology"
+  ],
+  "method": "Automated scan of every registered field against prior and current converter; exact grading contract, not mathematical correctness. Residual marker heuristic is incomplete.",
+  "stats": {
+    "registered": 2032,
+    "originalCandidates": 366,
+    "currentCandidates": 209,
+    "resolvedOriginal": 157,
+    "fields": 12192,
+    "gradeChecks": 6096,
+    "parityErrors": 0,
+    "gradeErrors": 0,
+    "convertedSpans": 2229,
+    "affected": 821
+  },
+  "audit": [
+    {
+      "id": "ca-functions.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "실수 함수 f(x)=√(4−"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "≤4여야 한다."
+          ],
+          "current": [
+            "≤4여야 한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→3일 때 ("
+          ],
+          "current": [
+            "x→3일 때 ("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ],
+          "current": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→∞에서 (2x²+1)/(5x²−x)의 극한은?"
+          ],
+          "current": [
+            "x→∞에서 (2x²+1)/(5x²−x)의 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ],
+          "current": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-derivative.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ],
+          "current": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-derivative.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x>0에서 f(x)=√x일 때 f′(4)는?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "f′(x)=1/(2√x)이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-integral.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀² 3x² dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-integral.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ],
+          "current": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-integral.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f가 홀함수이고 [−2,2]에서 연속일 때 ∫₋₂² f(x) dx는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-integral.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁⁴ f(x) dx=7이면 ∫₄¹ f(x) dx는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-ftc.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "F(x)=∫₁ˣ cos("
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-ftc.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x>0에서 G(x)=∫₀ˣ² "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-ftc.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "[1,3]에서 f가 연속이고 F′=f, F(1)=4, F(3)=10이면 ∫₁³ f(x) dx는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-ftc.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f가 연속일 때 ∫ₓ¹ f(t) dt를 x로 미분하면?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "적분을 −∫₁ˣ f(t) dt로 바꾼다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-int-app.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤x≤1에서 y=x와 y="
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-int-app.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤x≤1에서 y=x 아래 영역을 x축 둘레로 회전시킨 부피는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-int-app.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "길이 2인 막대의 선밀도가 ρ(x)=3x (0≤x≤2)일 때 질량은?"
+          ],
+          "current": [
+            "길이 2인 막대의 선밀도가 ρ(x)=3x (0≤x≤2)일 때 질량은?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "질량은 선밀도의 적분 ∫₀²3x dx이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-int-app.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "일은 힘의 거리 적분 ∫₀³2x dx이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-int-app.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "y=3x (0≤x≤2)의 호의 길이는?"
+          ],
+          "current": [
+            "y=3x (0≤x≤2)의 호의 길이는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "길이 요소 √(1+(y′)²)dx를 적분한다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "2√10"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "2√10"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "2√3"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-techniques.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀¹ 2x/(1+"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "이면 적분은 ∫₁²du/u이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-techniques.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫x "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-techniques.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀^(π/2) sin²x dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-techniques.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁^∞ "
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "∫₁ᴿ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양항급수 Σₙ₌₁^∞ 1/"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "p≥1"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→2일 때 급수 Σ"
+          ],
+          "current": [
+            "→2일 때 급수 Σ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-series.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ (−1)ⁿ⁻¹/n은 어떻게 수렴하는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ 1/[n(n+1)]의 합은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "1/(1−x)=Σₙ₌₀^∞ ",
+            "을 항별 미분하면 −1<x<1에서 Σₙ₌₁^∞ nxⁿ⁻¹은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "멱급수 Σₙ₌₀^∞ "
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "인접항 절댓값의 비는 고정된 x에서 ∣x∣/(n+1)→0이다."
+          ],
+          "current": [
+            "인접항 절댓값의 비는 고정된 x에서 ∣x∣/(n+1)→0이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-taylor.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤x≤1에서 f의 3계 도함수 절댓값이 6 이하이다. 0 중심 2차 근사로 f(1)을 구할 때 보장되는 오차 상한은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-vectors.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "차벡터 (3,0,4)의 길이는 √(9+16)이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-vectors.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "√3/2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-spatial.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√5"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-cross.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√5"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-polar.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(1,√3)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(1,√3)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(√3,1)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "(2,√3)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-polar.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "r=2, 0≤θ≤π/2로 쓸어 가는 부채꼴 넓이는?"
+          ],
+          "current": [
+            "r=2, 0≤θ≤π/2로 쓸어 가는 부채꼴 넓이는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "(1/2)∫ r²dθ를 계산한다."
+          ],
+          "current": [
+            "(1/2)∫ r²dθ를 계산한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-hessian.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "코시–슈바르츠로 상한 √2이고 x=y=1/√2에서 달성한다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-jacobian.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-multiple.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "삼각형 0≤y≤x≤1에서 x의 이중적분은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "y로 먼저 적분하면 ∫₀¹"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-multiple.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "영역 0≤x≤1, x≤y≤1을 순서를 바꿔 표현하면?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "0≤y≤1, 0≤x≤y"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "0≤y≤1, 0≤x≤y"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "0≤y≤1, y≤x≤1"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "0≤y≤x, 0≤x≤1"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-change.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "/9≤1을 x=2u,y=3v로 바꿔 얻는 넓이는?"
+          ],
+          "current": [
+            "/9≤1을 x=2u,y=3v로 바꿔 얻는 넓이는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-line.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "C가 (0,0)에서 (1,0)으로 가는 선분이고 F=(2,3)일 때 ∫C F·dr는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-line.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "∫1 ds는 곡선 전체의 길이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-surface.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "그래프의 면적 배율은 √(1+"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "√3 dx dy"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√3 dx dy"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-surface.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "스칼라 면적분 ∫1 dS는 구의 표면적 4π"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-green.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양의 방향인 단위 정사각형 경계에서 ∮x dy는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-green.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양의 방향 단위원을 따라 ∮(−y dx+x dy)의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-vcalc.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양의 방향 단위원을 따라 ∮(−y dx+x dy)의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-matrix.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-matrix.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-matrix.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-ode1.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ],
+          "current": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-ode2.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√(k/m)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√(k/m)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "√(m/k)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-odesys.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "대각행렬 diag(−1,−3)이 주는 X′=AX의 모든 해는 t→∞에서?"
+          ],
+          "current": [
+            "대각행렬 diag(−1,−3)이 주는 X′=AX의 모든 해는 t→∞에서?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-trig.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀^π sin x dx는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-trig.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0일 때 (1−cos x)/"
+          ],
+          "current": [
+            "x→0일 때 (1−cos x)/"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "1−cos x=2sin²(x/2)와 sin u/u→1을 쓴다."
+          ],
+          "current": [
+            "1−cos x=2sin²(x/2)와 sin u/u→1을 쓴다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-explog.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁ᵉ (1/x)dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√x"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√x"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "±√x"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ],
+          "current": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "−1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-sequences.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ],
+          "current": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-sequences.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→a인 실수 수열의 모든 부분수열은?"
+          ],
+          "current": [
+            "→a인 실수 수열의 모든 부분수열은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-uniform.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "0≤x<1에서 거듭제곱이 작아지지만 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-uniform.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(x)∣≤",
+            " (n≥1)이면 함수급수 Σ"
+          ],
+          "current": [
+            "(x)∣≤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-real.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "≥2ab임을 바로 보여 주는 항등식은?"
+          ],
+          "current": [
+            "≥2ab임을 바로 보여 주는 항등식은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-real.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∣a+b∣≤∣a∣+∣b∣"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∣a+b∣≤∣a∣+∣b∣"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∣a+b∣≥∣a∣+∣b∣"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-real.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "자연수 n≥1에 대해 n개 항의 합 공식을 귀납으로 증명할 때 필요한 것은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-sup.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "S={1−1/n : n≥1}의 상한은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-sup.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유계 비공집합 S와 실수 c에 대해 sup{x+c : x∈S}는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-sup.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "s−ε<x≤s인 x∈S"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "s−ε<x≤s인 x∈S"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "x>s인 x∈S"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "x=s인 x∈S"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-complete.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{q∈"
+          ],
+          "current": [
+            "{q∈"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{q∈"
+          ],
+          "current": [
+            "{q∈"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "{q∈"
+          ],
+          "current": [
+            "{q∈"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "{q∈"
+          ],
+          "current": [
+            "{q∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-trig-fourier.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0이 아닌 정수 n에 대해 ∫₋"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-trig-fourier.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n,m이 서로 다른 양의 정수일 때 ∫₋"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-complex.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "복소평면에서 원점까지의 거리는 √("
+          ],
+          "current": [
+            "복소평면에서 원점까지의 거리는 √("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-complex-power.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "복소 멱급수 Σₙ₌₀^∞ (z/2)ⁿ이 절대수렴하는 영역은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-complex-power.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "복소 급수 Σₙ₌₀^∞ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-pi.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(π−x)ⁿ sin x는 n≥1일 때 어떤 부호인가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-pi.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "/n!의 n→∞ 극한은?"
+          ],
+          "current": [
+            "/n!의 n→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-pi.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤x≤π에서 x(π−x)의 최댓값은?"
+          ],
+          "current": [
+            "0≤x≤π에서 x(π−x)의 최댓값은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-transcend.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "예를 들어 √2는 무리수지만 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-transcend.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "어떤 고정 상수 C>0와 정수 N에 대해 0<∣N∣≤"
+          ],
+          "current": [
+            "어떤 고정 상수 C>0와 정수 N에 대해 0<∣N∣≤"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "C≥1이면 항상 있다"
+          ],
+          "current": [
+            "C≥1이면 항상 있다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-distribution.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "[0,2]의 균등분포에서 P(X≤1/2)는?"
+          ],
+          "current": [
+            "[0,2]의 균등분포에서 P(X≤1/2)는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-multilimit.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(x,y)→(0,0)에서 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-notation.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f:A→B와 S⊂B에서 역상 "
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "f(x)∈S인 x∈A"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f(x)∈S인 x∈A"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "x∈S인 모든 f(x)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-notation.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f:A→B가 전사라는 조건은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 b∈B에 대해 f(a)=b인 a∈A가 있다"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 b∈B에 대해 f(a)=b인 a∈A가 있다"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-product.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "의 유한곱에 로그를 취한 log(∏"
+          ],
+          "current": [
+            "의 유한곱에 로그를 취한 log(∏"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∏log "
+          ],
+          "current": [
+            "∏log "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-series-product.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∏ₖ₌₂ᴺ (1−1/",
+            ")의 N→∞ 극한은?"
+          ],
+          "current": [
+            "의 N→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-mvt.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?"
+          ],
+          "current": [
+            "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-construction.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→0"
+          ],
+          "current": [
+            "→0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→0"
+          ],
+          "current": [
+            "→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-construction.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "예를 들어 √2를 근사하는 유리수열의 극한을 새 원소로 표현한다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-induction.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "√2의 무리성 증명에서 기약분수 p/q=√2라 가정하면 어떤 모순이 나오는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-calculus-intro.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ],
+          "current": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-calculus-intro.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ],
+          "current": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-calculus-intro.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "F(x)=∫₁ˣ cos("
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-calculus-tools.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀¹ 2x/(1+"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "이면 적분은 ∫₁²du/u이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-calculus-tools.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫x "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-physics-geometry.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤x≤1에서 y=x와 y="
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-physics-geometry.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "일은 힘의 거리 적분 ∫₀³2x dx이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-extended-apps.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "길이 2인 막대의 선밀도가 ρ(x)=3x (0≤x≤2)일 때 질량은?"
+          ],
+          "current": [
+            "길이 2인 막대의 선밀도가 ρ(x)=3x (0≤x≤2)일 때 질량은?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "질량은 선밀도의 적분 ∫₀²3x dx이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-extended-apps.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "일은 힘의 거리 적분 ∫₀³2x dx이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-extended-apps.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "y=3x (0≤x≤2)의 호의 길이는?"
+          ],
+          "current": [
+            "y=3x (0≤x≤2)의 호의 길이는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "길이 요소 √(1+(y′)²)dx를 적분한다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "2√10"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "2√10"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "2√3"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-deriv.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→3일 때 ("
+          ],
+          "current": [
+            "x→3일 때 ("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-deriv.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ],
+          "current": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-deriv.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ],
+          "current": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-deriv.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ],
+          "current": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-cont.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→3일 때 ("
+          ],
+          "current": [
+            "x→3일 때 ("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-cont.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ],
+          "current": [
+            "x→0에서 왼쪽 극한이 1이고 오른쪽 극한이 2라면 양쪽 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-limits-cont.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ],
+          "current": [
+            "x→0에서 x²sin(1/x)의 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-function-model.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "실수 함수 f(x)=√(4−"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "≤4여야 한다."
+          ],
+          "current": [
+            "≤4여야 한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-series-improper.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ],
+          "current": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-series-improper.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양항급수 Σₙ₌₁^∞ 1/"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "p≥1"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-improper.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ (−1)ⁿ⁻¹/n은 어떻게 수렴하는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-improper.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁^∞ "
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "∫₁ᴿ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-mixed.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ],
+          "current": [
+            "=(2n+1)/(n+3)의 n→∞ 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-series-mixed.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양항급수 Σₙ₌₁^∞ 1/"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "p≥1"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-mixed.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ (−1)ⁿ⁻¹/n은 어떻게 수렴하는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-series-mixed.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-numbers.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∣a+b∣≤∣a∣+∣b∣"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∣a+b∣≤∣a∣+∣b∣"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∣a+b∣≥∣a∣+∣b∣"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-sets-real.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "자연수 n≥1에 대해 n개 항의 합 공식을 귀납으로 증명할 때 필요한 것은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-euclidean.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "차벡터 (3,0,4)의 길이는 √(9+16)이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-vectors-matrices.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-path-surf.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "∫1 ds는 곡선 전체의 길이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-polar-complex.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(1,√3)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(1,√3)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(√3,1)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "(2,√3)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-polar-complex.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "복소평면에서 원점까지의 거리는 √("
+          ],
+          "current": [
+            "복소평면에서 원점까지의 거리는 √("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-elem-trans.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁ᵉ (1/x)dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-elem-trans.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-elem-trans.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ],
+          "current": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "−1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse-int.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁ᵉ (1/x)dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse-int.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀¹ 2x/(1+"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "이면 적분은 ∫₁²du/u이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse-int.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse-int.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ],
+          "current": [
+            "주값 범위에서 cos(arcsin x)=√(1−"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/√(1−"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "−1/√(1−"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-inverse-int.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x>0에서 G(x)=∫₀ˣ² "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-ode-linear.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ],
+          "current": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-general-intro.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "실수 함수 f(x)=√(4−"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "≤4여야 한다."
+          ],
+          "current": [
+            "≤4여야 한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-general-intro.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x→3일 때 ("
+          ],
+          "current": [
+            "x→3일 때 ("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-apostol-intro-ode.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ],
+          "current": [
+            "적분인자는 exp(∫2dx)이고 좌변이 (e²ˣy)′가 된다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-openstax-int.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₀² 3x² dx의 값은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-openstax-int.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ],
+          "current": [
+            "균등분할한 [0,1]에서 f(x)=x의 오른쪽 끝점 리만합은 n→∞일 때 어디로 가는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-openstax-int.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫₁⁴ f(x) dx=7이면 ∫₄¹ f(x) dx는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-openstax-int.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "F(x)=∫₁ˣ cos("
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power-taylor.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-power-taylor.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "Σₙ₌₁^∞ "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-openstax-partial.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "코시–슈바르츠로 상한 √2이고 x=y=1/√2에서 달성한다."
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-deriv-theory.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ],
+          "current": [
+            "일 때 (f(3+h)−f(3))/h의 h→0 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-deriv-theory.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?"
+          ],
+          "current": [
+            "[0,2]에서 연속, 내부에서 미분 가능한 f가 ∣f′∣≤3을 만족하면 ∣f(2)−f(0)∣의 보장된 상한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-mdiff.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-metric-topology.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{0}∪{1/n : n≥1인 정수}"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{0}∪{1/n : n≥1인 정수}"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-metric-topology.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "1/(n+1), n≥1"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/(n+1), n≥1"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ca-lebesgue.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0≤"
+          ],
+          "current": [
+            "0≤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-pigeon.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-induction.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 정수 n≥2에 대한 귀납 증명에서 P(2)와 함께 필요한 것은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 k≥2에서 P(k)⇒P(k+1)"
+          ],
+          "current": [
+            "모든 k≥2에서 P(k)⇒P(k+1)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 k≥2에서 P(k)⇒P(k+1)"
+          ],
+          "current": [
+            "모든 k≥2에서 P(k)⇒P(k+1)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-induction.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "P(0)과 모든 k≥0에서 P(k)⇒P(k+2)를 증명했다. 추가 정보 없이 무엇을 얻는가?"
+          ],
+          "current": [
+            "P(0)과 모든 k≥0에서 P(k)⇒P(k+2)를 증명했다. 추가 정보 없이 무엇을 얻는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-induction.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 n≥2가 소수들의 곱임을 강한 귀납법으로 보인다. 합성수 n=ab, 1<a,b<n일 때 무엇을 쓰는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-binomial.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(2+x)⁴에서 "
+          ],
+          "current": [
+            "(2+x)⁴에서 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-binomial.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "(1+x)³(1+x)⁴의 "
+          ],
+          "current": [
+            "(1+x)³(1+x)⁴의 "
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "곱은 (1+x)⁷이므로 계수는 C(7,3)=35다."
+          ],
+          "current": [
+            "곱은 (1+x)⁷이므로 계수는 C(7,3)=35다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-generating.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            " (n≥0)의 보통생성함수는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-generating.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "3a₅"
+          ],
+          "current": [
+            "3a₅"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-generating.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ],
+          "current": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ],
+          "current": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "a₃"
+          ],
+          "current": [
+            "a₃"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ],
+          "current": [
+            "a₀",
+            "+a₁",
+            "+a₂",
+            "+a₃"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-matching.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₃의 완전 매칭 수는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-planar.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "E≤3V−6이고 삼각형 면을 갖는 삼각화에서 9를 달성한다."
+          ],
+          "current": [
+            "E≤3V−6이고 삼각형 면을 갖는 삼각화에서 9를 달성한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-planar.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₃이 평면 그래프가 아님을 변의 수로 어떻게 보이는가?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "이분 단순 평면 그래프는 삼각형이 없어 V≥3일 때 E≤2V−4를 만족한다."
+          ],
+          "current": [
+            "이분 단순 평면 그래프는 삼각형이 없어 V≥3일 때 E≤2V−4를 만족한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-ramsey.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "R(2,k)는 k≥2에서 얼마인가?"
+          ],
+          "current": [
+            "R(2,k)는 k≥2에서 얼마인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-order.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "a≤b이고 b≤a이면 a=b"
+          ],
+          "current": [
+            "a≤b이고 b≤a이면 a=b"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "a≤b이고 b≤a이면 a=b"
+          ],
+          "current": [
+            "a≤b이고 b≤a이면 a=b"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "a≤b이면 b≤a"
+          ],
+          "current": [
+            "a≤b이면 b≤a"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "항상 a≤b 또는 b≤a"
+          ],
+          "current": [
+            "항상 a≤b 또는 b≤a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-recurrences.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=5aₙ₋₁−6aₙ₋₂의 특성근은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-sums.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "1≤i≤j≤4인 정수 쌍의 개수는?"
+          ],
+          "current": [
+            "1≤i≤j≤4인 정수 쌍의 개수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-special.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "은 n≥1에서 얼마인가? "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-asymptotics.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n→∞에서 (3n²+n)/"
+          ],
+          "current": [
+            "n→∞에서 (3n²+n)/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-asymptotics.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n log₂n과 n ln n의 점근 관계는?"
+          ],
+          "current": [
+            "n log₂n과 n ln n의 점근 관계는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-basics.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "함수 f:{1,2}→{a,b}에서 반드시 필요한 조건은?"
+          ],
+          "current": [
+            "함수 f:{1,2}→{a,b}에서 반드시 필요한 조건은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-quantifiers.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∀x∈",
+            " ∃y∈"
+          ],
+          "current": [
+            "∀x∈",
+            " ∃y∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-quantifiers.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∃y∈",
+            " ∀x∈"
+          ],
+          "current": [
+            "∃y∈",
+            " ∀x∈"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-functions.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-advanced-counting.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "이라 한다. n≥2에서 점화식은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "=2aₙ₋₁"
+          ],
+          "current": [
+            "=2aₙ₋₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-advanced-counting.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x+y+z=7을 만족하는 음이 아닌 정수해 중 x≥3인 것은 몇 개인가?"
+          ],
+          "current": [
+            "x+y+z=7을 만족하는 음이 아닌 정수해 중 x≥3인 것은 몇 개인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-color-match.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₄의 최대 매칭 크기는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-tree-distance.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₅에서 중심의 이심률은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-running-time.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 1≤i<j≤n인 쌍을 한 번씩 검사하면 검사 횟수는?"
+          ],
+          "current": [
+            "모든 1≤i<j≤n인 쌍을 한 번씩 검사하면 검사 횟수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-running-time.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ")임을 보일 때 모든 정수 n≥1에 유효한 상수 C는?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "4n≤4n²이므로 3n²+4n≤7n²이다."
+          ],
+          "current": [
+            "4n≤4n²이므로 3n²+4n≤7n²이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-machines.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "문법 S→aSb 또는 S→ε로 만들 수 있는 문자열은?"
+          ],
+          "current": [
+            "문법 S→aSb 또는 S→ε로 만들 수 있는 문자열은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-linearity.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "균등 무작위 순열에서 고정점 수의 기댓값은? n≥1이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-alteration.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "양수 n,m에서 np−mp²를 0≤p≤1에서 최대화한다. n≤2m이면 최적 p는?"
+          ],
+          "current": [
+            "양수 n,m에서 np−mp²를 0≤p≤1에서 최대화한다. n≤2m이면 최적 p는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-second-moment.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "X≥0이고 0<E["
+          ],
+          "current": [
+            "X≥0이고 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-second-moment.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "E[X]>0인 개수 변수에서 Var(X)/E[X]²→0이다. 체비쇼프로 알 수 있는 것은?"
+          ],
+          "current": [
+            "E[X]>0인 개수 변수에서 Var(X)/E[X]²→0이다. 체비쇼프로 알 수 있는 것은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "P(X=0)→0"
+          ],
+          "current": [
+            "P(X=0)→0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "P(X=0)→0"
+          ],
+          "current": [
+            "P(X=0)→0"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "P(X=0)→1"
+          ],
+          "current": [
+            "P(X=0)→1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-lll.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "ep(d+1)≤1"
+          ],
+          "current": [
+            "ep(d+1)≤1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "ep(d+1)≤1"
+          ],
+          "current": [
+            "ep(d+1)≤1"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "p(d+1)≥e"
+          ],
+          "current": [
+            "p(d+1)≥e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-lll.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            ")≤",
+            "∏ⱼ∼ᵢ(1−",
+            "), 0≤"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            ")≤",
+            "∏ⱼ∼ᵢ(1−",
+            "), 0≤"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            ")≥Σⱼ"
+          ],
+          "current": [
+            ")≥Σⱼ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-correlation.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "P(A∩B)≥P(A)P(B)"
+          ],
+          "current": [
+            "P(A∩B)≥P(A)P(B)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "P(A∩B)≥P(A)P(B)"
+          ],
+          "current": [
+            "P(A∩B)≥P(A)P(B)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "P(A∩B)≤P(A)P(B)만 성립"
+          ],
+          "current": [
+            "P(A∩B)≤P(A)P(B)만 성립"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-correlation.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "P(A∩D)≤P(A)P(D)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "P(A∩D)≤P(A)P(D)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "P(A∩D)≥max(P(A),P(D))"
+          ],
+          "current": [
+            "P(A∩D)≥max(P(A),P(D))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-correlation.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "μ(x∨y)μ(x∧y)≥μ(x)μ(y)"
+          ],
+          "current": [
+            "μ(x∨y)μ(x∧y)≥μ(x)μ(y)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "μ(x∨y)μ(x∧y)≥μ(x)μ(y)"
+          ],
+          "current": [
+            "μ(x∨y)μ(x∧y)≥μ(x)μ(y)"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "μ(x∧y)≥1"
+          ],
+          "current": [
+            "μ(x∧y)≥1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-concentration.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "≥"
+          ],
+          "current": [
+            "≥"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-concentration.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√n"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√n"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-poisson.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "독립적인 희귀 사건 n개의 각 확률이 λ/n이다. n→∞일 때 하나도 안 일어날 확률의 극한은?"
+          ],
+          "current": [
+            "독립적인 희귀 사건 n개의 각 확률이 λ/n이다. n→∞일 때 하나도 안 일어날 확률의 극한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-randomgraph.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "≤p일 때 변을 넣는다. ",
+            "≤"
+          ],
+          "current": [
+            "≤p일 때 변을 넣는다. ",
+            "≤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-phase.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "G(n,c/n)의 평균 차수는 n→∞에서 어디로 가는가?"
+          ],
+          "current": [
+            "G(n,c/n)의 평균 차수는 n→∞에서 어디로 가는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-entropy.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "균등 N값의 엔트로피는 log₂N이다."
+          ],
+          "current": [
+            "균등 N값의 엔트로피는 log₂N이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-extremal.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₃,₃의 최대 클릭 크기는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-mapcolor.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "단순 평면 그래프에서 평균 차수는 V≥3일 때 왜 6 미만인가?"
+          ],
+          "current": [
+            "단순 평면 그래프에서 평균 차수는 V≥3일 때 왜 6 미만인가?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "E≤3V−6이므로 2E/V<6이다"
+          ],
+          "current": [
+            "E≤3V−6이므로 2E/V<6이다"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "E≤3V−6이므로 2E/V<6이다"
+          ],
+          "current": [
+            "E≤3V−6이므로 2E/V<6이다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-hamilton.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥3 단순 그래프에서 디랙 정리가 해밀턴성을 보장하는 최소 차수 조건은?"
+          ],
+          "current": [
+            "n≥3 단순 그래프에서 디랙 정리가 해밀턴성을 보장하는 최소 차수 조건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "δ≥n/2"
+          ],
+          "current": [
+            "δ≥n/2"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "δ≥n/2"
+          ],
+          "current": [
+            "δ≥n/2"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "δ≥2"
+          ],
+          "current": [
+            "δ≥2"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "δ≤n/2"
+          ],
+          "current": [
+            "δ≤n/2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-hamilton.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₄에 해밀턴 사이클이 없는 이유는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-hamilton.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥3 단순 그래프에 대한 오레 정리가 요구하는 조건은?"
+          ],
+          "current": [
+            "n≥3 단순 그래프에 대한 오레 정리가 요구하는 조건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 비인접 쌍 u,v에 대해 deg(u)+deg(v)≥n"
+          ],
+          "current": [
+            "모든 비인접 쌍 u,v에 대해 deg(u)+deg(v)≥n"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 비인접 쌍 u,v에 대해 deg(u)+deg(v)≥n"
+          ],
+          "current": [
+            "모든 비인접 쌍 u,v에 대해 deg(u)+deg(v)≥n"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-minors.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            ",₃"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            ",₃"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            ",₂"
+          ],
+          "current": [
+            ",₂"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-connected.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 정점에서 v까지의 거리가 정의된 연결 무향 그래프에서 d(u,w)≤d(u,v)+d(v,w)가 성립하는 이유는?"
+          ],
+          "current": [
+            "모든 정점에서 v까지의 거리가 정의된 연결 무향 그래프에서 d(u,w)≤d(u,v)+d(v,w)가 성립하는 이유는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-edge-color.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₄의 변 색칠수는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-tutte-matching.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            ",₃에서 중심을 지우면 남는 홀수 크기 성분 수는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-tutte-matching.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "매칭 크기≤정점 덮개 크기"
+          ],
+          "current": [
+            "매칭 크기≤정점 덮개 크기"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "매칭 크기≤정점 덮개 크기"
+          ],
+          "current": [
+            "매칭 크기≤정점 덮개 크기"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "매칭 크기≥정점 덮개 크기"
+          ],
+          "current": [
+            "매칭 크기≥정점 덮개 크기"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-labelled.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥1개 라벨의 순환 순열은 (n−1)!개다. 비어 있지 않은 순환의 지수생성함수는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-rational-apps.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(√5−1)/2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(√5−1)/2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(1+√5)/2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-rational-apps.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "1/√3"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-rational-apps.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "1/(1−2z)와 1/(1−3z)를 더한 함수의 n번째 계수에서 n→∞에 지배적인 항은?"
+          ],
+          "current": [
+            "1/(1−2z)와 1/(1−3z)를 더한 함수의 n번째 계수에서 n→∞에 지배적인 항은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-transfer.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "전이식에서 α=1/2이고 Γ(1/2)=√π다."
+          ],
+          "current": [
+            "전이식에서 α=1/2이고 Γ(1/2)=√π다."
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "1/√(πn)"
+          ],
+          "current": [
+            "1/√(πn)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/√(πn)"
+          ],
+          "current": [
+            "1/√(πn)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "√(πn)"
+          ],
+          "current": [
+            "√(πn)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-transfer.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "]log(1/(1−z))는 n≥1에서 정확히 얼마인가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-transfer.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유일한 지배적 특이점에서 F(z)=A−B√(1−z/ρ)+…이고 표준 전이 조건과 B>0를 만족한다. 계수의 n에 대한 거듭제곱 인자는?"
+          ],
+          "current": [
+            "유일한 지배적 특이점에서 F(z)=A−B√(1−z/ρ)+…이고 표준 전이 조건과 B>0를 만족한다. 계수의 n에 대한 거듭제곱 인자는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-catalan.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(1−√(1−4z))/(2z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(1−√(1−4z))/(2z)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(1+√(1−4z))/(2z)"
+          ],
+          "current": [
+            "(1+√(1−4z))/(2z)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-catalan.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "/√(πn)을 n+1로 나눈다."
+          ],
+          "current": [
+            "/√(πn)을 n+1로 나눈다."
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "/(√π n^(3/2))"
+          ],
+          "current": [
+            "/(√π n^(3/2))"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "/(√π n^(3/2))"
+          ],
+          "current": [
+            "/(√π n^(3/2))"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "/(√π n^(1/2))"
+          ],
+          "current": [
+            "/(√π n^(1/2))"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-catalan.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "T=(1−√(1−4z))/2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "T=(1−√(1−4z))/2"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-saddle.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "]F(z)≤F(r)/"
+          ],
+          "current": [
+            "]F(z)≤F(r)/"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "]F(z)≤F(r)/"
+          ],
+          "current": [
+            "]F(z)≤F(r)/"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "]F(z)≤"
+          ],
+          "current": [
+            "]F(z)≤"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-saddle.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "√n"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "di-mobius.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f(x)=Σᵧ≤ₓg(y)인 유한 부분순서에서 g(x)는?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "Σᵧ≤ₓ μ(y,x)f(y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "Σᵧ≤ₓ μ(y,x)f(y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "Σᵧ≥ₓ f(y)"
+          ],
+          "current": [
+            "Σᵧ≥ₓ f(y)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-rational-series.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=3aₙ₋₁−2aₙ₋₂의 OGF는?"
+          ],
+          "current": [
+            "=3aₙ₋₁−2aₙ₋₂의 OGF는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "di-rational-series.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유한 유향 그래프의 인접행렬 M에서 길이 n인 i→j 보행 수는?"
+          ],
+          "current": [
+            "유한 유향 그래프의 인접행렬 M에서 길이 n인 i→j 보행 수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-turan.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            ",₄에서 달성된다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "vw-turan.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "완전이분그래프의 부분 크기가 a≥b+2이다. 큰 부분에서 작은 쪽으로 정점 하나를 옮길 때 변 수의 증가는?"
+          ],
+          "current": [
+            "완전이분그래프의 부분 크기가 a≥b+2이다. 큰 부분에서 작은 쪽으로 정점 하나를 옮길 때 변 수의 증가는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-vdw.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "[[t,1−t],[1−t,t]]의 퍼머넌트가 최소인 t는 (0≤t≤1)?"
+          ],
+          "current": [
+            "의 퍼머넌트가 최소인 t는 (0≤t≤1)?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-hadamard.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "인 이진 1차 리드·뮬러 부호 RM(1,m)의 차원은 (m≥1)?"
+          ],
+          "current": [
+            "인 이진 1차 리드·뮬러 부호 RM(1,m)의 차원은 (m≥1)?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-design.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "b≥v"
+          ],
+          "current": [
+            "b≥v"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "b≥v"
+          ],
+          "current": [
+            "b≥v"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-gaussian.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "𝔽₂³의 1차원 부분공간 수는?"
+          ],
+          "current": [
+            "𝔽₂³의 1차원 부분공간 수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-gaussian.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "𝔽₃²의 1차원 부분공간 수는?"
+          ],
+          "current": [
+            "𝔽₃²의 1차원 부분공간 수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-gaussian.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "𝔽₂³의 2차원 부분공간에서 순서 있는 기저를 택하는 방법 수는?"
+          ],
+          "current": [
+            "𝔽₂³의 2차원 부분공간에서 순서 있는 기저를 택하는 방법 수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-mobius.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유한 포셋에서 g(x)=Σ_{y≤x} f(y)이다. 역변환은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "f(x)=Σ_{y≤x} μ(y,x)g(y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "f(x)=Σ_{y≤x} μ(y,x)g(y)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "f(x)=Σ_{y≤x} g(y)"
+          ],
+          "current": [
+            "f(x)=Σ_{y≤x} g(y)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vw-groupring.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유한 아벨군의 비자명한 복소 캐릭터 χ에서 Σ_{g∈G}χ(g)는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "vw-symmetric.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "파노 평면에서 두 직선의 지시벡터의 𝔽₂ 내적은? (두 직선은 다르다)"
+          ],
+          "current": [
+            "파노 평면에서 두 직선의 지시벡터의 𝔽₂ 내적은? (두 직선은 다르다)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-axioms.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "P(A) ≤ P(B)"
+          ],
+          "current": [
+            "P(A) ≤ P(B)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "P(A) ≤ P(B)"
+          ],
+          "current": [
+            "P(A) ≤ P(B)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-variable.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "누적분포함수 F에 대해 P(a < X ≤ b)는? (a < b)"
+          ],
+          "current": [
+            "누적분포함수 F에 대해 P(a < X ≤ b)는? (a < b)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-density.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "0 ≤ x ≤ 1에서 F(x)="
+          ],
+          "current": [
+            "0 ≤ x ≤ 1에서 F(x)="
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-transform.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "에 대해 P(Y ≤ 1/4)는?"
+          ],
+          "current": [
+            "에 대해 P(Y ≤ 1/4)는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "X가 음이 아니므로 사건은 X ≤ 1/2와 같다."
+          ],
+          "current": [
+            "X가 음이 아니므로 사건은 X ≤ 1/2와 같다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-transform.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "두 점 √y와 −√y 모두 기여한다."
+          ],
+          "current": [
+            "두 점 √y와 −√y 모두 기여한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-ineq.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "X ≥ 0이고 E[X]=3이다. 마르코프 부등식으로 P(X ≥ 12)의 상한은?"
+          ],
+          "current": [
+            "X ≥ 0이고 E[X]=3이다. 마르코프 부등식으로 P(X ≥ 12)의 상한은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-ineq.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "] ≥ 4"
+          ],
+          "current": [
+            "] ≥ 4"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "] ≥ 4"
+          ],
+          "current": [
+            "] ≥ 4"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "] ≤ 4"
+          ],
+          "current": [
+            "] ≤ 4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-clt.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "모표준편차를 √100으로 나눈다."
+          ],
+          "current": [
+            "모표준편차를 √100으로 나눈다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-clt.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "이항변수 X에 정규 연속성 보정을 적용한다. P(X ≤ 18)의 경계로 쓸 값은?"
+          ],
+          "current": [
+            "이항변수 X에 정규 연속성 보정을 적용한다. P(X ≤ 18)의 경계로 쓸 값은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-special.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√3"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pr-sampling.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "표준편차 5를 √100으로 나눈다."
+          ],
+          "current": [
+            "표준편차 5를 √100으로 나눈다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-sim.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "거절표집에서 f(x) ≤ M g(x)이고 두 밀도가 정규화되어 있다. 평균 수락확률은?"
+          ],
+          "current": [
+            "거절표집에서 f(x) ≤ M g(x)이고 두 밀도가 정규화되어 있다. 평균 수락확률은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-ecdf.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "평균 함수 T(F)=∫x dF(x)의 플러그인 추정량은?"
+          ],
+          "current": [
+            "평균 함수 T(F)=∫x dF(x)의 플러그인 추정량은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-bootstrap.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(3/4)⁴"
+          ],
+          "current": [
+            "(3/4)⁴"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(3/4)⁴"
+          ],
+          "current": [
+            "(3/4)⁴"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-parametric.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√n I"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pr-dag.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "DAG X→M→Y 외에 다른 경로가 없다. M을 조건으로 하면 X와 Y의 경로는?"
+          ],
+          "current": [
+            "DAG X→M→Y 외에 다른 경로가 없다. M을 조건으로 하면 X와 Y의 경로는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-dag.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "DAG X→C←Y 외에 다른 경로가 없다. C나 그 후손을 조건화하지 않을 때 X와 Y의 경로는?"
+          ],
+          "current": [
+            "DAG X→C←Y 외에 다른 경로가 없다. C나 그 후손을 조건화하지 않을 때 X와 Y의 경로는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-dag.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "DAG X←Z→Y에서 Z에 조건을 걸면 이 경로는?"
+          ],
+          "current": [
+            "DAG X←Z→Y에서 Z에 조건을 걸면 이 경로는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-dag.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "연쇄 A→B→C의 DAG에 따른 결합밀도 분해는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pr-smooth.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "∫K=1인 커널로 f̂(x)=ΣK((x−"
+          ],
+          "current": [
+            "∫K=1인 커널로 f̂(x)=ΣK((x−"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-orthosmooth.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "를 얻었다. 계수 ∫"
+          ],
+          "current": [
+            "를 얻었다. 계수 ∫"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-mixed.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "각 기호의 정보량 −log₂(1/4)=2비트를 평균한다."
+          ],
+          "current": [
+            "각 기호의 정보량 −log₂(1/4)=2비트를 평균한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-interval.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "표준오차가 1/√n에 비례할 때 신뢰수준을 고정하고 반폭을 1/3로 줄이려면 표본수를 몇 배로 하는가?"
+          ],
+          "current": []
+        },
+        {
+          "field": "why",
+          "prior": [
+            "반폭은 √n에 반비례하므로 제곱 배수만큼 표본을 늘려야 한다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pr-renewal.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "을 최초 n개 간격의 합으로 정의한다. N(t) ≥ n과 같은 사건은?"
+          ],
+          "current": [
+            "을 최초 n개 간격의 합으로 정의한다. N(t) ≥ n과 같은 사건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            " ≤ t"
+          ],
+          "current": [
+            " ≤ t"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            " ≤ t"
+          ],
+          "current": [
+            " ≤ t"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            " ≤ 0"
+          ],
+          "current": [
+            " ≤ 0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pr-martingale.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√n"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pr-asymptotic.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "√n(",
+            "−θ)가 평균 0, 분산 v의 정규분포로 분포수렴하고 g′(θ)=3이다. 델타 방법에서 √n(g("
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ode-models.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "아래 방향이 양이고 낙하 속도가 v≥0이다. 선형 저항에서 mv′=mg−kv이면 종단 속도는?"
+          ],
+          "current": [
+            "아래 방향이 양이고 낙하 속도가 v≥0이다. 선형 저항에서 mv′=mg−kv이면 종단 속도는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-second.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "=e^(−t)에 대해 W=y₁"
+          ],
+          "current": [
+            "=e^(−t)에 대해 W=y₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-higher.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "L이 선형일 때 Ly₁=f, Ly₂=f라면 "
+          ],
+          "current": [
+            "L이 선형일 때 Ly₁=f, Ly₂=f라면 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-laplace.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "두 함수의 합성곱은 ∫₀ᵗ f(t−u)g(u)du이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ode-linsys.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "′=3x₂이다."
+          ],
+          "current": [
+            "′=3x₂이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-linsys.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫₀ᵗe^((t−s)A)b(s)ds"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫₀ᵗe^((t−s)A)b(s)ds"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "∫₀ᵗAb(t)ds"
+          ],
+          "current": [
+            "∫₀ᵗAb(t)ds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-pde.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "sin(nπx/L), n≥1"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "sin(nπx/L), n≥1"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "cos(nπx/L), n≥0"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ode-boundary.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            " (n≥1)이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ode-planar-system.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "c₁",
+            "+c₂"
+          ],
+          "current": [
+            "c₁",
+            "+c₂"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "c₁",
+            "+c₂"
+          ],
+          "current": [
+            "c₁",
+            "+c₂"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "c₁X₁"
+          ],
+          "current": [
+            "c₁X₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-global.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "콤팩트한 양의 불변집합에서 V′≤0일 때 라살 원리로 찾는 집합은?"
+          ],
+          "current": [
+            "콤팩트한 양의 불변집합에서 V′≤0일 때 라살 원리로 찾는 집합은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-cycles.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "t→+∞"
+          ],
+          "current": [
+            "t→+∞"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "t→+∞"
+          ],
+          "current": [
+            "t→+∞"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "t→−∞"
+          ],
+          "current": [
+            "t→−∞"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "t→0"
+          ],
+          "current": [
+            "t→0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-circuits.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "1/√(LC)"
+          ],
+          "current": [
+            "1/√(LC)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "1/√(LC)"
+          ],
+          "current": [
+            "1/√(LC)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "√(LC)"
+          ],
+          "current": [
+            "√(LC)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-mechanics.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "각진동수는 √(k/m)이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ode-mechanics.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "2π√(ℓ/g)"
+          ],
+          "current": [
+            "2π√(ℓ/g)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "2π√(ℓ/g)"
+          ],
+          "current": [
+            "2π√(ℓ/g)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "2π√(g/ℓ)"
+          ],
+          "current": [
+            "2π√(g/ℓ)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-mechanics.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "외력 주파수가 고유 각진동수 √4와 일치해야 한다."
+          ],
+          "current": [
+            "외력 주파수가 고유 각진동수 √4와 일치해야 한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-lorenz.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "(x,y,z)→(−x,−y,z)"
+          ],
+          "current": [
+            "(x,y,z)→(−x,−y,z)"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "(x,y,z)→(−x,−y,z)"
+          ],
+          "current": [
+            "(x,y,z)→(−x,−y,z)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "(x,y,z)→(x,−y,−z)"
+          ],
+          "current": [
+            "(x,y,z)→(x,−y,−z)"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "(x,y,z)→(−x,−y,−z)"
+          ],
+          "current": [
+            "(x,y,z)→(−x,−y,−z)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-maps.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "2주기 궤도 p→q→p의 승수는?"
+          ],
+          "current": [
+            "2주기 궤도 p→q→p의 승수는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-maps.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "로지스틱 사상 f(x)=rx(1−x)에서 0≤r≤4일 때 [0,1]이 불변인 이유는?"
+          ],
+          "current": [
+            "로지스틱 사상 f(x)=rx(1−x)에서 0≤r≤4일 때 [0,1]이 불변인 이유는?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "그 구간에서 0≤f(x)≤r/4≤1"
+          ],
+          "current": [
+            "그 구간에서 0≤f(x)≤r/4≤1"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "그 구간에서 0≤f(x)≤r/4≤1"
+          ],
+          "current": [
+            "그 구간에서 0≤f(x)≤r/4≤1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-homoclinic.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "동일한 안장 평형으로 t→±∞에서 접근하는 비상수 궤도를 무엇이라 하는가?"
+          ],
+          "current": [
+            "동일한 안장 평형으로 t→±∞에서 접근하는 비상수 궤도를 무엇이라 하는가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-homoclinic.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "서로 다른 두 안장점 p와 q를 잇는 궤도가 t→−∞에서 p로, t→∞에서 q로 간다. 이 궤도는?"
+          ],
+          "current": [
+            "서로 다른 두 안장점 p와 q를 잇는 궤도가 t→−∞에서 p로, t→∞에서 q로 간다. 이 궤도는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-exist.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "y′=√(max(y,0)), y(0)=0에서 상수해 이외의 해를 만들 수 있는 이유는?"
+          ],
+          "current": [
+            "y′=√(max(y,0)), y(0)=0에서 상수해 이외의 해를 만들 수 있는 이유는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "t≥a에서 포물선이 방정식을 만족하고 0해에 미분 가능하게 이어진다."
+          ],
+          "current": [
+            "t≥a에서 포물선이 방정식을 만족하고 0해에 미분 가능하게 이어진다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-exist.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "y(t)=a+∫₀ᵗf(s,y(s))ds"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "y(t)=a+∫₀ᵗf(s,y(s))ds"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "y(t)=∫₀ᵗy(s)ds"
+          ],
+          "current": [
+            "y(t)=∫₀ᵗy(s)ds"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-exist.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f가 모든 y에서 같은 립시츠 상수 L을 갖는다. 같은 t=0에서 두 해의 초기 차가 d이면 t≥0의 차 상계는?"
+          ],
+          "current": [
+            "f가 모든 y에서 같은 립시츠 상수 L을 갖는다. 같은 t=0에서 두 해의 초기 차가 d이면 t≥0의 차 상계는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-bifurcate.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "μ≥0에서 x=±√μ가 나타나는 안장-마디 분기이다."
+          ],
+          "current": [
+            "μ≥0에서 x=±√μ가 나타나는 안장-마디 분기이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-bifurcate.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice1",
+          "prior": [
+            "x=±√μ"
+          ],
+          "current": [
+            "x=±√μ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-bifurcate.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "±√μ"
+          ],
+          "current": [
+            "±√μ"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "±√μ"
+          ],
+          "current": [
+            "±√μ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-circle.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "∫₀²π 1/f(θ) dθ"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "∫₀²π 1/f(θ) dθ"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "∫₀²π f(θ) dθ"
+          ],
+          "current": [
+            "∫₀²π f(θ) dθ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-circle.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "−K≤Δω≤K"
+          ],
+          "current": [
+            "−K≤Δω≤K"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "−K≤Δω≤K"
+          ],
+          "current": [
+            "−K≤Δω≤K"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-hopf.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√μ"
+          ],
+          "current": [
+            "√μ"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√μ"
+          ],
+          "current": [
+            "√μ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-hopf.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "2π√μ"
+          ],
+          "current": [
+            "2π√μ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ode-proof.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "두 해의 차이 d(t)≥0이 t≥0에서 d(t)≤L∫₀ᵗd(s)ds이면 결론은? (d 연속, L≥0)"
+          ],
+          "current": [
+            "두 해의 차이 d(t)≥0이 t≥0에서 d(t)≤L∫₀ᵗd(s)ds이면 결론은? (d 연속, L≥0)"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "d(t)≥1"
+          ],
+          "current": [
+            "d(t)≥1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-direct.legacy-5",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "≥2xy임을 보이는 항등식은?"
+          ],
+          "current": [
+            "≥2xy임을 보이는 항등식은?"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "+2xy=(x+y)²이므로 xy≥0"
+          ],
+          "current": [
+            "+2xy=(x+y)²이므로 xy≥0"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "=(x−y)(x+y)이므로 x≥y"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-contradiction.legacy-1",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "√2=p/q를 기약분수라고 가정한 증명에서 마지막 모순은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-induction.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥4에서 ",
+            "≥"
+          ],
+          "current": [
+            "n≥4에서 ",
+            "≥"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-induction.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "P(1)과 모든 n≥1에 대해 P(n)⇒P(n+2)를 알면 어떤 항이 보장되는가?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-strong.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 n≥2가 소수들의 곱임을 강한 귀납법으로 보인다. 합성수 n=ab에서 필요한 범위는?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "2≤a,b<n"
+          ],
+          "current": [
+            "2≤a,b<n"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "2≤a,b<n"
+          ],
+          "current": [
+            "2≤a,b<n"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "a,b≥n"
+          ],
+          "current": [
+            "a,b≥n"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-strong.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 충분히 큰 n이 3a+5b (a,b≥0 정수)임을 보인다. n에서 n+3으로만 진행할 때 연속 기초 사례는 최소 몇 개인가?"
+          ],
+          "current": [
+            "모든 충분히 큰 n이 3a+5b (a,b≥0 정수)임을 보인다. n에서 n+3으로만 진행할 때 연속 기초 사례는 최소 몇 개인가?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-functions.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-functions.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f:A→B가 전사라는 말은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 b∈B에 대해 f(a)=b인 a∈A가 있다"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 b∈B에 대해 f(a)=b인 a∈A가 있다"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-functions.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→[0,∞), f(x)="
+          ],
+          "current": [
+            "→[0,∞), f(x)="
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-functions.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "함수 f:A→B에 양쪽 역함수가 존재할 필요충분조건은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-relations.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "실수에서 ≤가 동치관계가 되지 못하는 이유는?"
+          ],
+          "current": [
+            "실수에서 ≤가 동치관계가 되지 못하는 이유는?"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "1≤2이지만 2≤1은 거짓이다."
+          ],
+          "current": [
+            "1≤2이지만 2≤1은 거짓이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-infinite.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{a∈A : a∉f(a)}"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{a∈A : a∉f(a)}"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "{a∈A : a∈A}"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-setproof.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "x∈A∖(B∪C)에서 얻는 사실은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "x∈A이고 x∉B이며 x∉C이다"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x∈A이고 x∉B이며 x∉C이다"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "x∈A이고 x∈B이다"
+          ],
+          "current": [
+            "이고 x∈B이다"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "x∉A이거나 x∈C이다"
+          ],
+          "current": [
+            "x∉A이거나 x∈C이다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-setproof.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "x∈A"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x∈A"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "x∈B"
+          ],
+          "current": [
+            "x∈B"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-setproof.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "f(A∩B)⊆f(A)∩f(B)를 보일 때 y∈f(A∩B)의 증인은?"
+          ],
+          "current": [
+            "f(A∩B)⊆f(A)∩f(B)를 보일 때 y∈f(A∩B)의 증인은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-cases.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "x≥0와 x<0"
+          ],
+          "current": [
+            "x≥0와 x<0"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "x≥0와 x<0"
+          ],
+          "current": [
+            "x≥0와 x<0"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "x≥1과 x<0"
+          ],
+          "current": [
+            "x≥1과 x<0"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-unique.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "a≤b이고 b≤a이다"
+          ],
+          "current": [
+            "a≤b이고 b≤a이다"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "a≤b이고 b≤a이다"
+          ],
+          "current": [
+            "a≤b이고 b≤a이다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-def.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 상계 v에 대해 u≤v"
+          ],
+          "current": [
+            "모든 상계 v에 대해 u≤v"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 상계 v에 대해 u≤v"
+          ],
+          "current": [
+            "모든 상계 v에 대해 u≤v"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-reading.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "본문이 “WLOG a≤b”라고 할 때 확인할 사항은?"
+          ],
+          "current": [
+            "본문이 “WLOG a≤b”라고 할 때 확인할 사항은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-reading.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "어떤 N이 있어 모든 n≥N에 성립"
+          ],
+          "current": [
+            "어떤 N이 있어 모든 n≥N에 성립"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "어떤 N이 있어 모든 n≥N에 성립"
+          ],
+          "current": [
+            "어떤 N이 있어 모든 n≥N에 성립"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 n≥1에 성립"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-pythagoras.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "choice2",
+          "prior": [
+            "√119"
+          ],
+          "current": [
+            "√119"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-analysis.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "1/n→0을 보이기 위해 1/n<ε가 보장되는 조건은?"
+          ],
+          "current": [
+            "1/n→0을 보이기 위해 1/n<ε가 보장되는 조건은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-algebra.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "부분군 H에서 h∈H라면 ",
+            "∈H인 이유는?"
+          ],
+          "current": [
+            "부분군 H에서 h∈H라면 ",
+            "∈H인 이유는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-topology.legacy-3",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "n≥1에 대한 (−1/n,1/n)의 교집합"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "n≥1에 대한 (−1/n,1/n)의 교집합"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-general.legacy-3",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "≥0”에서 정수 k에 대한 결과를 얻는 추론은?"
+          ],
+          "current": [
+            "≥0”에서 정수 k에 대한 결과를 얻는 추론은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-general.legacy-4",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "정사각형의 대각선 길이 √2a를 직사각형으로 일반화하면?"
+          ],
+          "current": [
+            "정사각형의 대각선 길이 √2a를 직사각형으로 일반화하면?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "변 a,b일 때 √("
+          ],
+          "current": [
+            "변 a,b일 때 √("
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "변 a,b일 때 √("
+          ],
+          "current": [
+            "변 a,b일 때 √("
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-extrema.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "비어 있지 않은 유한 실수집합 S에 m∈S가 있다. m이 최댓값이려면?"
+          ],
+          "current": [
+            "비어 있지 않은 유한 실수집합 S에 m∈S가 있다. m이 최댓값이려면?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "모든 x∈S에 대해 x≤m"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 x∈S에 대해 x≤m"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 x∈S에 대해 x<m"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "일부 x∈S에 대해 x≤m"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-extrema.legacy-4",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "x≥y와 x<y 양쪽에서 같은 합을 얻는다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-construction.legacy-2",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "√2와 −√2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "√2와 −√2"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "√2와 0"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-construction.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "a∈A와 b∈B를 골라 만든 (a,b)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "a∈A와 b∈B를 골라 만든 (a,b)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-forward.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "임의의 x∈S에서 x∈T를 보인다"
+          ],
+          "current": [
+            "에서 x∈T를 보인다"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "임의의 x∈S에서 x∈T를 보인다"
+          ],
+          "current": [
+            "에서 x∈T를 보인다"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "임의의 x∈T에서 x∈S를 보인다"
+          ],
+          "current": [
+            "임의의 x∈T에서 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-specialize.legacy-2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "임의의 x∈A에 대한 정리를 특정 t에 적용하기 전에 필요한 것은?"
+          ],
+          "current": []
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "t∈A"
+          ],
+          "current": [
+            "t∈A"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "t∈A"
+          ],
+          "current": [
+            "t∈A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pf-specialize.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "모든 n≥1에 대해 P(n)을 알 때 하나의 사례를 얻는 올바른 특수화는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-choice.legacy-5",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "“모든 a∈A와 모든 b∈B에 대해 R(a,b)”를 직접 증명하려면?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "pf-negate.legacy-1",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ],
+          "current": [
+            "모든 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ],
+          "current": [
+            "모든 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "어떤 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ],
+          "current": [
+            "어떤 실수 x에 대해 n≥x인 자연수 n이 있다"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "모든 x,n에서 n≥x이다"
+          ],
+          "current": [
+            "모든 x,n에서 n≥x이다"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group.normal.definition",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 g ∈ G에 대해 "
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 g ∈ G에 대해 "
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "어떤 g ∈ G에 대해 gN = N"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "모든 g ∈ G에 대해 g ∈ N"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.normal.kernel",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            " (n∈ker f)이다"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            " (n∈ker f)이다"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.normal.image-surj",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "임의의 k∈K를 f(g)로 나타내고 N의 정규성을 적용한다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.homomorphism.kernel",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "{g ∈ G : f(g)=e_H}"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "{g ∈ G : f(g)=e_H}"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "{h ∈ H : h=f(g)인 g가 존재}"
+          ],
+          "current": [
+            "{h ∈ H : h=f(g)인 g가 존재}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group.homomorphism.order",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "에서 x∈G의 위수가 12이면 f(x)의 위수로 불가능한 것은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.homomorphism.composition",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "와 f(x)∈ker g가 동치이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.homomorphism.kernel-cyclic",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.homomorphism.image-cyclic",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.subgroup.test",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 a,b∈H에 대해 ab⁻¹∈H"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 a,b∈H에 대해 ab⁻¹∈H"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "모든 a,b∈H에 대해 ab∈G"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "모든 a∈H에 대해 ",
+            "∈G"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.subgroup.union",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "서로 포함되지 않으면 h∈",
+            ", k∈K∖H를 골라 hk가 어느 쪽에도 속하지 않음을 보인다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.subgroup.infinite",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "nℤ (n≥0인 정수)"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "nℤ (n≥0인 정수)"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.subgroup.product",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "유한 부분군 H,K≤G에 대해 집합 HK의 크기는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "group.subgroup.indexone",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "잉여류가 하나이면 모든 g∈G가 H에 속한다."
+          ],
+          "current": [
+            "잉여류가 하나이면 모든 g∈G가 H에 속한다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "group.action.kernel",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "모든 x∈X의 안정자들의 교집합"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "모든 x∈X의 안정자들의 교집합"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ring.ideal.kernel",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "단위원 보존 환 준동형사상 R→S의 핵은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ring.ideal.prime",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "몫의 영인자가 없다는 조건은 ab∈P이면 a∈P 또는 b∈P라는 조건과 동치이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ring.ideal.unitideal",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "가역원의 역원을 곱하면 1∈I이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ring.ideal.comaximal",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "1=a+b (a∈I,b∈J)로 두고 x∈I∩J에 곱하면 x=xa+xb∈IJ이다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "ring.factor.gauss",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "원시 다항식 f∈"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "field.extension.quadratic",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "√3은 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "field.extension.field-of-fractions",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "분수체는 a/b (a,b∈R,b≠0)의 동치류로 구성된다."
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "top.continuity.quotient",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "몫사상 q:X→Y와 함수 g:Y→Z에 대해 g의 연속성은?"
+          ],
+          "current": [
+            "몫사상 q:X→Y와 함수 g:Y→Z에 대해 g의 연속성은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top.continuity.bijection",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "항등함수 id:ℝ_discrete→ℝ_standard에 대해 옳은 것은?"
+          ],
+          "current": [
+            "항등함수 id:ℝ_discrete→ℝ_standard에 대해 옳은 것은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top.compact.extreme",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "공집합이 아닌 콤팩트 X와 연속함수 f:X→"
+          ],
+          "current": [
+            "공집합이 아닌 콤팩트 X와 연속함수 f:X→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.pi1.circle",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.pi1.rp",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥2일 때 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "at.pi1.sphere",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥2일 때 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "at.pi1.retract",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "부분공간 A⊆X에 retraction r:X→A가 존재하면 포함사상 i가 기본군에 유도하는 사상은?"
+          ],
+          "current": [
+            "부분공간 A⊆X에 retraction r:X→A가 존재하면 포함사상 i가 기본군에 유도하는 사상은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.vankampen.higher",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "경로 연결 CW 복합체에 차원 n≥3인 cell을 붙이면 기본군은?"
+          ],
+          "current": [
+            "경로 연결 CW 복합체에 차원 n≥3인 cell을 붙이면 기본군은?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.covering.lift",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "피복사상 p:E→B, 경로 γ:[0,1]→B의 lift를 유일하게 결정하는 자료는?"
+          ],
+          "current": [
+            ", 경로 γ:[0,1]→B의 lift를 유일하게 결정하는 자료는?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.covering.circle",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "→",
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.covering.deck",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "경로 연결·국소 경로 연결인 기저 B 위 연결 정규 피복 E→B의 deck transformation 군은?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "at.covering.cover-not",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "→"
+          ],
+          "current": []
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "→"
+          ],
+          "current": [
+            "→"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.covering.simply",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "경로 연결인 단일연결 기저 B의 경로 연결 피복 E→B는?"
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "at.covering.looplift",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "피복 p:(E,e)→(B,b)에서 b 기반 루프 γ의 e 시작 lift가 닫힐 필요충분조건은?"
+          ],
+          "current": [
+            "피복 p:(E,e)→(B,b)에서 b 기반 루프 γ의 e 시작 lift가 닫힐 필요충분조건은?"
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "[γ]∈p_*"
+          ],
+          "current": [
+            "[γ]∈p_*"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "[γ]∈p_*"
+          ],
+          "current": [
+            "[γ]∈p_*"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.homology.cycles",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "∂ₙ∂ₙ₊₁=0이므로 경계는 사이클의 부분군이다."
+          ],
+          "current": [
+            "∂ₙ∂ₙ₊₁=0이므로 경계는 사이클의 부분군이다."
+          ]
+        },
+        {
+          "field": "answer",
+          "prior": [
+            "ker ∂ₙ / im ∂ₙ₊₁"
+          ],
+          "current": [
+            "ker ∂ₙ / im ∂ₙ₊₁"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "ker ∂ₙ / im ∂ₙ₊₁"
+          ],
+          "current": [
+            "ker ∂ₙ / im ∂ₙ₊₁"
+          ]
+        },
+        {
+          "field": "choice1",
+          "prior": [
+            "im ∂ₙ / ker ∂ₙ₊₁"
+          ],
+          "current": [
+            "im ∂ₙ / ker ∂ₙ₊₁"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.homology.sphere",
+      "status": "no-residual-matched",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "n≥1인 "
+          ],
+          "current": []
+        }
+      ]
+    },
+    {
+      "id": "at.homology.rp2",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            "cellular boundary ∂₂는 2배, ∂₁은 0이다."
+          ],
+          "current": [
+            "cellular boundary ∂₂는 2배, ∂₁은 0이다."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.homology.chain",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "prompt",
+          "prior": [
+            "사슬복합체 0→",
+            " → ",
+            "→0에서 유일한 비영 미분 ",
+            "→"
+          ],
+          "current": [
+            "사슬복합체 0→",
+            " → ",
+            "→0에서 유일한 비영 미분 ",
+            "→"
+          ]
+        },
+        {
+          "field": "why",
+          "prior": [
+            "∂₁=0, im ∂₂=6ℤ이므로 몫은 "
+          ],
+          "current": [
+            "∂₁=0, im ∂₂=6ℤ이므로 몫은 "
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.homology.boundary",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "answer",
+          "prior": [
+            "≅"
+          ],
+          "current": [
+            "≅"
+          ]
+        },
+        {
+          "field": "choice0",
+          "prior": [
+            "≅"
+          ],
+          "current": [
+            "≅"
+          ]
+        },
+        {
+          "field": "choice2",
+          "prior": [
+            "≅"
+          ],
+          "current": [
+            "≅"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "at.homology.sphere-product",
+      "status": "residual-symbols",
+      "gradeContract": true,
+      "fields": [
+        {
+          "field": "why",
+          "prior": [
+            ")⊗",
+            ")≅"
+          ],
+          "current": [
+            ")⊗",
+            ")≅"
+          ]
+        }
+      ]
+    }
+  ]
+}
