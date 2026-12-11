@@ -34,7 +34,7 @@
       return log;
     }
     function credit(book, ms, t) {
-      if (!(ms > 0)) return;
+      if (!(ms > 0) || typeof book !== 'string' || !BOOK.test(book)) return;
       const log = readLog(), day = dayKey(t);
       log.days[day] = (log.days[day] || 0) + ms;
       log.books[book] = (log.books[book] || 0) + ms;
@@ -63,7 +63,7 @@
     const owner = () => read(SESSION_KEY)?.owner;
     function owns() { if (s && owner() !== page) s = null; return Boolean(s) }
     function valid(raw) {
-      return raw && raw.v === 1 && BOOK.test(raw.book) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
+      return raw && raw.v === 1 && (raw.book === null || (typeof raw.book === 'string' && BOOK.test(raw.book))) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
         ['shared', 'solo'].includes(raw.mode) && Number.isFinite(raw.started) && Number.isFinite(raw.mark) &&
         typeof raw.running === 'boolean' && Number.isInteger(raw.seat) ? raw : null;
     }
@@ -88,7 +88,7 @@
       start(book, chapter, mode, seat) {
         if (s) api.finish();
         const t = now();
-        s = { book, chapter, mode, seat, started: t, acc: 0, pending: 0, mark: t, running: true };
+        s = { book, chapter, mode, seat, started: t, acc: 0, pending: 0, mark: t, running: Boolean(book) };
         save(t, true);
         return s;
       },
@@ -113,11 +113,12 @@
       release() { if (s && owner() === page) { api.flush() } s = null },
       flush() { if (!owns()) return; const t = now(); advance(t); save(t, true) },
       pause() { if (!owns() || !s.running) return; api.flush(); s.running = false; save(now(), true) },
-      resume() { if (!owns() || s.running) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
+      resume() { if (!owns() || s.running || !s.book) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
       setChapter(book, chapter) {
         if (!owns()) return;
         api.flush();
         s.book = book; s.chapter = chapter;
+        if (!book) s.running = false;
         save(now(), true);
       },
       setMode(mode, seat) { if (!owns()) return; s.mode = mode; s.seat = seat; save(now(), true) },
@@ -128,7 +129,7 @@
         advance(t); save(t, true);
         const done = { book: s.book, chapter: s.chapter, start: s.started, ms: s.acc };
         const log = readLog();
-        log.sessions = [...log.sessions, done].slice(-MAX_SESSIONS);
+        if (done.book) log.sessions = [...log.sessions, done].slice(-MAX_SESSIONS);
         write(LOG_KEY, log);
         write(SESSION_KEY, null);
         s = null;

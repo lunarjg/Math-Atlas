@@ -244,6 +244,7 @@ MA.ui = (() => {
       return ts.length ? h('optgroup', { label: tr(...KIND_GROUP[kind]) }, ts.map(t => h('option', { value: t, selected: t === chosen }, g.titleLabel(t)))) : null;
     });
     return h('div', { class: 'row' }, h('label', { for: 'titleSelect' }, tr('칭호', 'Title')),
+      chosen ? h('span', { class: 'atlas-medal', 'data-rarity': g.titleRarity(chosen) }, g.titleLabel(chosen)) : null,
       h('select', { id: 'titleSelect', onchange: e => A.setTitle(e.target.value || null) },
         h('option', { value: '' }, g.titles.length ? tr('칭호 없음', 'No title') : tr('아직 얻은 칭호가 없습니다', 'No titles earned yet')), groups));
   }

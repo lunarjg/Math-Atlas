@@ -18,7 +18,7 @@ const NICK_BAD = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u
 const BOOK = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const CONN = /^[0-9a-f]{32}$/;
 const PID = /^[0-9a-f]{16}$/;
-const PROFILE_KEYS = ['nick', 'avatar', 'level', 'book', 'chapter', 'friendRequests', 'paused'];
+const PROFILE_KEYS = ['nick', 'avatar', 'level', 'book', 'chapter', 'friendRequests', 'paused', 'title'];
 
 function check(ok, message = '도서관 요청 값을 확인하세요.') {
   if (!ok) throw new HttpError(400, message);
@@ -32,6 +32,11 @@ function card(data, partial) {
     check(typeof nick === 'string' && !NICK_BAD.test(nick) && [...nick.trim()].length >= 1 && [...nick].length <= 20,
       '닉네임은 1~20자로 입력하세요.');
     out.nick = nick.trim();
+  }
+  if (!partial || has('title')) {
+    const title = data.title ?? null;
+    check(title === null || (typeof title === 'string' && !NICK_BAD.test(title) && [...title].length <= 80));
+    out.title = title;
   }
   if (!partial || has('avatar')) { check(Number.isInteger(data.avatar) && data.avatar >= 0 && data.avatar < 32); out.avatar = data.avatar; }
   if (!partial || has('level')) {
@@ -73,6 +78,8 @@ export function openLibrary(store, options = {}) {
     ) STRICT;
     CREATE INDEX IF NOT EXISTS library_seats_lease ON library_seats(lease);
   `);
+  if (!stmt('PRAGMA table_info(library_seats)').all().some(c => c.name === 'title'))
+    db.exec('ALTER TABLE library_seats ADD COLUMN title TEXT');
   // Seats left by a previous process get one grace period for their players to reconnect.
   stmt('UPDATE library_seats SET lease=MIN(lease, ?)').run(Date.now() + GRACE);
 
@@ -98,9 +105,9 @@ export function openLibrary(store, options = {}) {
   // Public view of a room: only what each player chose to show, never account names or ids.
   function snapshot(room) {
     const now = Date.now();
-    const seats = stmt(`SELECT seat,pid,nick,avatar,level,book,chapter,friend_requests,studied_ms,active_since
+    const seats = stmt(`SELECT seat,pid,nick,avatar,level,book,chapter,title,friend_requests,studied_ms,active_since
       FROM library_seats WHERE room=? AND lease>? ORDER BY seat`).all(room, now).map(r => ({
-      seat: r.seat, pid: r.pid, nick: r.nick, avatar: r.avatar, level: r.level, book: r.book, chapter: r.chapter,
+      seat: r.seat, pid: r.pid, nick: r.nick, avatar: r.avatar, level: r.level, book: r.book, chapter: r.chapter, title: r.title,
       friendRequests: r.friend_requests === 1, running: r.active_since !== null,
       ms: r.studied_ms + (r.active_since === null ? 0 : Math.max(0, now - r.active_since)),
     }));
@@ -167,9 +174,9 @@ export function openLibrary(store, options = {}) {
       if (old && old.room === room) {
         // Same player again (refresh, reconnect or another tab): keep the seat and its timer.
         const t = timing(old, c.paused, now);
-        stmt(`UPDATE library_seats SET conn=?,nick=?,avatar=?,level=?,book=?,chapter=?,friend_requests=?,
+        stmt(`UPDATE library_seats SET conn=?,nick=?,avatar=?,level=?,book=?,chapter=?,title=?,friend_requests=?,
           studied_ms=studied_ms+?,active_since=?,lease=? WHERE user_id=?`)
-          .run(conn, c.nick, c.avatar, c.level, c.book, c.chapter, c.friendRequests ? 1 : 0, t.studied, t.active, now + LEASE, user.id);
+          .run(conn, c.nick, c.avatar, c.level, c.book, c.chapter, c.title, c.friendRequests ? 1 : 0, t.studied, t.active, now + LEASE, user.id);
         return { seat: old.seat, pid: old.pid, resumed: true,
           ms: old.studied_ms + t.studied + (t.active === null ? 0 : now - t.active) };
       }
@@ -179,9 +186,9 @@ export function openLibrary(store, options = {}) {
       for (let i = 0; i < capacityOf(room); i++) if (!taken.has(i)) free.push(i);
       if (!free.length) throw new HttpError(409, '도서관이 가득 찼어요. 잠시 후 다시 시도하세요.');
       const seat = free[randomInt(free.length)], pid = randomBytes(8).toString('hex');
-      stmt(`INSERT INTO library_seats(room,seat,user_id,pid,conn,nick,avatar,level,book,chapter,friend_requests,joined,studied_ms,active_since,lease)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,0,?,?)`)
-        .run(room, seat, user.id, pid, conn, c.nick, c.avatar, c.level, c.book, c.chapter, c.friendRequests ? 1 : 0, now, c.paused ? null : now, now + LEASE);
+      stmt(`INSERT INTO library_seats(room,seat,user_id,pid,conn,nick,avatar,level,book,chapter,title,friend_requests,joined,studied_ms,active_since,lease)
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,?)`)
+        .run(room, seat, user.id, pid, conn, c.nick, c.avatar, c.level, c.book, c.chapter, c.title, c.friendRequests ? 1 : 0, now, c.paused ? null : now, now + LEASE);
       return { seat, pid, resumed: false, ms: 0 };
     });
     const previous = streams.get(user.id);
@@ -207,7 +214,7 @@ export function openLibrary(store, options = {}) {
     const c = card(data, true);
     const now = Date.now();
     const sets = [], args = [];
-    for (const [key, column] of [['nick', 'nick'], ['avatar', 'avatar'], ['level', 'level'], ['book', 'book'], ['chapter', 'chapter']]) {
+    for (const [key, column] of [['nick', 'nick'], ['avatar', 'avatar'], ['level', 'level'], ['book', 'book'], ['chapter', 'chapter'], ['title', 'title']]) {
       if (key in c) { sets.push(column + '=?'); args.push(c[key]); }
     }
     if ('friendRequests' in c) { sets.push('friend_requests=?'); args.push(c.friendRequests ? 1 : 0); }

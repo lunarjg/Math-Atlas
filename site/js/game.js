@@ -13,6 +13,26 @@ MA.game = (() => {
     rank: ['등급 달성: ', 'Rank earned: '], field: ['칭호 획득: ', 'Title earned: '],
   };
 
+  // Complete-book titles use catalog XP (volume and difficulty), not time spent in the library.
+  const BOOK_TITLES = {
+    df: ['대수 백과사전', 'Algebraic Encyclopedia'],
+    lang: ['대수의 군주', 'Sovereign of Algebra'],
+    pma: ['해석학의 개척자', 'Analysis Pioneer'],
+    rca: ['해석학의 거장', 'Master of Analysis'],
+    munkres: ['위상 공간의 설계자', 'Architect of Topology'],
+    hatcher: ['공간의 해독자', 'Decipherer of Spaces'],
+    'munk-at': ['호몰로지의 수호자', 'Guardian of Homology'],
+    folland: ['측도의 지배자', 'Master of Measure'],
+    'stein-c': ['복소평면의 항해자', 'Navigator of the Complex Plane'],
+    'stein-h': ['조화의 지휘자', 'Conductor of Harmonics'],
+    ms: ['특성류의 수집가', 'Collector of Characteristic Classes'],
+    'milnor-mt': ['임계점의 탐험가', 'Explorer of Critical Points'],
+    'gilbarg-trudinger': ['타원 방정식의 군주', 'Sovereign of Elliptic Equations'],
+    'rudin-fa': ['무한차원의 탐험가', 'Explorer of Infinite Dimensions'],
+    'lang-ant': ['수체의 수호자', 'Guardian of Number Fields'],
+    'spivak-calc': ['미적분의 정복자', 'Conqueror of Calculus'],
+  };
+  function bookRarity(xp) { return xp >= 1000 ? 'legendary' : xp >= 650 ? 'epic' : xp >= 350 ? 'rare' : 'common' }
   // ---- catalog ----
   function prepare(raw) {
     const books = raw.books.map(b => {
@@ -199,16 +219,27 @@ MA.game = (() => {
       quests.push({ id, kind, name: typeof q.name === 'string' ? q.name : id, title: typeof q.title === 'string' ? q.title : '', why: typeof q.why === 'string' ? q.why : '', requirement: r, done: r.met,
         step: Number.isInteger(q.step) ? q.step : null, field: typeof q.field === 'string' ? q.field : null, level: Number.isInteger(q.level) ? q.level : null });
     }
+    for (const [id, labels] of Object.entries(BOOK_TITLES)) {
+      const b = cat.byId.get(id); if (!b?.scored) continue;
+      const r = requirement([[{ book: id }]]);
+      quests.push({ id: 'book-title:' + id, kind: 'quest', name: t('『' + b.title + '』 완주', 'Finish ' + b.title),
+        title: labels[0], enTitle: labels[1], rarity: bookRarity(b.totalXP), why: '', requirement: r, done: r.met, step: null, field: null, level: null });
+    }
     quests.push(...extra);
     const titleLabels = new Map();
     for (const q of quests) {
       const en = MA.questText?.quest(q, cat.catByKey.get(q.field)?.en);
-      q.displayTitle = t(q.title, en?.[1] ?? q.title);
+      q.displayTitle = t(q.title, q.enTitle ?? en?.[1] ?? q.title);
       q.name = t(q.name, en?.[0] ?? q.name);
       q.why = t(q.why, en?.[2] ?? q.why);
       if (q.title) titleLabels.set(q.title, q.displayTitle);
     }
     const titleLabel = value => titleLabels.get(value) ?? value;
+    const titleRarity = value => {
+      const q = quests.find(q => q.title && q.title === value);
+      return q?.rarity || (q?.kind === 'field' ? 'epic' : q?.kind === 'rank' && q.level >= 3 ? 'rare' : 'common');
+    };
+    const knownTitle = value => titleLabels.has(value);
     const state = k => fields.get(k)?.state || 'open';
     const order = map.regions.map(r => r.key), challenges = [];
     const lockedKeys = order.filter(k => state(k) === 'locked');
@@ -229,7 +260,7 @@ MA.game = (() => {
     const tutorial = { steps, active: steps.find(q => !q.done) || null, done: steps.length > 0 && steps.every(q => q.done) };
     const ranks = key => quests.filter(q => q.kind === 'rank' && q.field === key).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
     const special = key => quests.find(q => q.kind === 'field' && q.field === key) || null;
-    return { fields, quests, challenges, state, titles, titleLabel, achieved, tutorial, ranks, special };
+    return { fields, quests, challenges, state, titles, titleLabel, titleRarity, knownTitle, achieved, tutorial, ranks, special };
   }
   function starter(key, map) {
     const r = map.region(key); if (!r) return null;
