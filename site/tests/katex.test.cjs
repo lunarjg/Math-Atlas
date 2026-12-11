@@ -2361,3 +2361,48 @@ for(const [source,raw,expected] of [
  assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);
 }
 for(const source of ['2026-12-11','version 2.1','1/0','5×7cm']) assert.ok(tex.migratedParts(source,true).every(p=>p.kind==='text'),source);
+
+// Preserve complete formulas and verify raw-answer grading independently of typography.
+for(const [raw,expected] of [
+  [
+    "1/(1−x²)",
+    "\\frac1{1-x^2}"
+  ],
+  [
+    "Mₖ₊₁≥Mₖ",
+    "M_{k+1}\\ge M_k"
+  ],
+  [
+    "⟨T',φ⟩=−⟨T,φ'⟩",
+    "\\langle T',\\phi\\rangle=-\\langle T,\\phi'\\rangle"
+  ],
+  [
+    "ξᵀA(x)ξ≥λ|ξ|²",
+    "\\xi^TA(x)\\xi\\ge\\lambda|\\xi|^2"
+  ],
+  [
+    "e^(−πξ²)",
+    "e^{-\\pi\\xi^2}"
+  ],
+  [
+    "(2e^(−t),3e^(2t))",
+    "(2e^{-t},3e^{2t})"
+  ],
+  [
+    "Wᵘ(p)∩Wˢ(q)",
+    "W^u(p)\\cap W^s(q)"
+  ]
+]) {
+ const spans=tex.migratedParts(raw,true);
+ assert.equal(spans.length,1,raw);
+ assert.equal(spans[0].raw,raw);
+ assert.equal(spans[0].tex,expected,raw);
+ assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);
+}
+let gradingChecked=0,wrongChoicesChecked=0;
+for(const q of MA.challenge.allQuestions()){
+ assert.equal(MA.challenge.grade(q,q.answer),true,q.id+' correct answer');
+ gradingChecked++;
+ for(const choice of q.choices)if(choice!==q.answer){assert.equal(MA.challenge.grade(q,choice),false,q.id+' incorrect choice');wrongChoicesChecked++;}
+}
+console.log({gradingChecked,wrongChoicesChecked});
