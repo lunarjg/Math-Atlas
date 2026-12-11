@@ -1,0 +1,110 @@
+// Real-browser check of the shipped question banks in the game: every bank file loads without an
+// error, chapters from several batches can be played through the book panel with the real draw
+// and grader, the review explains every answer, XP is added once, and chapters without a bank
+// offer no challenge. Progress is synthetic (a fresh browser profile).
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const { pathToFileURL } = require('node:url');
+const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+
+const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-banks-'));
+const results = [];
+function check(ok, name, detail = '') {
+  results.push(ok);
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (detail && !ok ? ' — ' + detail : ''));
+  if (!ok) process.exitCode = 1;
+}
+
+// Chapters from different batches: a tutorial book, the core banks, a written answer, the
+// applied batch and the standard-definition batches. Picked by what they contain, not by ID.
+const PICKS = [
+  { kind: 'tutorial', why: 'tutorial calculus' },
+  { kind: 'written', why: 'a chapter with a written answer' },
+  { kind: 'definition', why: 'a standard-definition chapter' },
+  { kind: 'applied', why: 'an applied-mathematics chapter' },
+  { kind: 'depth', why: 'a chapter-depth chapter' },
+];
+
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) });
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+    await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
+    await page.locator('#loading').waitFor({ state: 'hidden' });
+    if (await page.locator('#intro').count()) { await page.getByRole('button', { name: /시작|Start/ }).first().click() }
+
+    const stats = await page.evaluate(() => {
+      const C = MA.challenge, keys = C.assignments(), books = new Set(keys.map(k => k.split('/')[0]));
+      return { chapters: keys.length, books: books.size, questions: C.allQuestions().length, kinds: C.allQuestions().filter(q => C.kindSource(q) === 'authored').length,
+        classified: MA.bossQuestions.classifiedIds().length };
+    });
+    check(stats.chapters >= 2012 && stats.books >= 432, 'every bank file loads in the page', JSON.stringify(stats));
+    check(stats.classified === stats.questions && stats.kinds >= 900, 'every loaded question is classified and authored kinds are loaded', JSON.stringify(stats));
+
+    for (const pick of PICKS) {
+      const target = await page.evaluate(kind => {
+        const A = MA.app, C = MA.challenge, bank = (b, s) => C.bank(b.id, s.n);
+        const ok = {
+          tutorial: b => b.id === 'stewart',
+          written: (b, s) => bank(b, s).some(q => q.written),
+          definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
+          applied: b => (b.categories || []).includes('numerical'),
+          depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
+        }[kind];
+        for (const b of A.cat.books) for (const s of b.stages)
+          if (bank(b, s) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
+        return null;
+      }, pick.kind);
+      if (!target) { check(false, pick.why + ': a playable chapter exists'); continue }
+      const before = await page.evaluate(() => MA.app.map.level.total);
+      await page.evaluate(t => MA.app.openBook(t.book), target);
+      const chip = page.locator(`#panel [data-stage="${target.n}"]`);
+      await chip.waitFor();
+      await chip.click();
+      const dialog = page.getByRole('dialog');
+      const groups = dialog.locator('fieldset.quiz-question');
+      await groups.first().waitFor();
+      const count = await groups.count();
+      const bank = await page.evaluate(t => MA.challenge.bank(t.book, t.n).map(q => ({ prompt: q.prompt, answer: q.answer, written: !!q.written, choices: q.choices })), target);
+      // Choices are shown in a shuffled order; the correct one is found by its text.
+      let shuffledSeen = false;
+      for (const group of await groups.all()) {
+        const prompt = (await group.locator('legend').textContent()).replace(/^\d+\. /, '');
+        const q = bank.find(x => x.prompt === prompt);
+        assert.ok(q, 'drawn prompt is in the chapter bank: ' + prompt);
+        if (q.written) await group.locator('input[type=text]').fill(q.answer);
+        else {
+          const shown = await group.locator('input[type=radio]').evaluateAll(els => els.map(e => e.value));
+          if (shown.join('\n') !== q.choices.join('\n')) shuffledSeen = true;
+          await group.locator(`input[type=radio][value="${q.answer.replace(/["\\]/g, '\\$&')}"]`).check();
+        }
+      }
+      await dialog.locator('[data-dialog=true]').click();
+      await dialog.getByRole('heading', { name: '채점 결과 · 통과' }).waitFor();
+      const why = await dialog.locator('.quiz-why').count();
+      if (pick === PICKS[1]) await page.screenshot({ path: path.join(OUT, 'review-written.png') });
+      await dialog.getByRole('button', { name: '확인' }).click();
+      await page.waitForFunction(b => MA.app.map.level.total > b, before);
+      const after = await page.evaluate(() => MA.app.map.level.total);
+      check([2, 3].includes(count) && why === count && after === before + target.xp,
+        `${pick.why} (${target.book}/${target.n}): ${count} questions, ${why} explanations, +${target.xp} XP`, JSON.stringify({ count, why, before, after }));
+      if (shuffledSeen) results.shuffled = true;
+      await page.keyboard.press('Escape');
+    }
+    check(results.shuffled === true, 'multiple-choice options appear in a shuffled order at least once');
+
+    // A chapter without a bank: no challenge button, no invented questions.
+    const empty = await page.evaluate(() => { for (const b of MA.app.cat.books) for (const s of b.stages) if (!MA.challenge.bank(b.id, s.n)) return { book: b.id, n: s.n }; return null });
+    await page.evaluate(t => MA.app.openBook(t.book), empty);
+    await page.locator('#panel .pending-bank').first().waitFor();
+    check(await page.locator(`#panel [data-stage="${empty.n}"]`).count() === 0 && await page.evaluate(t => MA.challenge.draw(t.book, t.n).length, empty) === 0,
+      `a chapter without a bank (${empty.book}/${empty.n}) says questions are pending and draws nothing`);
+    check(errors.length === 0, 'no page or console errors', errors.join(' | '));
+  } finally { await browser.close() }
+  console.log(process.exitCode ? 'FAILED' : 'ALL PASSED ' + results.length + '/' + results.length, '· screenshots in', OUT);
+})().catch(e => { console.error(e); process.exitCode = 1 });
