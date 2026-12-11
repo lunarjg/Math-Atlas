@@ -1664,5 +1664,1557 @@ MA.quizEnglish.register({
       "\\(\\cos(2x)\\)",
       "\\(2x\\sin(x^2)\\)"
     ]
+  },
+  "ca-power.legacy-1": {
+    "source": [
+      "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?",
+      "공비의 절댓값이 1보다 작은 범위는 −3<x<3이다.",
+      "3",
+      "1/3",
+      "1"
+    ],
+    "en": [
+      "What is the radius of convergence of \\(\\sum_{n=0}^\\infty (x/3)^n\\)?",
+      "The common ratio has absolute value less than \\(1\\) when \\(-3<x<3\\).",
+      "\\(3\\)",
+      "\\(1/3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-series-mixed.legacy-5": {
+    "source": [
+      "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?",
+      "공비의 절댓값이 1보다 작은 범위는 −3<x<3이다.",
+      "3",
+      "1/3",
+      "1"
+    ],
+    "en": [
+      "What is the radius of convergence of \\(\\sum_{n=0}^\\infty (x/3)^n\\)?",
+      "The common ratio has absolute value less than \\(1\\) when \\(-3<x<3\\).",
+      "\\(3\\)",
+      "\\(1/3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-power-taylor.legacy-1": {
+    "source": [
+      "Σₙ₌₀^∞ (x/3)ⁿ의 수렴반경은?",
+      "공비의 절댓값이 1보다 작은 범위는 −3<x<3이다.",
+      "3",
+      "1/3",
+      "1"
+    ],
+    "en": [
+      "What is the radius of convergence of \\(\\sum_{n=0}^\\infty (x/3)^n\\)?",
+      "The common ratio has absolute value less than \\(1\\) when \\(-3<x<3\\).",
+      "\\(3\\)",
+      "\\(1/3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-power.legacy-2": {
+    "source": [
+      "Σₙ₌₁^∞ xⁿ/n이 x=−1과 x=1에서 보이는 거동은?",
+      "왼쪽 끝은 교대조화급수이고 오른쪽 끝은 조화급수다.",
+      "−1에서 수렴, 1에서 발산",
+      "두 점 모두 수렴",
+      "두 점 모두 발산"
+    ],
+    "en": [
+      "How does \\(\\sum_{n=1}^\\infty x^n/n\\) behave at \\(x=-1\\) and \\(x=1\\)?",
+      "The left endpoint gives the alternating harmonic series, and the right endpoint gives the harmonic series.",
+      "It converges at \\(-1\\) and diverges at \\(1\\).",
+      "It converges at both endpoints.",
+      "It diverges at both endpoints."
+    ]
+  },
+  "ca-power-taylor.legacy-2": {
+    "source": [
+      "Σₙ₌₁^∞ xⁿ/n이 x=−1과 x=1에서 보이는 거동은?",
+      "왼쪽 끝은 교대조화급수이고 오른쪽 끝은 조화급수다.",
+      "−1에서 수렴, 1에서 발산",
+      "두 점 모두 수렴",
+      "두 점 모두 발산"
+    ],
+    "en": [
+      "How does \\(\\sum_{n=1}^\\infty x^n/n\\) behave at \\(x=-1\\) and \\(x=1\\)?",
+      "The left endpoint gives the alternating harmonic series, and the right endpoint gives the harmonic series.",
+      "It converges at \\(-1\\) and diverges at \\(1\\).",
+      "It converges at both endpoints.",
+      "It diverges at both endpoints."
+    ]
+  },
+  "ca-power.legacy-3": {
+    "source": [
+      "1/(1−x)=Σₙ₌₀^∞ xⁿ을 항별 미분하면 −1<x<1에서 Σₙ₌₁^∞ nxⁿ⁻¹은?",
+      "수렴반경 안에서 항별 미분이 가능하다.",
+      "1/(1−x)²",
+      "−1/(1−x)²",
+      "1/(1+x)²"
+    ],
+    "en": [
+      "Differentiate \\(1/(1-x)=\\sum_{n=0}^\\infty x^n\\) term by term. What is \\(\\sum_{n=1}^\\infty nx^{n-1}\\) for \\(-1<x<1\\)?",
+      "Termwise differentiation is valid inside the radius of convergence.",
+      "\\(\\frac{1}{(1-x)^2}\\)",
+      "\\(-\\frac{1}{(1-x)^2}\\)",
+      "\\(\\frac{1}{(1+x)^2}\\)"
+    ]
+  },
+  "ca-power.legacy-4": {
+    "source": [
+      "중심 2, 수렴반경 4인 멱급수가 반드시 절대수렴하는 점은?",
+      "중심에서 거리가 4 미만인 점은 내부에 있다. 끝점은 따로 조사한다.",
+      "x=5",
+      "x=6",
+      "x=−2"
+    ],
+    "en": [
+      "At which point must a power series centered at \\(2\\) with radius of convergence \\(4\\) converge absolutely?",
+      "Points less than \\(4\\) units from the center are inside the interval; the endpoints must be checked separately.",
+      "\\(x=5\\)",
+      "\\(x=6\\)",
+      "\\(x=-2\\)"
+    ]
+  },
+  "ca-power-taylor.legacy-3": {
+    "source": [
+      "중심 2, 수렴반경 4인 멱급수가 반드시 절대수렴하는 점은?",
+      "중심에서 거리가 4 미만인 점은 내부에 있다. 끝점은 따로 조사한다.",
+      "x=5",
+      "x=6",
+      "x=−2"
+    ],
+    "en": [
+      "At which point must a power series centered at \\(2\\) with radius of convergence \\(4\\) converge absolutely?",
+      "Points less than \\(4\\) units from the center are inside the interval; the endpoints must be checked separately.",
+      "\\(x=5\\)",
+      "\\(x=6\\)",
+      "\\(x=-2\\)"
+    ]
+  },
+  "ca-power.legacy-5": {
+    "source": [
+      "멱급수 Σₙ₌₀^∞ xⁿ/n!의 수렴반경은?",
+      "인접항 절댓값의 비는 고정된 x에서 ∣x∣/(n+1)→0이다.",
+      "무한대",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the radius of convergence of \\(\\sum_{n=0}^\\infty x^n/n!\\)?",
+      "For each fixed \\(x\\), the ratio of consecutive absolute term magnitudes is \\(\\lvert x\\rvert/(n+1)\\to0\\).",
+      "Infinity",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-taylor.legacy-1": {
+    "source": [
+      "eˣ의 0 중심 2차 테일러 다항식은?",
+      "0에서 함수와 1·2계 도함수 값이 모두 1이다.",
+      "1+x+x²/2",
+      "1+x+x²",
+      "x+x²/2"
+    ],
+    "en": [
+      "What is the degree-two Taylor polynomial of \\(e^x\\) centered at \\(0\\)?",
+      "At \\(0\\), the function and its first two derivatives all equal \\(1\\).",
+      "\\(1+x+x^2/2\\)",
+      "\\(1+x+x^2\\)",
+      "\\(x+x^2/2\\)"
+    ]
+  },
+  "ca-power-taylor.legacy-4": {
+    "source": [
+      "eˣ의 0 중심 2차 테일러 다항식은?",
+      "0에서 함수와 1·2계 도함수 값이 모두 1이다.",
+      "1+x+x²/2",
+      "1+x+x²",
+      "x+x²/2"
+    ],
+    "en": [
+      "What is the degree-two Taylor polynomial of \\(e^x\\) centered at \\(0\\)?",
+      "At \\(0\\), the function and its first two derivatives all equal \\(1\\).",
+      "\\(1+x+x^2/2\\)",
+      "\\(1+x+x^2\\)",
+      "\\(x+x^2/2\\)"
+    ]
+  },
+  "ca-taylor.legacy-2": {
+    "source": [
+      "sin x의 0 중심 테일러 전개에서 x³의 계수는?",
+      "3계 도함수 −cos x의 0에서의 값을 3!로 나눈다.",
+      "−1/6",
+      "1/6",
+      "−1/3"
+    ],
+    "en": [
+      "What is the coefficient of \\(x^3\\) in the Taylor expansion of \\(\\sin x\\) about \\(0\\)?",
+      "Evaluate the third derivative \\(-\\cos x\\) at \\(0\\) and divide by \\(3!\\).",
+      "\\(-1/6\\)",
+      "\\(1/6\\)",
+      "\\(-1/3\\)"
+    ]
+  },
+  "ca-power-taylor.legacy-5": {
+    "source": [
+      "sin x의 0 중심 테일러 전개에서 x³의 계수는?",
+      "3계 도함수 −cos x의 0에서의 값을 3!로 나눈다.",
+      "−1/6",
+      "1/6",
+      "−1/3"
+    ],
+    "en": [
+      "What is the coefficient of \\(x^3\\) in the Taylor expansion of \\(\\sin x\\) about \\(0\\)?",
+      "Evaluate the third derivative \\(-\\cos x\\) at \\(0\\) and divide by \\(3!\\).",
+      "\\(-1/6\\)",
+      "\\(1/6\\)",
+      "\\(-1/3\\)"
+    ]
+  },
+  "ca-taylor.legacy-3": {
+    "source": [
+      "f의 a 중심 1차 테일러 다항식은?",
+      "a에서 함수값과 기울기가 원함수와 일치해야 한다.",
+      "f(a)+f′(a)(x−a)",
+      "f(a)+f′(a)x",
+      "f′(a)+f(a)(x−a)"
+    ],
+    "en": [
+      "What is the first-order Taylor polynomial of \\(f\\) centered at \\(a\\)?",
+      "Its value and slope at \\(a\\) must agree with those of \\(f\\).",
+      "\\(f(a)+f'(a)(x-a)\\)",
+      "\\(f(a)+f'(a)x\\)",
+      "\\(f'(a)+f(a)(x-a)\\)"
+    ]
+  },
+  "ca-taylor.legacy-4": {
+    "source": [
+      "0≤x≤1에서 f의 3계 도함수 절댓값이 6 이하이다. 0 중심 2차 근사로 f(1)을 구할 때 보장되는 오차 상한은?",
+      "라그랑주 나머지 상한은 6·1³/3!=1이다.",
+      "1",
+      "1/6",
+      "0"
+    ],
+    "en": [
+      "Suppose \\(\\lvert f'''(x)\\rvert\\le6\\) for \\(0\\le x\\le1\\). What error bound is guaranteed when approximating \\(f(1)\\) by the degree-two Taylor polynomial centered at \\(0\\)?",
+      "The Lagrange remainder bound is \\(6\\cdot1^3/3!=1\\).",
+      "\\(1\\)",
+      "\\(1/6\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-taylor.legacy-5": {
+    "source": [
+      "ln(1+x)의 0 중심 전개에서 x²의 계수는?",
+      "두 번째 도함수는 −1/(1+x)²이고 계수는 f″(0)/2!이다.",
+      "−1/2",
+      "1/2",
+      "−1"
+    ],
+    "en": [
+      "What is the coefficient of \\(x^2\\) in the Taylor expansion of \\(\\ln(1+x)\\) about \\(0\\)?",
+      "The second derivative is \\(-1/(1+x)^2\\), and the coefficient is \\(f''(0)/2!\\).",
+      "\\(-1/2\\)",
+      "\\(1/2\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-vectors.legacy-1": {
+    "source": [
+      "u=(1,2,−1), v=(2,0,2)의 내적은?",
+      "성분별 곱을 더하면 2+0−2=0이다.",
+      "0",
+      "4",
+      "−2"
+    ],
+    "en": [
+      "What is the dot product of \\(u=(1,2,-1)\\) and \\(v=(2,0,2)\\)?",
+      "The sum of the componentwise products is \\(2+0-2=0\\).",
+      "\\(0\\)",
+      "\\(4\\)",
+      "\\(-2\\)"
+    ]
+  },
+  "ca-euclidean.legacy-1": {
+    "source": [
+      "u=(1,2,−1), v=(2,0,2)의 내적은?",
+      "성분별 곱을 더하면 2+0−2=0이다.",
+      "0",
+      "4",
+      "−2"
+    ],
+    "en": [
+      "What is the dot product of \\(u=(1,2,-1)\\) and \\(v=(2,0,2)\\)?",
+      "The sum of the componentwise products is \\(2+0-2=0\\).",
+      "\\(0\\)",
+      "\\(4\\)",
+      "\\(-2\\)"
+    ]
+  },
+  "ca-vectors-matrices.legacy-1": {
+    "source": [
+      "u=(1,2,−1), v=(2,0,2)의 내적은?",
+      "성분별 곱을 더하면 2+0−2=0이다.",
+      "0",
+      "4",
+      "−2"
+    ],
+    "en": [
+      "What is the dot product of \\(u=(1,2,-1)\\) and \\(v=(2,0,2)\\)?",
+      "The sum of the componentwise products is \\(2+0-2=0\\).",
+      "\\(0\\)",
+      "\\(4\\)",
+      "\\(-2\\)"
+    ]
+  },
+  "ca-vectors.legacy-2": {
+    "source": [
+      "점 (1,2,3)에서 (4,2,7)까지의 거리는?",
+      "차벡터 (3,0,4)의 길이는 √(9+16)이다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the distance from \\((1,2,3)\\) to \\((4,2,7)\\)?",
+      "The displacement vector \\((3,0,4)\\) has length \\(\\sqrt{9+16}\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(25\\)"
+    ]
+  },
+  "ca-euclidean.legacy-2": {
+    "source": [
+      "점 (1,2,3)에서 (4,2,7)까지의 거리는?",
+      "차벡터 (3,0,4)의 길이는 √(9+16)이다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the distance from \\((1,2,3)\\) to \\((4,2,7)\\)?",
+      "The displacement vector \\((3,0,4)\\) has length \\(\\sqrt{9+16}\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(25\\)"
+    ]
+  },
+  "ca-vectors.legacy-3": {
+    "source": [
+      "벡터 (3,0,4)와 같은 방향의 단위벡터는?",
+      "원래 벡터를 그 길이 5로 나눈다.",
+      "(3/5,0,4/5)",
+      "(3/25,0,4/25)",
+      "(1,0,1)"
+    ],
+    "en": [
+      "Which unit vector points in the same direction as \\((3,0,4)\\)?",
+      "Divide the original vector by its length, \\(5\\).",
+      "\\((3/5,0,4/5)\\)",
+      "\\((3/25,0,4/25)\\)",
+      "\\((1,0,1)\\)"
+    ]
+  },
+  "ca-vectors.legacy-4": {
+    "source": [
+      "u=(2,3)을 x축에 직교사영한 벡터는?",
+      "x축 방향 성분만 남긴다.",
+      "(2,0)",
+      "(0,3)",
+      "(2,3)"
+    ],
+    "en": [
+      "What is the orthogonal projection of \\(u=(2,3)\\) onto the \\(x\\)-axis?",
+      "Keep only its component along the \\(x\\)-axis.",
+      "\\((2,0)\\)",
+      "\\((0,3)\\)",
+      "\\((2,3)\\)"
+    ]
+  },
+  "ca-vectors-matrices.legacy-2": {
+    "source": [
+      "u=(2,3)을 x축에 직교사영한 벡터는?",
+      "x축 방향 성분만 남긴다.",
+      "(2,0)",
+      "(0,3)",
+      "(2,3)"
+    ],
+    "en": [
+      "What is the orthogonal projection of \\(u=(2,3)\\) onto the \\(x\\)-axis?",
+      "Keep only its component along the \\(x\\)-axis.",
+      "\\((2,0)\\)",
+      "\\((0,3)\\)",
+      "\\((2,3)\\)"
+    ]
+  },
+  "ca-vectors.legacy-5": {
+    "source": [
+      "단위벡터 u,v의 끼인각이 60°일 때 내적 u·v는?",
+      "내적은 두 길이의 곱에 끼인각의 코사인을 곱한 값이다.",
+      "1/2",
+      "√3/2",
+      "1"
+    ],
+    "en": [
+      "If the angle between the unit vectors \\(u\\) and \\(v\\) is \\(60^\\circ\\), what is \\(u\\cdot v\\)?",
+      "The dot product is the product of their lengths times the cosine of the angle between them.",
+      "\\(1/2\\)",
+      "\\(\\sqrt{3}/2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-spatial.legacy-1": {
+    "source": [
+      "평면 x+2y−z=3의 법선벡터 하나는?",
+      "좌변의 기울기 벡터가 평면에 수직이다.",
+      "(1,2,−1)",
+      "(1,−2,1)",
+      "(3,0,0)"
+    ],
+    "en": [
+      "Which vector is normal to the plane \\(x+2y-z=3\\)?",
+      "The gradient of the left-hand side is perpendicular to the plane.",
+      "\\((1,2,-1)\\)",
+      "\\((1,-2,1)\\)",
+      "\\((3,0,0)\\)"
+    ]
+  },
+  "ca-euclidean.legacy-3": {
+    "source": [
+      "평면 x+2y−z=3의 법선벡터 하나는?",
+      "좌변의 기울기 벡터가 평면에 수직이다.",
+      "(1,2,−1)",
+      "(1,−2,1)",
+      "(3,0,0)"
+    ],
+    "en": [
+      "Which vector is normal to the plane \\(x+2y-z=3\\)?",
+      "The gradient of the left-hand side is perpendicular to the plane.",
+      "\\((1,2,-1)\\)",
+      "\\((1,-2,1)\\)",
+      "\\((3,0,0)\\)"
+    ]
+  },
+  "ca-spatial.legacy-2": {
+    "source": [
+      "점 (1,0,2)를 지나고 방향벡터가 (2,1,−1)인 직선 위의 점은?",
+      "시점에 방향벡터의 한 배를 더한다.",
+      "(3,1,1)",
+      "(2,1,1)",
+      "(1,1,1)"
+    ],
+    "en": [
+      "Which point lies on the line through \\((1,0,2)\\) with direction vector \\((2,1,-1)\\)?",
+      "Add one copy of the direction vector to the given point.",
+      "\\((3,1,1)\\)",
+      "\\((2,1,1)\\)",
+      "\\((1,1,1)\\)"
+    ]
+  },
+  "ca-euclidean.legacy-4": {
+    "source": [
+      "점 (1,0,2)를 지나고 방향벡터가 (2,1,−1)인 직선 위의 점은?",
+      "시점에 방향벡터의 한 배를 더한다.",
+      "(3,1,1)",
+      "(2,1,1)",
+      "(1,1,1)"
+    ],
+    "en": [
+      "Which point lies on the line through \\((1,0,2)\\) with direction vector \\((2,1,-1)\\)?",
+      "Add one copy of the direction vector to the given point.",
+      "\\((3,1,1)\\)",
+      "\\((2,1,1)\\)",
+      "\\((1,1,1)\\)"
+    ]
+  },
+  "ca-spatial.legacy-3": {
+    "source": [
+      "반지름 2, 중심 (1,0,−1)인 구의 방정식은?",
+      "중심까지의 거리의 제곱이 4여야 한다.",
+      "(x−1)²+y²+(z+1)²=4",
+      "(x+1)²+y²+(z−1)²=4",
+      "(x−1)²+y²+(z+1)²=2"
+    ],
+    "en": [
+      "What is the equation of the sphere with radius \\(2\\) and center \\((1,0,-1)\\)?",
+      "The squared distance from the center must equal \\(4\\).",
+      "\\((x-1)^2+y^2+(z+1)^2=4\\)",
+      "\\((x+1)^2+y^2+(z-1)^2=4\\)",
+      "\\((x-1)^2+y^2+(z+1)^2=2\\)"
+    ]
+  },
+  "ca-spatial.legacy-4": {
+    "source": [
+      "점 (1,2,3)에서 평면 z=1까지의 거리는?",
+      "가장 가까운 점 (1,2,1)과 z 성분만 2만큼 다르다.",
+      "2",
+      "3",
+      "√5"
+    ],
+    "en": [
+      "What is the distance from \\((1,2,3)\\) to the plane \\(z=1\\)?",
+      "The nearest point is \\((1,2,1)\\), which differs only by \\(2\\) in its \\(z\\)-coordinate.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(\\sqrt5\\)"
+    ]
+  },
+  "ca-spatial.legacy-5": {
+    "source": [
+      "원통좌표 (r,θ,z)=(2,π/2,3)의 직교좌표는?",
+      "x=r cosθ, y=r sinθ이고 z는 같다.",
+      "(0,2,3)",
+      "(2,0,3)",
+      "(0,3,2)"
+    ],
+    "en": [
+      "What are the Cartesian coordinates of the point with cylindrical coordinates \\((r,\\theta,z)=(2,\\pi/2,3)\\)?",
+      "Use \\(x=r\\cos\\theta\\) and \\(y=r\\sin\\theta\\), leaving \\(z\\) unchanged.",
+      "\\((0,2,3)\\)",
+      "\\((2,0,3)\\)",
+      "\\((0,3,2)\\)"
+    ]
+  },
+  "ca-cross.legacy-1": {
+    "source": [
+      "표준기저 e₁,e₂,e₃에서 e₂×e₁은?",
+      "벡터곱은 순서를 바꾸면 부호가 바뀐다.",
+      "−e₃",
+      "e₃",
+      "0"
+    ],
+    "en": [
+      "For the standard basis \\(e_1,e_2,e_3\\), what is \\(e_2\\times e_1\\)?",
+      "Reversing the order in a cross product reverses its sign.",
+      "\\(-e_3\\)",
+      "\\(e_3\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-cross.legacy-2": {
+    "source": [
+      "u=(2,0,0), v=(0,3,0)가 만드는 평행사변형의 넓이는?",
+      "넓이는 벡터곱 (0,0,6)의 길이다.",
+      "6",
+      "3",
+      "5"
+    ],
+    "en": [
+      "What is the area of the parallelogram spanned by \\(u=(2,0,0)\\) and \\(v=(0,3,0)\\)?",
+      "The area is the length of their cross product \\((0,0,6)\\).",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(5\\)"
+    ]
+  },
+  "ca-cross.legacy-3": {
+    "source": [
+      "0이 아닌 두 벡터의 벡터곱이 0일 필요충분조건은?",
+      "벡터곱의 크기에 끼인각의 사인이 곱해진다.",
+      "두 벡터가 평행하다",
+      "두 벡터가 수직이다",
+      "두 벡터의 길이가 같다"
+    ],
+    "en": [
+      "When is the cross product of two nonzero vectors zero?",
+      "Its magnitude is the product of the vector lengths times the sine of the angle between them.",
+      "Exactly when the vectors are parallel.",
+      "Exactly when the vectors are perpendicular.",
+      "Exactly when the vectors have equal lengths."
+    ]
+  },
+  "ca-euclidean.legacy-5": {
+    "source": [
+      "0이 아닌 두 벡터의 벡터곱이 0일 필요충분조건은?",
+      "벡터곱의 크기에 끼인각의 사인이 곱해진다.",
+      "두 벡터가 평행하다",
+      "두 벡터가 수직이다",
+      "두 벡터의 길이가 같다"
+    ],
+    "en": [
+      "When is the cross product of two nonzero vectors zero?",
+      "Its magnitude is the product of the vector lengths times the sine of the angle between them.",
+      "Exactly when the vectors are parallel.",
+      "Exactly when the vectors are perpendicular.",
+      "Exactly when the vectors have equal lengths."
+    ]
+  },
+  "ca-cross.legacy-4": {
+    "source": [
+      "변 벡터 (1,0,0),(0,2,0),(0,0,4)인 평행육면체의 부피는?",
+      "스칼라 삼중곱의 절댓값은 1·2·4이다.",
+      "8",
+      "7",
+      "4"
+    ],
+    "en": [
+      "What is the volume of the parallelepiped with edge vectors \\((1,0,0),(0,2,0),(0,0,4)\\)?",
+      "The absolute value of the scalar triple product is \\(1\\cdot2\\cdot4\\).",
+      "\\(8\\)",
+      "\\(7\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ca-cross.legacy-5": {
+    "source": [
+      "점 (0,0,0),(1,0,0),(0,2,0)이 만드는 삼각형의 넓이는?",
+      "두 변의 벡터곱 크기 2의 절반이다.",
+      "1",
+      "2",
+      "√5"
+    ],
+    "en": [
+      "What is the area of the triangle with vertices \\((0,0,0),(1,0,0),(0,2,0)\\)?",
+      "It is half the magnitude of the cross product of the two edge vectors from the origin; that magnitude is \\(2\\).",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(\\sqrt5\\)"
+    ]
+  },
+  "ca-polar.legacy-1": {
+    "source": [
+      "극좌표 (r,θ)=(2,π/3)의 직교좌표는?",
+      "x=r cosθ, y=r sinθ이다.",
+      "(1,√3)",
+      "(√3,1)",
+      "(2,√3)"
+    ],
+    "en": [
+      "What are the Cartesian coordinates of the point with polar coordinates \\((r,\\theta)=(2,\\pi/3)\\)?",
+      "Use \\(x=r\\cos\\theta\\) and \\(y=r\\sin\\theta\\).",
+      "\\((1,\\sqrt3)\\)",
+      "\\((\\sqrt3,1)\\)",
+      "\\((2,\\sqrt3)\\)"
+    ]
+  },
+  "ca-polar-complex.legacy-1": {
+    "source": [
+      "극좌표 (r,θ)=(2,π/3)의 직교좌표는?",
+      "x=r cosθ, y=r sinθ이다.",
+      "(1,√3)",
+      "(√3,1)",
+      "(2,√3)"
+    ],
+    "en": [
+      "What are the Cartesian coordinates of the point with polar coordinates \\((r,\\theta)=(2,\\pi/3)\\)?",
+      "Use \\(x=r\\cos\\theta\\) and \\(y=r\\sin\\theta\\).",
+      "\\((1,\\sqrt3)\\)",
+      "\\((\\sqrt3,1)\\)",
+      "\\((2,\\sqrt3)\\)"
+    ]
+  },
+  "ca-polar.legacy-2": {
+    "source": [
+      "극방정식 r=2cosθ는 어떤 곡선인가?",
+      "r²=2r cosθ이므로 (x−1)²+y²=1이다.",
+      "중심 (1,0), 반지름 1인 원",
+      "중심 (0,0), 반지름 2인 원",
+      "직선 x=2"
+    ],
+    "en": [
+      "What curve is described by \\(r=2\\cos\\theta\\)?",
+      "Since \\(r^2=2r\\cos\\theta\\), the Cartesian equation is \\((x-1)^2+y^2=1\\).",
+      "A circle with center \\((1,0)\\) and radius \\(1\\)",
+      "A circle with center \\((0,0)\\) and radius \\(2\\)",
+      "The line \\(x=2\\)"
+    ]
+  },
+  "ca-polar-complex.legacy-2": {
+    "source": [
+      "극방정식 r=2cosθ는 어떤 곡선인가?",
+      "r²=2r cosθ이므로 (x−1)²+y²=1이다.",
+      "중심 (1,0), 반지름 1인 원",
+      "중심 (0,0), 반지름 2인 원",
+      "직선 x=2"
+    ],
+    "en": [
+      "What curve is described by \\(r=2\\cos\\theta\\)?",
+      "Since \\(r^2=2r\\cos\\theta\\), the Cartesian equation is \\((x-1)^2+y^2=1\\).",
+      "A circle with center \\((1,0)\\) and radius \\(1\\)",
+      "A circle with center \\((0,0)\\) and radius \\(2\\)",
+      "The line \\(x=2\\)"
+    ]
+  },
+  "ca-polar.legacy-3": {
+    "source": [
+      "r=2, 0≤θ≤π/2로 쓸어 가는 부채꼴 넓이는?",
+      "(1/2)∫ r²dθ를 계산한다.",
+      "π",
+      "2π",
+      "π/2"
+    ],
+    "en": [
+      "What is the area of the sector swept out by \\(r=2\\) over \\(0\\le\\theta\\le\\pi/2\\)?",
+      "Evaluate \\(\\frac12\\int_0^{\\pi/2}r^2\\,d\\theta\\).",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)",
+      "\\(\\pi/2\\)"
+    ]
+  },
+  "ca-polar.legacy-4": {
+    "source": [
+      "매개곡선 x=t², y=t³에서 t=2일 때 dy/dx는?",
+      "(dy/dt)/(dx/dt)=3t²/(2t)이다.",
+      "3",
+      "6",
+      "2"
+    ],
+    "en": [
+      "For the parametric curve \\(x=t^2,\\ y=t^3\\), what is \\(dy/dx\\) at \\(t=2\\)?",
+      "The slope is \\((dy/dt)/(dx/dt)=3t^2/(2t)\\).",
+      "\\(3\\)",
+      "\\(6\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-polar.legacy-5": {
+    "source": [
+      "x=cos t, y=sin t에서 t=0을 지나며 t가 증가할 때 진행 방향은?",
+      "속도벡터 (−sin t,cos t)의 초기값은 (0,1)이다.",
+      "위쪽",
+      "아래쪽",
+      "오른쪽"
+    ],
+    "en": [
+      "On the curve \\(x=\\cos t,\\ y=\\sin t\\), in which direction does the point move as \\(t\\) increases through \\(0\\)?",
+      "The velocity \\((-\\sin t,\\cos t)\\) is \\((0,1)\\) at \\(t=0\\).",
+      "Upward",
+      "Downward",
+      "To the right"
+    ]
+  },
+  "ca-curves.legacy-1": {
+    "source": [
+      "r(t)=(t,t²,0)에서 t=1인 순간의 속도벡터는?",
+      "각 성분을 미분한 r′(t)=(1,2t,0)이다.",
+      "(1,2,0)",
+      "(0,2,0)",
+      "(1,1,0)"
+    ],
+    "en": [
+      "What is the velocity of \\(r(t)=(t,t^2,0)\\) at \\(t=1\\)?",
+      "Differentiate componentwise to obtain \\(r'(t)=(1,2t,0)\\).",
+      "\\((1,2,0)\\)",
+      "\\((0,2,0)\\)",
+      "\\((1,1,0)\\)"
+    ]
+  },
+  "ca-curves.legacy-2": {
+    "source": [
+      "r(t)=(3cos t,3sin t,4t)의 속력은?",
+      "속도 성분 제곱합은 9sin²t+9cos²t+16=25이다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the speed of \\(r(t)=(3\\cos t,3\\sin t,4t)\\)?",
+      "The sum of the squared velocity components is \\(9\\sin^2t+9\\cos^2t+16=25\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(25\\)"
+    ]
+  },
+  "ca-physics-geometry.legacy-1": {
+    "source": [
+      "r(t)=(3cos t,3sin t,4t)의 속력은?",
+      "속도 성분 제곱합은 9sin²t+9cos²t+16=25이다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the speed of \\(r(t)=(3\\cos t,3\\sin t,4t)\\)?",
+      "The sum of the squared velocity components is \\(9\\sin^2t+9\\cos^2t+16=25\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(25\\)"
+    ]
+  },
+  "ca-extended-apps.legacy-4": {
+    "source": [
+      "r(t)=(3cos t,3sin t,4t)의 속력은?",
+      "속도 성분 제곱합은 9sin²t+9cos²t+16=25이다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the speed of \\(r(t)=(3\\cos t,3\\sin t,4t)\\)?",
+      "The sum of the squared velocity components is \\(9\\sin^2t+9\\cos^2t+16=25\\).",
+      "\\(5\\)",
+      "\\(7\\)",
+      "\\(25\\)"
+    ]
+  },
+  "ca-curves.legacy-3": {
+    "source": [
+      "반지름 R>0인 원의 곡률은?",
+      "호 길이 s에 따른 단위접선의 회전율은 1/R이다.",
+      "1/R",
+      "R",
+      "1/R²"
+    ],
+    "en": [
+      "What is the curvature of a circle with radius \\(R>0\\)?",
+      "The unit tangent turns at a rate of \\(1/R\\) per unit of arc length.",
+      "\\(1/R\\)",
+      "\\(R\\)",
+      "\\(1/R^2\\)"
+    ]
+  },
+  "ca-physics-geometry.legacy-2": {
+    "source": [
+      "반지름 R>0인 원의 곡률은?",
+      "호 길이 s에 따른 단위접선의 회전율은 1/R이다.",
+      "1/R",
+      "R",
+      "1/R²"
+    ],
+    "en": [
+      "What is the curvature of a circle with radius \\(R>0\\)?",
+      "The unit tangent turns at a rate of \\(1/R\\) per unit of arc length.",
+      "\\(1/R\\)",
+      "\\(R\\)",
+      "\\(1/R^2\\)"
+    ]
+  },
+  "ca-curves.legacy-4": {
+    "source": [
+      "r(t)=(cos t,sin t)의 가속도는?",
+      "두 번 미분하면 각 성분의 부호가 바뀐다.",
+      "−r(t)",
+      "r(t)",
+      "r′(t)"
+    ],
+    "en": [
+      "What is the acceleration of \\(r(t)=(\\cos t,\\sin t)\\)?",
+      "Differentiating twice reverses the sign of each component.",
+      "\\(-r(t)\\)",
+      "\\(r(t)\\)",
+      "\\(r'(t)\\)"
+    ]
+  },
+  "ca-curves.legacy-5": {
+    "source": [
+      "정칙곡선의 단위접선 T는 어떻게 구하는가?",
+      "T는 진행 방향과 같고 길이가 1인 벡터다.",
+      "속도벡터를 속력으로 나눈다",
+      "위치벡터를 속력으로 나눈다",
+      "가속도벡터를 속력으로 나눈다"
+    ],
+    "en": [
+      "How do you compute the unit tangent \\(T\\) of a regular parametrized curve?",
+      "The vector \\(T\\) points in the direction of motion and has length \\(1\\).",
+      "Divide the velocity vector by the speed.",
+      "Divide the position vector by the speed.",
+      "Divide the acceleration vector by the speed."
+    ]
+  },
+  "ca-partial.legacy-1": {
+    "source": [
+      "f(x,y)=x²y+sin y의 x에 대한 편도함수는?",
+      "y를 고정하고 x만 미분한다.",
+      "2xy",
+      "x²+cos y",
+      "2x+cos y"
+    ],
+    "en": [
+      "What is the partial derivative of \\(f(x,y)=x^2y+\\sin y\\) with respect to \\(x\\)?",
+      "Hold \\(y\\) fixed and differentiate with respect to \\(x\\).",
+      "\\(2xy\\)",
+      "\\(x^2+\\cos y\\)",
+      "\\(2x+\\cos y\\)"
+    ]
+  },
+  "ca-several-vars.legacy-3": {
+    "source": [
+      "f(x,y)=x²y+sin y의 x에 대한 편도함수는?",
+      "y를 고정하고 x만 미분한다.",
+      "2xy",
+      "x²+cos y",
+      "2x+cos y"
+    ],
+    "en": [
+      "What is the partial derivative of \\(f(x,y)=x^2y+\\sin y\\) with respect to \\(x\\)?",
+      "Hold \\(y\\) fixed and differentiate with respect to \\(x\\).",
+      "\\(2xy\\)",
+      "\\(x^2+\\cos y\\)",
+      "\\(2x+\\cos y\\)"
+    ]
+  },
+  "ca-openstax-partial.legacy-1": {
+    "source": [
+      "f(x,y)=x²y+sin y의 x에 대한 편도함수는?",
+      "y를 고정하고 x만 미분한다.",
+      "2xy",
+      "x²+cos y",
+      "2x+cos y"
+    ],
+    "en": [
+      "What is the partial derivative of \\(f(x,y)=x^2y+\\sin y\\) with respect to \\(x\\)?",
+      "Hold \\(y\\) fixed and differentiate with respect to \\(x\\).",
+      "\\(2xy\\)",
+      "\\(x^2+\\cos y\\)",
+      "\\(2x+\\cos y\\)"
+    ]
+  },
+  "ca-partial.legacy-2": {
+    "source": [
+      "f=x²+y²의 점 (1,2)에서 기울기 벡터는?",
+      "두 편도함수 2x, 2y를 해당 점에서 계산한다.",
+      "(2,4)",
+      "(1,2)",
+      "(2,2)"
+    ],
+    "en": [
+      "What is the gradient of \\(f=x^2+y^2\\) at \\((1,2)\\)?",
+      "Evaluate the partial derivatives \\(2x\\) and \\(2y\\) at the given point.",
+      "\\((2,4)\\)",
+      "\\((1,2)\\)",
+      "\\((2,2)\\)"
+    ]
+  },
+  "ca-vector-deriv.legacy-1": {
+    "source": [
+      "f=x²+y²의 점 (1,2)에서 기울기 벡터는?",
+      "두 편도함수 2x, 2y를 해당 점에서 계산한다.",
+      "(2,4)",
+      "(1,2)",
+      "(2,2)"
+    ],
+    "en": [
+      "What is the gradient of \\(f=x^2+y^2\\) at \\((1,2)\\)?",
+      "Evaluate the partial derivatives \\(2x\\) and \\(2y\\) at the given point.",
+      "\\((2,4)\\)",
+      "\\((1,2)\\)",
+      "\\((2,2)\\)"
+    ]
+  },
+  "ca-several-vars.legacy-4": {
+    "source": [
+      "f=x²+y²의 점 (1,2)에서 기울기 벡터는?",
+      "두 편도함수 2x, 2y를 해당 점에서 계산한다.",
+      "(2,4)",
+      "(1,2)",
+      "(2,2)"
+    ],
+    "en": [
+      "What is the gradient of \\(f=x^2+y^2\\) at \\((1,2)\\)?",
+      "Evaluate the partial derivatives \\(2x\\) and \\(2y\\) at the given point.",
+      "\\((2,4)\\)",
+      "\\((1,2)\\)",
+      "\\((2,2)\\)"
+    ]
+  },
+  "ca-openstax-partial.legacy-2": {
+    "source": [
+      "f=x²+y²의 점 (1,2)에서 기울기 벡터는?",
+      "두 편도함수 2x, 2y를 해당 점에서 계산한다.",
+      "(2,4)",
+      "(1,2)",
+      "(2,2)"
+    ],
+    "en": [
+      "What is the gradient of \\(f=x^2+y^2\\) at \\((1,2)\\)?",
+      "Evaluate the partial derivatives \\(2x\\) and \\(2y\\) at the given point.",
+      "\\((2,4)\\)",
+      "\\((1,2)\\)",
+      "\\((2,2)\\)"
+    ]
+  },
+  "ca-mdiff.legacy-1": {
+    "source": [
+      "f=x²+y²의 점 (1,2)에서 기울기 벡터는?",
+      "두 편도함수 2x, 2y를 해당 점에서 계산한다.",
+      "(2,4)",
+      "(1,2)",
+      "(2,2)"
+    ],
+    "en": [
+      "What is the gradient of \\(f=x^2+y^2\\) at \\((1,2)\\)?",
+      "Evaluate the partial derivatives \\(2x\\) and \\(2y\\) at the given point.",
+      "\\((2,4)\\)",
+      "\\((1,2)\\)",
+      "\\((2,2)\\)"
+    ]
+  },
+  "ca-partial.legacy-3": {
+    "source": [
+      "f=xy의 점 (2,1)에서 단위벡터 (0,1) 방향의 방향미분은?",
+      "∇f=(y,x)와 단위방향벡터의 내적을 취한다.",
+      "2",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the directional derivative of \\(f=xy\\) at \\((2,1)\\) in the unit direction \\((0,1)\\)?",
+      "Take the dot product of \\(\\nabla f=(y,x)\\) at the point with the unit direction vector.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-vector-deriv.legacy-2": {
+    "source": [
+      "f=xy의 점 (2,1)에서 단위벡터 (0,1) 방향의 방향미분은?",
+      "∇f=(y,x)와 단위방향벡터의 내적을 취한다.",
+      "2",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the directional derivative of \\(f=xy\\) at \\((2,1)\\) in the unit direction \\((0,1)\\)?",
+      "Take the dot product of \\(\\nabla f=(y,x)\\) at the point with the unit direction vector.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-mdiff.legacy-2": {
+    "source": [
+      "f=xy의 점 (2,1)에서 단위벡터 (0,1) 방향의 방향미분은?",
+      "∇f=(y,x)와 단위방향벡터의 내적을 취한다.",
+      "2",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the directional derivative of \\(f=xy\\) at \\((2,1)\\) in the unit direction \\((0,1)\\)?",
+      "Take the dot product of \\(\\nabla f=(y,x)\\) at the point with the unit direction vector.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-partial.legacy-4": {
+    "source": [
+      "z=x²+y²의 (1,0,1)에서의 접평면은?",
+      "선형근사 1+2(x−1)+0(y−0)이다.",
+      "z=2x−1",
+      "z=2x+1",
+      "z=x+y"
+    ],
+    "en": [
+      "What is the tangent plane to \\(z=x^2+y^2\\) at \\((1,0,1)\\)?",
+      "The linear approximation is \\(1+2(x-1)+0(y-0)\\).",
+      "\\(z=2x-1\\)",
+      "\\(z=2x+1\\)",
+      "\\(z=x+y\\)"
+    ]
+  },
+  "ca-several-vars.legacy-5": {
+    "source": [
+      "z=x²+y²의 (1,0,1)에서의 접평면은?",
+      "선형근사 1+2(x−1)+0(y−0)이다.",
+      "z=2x−1",
+      "z=2x+1",
+      "z=x+y"
+    ],
+    "en": [
+      "What is the tangent plane to \\(z=x^2+y^2\\) at \\((1,0,1)\\)?",
+      "The linear approximation is \\(1+2(x-1)+0(y-0)\\).",
+      "\\(z=2x-1\\)",
+      "\\(z=2x+1\\)",
+      "\\(z=x+y\\)"
+    ]
+  },
+  "ca-partial.legacy-5": {
+    "source": [
+      "z=x²+y, x=t, y=t³일 때 t=1에서 dz/dt는?",
+      "합성 결과 t²+t³의 도함수는 2t+3t²이다.",
+      "5",
+      "3",
+      "2"
+    ],
+    "en": [
+      "If \\(z=x^2+y,\\ x=t,\\ y=t^3\\), what is \\(dz/dt\\) at \\(t=1\\)?",
+      "The composite \\(t^2+t^3\\) has derivative \\(2t+3t^2\\).",
+      "\\(5\\)",
+      "\\(3\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-openstax-partial.legacy-3": {
+    "source": [
+      "z=x²+y, x=t, y=t³일 때 t=1에서 dz/dt는?",
+      "합성 결과 t²+t³의 도함수는 2t+3t²이다.",
+      "5",
+      "3",
+      "2"
+    ],
+    "en": [
+      "If \\(z=x^2+y,\\ x=t,\\ y=t^3\\), what is \\(dz/dt\\) at \\(t=1\\)?",
+      "The composite \\(t^2+t^3\\) has derivative \\(2t+3t^2\\).",
+      "\\(5\\)",
+      "\\(3\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-hessian.legacy-1": {
+    "source": [
+      "f=x²+2y²의 원점은 어떤 점인가?",
+      "원점 밖에서 두 제곱항의 합은 양수다.",
+      "엄격한 극솟점",
+      "안장점",
+      "극댓점"
+    ],
+    "en": [
+      "How is the origin classified for \\(f=x^2+2y^2\\)?",
+      "Away from the origin, the sum of the two squared terms with their positive coefficients is positive.",
+      "A strict local minimum",
+      "A saddle point",
+      "A local maximum"
+    ]
+  },
+  "ca-hessian.legacy-2": {
+    "source": [
+      "f=x²−y²의 원점에서 나타나는 현상은?",
+      "x축에서는 양수, y축에서는 음수이다.",
+      "안장점",
+      "극솟점",
+      "극댓점"
+    ],
+    "en": [
+      "How is the origin classified for \\(f=x^2-y^2\\)?",
+      "The function is positive on the \\(x\\)-axis and negative on the \\(y\\)-axis, away from the origin.",
+      "A saddle point",
+      "A local minimum",
+      "A local maximum"
+    ]
+  },
+  "ca-openstax-partial.legacy-4": {
+    "source": [
+      "f=x²−y²의 원점에서 나타나는 현상은?",
+      "x축에서는 양수, y축에서는 음수이다.",
+      "안장점",
+      "극솟점",
+      "극댓점"
+    ],
+    "en": [
+      "How is the origin classified for \\(f=x^2-y^2\\)?",
+      "The function is positive on the \\(x\\)-axis and negative on the \\(y\\)-axis, away from the origin.",
+      "A saddle point",
+      "A local minimum",
+      "A local maximum"
+    ]
+  },
+  "ca-hessian.legacy-3": {
+    "source": [
+      "C² 함수 f의 임계점에서 2차원 헤세 행렬식이 음수이면?",
+      "두 고윳값의 부호가 달라 곡률 방향이 갈린다.",
+      "안장점",
+      "엄격한 극댓점",
+      "판정 불가"
+    ],
+    "en": [
+      "At a critical point of a \\(C^2\\) function of two variables, what does a negative Hessian determinant imply?",
+      "The two Hessian eigenvalues have opposite signs, giving opposite curvatures in different directions.",
+      "The point is a saddle point.",
+      "The point is a strict local maximum.",
+      "The test is inconclusive."
+    ]
+  },
+  "ca-hessian.legacy-4": {
+    "source": [
+      "원 x²+y²=1에서 x+y의 최댓값은?",
+      "코시–슈바르츠로 상한 √2이고 x=y=1/√2에서 달성한다.",
+      "√2",
+      "2",
+      "1"
+    ],
+    "en": [
+      "What is the maximum of \\(x+y\\) on the circle \\(x^2+y^2=1\\)?",
+      "Cauchy–Schwarz gives the upper bound \\(\\sqrt2\\), attained when \\(x=y=1/\\sqrt2\\).",
+      "\\(\\sqrt2\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-openstax-partial.legacy-5": {
+    "source": [
+      "원 x²+y²=1에서 x+y의 최댓값은?",
+      "코시–슈바르츠로 상한 √2이고 x=y=1/√2에서 달성한다.",
+      "√2",
+      "2",
+      "1"
+    ],
+    "en": [
+      "What is the maximum of \\(x+y\\) on the circle \\(x^2+y^2=1\\)?",
+      "Cauchy–Schwarz gives the upper bound \\(\\sqrt2\\), attained when \\(x=y=1/\\sqrt2\\).",
+      "\\(\\sqrt2\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-hessian.legacy-5": {
+    "source": [
+      "f=x²y의 혼합편도함수 ∂²f/(∂y∂x)는?",
+      "먼저 x로 미분한 2xy를 y로 미분한다.",
+      "2x",
+      "2y",
+      "x²"
+    ],
+    "en": [
+      "For \\(f=x^2y\\), what is the mixed partial derivative \\(\\partial^2f/(\\partial y\\,\\partial x)\\)?",
+      "First differentiate with respect to \\(x\\) to get \\(2xy\\), then differentiate with respect to \\(y\\).",
+      "\\(2x\\)",
+      "\\(2y\\)",
+      "\\(x^2\\)"
+    ]
+  },
+  "ca-mdiff.legacy-5": {
+    "source": [
+      "f=x²y의 혼합편도함수 ∂²f/(∂y∂x)는?",
+      "먼저 x로 미분한 2xy를 y로 미분한다.",
+      "2x",
+      "2y",
+      "x²"
+    ],
+    "en": [
+      "For \\(f=x^2y\\), what is the mixed partial derivative \\(\\partial^2f/(\\partial y\\,\\partial x)\\)?",
+      "First differentiate with respect to \\(x\\) to get \\(2xy\\), then differentiate with respect to \\(y\\).",
+      "\\(2x\\)",
+      "\\(2y\\)",
+      "\\(x^2\\)"
+    ]
+  },
+  "ca-jacobian.legacy-1": {
+    "source": [
+      "F(x,y)=(x+y,x−y)의 야코비 행렬식은?",
+      "행렬의 두 행은 (1,1),(1,−1)이다.",
+      "−2",
+      "0",
+      "2"
+    ],
+    "en": [
+      "What is the Jacobian determinant of \\(F(x,y)=(x+y,x-y)\\)?",
+      "The two rows of the Jacobian matrix are \\((1,1)\\) and \\((1,-1)\\).",
+      "\\(-2\\)",
+      "\\(0\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-vector-deriv.legacy-3": {
+    "source": [
+      "F(x,y)=(x+y,x−y)의 야코비 행렬식은?",
+      "행렬의 두 행은 (1,1),(1,−1)이다.",
+      "−2",
+      "0",
+      "2"
+    ],
+    "en": [
+      "What is the Jacobian determinant of \\(F(x,y)=(x+y,x-y)\\)?",
+      "The two rows of the Jacobian matrix are \\((1,1)\\) and \\((1,-1)\\).",
+      "\\(-2\\)",
+      "\\(0\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-jacobian.legacy-2": {
+    "source": [
+      "F(x,y)=(x²,y²)의 (1,2)에서의 미분이 벡터 (3,1)에 주는 값은?",
+      "미분은 대각원소가 2,4인 선형사상이다.",
+      "(6,4)",
+      "(3,4)",
+      "(9,1)"
+    ],
+    "en": [
+      "For \\(F(x,y)=(x^2,y^2)\\), what vector is obtained by applying the derivative at \\((1,2)\\) to \\((3,1)\\)?",
+      "The derivative is the diagonal linear map with diagonal entries \\(2,4\\).",
+      "\\((6,4)\\)",
+      "\\((3,4)\\)",
+      "\\((9,1)\\)"
+    ]
+  },
+  "ca-mdiff.legacy-3": {
+    "source": [
+      "F(x,y)=(x²,y²)의 (1,2)에서의 미분이 벡터 (3,1)에 주는 값은?",
+      "미분은 대각원소가 2,4인 선형사상이다.",
+      "(6,4)",
+      "(3,4)",
+      "(9,1)"
+    ],
+    "en": [
+      "For \\(F(x,y)=(x^2,y^2)\\), what vector is obtained by applying the derivative at \\((1,2)\\) to \\((3,1)\\)?",
+      "The derivative is the diagonal linear map with diagonal entries \\(2,4\\).",
+      "\\((6,4)\\)",
+      "\\((3,4)\\)",
+      "\\((9,1)\\)"
+    ]
+  },
+  "ca-jacobian.legacy-3": {
+    "source": [
+      "미분 가능한 합성 F∘G의 야코비 행렬은?",
+      "안쪽 미분이 먼저 작용하는 선형사상의 합성이다.",
+      "DF(G(x))·DG(x)",
+      "DG(x)·DF(x)",
+      "DF(x)+DG(x)"
+    ],
+    "en": [
+      "What is the Jacobian matrix of the differentiable composition \\(F\\circ G\\) at \\(x\\)?",
+      "Compose the two linear maps, with the derivative of the inner map acting first.",
+      "\\(DF(G(x))\\,DG(x)\\)",
+      "\\(DG(x)\\,DF(x)\\)",
+      "\\(DF(x)+DG(x)\\)"
+    ]
+  },
+  "ca-vector-deriv.legacy-4": {
+    "source": [
+      "미분 가능한 합성 F∘G의 야코비 행렬은?",
+      "안쪽 미분이 먼저 작용하는 선형사상의 합성이다.",
+      "DF(G(x))·DG(x)",
+      "DG(x)·DF(x)",
+      "DF(x)+DG(x)"
+    ],
+    "en": [
+      "What is the Jacobian matrix of the differentiable composition \\(F\\circ G\\) at \\(x\\)?",
+      "Compose the two linear maps, with the derivative of the inner map acting first.",
+      "\\(DF(G(x))\\,DG(x)\\)",
+      "\\(DG(x)\\,DF(x)\\)",
+      "\\(DF(x)+DG(x)\\)"
+    ]
+  },
+  "ca-jacobian.legacy-4": {
+    "source": [
+      "C¹ 사상 F:ℝ²→ℝ²가 한 점 근처에서 C¹ 역함수를 갖도록 보장하는 조건은?",
+      "역함수 정리에서 미분의 가역성이 필요하다.",
+      "그 점의 야코비 행렬식이 0이 아니다",
+      "그 점의 함수값이 0이 아니다",
+      "그 점의 편도함수가 모두 같다"
+    ],
+    "en": [
+      "Which condition guarantees a local \\(C^1\\) inverse for a \\(C^1\\) map \\(F:\\mathbb{R}^2\\to\\mathbb{R}^2\\) near a point?",
+      "The inverse function theorem applies when the derivative there is invertible.",
+      "The Jacobian determinant at the point is nonzero.",
+      "The value of the map at the point is nonzero.",
+      "All partial derivatives at the point are equal."
+    ]
+  },
+  "ca-mdiff.legacy-4": {
+    "source": [
+      "C¹ 사상 F:ℝ²→ℝ²가 한 점 근처에서 C¹ 역함수를 갖도록 보장하는 조건은?",
+      "역함수 정리에서 미분의 가역성이 필요하다.",
+      "그 점의 야코비 행렬식이 0이 아니다",
+      "그 점의 함수값이 0이 아니다",
+      "그 점의 편도함수가 모두 같다"
+    ],
+    "en": [
+      "Which condition guarantees a local \\(C^1\\) inverse for a \\(C^1\\) map \\(F:\\mathbb{R}^2\\to\\mathbb{R}^2\\) near a point?",
+      "The inverse function theorem applies when the derivative there is invertible.",
+      "The Jacobian determinant at the point is nonzero.",
+      "The value of the map at the point is nonzero.",
+      "All partial derivatives at the point are equal."
+    ]
+  },
+  "ca-jacobian.legacy-5": {
+    "source": [
+      "F(x,y)=(xy,x+y,x−y)의 야코비 행렬 크기(행×열)는?",
+      "출력 성분마다 한 행, 입력 변수마다 한 열이다.",
+      "3×2",
+      "2×3",
+      "3×3"
+    ],
+    "en": [
+      "What are the dimensions (rows by columns) of the Jacobian matrix of \\(F(x,y)=(xy,x+y,x-y)\\)?",
+      "There is one row for each output component and one column for each input variable.",
+      "\\(3\\times2\\)",
+      "\\(2\\times3\\)",
+      "\\(3\\times3\\)"
+    ]
+  },
+  "ca-vector-deriv.legacy-5": {
+    "source": [
+      "F(x,y)=(xy,x+y,x−y)의 야코비 행렬 크기(행×열)는?",
+      "출력 성분마다 한 행, 입력 변수마다 한 열이다.",
+      "3×2",
+      "2×3",
+      "3×3"
+    ],
+    "en": [
+      "What are the dimensions (rows by columns) of the Jacobian matrix of \\(F(x,y)=(xy,x+y,x-y)\\)?",
+      "There is one row for each output component and one column for each input variable.",
+      "\\(3\\times2\\)",
+      "\\(2\\times3\\)",
+      "\\(3\\times3\\)"
+    ]
+  },
+  "ca-multiple.legacy-1": {
+    "source": [
+      "직사각형 [0,2]×[0,3]에서 함수 1의 이중적분은?",
+      "적분값은 밑면 직사각형의 넓이다.",
+      "6",
+      "5",
+      "3"
+    ],
+    "en": [
+      "What is the double integral of \\(1\\) over \\([0,2]\\times[0,3]\\)?",
+      "The integral equals the area of the rectangle.",
+      "\\(6\\)",
+      "\\(5\\)",
+      "\\(3\\)"
+    ]
+  },
+  "ca-multiple.legacy-2": {
+    "source": [
+      "삼각형 0≤y≤x≤1에서 x의 이중적분은?",
+      "y로 먼저 적분하면 ∫₀¹x² dx가 된다.",
+      "1/3",
+      "1/2",
+      "1/6"
+    ],
+    "en": [
+      "What is the double integral of \\(x\\) over the triangle \\(0\\le y\\le x\\le1\\)?",
+      "Integrating first with respect to \\(y\\) gives \\(\\int_0^1 x^2\\,dx\\).",
+      "\\(1/3\\)",
+      "\\(1/2\\)",
+      "\\(1/6\\)"
+    ]
+  },
+  "ca-multiple.legacy-3": {
+    "source": [
+      "단위원판에서 극좌표 넓이 요소는?",
+      "좌표변환의 야코비 행렬식 절댓값이 r이다.",
+      "r dr dθ",
+      "dr dθ",
+      "r² dr dθ"
+    ],
+    "en": [
+      "What is the area element in polar coordinates on the unit disk?",
+      "The absolute Jacobian determinant of the coordinate change is \\(r\\).",
+      "\\(r\\,dr\\,d\\theta\\)",
+      "\\(dr\\,d\\theta\\)",
+      "\\(r^2\\,dr\\,d\\theta\\)"
+    ]
+  },
+  "ca-after-calc.legacy-5": {
+    "source": [
+      "단위원판에서 극좌표 넓이 요소는?",
+      "좌표변환의 야코비 행렬식 절댓값이 r이다.",
+      "r dr dθ",
+      "dr dθ",
+      "r² dr dθ"
+    ],
+    "en": [
+      "What is the area element in polar coordinates on the unit disk?",
+      "The absolute Jacobian determinant of the coordinate change is \\(r\\).",
+      "\\(r\\,dr\\,d\\theta\\)",
+      "\\(dr\\,d\\theta\\)",
+      "\\(r^2\\,dr\\,d\\theta\\)"
+    ]
+  },
+  "ca-multiple.legacy-4": {
+    "source": [
+      "한 변이 2인 정육면체에서 상수 밀도 3의 총질량은?",
+      "밀도에 부피 2³을 곱한다.",
+      "24",
+      "12",
+      "8"
+    ],
+    "en": [
+      "What is the total mass of a cube of side length \\(2\\) with constant density \\(3\\)?",
+      "Multiply the density by the volume \\(2^3\\).",
+      "\\(24\\)",
+      "\\(12\\)",
+      "\\(8\\)"
+    ]
+  },
+  "ca-multiple.legacy-5": {
+    "source": [
+      "영역 0≤x≤1, x≤y≤1을 순서를 바꿔 표현하면?",
+      "수평으로 자르면 왼쪽 경계는 x=0, 오른쪽은 x=y이다.",
+      "0≤y≤1, 0≤x≤y",
+      "0≤y≤1, y≤x≤1",
+      "0≤y≤x, 0≤x≤1"
+    ],
+    "en": [
+      "How do you describe \\(0\\le x\\le1,\\ x\\le y\\le1\\) with the integration order reversed?",
+      "For horizontal slices, the left boundary is \\(x=0\\) and the right boundary is \\(x=y\\).",
+      "\\(0\\le y\\le1,\\ 0\\le x\\le y\\)",
+      "\\(0\\le y\\le1,\\ y\\le x\\le1\\)",
+      "\\(0\\le y\\le x,\\ 0\\le x\\le1\\)"
+    ]
+  },
+  "ca-change.legacy-1": {
+    "source": [
+      "x=2u, y=3v로 치환할 때 dx dy는?",
+      "야코비 행렬의 대각 성분이 2,3이다.",
+      "6 du dv",
+      "5 du dv",
+      "du dv/6"
+    ],
+    "en": [
+      "Under the substitution \\(x=2u,\\ y=3v\\), what does \\(dx\\,dy\\) become?",
+      "The diagonal entries of the Jacobian matrix are \\(2,3\\).",
+      "\\(6\\,du\\,dv\\)",
+      "\\(5\\,du\\,dv\\)",
+      "\\(\\frac16\\,du\\,dv\\)"
+    ]
+  },
+  "ca-change.legacy-2": {
+    "source": [
+      "x=u+v, y=u−v로 단위 정사각형을 옮긴 평행사변형의 넓이는?",
+      "야코비 행렬식 −2의 절댓값이 넓이 배율이다.",
+      "2",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the area of the parallelogram obtained by mapping the unit square via \\(x=u+v,\\ y=u-v\\)?",
+      "The absolute value of the Jacobian determinant \\(-2\\) is the area scale factor.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-change.legacy-3": {
+    "source": [
+      "구면좌표에서 φ를 양의 z축과 이루는 각으로 정의할 때 부피 요소는?",
+      "반지름과 두 각 방향의 길이 배율의 곱은 ρ²sinφ이다.",
+      "ρ²sinφ dρ dφ dθ",
+      "ρ sinφ dρ dφ dθ",
+      "ρ²cosφ dρ dφ dθ"
+    ],
+    "en": [
+      "In spherical coordinates, if \\(\\phi\\) is the angle from the positive \\(z\\)-axis, what is the volume element?",
+      "The product of the scale factors in the radial and two angular directions is \\(\\rho^2\\sin\\phi\\).",
+      "\\(\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\)",
+      "\\(\\rho\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\)",
+      "\\(\\rho^2\\cos\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\)"
+    ]
+  },
+  "ca-change.legacy-4": {
+    "source": [
+      "타원 x²/4+y²/9≤1을 x=2u,y=3v로 바꿔 얻는 넓이는?",
+      "단위원판의 넓이에 야코비 배율 6을 곱한다.",
+      "6π",
+      "5π",
+      "π/6"
+    ],
+    "en": [
+      "What area do you obtain for the ellipse \\(x^2/4+y^2/9\\le1\\) by substituting \\(x=2u,\\ y=3v\\)?",
+      "Multiply the area of the unit disk by the Jacobian scale factor \\(6\\).",
+      "\\(6\\pi\\)",
+      "\\(5\\pi\\)",
+      "\\(\\pi/6\\)"
+    ]
+  },
+  "ca-change.legacy-5": {
+    "source": [
+      "좌표변환의 행렬식이 음수여도 넓이 적분에 쓰는 배율은?",
+      "면적은 음수가 아니며 부호는 방향 반전만 나타낸다.",
+      "행렬식의 절댓값",
+      "부호 있는 행렬식",
+      "행렬식의 제곱"
+    ],
+    "en": [
+      "What scale factor is used for area integration even if the Jacobian determinant is negative?",
+      "Area is nonnegative; the negative sign only indicates a reversal of orientation.",
+      "The absolute value of the determinant",
+      "The signed determinant",
+      "The square of the determinant"
+    ]
   }
 });
