@@ -109,6 +109,9 @@ async function checkSettings(browser, origin, phone) {
     await page.locator('#atlasMathTerms > summary').click();
     await page.locator('#atlasMathTerms [data-choice="ko"]').click();
     assert.equal(await page.evaluate(() => MA.lang.math('벡터공간')), '벡터공간');
+    // On phones the open settings panel hides the toolbar; close it as a player would.
+    await page.click('#panelClose');
+    await page.locator('#btnQuests').waitFor({ state: 'visible' });
     await page.click('#btnQuests');
     const title = page.locator('#titleSelect');
     await title.locator('summary').click();
