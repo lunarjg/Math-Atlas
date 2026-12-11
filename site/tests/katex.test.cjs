@@ -2450,8 +2450,11 @@ assert.equal(translatedAdvanced.length,157);
 require('../js/quiz-en-core-applied.js');
 const translatedApplied=MA.challenge.allQuestions().filter(q=>/^ap\.[^.]+\.q0[1-4]$/.test(q.id));
 assert.equal(translatedApplied.length,100);
+require('../js/quiz-en-core-abstract.js');
+const translatedAbstract=MA.challenge.allQuestions().filter(q=>/^(?:cat\.(?:basic|limits|adjoint|yoneda)|ca\.(?:localization|noetherian|integral|dimension|primary|dvr)|ag\.(?:affine|spec|scheme|projective|tangent))\./.test(q.id)||/^lie\.basic\.(?:jacobi|comm|gl)$/.test(q.id));
+assert.equal(translatedAbstract.length,143);
 let englishFields=0,englishSpans=0;
-for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis,...translatedNumberTheory,...translatedGeometryRep,...translatedAdvanced,...translatedApplied]){
+for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis,...translatedNumberTheory,...translatedGeometryRep,...translatedAdvanced,...translatedApplied,...translatedAbstract]){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
