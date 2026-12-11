@@ -85,6 +85,50 @@ the service rate-limits by the actual connecting address, which may be shared by
 `GET /api/health` returns a JSON health response. Back up the private database using SQLite's
 online backup facility or snapshot the entire data volume with the service stopped.
 
+
+### Automatic deployment on the existing Oracle Ubuntu VM
+
+For the existing systemd installation described above (service `math-atlas.service`,
+Node 24 at `/usr/local/bin/node`, `/opt/math-atlas`, persistent SQLite
+`/var/lib/math-atlas/accounts.sqlite`, Caddy), enable the pull-based updater once on
+the VM as an administrator:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lunarjg/Math-Atlas/development/deploy/oracle/auto-update.sh -o /tmp/math-atlas-auto-update.sh
+# Review this script before running it as root.
+sudo bash /tmp/math-atlas-auto-update.sh --install
+```
+
+The timer checks `development` every five minutes after its previous run completes.
+It downloads a candidate into a separate release directory as an unprivileged
+deployment user, bundles the pinned KaTeX assets and runs server, library,
+question-bank and math-rendering tests before touching the running service.
+An online SQLite backup is created before switching the release symlink.
+The existing service configuration, external origin, account data, registration
+policy, and Caddy proxy remain in place. The service is briefly restarted only
+when a different revision passes all checks. The updater rolls the code back if
+the local health check or KaTeX asset check fails, and keeps the previous release.
+No SSH key or GitHub Actions secret is required; the VM only needs outbound HTTPS
+to GitHub and the pinned KaTeX package registry. The installer deliberately
+refuses unknown service, Node, database or listener settings; do not change a live
+database location simply to make the check pass.
+
+```bash
+sudo systemctl status math-atlas-auto-update.timer
+sudo journalctl -u math-atlas-auto-update.service -n 100 --no-pager
+sudo systemctl start math-atlas-auto-update.service
+sudo readlink -f /opt/math-atlas-current
+```
+
+To pause automatic deployments: `sudo systemctl disable --now math-atlas-auto-update.timer`.
+This leaves the running release and data untouched. To update the installed updater
+itself, download and inspect the newer script and run the install command again.
+Rollback is code-only: a future incompatible schema migration requires a separate
+database migration/restore plan. Pre-deployment backups are retained for 14 days;
+do not restore one over newer user data without reviewing the data loss impact.
+A single instance means restarts briefly disconnect study-room presence streams.
+This installer targets the documented systemd installation, not Docker deployments.
+
 ### Link GitHub Pages to the account server
 
 After deploying the full game, open the repository’s **Settings → Secrets and variables →
