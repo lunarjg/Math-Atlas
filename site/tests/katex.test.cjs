@@ -20,20 +20,35 @@ assert.throws(()=>tex.texParts('\\(x',true));
 assert.throws(()=>tex.texParts('\\)',true));
 assert.throws(()=>katex.renderToString('\\frac{1}{',tex.options(false)));
 for(const s of ['\\href{https://example.org}{x}','\\includegraphics{https://example.org/x.png}'])assert.doesNotMatch(katex.renderToString(s,{...tex.options(false),strict:'ignore',throwOnError:false}),/<(?:a|img)\b/);
+
+const migrations=[
+ ['Gal(F₈₁/F₃)','\\operatorname{Gal}(\\mathbb F_{81}/\\mathbb F_3)'],
+ ['C₂×C₂','C_2\\times C_2'],['Lᴴ','L^{H}'],
+ ['ℤ/12ℤ','\\mathbb Z/12\\mathbb Z'],['n/gcd(n,k)','\\frac{n}{\\gcd(n,k)}'],
+ ['Ext¹_ℤ','\\operatorname{Ext}^1_{\\mathbb Z}'],['x^16','x^{16}'],['C_G','C_{G}'],
+ ['F₂₅','F_{25}'],['xₙ²','x_{n}^{2}']
+];
+for(const [raw,expected] of migrations){
+ const spans=tex.migratedParts(raw,true);
+ assert.equal(spans.map(p=>p.raw??p.text).join(''),raw);
+ assert.equal(spans.length,1,raw);assert.equal(spans[0].tex,expected,raw);
+ assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);
+}
+
 require('../js/challenge.js');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
  if(m[1]==='boss-classification'||m[1]==='question-kinds')continue;
  require('../questions/'+m[1]+'.js');
 }
-let count=0,legacy=0;const failures=[];
+let count=0,converted=0,legacy=0;const failures=[];
 for(const q of MA.challenge.allQuestions()){
  let n=0;
  for(const [name,value] of [['prompt',q.prompt],['why',q.why],...q.choices.map((x,i)=>['choice '+i,x])]){
-  try{for(const p of tex.texParts(value,true).filter(p=>p.kind==='tex')){katex.renderToString(p.tex,tex.options(p.display));count++;n++;}}
+  try{const spans=tex.migratedParts(value,true);assert.equal(spans.map(p=>p.raw??p.text).join(''),value);for(const p of spans.filter(p=>p.kind==='tex')){katex.renderToString(p.tex,tex.options(p.display));if(p.converted)converted++;else count++;n++;}}
   catch(e){failures.push(q.id+' '+name+': '+e.message);}
  }
  if(!n)legacy++;
 }
 assert.deepEqual(failures,[]);
-console.log({explicitFormulas:count,questionsWithoutExplicitTeX:legacy});
+console.log({explicitFormulas:count,migratedFormulaSpans:converted,questionsWithoutConvertedOrExplicitTeX:legacy});
