@@ -6327,6 +6327,279 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed analysis, algebra and differential geometry formulas.
+  for(const [raw,tex] of [
+  [
+    "√J",
+    "\\sqrt J"
+  ],
+  [
+    "Σ e_i f_i=[L:K]",
+    "\\sum e_i f_i=[L:K]"
+  ],
+  [
+    "Σ e_i+f_i=[L:K]",
+    "\\sum e_i+f_i=[L:K]"
+  ],
+  [
+    "∫f dμ=2",
+    "\\int f\\,d\\mu=2"
+  ],
+  [
+    "∫g dν=3",
+    "\\int g\\,d\\nu=3"
+  ],
+  [
+    "Σ∣⟨x,e_n⟩∣²≤∥x∥²",
+    "\\sum|\\langle x,e_n\\rangle|^2\\le\\|x\\|^2"
+  ],
+  [
+    "Σ∣⟨x,e_n⟩∣²=0",
+    "\\sum|\\langle x,e_n\\rangle|^2=0"
+  ],
+  [
+    "Σ∣⟨x,e_n⟩∣²≥∥x∥²",
+    "\\sum|\\langle x,e_n\\rangle|^2\\ge\\|x\\|^2"
+  ],
+  [
+    "Σ∣⟨x,e_n⟩∣²=∥x∥²",
+    "\\sum|\\langle x,e_n\\rangle|^2=\\|x\\|^2"
+  ],
+  [
+    "Σ⟨x,e_n⟩=∥x∥",
+    "\\sum\\langle x,e_n\\rangle=\\|x\\|"
+  ],
+  [
+    "√(25+144)=13",
+    "\\sqrt{25+144}=13"
+  ],
+  [
+    "d/dx(∂L/∂y')−∂L/∂y=0",
+    "\\frac d{dx}\\left(\\frac{\\partial L}{\\partial y'}\\right)-\\frac{\\partial L}{\\partial y}=0"
+  ],
+  [
+    "q'∂L/∂q'−L",
+    "q'\\frac{\\partial L}{\\partial q'}-L"
+  ],
+  [
+    "Σ(x−1)y=5",
+    "\\sum(x-1)y=5"
+  ],
+  [
+    "Σ(x−1)²=2",
+    "\\sum(x-1)^2=2"
+  ],
+  [
+    "p'=−∂H/∂q=−4q",
+    "p'=-\\frac{\\partial H}{\\partial q}=-4q"
+  ],
+  [
+    "∫ dx∧dy=1",
+    "\\int dx\\wedge dy=1"
+  ],
+  [
+    "Σ_{d|n} μ(d)",
+    "\\sum_{d\\mid n}\\mu(d)"
+  ],
+  [
+    "Σ_{d|20} φ(d)",
+    "\\sum_{d\\mid20}\\phi(d)"
+  ],
+  [
+    "Σ_{d|n}φ(d)=n",
+    "\\sum_{d\\mid n}\\phi(d)=n"
+  ],
+  [
+    "Σχ χ(a)",
+    "\\sum_\\chi\\chi(a)"
+  ],
+  [
+    "Σn^(−Re s)",
+    "\\sum n^{-\\operatorname{Re}s}"
+  ],
+  [
+    "Σ_{ab=n}1",
+    "\\sum_{ab=n}1"
+  ],
+  [
+    "∂f/∂z=2zw",
+    "\\frac{\\partial f}{\\partial z}=2zw"
+  ],
+  [
+    "∂f/∂z",
+    "\\frac{\\partial f}{\\partial z}"
+  ],
+  [
+    "sup_{y>0}∫_R |f(x+iy)|^p dx<∞",
+    "\\sup_{y>0}\\int_R |f(x+iy)|^p\\,dx<\\infty"
+  ],
+  [
+    "sup_{0<r<1}(1/2π)∫|f(re^{iθ})|²dθ<∞",
+    "\\sup_{0<r<1}\\frac1{2\\pi}\\int|f(re^{i\\theta})|^2\\,d\\theta<\\infty"
+  ],
+  [
+    "∫_R |f|",
+    "\\int_R |f|"
+  ],
+  [
+    "∫a=0",
+    "\\int a=0"
+  ],
+  [
+    "∫a=1",
+    "\\int a=1"
+  ],
+  [
+    "(∫|f|^p w)^(1/p)",
+    "\\left(\\int|f|^p w\\right)^{1/p}"
+  ],
+  [
+    "∫|f|w^p",
+    "\\int|f|w^p"
+  ],
+  [
+    "∫|w|",
+    "\\int|w|"
+  ],
+  [
+    "∂_tη(u)+∂_x q(u)≤0",
+    "\\partial_t\\eta(u)+\\partial_x q(u)\\le0"
+  ],
+  [
+    "∂²ρ/∂z_j∂bar z_k",
+    "\\frac{\\partial^2\\rho}{\\partial z_j\\partial\\bar z_k}"
+  ],
+  [
+    "Σ ρ_{z_j}v_j=0",
+    "\\sum\\rho_{z_j}v_j=0"
+  ],
+  [
+    "Σv_j=1",
+    "\\sum v_j=1"
+  ],
+  [
+    "∂D^k×D^(n−k)",
+    "\\partial D^k\\times D^{n-k}"
+  ],
+  [
+    "D^k×∂D^(n−k)",
+    "D^k\\times\\partial D^{n-k}"
+  ],
+  [
+    "∂D^k×∂D^(n−k)",
+    "\\partial D^k\\times\\partial D^{n-k}"
+  ],
+  [
+    "∂D",
+    "\\partial D"
+  ],
+  [
+    "f=Σa_j q^j",
+    "f=\\sum a_j q^j"
+  ],
+  [
+    "b_m=Σ_{d|gcd(m,n)} d^(k−1)a_(mn/d²)",
+    "b_m=\\sum_{d\\mid\\gcd(m,n)}d^{k-1}a_{mn/d^2}"
+  ],
+  [
+    "∇f",
+    "\\nabla f"
+  ],
+  [
+    "g(∇f,X)=df(X)",
+    "g(\\nabla f,X)=df(X)"
+  ],
+  [
+    "g(∇f,X)=f",
+    "g(\\nabla f,X)=f"
+  ],
+  [
+    "∇f=df",
+    "\\nabla f=df"
+  ],
+  [
+    "√det g=6",
+    "\\sqrt{\\det g}=6"
+  ],
+  [
+    "∇_(fX)Y=f∇_X Y",
+    "\\nabla_{fX}Y=f\\nabla_X Y"
+  ],
+  [
+    "∇_(fX)Y=X(f)Y",
+    "\\nabla_{fX}Y=X(f)Y"
+  ],
+  [
+    "∇_(fX)Y=0",
+    "\\nabla_{fX}Y=0"
+  ],
+  [
+    "∇_X(fY)=X(f)Y+f∇_X Y",
+    "\\nabla_X(fY)=X(f)Y+f\\nabla_X Y"
+  ],
+  [
+    "∇_X(fY)=f∇_X Y",
+    "\\nabla_X(fY)=f\\nabla_X Y"
+  ],
+  [
+    "∇_X(fY)=Y(f)X",
+    "\\nabla_X(fY)=Y(f)X"
+  ],
+  [
+    "T(X,Y)=∇_X Y−∇_Y X−[X,Y]",
+    "T(X,Y)=\\nabla_X Y-\\nabla_Y X-[X,Y]"
+  ],
+  [
+    "T(X,Y)=∇_X Y+∇_Y X",
+    "T(X,Y)=\\nabla_X Y+\\nabla_Y X"
+  ],
+  [
+    "∇_(∂x)(x²∂y)",
+    "\\nabla_{\\partial_x}(x^2\\partial_y)"
+  ],
+  [
+    "∂y",
+    "\\partial_y"
+  ],
+  [
+    "∇_{γ'}V=0",
+    "\\nabla_{\\gamma'}V=0"
+  ],
+  [
+    "d g(V,V)/dt=2g(∇V,V)=0",
+    "\\frac{d g(V,V)}{dt}=2g(\\nabla V,V)=0"
+  ],
+  [
+    "R(X,Y)Z=∇_X∇_Y Z−∇_Y∇_X Z−∇_[X,Y]Z",
+    "R(X,Y)Z=\\nabla_X\\nabla_Y Z-\\nabla_Y\\nabla_X Z-\\nabla_{[X,Y]}Z"
+  ],
+  [
+    "∇_{γ'}γ'=0",
+    "\\nabla_{\\gamma'}\\gamma'=0"
+  ],
+  [
+    "∇_{γ'}γ'=γ'",
+    "\\nabla_{\\gamma'}\\gamma'=\\gamma'"
+  ],
+  [
+    "∫H dB",
+    "\\int H\\,dB"
+  ],
+  [
+    "E∫H²dt<∞",
+    "E\\int H^2\\,dt<\\infty"
+  ],
+  [
+    "E∫H dB=E∫H dt",
+    "E\\int H\\,dB=E\\int H\\,dt"
+  ],
+  [
+    "P=∫ρ(g)dg",
+    "P=\\int\\rho(g)\\,dg"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
