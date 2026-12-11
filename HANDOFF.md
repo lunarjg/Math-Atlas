@@ -425,3 +425,6 @@ All 4,856 existing IDs scanned via the actual challenge registration code in two
 
 ### Second formula migration pass (2026-12-11)
 Added 176 explicitly reviewed compound formula strings, with exact raw-span and KaTeX parse fixtures. Algebra priority: quotients, homomorphisms, direct products/sums, field and ring notation, linear/module expressions; plus representative contour integrals and homology notation. Isolated raw-to-TeX fixtures 176/176 passed. No question or grading values edited. Native KaTeX CI from initial integration succeeded (48735437220); full second-pass bank parsing and browser checks pending. Unconverted expressions still need manual review.
+
+### Third residual pass (2026-12-11)
+Reviewed 127 additional exact expressions from residual candidate examples, chiefly algebra and analysis. Raw-span fixtures 127/127 passed in isolated JS. Previous complete KaTeX CI 48737535191 succeeded. The remaining-candidate inventory is not an independent mathematical proof/answer review.
