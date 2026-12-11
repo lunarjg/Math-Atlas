@@ -2294,6 +2294,8 @@ const reviewedResiduals=[
   ]
 ];
 for(const [raw,expected] of reviewedResiduals){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].raw,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
+const exponentFixtures=[["eˣ²","e^{x^2}"],["e²ˣ","e^{2x}"],["(e²ˣy)′","(e^{2x}y)'"],["exp(∫2dx)","\\exp\\left(\\int2\\,dx\\right)"]];
+for(const [raw,expected] of exponentFixtures){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
 require('../js/challenge.js');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
