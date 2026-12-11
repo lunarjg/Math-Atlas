@@ -2420,3 +2420,37 @@ for(const q of priority) {
  }
 }
 console.log({generalAlgebraQuestions:priority.length,generalAlgebraResidualFields:0});
+
+// English is presentation only: check complete translations against the original
+// bank, including shuffled choice display, raw-answer grading, and explicit TeX.
+require('../js/quiz-english.js');
+require('../js/quiz-en-general-algebra.js');
+let englishFields=0,englishSpans=0;
+for(const q of priority){
+ assert.ok(MA.quizEnglish.has(q),q.id);
+ const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
+ for(const [field,raw] of fields){
+  const value=MA.quizEnglish.get(q,field,raw,true);
+  assert.ok(value.trim()&&!/[\uac00-\ud7a3]/u.test(value),q.id);
+  assert.equal(MA.quizEnglish.get(q,field,raw,false),raw);
+  const parts=tex.migratedParts(value,true);
+  assert.equal(parts.map(p=>p.raw??p.text).join(''),value,q.id);
+  for(const p of parts.filter(p=>p.kind==='tex')){
+   assert.match(katex.renderToString(p.tex,tex.options(p.display)),/katex-mathml/);
+   englishSpans++;
+  }
+  englishFields++;
+ }
+ assert.equal(MA.challenge.grade(q,q.answer),true);
+ for(const choice of q.choices.filter(s=>s!==q.answer))assert.equal(MA.challenge.grade(q,choice),false);
+}
+const untranslated=MA.challenge.allQuestions().find(q=>!MA.quizEnglish.has(q));
+assert.ok(untranslated);
+assert.equal(MA.quizEnglish.get(untranslated,'prompt',untranslated.prompt,true),untranslated.prompt);
+MA.settings={prefs:{language:'ko',quizLanguage:'en'}};
+assert.equal(MA.quizEnglish.mode(),true);
+MA.settings.prefs.quizLanguage='ko';
+assert.equal(MA.quizEnglish.mode(),false);
+MA.settings.prefs.quizLanguage='auto';MA.settings.prefs.language='en';
+assert.equal(MA.quizEnglish.mode(),true);
+console.log({englishCoverage:MA.quizEnglish.counts(),englishFields,englishSpans});
