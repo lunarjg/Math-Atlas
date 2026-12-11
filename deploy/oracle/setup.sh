@@ -143,8 +143,9 @@ EOF
 chmod 755 /etc/cron.daily/math-atlas-backup
 
 step "Check"
-for _ in $(seq 1 20); do curl -fsS http://127.0.0.1:3000/api/health >/dev/null 2>&1 && break; sleep 1; done
-curl -fsS http://127.0.0.1:3000/api/health && echo
+# The server accepts only its public host name in the Host header, so send it on the local check.
+for _ in $(seq 1 20); do curl -fsS -H "Host: $DOMAIN" http://127.0.0.1:3000/api/health >/dev/null 2>&1 && break; sleep 1; done
+curl -fsS -H "Host: $DOMAIN" http://127.0.0.1:3000/api/health && echo
 if curl -fsS --max-time 60 --retry 6 --retry-delay 10 --retry-all-errors "$ORIGIN/api/health" >/dev/null 2>&1; then
   echo "HTTPS works: $ORIGIN"
 else
