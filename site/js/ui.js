@@ -107,7 +107,7 @@ MA.ui = (() => {
         h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), MA.mathText.render(choice)))));
     const body = h('div', { class: 'quiz' },
-      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);
+      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), questions.some(MA.mathText.cyclicNotation) ? h('p', {class:'setting-help'}, MA.mathText.render(tr('표기: \\(C_n\\)은 order가 \\(n\\)인 cyclic group을 뜻합니다.', 'Notation: \\(C_n\\) denotes a cyclic group of order \\(n\\).'))) : null, groups);
     const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
     const submit = document.querySelector('#dialogWrap [data-dialog=true]');
     submit.disabled = true;
@@ -125,7 +125,7 @@ MA.ui = (() => {
       graded.map((g, i) => h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
         h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(g.q.prompt)),
         g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.q.written ? g.given.trim() || '—' : MA.mathText.render(g.given.trim() || '—'))),
-        h('p', null, tr('정답: ', 'Answer: '), h('strong', null, g.q.written ? g.q.answer : MA.mathText.render(g.q.answer))),
+        h('p', null, tr('정답: ', 'Answer: '), h('strong', { 'data-raw-answer': g.q.answer }, MA.mathText.renderAnswer(g.q))),
         h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(g.q.why)))));
     if (passed) { await dialog(tr('채점 결과 · 통과', 'Results · passed'), review, [{ label: tr('확인', 'OK'), value: true, primary: true }]); return true }
     const retry = await dialog(tr('채점 결과 · 해설', 'Results and explanations'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
