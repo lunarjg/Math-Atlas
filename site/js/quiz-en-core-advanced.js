@@ -1678,5 +1678,377 @@ MA.quizEnglish.register({
       "Always a closed set",
       "Always all of \\(\\mathbb C\\)"
     ]
+  },
+  "at.cohomology.direction": {
+    "source": [
+      "연속함수 f:X→Y가 정수계수 코호몰로지에 유도하는 사상의 방향은?",
+      "코호몰로지는 반변함자이다.",
+      "Hⁿ(Y)→Hⁿ(X)",
+      "Hⁿ(X)→Hⁿ(Y)",
+      "Hₙ(Y)→Hₙ(X)"
+    ],
+    "en": [
+      "In which direction does the map induced by a continuous map \\(f:X\\to Y\\) on integral cohomology go?",
+      "Cohomology is a contravariant functor.",
+      "\\(H^n(Y)\\to H^n(X)\\)",
+      "\\(H^n(X)\\to H^n(Y)\\)",
+      "\\(H_n(Y)\\to H_n(X)\\)"
+    ]
+  },
+  "at.cohomology.sphere": {
+    "source": [
+      "S⁴의 비영 정수계수 코호몰로지 차수들의 집합을 입력하라.",
+      "S⁴의 0차와 4차 호몰로지만 ℤ이고 torsion이 없어 UCT를 적용한다."
+    ],
+    "en": [
+      "Enter the set of degrees in which the integral cohomology of \\(S^4\\) is nonzero.",
+      "Only the zeroth and fourth homology groups are \\(\\mathbb Z\\). There is no torsion, so apply the universal coefficient theorem."
+    ]
+  },
+  "at.cohomology.torus": {
+    "source": [
+      "T²의 0,1,2차 정수계수 코호몰로지의 자유 랭크를 순서대로 입력하라.",
+      "T²의 cellular differential이 모두 0이다."
+    ],
+    "en": [
+      "Enter the ranks of the integral cohomology groups of \\(T^2\\) in degrees 0, 1, and 2, in that order.",
+      "All cellular differentials of the torus vanish."
+    ]
+  },
+  "at.cohomology.uct": {
+    "source": [
+      "ℝP²의 H²(ℝP²;ℤ)는?",
+      "UCT에서 Hom(H₂,ℤ)=0, Ext¹(H₁,ℤ)=ℤ/2ℤ이다.",
+      "ℤ/2ℤ",
+      "0",
+      "ℤ"
+    ],
+    "en": [
+      "Compute \\(H^2(\\mathbb{RP}^2;\\mathbb Z)\\).",
+      "By the universal coefficient theorem, \\(\\operatorname{Hom}(H_2,\\mathbb Z)=0\\) and \\(\\operatorname{Ext}^1(H_1,\\mathbb Z)=\\mathbb Z/2\\mathbb Z\\).",
+      "\\(\\mathbb Z/2\\mathbb Z\\)",
+      "0",
+      "\\(\\mathbb Z\\)"
+    ]
+  },
+  "at.cohomology.cup": {
+    "source": [
+      "코호몰로지에서 차수 p,q인 클래스의 cup product의 차수는?",
+      "cup product는 차수를 더하는 곱이다.",
+      "p+q",
+      "pq",
+      "p−q"
+    ],
+    "en": [
+      "What is the degree of the cup product of classes of degrees \\(p,q\\)?",
+      "The cup product adds degrees.",
+      "\\(p+q\\)",
+      "\\(pq\\)",
+      "\\(p-q\\)"
+    ]
+  },
+  "at.cohomology.graded": {
+    "source": [
+      "정수계수 코호몰로지에서 차수 p,q의 클래스 a,b에 대한 graded commutativity는?",
+      "cup product는 graded commutative이다.",
+      "a∪b=(−1)^(pq)b∪a",
+      "a∪b=b∪a 항상",
+      "a∪b=(−1)^(p+q)b∪a"
+    ],
+    "en": [
+      "What is the graded commutativity identity for integral cohomology classes \\(a,b\\) of degrees \\(p,q\\), respectively?",
+      "The cup product is graded commutative.",
+      "\\(a\\smile b=(-1)^{pq}b\\smile a\\)",
+      "Always \\(a\\smile b=b\\smile a\\)",
+      "\\(a\\smile b=(-1)^{p+q}b\\smile a\\)"
+    ]
+  },
+  "at.cohomology.odd": {
+    "source": [
+      "홀수 차수 정수계수 코호몰로지 클래스 a의 제곱에 대해 항상 참인 것은?",
+      "graded commutativity로 a∪a=−a∪a이다. 2-torsion이 있으면 제곱이 비영일 수 있다.",
+      "2(a∪a)=0",
+      "a∪a=0 항상",
+      "a∪a는 무한 위수이다 항상"
+    ],
+    "en": [
+      "What is always true of the square of an odd-degree integral cohomology class \\(a\\)?",
+      "Graded commutativity gives \\(a\\smile a=-a\\smile a\\). The square may be nonzero in the presence of 2-torsion.",
+      "\\(2(a\\smile a)=0\\)",
+      "Always \\(a\\smile a=0\\)",
+      "The square always has infinite order."
+    ]
+  },
+  "at.cohomology.rp": {
+    "source": [
+      "ℝP⁴의 F₂ 계수 코호몰로지가 비영인 차수 집합은?",
+      "H*(ℝP⁴;F₂)≅F₂[x]/(x⁵), deg x=1이다."
+    ],
+    "en": [
+      "Enter the set of degrees in which the cohomology of \\(\\mathbb{RP}^4\\) with \\(\\mathbb F_2\\) coefficients is nonzero.",
+      "\\(H^*(\\mathbb{RP}^4;\\mathbb F_2)\\cong \\mathbb F_2[x]/(x^5)\\), where \\(\\deg x=1\\)."
+    ]
+  },
+  "at.cohomology.naturality": {
+    "source": [
+      "연속함수 f:X→Y와 코호몰로지 클래스 a,b∈H*(Y)에 대해?",
+      "cup product의 자연성이다.",
+      "f*(a∪b)=f*(a)∪f*(b)",
+      "f*는 cup product를 항상 0으로 보낸다",
+      "f*(a∪b)=f*(a)+f*(b)"
+    ],
+    "en": [
+      "Given a continuous map \\(f:X\\to Y\\) and classes \\(a,b\\in H^*(Y)\\), which identity holds?",
+      "This is naturality of the cup product.",
+      "\\(f^*(a\\smile b)=f^*(a)\\smile f^*(b)\\)",
+      "The pullback always sends cup products to zero.",
+      "\\(f^*(a\\smile b)=f^*(a)+f^*(b)\\)"
+    ]
+  },
+  "at.cohomology.cp": {
+    "source": [
+      "ℂP³에서 차수 2 생성원 x의 최대 비영 거듭제곱의 지수를 입력하라.",
+      "H*(ℂP³;ℤ)≅ℤ[x]/(x⁴), deg x=2이다."
+    ],
+    "en": [
+      "For a degree-two generator \\(x\\) of the integral cohomology of \\(\\mathbb{CP}^3\\), enter the largest exponent for which its power is nonzero.",
+      "\\(H^*(\\mathbb{CP}^3;\\mathbb Z)\\cong \\mathbb Z[x]/(x^4)\\), where \\(\\deg x=2\\)."
+    ]
+  },
+  "at.cohomology.rp1": {
+    "source": [
+      "H¹(ℝP²;ℤ)는?",
+      "UCT에서 Hom(ℤ/2,ℤ)=0이고 Ext(H₀,ℤ)=0이다.",
+      "0",
+      "ℤ/2",
+      "ℤ"
+    ],
+    "en": [
+      "Compute \\(H^1(\\mathbb{RP}^2;\\mathbb Z)\\).",
+      "In the universal coefficient theorem, \\(\\operatorname{Hom}(\\mathbb Z/2\\mathbb Z,\\mathbb Z)=0\\) and \\(\\operatorname{Ext}(H_0,\\mathbb Z)=0\\).",
+      "0",
+      "\\(\\mathbb Z/2\\mathbb Z\\)",
+      "\\(\\mathbb Z\\)"
+    ]
+  },
+  "at.cohomology.cp-ring": {
+    "source": [
+      "ℂP⁴에서 generator x∈H²의 x³가 속하는 cohomological degree는?",
+      "cup product degree를 더한다."
+    ],
+    "en": [
+      "For a generator \\(x\\in H^2\\) of the cohomology of \\(\\mathbb{CP}^4\\), what is the cohomological degree of \\(x^3\\)?",
+      "Degrees add under the cup product."
+    ]
+  },
+  "at.cohomology.wedge2": {
+    "source": [
+      "S²∨S²의 H²(−;ℤ)의 자유 랭크는?",
+      "reduced cohomology의 직합이다."
+    ],
+    "en": [
+      "What is the rank of \\(H^2(S^2\\vee S^2;\\mathbb Z)\\)?",
+      "Use the direct sum of reduced cohomology groups."
+    ]
+  },
+  "at.cohomology.rp-square": {
+    "source": [
+      "ℝP⁵의 mod 2 generator t∈H¹에서 t⁶의 값은?",
+      "ring은 F₂[t]/(t⁶)이다.",
+      "0",
+      "degree 6의 비영 생성원",
+      "1"
+    ],
+    "en": [
+      "For the mod-2 generator \\(t\\in H^1\\) of \\(\\mathbb{RP}^5\\), what is \\(t^6\\)?",
+      "The cohomology ring is \\(\\mathbb F_2[t]/(t^6)\\).",
+      "0",
+      "A nonzero generator in degree six",
+      "1"
+    ]
+  },
+  "at.cohomology.sphere-degree": {
+    "source": [
+      "degree −4인 f:S²→S²의 H²(−;ℤ) pullback은 몇 배 사상인가?",
+      "degree를 곱한다."
+    ],
+    "en": [
+      "By what integer does the pullback on \\(H^2(-;\\mathbb Z)\\) induced by a map \\(f:S^2\\to S^2\\) of degree −4 multiply?",
+      "The induced map is multiplication by the degree."
+    ]
+  },
+  "at.cellular.cellular": {
+    "source": [
+      "CW 복합체의 cellular chain group Cₙ(X;ℤ)는?",
+      "Cₙ=Hₙ(Xⁿ,Xⁿ⁻¹;ℤ)이다.",
+      "n-cell들을 기저로 하는 자유 아벨군",
+      "항상 ℤ",
+      "항상 유한 아벨군"
+    ],
+    "en": [
+      "What is the cellular chain group \\(C_n(X;\\mathbb Z)\\) of a CW complex?",
+      "By definition, \\(C_n=H_n(X^n,X^{n-1};\\mathbb Z)\\).",
+      "The free abelian group with basis the n-cells",
+      "Always \\(\\mathbb Z\\)",
+      "Always a finite abelian group"
+    ]
+  },
+  "at.cellular.euler": {
+    "source": [
+      "유한 CW 복합체의 0,1,2-cell 수가 각각 2,5,3이고 고차 cell은 없다. Euler characteristic은?",
+      "교대합 2−5+3=0이다."
+    ],
+    "en": [
+      "A finite CW complex has 2 zero-cells, 5 one-cells, and 3 two-cells, with no higher-dimensional cells. Find its Euler characteristic.",
+      "The alternating sum is \\(2-5+3=0\\)."
+    ]
+  },
+  "at.cellular.moore": {
+    "source": [
+      "S²에 degree 4 사상으로 3-cell을 붙인 공간의 비영 reduced integral homology는?",
+      "cellular differential ∂₃:ℤ→ℤ는 4배 사상이다.",
+      "차수 2에서 ℤ/4ℤ",
+      "차수 3에서 ℤ/4ℤ",
+      "차수 2에서 ℤ"
+    ],
+    "en": [
+      "What is the nonzero reduced integral homology of the space obtained by attaching a 3-cell to \\(S^2\\) by a map of degree four?",
+      "The cellular differential \\(\\partial_3:\\mathbb Z\\to \\mathbb Z\\) is multiplication by four.",
+      "\\(\\mathbb Z/4\\mathbb Z\\) in degree two",
+      "\\(\\mathbb Z/4\\mathbb Z\\) in degree three",
+      "\\(\\mathbb Z\\) in degree two"
+    ]
+  },
+  "at.cellular.wedge": {
+    "source": [
+      "S²∨S³의 비영 정수계수 호몰로지 차수 집합은?",
+      "각 구면의 reduced homology를 직합하고 H₀=ℤ이다."
+    ],
+    "en": [
+      "Enter the set of degrees in which the integral homology of \\(S^2\\vee S^3\\) is nonzero.",
+      "Take the direct sum of the reduced homology groups of the spheres; \\(H_0=\\mathbb Z\\)."
+    ]
+  },
+  "at.cellular.graph": {
+    "source": [
+      "연결된 유한 그래프에서 꼭짓점 8개, 변 13개일 때 H₁의 자유 랭크는?",
+      "χ=8−13=−5=1−rank H₁이다."
+    ],
+    "en": [
+      "A connected finite graph has 8 vertices and 13 edges. Find the rank of \\(H_1\\).",
+      "\\(\\chi=8-13=-5=1-\\operatorname{rank}H_1\\)."
+    ]
+  },
+  "at.cellular.rp-boundary": {
+    "source": [
+      "표준 CW 구조 ℝP⁴에서 정수계수 cellular differential ∂₄의 절댓값은?",
+      "실사영공간의 cellular differential은 짝수 차수에서 2배, 홀수 차수에서 0이다."
+    ],
+    "en": [
+      "What is the absolute value of the integral cellular differential \\(\\partial_4\\) in the standard CW structure on \\(\\mathbb{RP}^4\\)?",
+      "The cellular differential of real projective space is multiplication by two in positive even degrees and zero in odd degrees."
+    ]
+  },
+  "at.cellular.pair": {
+    "source": [
+      "H₂(D²,S¹;ℤ)는?",
+      "pair의 long exact sequence에서 H₂(D²,S¹)≅H₁(S¹)이다.",
+      "ℤ",
+      "0",
+      "ℤ/2ℤ"
+    ],
+    "en": [
+      "Compute \\(H_2(D^2,S^1;\\mathbb Z)\\).",
+      "The long exact sequence of the pair gives \\(H_2(D^2,S^1)\\cong H_1(S^1)\\).",
+      "\\(\\mathbb Z\\)",
+      "0",
+      "\\(\\mathbb Z/2\\mathbb Z\\)"
+    ]
+  },
+  "at.cellular.torsion": {
+    "source": [
+      "한 0-cell, 한 1-cell, 그리고 degree 6으로 부착한 한 2-cell을 가진 CW 복합체에서 H₀,H₁,H₂의 자유 랭크를 순서대로 입력하라.",
+      "H₀=ℤ, H₁=ℤ/6ℤ, H₂=0이다."
+    ],
+    "en": [
+      "A CW complex has one 0-cell, one 1-cell, and one 2-cell attached by a degree-six map. Enter the ranks of \\(H_0,H_1,H_2\\) in order.",
+      "\\(H_0=\\mathbb Z,\\ H_1=\\mathbb Z/6\\mathbb Z,\\ H_2=0\\)."
+    ]
+  },
+  "at.cellular.vanish": {
+    "source": [
+      "차원 d인 CW 복합체의 n>d인 정수계수 호몰로지는?",
+      "해당 차수의 cellular chain group이 0이다.",
+      "0",
+      "항상 ℤ",
+      "항상 무한 순환군"
+    ],
+    "en": [
+      "What is the integral homology in degree \\(n>d\\) of a CW complex of dimension \\(d\\)?",
+      "The cellular chain group in that degree is zero.",
+      "0",
+      "Always \\(\\mathbb Z\\)",
+      "Always an infinite cyclic group"
+    ]
+  },
+  "at.cellular.cp": {
+    "source": [
+      "ℂP²의 표준 CW 구조에서 cell이 있는 차수들의 집합은?",
+      "복소사영공간은 각 짝수 차수에 cell 하나씩을 가진다."
+    ],
+    "en": [
+      "Enter the set of dimensions in which the standard CW structure of \\(\\mathbb{CP}^2\\) has cells.",
+      "Complex projective space has one cell in each even dimension from zero through its real dimension."
+    ]
+  },
+  "at.cellular.rp5": {
+    "source": [
+      "표준 CW structure ℝP⁵의 정수계수 cellular differential ∂₅의 절댓값은?",
+      "홀수 차수 differential은 0이다."
+    ],
+    "en": [
+      "What is the absolute value of the integral cellular differential \\(\\partial_5\\) in the standard CW structure of \\(\\mathbb{RP}^5\\)?",
+      "The differential in odd degrees is zero."
+    ]
+  },
+  "at.cellular.cells3": {
+    "source": [
+      "ℂP³의 표준 CW structure에서 cell 총 개수는?",
+      "차수 0,2,4,6에 하나씩이다."
+    ],
+    "en": [
+      "How many cells are in the standard CW structure of \\(\\mathbb{CP}^3\\)?",
+      "There is one cell in each of dimensions 0, 2, 4, and 6."
+    ]
+  },
+  "at.cellular.moore2": {
+    "source": [
+      "S³에 degree 9 map으로 4-cell을 붙인 공간의 H₃(−;ℤ)의 위수는?",
+      "cellular differential이 9배이다."
+    ],
+    "en": [
+      "A 4-cell is attached to \\(S^3\\) by a map of degree nine. What is the order of the resulting space's third integral homology group?",
+      "The cellular differential is multiplication by nine."
+    ]
+  },
+  "at.cellular.chi": {
+    "source": [
+      "finite CW complex의 cell counts가 c₀=1,c₁=2,c₂=4,c₃=1이고 나머지 0이면 χ는?",
+      "1−2+4−1=2이다."
+    ],
+    "en": [
+      "A finite CW complex has cell counts \\(c_0=1,c_1=2,c_2=4,c_3=1\\) and no other cells. Find \\(\\chi\\).",
+      "\\(1-2+4-1=2\\)."
+    ]
+  },
+  "at.cellular.bouquet": {
+    "source": [
+      "한 vertex와 5개의 loop edges로 된 CW complex의 H₁ 자유 랭크는?",
+      "모든 loop의 boundary는 0이다."
+    ],
+    "en": [
+      "Find the rank of \\(H_1\\) of a CW complex consisting of one vertex and five loop edges.",
+      "The boundary of each loop edge is zero."
+    ]
   }
 });
