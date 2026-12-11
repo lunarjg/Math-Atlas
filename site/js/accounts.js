@@ -113,6 +113,20 @@ MA.accounts = (() => {
     sync(snapshot());
   }
   const signedIn = () => access().kind === 'server' && Boolean(known.user);
+  // "Remember me", shared by the title screen and the friends panel: on keeps the username on this
+  // device and asks for a 30-day session; off forgets the username and asks for a browser-session
+  // cookie. Both forms always send the choice. The page never stores passwords.
+  const REMEMBER_KEY = 'math-atlas-remember-v1', USERNAME_RE = /^[A-Za-z0-9_]{3,32}$/;
+  function remembered() {
+    try {
+      const r = JSON.parse(localStorage.getItem(REMEMBER_KEY));
+      if (r && typeof r === 'object') return { on: r.on !== false, username: typeof r.username === 'string' && USERNAME_RE.test(r.username) ? r.username : '' };
+    } catch { }
+    return { on: true, username: '' };
+  }
+  function remember(on, username) {
+    try { localStorage.setItem(REMEMBER_KEY, JSON.stringify(on ? { on: true, username } : { on: false })) } catch { }
+  }
   const checkName = username => api('username', 'POST', { username });
   // An inline note under a sign-up username field that says whether the name is free.
   function nameHint(input, attrs = {}) {
@@ -209,7 +223,9 @@ MA.accounts = (() => {
       account();
     }
     function auth(signup) {
+      const saved = remembered();
       const nameField = usernameInput(t("계정 아이디", "Username"), { autocomplete: 'username' });
+      if (!signup && saved.on && saved.username) nameField.querySelector('input').value = saved.username;
       const form = h('form', { class: 'online-form' },
         signup ? null : h('p', null, t("로그인하면 아이디로 친구를 추가하고 레벨 랭킹을 볼 수 있어요.", "Sign in to add friends by username and see the level ranking.")),
         nameField,
@@ -218,6 +234,8 @@ MA.accounts = (() => {
           type: 'password', name: 'password', required: true, minlength: '10', maxlength: '128',
           autocomplete: signup ? 'new-password' : 'current-password',
         })),
+        h('label', { class: 'toggle online-remember' }, h('input', { type: 'checkbox', name: 'remember', id: 'onlineRemember', checked: saved.on }),
+          h('span', null, t("로그인 정보 기억하기", "Remember me"), h('small', null, t("아이디를 이 기기에 기억하고 30일 동안 로그인 상태를 유지해요. 끄면 브라우저를 닫을 때 로그아웃돼요.", "Keeps your username on this device and keeps you signed in for 30 days. Off, you are signed out when the browser closes.")))),
         signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요. 친구는 이 아이디로 요청을 보낼 수 있어요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password. Friends can send requests to this username.")) : null,
         h('div', { class: 'row' }, submit(signup ? t("가입하기", "Sign up") : t("로그인", "Sign in")),
           (publicSignup || inviteToken()) ? button(signup ? t("로그인으로", "Back to sign in") : (publicSignup ? t("새 계정 만들기", "Create an account") : t("초대로 가입", "Join with an invitation")), () => { status.textContent = ''; auth(!signup) })
@@ -225,10 +243,12 @@ MA.accounts = (() => {
       form.addEventListener('submit', e => {
         e.preventDefault();
         run(async () => {
+          const keep = form.elements.remember.checked;
           session = await api(signup ? 'signup' : 'login', 'POST', {
-            username: form.elements.username.value.trim(), password: form.elements.password.value,
+            username: form.elements.username.value.trim(), password: form.elements.password.value, remember: keep,
             ...(signup ? { invite: inviteToken() } : {}),
           });
+          remember(keep, session.user ? session.user.username : form.elements.username.value.trim());
           if (signup) history.replaceState(history.state, '', location.pathname + location.search);
           form.elements.password.value = '';
           await showSession();
@@ -257,7 +277,13 @@ MA.accounts = (() => {
     const rankRow = (rank, r) => h('li', { class: 'rank-row' + (r.me ? ' me' : '') },
       h('strong', { class: 'rank-n' }, rank + t('위', '.')),
       h('span', null, '@' + r.username + (r.me ? t(' (나)', ' (me)') : ''), h('small', null, describe(r))));
+    // Scores are what each player's browser reports; the server does not check them (MA-01).
+    const unverified = () => h('small', { class: 'rank-unverified', 'data-rank': 'unverified' },
+      t("순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.", "Levels and XP in this ranking are reported by each player and are not verified by the server."));
     function ranking() {
+      return [unverified(), ...rankingRows()];
+    }
+    function rankingRows() {
       if (board === 'friends') {
         const friends = lists ? lists.friends : [];
         const rows = [{ username: session.user.username, ...snapshotOf(A), me: true },
@@ -338,7 +364,7 @@ MA.accounts = (() => {
         toggle('shareLevel', t("친구에게 내 레벨 공개", "Show my level to friends"),
           t("닉네임·칭호·레벨·총 XP만 수락한 친구에게 보이고, 레벨이 오르면 자동으로 갱신돼요. 책과 장별 진도는 이 기기에만 있어요.", "Only your nickname, title, level and total XP are shown to accepted friends, and they update as you level up. Book and chapter progress stay on this device."),
           Boolean(session.profile), on => run(async () => {
-            if (on) await api('profile', 'PUT', snapshot); else await api('profile', 'DELETE', {});
+            if (on) await api('profile', 'PUT', { ...snapshot, share: true }); else await api('profile', 'DELETE', {});
             session.profile = known.profile; everyone = null;
             if (board === 'all') everyone = await api('ranking');
             account();
@@ -347,7 +373,7 @@ MA.accounts = (() => {
         toggle('joinRanking', t("전체 랭킹에 참여", "Join the ranking for everyone"),
           t("로그인한 모든 플레이어가 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 켜면 친구 공개도 함께 켜져요.", "Every signed-in player can see your username, nickname, title, level and total XP. Turning this on also shares your level with friends."),
           Boolean(session.profile?.ranked), on => run(async () => {
-            if (on || session.profile) await api('profile', 'PUT', { ...snapshot, ranked: on });
+            if (on || session.profile) await api('profile', 'PUT', { ...snapshot, ranked: on, ...(on ? { share: true } : {}) });
             session.profile = known.profile;
             everyone = await api('ranking');
             account();
@@ -363,6 +389,6 @@ MA.accounts = (() => {
   }
   const currentUser = () => known.user;
   async function logout() { clearTimeout(syncTimer); syncNext = null; await api('logout', 'POST', {}) }
-  return { panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint };
+  return { panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint, remembered, remember };
 
 })();

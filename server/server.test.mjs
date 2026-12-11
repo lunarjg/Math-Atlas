@@ -72,9 +72,11 @@ test('accounts persist across restart; session rotation, logout and credential s
   assert.equal((await f.send('GET','/api/session',undefined,s.cookie)).data.user,null);
   assert.equal((await f.send('POST','/api/logout',{},login.cookie)).status,200);
   assert.equal((await f.send('GET','/api/session',undefined,login.cookie)).data.user,null);
-  // Remember me: on (the default) keeps the cookie 30 days; off makes a browser-session cookie
-  // that the server also drops after a day.
-  assert.match(login.headers['set-cookie'][0],/Max-Age=2592000/);
+  // Remember me: only an explicit `remember: true` gets the 30-day cookie; leaving it out or false
+  // makes a browser-session cookie that the server also drops after a day.
+  assert.ok(!/Max-Age/.test(login.headers['set-cookie'][0]),'a sign-in without a choice is not remembered');
+  const kept=await f.send('POST','/api/login',{username:'atlas_123',password,remember:true});
+  assert.match(kept.headers['set-cookie'][0],/Max-Age=2592000/);
   const once=await f.send('POST','/api/login',{username:'atlas_123',password,remember:false});
   assert.equal(once.status,200);
   assert.ok(!/Max-Age/.test(once.headers['set-cookie'][0]),'an unremembered session cookie ends with the browser');
@@ -104,10 +106,19 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.equal((await to('POST','/accept','aaa',b)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
+  // Without `share: true` an update cannot create a profile.
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
+  assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
+  assert.equal((await send('PUT','/api/profile',{...profile,share:true},a)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile}]);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   assert.equal((await send('DELETE','/api/profile',{},a)).status,200);
+  assert.equal((await peers(b)).friends[0].profile,null);
+  // An automatic update that arrives after the revoke (a late request, another tab) changes nothing.
+  const late=await send('PUT','/api/profile',{...profile,level:9,totalXP:999},a);
+  assert.equal(late.status,200);
+  assert.equal(late.data.profile,null);
   assert.equal((await peers(b)).friends[0].profile,null);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
@@ -223,7 +234,7 @@ test('the level ranking lists only players who opted in, in XP order, with the c
   const players={};
   for (const [name,level,totalXP,ranked] of [['rank_a',5,900,true],['rank_b',7,1500,true],['rank_c',9,3000,false],['rank_d',5,900,true],['rank_e',2,50,undefined]]) {
     players[name]=(await f.signup(name)).cookie;
-    const data={nick:name.toUpperCase(),title:'',level,totalXP,...(ranked===undefined?{}:{ranked})};
+    const data={nick:name.toUpperCase(),title:'',level,totalXP,share:true,...(ranked===undefined?{}:{ranked})};
     assert.equal((await f.send('PUT','/api/profile',data,players[name])).status,200);
   }
   assert.equal((await f.send('GET','/api/ranking')).status,401);
@@ -241,6 +252,9 @@ test('the level ranking lists only players who opted in, in XP order, with the c
   assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
   // Stopping sharing removes the player from the ranking too.
   await f.send('DELETE','/api/profile',{},players.rank_b);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
+  // A late automatic update with `ranked` cannot put a revoked player back into the ranking.
+  await f.send('PUT','/api/profile',{nick:'B',title:'',level:99,totalXP:99999,ranked:true},players.rank_b);
   assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
 });
 

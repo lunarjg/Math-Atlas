@@ -36,3 +36,4 @@ jobs:
           node site/tests/library.test.cjs
           node site/tests/written-quiz.test.cjs
           node site/tests/question-banks.test.cjs
+          node site/tests/study-xp.test.cjs

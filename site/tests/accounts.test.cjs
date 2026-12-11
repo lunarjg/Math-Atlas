@@ -82,13 +82,15 @@ async function main() {
     await alice.locator('#shareLevel').check();
     await expectText(alice, '친구에게 내 레벨을 공개했어요.');
     const shared = requests.find(r => r.method() === 'PUT' && r.url().endsWith('/api/profile')).postDataJSON();
-    assert.deepEqual(Object.keys(shared).sort(), ['level', 'nick', 'title', 'totalXP']);
+    assert.deepEqual(Object.keys(shared).sort(), ['level', 'nick', 'share', 'title', 'totalXP']);
+    assert.equal(shared.share, true, 'only the explicit choice creates the shared profile');
     await refresh(bob);
     await bob.locator('.online-person small', { hasText: '0 XP' }).waitFor();
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
     // A shared summary follows the player: a new nickname reaches friends without sharing again.
     await alice.evaluate(() => MA.app.setProfile({ nick: 'Synthetic Alice' }));
-    await alice.waitForResponse(r => r.url().endsWith('/api/profile') && r.request().method() === 'PUT' && r.request().postDataJSON().nick === 'Synthetic Alice');
+    const auto = await alice.waitForResponse(r => r.url().endsWith('/api/profile') && r.request().method() === 'PUT' && r.request().postDataJSON().nick === 'Synthetic Alice');
+    assert.equal(auto.request().postDataJSON().share, undefined, 'automatic updates cannot create a profile');
     await refresh(bob);
     await bob.locator('.online-person small', { hasText: 'Synthetic Alice' }).waitFor();
     // The ranking for everyone lists only players who joined it.
@@ -97,6 +99,7 @@ async function main() {
     await alice.locator('#joinRanking').check();
     await expectText(alice, '전체 랭킹에 참여했어요.');
     await online(alice).locator('.online-ranking .rank-row.me', { hasText: '@test_alice' }).waitFor();
+    await expectText(alice, '순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.');
     await refresh(bob);
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
     await expectText(bob, '전체 랭킹에 참여하면 내 순위도 보여요. 참여 1명');
@@ -110,14 +113,23 @@ async function main() {
     await expectText(bob, '공유한 학습 요약이 없어요.');
     await btn(alice, '로그아웃').click();
     await expectText(alice, '로그아웃했어요.');
-    await alice.getByLabel('계정 아이디').fill('test_alice');
+    // "Remember me" in the panel: on by default after signing up, so the username is filled in.
+    assert.equal(await alice.getByLabel('계정 아이디').inputValue(), 'test_alice', 'the panel fills in a remembered username');
+    assert.ok(await alice.locator('#onlineRemember').isChecked());
+    await alice.locator('#onlineRemember').uncheck();
     await alice.getByLabel('비밀번호').fill(password);
-    await btn(alice, '로그인').click();
+    const [loginRequest] = await Promise.all([
+      alice.waitForRequest(r => r.url().endsWith('/api/login')),
+      btn(alice, '로그인').click(),
+    ]);
+    assert.equal(loginRequest.postDataJSON().remember, false, 'the panel sends the choice');
     await expectText(alice, '온라인 친구 목록 (1)');
+    const cookie = (await alice.context().cookies()).find(c => c.name.includes('atlas_session'));
+    assert.equal(cookie.expires, -1, 'an unremembered panel sign-in ends with the browser');
     await open(alice);
     await expectText(alice, '온라인 친구 목록 (1)');
     const saved = await alice.evaluate(() => JSON.stringify(localStorage));
-    assert.ok(!saved.includes(password) && !saved.includes('test_alice') && !saved.includes('test_bob'));
+    assert.ok(!saved.includes(password) && !saved.includes('test_alice') && !saved.includes('test_bob'), 'no password, and no username once "remember me" is off');
     await btn(bob, '친구 삭제').click();
     await bob.locator('[role=dialog]').getByRole('button', { name: '삭제', exact: true }).click();
     await expectText(bob, '온라인 친구 목록 (0)');

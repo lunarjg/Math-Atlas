@@ -58,6 +58,17 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Independent review of site-update: read docs/SITE_UPDATE_INDEPENDENT_REVIEW.md first
+
+The independent review of `c7ffa49` and the status of every item are in
+`docs/SITE_UPDATE_INDEPENDENT_REVIEW.md`. Fixed on `claude/site-update`: MA-01 (rankings now say
+scores are self-reported; a server-verified ranking is not built), MA-03 (study log credit vs
+reset/import), MA-06 (same "remember me" in both sign-in forms; server default is not remembered),
+MA-07 (late automatic profile updates cannot recreate a revoked profile). Still open: MA-02
+(midnight split), MA-04 (definition-first / kind mix in multi-topic chapters), MA-05 (study day
+validation), PR #1 commit `8079d27` (100 questions not yet integrated; do not close PR #1), and the
+Oracle `setup.sh` issues (separate branch). Not merged; a second independent review is planned.
+
 ## Site update branch (claude/site-update, 2026-12-11)
 
 `claude/site-update` = `claude/friends-ranking` (title screen, friends by username, level ranking,
@@ -129,7 +140,7 @@ Added 660 questions (270 analysis, 280 structure, 110 standard definitions/found
 
 Draft `chatgpt/topic-banks`, parent `5957842`. See [applied bank handoff](docs/APPLIED_BANK_HANDOFF.md). Added 100 original questions, 25 topics, 102 previously unmapped chapters and 55 written-answer IDs. Total: 2,981 distinct assigned prompts, 1,314 chapters, 232 playable books, 374 written answers. Candidate matching: Applied Mathematics 36/36 books and Combinatorics 8/8; both remain independently unreviewed and not combat-ready. 42,863 isolated JS checks passed using actual banks/catalog; native CI and independent mathematical review pending. No development merge.
 
-Last updated: 2026-12-11 (`claude/site-update` combines `claude/friends-ranking` — title screen, friends by username, level ranking, sign-out, "remember me", study-time XP — with `claude/question-banks` — the PR 1 question banks in the game; none merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-11 (independent review recorded in `docs/SITE_UPDATE_INDEPENDENT_REVIEW.md`, P0 MA-01/03/06/07 fixed, P1 open; `claude/site-update` combines `claude/friends-ranking` — title screen, friends by username, level ranking, sign-out, "remember me", study-time XP — with `claude/question-banks` — the PR 1 question banks in the game; none merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 

@@ -6,7 +6,6 @@
 (() => {
   const MA = window.MA;
   const KEY = 'math-atlas-title-v1';
-  const REMEMBER_KEY = 'math-atlas-remember-v1';
   const USERNAME = /^[A-Za-z0-9_]{3,32}$/;
   const t = (ko, en) => MA.lang.t(ko, en);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -212,19 +211,9 @@
       return [el('label', { for: id }, label), el('input', { id, name, ...attrs })];
     }
 
-    // "Remember me": keeps the username on this device and the session for 30 days. Off, the
-    // username is forgotten and the session ends when the browser closes. Passwords are never
-    // stored by the page (the browser's own password manager may offer to).
-    function remembered() {
-      try { const r = JSON.parse(localStorage.getItem(REMEMBER_KEY)); return r && typeof r === 'object' ? { on: r.on !== false, username: typeof r.username === 'string' && USERNAME.test(r.username) ? r.username : '' } : { on: true, username: '' } }
-      catch { return { on: true, username: '' } }
-    }
-    function remember(on, username) {
-      try { localStorage.setItem(REMEMBER_KEY, JSON.stringify(on ? { on: true, username } : { on: false })) } catch { }
-    }
-
+    // "Remember me" is shared with the friends panel (MA.accounts.remembered / remember).
     function form(signup) {
-      const invite = MA.accounts.inviteToken(), saved = remembered();
+      const invite = MA.accounts.inviteToken(), saved = MA.accounts.remembered();
       const rows = [
         ...input('username', t('아이디', 'Username'), { type: 'text', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', maxlength: '32', required: true }),
         ...input('password', t('비밀번호', 'Password'), { type: 'password', autocomplete: signup ? 'new-password' : 'current-password', maxlength: '128', required: true }),
@@ -253,7 +242,7 @@
         f.inert = true; card.setAttribute('aria-busy', 'true'); go.textContent = t('확인 중…', 'Checking…');
         try {
           const session = await MA.accounts.api(signup ? 'signup' : 'login', 'POST', { username, password, remember: keep.checked, ...(signup && invite ? { invite } : {}) });
-          remember(keep.checked, session.user ? session.user.username : username);
+          MA.accounts.remember(keep.checked, session.user ? session.user.username : username);
           if (signup && invite) history.replaceState(history.state, '', location.pathname + location.search);
           state.user = session.user;
           state.values = {};

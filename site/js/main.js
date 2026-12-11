@@ -343,14 +343,16 @@
     let p; try { p = JSON.parse(text) } catch { p = null }
     if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
     if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
-    setProgress(tidy(p)); ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
+    setProgress(tidy(p)); MA.study.creditAll(); // the backup's study days stand; only new time adds
+    ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
     return true;
   }
   const importProgress = async file => importText(await file.text());
   async function resetProgress() {
     if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
     try { localStorage.removeItem(visitKey); } catch {}
-    setProgress(MA.friends.ensureProfile(game.empty())); ui.toast(t('초기화했습니다', 'Progress reset'));
+    setProgress(MA.friends.ensureProfile(game.empty())); MA.study.creditAll(); // earlier study time does not come back
+    ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
   async function copyText(text, field) {
@@ -392,11 +394,12 @@
   // Folds the local study log into progress. The level and the shared profile change only when a
   // new study XP point is earned; minutes in between are saved quietly. Returns the XP gained.
   function creditStudy() {
-    const next = game.recordStudy(A.progress, MA.study.log().days);
-    if (!next) return 0;
-    const gained = game.studyXP(next) - game.studyXP(A.progress);
-    if (gained > 0) setProgress(next);
-    else { A.progress = next; try { game.save(A.progress) } catch { } }
+    const r = game.recordStudy(A.progress, MA.study.uncredited());
+    if (!r) return 0;
+    const gained = game.studyXP(r.progress) - game.studyXP(A.progress);
+    if (gained > 0) setProgress(r.progress);
+    else if (r.progress !== A.progress) { A.progress = r.progress; try { game.save(A.progress) } catch { return 0 } }
+    MA.study.markCredited(r.used); // after progress is saved, so a failed save loses nothing
     return gained;
   }
   Object.assign(A, { study, creditStudy, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
@@ -493,10 +496,11 @@
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
     let loaded = tidy(game.load());
-    loaded = game.recordStudy(loaded, MA.study.log().days) || loaded; // time studied before this visit
+    const studied = game.recordStudy(loaded, MA.study.uncredited()); // time studied since the last visit
+    if (studied) loaded = studied.progress;
     A.map = game.summarize(A.cat, loaded);
     const first = game.announce(loaded, A.map); A.progress = first.progress;
-    try { game.save(A.progress) } catch { }
+    try { game.save(A.progress); if (studied) MA.study.markCredited(studied.used) } catch { }
     loadingProgress(8, t('육지와 바닷길을 그리는 중…', 'Charting the land and sea…'));
     A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)));
     loadingProgress(80, t('지도 글꼴을 준비하는 중…', 'Preparing map labels…'));

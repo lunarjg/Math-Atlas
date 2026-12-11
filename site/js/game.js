@@ -64,16 +64,26 @@ MA.game = (() => {
   }
   const studyDayXP = minutes => Math.floor(Math.min(STUDY_DAY_MINUTES, Math.max(0, minutes || 0)) / STUDY_MINUTES_PER_XP);
   const studyXP = p => sum(Object.values(p.study || {}).map(studyDayXP));
-  // Folds a study log ({ 'YYYY-MM-DD': ms }) into progress. Days only grow and stop at 12 hours;
-  // returns null when nothing changes.
-  function recordStudy(p, days) {
-    let next = null;
-    for (const [k, ms] of Object.entries(days || {})) {
-      if (!DAY.test(k) || !Number.isFinite(ms)) continue;
-      const minutes = Math.min(STUDY_DAY_MINUTES, Math.floor(ms / 60000));
-      if (minutes > ((next || p).study?.[k] || 0)) { next = next || { ...p, study: { ...(p.study || {}) } }; next.study[k] = minutes }
+  // Adds new study time ({ 'YYYY-MM-DD': ms not yet credited }) to progress in whole minutes, at
+  // most 12 hours a day. Returns { progress, used } where `used` is the time to mark as credited:
+  // the whole minutes added, or all of it once the day is full (time past the cap earns nothing
+  // and is not kept for later). Returns null when there is nothing to add or consume.
+  function recordStudy(p, deltas) {
+    let next = p, any = false;
+    const used = {};
+    for (const [k, ms] of Object.entries(deltas || {})) {
+      if (!DAY.test(k) || !Number.isFinite(ms) || ms <= 0) continue;
+      const cur = (next.study || {})[k] || 0;
+      if (cur >= STUDY_DAY_MINUTES) { used[k] = ms; any = true; continue }
+      const add = Math.floor(ms / 60000);
+      if (!add) continue;
+      const minutes = Math.min(STUDY_DAY_MINUTES, cur + add);
+      if (next === p) next = { ...p, study: { ...(p.study || {}) } };
+      next.study[k] = minutes;
+      used[k] = minutes === STUDY_DAY_MINUTES ? ms : add * 60000;
+      any = true;
     }
-    return next;
+    return any ? { progress: next, used } : null;
   }
   function load(storage = window.localStorage) {
     try { const p = JSON.parse(storage.getItem(STORE_KEY)); return validProgress(p) ? normalize(p) : empty() } catch { return empty() }

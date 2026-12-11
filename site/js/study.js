@@ -22,10 +22,13 @@
     const read = key => { try { return JSON.parse(storage.getItem(key)) } catch { return null } };
     const write = (key, value) => { try { value === null ? storage.removeItem(key) : storage.setItem(key, JSON.stringify(value)) } catch { } };
 
+    // `credited` (ms per day) is how much of each day the app has already folded into progress as
+    // study XP, so a reset or an import does not bring old time back (see uncredited / markCredited).
     function readLog() {
-      const raw = read(LOG_KEY), log = { v: 1, days: {}, books: {}, sessions: [] };
+      const raw = read(LOG_KEY), log = { v: 1, days: {}, books: {}, sessions: [], credited: {} };
       if (!raw || raw.v !== 1) return log;
       for (const [k, v] of Object.entries(raw.days || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) log.days[k] = num(v);
+      for (const [k, v] of Object.entries(raw.credited || {})) if (k in log.days) log.credited[k] = Math.min(num(v), log.days[k]);
       for (const [k, v] of Object.entries(raw.books || {})) if (BOOK.test(k)) log.books[k] = num(v);
       if (Array.isArray(raw.sessions)) log.sessions = raw.sessions.filter(s => s && BOOK.test(s.book) && Number.isFinite(s.start))
         .map(s => ({ book: s.book, chapter: Number.isInteger(s.chapter) ? s.chapter : null, start: s.start, ms: num(s.ms) })).slice(-MAX_SESSIONS);
@@ -37,9 +40,22 @@
       log.days[day] = (log.days[day] || 0) + ms;
       log.books[book] = (log.books[book] || 0) + ms;
       const keys = Object.keys(log.days).sort();
-      for (const k of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) delete log.days[k];
+      for (const k of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) { delete log.days[k]; delete log.credited[k] }
       write(LOG_KEY, log);
     }
+    // Study time not yet folded into progress, per day.
+    function uncredited() {
+      const log = readLog(), out = {};
+      for (const [k, ms] of Object.entries(log.days)) { const d = ms - (log.credited[k] || 0); if (d > 0) out[k] = d }
+      return out;
+    }
+    function markCredited(used) {
+      const log = readLog();
+      for (const [k, ms] of Object.entries(used || {})) if (k in log.days && ms > 0) log.credited[k] = Math.min(log.days[k], (log.credited[k] || 0) + ms);
+      write(LOG_KEY, log);
+    }
+    // Everything recorded so far counts as credited: after a reset or an import, only new time adds.
+    function creditAll() { const log = readLog(); log.credited = { ...log.days }; write(LOG_KEY, log) }
 
     // Each page owns the open session it is timing. If another window of the same browser takes
     // it over (by recovering it), this page stops timing so no time is counted twice.
@@ -120,6 +136,7 @@
         const totals = api.totals(done.book);
         return { ...done, today: totals.today, bookTotal: totals.book };
       },
+      uncredited, markCredited, creditAll,
       totals(book) { const log = readLog(); return { today: log.days[dayKey(now())] || 0, book: book ? log.books[book] || 0 : 0 } },
       log: readLog,
     };

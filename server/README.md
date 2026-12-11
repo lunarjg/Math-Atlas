@@ -48,6 +48,13 @@ Progress is kept per device, so a player who uses two devices shares the level o
 changed last. Databases created before the ranking gain its `ranked` column on start, with nobody
 ranked.
 
+Levels and XP are self-reported by each player's browser; the server does not check them, and the
+rankings say so. `PUT /api/profile` creates a shared summary only with `share: true` (sent by the
+two explicit choices above); automatic updates omit it and only change a summary that still
+exists, so a late update cannot undo turning sharing off. Sign-in and sign-up take an optional
+boolean `remember`: `true` gives the 30-day cookie, anything else a browser-session cookie that
+the server drops after 24 hours. Both sign-in forms send the player's choice.
+
 ## Study library
 
 The same process serves the shared study library (`/api/library/…`). Seats live in the account

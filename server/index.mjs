@@ -132,7 +132,8 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         if (signup && registrationMode === 'invite') keys.push('invite');
         const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite','remember'] : ['remember']);
         if (data.remember !== undefined && typeof data.remember !== 'boolean') throw new HttpError(400, '허용된 항목만 보내 주세요.');
-        const remember = data.remember !== false;
+        // Only an explicit choice gets the 30-day cookie; both sign-in forms always send one.
+        const remember = data.remember === true;
         const fresh=await store.authenticate(path.slice(5),data.username,data.password,clientIp(req),token,data.invite,remember);
         library.revokeInvalidStreams();
         res.setHeader('Set-Cookie',cookie(fresh,remember));
@@ -167,7 +168,7 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
       }
       if (route==='GET /api/ranking') return json(res,200,store.ranking(user.id));
       if (route==='PUT /api/profile' || route==='DELETE /api/profile') {
-        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked']));
+        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked','share']));
         else { await body(req,[]); store.unshare(user.id); }
         return json(res,200,store.session(user));
       }

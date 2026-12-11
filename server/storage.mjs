@@ -98,7 +98,7 @@ export function openStore(filename, registrationMode = 'public') {
     try { const result = fn(); db.exec('COMMIT'); return result; }
     catch (error) { db.exec('ROLLBACK'); throw error; }
   }
-  function issueSession(userId, remember = true) {
+  function issueSession(userId, remember = false) {
     const token = randomBytes(32).toString('hex');
     stmt('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, Date.now() + (remember ? SESSION_DAYS * DAY : SHORT_SESSION_HOURS * 3600000));
     return token;
@@ -116,7 +116,7 @@ export function openStore(filename, registrationMode = 'public') {
     stmt('INSERT INTO signup_invites(digest,expires) VALUES (?,?)').run(hash(token), Date.now() + 7 * DAY);
     return token;
   }
-  async function authenticate(action, name, password, ip, previous, invite, remember = true) {
+  async function authenticate(action, name, password, ip, previous, invite, remember = false) {
     limit('auth-ip:' + ip, 60, 15 * 60000);
     name = username(name);
     if (typeof password !== 'string' || [...password].length < 10 || [...password].length > 128) {
@@ -160,15 +160,24 @@ export function openStore(filename, registrationMode = 'public') {
     return { user: user ? { username: user.username } : null, profile: user ? profile(user.id) : null };
   }
   // `ranked` (optional) joins or leaves the level ranking; when it is left out the choice is kept.
+  // Only `share: true` (an explicit "show my level" or "join the ranking") creates a profile.
+  // Automatic updates leave it out and change an existing profile only, so one that arrives after
+  // the player stopped sharing (a late request, another tab) cannot bring the profile back.
   function saveProfile(id, data) {
-    const { nick, title, level, totalXP, ranked } = data;
+    const { nick, title, level, totalXP, ranked, share } = data;
     const valid = (s,min,max) => typeof s === 'string' && [...s.trim()].length >= min &&
       [...s].length <= max && !/[\u0000-\u001f\u007f]/u.test(s);
     if (!valid(nick,1,20) || !valid(title,0,80) || !Number.isInteger(level) || level<1 || level>1000000 ||
-        !Number.isInteger(totalXP) || totalXP<0 || totalXP>1e9 || (ranked !== undefined && typeof ranked !== 'boolean')) {
+        !Number.isInteger(totalXP) || totalXP<0 || totalXP>1e9 || (ranked !== undefined && typeof ranked !== 'boolean') ||
+        (share !== undefined && share !== true)) {
       throw new HttpError(400, '공유할 프로필 값을 확인하세요.');
     }
     limit('profile:' + id, 240, 60 * 60000);
+    if (share !== true) {
+      stmt(`UPDATE profiles SET nick=?,title=?,level=?,total_xp=?${ranked === undefined ? '' : ',ranked=?'} WHERE user_id=?`)
+        .run(...[nick.trim(),title.trim(),level,totalXP,...(ranked === undefined ? [] : [ranked ? 1 : 0]),id]);
+      return;
+    }
     const keep = ranked === undefined ? 'profiles.ranked' : 'excluded.ranked';
     stmt(`INSERT INTO profiles VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
       nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp,ranked=${keep}`)
