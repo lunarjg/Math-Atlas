@@ -1464,6 +1464,325 @@ const reviewedCompounds=[
   ]
 ];
 for(const [raw,expected] of reviewedCompounds){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].raw,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
+const residualCompounds=[
+  [
+    "f(x)=x^(-1/3)",
+    "f(x)=x^{-1/3}"
+  ],
+  [
+    "∫₀¹x⁻²/³dx",
+    "\\int_0^1 x^{-2/3}\\,dx"
+  ],
+  [
+    "∫₀¹ x^(-2/3) dx=3<∞",
+    "\\int_0^1 x^{-2/3}\\,dx=3<\\infty"
+  ],
+  [
+    "∫|fg|≤‖f‖ₚ‖g‖_q",
+    "\\int|fg|\\le\\|f\\|_p\\|g\\|_q"
+  ],
+  [
+    "∫|fg|≥‖f‖ₚ‖g‖_q",
+    "\\int|fg|\\ge\\|f\\|_p\\|g\\|_q"
+  ],
+  [
+    "‖fg‖ₚ=‖f‖ₚ+‖g‖_q",
+    "\\|fg\\|_p=\\|f\\|_p+\\|g\\|_q"
+  ],
+  [
+    "L^q⊆Lᵖ",
+    "L^q\\subseteq L^p"
+  ],
+  [
+    "Lᵖ⊆L^q",
+    "L^p\\subseteq L^q"
+  ],
+  [
+    "‖f‖ₚ≤μ(X)^(1/p−1/q)‖f‖_q",
+    "\\|f\\|_p\\le\\mu(X)^{1/p-1/q}\\|f\\|_q"
+  ],
+  [
+    "fₙ(x)=fₙ(c)+∫_c^x fₙ′(t)dt",
+    "f_n(x)=f_n(c)+\\int_c^x f_n'(t)\\,dt"
+  ],
+  [
+    "∫₀¹12x dx=6",
+    "\\int_0^1 12x\\,dx=6"
+  ],
+  [
+    "∫liminf fₙ≤liminf∫fₙ",
+    "\\int\\liminf_n f_n\\le\\liminf_n\\int f_n"
+  ],
+  [
+    "∫fₙ→∫f",
+    "\\int f_n\\to\\int f"
+  ],
+  [
+    "∫|fₙ−f|→0",
+    "\\int|f_n-f|\\to0"
+  ],
+  [
+    "∫(4·1_A+2·1_B)",
+    "\\int(4\\cdot1_A+2\\cdot1_B)"
+  ],
+  [
+    "∫|f|<∞",
+    "\\int|f|<\\infty"
+  ],
+  [
+    "‖f+g‖ₚ≤‖f‖ₚ+‖g‖ₚ",
+    "\\|f+g\\|_p\\le\\|f\\|_p+\\|g\\|_p"
+  ],
+  [
+    "‖f+g‖ₚ≥‖f‖ₚ+‖g‖ₚ",
+    "\\|f+g\\|_p\\ge\\|f\\|_p+\\|g\\|_p"
+  ],
+  [
+    "‖f+g‖ₚ=0",
+    "\\|f+g\\|_p=0"
+  ],
+  [
+    "μ(|fₙ−f|>ε)≤ε⁻ᵖ‖fₙ−f‖ₚᵖ",
+    "\\mu(|f_n-f|>\\varepsilon)\\le\\varepsilon^{-p}\\|f_n-f\\|_p^p"
+  ],
+  [
+    "|f⁽ⁿ⁾(a)|≤n!M/Rⁿ",
+    "|f^{(n)}(a)|\\le\\frac{n!M}{R^n}"
+  ],
+  [
+    "Σₙ≥1 1/(n(n+1))",
+    "\\sum_{n\\ge1}\\frac1{n(n+1)}"
+  ],
+  [
+    "Σₙ≥1 (−1)ⁿ⁻¹/n",
+    "\\sum_{n\\ge1}\\frac{(-1)^{n-1}}n"
+  ],
+  [
+    "Σₙ≥0 (−1/3)ⁿ",
+    "\\sum_{n\\ge0}(-1/3)^n"
+  ],
+  [
+    "Σₙ≥1 1/nᵖ",
+    "\\sum_{n\\ge1}\\frac1{n^p}"
+  ],
+  [
+    "Σₙ≥1 (1/n−1/(n+2))",
+    "\\sum_{n\\ge1}\\left(\\frac1n-\\frac1{n+2}\\right)"
+  ],
+  [
+    "Σ_(n≥2) 1/(n log n)",
+    "\\sum_{n\\ge2}\\frac1{n\\log n}"
+  ],
+  [
+    "Σ_(n≥1) 2^(-n)",
+    "\\sum_{n\\ge1}2^{-n}"
+  ],
+  [
+    "Σ_(n≥1) n!/n^n",
+    "\\sum_{n\\ge1}\\frac{n!}{n^n}"
+  ],
+  [
+    "Σₙ≥0 xⁿ",
+    "\\sum_{n\\ge0}x^n"
+  ],
+  [
+    "Σ₂ᵏa_(2ᵏ)",
+    "\\sum_k 2^ka_{2^k}"
+  ],
+  [
+    "−Σₙ≥₁ z⁻ⁿ",
+    "-\\sum_{n\\ge1}z^{-n}"
+  ],
+  [
+    "Σₙ≥₀ zⁿ",
+    "\\sum_{n\\ge0}z^n"
+  ],
+  [
+    "Σₙ≥₁ z⁻ⁿ",
+    "\\sum_{n\\ge1}z^{-n}"
+  ],
+  [
+    "H*(ℝP⁴;F₂)≅F₂[x]/(x⁵)",
+    "H^*(\\mathbb RP^4;\\mathbb F_2)\\cong\\mathbb F_2[x]/(x^5)"
+  ],
+  [
+    "H*(ℂP³;ℤ)≅ℤ[x]/(x⁴)",
+    "H^*(\\mathbb CP^3;\\mathbb Z)\\cong\\mathbb Z[x]/(x^4)"
+  ],
+  [
+    "f*(a∪b)=f*(a)∪f*(b)",
+    "f^*(a\\cup b)=f^*(a)\\cup f^*(b)"
+  ],
+  [
+    "Hᵏ(M;ℤ)≅H_(n−k)(M;ℤ)",
+    "H^k(M;\\mathbb Z)\\cong H_{n-k}(M;\\mathbb Z)"
+  ],
+  [
+    "Hᵏ(M;ℤ)→H_(n−k)(M;ℤ)",
+    "H^k(M;\\mathbb Z)\\to H_{n-k}(M;\\mathbb Z)"
+  ],
+  [
+    "TℝP³⊕ε¹≅4γ",
+    "T\\mathbb RP^3\\oplus\\varepsilon^1\\cong4\\gamma"
+  ],
+  [
+    "dfₚ(TₚM)+T_f(p)S=T_f(p)N",
+    "df_p(T_pM)+T_{f(p)}S=T_{f(p)}N"
+  ],
+  [
+    "F(p)∈S",
+    "F(p)\\in S"
+  ],
+  [
+    "dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N",
+    "dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N"
+  ],
+  [
+    "∫_M dα=∫_∂M α",
+    "\\int_M d\\alpha=\\int_{\\partial M}\\alpha"
+  ],
+  [
+    "∫_M K dA=2πχ(M)",
+    "\\int_M K\\,dA=2\\pi\\chi(M)"
+  ],
+  [
+    "c₁(L⊗M)=c₁(L)+c₁(M)",
+    "c_1(L\\otimes M)=c_1(L)+c_1(M)"
+  ],
+  [
+    "c(E⊕F)=c(E)c(F)",
+    "c(E\\oplus F)=c(E)c(F)"
+  ],
+  [
+    "e(E⊕F)=e(E)∪e(F)",
+    "e(E\\oplus F)=e(E)\\cup e(F)"
+  ],
+  [
+    "Ind_H^G(Ind_K^H U)≅Ind_K^G U",
+    "\\operatorname{Ind}_H^G(\\operatorname{Ind}_K^H U)\\cong\\operatorname{Ind}_K^G U"
+  ],
+  [
+    "ℂ[G]⊗_ℂℂ≅ℂ[G]",
+    "\\mathbb C[G]\\otimes_{\\mathbb C}\\mathbb C\\cong\\mathbb C[G]"
+  ],
+  [
+    "H₁(Σ₂(K);ℤ)≅ℤ/9⊕ℤ/3",
+    "H_1(\\Sigma_2(K);\\mathbb Z)\\cong\\mathbb Z/9\\mathbb Z\\oplus\\mathbb Z/3\\mathbb Z"
+  ],
+  [
+    "dim_F3 H₁(Σ₂(K);F₃)",
+    "\\dim_{\\mathbb F_3}H_1(\\Sigma_2(K);\\mathbb F_3)"
+  ],
+  [
+    "Hom_D(FX,Y)≅Hom_C(X,GY)",
+    "\\operatorname{Hom}_D(FX,Y)\\cong\\operatorname{Hom}_C(X,GY)"
+  ],
+  [
+    "C^op→Set",
+    "C^{\\mathrm{op}}\\to\\mathrm{Set}"
+  ],
+  [
+    "C→Set^(C^op)",
+    "C\\to\\mathrm{Set}^{C^{\\mathrm{op}}}"
+  ],
+  [
+    "Spec B→Spec A",
+    "\\operatorname{Spec}B\\to\\operatorname{Spec}A"
+  ],
+  [
+    "S⁻¹R→T",
+    "S^{-1}R\\to T"
+  ],
+  [
+    "R→S⁻¹R",
+    "R\\to S^{-1}R"
+  ],
+  [
+    "ℤ₇/7ℤ₇",
+    "\\mathbb Z_7/7\\mathbb Z_7"
+  ],
+  [
+    "v_p(x+y)≥min(v_p(x),v_p(y))",
+    "v_p(x+y)\\ge\\min(v_p(x),v_p(y))"
+  ],
+  [
+    "‖f*g‖₂≤‖f‖₁‖g‖₂",
+    "\\|f*g\\|_2\\le\\|f\\|_1\\|g\\|_2"
+  ],
+  [
+    "E[(∫H dB)²]=E∫H²dt",
+    "\\mathbb E[(\\int H\\,dB)^2]=\\mathbb E\\int H^2\\,dt"
+  ],
+  [
+    "(B_t²−t)/2",
+    "\\frac{B_t^2-t}{2}"
+  ],
+  [
+    "‖μ−ν‖_TV≤P(X≠Y)",
+    "\\|\\mu-\\nu\\|_{\\mathrm{TV}}\\le P(X\\ne Y)"
+  ],
+  [
+    "0→Z --×m→ Z→Z/m→0",
+    "0\\to\\mathbb Z\\xrightarrow{\\times m}\\mathbb Z\\to\\mathbb Z/m\\mathbb Z\\to0"
+  ],
+  [
+    "0→Z --×2→Z→Z/2→0",
+    "0\\to\\mathbb Z\\xrightarrow{\\times2}\\mathbb Z\\to\\mathbb Z/2\\mathbb Z\\to0"
+  ],
+  [
+    "0→Z --×7→Z→Z/7→0",
+    "0\\to\\mathbb Z\\xrightarrow{\\times7}\\mathbb Z\\to\\mathbb Z/7\\mathbb Z\\to0"
+  ],
+  [
+    "0→Z --×4→ Z→0",
+    "0\\to\\mathbb Z\\xrightarrow{\\times4}\\mathbb Z\\to0"
+  ],
+  [
+    "H^n(X;Z/m)→H^{n+1}(X;Z)",
+    "H^n(X;\\mathbb Z/m\\mathbb Z)\\to H^{n+1}(X;\\mathbb Z)"
+  ],
+  [
+    "E[Mₖ₊₁ ∣ Fₖ]=Mₖ",
+    "\\mathbb E[M_{k+1}\\mid F_k]=M_k"
+  ],
+  [
+    "P(Aᵢ)≤xᵢ∏ⱼ∼ᵢ(1−xⱼ), 0≤xᵢ<1",
+    "P(A_i)\\le x_i\\prod_{j\\sim i}(1-x_j),\\ 0\\le x_i<1"
+  ],
+  [
+    "aₙ=aₙ₋₁+aₙ₋₂",
+    "a_n=a_{n-1}+a_{n-2}"
+  ],
+  [
+    "aₙ=5aₙ₋₁−6aₙ₋₂",
+    "a_n=5a_{n-1}-6a_{n-2}"
+  ],
+  [
+    "(Mⁿ)ᵢⱼ",
+    "(M^n)_{ij}"
+  ],
+  [
+    "2^ℵ₀=ℵ₁",
+    "2^{\\aleph_0}=\\aleph_1"
+  ],
+  [
+    "2^ℵ₀",
+    "2^{\\aleph_0}"
+  ],
+  [
+    "A≤_T B",
+    "A\\le_T B"
+  ],
+  [
+    "B≤_T C",
+    "B\\le_T C"
+  ],
+  [
+    "A≤_T C",
+    "A\\le_T C"
+  ]
+];
+for(const [raw,expected] of residualCompounds){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].raw,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
 require('../js/challenge.js');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
