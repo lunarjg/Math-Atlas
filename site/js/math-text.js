@@ -4949,10 +4949,27 @@ MA.mathText = (() => {
     }
     return null;
   }
+  // A deliberately small grammar for complete algebraic answer fields.
+  // Multi-letter words, ambiguous scripts and prose stay in the review queue.
+  function algebraFieldTex(raw) {
+    const variable='[A-Za-z'+letters+']';
+    const number='\\d+(?:\\.\\d+)?';
+    const term='(?:'+number+'(?:'+variable+')?|'+variable+'(?:\\('+variable+'(?:,'+variable+')*\\))?)';
+    const expr='[+−-]?'+term+'(?:\\s*[+−×·/-]\\s*'+term+')*';
+    const relation='(?:=|≠|≤|≥|<|>|∈|∉|⊆|⊂|→|↦|≅|≡)';
+    const whole=new RegExp('^'+expr+'(?:\\s*'+relation+'\\s*'+expr+')+$','u');
+    const arithmetic=new RegExp('^'+expr+'$','u');
+    const atomOnly=new RegExp('^'+variable+'(?:\\('+variable+'(?:,'+variable+')*\\))?$','u');
+    if(/^[+−-]?\d+\s*\/\s*0+$/.test(raw))return null;
+    if(!whole.test(raw)&&!atomOnly.test(raw)&&!(arithmetic.test(raw)&&/[+−×·/]/u.test(raw)))return null;
+    // Keep slash notation: a quotient group must not become a fraction.
+    const ops={'−':'-','×':'\\times ','·':'\\cdot ','≠':'\\ne ','≤':'\\le ','≥':'\\ge ','∈':'\\in ','∉':'\\notin ','⊆':'\\subseteq ','⊂':'\\subset ','→':'\\to ','↦':'\\mapsto ','≅':'\\cong ','≡':'\\equiv '};
+    return [...raw].map(c=>Object.hasOwn(ops,c)?ops[c]:Object.hasOwn(bb,c)||Object.hasOwn(greek,c)?translateBase(c)+' ':c).join('').trim();
+  }
   function migratedParts(text, strict=false) {
     const raw=String(text??'');
     if(!authored.has(raw)){
-      const numeric=numericFieldTex(raw);
+      const numeric=numericFieldTex(raw)??algebraFieldTex(raw);
       if(numeric!==null)return [{kind:'tex',raw,tex:numeric,display:false,converted:true}];
     }
     return texParts(text,strict).flatMap(p=>{
