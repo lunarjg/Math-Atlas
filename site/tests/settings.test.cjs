@@ -71,6 +71,35 @@ async function checkSettings(browser, origin, phone) {
     const bounds=await page.locator('#panel').boundingBox();
     assert.ok(bounds.x>=0 && bounds.x+bounds.width<= (phone?390:1440)+1);
     await page.selectOption('#atlasUiScale','150');
+    // Real question and KaTeX in both desktop and phone viewports.
+    await page.evaluate(()=>{
+      const book=MA.app.cat.byId.get('conway'), stage=book.stages.find(s=>s.n===4);
+      const question=MA.challenge.bank(book.id,stage.n).find(q=>q.id==='cx.cauchy.derivative');
+      const original=MA.challenge.drawForPlayer;
+      MA.challenge.drawForPlayer=()=>[question];
+      MA.ui.chapterChallenge(book,stage);
+      MA.challenge.drawForPlayer=original;
+    });
+    const quiz=page.getByRole('dialog');
+    await quiz.waitFor();
+    assert.equal(await quiz.locator('#quizSize').inputValue(),'175');
+    const sizeOf=selector=>quiz.locator(selector).first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
+    const oldText=await sizeOf('legend'), oldMath=await sizeOf('legend .katex');
+    const initialBounds=await quiz.boundingBox();
+    await quiz.locator('input[type=text]').fill('1/6');
+    await quiz.locator('#quizSize').selectOption('200');
+    assert.ok(await sizeOf('legend')>oldText && await sizeOf('legend .katex')>oldMath);
+    const bigBounds=await quiz.boundingBox();
+    assert.ok(bigBounds.x>=0 && bigBounds.x+bigBounds.width<=(phone?390:1440)+1);
+    if(!phone)assert.ok(bigBounds.width>initialBounds.width);
+    assert.equal(await quiz.locator('input[type=text]').inputValue(),'1/6');
+    await quiz.locator('#quizSize').selectOption('175');
+    await quiz.locator('[data-dialog=false]').click();
+    await quiz.waitFor({state:'hidden'});
+    await settings();
+    // The open settings panel need not be rebuilt during the modal interaction;
+    // its selected value agrees here after restoring 175%.
+    assert.equal(await page.inputValue('#atlasQuizScale'),'175');
     assert.equal(await page.inputValue('#atlasQuizLanguage'), 'auto');
     await page.selectOption('#atlasQuizLanguage', 'en');
     assert.equal(await page.evaluate(() => MA.quizEnglish.mode()),true);
