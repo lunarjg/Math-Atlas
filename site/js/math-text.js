@@ -7446,6 +7446,667 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed discrete mathematics and calculus relation, logic and algebra expressions.
+  for(const [raw,tex] of [
+  [
+    "P(k)⇒P(k+1)",
+    "P(k)\\Rightarrow P(k+1)"
+  ],
+  [
+    "P(k+1)⇒P(k)",
+    "P(k+1)\\Rightarrow P(k)"
+  ],
+  [
+    "1+3+⋯+(2k−1)=k²",
+    "1+3+\\cdots+(2k-1)=k^2"
+  ],
+  [
+    "k²+2k+1=(k+1)²",
+    "k^2+2k+1=(k+1)^2"
+  ],
+  [
+    "k²+2k−1=(k+1)²",
+    "k^2+2k-1=(k+1)^2"
+  ],
+  [
+    "k²+k+1=(k+1)²",
+    "k^2+k+1=(k+1)^2"
+  ],
+  [
+    "a₀=1, aₙ₊₁=2aₙ",
+    "a_0=1,\\ a_{n+1}=2a_n"
+  ],
+  [
+    "aₙ=2ⁿ",
+    "a_n=2^n"
+  ],
+  [
+    "2aₖ",
+    "2a_k"
+  ],
+  [
+    "2·2ᵏ",
+    "2\\cdot 2^k"
+  ],
+  [
+    "P(k)⇒P(k+2)",
+    "P(k)\\Rightarrow P(k+2)"
+  ],
+  [
+    "n=ab",
+    "n=ab"
+  ],
+  [
+    "1<a,b<n",
+    "1<a,b<n"
+  ],
+  [
+    "(2+x)⁴",
+    "(2+x)^4"
+  ],
+  [
+    "C(n,k)=C(n,n−k)",
+    "C(n,k)=C(n,n-k)"
+  ],
+  [
+    "(1+x)³(1+x)⁴",
+    "(1+x)^3(1+x)^4"
+  ],
+  [
+    "(1+x)⁷",
+    "(1+x)^7"
+  ],
+  [
+    "C(7,3)=35",
+    "C(7,3)=35"
+  ],
+  [
+    "4!−4·3!+6·2!−4·1!+1=9",
+    "4!-4\\cdot3!+6\\cdot2!-4\\cdot1!+1=9"
+  ],
+  [
+    "1/(1−2x)",
+    "\\frac1{1-2x}"
+  ],
+  [
+    "3a₅",
+    "3a_5"
+  ],
+  [
+    "1/((1−x)(1−x³))",
+    "\\frac1{(1-x)(1-x^3)}"
+  ],
+  [
+    "1/(1−x−x³)",
+    "\\frac1{1-x-x^3}"
+  ],
+  [
+    "a₀b₃+a₁b₂+a₂b₁+a₃b₀",
+    "a_0b_3+a_1b_2+a_2b_1+a_3b_0"
+  ],
+  [
+    "a₃b₃",
+    "a_3b_3"
+  ],
+  [
+    "a₀b₀+a₁b₁+a₂b₂+a₃b₃",
+    "a_0b_0+a_1b_1+a_2b_2+a_3b_3"
+  ],
+  [
+    "R(3,3)=6",
+    "R(3,3)=6"
+  ],
+  [
+    "(3−1)(3−1)+1=5",
+    "(3-1)(3-1)+1=5"
+  ],
+  [
+    "⌊(d−1)/2⌋",
+    "\\lfloor(d-1)/2\\rfloor"
+  ],
+  [
+    "Θ(n²)",
+    "\\Theta(n^2)"
+  ],
+  [
+    "Θ(n³)",
+    "\\Theta(n^3)"
+  ],
+  [
+    "T(n)=2T(n−1)+1",
+    "T(n)=2T(n-1)+1"
+  ],
+  [
+    "T(n)=T(n−1)+n",
+    "T(n)=T(n-1)+n"
+  ],
+  [
+    "T(n)=2T(n−1)",
+    "T(n)=2T(n-1)"
+  ],
+  [
+    "a₀=2, aₙ₊₁=3aₙ",
+    "a_0=2,\\ a_{n+1}=3a_n"
+  ],
+  [
+    "r²−5r+6=(r−2)(r−3)",
+    "r^2-5r+6=(r-2)(r-3)"
+  ],
+  [
+    "(3⁵−1)/(3−1)",
+    "\\frac{3^5-1}{3-1}"
+  ],
+  [
+    "⌊−2.3⌋",
+    "\\lfloor-2.3\\rfloor"
+  ],
+  [
+    "⌈x⌉=−⌊−x⌋",
+    "\\lceil x\\rceil=-\\lfloor-x\\rfloor"
+  ],
+  [
+    "⌊x⌋=−⌊−x⌋",
+    "\\lfloor x\\rfloor=-\\lfloor-x\\rfloor"
+  ],
+  [
+    "(2⁴−2)/2",
+    "\\frac{2^4-2}2"
+  ],
+  [
+    "Hₙ−Hₙ₋₁",
+    "H_n-H_{n-1}"
+  ],
+  [
+    "H₀=0",
+    "H_0=0"
+  ],
+  [
+    "C(6,2)=15",
+    "C(6,2)=15"
+  ],
+  [
+    "n log₂n",
+    "n\\log_2n"
+  ],
+  [
+    "n ln n",
+    "n\\ln n"
+  ],
+  [
+    "Hₙ=1+1/2+⋯+1/n",
+    "H_n=1+\\frac12+\\cdots+\\frac1n"
+  ],
+  [
+    "Θ(log n)",
+    "\\Theta(\\log n)"
+  ],
+  [
+    "Θ(1)",
+    "\\Theta(1)"
+  ],
+  [
+    "f:{1,2}→{a,b}",
+    "f:\\{1,2\\}\\to\\{a,b\\}"
+  ],
+  [
+    "P⇒Q",
+    "P\\Rightarrow Q"
+  ],
+  [
+    "Q⇒P",
+    "Q\\Rightarrow P"
+  ],
+  [
+    "¬(P∨Q)",
+    "\\neg(P\\vee Q)"
+  ],
+  [
+    "¬P∧¬Q",
+    "\\neg P\\wedge\\neg Q"
+  ],
+  [
+    "¬P∨¬Q",
+    "\\neg P\\vee\\neg Q"
+  ],
+  [
+    "P∧¬Q",
+    "P\\wedge\\neg Q"
+  ],
+  [
+    "P⇔Q",
+    "P\\Leftrightarrow Q"
+  ],
+  [
+    "∀x∈ℝ ∃y∈ℝ, x+y=0",
+    "\\forall x\\in\\mathbb R\\ \\exists y\\in\\mathbb R,\\ x+y=0"
+  ],
+  [
+    "∃y∈ℝ ∀x∈ℝ, x+y=0",
+    "\\exists y\\in\\mathbb R\\ \\forall x\\in\\mathbb R,\\ x+y=0"
+  ],
+  [
+    "∃x ∀y, P(x,y)",
+    "\\exists x\\ \\forall y,\\ P(x,y)"
+  ],
+  [
+    "∀x ∃y, ¬P(x,y)",
+    "\\forall x\\ \\exists y,\\ \\neg P(x,y)"
+  ],
+  [
+    "∃x ∀y, ¬P(x,y)",
+    "\\exists x\\ \\forall y,\\ \\neg P(x,y)"
+  ],
+  [
+    "∀y ∃x, P(x,y)",
+    "\\forall y\\ \\exists x,\\ P(x,y)"
+  ],
+  [
+    "A={1,2,3}, B={2,4}",
+    "A=\\{1,2,3\\},\\ B=\\{2,4\\}"
+  ],
+  [
+    "A∖B",
+    "A\\setminus B"
+  ],
+  [
+    "A∩(B∪C)",
+    "A\\cap(B\\cup C)"
+  ],
+  [
+    "(A∩B)∪(A∩C)",
+    "(A\\cap B)\\cup(A\\cap C)"
+  ],
+  [
+    "(A∪B)∩C",
+    "(A\\cup B)\\cap C"
+  ],
+  [
+    "(A∩B)∩(A∩C)",
+    "(A\\cap B)\\cap(A\\cap C)"
+  ],
+  [
+    "(g∘f)(3)",
+    "(g\\circ f)(3)"
+  ],
+  [
+    "6−(−2)=8",
+    "6-(-2)=8"
+  ],
+  [
+    "aRb ⇔ a<b",
+    "aRb\\Leftrightarrow a<b"
+  ],
+  [
+    "aRb ⇔ a+b",
+    "aRb\\Leftrightarrow a+b"
+  ],
+  [
+    "F₀=0, F₁=1",
+    "F_0=0,\\ F_1=1"
+  ],
+  [
+    "F₇−F₆",
+    "F_7-F_6"
+  ],
+  [
+    "F₁+⋯+Fₙ",
+    "F_1+\\cdots+F_n"
+  ],
+  [
+    "Fₙ₊₂−1",
+    "F_{n+2}-1"
+  ],
+  [
+    "2Fₙ",
+    "2F_n"
+  ],
+  [
+    "Fₖ=Fₖ₊₂−Fₖ₊₁",
+    "F_k=F_{k+2}-F_{k+1}"
+  ],
+  [
+    "(n−2)π",
+    "(n-2)\\pi"
+  ],
+  [
+    "φ(n)=(p−1)(q−1)=4·10",
+    "\\phi(n)=(p-1)(q-1)=4\\cdot10"
+  ],
+  [
+    "ed≡1 (mod 40)",
+    "ed\\equiv1\\pmod{40}"
+  ],
+  [
+    "gcd(a,m)=1",
+    "\\gcd(a,m)=1"
+  ],
+  [
+    "ax+my=1",
+    "ax+my=1"
+  ],
+  [
+    "x∧(x∨y)",
+    "x\\wedge(x\\vee y)"
+  ],
+  [
+    "x∨y",
+    "x\\vee y"
+  ],
+  [
+    "¬(x∧y)",
+    "\\neg(x\\wedge y)"
+  ],
+  [
+    "¬x∨¬y",
+    "\\neg x\\vee\\neg y"
+  ],
+  [
+    "¬x∧¬y",
+    "\\neg x\\wedge\\neg y"
+  ],
+  [
+    "aₙ=2aₙ₋₁",
+    "a_n=2a_{n-1}"
+  ],
+  [
+    "dr/dt=3",
+    "\\frac{dr}{dt}=3"
+  ],
+  [
+    "12π cm²/s",
+    "12\\pi\\,\\mathrm{cm}^2/\\mathrm{s}"
+  ],
+  [
+    "6π cm²/s",
+    "6\\pi\\,\\mathrm{cm}^2/\\mathrm{s}"
+  ],
+  [
+    "4π cm²/s",
+    "4\\pi\\,\\mathrm{cm}^2/\\mathrm{s}"
+  ],
+  [
+    "f(1)−f(x)",
+    "f(1)-f(x)"
+  ],
+  [
+    "x≠0,−1",
+    "x\\ne0,-1"
+  ],
+  [
+    "aₙ→2",
+    "a_n\\to2"
+  ],
+  [
+    "−cos x",
+    "-\\cos x"
+  ],
+  [
+    "u=(2,0,0)",
+    "u=(2,0,0)"
+  ],
+  [
+    "v=(0,3,0)",
+    "v=(0,3,0)"
+  ],
+  [
+    "2π",
+    "2\\pi"
+  ],
+  [
+    "6π",
+    "6\\pi"
+  ],
+  [
+    "5π",
+    "5\\pi"
+  ],
+  [
+    "16π",
+    "16\\pi"
+  ],
+  [
+    "8π",
+    "8\\pi"
+  ],
+  [
+    "4π",
+    "4\\pi"
+  ],
+  [
+    "F=(y,x)",
+    "F=(y,x)"
+  ],
+  [
+    "a(u+v)+b(u−v)=0",
+    "a(u+v)+b(u-v)=0"
+  ],
+  [
+    "T(x,y)=(x+y,y)",
+    "T(x,y)=(x+y,y)"
+  ],
+  [
+    "T:ℝ⁵→ℝ³",
+    "T:\\mathbb R^5\\to\\mathbb R^3"
+  ],
+  [
+    "ℝ²→ℝ²",
+    "\\mathbb R^2\\to\\mathbb R^2"
+  ],
+  [
+    "2³·2=16",
+    "2^3\\cdot2=16"
+  ],
+  [
+    "det A=−3",
+    "\\det A=-3"
+  ],
+  [
+    "det B=2",
+    "\\det B=2"
+  ],
+  [
+    "Av=(0,5)=5v",
+    "Av=(0,5)=5v"
+  ],
+  [
+    "Av=3v",
+    "Av=3v"
+  ],
+  [
+    "A²v",
+    "A^2v"
+  ],
+  [
+    "det(A−λI)=0",
+    "\\det(A-\\lambda I)=0"
+  ],
+  [
+    "A−λI=I",
+    "A-\\lambda I=I"
+  ],
+  [
+    "(A−λI)",
+    "(A-\\lambda I)"
+  ],
+  [
+    "λ〈u,v〉=μ〈u,v〉",
+    "\\lambda\\langle u,v\\rangle=\\mu\\langle u,v\\rangle"
+  ],
+  [
+    "QᵀQ=I",
+    "Q^TQ=I"
+  ],
+  [
+    "xᵀAx",
+    "x^TAx"
+  ],
+  [
+    "y₁=y₀+h(−y₀)=2−0.2",
+    "y_1=y_0+h(-y_0)=2-0.2"
+  ],
+  [
+    "−1, −2",
+    "-1,-2"
+  ],
+  [
+    "r²−3r+2=(r−1)(r−2)",
+    "r^2-3r+2=(r-1)(r-2)"
+  ],
+  [
+    "y″=−4y",
+    "y''=-4y"
+  ],
+  [
+    "e^(λt)v",
+    "e^{\\lambda t}v"
+  ],
+  [
+    "eᵗλv",
+    "e^t\\lambda v"
+  ],
+  [
+    "v+tλ",
+    "v+t\\lambda"
+  ],
+  [
+    "λe^(λt)v",
+    "\\lambda e^{\\lambda t}v"
+  ],
+  [
+    "2x(−y)+2yx=0",
+    "2x(-y)+2yx=0"
+  ],
+  [
+    "diag(−1,−3)",
+    "\\operatorname{diag}(-1,-3)"
+  ],
+  [
+    "y″=−y",
+    "y''=-y"
+  ],
+  [
+    "f(x)=x²−2",
+    "f(x)=x^2-2"
+  ],
+  [
+    "x₀=1",
+    "x_0=1"
+  ],
+  [
+    "−1/cos²x",
+    "-\\frac1{\\cos^2 x}"
+  ],
+  [
+    "(1−cos x)/x²",
+    "\\frac{1-\\cos x}{x^2}"
+  ],
+  [
+    "1−cos x=2sin²(x/2)",
+    "1-\\cos x=2\\sin^2(x/2)"
+  ],
+  [
+    "sin u/u→1",
+    "\\frac{\\sin u}{u}\\to1"
+  ],
+  [
+    "2ˣ=e^(x ln 2)",
+    "2^x=e^{x\\ln2}"
+  ],
+  [
+    "ln e−ln 1",
+    "\\ln e-\\ln1"
+  ],
+  [
+    "ln(ab)=ln a+ln b",
+    "\\ln(ab)=\\ln a+\\ln b"
+  ],
+  [
+    "ab<0",
+    "ab<0"
+  ],
+  [
+    "y=e^(−2x)",
+    "y=e^{-2x}"
+  ],
+  [
+    "y′=−2e^(−2x)",
+    "y'=-2e^{-2x}"
+  ],
+  [
+    "±√x",
+    "\\pm\\sqrt x"
+  ],
+  [
+    "−1/(1+x²)",
+    "-\\frac1{1+x^2}"
+  ],
+  [
+    "−1/√(1−x²)",
+    "-\\frac1{\\sqrt{1-x^2}}"
+  ],
+  [
+    "aₙ=(−1)ⁿ",
+    "a_n=(-1)^n"
+  ],
+  [
+    "aₙ→a",
+    "a_n\\to a"
+  ],
+  [
+    "aₙ=1/n",
+    "a_n=\\frac1n"
+  ],
+  [
+    "aₙ<ε",
+    "a_n<\\varepsilon"
+  ],
+  [
+    "fₙ(x)=x/n",
+    "f_n(x)=\\frac xn"
+  ],
+  [
+    "x−x²=1/4−(x−1/2)²",
+    "x-x^2=\\frac14-(x-\\frac12)^2"
+  ],
+  [
+    "a²+b²≥2ab",
+    "a^2+b^2\\ge2ab"
+  ],
+  [
+    "a²+b²−2ab=(a−b)²",
+    "a^2+b^2-2ab=(a-b)^2"
+  ],
+  [
+    "a²+b²−2ab=(a+b)²",
+    "a^2+b^2-2ab=(a+b)^2"
+  ],
+  [
+    "a²+b²=(a−b)²",
+    "a^2+b^2=(a-b)^2"
+  ],
+  [
+    "∣x∣<2",
+    "|x|<2"
+  ],
+  [
+    "∣a+b∣=∣a∣+∣b∣",
+    "|a+b|=|a|+|b|"
+  ],
+  [
+    "S={1−1/n : n≥1}",
+    "S=\\{1-1/n:n\\ge1\\}"
+  ],
+  [
+    "S=(0,1)",
+    "S=(0,1)"
+  ],
+  [
+    "sup S−c",
+    "\\sup S-c"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
