@@ -6014,6 +6014,319 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed discrete mathematics, topology and geometry formula patterns.
+  for(const [raw,tex] of [
+  [
+    "Σ(k=0,…,n)(k+1)",
+    "\\sum_{k=0}^n(k+1)"
+  ],
+  [
+    "ΣP(Aᵢ)<1",
+    "\\sum P(A_i)<1"
+  ],
+  [
+    "ΣP(Aᵢ)>1",
+    "\\sum P(A_i)>1"
+  ],
+  [
+    "P(Aᵢ)≥Σⱼxⱼ",
+    "P(A_i)\\ge\\sum_j x_j"
+  ],
+  [
+    "2Σcᵢ²",
+    "2\\sum c_i^2"
+  ],
+  [
+    "2(Σcᵢ)²",
+    "2(\\sum c_i)^2"
+  ],
+  [
+    "Σ1/cᵢ",
+    "\\sum\\frac1{c_i}"
+  ],
+  [
+    "exp(−t²/(2Σcᵢ²))",
+    "\\exp\\left(-\\frac{t^2}{2\\sum c_i^2}\\right)"
+  ],
+  [
+    "Σ(xᵤ−xᵥ)²",
+    "\\sum(x_u-x_v)^2"
+  ],
+  [
+    "χ′",
+    "\\chi'"
+  ],
+  [
+    "P″(1)",
+    "P''(1)"
+  ],
+  [
+    "P′(1)",
+    "P'(1)"
+  ],
+  [
+    "P″(0)",
+    "P''(0)"
+  ],
+  [
+    "ΣzⁿMⁿ",
+    "\\sum z^n M^n"
+  ],
+  [
+    "1/√(πn)",
+    "\\frac1{\\sqrt{\\pi n}}"
+  ],
+  [
+    "√(πn)",
+    "\\sqrt{\\pi n}"
+  ],
+  [
+    "F(z)=A−B√(1−z/ρ)+…",
+    "F(z)=A-B\\sqrt{1-z/\\rho}+\\cdots"
+  ],
+  [
+    "(1+√(1−4z))/(2z)",
+    "\\frac{1+\\sqrt{1-4z}}{2z}"
+  ],
+  [
+    "4ⁿ/(√π n^(3/2))",
+    "\\frac{4^n}{\\sqrt\\pi\\,n^{3/2}}"
+  ],
+  [
+    "4ⁿ/(√π n^(1/2))",
+    "\\frac{4^n}{\\sqrt\\pi\\,n^{1/2}}"
+  ],
+  [
+    "4ⁿ/√(πn)",
+    "\\frac{4^n}{\\sqrt{\\pi n}}"
+  ],
+  [
+    "1=ρΦ′(τ)",
+    "1=\\rho\\Phi'(\\tau)"
+  ],
+  [
+    "rF′(r)/F(r)=n",
+    "\\frac{rF'(r)}{F(r)}=n"
+  ],
+  [
+    "F′(r)=0",
+    "F'(r)=0"
+  ],
+  [
+    "a(r)=rF′(r)/F(r)=n",
+    "a(r)=\\frac{rF'(r)}{F(r)}=n"
+  ],
+  [
+    "F′=F",
+    "F'=F"
+  ],
+  [
+    "nh′(0)",
+    "nh'(0)"
+  ],
+  [
+    "nh″(0)",
+    "nh''(0)"
+  ],
+  [
+    "Σπ q^stat(π)",
+    "\\sum_{\\pi}q^{\\operatorname{stat}(\\pi)}"
+  ],
+  [
+    "f(n)=Σ(d가 n의 약수)g(d)",
+    "f(n)=\\sum_{d\\mid n}g(d)"
+  ],
+  [
+    "g(n)=Σ(d가 n의 약수)μ(d)f(n/d)",
+    "g(n)=\\sum_{d\\mid n}\\mu(d)f(n/d)"
+  ],
+  [
+    "Σᵧ≥ₓ f(y)",
+    "\\sum_{y\\ge x}f(y)"
+  ],
+  [
+    "f(x)=Σ_{y≤x} g(y)",
+    "f(x)=\\sum_{y\\le x}g(y)"
+  ],
+  [
+    "f(a)=f(a′)",
+    "f(a)=f(a')"
+  ],
+  [
+    "a=a′",
+    "a=a'"
+  ],
+  [
+    "√119",
+    "\\sqrt{119}"
+  ],
+  [
+    "f(e)=e′",
+    "f(e)=e'"
+  ],
+  [
+    "√2a",
+    "\\sqrt2\\,a"
+  ],
+  [
+    "√(a²+b²)",
+    "\\sqrt{a^2+b^2}"
+  ],
+  [
+    "(Cₙ,∂ₙ)",
+    "(C_n,\\partial_n)"
+  ],
+  [
+    "∂ₙ∂ₙ₊₁=0",
+    "\\partial_n\\partial_{n+1}=0"
+  ],
+  [
+    "ker ∂ₙ / im ∂ₙ₊₁",
+    "\\ker\\partial_n/\\operatorname{im}\\partial_{n+1}"
+  ],
+  [
+    "im ∂ₙ / ker ∂ₙ₊₁",
+    "\\operatorname{im}\\partial_n/\\ker\\partial_{n+1}"
+  ],
+  [
+    "∂₂",
+    "\\partial_2"
+  ],
+  [
+    "∂₁=0",
+    "\\partial_1=0"
+  ],
+  [
+    "im ∂₂=6ℤ",
+    "\\operatorname{im}\\partial_2=6\\mathbb Z"
+  ],
+  [
+    "∂ₙ=0",
+    "\\partial_n=0"
+  ],
+  [
+    "∂f=f∂",
+    "\\partial f=f\\partial"
+  ],
+  [
+    "∂h+h∂",
+    "\\partial h+h\\partial"
+  ],
+  [
+    "Σ zⁿ/3ⁿ",
+    "\\sum\\frac{z^n}{3^n}"
+  ],
+  [
+    "∂₄",
+    "\\partial_4"
+  ],
+  [
+    "∂₅",
+    "\\partial_5"
+  ],
+  [
+    "Σ_(d∣18) φ(d)",
+    "\\sum_{d\\mid18}\\phi(d)"
+  ],
+  [
+    "F(n)=Σ_(d∣n)f(d)",
+    "F(n)=\\sum_{d\\mid n}f(d)"
+  ],
+  [
+    "f(n)=Σ_(d∣n)μ(d)F(n/d)",
+    "f(n)=\\sum_{d\\mid n}\\mu(d)F(n/d)"
+  ],
+  [
+    "f(n)=Σ_(d∣n)F(d)",
+    "f(n)=\\sum_{d\\mid n}F(d)"
+  ],
+  [
+    "∫_M dα=0",
+    "\\int_M d\\alpha=0"
+  ],
+  [
+    "∫_M α=∫_∂M dα",
+    "\\int_M\\alpha=\\int_{\\partial M}d\\alpha"
+  ],
+  [
+    "f:B′→B",
+    "f:B'\\to B"
+  ],
+  [
+    "γ″=0",
+    "\\gamma''=0"
+  ],
+  [
+    "γ′",
+    "\\gamma'"
+  ],
+  [
+    "κ=|det(γ′,γ″)|/‖γ′‖³",
+    "\\kappa=\\frac{|\\det(\\gamma',\\gamma'')|}{\\|\\gamma'\\|^3}"
+  ],
+  [
+    "‖γ′×γ″‖=√2",
+    "\\|\\gamma'\\times\\gamma''\\|=\\sqrt2"
+  ],
+  [
+    "‖γ′‖³=2√2",
+    "\\|\\gamma'\\|^3=2\\sqrt2"
+  ],
+  [
+    "T′",
+    "T'"
+  ],
+  [
+    "‖T′‖",
+    "\\|T'\\|"
+  ],
+  [
+    "N=T′/κ",
+    "N=T'/\\kappa"
+  ],
+  [
+    "∫√g(γ′,γ′)dt",
+    "\\int\\sqrt{g(\\gamma',\\gamma')}\\,dt"
+  ],
+  [
+    "∫g(γ′,γ′)dt",
+    "\\int g(\\gamma',\\gamma')\\,dt"
+  ],
+  [
+    "∫g(γ,γ)dt",
+    "\\int g(\\gamma,\\gamma)\\,dt"
+  ],
+  [
+    "∇_γ′γ′=0",
+    "\\nabla_{\\gamma'}\\gamma'=0"
+  ],
+  [
+    "γ′=0",
+    "\\gamma'=0"
+  ],
+  [
+    "d/dt g(γ′,γ′)=2g(∇_γ′γ′,γ′)=0",
+    "\\frac d{dt}g(\\gamma',\\gamma')=2g(\\nabla_{\\gamma'}\\gamma',\\gamma')=0"
+  ],
+  [
+    "f′(0)=f″(0)=0",
+    "f'(0)=f''(0)=0"
+  ],
+  [
+    "Hₙ(M,∂M;ℤ)",
+    "H_n(M,\\partial M;\\mathbb Z)"
+  ],
+  [
+    "H₀(∂M;ℤ)",
+    "H_0(\\partial M;\\mathbb Z)"
+  ],
+  [
+    "∂₁",
+    "\\partial_1"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
