@@ -1,0 +1,19 @@
+name: Validate Oracle deployment helper
+on:
+  pull_request:
+    branches: [development]
+    paths: ['deploy/oracle/**', '.github/workflows/oracle-deploy-validation.yml']
+  push:
+    branches: [development]
+    paths: ['deploy/oracle/**', '.github/workflows/oracle-deploy-validation.yml']
+permissions:
+  contents: read
+jobs:
+  shell:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash -n deploy/oracle/auto-update.sh
+      - run: shellcheck --severity=error deploy/oracle/auto-update.sh
