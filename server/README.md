@@ -5,7 +5,7 @@ Node 24 and the standard library. It has no npm installation step.
 
 ## Local play
 
-From the repository root run `node server/index.mjs`, then open
+From the repository root run `node tools/vendor_katex.mjs` once to bundle math assets, then run `node server/index.mjs`, then open
 `http://localhost:3000`. The default database is
 `~/.local/share/math-atlas/accounts.sqlite`. Set `ATLAS_DB` to choose a different path.
 ## Registration
