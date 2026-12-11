@@ -2438,8 +2438,11 @@ assert.equal(translatedManifolds.length,71);
 require('../js/quiz-en-core-analysis.js');
 const translatedAnalysis=MA.challenge.allQuestions().filter(q=>/^(?:la\.(?:basis|maps|det|eigen|inner)|ra\.(?:sequence|continuity|uniform)|measure\.(?:basic|integration|lp)|fa\.banach)\./.test(q.id));
 assert.equal(translatedAnalysis.length,192);
+require('../js/quiz-en-number-theory.js');
+const translatedNumberTheory=MA.challenge.allQuestions().filter(q=>/^nt\.(?:divisibility|congruence|fermat|functions|quadratic)\./.test(q.id));
+assert.equal(translatedNumberTheory.length,50);
 let englishFields=0,englishSpans=0;
-for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis]){
+for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis,...translatedNumberTheory]){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
