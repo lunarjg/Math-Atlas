@@ -2080,5 +2080,645 @@ MA.quizEnglish.register({
       "\\(5/6\\)",
       "\\(1/6\\)"
     ]
+  },
+  "di-asymptotics.legacy-1": {
+    "source": [
+      "n→∞에서 (3n²+n)/n²의 극한은?",
+      "식은 3+1/n이다.",
+      "3",
+      "1",
+      "무한대"
+    ],
+    "en": [
+      "What is the limit of \\((3n^2+n)/n^2\\) as \\(n\\to\\infty\\)?",
+      "The expression simplifies to \\(3+1/n\\).",
+      "\\(3\\)",
+      "\\(1\\)",
+      "Infinity"
+    ]
+  },
+  "di-asymptotics.legacy-2": {
+    "source": [
+      "2ⁿ과 n³ 중 n이 충분히 클 때 더 빠르게 증가하는 것은?",
+      "고정 차수 다항식보다 밑이 1보다 큰 지수함수가 빠르다.",
+      "2ⁿ",
+      "n³",
+      "같은 차수"
+    ],
+    "en": [
+      "Which grows faster for sufficiently large \\(n\\), \\(2^n\\) or \\(n^3\\)?",
+      "An exponential with base greater than \\(1\\) outgrows a polynomial of fixed degree.",
+      "\\(2^n\\)",
+      "\\(n^3\\)",
+      "They have the same order of growth."
+    ]
+  },
+  "di-asymptotics.legacy-3": {
+    "source": [
+      "n log₂n과 n ln n의 점근 관계는?",
+      "로그 밑 변경은 양의 상수배다.",
+      "서로 Θ 관계",
+      "앞쪽만 뒤쪽의 o",
+      "뒤쪽만 앞쪽의 o"
+    ],
+    "en": [
+      "What is the asymptotic relationship between \\(n\\log_2 n\\) and \\(n\\ln n\\)?",
+      "Changing the base of the logarithm multiplies it by a positive constant.",
+      "They are \\(\\Theta\\) of each other.",
+      "Only the first is little-o of the second.",
+      "Only the second is little-o of the first."
+    ]
+  },
+  "di-asymptotics.legacy-4": {
+    "source": [
+      "f(n)=n, g(n)=n²일 때 옳은 것은?",
+      "f/g=1/n이 0으로 수렴한다.",
+      "f=o(g)",
+      "g=O(f)",
+      "f=Θ(g)"
+    ],
+    "en": [
+      "If \\(f(n)=n\\) and \\(g(n)=n^2\\), which statement is true?",
+      "The ratio \\(f(n)/g(n)=1/n\\) tends to zero.",
+      "\\(f=o(g)\\)",
+      "\\(g=O(f)\\)",
+      "\\(f=\\Theta(g)\\)"
+    ]
+  },
+  "di-asymptotics.legacy-5": {
+    "source": [
+      "Hₙ=1+1/2+⋯+1/n의 증가 차수는?",
+      "감소함수 1/x의 적분과 비교한다.",
+      "Θ(log n)",
+      "Θ(1)",
+      "Θ(n)"
+    ],
+    "en": [
+      "What is the order of growth of \\(H_n=1+1/2+\\cdots+1/n\\)?",
+      "Compare the sum with integrals of the decreasing function \\(1/x\\).",
+      "\\(\\Theta(\\log n)\\)",
+      "\\(\\Theta(1)\\)",
+      "\\(\\Theta(n)\\)"
+    ]
+  },
+  "di-basics.legacy-1": {
+    "source": [
+      "A={1,2}, B={2,3}일 때 A∩B는?",
+      "두 집합에 공통인 원소만 남긴다.",
+      "{2}",
+      "{1,2,3}",
+      "{1,3}"
+    ],
+    "en": [
+      "If \\(A=\\{1,2\\}\\) and \\(B=\\{2,3\\}\\), what is \\(A\\cap B\\)?",
+      "Keep only elements common to the two sets.",
+      "\\(\\{2\\}\\)",
+      "\\(\\{1,2,3\\}\\)",
+      "\\(\\{1,3\\}\\)"
+    ]
+  },
+  "di-basics.legacy-2": {
+    "source": [
+      "자연수 n에 대해 ‘n이 짝수이면 n²이 짝수’에서 가정은?",
+      "조건문의 ‘이면’ 앞 문장이 가정이다.",
+      "n이 짝수이다",
+      "n²이 짝수이다",
+      "n이 2보다 크다"
+    ],
+    "en": [
+      "For a natural number \\(n\\), what is the hypothesis of “If \\(n\\) is even, then \\(n^2\\) is even”?",
+      "The hypothesis is the clause immediately following “if.”",
+      "\\(n\\) is even.",
+      "\\(n^2\\) is even.",
+      "\\(n\\) is greater than \\(2\\)."
+    ]
+  },
+  "di-basics.legacy-3": {
+    "source": [
+      "∅와 {∅}의 원소 개수는 각각?",
+      "뒤의 집합은 공집합을 하나의 원소로 담는다.",
+      "0과 1",
+      "0과 0",
+      "1과 1"
+    ],
+    "en": [
+      "How many elements do \\(\\varnothing\\) and \\(\\{\\varnothing\\}\\) have, respectively?",
+      "The second set contains the empty set as one element.",
+      "\\(0\\) and \\(1\\)",
+      "\\(0\\) and \\(0\\)",
+      "\\(1\\) and \\(1\\)"
+    ]
+  },
+  "di-basics.legacy-4": {
+    "source": [
+      "‘어떤 정수의 제곱은 9이다’를 보이는 데 충분한 것은?",
+      "존재 명제는 조건을 만족하는 구체적인 증인으로 보인다.",
+      "정수 3을 제시한다",
+      "정수 10개를 임의로 조사한다",
+      "모든 정수의 제곱이 홀수라고 한다"
+    ],
+    "en": [
+      "What is enough to prove that the square of some integer is \\(9\\)?",
+      "An existential statement can be proved by giving a concrete witness that satisfies the condition.",
+      "Exhibit the integer \\(3\\).",
+      "Check ten arbitrarily chosen integers.",
+      "Assert that every integer has an odd square."
+    ]
+  },
+  "di-basics.legacy-5": {
+    "source": [
+      "함수 f:{1,2}→{a,b}에서 반드시 필요한 조건은?",
+      "함수의 정의는 입력마다 하나의 값을 지정한다.",
+      "각 입력의 출력이 정확히 하나다",
+      "두 입력의 출력이 다르다",
+      "두 출력이 모두 사용된다"
+    ],
+    "en": [
+      "Which condition is required for \\(f:\\{1,2\\}\\to\\{a,b\\}\\) to be a function?",
+      "A function assigns one value to each input.",
+      "Each input has exactly one output.",
+      "The two inputs have different outputs.",
+      "Both output values are used."
+    ]
+  },
+  "di-logic.legacy-1": {
+    "source": [
+      "P⇒Q가 거짓이 되는 경우는?",
+      "참인 전제가 거짓 결론으로 갈 때만 함의가 깨진다.",
+      "P가 참이고 Q가 거짓",
+      "P가 거짓이고 Q가 참",
+      "P와 Q가 모두 거짓"
+    ],
+    "en": [
+      "When is \\(P\\Rightarrow Q\\) false?",
+      "An implication fails only when its true hypothesis leads to a false conclusion.",
+      "\\(P\\) is true and \\(Q\\) is false.",
+      "\\(P\\) is false and \\(Q\\) is true.",
+      "Both \\(P\\) and \\(Q\\) are false."
+    ]
+  },
+  "di-logic.legacy-2": {
+    "source": [
+      "‘P이면 Q’와 논리적으로 동치인 명제는?",
+      "대우는 원래 명제와 진리값이 언제나 같다.",
+      "Q가 아니면 P가 아니다",
+      "Q이면 P이다",
+      "P가 아니면 Q가 아니다"
+    ],
+    "en": [
+      "Which statement is logically equivalent to “If \\(P\\), then \\(Q\\)”?",
+      "The contrapositive always has the same truth value as the original implication.",
+      "If not \\(Q\\), then not \\(P\\).",
+      "If \\(Q\\), then \\(P\\).",
+      "If not \\(P\\), then not \\(Q\\)."
+    ]
+  },
+  "di-logic.legacy-3": {
+    "source": [
+      "¬(P∨Q)는 어느 식과 동치인가?",
+      "합 명제가 거짓이려면 두 문장이 모두 거짓이어야 한다.",
+      "¬P∧¬Q",
+      "¬P∨¬Q",
+      "P∧¬Q"
+    ],
+    "en": [
+      "Which expression is equivalent to \\(\\neg(P\\lor Q)\\)?",
+      "A disjunction is false only when both statements are false.",
+      "\\(\\neg P\\land\\neg Q\\)",
+      "\\(\\neg P\\lor\\neg Q\\)",
+      "\\(P\\land\\neg Q\\)"
+    ]
+  },
+  "di-logic.legacy-4": {
+    "source": [
+      "P 또는 Q가 참이고 P가 거짓이다. 결론은?",
+      "P가 거짓인 채 논리합이 참이려면 Q가 참이다.",
+      "Q가 참이다",
+      "Q가 거짓이다",
+      "P와 Q가 모두 참이다"
+    ],
+    "en": [
+      "Suppose \\(P\\lor Q\\) is true and \\(P\\) is false. What follows?",
+      "With \\(P\\) false, the disjunction can be true only if \\(Q\\) is true.",
+      "\\(Q\\) is true.",
+      "\\(Q\\) is false.",
+      "Both \\(P\\) and \\(Q\\) are true."
+    ]
+  },
+  "di-logic.legacy-5": {
+    "source": [
+      "P⇔Q를 증명하는 데 충분한 것은?",
+      "필요조건과 충분조건 두 방향이 모두 성립해야 한다.",
+      "P⇒Q와 Q⇒P 모두 증명",
+      "P⇒Q만 증명",
+      "P와 Q가 동시에 참인 예 하나"
+    ],
+    "en": [
+      "What is sufficient to prove \\(P\\Leftrightarrow Q\\)?",
+      "Both necessity and sufficiency must hold.",
+      "Prove \\(P\\Rightarrow Q\\) and \\(Q\\Rightarrow P\\).",
+      "Prove only \\(P\\Rightarrow Q\\).",
+      "Give one example in which both \\(P\\) and \\(Q\\) are true."
+    ]
+  },
+  "di-quantifiers.legacy-1": {
+    "source": [
+      "‘모든 정수 n에 대해 P(n)’의 부정은?",
+      "전칭 명제는 반례 하나로 부정된다.",
+      "P(n)이 거짓인 정수 n이 존재한다",
+      "모든 n에서 P(n)이 거짓이다",
+      "P(n)이 참인 정수 n이 존재한다"
+    ],
+    "en": [
+      "What is the negation of “\\(P(n)\\) holds for every integer \\(n\\)”?",
+      "A single counterexample negates a universal statement.",
+      "There is an integer \\(n\\) for which \\(P(n)\\) is false.",
+      "\\(P(n)\\) is false for every integer \\(n\\).",
+      "There is an integer \\(n\\) for which \\(P(n)\\) is true."
+    ]
+  },
+  "di-quantifiers.legacy-2": {
+    "source": [
+      "∀x∈ℝ ∃y∈ℝ, x+y=0에서 적절한 y는?",
+      "x마다 그 덧셈 역원을 고를 수 있다.",
+      "−x",
+      "항상 0",
+      "x+1"
+    ],
+    "en": [
+      "What choice of \\(y\\) works in \\(\\forall x\\in\\mathbb R\\,\\exists y\\in\\mathbb R:\\ x+y=0\\)?",
+      "For each \\(x\\), choose its additive inverse.",
+      "\\(-x\\)",
+      "Always \\(0\\)",
+      "\\(x+1\\)"
+    ]
+  },
+  "di-quantifiers.legacy-3": {
+    "source": [
+      "∃y∈ℝ ∀x∈ℝ, x+y=0은 왜 거짓인가?",
+      "y가 먼저 고정되므로 모든 x에서 같은 값을 사용해야 한다.",
+      "하나의 y로 x=0과 x=1을 모두 만족시킬 수 없다",
+      "실수에는 역원이 없다",
+      "x마다 다른 y를 고를 수 있기 때문만으로 참이다"
+    ],
+    "en": [
+      "Why is \\(\\exists y\\in\\mathbb R\\,\\forall x\\in\\mathbb R:\\ x+y=0\\) false?",
+      "\\(y\\) is fixed first, so it must be the same for every \\(x\\).",
+      "One \\(y\\) cannot work for both \\(x=0\\) and \\(x=1\\).",
+      "Real numbers have no inverses.",
+      "It is true because a different \\(y\\) can be chosen for each \\(x\\)."
+    ]
+  },
+  "di-quantifiers.legacy-4": {
+    "source": [
+      "‘∃x ∀y, P(x,y)’의 부정은?",
+      "부정을 안으로 옮길 때 각 양화사가 차례로 바뀐다.",
+      "∀x ∃y, ¬P(x,y)",
+      "∃x ∀y, ¬P(x,y)",
+      "∀y ∃x, P(x,y)"
+    ],
+    "en": [
+      "What is the negation of \\(\\exists x\\,\\forall y:\\ P(x,y)\\)?",
+      "Each quantifier flips as the negation is moved inward.",
+      "\\(\\forall x\\,\\exists y:\\ \\neg P(x,y)\\)",
+      "\\(\\exists x\\,\\forall y:\\ \\neg P(x,y)\\)",
+      "\\(\\forall y\\,\\exists x:\\ P(x,y)\\)"
+    ]
+  },
+  "di-quantifiers.legacy-5": {
+    "source": [
+      "공집합에 대해 ‘모든 원소가 짝수’의 진리값은?",
+      "이 전칭 명제를 깨는 원소가 없다.",
+      "참",
+      "거짓",
+      "원소의 순서에 따라 다름"
+    ],
+    "en": [
+      "What is the truth value of “every element is even” when the domain is the empty set?",
+      "There is no element that could refute this universal claim.",
+      "True",
+      "False",
+      "It depends on the order of the elements."
+    ]
+  },
+  "di-sets.legacy-1": {
+    "source": [
+      "A={1,2,3}, B={2,4}이면 A∖B는?",
+      "A의 원소 중 B에 없는 것만 남긴다.",
+      "{1,3}",
+      "{1,3,4}",
+      "{2}"
+    ],
+    "en": [
+      "If \\(A=\\{1,2,3\\}\\) and \\(B=\\{2,4\\}\\), what is \\(A\\setminus B\\)?",
+      "Keep the elements of \\(A\\) that are not in \\(B\\).",
+      "\\(\\{1,3\\}\\)",
+      "\\(\\{1,3,4\\}\\)",
+      "\\(\\{2\\}\\)"
+    ]
+  },
+  "di-sets.legacy-2": {
+    "source": [
+      "원소가 4개인 집합의 멱집합 크기는?",
+      "각 원소의 포함 여부에 두 선택지가 있다.",
+      "16",
+      "8",
+      "24"
+    ],
+    "en": [
+      "How many elements are in the power set of a four-element set?",
+      "Each element can independently be included or excluded.",
+      "\\(16\\)",
+      "\\(8\\)",
+      "\\(24\\)"
+    ]
+  },
+  "di-sets.legacy-3": {
+    "source": [
+      "집합 A,B,C에 대해 A∩(B∪C)와 같은 것은?",
+      "A에 속하면서 B 또는 C에 속한다는 원소 조건을 분배한다.",
+      "(A∩B)∪(A∩C)",
+      "(A∪B)∩C",
+      "(A∩B)∩(A∩C)"
+    ],
+    "en": [
+      "For sets \\(A,B,C\\), what is \\(A\\cap(B\\cup C)\\) equal to?",
+      "Distribute the condition “in \\(A\\) and in either \\(B\\) or \\(C\\).”",
+      "\\((A\\cap B)\\cup(A\\cap C)\\)",
+      "\\((A\\cup B)\\cap C\\)",
+      "\\((A\\cap B)\\cap(A\\cap C)\\)"
+    ]
+  },
+  "di-sets.legacy-4": {
+    "source": [
+      "A와 B의 원소가 각각 3개와 5개이면 A×B의 원소 수는?",
+      "순서쌍의 첫째와 둘째 성분을 독립적으로 고른다.",
+      "15",
+      "8",
+      "125"
+    ],
+    "en": [
+      "If \\(A\\) and \\(B\\) have \\(3\\) and \\(5\\) elements, respectively, how many elements does \\(A\\times B\\) have?",
+      "Choose the two coordinates of each ordered pair independently.",
+      "\\(15\\)",
+      "\\(8\\)",
+      "\\(125\\)"
+    ]
+  },
+  "di-sets.legacy-5": {
+    "source": [
+      "A∩B=A이면 반드시 참인 명제는?",
+      "A의 어떤 원소도 교집합에서 사라지지 않았다.",
+      "A⊆B",
+      "B⊆A",
+      "A=B"
+    ],
+    "en": [
+      "If \\(A\\cap B=A\\), which statement must be true?",
+      "No element of \\(A\\) is lost in the intersection.",
+      "\\(A\\subseteq B\\)",
+      "\\(B\\subseteq A\\)",
+      "\\(A=B\\)"
+    ]
+  },
+  "di-functions.legacy-1": {
+    "source": [
+      "f:ℤ→ℤ, f(n)=2n은 어떤 함수인가?",
+      "서로 다른 입력값의 상이 다르지만 홀수는 상이 아니다.",
+      "단사이고 전사는 아니다",
+      "전사이고 단사는 아니다",
+      "전단사다"
+    ],
+    "en": [
+      "How is \\(f:\\mathbb Z\\to\\mathbb Z\\) given by \\(f(n)=2n\\) classified?",
+      "Different inputs have different images, but no odd integer is in the image.",
+      "Injective but not surjective",
+      "Surjective but not injective",
+      "Bijective"
+    ]
+  },
+  "di-functions.legacy-2": {
+    "source": [
+      "원소 3개인 집합에서 원소 4개인 집합으로 가는 함수 수는?",
+      "세 입력마다 네 출력을 독립적으로 고른다.",
+      "64",
+      "12",
+      "81"
+    ],
+    "en": [
+      "How many functions are there from a three-element set to a four-element set?",
+      "Each of the three inputs independently has four possible outputs.",
+      "\\(64\\)",
+      "\\(12\\)",
+      "\\(81\\)"
+    ]
+  },
+  "di-functions.legacy-3": {
+    "source": [
+      "f(x)=x+2, g(x)=x²일 때 (g∘f)(3)은?",
+      "먼저 f(3)=5를 구한 뒤 제곱한다.",
+      "25",
+      "11",
+      "15"
+    ],
+    "en": [
+      "If \\(f(x)=x+2\\) and \\(g(x)=x^2\\), what is \\((g\\circ f)(3)\\)?",
+      "First find \\(f(3)=5\\), then square it.",
+      "\\(25\\)",
+      "\\(11\\)",
+      "\\(15\\)"
+    ]
+  },
+  "di-functions.legacy-4": {
+    "source": [
+      "함수 f의 역함수 f⁻¹가 공역 전체에서 양쪽 역함수가 되려면?",
+      "모든 출력이 정확히 하나의 원상을 가져야 한다.",
+      "f가 전단사여야 한다",
+      "f가 단사이기만 하면 된다",
+      "f가 전사이기만 하면 된다"
+    ],
+    "en": [
+      "When does \\(f\\) have a two-sided inverse defined on its entire codomain?",
+      "Every output must have exactly one preimage.",
+      "\\(f\\) must be bijective.",
+      "Injectivity alone suffices.",
+      "Surjectivity alone suffices."
+    ]
+  },
+  "di-functions.legacy-5": {
+    "source": [
+      "ℝ에서 f(x)=x²일 때 {4}의 역상은?",
+      "제곱해서 4가 되는 실수 두 개를 모은다.",
+      "{−2,2}",
+      "{2}",
+      "{16}"
+    ],
+    "en": [
+      "For \\(f:\\mathbb R\\to\\mathbb R\\) given by \\(f(x)=x^2\\), what is the preimage of \\(\\{4\\}\\)?",
+      "Take both real numbers whose square is \\(4\\).",
+      "\\(\\{-2,2\\}\\)",
+      "\\(\\{2\\}\\)",
+      "\\(\\{16\\}\\)"
+    ]
+  },
+  "di-relations.legacy-1": {
+    "source": [
+      "동치 관계의 세 성질은?",
+      "같은 분류에 속한다는 관계를 표현하는 세 조건이다.",
+      "반사성·대칭성·추이성",
+      "반사성·반대칭성·추이성",
+      "단사성·전사성·대칭성"
+    ],
+    "en": [
+      "What are the three defining properties of an equivalence relation?",
+      "Together they characterize the relation of belonging to the same class.",
+      "Reflexivity, symmetry, and transitivity",
+      "Reflexivity, antisymmetry, and transitivity",
+      "Injectivity, surjectivity, and symmetry"
+    ]
+  },
+  "di-relations.legacy-2": {
+    "source": [
+      "정수의 법 4 합동 관계에서 6과 같은 동치류에 속하는 수는?",
+      "6−(−2)=8은 4의 배수다.",
+      "−2",
+      "−1",
+      "0"
+    ],
+    "en": [
+      "Which integer is in the same congruence class as \\(6\\) modulo \\(4\\)?",
+      "The difference \\(6-(-2)=8\\) is divisible by \\(4\\).",
+      "\\(-2\\)",
+      "\\(-1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "di-relations.legacy-3": {
+    "source": [
+      "유한집합의 동치류 전체는 원래 집합의 무엇을 이루는가?",
+      "각 원소는 정확히 한 동치류에 속한다.",
+      "분할",
+      "멱집합",
+      "항상 단 하나의 집합"
+    ],
+    "en": [
+      "What do the equivalence classes of a finite set form?",
+      "Each element belongs to exactly one equivalence class.",
+      "A partition of the original set",
+      "The power set of the original set",
+      "Always a single set"
+    ]
+  },
+  "di-relations.legacy-4": {
+    "source": [
+      "정수 위의 관계 aRb ⇔ a<b에 대해 참인 성질은?",
+      "a<b이고 b<c이면 a<c다.",
+      "추이적이다",
+      "반사적이다",
+      "대칭적이다"
+    ],
+    "en": [
+      "For the relation \\(aRb\\) if and only if \\(a<b\\) on the integers, which property holds?",
+      "If \\(a<b\\) and \\(b<c\\), then \\(a<c\\).",
+      "It is transitive.",
+      "It is reflexive.",
+      "It is symmetric."
+    ]
+  },
+  "di-relations.legacy-5": {
+    "source": [
+      "정수 위에서 aRb ⇔ a+b가 짝수일 때 동치류 수는?",
+      "두 정수의 홀짝이 같을 때에만 합이 짝수다.",
+      "2",
+      "1",
+      "4"
+    ],
+    "en": [
+      "On the integers, let \\(aRb\\) hold if and only if \\(a+b\\) is even. How many equivalence classes are there?",
+      "The sum of two integers is even exactly when they have the same parity.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-automata.legacy-1": {
+    "source": [
+      "이진 문자열의 1 개수가 짝수인지를 DFA로 판정한다. 상태가 기억할 정보는?",
+      "1에서 두 상태를 바꾸고 0에서는 유지하면 된다.",
+      "지금까지 본 1 개수의 홀짝",
+      "맨 처음 비트",
+      "총 길이만"
+    ],
+    "en": [
+      "To decide whether a binary string has an even number of 1s, what information must a DFA remember in its state?",
+      "A 1 switches between the two states, and a 0 leaves the state unchanged.",
+      "The parity of the number of 1s read so far",
+      "The first bit",
+      "Only the total length"
+    ]
+  },
+  "di-automata.legacy-2": {
+    "source": [
+      "정규식 (ab)*가 허용하는 문자열은?",
+      "블록 ab를 0회 이상 이어 붙인다.",
+      "abab",
+      "aabb",
+      "aba"
+    ],
+    "en": [
+      "Which string matches the regular expression \\((ab)^*\\)?",
+      "Concatenate zero or more copies of the block ab.",
+      "abab",
+      "aabb",
+      "aba"
+    ]
+  },
+  "di-automata.legacy-3": {
+    "source": [
+      "완전한 결정적 유한 오토마톤에서 한 상태와 입력 기호 하나가 주어지면 다음 상태 수는?",
+      "결정성과 완전성이 합쳐져 전이 함수값 하나가 정해진다.",
+      "정확히 1개",
+      "0개 또는 2개",
+      "항상 모든 상태"
+    ],
+    "en": [
+      "In a complete deterministic finite automaton, how many next states are possible for a given state and input symbol?",
+      "Determinism and completeness make the transition function single-valued and defined everywhere.",
+      "Exactly one",
+      "Zero or two",
+      "Always every state"
+    ]
+  },
+  "di-automata.legacy-4": {
+    "source": [
+      "어느 DFA가 빈 문자열을 받아들이는 조건은?",
+      "빈 문자열은 전이를 하나도 일으키지 않는다.",
+      "시작 상태가 수용 상태다",
+      "수용 상태가 두 개 이상이다",
+      "모든 전이가 시작 상태로 향한다"
+    ],
+    "en": [
+      "When does a DFA accept the empty string?",
+      "Reading the empty string causes no transitions.",
+      "The start state is accepting.",
+      "There are at least two accepting states.",
+      "All transitions lead to the start state."
+    ]
+  },
+  "di-automata.legacy-5": {
+    "source": [
+      "알파벳 {a,b} 위에서 a*b가 받아들이는 문자열은?",
+      "a가 0회 이상 나온 뒤 마지막에 b가 정확히 한 번 나온다.",
+      "aaab",
+      "abba",
+      "baaa"
+    ],
+    "en": [
+      "Over the alphabet \\(\\{a,b\\}\\), which string matches \\(a^*b\\)?",
+      "Zero or more copies of a are followed by exactly one b at the end.",
+      "aaab",
+      "abba",
+      "baaa"
+    ]
   }
 });
