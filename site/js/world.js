@@ -499,23 +499,30 @@ MA.world = (() => {
 
   async function generateAsync(cat, onProgress = () => {}) {
     // A task boundary lets browsers paint or respond to input, even without a visible animation frame.
-    const yieldToBrowser = () => globalThis.scheduler?.yield
-      ? globalThis.scheduler.yield() : new Promise(resolve => setTimeout(resolve, 0));
-    onProgress(0);
-    await yieldToBrowser();
-    const steps = generateSteps(cat);
-    let lastPercent = 0, sliceStart = performance.now();
-    while (true) {
-      const step = steps.next();
-      if (step.done) { onProgress(1); return step.value }
-      if (step.value !== undefined) {
-        const percent = Math.floor(100 * step.value);
-        if (percent > lastPercent && percent < 100) { lastPercent = percent; onProgress(percent / 100) }
+    // A posted message queues behind network replies, so the title screen's sign-in still answers
+    // while the world is generated; scheduler.yield() would run ahead of them until the end.
+    const channel = new MessageChannel(), waiting = [];
+    channel.port1.onmessage = () => waiting.shift()();
+    const yieldToBrowser = () => new Promise(resolve => { waiting.push(resolve); channel.port2.postMessage(0) });
+    try {
+      onProgress(0);
+      await yieldToBrowser();
+      const steps = generateSteps(cat);
+      let lastPercent = 0, sliceStart = performance.now();
+      while (true) {
+        const step = steps.next();
+        if (step.done) { onProgress(1); return step.value }
+        if (step.value !== undefined) {
+          const percent = Math.floor(100 * step.value);
+          if (percent > lastPercent && percent < 100) { lastPercent = percent; onProgress(percent / 100) }
+        }
+        if (performance.now() - sliceStart >= 12) {
+          await yieldToBrowser();
+          sliceStart = performance.now();
+        }
       }
-      if (performance.now() - sliceStart >= 12) {
-        await yieldToBrowser();
-        sliceStart = performance.now();
-      }
+    } finally {
+      channel.port1.close();
     }
   }
 
