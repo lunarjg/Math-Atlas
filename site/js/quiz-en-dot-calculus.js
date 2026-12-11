@@ -3216,5 +3216,1029 @@ MA.quizEnglish.register({
       "The signed determinant",
       "The square of the determinant"
     ]
+  },
+  "ca-line.legacy-1": {
+    "source": [
+      "F=∇(x²+y)의 (0,0)에서 (2,1)까지의 일 적분은?",
+      "퍼텐셜의 끝값과 시작값의 차가 5이다.",
+      "5",
+      "3",
+      "1"
+    ],
+    "en": [
+      "What is the work done by \\(\\mathbf F=\\nabla(x^2+y)\\) along a path from \\((0,0)\\) to \\((2,1)\\)?",
+      "The potential at the end minus the potential at the start is \\(5\\).",
+      "\\(5\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-vcalc.legacy-1": {
+    "source": [
+      "F=∇(x²+y)의 (0,0)에서 (2,1)까지의 일 적분은?",
+      "퍼텐셜의 끝값과 시작값의 차가 5이다.",
+      "5",
+      "3",
+      "1"
+    ],
+    "en": [
+      "What is the work done by \\(\\mathbf F=\\nabla(x^2+y)\\) along a path from \\((0,0)\\) to \\((2,1)\\)?",
+      "The potential at the end minus the potential at the start is \\(5\\).",
+      "\\(5\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-path-surf.legacy-1": {
+    "source": [
+      "F=∇(x²+y)의 (0,0)에서 (2,1)까지의 일 적분은?",
+      "퍼텐셜의 끝값과 시작값의 차가 5이다.",
+      "5",
+      "3",
+      "1"
+    ],
+    "en": [
+      "What is the work done by \\(\\mathbf F=\\nabla(x^2+y)\\) along a path from \\((0,0)\\) to \\((2,1)\\)?",
+      "The potential at the end minus the potential at the start is \\(5\\).",
+      "\\(5\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-line.legacy-2": {
+    "source": [
+      "C가 (0,0)에서 (1,0)으로 가는 선분이고 F=(2,3)일 때 ∫C F·dr는?",
+      "변위가 (1,0)이므로 힘과의 내적은 2이다.",
+      "2",
+      "3",
+      "5"
+    ],
+    "en": [
+      "Let \\(C\\) be the line segment from \\((0,0)\\) to \\((1,0)\\), and let \\(\\mathbf F=(2,3)\\). What is \\(\\int_C\\mathbf F\\cdot d\\mathbf r\\)?",
+      "The displacement is \\((1,0)\\), whose dot product with \\(\\mathbf F\\) is \\(2\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(5\\)"
+    ]
+  },
+  "ca-line.legacy-3": {
+    "source": [
+      "벡터장의 일 적분에서 경로 방향을 반대로 하면?",
+      "방향 반전은 dr의 방향을 바꾼다.",
+      "적분 부호가 바뀐다",
+      "적분값이 항상 같다",
+      "적분값이 제곱된다"
+    ],
+    "en": [
+      "What happens to the work integral of a vector field when the path's direction is reversed?",
+      "Reversing the direction reverses \\(d\\mathbf r\\).",
+      "Its sign changes.",
+      "Its value always stays the same.",
+      "Its value is squared."
+    ]
+  },
+  "ca-path-surf.legacy-2": {
+    "source": [
+      "벡터장의 일 적분에서 경로 방향을 반대로 하면?",
+      "방향 반전은 dr의 방향을 바꾼다.",
+      "적분 부호가 바뀐다",
+      "적분값이 항상 같다",
+      "적분값이 제곱된다"
+    ],
+    "en": [
+      "What happens to the work integral of a vector field when the path's direction is reversed?",
+      "Reversing the direction reverses \\(d\\mathbf r\\).",
+      "Its sign changes.",
+      "Its value always stays the same.",
+      "Its value is squared."
+    ]
+  },
+  "ca-line.legacy-4": {
+    "source": [
+      "단위원을 따라 상수 1을 호 길이로 적분하면?",
+      "∫1 ds는 곡선 전체의 길이다.",
+      "2π",
+      "π",
+      "0"
+    ],
+    "en": [
+      "What is the arc-length integral of \\(1\\) along the unit circle?",
+      "The integral \\(\\int 1\\,ds\\) is the total length of the curve.",
+      "\\(2\\pi\\)",
+      "\\(\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-path-surf.legacy-3": {
+    "source": [
+      "단위원을 따라 상수 1을 호 길이로 적분하면?",
+      "∫1 ds는 곡선 전체의 길이다.",
+      "2π",
+      "π",
+      "0"
+    ],
+    "en": [
+      "What is the arc-length integral of \\(1\\) along the unit circle?",
+      "The integral \\(\\int 1\\,ds\\) is the total length of the curve.",
+      "\\(2\\pi\\)",
+      "\\(\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-line.legacy-5": {
+    "source": [
+      "F=(y,x)의 퍼텐셜 함수 하나는?",
+      "xy의 기울기 벡터가 (y,x)이다.",
+      "xy",
+      "x²+y²",
+      "x+y"
+    ],
+    "en": [
+      "Which function is a potential for \\(\\mathbf F=(y,x)\\)?",
+      "The gradient of \\(xy\\) is \\((y,x)\\).",
+      "\\(xy\\)",
+      "\\(x^2+y^2\\)",
+      "\\(x+y\\)"
+    ]
+  },
+  "ca-surface.legacy-1": {
+    "source": [
+      "z=x+y의 그래프에서 스칼라 면적 요소 dS는?",
+      "그래프의 면적 배율은 √(1+zₓ²+zᵧ²)이다.",
+      "√3 dx dy",
+      "2 dx dy",
+      "dx dy"
+    ],
+    "en": [
+      "What is the scalar surface area element \\(dS\\) for the graph \\(z=x+y\\)?",
+      "The area scale factor of the graph is \\(\\sqrt{1+z_x^2+z_y^2}\\).",
+      "\\(\\sqrt3\\,dx\\,dy\\)",
+      "\\(2\\,dx\\,dy\\)",
+      "\\(dx\\,dy\\)"
+    ]
+  },
+  "ca-surface.legacy-2": {
+    "source": [
+      "위쪽을 향하는 단위 정사각형 xy평면을 통과하는 F=(1,2,3)의 플럭스는?",
+      "위쪽 단위법선 (0,0,1)과 F의 내적은 3이다.",
+      "3",
+      "6",
+      "1"
+    ],
+    "en": [
+      "What is the flux of \\(\\mathbf F=(1,2,3)\\) through an upward-oriented unit square in the \\(xy\\)-plane?",
+      "The dot product with the upward unit normal \\((0,0,1)\\) is \\(3\\).",
+      "\\(3\\)",
+      "\\(6\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-path-surf.legacy-4": {
+    "source": [
+      "위쪽을 향하는 단위 정사각형 xy평면을 통과하는 F=(1,2,3)의 플럭스는?",
+      "위쪽 단위법선 (0,0,1)과 F의 내적은 3이다.",
+      "3",
+      "6",
+      "1"
+    ],
+    "en": [
+      "What is the flux of \\(\\mathbf F=(1,2,3)\\) through an upward-oriented unit square in the \\(xy\\)-plane?",
+      "The dot product with the upward unit normal \\((0,0,1)\\) is \\(3\\).",
+      "\\(3\\)",
+      "\\(6\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ca-surface.legacy-3": {
+    "source": [
+      "정칙 매개곡면 r(u,v)의 면적 배율은?",
+      "두 접벡터가 만드는 평행사변형의 넓이를 사용한다.",
+      "rᵤ×rᵥ의 길이",
+      "rᵤ·rᵥ",
+      "rᵤ+rᵥ의 길이"
+    ],
+    "en": [
+      "What is the area scale factor for a regular parametrized surface \\(\\mathbf r(u,v)\\)?",
+      "Use the area of the parallelogram spanned by the two tangent vectors.",
+      "\\(\\lVert\\mathbf r_u\\times\\mathbf r_v\\rVert\\)",
+      "\\(\\mathbf r_u\\cdot\\mathbf r_v\\)",
+      "\\(\\lVert\\mathbf r_u+\\mathbf r_v\\rVert\\)"
+    ]
+  },
+  "ca-vcalc.legacy-3": {
+    "source": [
+      "정칙 매개곡면 r(u,v)의 면적 배율은?",
+      "두 접벡터가 만드는 평행사변형의 넓이를 사용한다.",
+      "rᵤ×rᵥ의 길이",
+      "rᵤ·rᵥ",
+      "rᵤ+rᵥ의 길이"
+    ],
+    "en": [
+      "What is the area scale factor for a regular parametrized surface \\(\\mathbf r(u,v)\\)?",
+      "Use the area of the parallelogram spanned by the two tangent vectors.",
+      "\\(\\lVert\\mathbf r_u\\times\\mathbf r_v\\rVert\\)",
+      "\\(\\mathbf r_u\\cdot\\mathbf r_v\\)",
+      "\\(\\lVert\\mathbf r_u+\\mathbf r_v\\rVert\\)"
+    ]
+  },
+  "ca-path-surf.legacy-5": {
+    "source": [
+      "정칙 매개곡면 r(u,v)의 면적 배율은?",
+      "두 접벡터가 만드는 평행사변형의 넓이를 사용한다.",
+      "rᵤ×rᵥ의 길이",
+      "rᵤ·rᵥ",
+      "rᵤ+rᵥ의 길이"
+    ],
+    "en": [
+      "What is the area scale factor for a regular parametrized surface \\(\\mathbf r(u,v)\\)?",
+      "Use the area of the parallelogram spanned by the two tangent vectors.",
+      "\\(\\lVert\\mathbf r_u\\times\\mathbf r_v\\rVert\\)",
+      "\\(\\mathbf r_u\\cdot\\mathbf r_v\\)",
+      "\\(\\lVert\\mathbf r_u+\\mathbf r_v\\rVert\\)"
+    ]
+  },
+  "ca-surface.legacy-4": {
+    "source": [
+      "곡면의 법선 방향만 뒤집으면 플럭스는?",
+      "F·n에서 n을 −n으로 바꾸기 때문이다.",
+      "부호가 바뀐다",
+      "값이 같다",
+      "0이 된다"
+    ],
+    "en": [
+      "What happens to flux if only the surface normal is reversed?",
+      "In \\(\\mathbf F\\cdot\\mathbf n\\), replace \\(\\mathbf n\\) with \\(-\\mathbf n\\).",
+      "Its sign changes.",
+      "Its value stays the same.",
+      "It becomes zero."
+    ]
+  },
+  "ca-surface.legacy-5": {
+    "source": [
+      "반지름 2인 구 전체에서 상수 1을 면적분하면?",
+      "스칼라 면적분 ∫1 dS는 구의 표면적 4πr²이다.",
+      "16π",
+      "8π",
+      "32π/3"
+    ],
+    "en": [
+      "What is the surface integral of \\(1\\) over the sphere of radius \\(2\\)?",
+      "The scalar integral \\(\\iint 1\\,dS\\) is the surface area \\(4\\pi r^2\\).",
+      "\\(16\\pi\\)",
+      "\\(8\\pi\\)",
+      "\\(32\\pi/3\\)"
+    ]
+  },
+  "ca-green.legacy-1": {
+    "source": [
+      "양의 방향인 단위 정사각형 경계에서 ∮x dy는?",
+      "그린 정리의 면적분의 피적분함수는 ∂x/∂x=1이다.",
+      "1",
+      "0",
+      "−1"
+    ],
+    "en": [
+      "What is \\(\\oint x\\,dy\\) around the positively oriented boundary of the unit square?",
+      "By Green's theorem, the area integral has integrand \\(\\partial x/\\partial x=1\\).",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "ca-green.legacy-2": {
+    "source": [
+      "그린 정리에서 양의 방향으로 단순 폐곡선을 돌 때 영역의 내부는 어느 쪽인가?",
+      "단순 영역의 바깥 경계는 반시계 방향으로 돈다.",
+      "왼쪽",
+      "오른쪽",
+      "언제나 북쪽"
+    ],
+    "en": [
+      "In Green's theorem, which side of a positively oriented simple closed curve contains its interior as you walk along it?",
+      "The outer boundary of a simple region is traversed counterclockwise.",
+      "The left side",
+      "The right side",
+      "Always to the north"
+    ]
+  },
+  "ca-green.legacy-3": {
+    "source": [
+      "평면 벡터장 (x²,xy)의 발산은?",
+      "첫 성분의 x 미분 2x와 둘째 성분의 y 미분 x를 더한다.",
+      "3x",
+      "2x+y",
+      "x²+y²"
+    ],
+    "en": [
+      "What is the divergence of the planar vector field \\((x^2,xy)\\)?",
+      "Add the \\(x\\)-derivative \\(2x\\) of the first component and the \\(y\\)-derivative \\(x\\) of the second.",
+      "\\(3x\\)",
+      "\\(2x+y\\)",
+      "\\(x^2+y^2\\)"
+    ]
+  },
+  "ca-green.legacy-4": {
+    "source": [
+      "양의 방향 단위원을 따라 ∮(−y dx+x dy)의 값은?",
+      "그린 정리의 회전 밀도는 1−(−1)=2이다.",
+      "2π",
+      "π",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\oint(-y\\,dx+x\\,dy)\\) around the positively oriented unit circle?",
+      "In Green's theorem, the scalar curl is \\(1-(-1)=2\\).",
+      "\\(2\\pi\\)",
+      "\\(\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-vcalc.legacy-2": {
+    "source": [
+      "양의 방향 단위원을 따라 ∮(−y dx+x dy)의 값은?",
+      "그린 정리의 회전 밀도는 1−(−1)=2이다.",
+      "2π",
+      "π",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\oint(-y\\,dx+x\\,dy)\\) around the positively oriented unit circle?",
+      "In Green's theorem, the scalar curl is \\(1-(-1)=2\\).",
+      "\\(2\\pi\\)",
+      "\\(\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-green.legacy-5": {
+    "source": [
+      "고리 모양 영역의 바깥 경계를 반시계로 돌 때 그린 정리에서 안쪽 경계의 방향은?",
+      "영역이 진행방향의 왼쪽에 있도록 안쪽 경계의 방향은 반대다.",
+      "시계 방향",
+      "반시계 방향",
+      "두 번 반시계 방향"
+    ],
+    "en": [
+      "In Green's theorem for an annular region, how is the inner boundary oriented if the outer boundary is counterclockwise?",
+      "The inner boundary is traversed the other way so the region stays on the left.",
+      "Clockwise",
+      "Counterclockwise",
+      "Twice counterclockwise"
+    ]
+  },
+  "ca-divergence.legacy-1": {
+    "source": [
+      "공간 벡터장 F=(x,y,z)의 발산은?",
+      "각 성분을 대응 좌표로 미분해 더한다.",
+      "3",
+      "1",
+      "0"
+    ],
+    "en": [
+      "What is the divergence of the vector field \\(\\mathbf F=(x,y,z)\\)?",
+      "Differentiate each component with respect to its corresponding coordinate and add.",
+      "\\(3\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-divergence.legacy-2": {
+    "source": [
+      "F=(x,y,z)가 단위구 표면을 바깥쪽으로 통과하는 플럭스는?",
+      "발산 3을 단위구의 부피 4π/3에 곱한다.",
+      "4π",
+      "4π/3",
+      "0"
+    ],
+    "en": [
+      "What is the outward flux of \\(\\mathbf F=(x,y,z)\\) through the unit sphere?",
+      "Multiply the divergence \\(3\\) by the volume \\(4\\pi/3\\) of the unit ball.",
+      "\\(4\\pi\\)",
+      "\\(4\\pi/3\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-vcalc.legacy-4": {
+    "source": [
+      "F=(x,y,z)가 단위구 표면을 바깥쪽으로 통과하는 플럭스는?",
+      "발산 3을 단위구의 부피 4π/3에 곱한다.",
+      "4π",
+      "4π/3",
+      "0"
+    ],
+    "en": [
+      "What is the outward flux of \\(\\mathbf F=(x,y,z)\\) through the unit sphere?",
+      "Multiply the divergence \\(3\\) by the volume \\(4\\pi/3\\) of the unit ball.",
+      "\\(4\\pi\\)",
+      "\\(4\\pi/3\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-divergence.legacy-3": {
+    "source": [
+      "상수 벡터장이 닫힌 곡면 전체를 통과하는 순플럭스는?",
+      "발산이 모든 점에서 0이다.",
+      "0",
+      "항상 1",
+      "곡면의 넓이"
+    ],
+    "en": [
+      "What is the net flux of a constant vector field through a closed surface?",
+      "The field has zero divergence everywhere.",
+      "\\(0\\)",
+      "Always \\(1\\)",
+      "The surface area"
+    ]
+  },
+  "ca-divergence.legacy-4": {
+    "source": [
+      "발산 정리에서 유계 입체 D의 경계에 쓰는 법선은?",
+      "경계를 통한 순유출과 내부 발산의 적분이 일치한다.",
+      "바깥쪽 단위법선",
+      "안쪽 단위법선",
+      "아무 접선벡터"
+    ],
+    "en": [
+      "Which normal is used on the boundary of a bounded solid \\(D\\) in the divergence theorem?",
+      "The net outward flux through the boundary equals the integral of the divergence over the solid.",
+      "The outward unit normal",
+      "The inward unit normal",
+      "Any tangent vector"
+    ]
+  },
+  "ca-divergence.legacy-5": {
+    "source": [
+      "단위 정육면체 [0,1]³에서 F=(x²,0,0)의 바깥쪽 총플럭스는?",
+      "x=1인 면에서만 순기여가 1이다. 또는 ∭2x dV=1이다.",
+      "1",
+      "2",
+      "0"
+    ],
+    "en": [
+      "What is the total outward flux of \\(\\mathbf F=(x^2,0,0)\\) through the unit cube \\([0,1]^3\\)?",
+      "Only the face at \\(x=1\\) contributes, giving \\(1\\). Equivalently, integrate \\(2x\\) over the cube.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-stokes.legacy-1": {
+    "source": [
+      "F=(−y,x,0)의 회전 ∇×F는?",
+      "세 번째 성분은 ∂x/∂x−∂(−y)/∂y=2이다.",
+      "(0,0,2)",
+      "(0,0,0)",
+      "(0,0,−2)"
+    ],
+    "en": [
+      "What is the curl \\(\\nabla\\times\\mathbf F\\) of \\(\\mathbf F=(-y,x,0)\\)?",
+      "The third component is \\(\\partial x/\\partial x-\\partial(-y)/\\partial y=2\\).",
+      "\\((0,0,2)\\)",
+      "\\((0,0,0)\\)",
+      "\\((0,0,-2)\\)"
+    ]
+  },
+  "ca-stokes.legacy-2": {
+    "source": [
+      "위쪽 법선을 갖는 xy평면 원판의 양의 경계 방향은 위에서 볼 때?",
+      "오른손 엄지를 위로 세우면 손가락이 반시계로 감긴다.",
+      "반시계",
+      "시계",
+      "방향이 없다"
+    ],
+    "en": [
+      "Viewed from above, what is the positive boundary orientation of a disk in the \\(xy\\)-plane with upward normal?",
+      "With your right thumb pointing up, your fingers curl counterclockwise.",
+      "Counterclockwise",
+      "Clockwise",
+      "There is no orientation."
+    ]
+  },
+  "ca-stokes.legacy-3": {
+    "source": [
+      "스토크스 정리가 등치하는 두 양은?",
+      "법선과 경계 방향을 호환되게 정한다.",
+      "경계에서 F의 일 적분과 곡면에서 curl F의 플럭스",
+      "경계 길이와 곡면 넓이",
+      "경계에서 F의 크기와 발산의 적분"
+    ],
+    "en": [
+      "Which quantities does Stokes' theorem equate?",
+      "The surface normal and the boundary orientation must be compatible.",
+      "The work integral of \\(\\mathbf F\\) along the boundary and the flux of \\(\\nabla\\times\\mathbf F\\) through the surface.",
+      "The length of the boundary and the area of the surface.",
+      "The magnitude of \\(\\mathbf F\\) on the boundary and the integral of its divergence."
+    ]
+  },
+  "ca-vcalc.legacy-5": {
+    "source": [
+      "스토크스 정리가 등치하는 두 양은?",
+      "법선과 경계 방향을 호환되게 정한다.",
+      "경계에서 F의 일 적분과 곡면에서 curl F의 플럭스",
+      "경계 길이와 곡면 넓이",
+      "경계에서 F의 크기와 발산의 적분"
+    ],
+    "en": [
+      "Which quantities does Stokes' theorem equate?",
+      "The surface normal and the boundary orientation must be compatible.",
+      "The work integral of \\(\\mathbf F\\) along the boundary and the flux of \\(\\nabla\\times\\mathbf F\\) through the surface.",
+      "The length of the boundary and the area of the surface.",
+      "The magnitude of \\(\\mathbf F\\) on the boundary and the integral of its divergence."
+    ]
+  },
+  "ca-stokes.legacy-4": {
+    "source": [
+      "F=(0,x,0)를 xy평면의 단위원을 따라 위에서 보아 반시계로 적분한 값은?",
+      "회전은 (0,0,1)이므로 향이 맞는 단위원판의 넓이와 같다.",
+      "π",
+      "2π",
+      "0"
+    ],
+    "en": [
+      "What is the line integral of \\(\\mathbf F=(0,x,0)\\) around the unit circle in the \\(xy\\)-plane, counterclockwise as viewed from above?",
+      "The curl is \\((0,0,1)\\), so the integral equals the area of the unit disk with upward orientation.",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ca-stokes.legacy-5": {
+    "source": [
+      "매끄러운 두 곡면에 같은 방향의 경계가 있을 때 매끄러운 벡터장의 회전 플럭스는?",
+      "각 플럭스가 같은 경계 선적분과 같다.",
+      "두 곡면에서 같다",
+      "곡면 넓이의 비에 비례한다",
+      "항상 0이다"
+    ],
+    "en": [
+      "Two smooth oriented surfaces have the same oriented boundary. How do the fluxes of the curl of a smooth vector field through the two surfaces compare?",
+      "By Stokes' theorem, each flux equals the same boundary line integral.",
+      "They are equal.",
+      "Their ratio equals the ratio of the surface areas.",
+      "They are always zero."
+    ]
+  },
+  "ca-spaces.legacy-1": {
+    "source": [
+      "ℝ³ 안에서 선형부분공간인 집합은?",
+      "동차 선형식의 핵은 덧셈과 스칼라곱에 닫혀 있다.",
+      "x+y+z=0인 점 전체",
+      "x+y+z=1인 점 전체",
+      "길이가 1인 벡터 전체"
+    ],
+    "en": [
+      "Which set is a linear subspace of \\(\\mathbb R^3\\)?",
+      "The kernel of a homogeneous linear equation is closed under addition and scalar multiplication.",
+      "All points with \\(x+y+z=0\\)",
+      "All points with \\(x+y+z=1\\)",
+      "All vectors of length \\(1\\)"
+    ]
+  },
+  "ca-spaces.legacy-2": {
+    "source": [
+      "차수가 2 이하인 실수 다항식 공간의 차원은?",
+      "1,x,x²가 기저를 이룬다.",
+      "3",
+      "2",
+      "무한대"
+    ],
+    "en": [
+      "What is the dimension of the real vector space of polynomials of degree at most \\(2\\)?",
+      "The polynomials \\(1,x,x^2\\) form a basis.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "Infinite"
+    ]
+  },
+  "ca-spaces.legacy-3": {
+    "source": [
+      "독립인 두 벡터 u,v에 대해 u+v, u−v는 실수 위에서 어떤가?",
+      "a(u+v)+b(u−v)=0에서 a+b=a−b=0이다.",
+      "일차독립이다",
+      "항상 같은 벡터다",
+      "일차종속이다"
+    ],
+    "en": [
+      "If \\(u,v\\) are linearly independent, what can be said about \\(u+v,u-v\\) over \\(\\mathbb R\\)?",
+      "From \\(a(u+v)+b(u-v)=0\\), independence gives \\(a+b=a-b=0\\).",
+      "They are linearly independent.",
+      "They are always equal.",
+      "They are linearly dependent."
+    ]
+  },
+  "ca-spaces.legacy-4": {
+    "source": [
+      "4차원 실수 벡터공간에서 5개 벡터를 택하면?",
+      "독립인 벡터 개수는 차원을 넘지 못한다.",
+      "항상 일차종속이다",
+      "항상 일차독립이다",
+      "항상 기저이다"
+    ],
+    "en": [
+      "What must be true when five vectors are chosen from a four-dimensional real vector space?",
+      "A linearly independent set cannot have more vectors than the dimension.",
+      "They are linearly dependent.",
+      "They are linearly independent.",
+      "They form a basis."
+    ]
+  },
+  "ca-spaces.legacy-5": {
+    "source": [
+      "두 부분공간 U,V의 교집합에 대해 항상 참인 것은?",
+      "두 공간에 공통인 벡터들의 선형결합도 양쪽에 속한다.",
+      "역시 부분공간이다",
+      "항상 영벡터뿐이다",
+      "항상 U 전체다"
+    ],
+    "en": [
+      "What is always true of the intersection of two subspaces \\(U,V\\)?",
+      "Linear combinations of vectors common to the two subspaces still belong to both.",
+      "It is a subspace.",
+      "It consists only of the zero vector.",
+      "It is all of \\(U\\)."
+    ]
+  },
+  "ca-matrix.legacy-1": {
+    "source": [
+      "T(x,y)=(x+y,y)의 표준기저 행렬의 두 번째 열은?",
+      "두 번째 열은 T(0,1)이다.",
+      "(1,1)",
+      "(1,0)",
+      "(0,1)"
+    ],
+    "en": [
+      "What is the second column of the standard-basis matrix of \\(T(x,y)=(x+y,y)\\)?",
+      "The second column is \\(T(0,1)\\).",
+      "\\((1,1)\\)",
+      "\\((1,0)\\)",
+      "\\((0,1)\\)"
+    ]
+  },
+  "ca-vectors-matrices.legacy-3": {
+    "source": [
+      "T(x,y)=(x+y,y)의 표준기저 행렬의 두 번째 열은?",
+      "두 번째 열은 T(0,1)이다.",
+      "(1,1)",
+      "(1,0)",
+      "(0,1)"
+    ],
+    "en": [
+      "What is the second column of the standard-basis matrix of \\(T(x,y)=(x+y,y)\\)?",
+      "The second column is \\(T(0,1)\\).",
+      "\\((1,1)\\)",
+      "\\((1,0)\\)",
+      "\\((0,1)\\)"
+    ]
+  },
+  "ca-matrix.legacy-2": {
+    "source": [
+      "선형사상 T:ℝ⁵→ℝ³의 rank가 2이면 kernel의 차원은?",
+      "차원 정리에 따라 핵의 차원은 5−2이다.",
+      "3",
+      "1",
+      "2"
+    ],
+    "en": [
+      "If the linear map \\(T:\\mathbb R^5\\to\\mathbb R^3\\) has rank \\(2\\), what is the dimension of its kernel?",
+      "By the rank–nullity theorem, the dimension of the kernel is \\(5-2\\).",
+      "\\(3\\)",
+      "\\(1\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ca-matrix.legacy-3": {
+    "source": [
+      "행렬 A가 먼저, B가 뒤에 작용하는 합성의 행렬은?",
+      "벡터에 대한 작용은 B(Av)이다.",
+      "BA",
+      "AB",
+      "A+B"
+    ],
+    "en": [
+      "Which matrix represents the composition that applies \\(A\\) first and \\(B\\) second?",
+      "The composition sends \\(v\\) to \\(B(Av)\\).",
+      "\\(BA\\)",
+      "\\(AB\\)",
+      "\\(A+B\\)"
+    ]
+  },
+  "ca-vectors-matrices.legacy-4": {
+    "source": [
+      "행렬 A가 먼저, B가 뒤에 작용하는 합성의 행렬은?",
+      "벡터에 대한 작용은 B(Av)이다.",
+      "BA",
+      "AB",
+      "A+B"
+    ],
+    "en": [
+      "Which matrix represents the composition that applies \\(A\\) first and \\(B\\) second?",
+      "The composition sends \\(v\\) to \\(B(Av)\\).",
+      "\\(BA\\)",
+      "\\(AB\\)",
+      "\\(A+B\\)"
+    ]
+  },
+  "ca-after-calc.legacy-2": {
+    "source": [
+      "행렬 A가 먼저, B가 뒤에 작용하는 합성의 행렬은?",
+      "벡터에 대한 작용은 B(Av)이다.",
+      "BA",
+      "AB",
+      "A+B"
+    ],
+    "en": [
+      "Which matrix represents the composition that applies \\(A\\) first and \\(B\\) second?",
+      "The composition sends \\(v\\) to \\(B(Av)\\).",
+      "\\(BA\\)",
+      "\\(AB\\)",
+      "\\(A+B\\)"
+    ]
+  },
+  "ca-matrix.legacy-4": {
+    "source": [
+      "다음 중 ℝ→ℝ인 선형사상은?",
+      "상수배는 덧셈과 스칼라배를 모두 보존한다.",
+      "T(x)=−3x",
+      "T(x)=x+1",
+      "T(x)=x²"
+    ],
+    "en": [
+      "Which of these maps from \\(\\mathbb R\\) to \\(\\mathbb R\\) is linear?",
+      "Multiplication by a constant preserves addition and scalar multiplication.",
+      "\\(T(x)=-3x\\)",
+      "\\(T(x)=x+1\\)",
+      "\\(T(x)=x^2\\)"
+    ]
+  },
+  "ca-vectors-matrices.legacy-5": {
+    "source": [
+      "다음 중 ℝ→ℝ인 선형사상은?",
+      "상수배는 덧셈과 스칼라배를 모두 보존한다.",
+      "T(x)=−3x",
+      "T(x)=x+1",
+      "T(x)=x²"
+    ],
+    "en": [
+      "Which of these maps from \\(\\mathbb R\\) to \\(\\mathbb R\\) is linear?",
+      "Multiplication by a constant preserves addition and scalar multiplication.",
+      "\\(T(x)=-3x\\)",
+      "\\(T(x)=x+1\\)",
+      "\\(T(x)=x^2\\)"
+    ]
+  },
+  "ca-matrix.legacy-5": {
+    "source": [
+      "2×2 행렬의 열들이 일차독립이면 대응하는 ℝ²→ℝ² 사상은?",
+      "열들이 ℝ²의 기저이므로 핵은 0이고 상은 ℝ²다.",
+      "전단사이다",
+      "핵의 차원이 1이다",
+      "상이 직선이다"
+    ],
+    "en": [
+      "If the columns of a \\(2\\times2\\) matrix are linearly independent, what is true of the corresponding map \\(\\mathbb R^2\\to\\mathbb R^2\\)?",
+      "The columns form a basis of \\(\\mathbb R^2\\), so the kernel is trivial and the image is all of \\(\\mathbb R^2\\).",
+      "It is bijective.",
+      "Its kernel has dimension \\(1\\).",
+      "Its image is a line."
+    ]
+  },
+  "ca-det.legacy-1": {
+    "source": [
+      "두 행이 각각 (2,1),(3,4)인 행렬의 행렬식은?",
+      "2·4−1·3=5이다.",
+      "5",
+      "11",
+      "−5"
+    ],
+    "en": [
+      "What is the determinant of the matrix with rows \\((2,1)\\) and \\((3,4)\\)?",
+      "Compute \\(2\\cdot4-1\\cdot3=5\\).",
+      "\\(5\\)",
+      "\\(11\\)",
+      "\\(-5\\)"
+    ]
+  },
+  "ca-det.legacy-2": {
+    "source": [
+      "정사각행렬의 서로 다른 두 행을 교환하면 행렬식은?",
+      "행 교환은 행렬식의 교대성에 해당한다.",
+      "부호가 바뀐다",
+      "두 배가 된다",
+      "언제나 그대로다"
+    ],
+    "en": [
+      "What happens to the determinant of a square matrix when two distinct rows are interchanged?",
+      "A row swap uses the alternating property of the determinant.",
+      "Its sign changes.",
+      "It doubles.",
+      "It always stays the same."
+    ]
+  },
+  "ca-det.legacy-3": {
+    "source": [
+      "3×3 행렬 A에서 det A=2이면 det(2A)는?",
+      "세 행 모두 2배이므로 2³·2=16이다.",
+      "16",
+      "4",
+      "8"
+    ],
+    "en": [
+      "If \\(A\\) is a \\(3\\times3\\) matrix with \\(\\det A=2\\), what is \\(\\det(2A)\\)?",
+      "All three rows are multiplied by \\(2\\), giving \\(2^3\\cdot2=16\\).",
+      "\\(16\\)",
+      "\\(4\\)",
+      "\\(8\\)"
+    ]
+  },
+  "ca-det.legacy-4": {
+    "source": [
+      "det A=−3, det B=2이면 det(AB)는?",
+      "행렬식은 곱셈을 보존한다.",
+      "−6",
+      "−1",
+      "6"
+    ],
+    "en": [
+      "If \\(\\det A=-3\\) and \\(\\det B=2\\), what is \\(\\det(AB)\\)?",
+      "The determinant is multiplicative.",
+      "\\(-6\\)",
+      "\\(-1\\)",
+      "\\(6\\)"
+    ]
+  },
+  "ca-det.legacy-5": {
+    "source": [
+      "정사각행렬 A의 한 행에 다른 행의 7배를 더하면 det A는?",
+      "다중선형성으로 추가된 항에는 같은 방향의 두 행이 있어 0이다.",
+      "변하지 않는다",
+      "7배가 된다",
+      "0이 된다"
+    ],
+    "en": [
+      "What happens to \\(\\det A\\) when you add seven times one row of the square matrix \\(A\\) to another row?",
+      "By multilinearity, the added term vanishes because it has two proportional rows.",
+      "It stays the same.",
+      "It is multiplied by \\(7\\).",
+      "It becomes zero."
+    ]
+  },
+  "ca-eigen.legacy-1": {
+    "source": [
+      "A가 대각원소 2,5인 2×2 대각행렬일 때 v=(0,1)의 고윳값은?",
+      "Av=(0,5)=5v이다.",
+      "5",
+      "2",
+      "7"
+    ],
+    "en": [
+      "Let \\(A\\) be the \\(2\\times2\\) diagonal matrix with diagonal entries \\(2,5\\). What is the eigenvalue associated with \\(v=(0,1)\\)?",
+      "We have \\(Av=(0,5)=5v\\).",
+      "\\(5\\)",
+      "\\(2\\)",
+      "\\(7\\)"
+    ]
+  },
+  "ca-eigen.legacy-2": {
+    "source": [
+      "Av=3v, v≠0이면 A²v는?",
+      "A를 두 번 적용하면 고윳값이 제곱된다.",
+      "9v",
+      "6v",
+      "3v"
+    ],
+    "en": [
+      "If \\(Av=3v\\) with \\(v\\ne0\\), what is \\(A^2v\\)?",
+      "Applying \\(A\\) twice squares the eigenvalue.",
+      "\\(9v\\)",
+      "\\(6v\\)",
+      "\\(3v\\)"
+    ]
+  },
+  "ca-eigen.legacy-3": {
+    "source": [
+      "정사각행렬의 고윳값 λ가 만족하는 식은?",
+      "0이 아닌 고유벡터가 (A−λI)의 핵에 있어야 한다.",
+      "det(A−λI)=0",
+      "det A=λ²",
+      "A−λI=I"
+    ],
+    "en": [
+      "Which equation must an eigenvalue \\(\\lambda\\) of a square matrix \\(A\\) satisfy?",
+      "A nonzero eigenvector must belong to the kernel of \\(A-\\lambda I\\).",
+      "\\(\\det(A-\\lambda I)=0\\)",
+      "\\(\\det A=\\lambda^2\\)",
+      "\\(A-\\lambda I=I\\)"
+    ]
+  },
+  "ca-eigen.legacy-4": {
+    "source": [
+      "2×2 실수행렬의 두 실수 고윳값이 다르면?",
+      "서로 다른 고윳값의 고유벡터는 독립이다.",
+      "실수 위에서 대각화된다",
+      "직교행렬이다",
+      "반드시 대칭이다"
+    ],
+    "en": [
+      "What follows if a real \\(2\\times2\\) matrix has two distinct real eigenvalues?",
+      "Eigenvectors for distinct eigenvalues are linearly independent.",
+      "It is diagonalizable over \\(\\mathbb R\\).",
+      "It is orthogonal.",
+      "It must be symmetric."
+    ]
+  },
+  "ca-eigen.legacy-5": {
+    "source": [
+      "0이 A의 고윳값이라는 사실과 동치인 것은?",
+      "0이 아닌 v에 대해 Av=0이어서 핵이 비자명하다.",
+      "A가 가역이 아니다",
+      "A가 영행렬이다",
+      "A의 대각원소가 모두 0이다"
+    ],
+    "en": [
+      "Which condition is equivalent to \\(0\\) being an eigenvalue of \\(A\\)?",
+      "There is a nonzero \\(v\\) with \\(Av=0\\), so the kernel is nontrivial.",
+      "The matrix \\(A\\) is not invertible.",
+      "The matrix \\(A\\) is zero.",
+      "All diagonal entries of \\(A\\) are zero."
+    ]
+  },
+  "ca-spectral.legacy-1": {
+    "source": [
+      "실수 대칭행렬에서 서로 다른 고윳값에 속하는 두 고유벡터는?",
+      "대칭성에 의해 λ〈u,v〉=μ〈u,v〉가 된다.",
+      "직교한다",
+      "평행하다",
+      "같은 길이다"
+    ],
+    "en": [
+      "How are eigenvectors for distinct eigenvalues of a real symmetric matrix related?",
+      "Symmetry gives \\(\\lambda\\langle u,v\\rangle=\\mu\\langle u,v\\rangle\\).",
+      "They are orthogonal.",
+      "They are parallel.",
+      "They have equal lengths."
+    ]
+  },
+  "ca-spectral.legacy-2": {
+    "source": [
+      "실수 대칭행렬을 대각화할 때 기저를 어떻게 택할 수 있는가?",
+      "유한차원 실수 스펙트럼 정리가 보장한다.",
+      "정규직교 고유기저",
+      "반드시 표준기저",
+      "모든 벡터의 내적이 1인 기저"
+    ],
+    "en": [
+      "What basis can be chosen when diagonalizing a real symmetric matrix?",
+      "The finite-dimensional real spectral theorem guarantees such a basis.",
+      "An orthonormal eigenbasis",
+      "Necessarily the standard basis",
+      "A basis consisting of vectors whose pairwise dot products all equal \\(1\\)"
+    ]
+  },
+  "ca-spectral.legacy-3": {
+    "source": [
+      "실수 대칭행렬이 양의 정부호일 필요충분조건은?",
+      "고유기저에서 이차형식은 고윳값을 계수로 하는 제곱합이다.",
+      "모든 고윳값이 양수",
+      "대각성분이 하나라도 양수",
+      "행렬식이 양수"
+    ],
+    "en": [
+      "When is a real symmetric matrix positive definite?",
+      "In an eigenbasis, the quadratic form is a sum of squares weighted by the eigenvalues.",
+      "Exactly when all its eigenvalues are positive.",
+      "Exactly when at least one diagonal entry is positive.",
+      "Exactly when its determinant is positive."
+    ]
+  },
+  "ca-spectral.legacy-4": {
+    "source": [
+      "직교행렬 Q의 역행렬은?",
+      "정규직교 열 조건은 QᵀQ=I이다.",
+      "Qᵀ",
+      "−Q",
+      "Q²"
+    ],
+    "en": [
+      "What is the inverse of an orthogonal matrix \\(Q\\)?",
+      "Orthonormal columns give \\(Q^{\\mathsf T}Q=I\\).",
+      "\\(Q^{\\mathsf T}\\)",
+      "\\(-Q\\)",
+      "\\(Q^2\\)"
+    ]
+  },
+  "ca-spectral.legacy-5": {
+    "source": [
+      "실수 대칭행렬의 고윳값이 −1,3일 때 단위벡터 x에 대한 xᵀAx의 최댓값은?",
+      "고유기저에서 이 값은 두 고윳값의 가중평균이고 3을 달성한다.",
+      "3",
+      "9",
+      "2"
+    ],
+    "en": [
+      "A real symmetric matrix \\(A\\) has eigenvalues \\(-1,3\\). What is the maximum of \\(x^{\\mathsf T}Ax\\) over unit vectors \\(x\\)?",
+      "In an orthonormal eigenbasis, the value is a weighted average of the eigenvalues and attains \\(3\\).",
+      "\\(3\\)",
+      "\\(9\\)",
+      "\\(2\\)"
+    ]
   }
 });
