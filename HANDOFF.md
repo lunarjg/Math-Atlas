@@ -416,3 +416,7 @@ automatically but runs only `server/server.test.mjs`; add `server/library.test.m
   catalog separately?
 
 Release bank integration: copied the 100 depth-4 questions and authored types from PR #1 `8079d27`, regenerated kinds and boss coverage against this release. Keep PR #1 open as requested; this copy does not merge that branch. No boss combat is enabled.
+
+## General Algebra priority bank (2026-12-11)
+
+Branch `chatgpt/general-algebra-priority` from `d2e1b75`. 84 original prompts across 14 topics (23 written integer answers), 29 previously unbanked General Algebra chapters. Dummit & Foote all 20 chapters have a bank; coverage is introductory/selective, not comprehensive. New items chapter-only pending independent mathematical review; previous IDs, assignments, XP and saves unchanged. Coverage and kind manifest updated. 1304 isolated assertions using actual challenge API, catalog stage keys and new bank; full native CI and cross-bank duplicate check pending. No merge/deployment.
