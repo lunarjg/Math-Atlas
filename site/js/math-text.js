@@ -8107,6 +8107,771 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed probability, differential equations and analysis formulas.
+  for(const [raw,tex] of [
+  [
+    "P(X=a)",
+    "P(X=a)"
+  ],
+  [
+    "P(a < X ≤ b)",
+    "P(a<X\\le b)"
+  ],
+  [
+    "f(x)=cx",
+    "f(x)=cx"
+  ],
+  [
+    "P(3 < X < 5)",
+    "P(3<X<5)"
+  ],
+  [
+    "P(X>1)",
+    "P(X>1)"
+  ],
+  [
+    "exp(−2)",
+    "\\exp(-2)"
+  ],
+  [
+    "exp(−1/2)",
+    "\\exp(-1/2)"
+  ],
+  [
+    "exp(−λt)",
+    "\\exp(-\\lambda t)"
+  ],
+  [
+    "M(t)=E[exp(tX)]",
+    "M(t)=E[\\exp(tX)]"
+  ],
+  [
+    "Var(X)=2",
+    "\\operatorname{Var}(X)=2"
+  ],
+  [
+    "P(X=1,Y=0)=0.2",
+    "P(X=1,Y=0)=0.2"
+  ],
+  [
+    "P(X=1,Y=1)=0.3",
+    "P(X=1,Y=1)=0.3"
+  ],
+  [
+    "P(X>0)=0.6",
+    "P(X>0)=0.6"
+  ],
+  [
+    "P(Y>0)=0.5",
+    "P(Y>0)=0.5"
+  ],
+  [
+    "(0,1)²",
+    "(0,1)^2"
+  ],
+  [
+    "f(x,y)=4xy",
+    "f(x,y)=4xy"
+  ],
+  [
+    "P(X=1,Y=2)=0.18",
+    "P(X=1,Y=2)=0.18"
+  ],
+  [
+    "P(X=1)=0.6",
+    "P(X=1)=0.6"
+  ],
+  [
+    "Y=X²",
+    "Y=X^2"
+  ],
+  [
+    "P(Y ≤ 1/4)",
+    "P(Y\\le\\frac14)"
+  ],
+  [
+    "P(X ≥ 12)",
+    "P(X\\ge12)"
+  ],
+  [
+    "E[X²] ≥ 4",
+    "E[X^2]\\ge4"
+  ],
+  [
+    "E[X²] ≤ 4",
+    "E[X^2]\\le4"
+  ],
+  [
+    "np(1−p)=100",
+    "np(1-p)=100"
+  ],
+  [
+    "(S−200)/30",
+    "\\frac{S-200}{30}"
+  ],
+  [
+    "(S−2)/3",
+    "\\frac{S-2}{3}"
+  ],
+  [
+    "(S−200)/900",
+    "\\frac{S-200}{900}"
+  ],
+  [
+    "P(X ≤ 18)",
+    "P(X\\le18)"
+  ],
+  [
+    "E[(Xₙ−X)²]",
+    "E[(X_n-X)^2]"
+  ],
+  [
+    "0.2π_A=0.3(1−π_A)",
+    "0.2\\pi_A=0.3(1-\\pi_A)"
+  ],
+  [
+    "1−exp(−2)",
+    "1-\\exp(-2)"
+  ],
+  [
+    "1−0.8⁵",
+    "1-0.8^5"
+  ],
+  [
+    "(13−10)/2",
+    "\\frac{13-10}{2}"
+  ],
+  [
+    "Eθ[T]=θ",
+    "E_\\theta[T]=\\theta"
+  ],
+  [
+    "7 log p + 3 log(1−p)",
+    "7\\log p+3\\log(1-p)"
+  ],
+  [
+    "2θ",
+    "2\\theta"
+  ],
+  [
+    "y−ŷ",
+    "y-\\hat y"
+  ],
+  [
+    "−log(U)/λ",
+    "-\\frac{\\log U}{\\lambda}"
+  ],
+  [
+    "λU",
+    "\\lambda U"
+  ],
+  [
+    "U²/λ",
+    "\\frac{U^2}{\\lambda}"
+  ],
+  [
+    "exp(−λx)",
+    "\\exp(-\\lambda x)"
+  ],
+  [
+    "P(X=j)P(Y=k−j)",
+    "P(X=j)P(Y=k-j)"
+  ],
+  [
+    "P(X=k)P(Y=k)",
+    "P(X=k)P(Y=k)"
+  ],
+  [
+    "Var(X)=Var(Y)=1",
+    "\\operatorname{Var}(X)=\\operatorname{Var}(Y)=1"
+  ],
+  [
+    "Cov(X,Y)=0.5",
+    "\\operatorname{Cov}(X,Y)=0.5"
+  ],
+  [
+    "G(s)=0.2+0.5s+0.3s²",
+    "G(s)=0.2+0.5s+0.3s^2"
+  ],
+  [
+    "P(X=2)",
+    "P(X=2)"
+  ],
+  [
+    "kP(X=k)",
+    "kP(X=k)"
+  ],
+  [
+    "1−p+ps",
+    "1-p+ps"
+  ],
+  [
+    "p+(1−p)s²",
+    "p+(1-p)s^2"
+  ],
+  [
+    "nFₙ(x)",
+    "nF_n(x)"
+  ],
+  [
+    "0.5(1−0.5)/100=0.0025",
+    "\\frac{0.5(1-0.5)}{100}=0.0025"
+  ],
+  [
+    "(3/4)⁴",
+    "(3/4)^4"
+  ],
+  [
+    "ℓ(θ)",
+    "\\ell(\\theta)"
+  ],
+  [
+    "3e^(2t)",
+    "3e^{2t}"
+  ],
+  [
+    "2e^(3t)",
+    "2e^{3t}"
+  ],
+  [
+    "e^(3t)",
+    "e^{3t}"
+  ],
+  [
+    "e^(t²/2)",
+    "e^{t^2/2}"
+  ],
+  [
+    "(−π/2,π/2)",
+    "(-\\pi/2,\\pi/2)"
+  ],
+  [
+    "(−π,π)",
+    "(-\\pi,\\pi)"
+  ],
+  [
+    "(2xy+1)dx+x²dy=0",
+    "(2xy+1)\\,dx+x^2\\,dy=0"
+  ],
+  [
+    "e^(2t), te^(2t)",
+    "e^{2t},te^{2t}"
+  ],
+  [
+    "e^(2t), e^(−2t)",
+    "e^{2t},e^{-2t}"
+  ],
+  [
+    "2e^t",
+    "2e^t"
+  ],
+  [
+    "−1±2i",
+    "-1\\pm2i"
+  ],
+  [
+    "e^(−t)",
+    "e^{-t}"
+  ],
+  [
+    "(D−1)³y=0",
+    "(D-1)^3y=0"
+  ],
+  [
+    "Ae^t+Be^(2t)+Ce^(3t)",
+    "Ae^t+Be^{2t}+Ce^{3t}"
+  ],
+  [
+    "1, e^t, e^(−t)",
+    "1,e^t,e^{-t}"
+  ],
+  [
+    "e^t, te^t, t²e^t",
+    "e^t,te^t,t^2e^t"
+  ],
+  [
+    "r(r−1)(r+1)=0",
+    "r(r-1)(r+1)=0"
+  ],
+  [
+    "±i",
+    "\\pm i"
+  ],
+  [
+    "Ly₁=f, Ly₂=f",
+    "Ly_1=f,\\ Ly_2=f"
+  ],
+  [
+    "y₁−y₂",
+    "y_1-y_2"
+  ],
+  [
+    "L(y₁−y₂)=0",
+    "L(y_1-y_2)=0"
+  ],
+  [
+    "L(y₁−y₂)=2f",
+    "L(y_1-y_2)=2f"
+  ],
+  [
+    "L(y₁−y₂)=f²",
+    "L(y_1-y_2)=f^2"
+  ],
+  [
+    "aₙ₊₂=−aₙ/((n+2)(n+1))",
+    "a_{n+2}=-\\frac{a_n}{(n+2)(n+1)}"
+  ],
+  [
+    "aₙ₊₂=−aₙ",
+    "a_{n+2}=-a_n"
+  ],
+  [
+    "r²−4=0",
+    "r^2-4=0"
+  ],
+  [
+    "r²+r−4=0",
+    "r^2+r-4=0"
+  ],
+  [
+    "r(r−1)−4=0",
+    "r(r-1)-4=0"
+  ],
+  [
+    "r(r−1)+r−4",
+    "r(r-1)+r-4"
+  ],
+  [
+    "p(0)=q(0)=0",
+    "p(0)=q(0)=0"
+  ],
+  [
+    "e^(rx)",
+    "e^{rx}"
+  ],
+  [
+    "sY(s)−y(0)",
+    "sY(s)-y(0)"
+  ],
+  [
+    "L⁻¹{1/(s+2)}",
+    "L^{-1}\\{1/(s+2)\\}"
+  ],
+  [
+    "e^(−2t)",
+    "e^{-2t}"
+  ],
+  [
+    "e^(at)",
+    "e^{at}"
+  ],
+  [
+    "1/(s−a)",
+    "\\frac1{s-a}"
+  ],
+  [
+    "(s²+4)Y=1",
+    "(s^2+4)Y=1"
+  ],
+  [
+    "u(t−a)f(t−a)",
+    "u(t-a)f(t-a)"
+  ],
+  [
+    "e^(−as)F(s)",
+    "e^{-as}F(s)"
+  ],
+  [
+    "e^(as)F(s)",
+    "e^{as}F(s)"
+  ],
+  [
+    "F(s−a)",
+    "F(s-a)"
+  ],
+  [
+    "e^t λv",
+    "e^t\\lambda v"
+  ],
+  [
+    "v+λt",
+    "v+\\lambda t"
+  ],
+  [
+    "A=diag(−2,3)",
+    "A=\\operatorname{diag}(-2,3)"
+  ],
+  [
+    "x(0)=(1,2)",
+    "x(0)=(1,2)"
+  ],
+  [
+    "2e^(−2t)",
+    "2e^{-2t}"
+  ],
+  [
+    "e^(tA)b(t)",
+    "e^{tA}b(t)"
+  ],
+  [
+    "e^((t−s)A)",
+    "e^{(t-s)A}"
+  ],
+  [
+    "1−ah",
+    "1-ah"
+  ],
+  [
+    "1/(1−ah)",
+    "\\frac1{1-ah}"
+  ],
+  [
+    "−1, −1",
+    "-1,-1"
+  ],
+  [
+    "1, −1",
+    "1,-1"
+  ],
+  [
+    "0, −1",
+    "0,-1"
+  ],
+  [
+    "−sin x",
+    "-\\sin x"
+  ],
+  [
+    "sin(nπx/L), n≥1",
+    "\\sin(n\\pi x/L),\\ n\\ge1"
+  ],
+  [
+    "cos(nπx/L), n≥0",
+    "\\cos(n\\pi x/L),\\ n\\ge0"
+  ],
+  [
+    "uₜ=κuₓₓ",
+    "u_t=\\kappa u_{xx}"
+  ],
+  [
+    "e^(−κk²t)",
+    "e^{-\\kappa k^2t}"
+  ],
+  [
+    "e^(κkt)",
+    "e^{\\kappa kt}"
+  ],
+  [
+    "cos(κkt)",
+    "\\cos(\\kappa kt)"
+  ],
+  [
+    "−k²",
+    "-k^2"
+  ],
+  [
+    "uₜₜ=c²uₓₓ",
+    "u_{tt}=c^2u_{xx}"
+  ],
+  [
+    "det A<0",
+    "\\det A<0"
+  ],
+  [
+    "tr A=−3",
+    "\\operatorname{tr}A=-3"
+  ],
+  [
+    "det A=2",
+    "\\det A=2"
+  ],
+  [
+    "λ²+3λ+2",
+    "\\lambda^2+3\\lambda+2"
+  ],
+  [
+    "tr A=2",
+    "\\operatorname{tr}A=2"
+  ],
+  [
+    "det A=5",
+    "\\det A=5"
+  ],
+  [
+    "dim U=5",
+    "\\dim U=5"
+  ],
+  [
+    "dim W=4",
+    "\\dim W=4"
+  ],
+  [
+    "dim V=8",
+    "\\dim V=8"
+  ],
+  [
+    "dim W=3",
+    "\\dim W=3"
+  ],
+  [
+    "dim U+dim W=dim V",
+    "\\dim U+\\dim W=\\dim V"
+  ],
+  [
+    "ℝ⁴→ℝ",
+    "\\mathbb R^4\\to\\mathbb R"
+  ],
+  [
+    "dim U=dim W",
+    "\\dim U=\\dim W"
+  ],
+  [
+    "dim V=dim ker T+dim im T",
+    "\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T"
+  ],
+  [
+    "dim W=dim ker T",
+    "\\dim W=\\dim\\ker T"
+  ],
+  [
+    "dim V=dim W",
+    "\\dim V=\\dim W"
+  ],
+  [
+    "T:ℝ³→ℝ⁵",
+    "T:\\mathbb R^3\\to\\mathbb R^5"
+  ],
+  [
+    "T:ℝ⁷→ℝ⁴",
+    "T:\\mathbb R^7\\to\\mathbb R^4"
+  ],
+  [
+    "rank(ST)≤min(rank S,rank T)",
+    "\\operatorname{rank}(ST)\\le\\min(\\operatorname{rank}S,\\operatorname{rank}T)"
+  ],
+  [
+    "rank(ST)=rank S+rank T",
+    "\\operatorname{rank}(ST)=\\operatorname{rank}S+\\operatorname{rank}T"
+  ],
+  [
+    "rank(ST)≥max(rank S,rank T)",
+    "\\operatorname{rank}(ST)\\ge\\max(\\operatorname{rank}S,\\operatorname{rank}T)"
+  ],
+  [
+    "V=ker P⊕im P",
+    "V=\\ker P\\oplus\\operatorname{im}P"
+  ],
+  [
+    "ker P=im P",
+    "\\ker P=\\operatorname{im}P"
+  ],
+  [
+    "U⁰⊆V*",
+    "U^0\\subseteq V^*"
+  ],
+  [
+    "dim V−dim U",
+    "\\dim V-\\dim U"
+  ],
+  [
+    "T:ℝ³→ℝ²",
+    "T:\\mathbb R^3\\to\\mathbb R^2"
+  ],
+  [
+    "im T⊆ker T",
+    "\\operatorname{im}T\\subseteq\\ker T"
+  ],
+  [
+    "ker T⊆im T",
+    "\\ker T\\subseteq\\operatorname{im}T"
+  ],
+  [
+    "2,−3,5",
+    "2,-3,5"
+  ],
+  [
+    "det A=4",
+    "\\det A=4"
+  ],
+  [
+    "2³·4=32",
+    "2^3\\cdot4=32"
+  ],
+  [
+    "det(A⁻¹)",
+    "\\det(A^{-1})"
+  ],
+  [
+    "det(AB)=det A det B",
+    "\\det(AB)=\\det A\\det B"
+  ],
+  [
+    "det(A+B)=det A+det B",
+    "\\det(A+B)=\\det A+\\det B"
+  ],
+  [
+    "det(AB)=det A+det B",
+    "\\det(AB)=\\det A+\\det B"
+  ],
+  [
+    "B=P⁻¹AP",
+    "B=P^{-1}AP"
+  ],
+  [
+    "det B=det A",
+    "\\det B=\\det A"
+  ],
+  [
+    "det P=1",
+    "\\det P=1"
+  ],
+  [
+    "det A=−2",
+    "\\det A=-2"
+  ],
+  [
+    "det(adj A)=det(A)^(n−1)",
+    "\\det(\\operatorname{adj}A)=\\det(A)^{n-1}"
+  ],
+  [
+    "2,−1,4",
+    "2,-1,4"
+  ],
+  [
+    "T³v=(−2)³v",
+    "T^3v=(-2)^3v"
+  ],
+  [
+    "p_A(A)=0",
+    "p_A(A)=0"
+  ],
+  [
+    "p_A(A)=I",
+    "p_A(A)=I"
+  ],
+  [
+    "p_A(A)=A",
+    "p_A(A)=A"
+  ],
+  [
+    "λ²−λ−6",
+    "\\lambda^2-\\lambda-6"
+  ],
+  [
+    "J₃(0)⊕J₂(0)",
+    "J_3(0)\\oplus J_2(0)"
+  ],
+  [
+    "λ²=λ",
+    "\\lambda^2=\\lambda"
+  ],
+  [
+    "|⟨u,v⟩|≤‖u‖‖v‖",
+    "|\\langle u,v\\rangle|\\le\\|u\\|\\|v\\|"
+  ],
+  [
+    "|⟨u,v⟩|≥‖u‖‖v‖",
+    "|\\langle u,v\\rangle|\\ge\\|u\\|\\|v\\|"
+  ],
+  [
+    "⟨(3,1),(1,1)⟩/‖(1,1)‖²=4/2=2",
+    "\\frac{\\langle(3,1),(1,1)\\rangle}{\\|(1,1)\\|^2}=\\frac42=2"
+  ],
+  [
+    "dim V=7",
+    "\\dim V=7"
+  ],
+  [
+    "dim U=4",
+    "\\dim U=4"
+  ],
+  [
+    "dim U⊥",
+    "\\dim U^\\perp"
+  ],
+  [
+    "V=U⊕U⊥",
+    "V=U\\oplus U^\\perp"
+  ],
+  [
+    "‖u−v‖²=‖u‖²−‖v‖²",
+    "\\|u-v\\|^2=\\|u\\|^2-\\|v\\|^2"
+  ],
+  [
+    "(U⊥)⊥",
+    "(U^\\perp)^\\perp"
+  ],
+  [
+    "(λ−μ)⟨v,w⟩=0",
+    "(\\lambda-\\mu)\\langle v,w\\rangle=0"
+  ],
+  [
+    "U*U=UU*=I",
+    "U^*U=UU^*=I"
+  ],
+  [
+    "{1−1/n : n≥1}",
+    "\\{1-1/n:n\\ge1\\}"
+  ],
+  [
+    "2−aₙ=2⁻⁽ⁿ⁻¹⁾",
+    "2-a_n=2^{-(n-1)}"
+  ],
+  [
+    "−1/n≤aₙ≤2/n",
+    "-1/n\\le a_n\\le2/n"
+  ],
+  [
+    "nε<1",
+    "n\\varepsilon<1"
+  ],
+  [
+    "aₙ→0",
+    "a_n\\to0"
+  ],
+  [
+    "aₙ₊₁/aₙ→1",
+    "a_{n+1}/a_n\\to1"
+  ],
+  [
+    "1/(1+1/3)=3/4",
+    "\\frac1{1+1/3}=\\frac34"
+  ],
+  [
+    "0≤aₙ≤bₙ",
+    "0\\le a_n\\le b_n"
+  ],
+  [
+    "limsup |aₙ|^(1/n)<1",
+    "\\limsup |a_n|^{1/n}<1"
+  ],
+  [
+    "2ᵏ⁺¹−1",
+    "2^{k+1}-1"
+  ],
+  [
+    "1+1/2−1/(N+1)−1/(N+2)",
+    "1+\\frac12-\\frac1{N+1}-\\frac1{N+2}"
+  ],
+  [
+    "(n/(n+1))^n→e⁻¹",
+    "\\left(\\frac n{n+1}\\right)^n\\to e^{-1}"
+  ],
+  [
+    "+∞,−∞",
+    "+\\infty,-\\infty"
+  ],
+  [
+    "a_n→0",
+    "a_n\\to0"
+  ],
+  [
+    "a_(N+1)",
+    "a_{N+1}"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
