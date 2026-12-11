@@ -5,7 +5,7 @@
 
 ## Play and deploy
 
-Open `site/index.html` to play locally. The root `index.html` is the searchable catalog.
+Run `node tools/vendor_katex.mjs` once while online to prepare the pinned local math assets, then open `site/index.html` to play locally (including offline). The root `index.html` is the searchable catalog.
 For GitHub Pages, select **Settings → Pages → Source → GitHub Actions**.
 The **Publish Math Atlas** workflow publishes the game when site files change on
 `development`. Use **Run workflow** for the first deployment if Pages was enabled after the push.
