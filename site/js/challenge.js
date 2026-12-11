@@ -161,5 +161,6 @@ MA.challenge = (() => {
     try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
     return round;
   }
-  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade};
+  const allQuestions=()=>Object.freeze([...banks.values()].flat());
+  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
 })();
