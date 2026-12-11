@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync, realpathSync } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { homedir } from 'node:os';
@@ -50,6 +50,12 @@ async function staticPage(req,res,path) {
     info=await stat(filename);
   } catch { throw new HttpError(404,'페이지를 찾을 수 없어요.'); }
   if (!info.isFile()) throw new HttpError(404,'페이지를 찾을 수 없어요.');
+  // The page says it came from the account server, so only such pages check sessions on their own.
+  if (path === '/index.html') {
+    const page = Buffer.from((await readFile(filename,'utf8')).replace(/<html\b/,'<html data-host="server"'));
+    res.writeHead(200, {'Content-Type': TYPES['.html'], 'Content-Length': page.length, 'Cache-Control': 'no-cache'});
+    return res.end(req.method==='HEAD' ? undefined : page);
+  }
   res.writeHead(200, {'Content-Type': TYPES[extname(filename)], 'Content-Length': info.size,
     'Cache-Control': 'no-cache' });
   if (req.method==='HEAD') return res.end();

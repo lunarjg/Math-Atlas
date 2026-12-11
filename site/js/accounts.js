@@ -69,9 +69,10 @@ MA.accounts = (() => {
     }
   }
 
-  // Where accounts can be used from this page: the server that served it ('server'), a separate game
-  // server linked from a static copy ('linked', with its URL), a static copy with none ('pages'), or
-  // a page that cannot talk to a server at all, such as file:// or an insecure address ('local').
+  // Where accounts can be used from this page: the account server that served it and marked it
+  // (data-host="server"), a separate game server linked from a Pages copy ('linked', with its URL),
+  // a Pages copy with none ('pages'), or any other copy, such as file://, a plain static host or an
+  // insecure address ('local'). Only 'server' pages make account requests without being asked.
   function access() {
     if (document.documentElement.dataset.host === 'pages') {
       const origin = document.documentElement.dataset.accountOrigin;
@@ -84,7 +85,7 @@ MA.accounts = (() => {
       }
       return { kind: 'pages' };
     }
-    if (!['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) return { kind: 'local' };
+    if (document.documentElement.dataset.host !== 'server' || !['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) return { kind: 'local' };
     return { kind: 'server' };
   }
   // The study summary that friends (and, if chosen, the ranking) see. Chapter progress never leaves.
@@ -160,7 +161,7 @@ MA.accounts = (() => {
       return section;
     }
     if (where.kind === 'local') {
-      body.append(h('p', null, t("계정 친구는 HTTPS로 열린 Math Atlas에서 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.", "Open Math Atlas over HTTPS to use account friends. You can exchange friend codes below on this device.")));
+      body.append(h('p', null, t("계정 친구는 Math Atlas 게임 서버(HTTPS)에서 열었을 때 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.", "Account friends work when Math Atlas is opened from its game server over HTTPS. You can exchange friend codes below on this device.")));
       return section;
     }
 

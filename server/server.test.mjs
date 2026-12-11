@@ -121,7 +121,10 @@ test('two simultaneous signups or friend requests create at most one row',async 
 test('public site serves only release assets and enforces origin, format, size and auth quotas',async t=>{
   const {send,signup,invite}=await fixture(t);
   assert.equal((await send('GET','/api/health')).data.ok,true);
-  assert.match((await send('GET','/')).raw,/Math Atlas/);
+  const page=await send('GET','/');
+  assert.match(page.raw,/Math Atlas/);
+  assert.match(page.raw,/<html data-host="server" lang="ko">/,'the account server marks the page it serves');
+  assert.equal(Number(page.headers['content-length']),Buffer.byteLength(page.raw));
   assert.equal((await send('GET','/server/storage.mjs')).status,404);
   assert.equal((await send('GET','/tests/fixture-progress.json')).status,404);
   const data={username:'sample',password,invite:invite()};
