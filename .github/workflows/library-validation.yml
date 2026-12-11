@@ -23,6 +23,7 @@ jobs:
         run: |
           node --test server/server.test.mjs server/library.test.mjs
           node site/tests/study.test.cjs
+          node site/tests/questions.test.cjs
       - name: Docker packaging
         run: docker build -f server/Dockerfile -t atlas-library-test .
       - name: Install browser
@@ -31,4 +32,7 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/atlas-ci/node_modules" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/atlas-ci/node_modules/.bin/playwright" install --with-deps chromium
       - name: Shared and offline browser tests
-        run: node site/tests/library.test.cjs
+        run: |
+          node site/tests/library.test.cjs
+          node site/tests/written-quiz.test.cjs
+          node site/tests/question-banks.test.cjs

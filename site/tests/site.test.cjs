@@ -143,10 +143,13 @@ async function lookAt(page, key, z) {
       await grade.click();
     }
     await answerQuiz(false);
-    check(await quiz.getByRole('heading', { name: '오답 풀이' }).isVisible() && await total(page) === xp0,
+    check(await quiz.getByRole('heading', { name: '채점 결과 · 해설' }).isVisible() && await total(page) === xp0,
       'one wrong answer opens explanations and earns zero XP');
     await quiz.getByRole('button', { name: '다시 도전' }).click();
     await answerQuiz(true);
+    check(await quiz.getByRole('heading', { name: '채점 결과 · 통과' }).isVisible() && [2, 3].includes(await quiz.locator('.quiz-why').count()),
+      'a passed round shows every explanation before the XP is added');
+    await quiz.getByRole('button', { name: '확인' }).click();
     await wait(300);
     const xp1 = await total(page);
     check(xp1 === xp0 + stageXP, 'clearing a chapter adds its XP', xp0 + ' + ' + stageXP + ' = ' + xp1);

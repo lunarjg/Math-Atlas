@@ -58,7 +58,66 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-11 (study-time XP and "remember me"; friends by username, level ranking and sign-out on `claude/friends-ranking`, on top of the title screen on `claude/login-screen`; neither merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+## Question banks in the game (claude/question-banks, 2026-12-11)
+
+Branch `claude/question-banks` = `chatgpt/topic-banks` at `7ae420e` (PR 1) plus three commits. It
+does not include `chatgpt/conquest-combat`: boss battles are on hold at the user's request
+(2026-12-11). An unfinished boss-deck draft is not committed anywhere.
+
+- Integrated bank version: `7ae420e`. In the page: 4,756 registered question IDs (4,609 distinct
+  prompts), 2,012 of 5,451 chapters playable in all 432 scored books, 641 written answers. Every
+  ID is classified in `boss-classification.js` (3,188 chapter-only, 1,175 shared, 246 synthesis
+  distinct prompts). Roles and kinds are author screening; no question here has had an
+  independent mathematical review.
+- Chapter rounds take one question per mapped topic, then fill the slots with unseen questions
+  of new kinds (definition, theorem, calculation, application, counterexample), with a standard
+  definition when the chapter has an unseen one. 964 authored kinds come from the review files
+  through `tools/question_kinds.py` → `site/questions/question-kinds.js`; the other 3,792 get a
+  kind inferred from their wording in `MA.challenge.kindOf` (a mix heuristic, not a label).
+- Choices are shuffled per round (existing). After submitting, the review shows every question
+  with the answer given, the correct answer and the explanation, passed or not.
+- Adding a bank: drop the data file into `site/questions/`, list it in `index.html` before
+  `question-kinds.js` and `boss-classification.js`, classify its IDs, and rerun
+  `tools/question_kinds.py` if it has a types file. `questions.test.cjs` fails when a file is not
+  listed or an ID is unclassified; unclassified IDs can never be boss candidates.
+- Tests (headless Chromium, synthetic progress): questions (all assertions), written-quiz,
+  question-banks 10/10 (plays a tutorial, written, definition, applied and chapter-depth chapter
+  through the book panel), library, world, settings, friend-links, accounts, server, study:
+  pass. `loading.test.cjs` failed once while other suites ran at the same time and passed twice
+  alone. `site.test.cjs` passes every quiz check and then stops at the existing "Coast is
+  visible" navigation check, as on `development`.
+- Not done: mathematical review; KaTeX rendering of formulas (Task 02); boss battles.
+
+## 300-question chapter-depth expansion
+
+Added 300 distinct original questions across 30 topics and 51 previously unbanked chapters in 21 books. Types: 120 standard definitions/characterizations, 60 theorem recall, 90 exercises, 30 applications. 40 new written answers. Provisional roles: 180 chapter-only, 99 shared, 21 synthesis. All 300 assigned; exact-text duplicate screening against prior questions passed; prior mappings and IDs preserved.
+
+Totals: 4,605 distinct assigned prompts, 2,012/5,451 chapters, 432 playable books, 641 written answers, 1,421 distinct assigned boss candidates (1,175 shared + 246 synthesis). 387 books and 54/55 fields have provisional candidates. Continent allocation counts remain unchanged; chapter coverage is selective, not mastery.
+
+Repository question-test logic passed 77,978 assertions in isolated JavaScript with require/assert shim plus 1,120 explicit grading checks. Native CI and independent mathematical/editorial review pending. See docs/chapter-depth-2-types.json. New loaders: exp-chapter-depth-2.js and exp-chapter-depth-3.js. No merge/deployment.
+
+
+
+## Question-bank PR #1 — chapter coverage expansion
+
+155 new original problems in 26 topics, 77 standard definitions/characterizations, 21 exact written answers. 115 new chapter mappings (50 with newly authored pool, 65 existing-topic reuse) in 36 books. Total 4305 assigned distinct prompts, 1961/5451 playable chapters, 432 playable books, 601 written answers. Existing chapter mappings preserved; no merge or deployment. 73878 isolated repository test assertions plus 578 explicit grading checks passed. Native CI and independent mathematical/editorial review pending. See docs/chapter-depth-review.json.
+
+
+## Question-bank PR #1 — 509-question expansion
+
+509 additional original problems: 196 standard definitions and characterizations, 64 theorem recall, 186 calculations/short exercises, 63 applications. 64 new topics, 205 new chapter mappings, 105 written answers. Total: 4,150 distinct assigned prompts, 1,846 playable chapters, 432 playable books (all catalog books with stages), 580 written answers. 387 books and 54/55 fields have provisional boss candidates. Roles: 261 chapter-only, 185 shared, 63 synthesis. Repository test logic passed 71043 isolated-JS assertions; 1826 extra grading checks passed. Three exact duplicate drafts excluded. Native CI and independent math review pending. Existing chapter mappings and stable IDs unchanged. No merge or deployment. See docs/core-concepts-review.json and docs/BOSS_QUESTION_CLASSIFICATION.md.
+
+
+## Question-bank PR #1 — 660-question expansion
+
+Added 660 questions (270 analysis, 280 structure, 110 standard definitions/foundational characterizations), 77 topics, 327 previously unmapped chapters, 101 written answers. Total 3641 assigned distinct prompts, 1641 playable chapters, 353 playable books, 475 written answers. New roles: 233 chapter-only, 376 shared, 51 synthesis. All dedicated definitions are chapter-only, independent of particular textbook terminology. Existing assignments unchanged; all 660 assigned. Repository question test passed 63113 assertions in isolated JS; native CI and independent mathematical review pending. No deployment or merge. See docs/BOSS_QUESTION_CLASSIFICATION.md.
+
+
+## Question-bank PR #1 — applied expansion (2026-12-11)
+
+Draft `chatgpt/topic-banks`, parent `5957842`. See [applied bank handoff](docs/APPLIED_BANK_HANDOFF.md). Added 100 original questions, 25 topics, 102 previously unmapped chapters and 55 written-answer IDs. Total: 2,981 distinct assigned prompts, 1,314 chapters, 232 playable books, 374 written answers. Candidate matching: Applied Mathematics 36/36 books and Combinatorics 8/8; both remain independently unreviewed and not combat-ready. 42,863 isolated JS checks passed using actual banks/catalog; native CI and independent mathematical review pending. No development merge.
+
+Last updated: 2026-12-11 (`claude/site-update` combines `claude/friends-ranking` — title screen, friends by username, level ranking, sign-out, "remember me", study-time XP — with `claude/question-banks` — the PR 1 question banks in the game; none merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
