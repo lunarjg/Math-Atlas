@@ -7,10 +7,10 @@ const banks={
       "id": "ga.priority.prelim.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "정수 a,b에 대해 aℤ+bℤ의 양의 생성원은 무엇인가?",
+      "prompt": "정수 a,b가 모두 0인 경우를 제외할 때, aℤ+bℤ의 양의 생성원은 무엇인가?",
       "why": "Bézout 항등식으로 aℤ+bℤ=gcd(a,b)ℤ이다.",
       "choices": [
-        "gcd(a,b) (a,b가 모두 0은 아닐 때)",
+        "gcd(a,b)",
         "lcm(a,b)",
         "a+b"
       ],
@@ -55,7 +55,7 @@ const banks={
       "id": "ga.priority.prelim.q05",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "a와 b가 각각 c와 서로소이지 않을 수 있는데 a+b는 c와 서로소인 예는?",
+      "prompt": "a,b가 모두 c와 서로소가 아니지만 a+b는 c와 서로소인 예는?",
       "why": "gcd(2,6)=2, gcd(3,6)=3이지만 gcd(5,6)=1이다.",
       "choices": [
         "a=2, b=3, c=6",
@@ -73,7 +73,7 @@ const banks={
       "choices": [
         "ℤ/mℤ × ℤ/nℤ",
         "ℤ/(m+n)ℤ",
-        "ℤ/mℤ ∩ ℤ/nℤ"
+        "ℤ/mℤ"
       ],
       "answerIndex": 0
     }
@@ -159,7 +159,7 @@ const banks={
       "id": "ga.priority.vector.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "V의 dual space V*는 무엇인가?",
+      "prompt": "체 F 위 벡터공간 V의 dual space V*는 무엇인가?",
       "why": "scalar-valued linear functional들의 벡터공간이다.",
       "choices": [
         "Hom_F(V,F)",
@@ -185,7 +185,7 @@ const banks={
       "id": "ga.priority.vector.q03",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "F 위 8차원 벡터공간에서 rank 3인 linear map의 nullity는?",
+      "prompt": "F 위 8차원 벡터공간을 정의역으로 갖는 rank 3인 linear map의 nullity는?",
       "why": "rank-nullity theorem으로 8−3=5이다.",
       "written": {
         "type": "integer",
@@ -235,7 +235,7 @@ const banks={
       "id": "ga.priority.commgeom.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "commutative ring R에서 proper ideal p가 prime이라는 조건은?",
+      "prompt": "commutative ring with identity R에서 proper ideal p가 prime이라는 조건은?",
       "why": "R/p가 integral domain이라는 조건과 동치이다.",
       "choices": [
         "ab∈p이면 a∈p 또는 b∈p",
@@ -248,7 +248,7 @@ const banks={
       "id": "ga.priority.commgeom.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "I⊂k[x,y]의 affine zero set V(I)는?",
+      "prompt": "체 k 위 k[x,y]의 ideal I에 대한 affine zero set V(I)⊆k²는?",
       "why": "공통 영점의 집합을 취한다.",
       "choices": [
         "I의 모든 polynomial이 동시에 0이 되는 점들",
@@ -261,7 +261,7 @@ const banks={
       "id": "ga.priority.commgeom.q03",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "algebraically closed field k 위에서 I⊂k[x₁,…,xₙ]에 대해 Nullstellensatz는 무엇을 주는가?",
+      "prompt": "algebraically closed field k 위 ideal I⊂k[x₁,…,xₙ]에 대해 strong Nullstellensatz는 무엇을 주는가?",
       "why": "강한 Nullstellensatz에서 vanishing ideal은 radical이다.",
       "choices": [
         "I(V(I))=√I",
@@ -298,12 +298,12 @@ const banks={
       "id": "ga.priority.commgeom.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "k[x,y]에서 V(xy)는 어떤 집합인가?",
+      "prompt": "체 k 위 k[x,y]에서 V(xy)⊆k²는 어떤 집합인가?",
       "why": "체에서는 xy=0 iff x=0 또는 y=0이다.",
       "choices": [
         "두 coordinate axes의 합집합",
         "두 coordinate axes의 교집합",
-        "원점에서 거리 1인 원"
+        "원점 한 점"
       ],
       "answerIndex": 0
     }
@@ -416,10 +416,10 @@ const banks={
       "language": "ko",
       "difficulty": 2,
       "prompt": "Maschke theorem에서 finite group G의 k-representation이 completely reducible이 되는 표준 가정은?",
-      "why": "|G|로 나누어 projection을 평균화할 수 있다.",
+      "why": "|G|가 k에서 가역이면 projection을 평균화하여 invariant complement를 얻는다.",
       "choices": [
-        "char(k)가 |G|를 나누지 않는다",
-        "char(k)=|G|",
+        "char(k)=0 또는 char(k)=p>0이고 p∤|G|",
+        "char(k)=p>0이고 p∣|G|",
         "G가 반드시 cyclic이다"
       ],
       "answerIndex": 0
@@ -439,7 +439,7 @@ const banks={
       "id": "ga.priority.rep.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "2차원 representation과 5차원 representation의 tensor product dimension은?",
+      "prompt": "같은 체 위 2차원 representation과 5차원 representation의 tensor product dimension은?",
       "why": "tensor product basis는 basis 원소들의 쌍으로 이루어진다.",
       "written": {
         "type": "integer",
@@ -513,12 +513,12 @@ const banks={
       "id": "ga.priority.chars.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "permutation representation의 character χ(g)는 무엇을 세는가?",
+      "prompt": "유한 집합 위 permutation representation의 character χ(g)는 무엇을 세는가?",
       "why": "permutation matrix의 diagonal 1의 개수를 세면 된다.",
       "choices": [
-        "g가 고정하는 basis permutation points",
+        "g가 고정하는 집합의 원소 수",
         "g의 order",
-        "g가 움직이는 모든 점"
+        "g가 움직이는 모든 점의 수"
       ],
       "answerIndex": 0
     },
@@ -526,7 +526,7 @@ const banks={
       "id": "ga.priority.chars.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "complex representations V,W의 character inner product ⟨χ_V,χ_W⟩는?",
+      "prompt": "유한군 G의 유한차원 complex representations V,W의 character inner product ⟨χ_V,χ_W⟩는?",
       "why": "irreducible multiplicities의 곱을 합하면 두 값이 일치한다.",
       "choices": [
         "dim_C Hom_G(V,W)",
@@ -554,8 +554,8 @@ const banks={
       "id": "ga.priority.finitefield.q02",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "F_{p^n}이 F_{p^m}과 같은 algebraic closure 안에서 subfield가 되는 조건은?",
-      "why": "subfield의 extension degree는 전체 degree의 약수이다.",
+      "prompt": "소수 p와 양의 정수 m,n에 대해 같은 algebraic closure 안에서 F_{p^n}⊆F_{p^m}일 조건은?",
+      "why": "필요성은 tower law, 충분성은 n∣m일 때 x^(p^n)−x의 모든 근이 F_{p^m}에 속한다는 사실에서 따른다.",
       "choices": [
         "n이 m을 나눈다",
         "m이 n을 나눈다",
@@ -617,7 +617,7 @@ const banks={
       "id": "ga.priority.freegroups.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "집합 X 위 free group F(X)의 universal property는?",
+      "prompt": "집합 X 위 free group F(X)의 universal property는? (G는 임의의 군.)",
       "why": "generator의 이미지가 homomorphism을 유일하게 결정한다.",
       "choices": [
         "모든 함수 X→G가 유일한 homomorphism F(X)→G로 확장된다",
@@ -771,7 +771,7 @@ const banks={
       "id": "ga.priority.categories.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "category에서 initial object I의 universal property는?",
+      "prompt": "category에서 initial object I의 universal property는? (X는 임의의 object.)",
       "why": "화살표 방향을 terminal object와 구별한다.",
       "choices": [
         "모든 X에 대해 I→X가 정확히 하나 존재한다",
@@ -851,7 +851,7 @@ const banks={
       "id": "ga.priority.tensor.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "R이 commutative ring일 때 tensor product M⊗_R N의 universal property는?",
+      "prompt": "R이 commutative ring with identity이고 M,N,P가 R-modules일 때 M⊗_R N의 universal property는?",
       "why": "balanced bilinear relations를 강제하는 universal module이다.",
       "choices": [
         "R-bilinear maps M×N→P를 linear maps M⊗N→P로 유일하게 factor한다",
@@ -864,7 +864,7 @@ const banks={
       "id": "ga.priority.tensor.q02",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "M이 flat R-module이라는 조건은?",
+      "prompt": "commutative ring R 위 M이 flat R-module이라는 조건은?",
       "why": "tensor는 일반적으로 right exact이고 flatness가 left exactness를 보장한다.",
       "choices": [
         "−⊗_R M이 exact functor이다",
@@ -912,7 +912,7 @@ const banks={
       "id": "ga.priority.tensor.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "V가 n차원 vector space일 때 ∧ⁿT는 ∧ⁿV 위에서 어떻게 작용하는가?",
+      "prompt": "V가 n차원 vector space이고 T:V→V가 linear endomorphism일 때 ∧ⁿT는 ∧ⁿV 위에서 어떻게 작용하는가?",
       "why": "top exterior power는 1차원이며 determinant로 작용한다.",
       "choices": [
         "det(T)를 곱한다",
@@ -990,7 +990,7 @@ const banks={
       "id": "ga.priority.semisimple.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "M₂(k)에서 left ideals M₂(k)e₁₁, M₂(k)e₂₂의 합은?",
+      "prompt": "체 k 위 matrix ring M₂(k)에서 left ideals M₂(k)e₁₁, M₂(k)e₂₂의 합은? (eᵢⱼ는 matrix units.)",
       "why": "첫째 열과 둘째 열을 각각 독립적으로 분해한다.",
       "choices": [
         "ring의 direct sum decomposition as left modules",
@@ -1005,7 +1005,7 @@ const banks={
       "id": "ga.priority.splitting.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "F 위 f∈F[x]의 splitting field란?",
+      "prompt": "F 위 nonconstant polynomial f∈F[x]의 splitting field란?",
       "why": "모든 근을 포함하는 최소 extension을 취한다.",
       "choices": [
         "f의 모든 근으로 생성되어 f가 linear factors로 분해되는 extension",
@@ -1157,7 +1157,7 @@ const banks={
       "id": "ga.priority.separable.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "polynomial f가 algebraic closure 안에서 separable이라는 뜻은?",
+      "prompt": "체 F 위 nonconstant polynomial f가 algebraic closure 안에서 중근이 없다는 뜻의 separable 조건은?",
       "why": "중근이 없다는 조건이며 splitting과 다르다.",
       "choices": [
         "서로 다른 모든 근의 multiplicity가 1이다",
@@ -1170,12 +1170,12 @@ const banks={
       "id": "ga.priority.separable.q02",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "field F 위 nonconstant polynomial f에 대해 square-free인지 판정하는 gcd 조건은?",
-      "why": "공통근이 정확히 repeated root에 해당한다.",
+      "prompt": "체 F 위 nonconstant polynomial f가 algebraic closure에서 중근을 갖지 않을 필요충분조건은?",
+      "why": "f와 formal derivative f′의 공통근이 정확히 repeated root에 해당한다. imperfect field에서 F[x]의 irreducible factor 중복 여부와는 구별해야 한다.",
       "choices": [
-        "gcd(f,f′)=1이면 그리고 그때만 algebraic closure에서 중근이 없다",
-        "gcd(f,f′)=f이면 중근이 없다",
-        "f′=0이면 항상 중근이 없다"
+        "gcd(f,f′)=1",
+        "gcd(f,f′)=f",
+        "f′=0"
       ],
       "answerIndex": 0
     },
@@ -1205,8 +1205,8 @@ const banks={
       "id": "ga.priority.separable.q05",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "F_p(t) 위 inseparable irreducible polynomial의 예는?",
-      "why": "t가 prime t에 대한 Eisenstein criterion을 만족시키고 derivative가 0이다.",
+      "prompt": "소수 p에 대해 F_p(t) 위 inseparable irreducible polynomial의 예는? (t는 indeterminate.)",
+      "why": "F_p[t]의 prime element t에 대한 Eisenstein criterion으로 기약이며 formal derivative가 0이다.",
       "choices": [
         "x^p−t",
         "x−t",
@@ -1246,7 +1246,7 @@ const banks={
       "id": "ga.priority.cyclotomic.q02",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "ℚ 위 ℚ(ζ_n)의 Galois group은 어떤 군과 동형인가?",
+      "prompt": "양의 정수 n에 대해 ζ_n이 primitive nth root of unity일 때 ℚ(ζ_n)/ℚ의 Galois group은 무엇과 동형인가?",
       "why": "automorphism은 ζ_n을 ζ_n^a (gcd(a,n)=1)로 보낸다.",
       "choices": [
         "(ℤ/nℤ)× (unit group)",
