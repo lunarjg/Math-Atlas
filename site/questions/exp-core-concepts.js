@@ -1809,7 +1809,7 @@ const banks={
       "id": "next.poset-adj.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "f:N→N, f(n)=2n의 right adjoint g(m)는?",
+      "prompt": "ℕ₀={0,1,2,…}에 usual order를 줄 때 f:ℕ₀→ℕ₀, f(n)=2n의 right adjoint g(m)는?",
       "why": "2n≤m iff n≤floor(m/2).",
       "choices": [
         "floor(m/2)",
