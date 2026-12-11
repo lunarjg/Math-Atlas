@@ -65,6 +65,11 @@ async function checkSettings(browser, origin, phone) {
     assert.equal(await page.evaluate(() => MA.lang.math('벡터공간의 부분공간')), 'vector space의 subspace');
     assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
     assert.deepEqual(await progress(), saved);
+    assert.equal(await page.locator('#atlasQuestionLanguage').getAttribute('data-value'), 'ko');
+    await page.locator('#atlasQuestionLanguage > summary').click();
+    await page.locator('#atlasQuestionLanguage [data-choice="en"]').click();
+    assert.equal(await page.evaluate(() => MA.settings.prefs.questionLanguage), 'en');
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
     assert.equal(await page.locator('#atlasTheme').getAttribute('data-value'), 'system');
     await assertTheme('dark');
     await changeOS('light');
@@ -90,6 +95,7 @@ async function checkSettings(browser, origin, phone) {
     await settings();
     assert.equal(await page.locator('#atlasLanguage').getAttribute('data-value'), 'en');
     assert.equal(await page.locator('#atlasMathTerms').getAttribute('data-value'), 'en');
+    assert.equal(await page.locator('#atlasQuestionLanguage').getAttribute('data-value'), 'en');
     assert.equal(await page.locator('#atlasTheme').getAttribute('data-value'), 'light');
 
     await page.locator('#atlasTheme > summary').click(); await page.locator('#atlasTheme [data-choice="system"]').click();
