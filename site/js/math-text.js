@@ -38,7 +38,7 @@ MA.mathText = (() => {
     if(end<text.length)out.push({kind:'text',text:text.slice(end)});
     return out;
   }
-  function render(text) {
+  function renderLegacy(text) {
     const root=document.createElement('span');
     root.className='math-text';
     for(const p of parts(text)){
@@ -53,5 +53,48 @@ MA.mathText = (() => {
     }
     return root;
   }
-  return {parts,render};
+  // Explicit TeX is independent of legacy Unicode. Unclosed delimiters fail CI.
+  function texParts(text, strict=false) {
+    text=String(text??'');
+    const out=[];let pos=0;
+    const token=/\\[()[\]]/g;
+    let m;
+    while((m=token.exec(text))){
+      if(m[0]!=='\\('&&m[0]!=='\\['){
+        if(strict)throw Error('Unmatched closing math delimiter at '+m.index);
+        continue;
+      }
+      const display=m[0]==='\\[';
+      const close=display?'\\]':'\\)';
+      const start=m.index,end=text.indexOf(close,start+2);
+      if(end<0){if(strict)throw Error('Unclosed math delimiter at '+start);break;}
+      const tex=text.slice(start+2,end);
+      if(strict&&(/\\[()[\]]/.test(tex)||!tex.trim()))throw Error('Nested or empty math delimiter at '+start);
+      if(start>pos)out.push({kind:'text',text:text.slice(pos,start)});
+      out.push({kind:'tex',tex,display,raw:text.slice(start,end+2)});
+      pos=end+2;token.lastIndex=pos;
+    }
+    if(pos<text.length)out.push({kind:'text',text:text.slice(pos)});
+    return out;
+  }
+  const options=display=>({displayMode:display,output:'htmlAndMathml',trust:false,
+    throwOnError:true,strict:'error',maxExpand:500,maxSize:20,macros:{}});
+  function render(text) {
+    const root=document.createElement('span');
+    root.className='math-text';
+    for(const p of texParts(text)){
+      if(p.kind==='text'){root.append(renderLegacy(p.text));continue;}
+      const node=document.createElement('span');
+      node.className=p.display?'math-display':'math-inline';
+      try{
+        if(!globalThis.katex)throw Error('KaTeX unavailable');
+        globalThis.katex.render(p.tex,node,options(p.display));
+      }catch{
+        node.classList.add('math-fallback');node.textContent=p.raw;
+      }
+      root.append(node);
+    }
+    return root;
+  }
+  return {parts,texParts,options,render};
 })();
