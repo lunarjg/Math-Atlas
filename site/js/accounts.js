@@ -38,6 +38,8 @@ MA.accounts = (() => {
     "그 자리에 아무도 없어요.": "Nobody is sitting there now.",
     "이 사람은 도서관에서 친구 요청을 받지 않아요.": "This reader does not accept friend requests in the library."
   };
+  // The latest account state any reply has shown: who is signed in and what they share.
+  const known = { user: null, profile: null, checked: false };
   async function api(path, method = 'GET', data) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -52,6 +54,7 @@ MA.accounts = (() => {
         throw Error(t("계정 서버에 연결할 수 없어요. 인터넷 연결과 사이트 주소를 확인해 주세요.", "Could not reach the account server. Check your connection and the site address."));
       }
       const result = await res.json();
+      if (res.ok && result && Object.hasOwn(result, 'user')) { known.user = result.user; known.profile = result.profile ?? null }
       if (!res.ok) {
         const error = Error(Object.hasOwn(apiMessages, result.error) ? t(result.error, apiMessages[result.error]) : t("요청을 처리하지 못했어요. 다시 시도해 주세요.", "The request could not be completed. Please try again."));
         error.status = res.status;
@@ -66,35 +69,113 @@ MA.accounts = (() => {
     }
   }
 
+  // Where accounts can be used from this page: the account server that served it and marked it
+  // (data-host="server"), a separate game server linked from a Pages copy ('linked', with its URL),
+  // a Pages copy with none ('pages'), or any other copy, such as file://, a plain static host or an
+  // insecure address ('local'). Only 'server' pages make account requests without being asked.
+  function access() {
+    if (document.documentElement.dataset.host === 'pages') {
+      const origin = document.documentElement.dataset.accountOrigin;
+      if (origin) {
+        try {
+          const url = new URL(origin);
+          if (url.protocol === 'https:' && /^[a-z0-9.:[\]\-]+$/i.test(url.host) &&
+              url.origin === origin && url.origin !== location.origin) return { kind: 'linked', url: url.href };
+        } catch { /* An invalid host setting leaves offline friend codes available. */ }
+      }
+      return { kind: 'pages' };
+    }
+    if (document.documentElement.dataset.host !== 'server' || !['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) return { kind: 'local' };
+    return { kind: 'server' };
+  }
+  // The study summary that friends (and, if chosen, the ranking) see. Chapter progress never leaves.
+  function snapshotOf(A) {
+    const profile = MA.friends.profileOf(A.progress), g = A.map.game;
+    return { nick: profile.nick || t("탐험가", "Explorer"), title: g.titles.includes(A.progress.title) ? A.progress.title : '', level: A.map.level.level, totalXP: A.map.level.total };
+  }
+  const same = (a, b) => a && b && a.nick === b.nick && a.title === b.title && a.level === b.level && a.totalXP === b.totalXP;
+  // While a summary is shared, it follows the player's progress automatically, a moment after it changes.
+  let syncTimer = 0, syncNext = null;
+  function sync(snapshot) {
+    if (!known.user || !known.profile || same(known.profile, snapshot)) return;
+    syncNext = snapshot;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => {
+      const next = syncNext; syncNext = null;
+      if (known.profile && !same(known.profile, next)) api('profile', 'PUT', next).catch(() => { /* retried on the next change */ });
+    }, 1500);
+  }
+  // After the map opens: learn the session if the title screen did not, then bring the summary up to date.
+  async function start(snapshot) {
+    if (access().kind !== 'server') return;
+    if (!known.checked) { try { await api('session') } catch { return } }
+    known.checked = true;
+    sync(snapshot());
+  }
+  const signedIn = () => access().kind === 'server' && Boolean(known.user);
+  // "Remember me", shared by the title screen and the friends panel: on keeps the username on this
+  // device and asks for a 30-day session; off forgets the username and asks for a browser-session
+  // cookie. Both forms always send the choice. The page never stores passwords.
+  const REMEMBER_KEY = 'math-atlas-remember-v1', USERNAME_RE = /^[A-Za-z0-9_]{3,32}$/;
+  function remembered() {
+    try {
+      const r = JSON.parse(localStorage.getItem(REMEMBER_KEY));
+      if (r && typeof r === 'object') return { on: r.on !== false, username: typeof r.username === 'string' && USERNAME_RE.test(r.username) ? r.username : '' };
+    } catch { }
+    return { on: true, username: '' };
+  }
+  function remember(on, username) {
+    try { localStorage.setItem(REMEMBER_KEY, JSON.stringify(on ? { on: true, username } : { on: false })) } catch { }
+  }
+  const checkName = username => api('username', 'POST', { username });
+  // An inline note under a sign-up username field that says whether the name is free.
+  function nameHint(input, attrs = {}) {
+    const hint = document.createElement('small');
+    hint.id = attrs.id || 'name-hint-' + Math.random().toString(36).slice(2, 8);
+    hint.className = attrs.className || 'name-hint';
+    hint.setAttribute('aria-live', 'polite');
+    input.setAttribute('aria-describedby', hint.id);
+    let timer = 0, turn = 0;
+    const say = (text, state) => { hint.textContent = text; hint.dataset.state = state || '' };
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const name = input.value.trim(), mine = ++turn;
+      say('');
+      if (!name) return;
+      if (!/^[A-Za-z0-9_]{3,32}$/.test(name)) return say(t("영문, 숫자, 밑줄 3~32자로 입력하세요.", "Use 3–32 letters, digits or underscores."), 'bad');
+      timer = setTimeout(async () => {
+        say(t("확인 중…", "Checking…"));
+        try {
+          const { available } = await checkName(name);
+          if (mine === turn) say(available ? t("사용할 수 있는 아이디예요.", "This username is available.") : t("이미 사용 중인 아이디예요.", "That username is already in use."), available ? 'ok' : 'taken');
+        } catch (error) { if (mine === turn) say(error.message, 'bad') }
+      }, 400);
+    });
+    return hint;
+  }
+
   function panel(A) {
     const { h, confirmBox } = MA.ui;
     const section = h('section', { 'aria-label': t("온라인 친구", "Online friends") });
     const body = h('div', { class: 'online-body' });
     const status = h('p', { role: 'status', 'aria-live': 'polite', class: 'online-status' });
     section.append(h('h3', null, t("온라인 친구", "Online friends")), body, status);
-    if (document.documentElement.dataset.host === 'pages') {
-      const origin = document.documentElement.dataset.accountOrigin;
-      let game;
-      if (origin) {
-        try {
-          const url = new URL(origin);
-          if (url.protocol === 'https:' && /^[a-z0-9.:[\]\-]+$/i.test(url.host) &&
-              url.origin === origin && url.origin !== location.origin) game = url;
-        } catch { /* An invalid host setting leaves offline friend codes available. */ }
-      }
-      if (game) {
-        game.hash = 'account';
-        body.append(
-          h('p', null, t('가입하거나 아이디로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by username.')),
-          h('a', { class: 'px-btn', href: game.href, rel: 'noreferrer' }, t('계정 서버에서 열기', 'Open game on account server')),
-          h('small', null, game.host));
-        return section;
-      }
+    const where = access();
+    if (where.kind === 'linked') {
+      const game = new URL(where.url);
+      game.hash = 'account';
+      body.append(
+        h('p', null, t('가입하거나 아이디로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by username.')),
+        h('a', { class: 'px-btn', href: game.href, rel: 'noreferrer' }, t('계정 서버에서 열기', 'Open game on account server')),
+        h('small', null, game.host));
+      return section;
+    }
+    if (where.kind === 'pages') {
       body.append(h('p', null, t("이 지도에서는 친구 코드로 학습 기록을 주고받을 수 있어요. 계정 가입과 아이디로 친구 추가는 계정 서버 연결 후 열려요.", "Use friend codes below to exchange study summaries. Account signup and friend requests will be available once a game server is connected.")));
       return section;
     }
-    if (!['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) {
-      body.append(h('p', null, t("계정 친구는 HTTPS로 열린 Math Atlas에서 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.", "Open Math Atlas over HTTPS to use account friends. You can exchange friend codes below on this device.")));
+    if (where.kind === 'local') {
+      body.append(h('p', null, t("계정 친구는 Math Atlas 게임 서버(HTTPS)에서 열었을 때 이용할 수 있어요. 이 기기에서는 아래의 친구 코드를 사용할 수 있어요.", "Account friends work when Math Atlas is opened from its game server over HTTPS. You can exchange friend codes below on this device.")));
       return section;
     }
 
@@ -130,6 +211,7 @@ MA.accounts = (() => {
 
     async function connect() {
       session = await api('session');
+      known.checked = true;
       publicSignup = session.registrationMode === 'public';
       return showSession();
     }
@@ -141,12 +223,19 @@ MA.accounts = (() => {
       account();
     }
     function auth(signup) {
+      const saved = remembered();
+      const nameField = usernameInput(t("계정 아이디", "Username"), { autocomplete: 'username' });
+      if (!signup && saved.on && saved.username) nameField.querySelector('input').value = saved.username;
       const form = h('form', { class: 'online-form' },
-        usernameInput(t("계정 아이디", "Username"), { autocomplete: 'username' }),
+        signup ? null : h('p', null, t("로그인하면 아이디로 친구를 추가하고 레벨 랭킹을 볼 수 있어요.", "Sign in to add friends by username and see the level ranking.")),
+        nameField,
+        signup ? nameHint(nameField.querySelector('input')) : null,
         h('label', { class: 'online-field' }, t("비밀번호", "Password"), h('input', {
           type: 'password', name: 'password', required: true, minlength: '10', maxlength: '128',
           autocomplete: signup ? 'new-password' : 'current-password',
         })),
+        h('label', { class: 'toggle online-remember' }, h('input', { type: 'checkbox', name: 'remember', id: 'onlineRemember', checked: saved.on }),
+          h('span', null, t("로그인 정보 기억하기", "Remember me"), h('small', null, t("아이디를 이 기기에 기억하고 30일 동안 로그인 상태를 유지해요. 끄면 브라우저를 닫을 때 로그아웃돼요.", "Keeps your username on this device and keeps you signed in for 30 days. Off, you are signed out when the browser closes.")))),
         signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요. 친구는 이 아이디로 요청을 보낼 수 있어요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password. Friends can send requests to this username.")) : null,
         h('div', { class: 'row' }, submit(signup ? t("가입하기", "Sign up") : t("로그인", "Sign in")),
           (publicSignup || inviteToken()) ? button(signup ? t("로그인으로", "Back to sign in") : (publicSignup ? t("새 계정 만들기", "Create an account") : t("초대로 가입", "Join with an invitation")), () => { status.textContent = ''; auth(!signup) })
@@ -154,10 +243,12 @@ MA.accounts = (() => {
       form.addEventListener('submit', e => {
         e.preventDefault();
         run(async () => {
+          const keep = form.elements.remember.checked;
           session = await api(signup ? 'signup' : 'login', 'POST', {
-            username: form.elements.username.value.trim(), password: form.elements.password.value,
+            username: form.elements.username.value.trim(), password: form.elements.password.value, remember: keep,
             ...(signup ? { invite: inviteToken() } : {}),
           });
+          remember(keep, session.user ? session.user.username : form.elements.username.value.trim());
           if (signup) history.replaceState(history.state, '', location.pathname + location.search);
           form.elements.password.value = '';
           await showSession();
@@ -180,27 +271,70 @@ MA.accounts = (() => {
       if (!profile) return t("공유한 학습 요약이 없어요.", "No study summary shared.");
       return [profile.nick, profile.title && A.map.game.titleLabel(profile.title), 'Lv ' + profile.level, profile.totalXP + ' XP'].filter(Boolean).join(' · ');
     }
+
+    // ---- level ranking: accepted friends who share their level, or everyone who joined ----
+    let board = 'friends', everyone = null;
+    const rankRow = (rank, r) => h('li', { class: 'rank-row' + (r.me ? ' me' : '') },
+      h('strong', { class: 'rank-n' }, rank + t('위', '.')),
+      h('span', null, '@' + r.username + (r.me ? t(' (나)', ' (me)') : ''), h('small', null, describe(r))));
+    // Scores are what each player's browser reports; the server does not check them (MA-01).
+    const unverified = () => h('small', { class: 'rank-unverified', 'data-rank': 'unverified' },
+      t("순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.", "Levels and XP in this ranking are reported by each player and are not verified by the server."));
+    function ranking() {
+      return [unverified(), ...rankingRows()];
+    }
+    function rankingRows() {
+      if (board === 'friends') {
+        const friends = lists ? lists.friends : [];
+        const rows = [{ username: session.user.username, ...snapshotOf(A), me: true },
+          ...friends.filter(f => f.profile).map(f => ({ username: f.username, ...f.profile }))]
+          .sort((a, b) => b.totalXP - a.totalXP || b.level - a.level || a.username.localeCompare(b.username));
+        const hidden = friends.filter(f => !f.profile).length;
+        return [h('ol', { class: 'online-ranking', 'aria-label': t("친구 레벨 순위", "Friends by level") }, rows.map((r, i) => rankRow(i + 1, r))),
+          hidden ? h('small', null, t('레벨을 공개하지 않은 친구 ' + hidden + '명은 순위에 없어요.', hidden + ' friend(s) who do not share their level are not ranked.')) : null,
+          session.profile ? null : h('small', null, t("내 레벨은 아직 공개하지 않아서 친구에게는 보이지 않아요.", "Your level is not shared yet, so friends do not see it."))];
+      }
+      if (!everyone) return [h('p', null, t("불러오는 중…", "Loading…"))];
+      const me = session.user.username;
+      const nodes = [everyone.top.length
+        ? h('ol', { class: 'online-ranking', 'aria-label': t("전체 레벨 순위", "Everyone by level") }, everyone.top.map(r => rankRow(r.rank, { ...r, me: r.username === me })))
+        : h('p', null, t("아직 전체 랭킹에 참여한 사람이 없어요.", "Nobody has joined the ranking yet."))];
+      if (everyone.me && everyone.me.rank > everyone.top.length) nodes.push(h('ol', { class: 'online-ranking' }, rankRow(everyone.me.rank, { ...everyone.me, me: true })));
+      nodes.push(h('small', null, (everyone.me ? '' : t("전체 랭킹에 참여하면 내 순위도 보여요. ", "Join the ranking to see your place. ")) + t('참여 ' + everyone.total + '명', everyone.total + ' players')));
+      return nodes;
+    }
+    function boardTab(key, label) {
+      return h('button', { type: 'button', class: 'px-btn', 'data-board': key, 'aria-pressed': String(board === key), onclick: () => {
+        board = key;
+        if (key === 'all') run(async () => { everyone = await api('ranking'); account(); body.querySelector('[data-board=all]')?.focus(); return '' });
+        account();
+        body.querySelector('[data-board=' + key + ']')?.focus();
+      } }, label);
+    }
+
     function account() {
       const id = session.user.username;
-      const profile = MA.friends.profileOf(A.progress);
-      const snapshot = { nick: profile.nick || t("탐험가", "Explorer"), title: A.map.game.titles.includes(A.progress.title) ? A.progress.title : '', level: A.map.level.level, totalXP: A.map.level.total };
-      const search = h('form', { class: 'online-form' },
-        usernameInput(t("친구의 계정 아이디", "Friend’s username"), { autocomplete: 'off' }), submit(t("친구 요청 보내기", "Send friend request")));
+      const snapshot = snapshotOf(A);
+      const search = h('form', { class: 'online-form online-add' },
+        usernameInput(t("친구의 계정 아이디", "Friend’s username"), { autocomplete: 'off', placeholder: t("예: math_friend", "e.g. math_friend") }), submit(t("친구 요청 보내기", "Send friend request")));
       search.addEventListener('submit', e => {
         e.preventDefault();
         run(async () => {
-          lists = await api('friends/requests', 'POST', { username: search.elements.username.value.trim() });
+          const name = search.elements.username.value.trim();
+          lists = await api('friends/requests', 'POST', { username: name });
           account();
-          return t("친구 요청을 보냈어요.", "Friend request sent.");
+          return t('@' + name.toLowerCase() + ' 님에게 친구 요청을 보냈어요.', 'Friend request sent to @' + name.toLowerCase() + '.');
         });
       });
       const nodes = [
         h('div', { class: 'row' }, h('strong', null, '@' + id),
-          button(t("새로고침", "Refresh"), () => run(connect)),
+          button(t("새로고침", "Refresh"), () => run(async () => { everyone = null; await connect(); if (board === 'all') { everyone = await api('ranking'); account() } })),
           button(t("로그아웃", "Sign out"), () => run(async () => {
-            await api('logout', 'POST', {}); session = null; lists = null; auth(false);
+            await api('logout', 'POST', {}); session = null; lists = null; everyone = null; auth(false);
             return t("로그아웃했어요.", "Signed out.");
           }))),
+        h('h4', null, t("아이디로 친구 추가", "Add a friend by username")),
+        h('small', null, t('친구에게 내 아이디 @' + id + ' 를 알려 주면 친구도 나를 추가할 수 있어요.', 'Give friends your username @' + id + ' so they can add you too.')),
         search,
       ];
       if (lists) {
@@ -217,28 +351,44 @@ MA.accounts = (() => {
           }
         }
       }
-      nodes.push(h('h4', null, t("친구에게 공유할 학습 요약", "Study summary for friends")),
-        h('p', null, t("이 기기의 책과 장별 진도는 기기에 저장돼요. 아래 요약만 수락한 친구와 공유할 수 있어요.", "Books and chapter progress stay on this device. You can share the summary below with accepted friends.")),
-        h('p', null, describe(snapshot)),
-        h('button', { type: 'button', class: 'px-btn', onclick: () => run(async () => {
-          await api('profile', 'PUT', snapshot);
-          session.profile = snapshot;
-          account();
-          return t("친구에게 학습 요약을 공유했어요.", "Study summary shared with friends.");
-        }) }, session.profile ? t("현재 요약으로 갱신", "Update shared summary") : t("이 요약 공유하기", "Share this summary")));
-      if (session.profile) {
-        nodes.push(h('p', null, t("마지막으로 공유한 요약 · ", "Last shared summary · ") + describe(session.profile)),
-          button(t("공유 중단", "Stop sharing"), () => run(async () => {
-            await api('profile', 'DELETE', {}); session.profile = null; account();
-            return t("공유를 중단했어요.", "Your summary is no longer shared.");
+      nodes.push(h('h4', null, t("레벨 랭킹", "Level ranking")),
+        h('div', { class: 'row', role: 'group', 'aria-label': t("랭킹 범위", "Ranking scope") }, boardTab('friends', t("친구", "Friends")), boardTab('all', t("전체", "Everyone"))),
+        ...ranking());
+
+      // Sharing is opt-in. Once on, the summary follows progress automatically (see sync()).
+      const toggle = (id, label, note, checked, change) => h('label', { class: 'toggle online-toggle' },
+        h('input', { type: 'checkbox', id, checked, onchange: e => change(e.target.checked) }),
+        h('span', null, label, h('small', null, note)));
+      nodes.push(h('h4', null, t("내 레벨 공개", "Sharing my level")),
+        h('p', null, t('공개되는 것: ', 'Shared: ') + describe(snapshot)),
+        toggle('shareLevel', t("친구에게 내 레벨 공개", "Show my level to friends"),
+          t("닉네임·칭호·레벨·총 XP만 수락한 친구에게 보이고, 레벨이 오르면 자동으로 갱신돼요. 책과 장별 진도는 이 기기에만 있어요.", "Only your nickname, title, level and total XP are shown to accepted friends, and they update as you level up. Book and chapter progress stay on this device."),
+          Boolean(session.profile), on => run(async () => {
+            if (on) await api('profile', 'PUT', { ...snapshot, share: true }); else await api('profile', 'DELETE', {});
+            session.profile = known.profile; everyone = null;
+            if (board === 'all') everyone = await api('ranking');
+            account();
+            return on ? t("친구에게 내 레벨을 공개했어요.", "Your level is now shown to friends.") : t("레벨 공개를 중단했어요.", "Your level is no longer shared.");
+          })),
+        toggle('joinRanking', t("전체 랭킹에 참여", "Join the ranking for everyone"),
+          t("로그인한 모든 플레이어가 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 켜면 친구 공개도 함께 켜져요.", "Every signed-in player can see your username, nickname, title, level and total XP. Turning this on also shares your level with friends."),
+          Boolean(session.profile?.ranked), on => run(async () => {
+            if (on || session.profile) await api('profile', 'PUT', { ...snapshot, ranked: on, ...(on ? { share: true } : {}) });
+            session.profile = known.profile;
+            everyone = await api('ranking');
+            account();
+            return on ? t("전체 랭킹에 참여했어요.", "You joined the ranking.") : t("전체 랭킹에서 빠졌어요.", "You left the ranking.");
           })));
-      }
       body.replaceChildren(...nodes);
     }
 
-    body.append(button(t("계정으로 친구 연결", "Connect with an account"), () => run(connect)));
-    if (inviteToken() || location.hash === '#account') run(connect);
+    // On a page served by the account server the panel connects at once: signed-in players see
+    // their friends, others the sign-in form.
+    run(connect);
     return section;
   }
-  return { panel, inviteToken, api };
+  const currentUser = () => known.user;
+  async function logout() { clearTimeout(syncTimer); syncNext = null; await api('logout', 'POST', {}) }
+  return { panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint, remembered, remember };
+
 })();

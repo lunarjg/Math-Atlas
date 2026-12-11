@@ -97,25 +97,38 @@ MA.ui = (() => {
   const confirmBox = (title, text, ok = tr('확인', 'Confirm')) => dialog(title, h('p', null, text), [{ label: tr('취소', 'Cancel'), value: false }, { label: ok, value: true, primary: true }]);
 
   async function chapterChallenge(book, stage) {
-    const questions = MA.challenge.draw(book.id, stage.n);
+    const questions = MA.challenge.drawForPlayer(book.id, stage.n);
     if (!questions.length) return false;
     const title = stage.label + '. ' + stage.title;
     const groups = questions.map((q, i) => h('fieldset', { class: 'quiz-question' },
       h('legend', null, (i + 1) + '. ' + q.prompt),
+      q.written ? h('label', {class:'quiz-written'},
+        h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
+        h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), choice))));
     const body = h('div', { class: 'quiz' },
       h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);
     const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
     const submit = document.querySelector('#dialogWrap [data-dialog=true]');
     submit.disabled = true;
-    body.addEventListener('change', () => { submit.disabled = groups.some(g => !g.querySelector('input:checked')) });
+    const valueAt=i=>groups[i].querySelector(questions[i].written?'input[type=text]':'input:checked')?.value??'';
+    const readiness=()=>{submit.disabled=questions.some((q,i)=>!valueAt(i).trim())};
+    body.addEventListener('change',readiness);
+    body.addEventListener('input',readiness);
     groups[0].querySelector('input').focus();
     if (!await result) return false;
-    const missed = questions.filter((q, i) => groups[i].querySelector('input:checked')?.value !== q.answer);
-    if (!missed.length) return true;
-    const review = h('div', null, h('p', null, (questions.length - missed.length) + ' / ' + questions.length + tr(' 정답 · 다시 도전할 수 있어요.', ' correct. You can try again.')),
-      missed.map(q => h('section', null, h('h3', null, q.prompt), h('strong', null, q.answer), h('p', null, q.why))));
-    const retry = await dialog(tr('오답 풀이', 'Review missed questions'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
+    const graded = questions.map((q, i) => ({ q, given: valueAt(i), correct: MA.challenge.grade(q, valueAt(i)) }));
+    const right = graded.filter(g => g.correct).length, passed = right === graded.length;
+    // After submitting, every question shows the answer given, the correct answer and why.
+    const review = h('div', { class: 'quiz-review' },
+      h('p', null, right + ' / ' + graded.length + (passed ? tr(' 정답 · 장을 클리어했어요!', ' correct · chapter cleared!') : tr(' 정답 · 모두 맞히면 클리어돼요. 다시 도전할 수 있어요.', ' correct · answer all correctly to clear. You can try again.'))),
+      graded.map((g, i) => h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
+        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ' + g.q.prompt),
+        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.given.trim() || '—')),
+        h('p', null, tr('정답: ', 'Answer: '), h('strong', null, g.q.answer)),
+        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: ') + g.q.why))));
+    if (passed) { await dialog(tr('채점 결과 · 통과', 'Results · passed'), review, [{ label: tr('확인', 'OK'), value: true, primary: true }]); return true }
+    const retry = await dialog(tr('채점 결과 · 해설', 'Results and explanations'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
     return retry ? chapterChallenge(book, stage) : false;
   }
 
@@ -374,6 +387,10 @@ MA.ui = (() => {
     const preview = h('div', { id: 'friendPreview', 'aria-live': 'polite' });
     const hash = location.hash.startsWith('#friend=') ? location.hash : '';
     if (hash) queueMicrotask(() => previewFriend(A, hash, preview, hash));
+    // Signed-in players add friends by username; friend codes, which work without an account, fold away.
+    const codes = (...nodes) => MA.accounts.signedIn() && !hash
+      ? h('details', { class: 'code-friends' }, h('summary', null, tr('친구 코드로 주고받기 (계정 없이)', 'Friend codes (no account needed)')), nodes)
+      : nodes;
     return [
       heading(tr('동료 · Friends', 'Friends')),
       hash ? preview : null,
@@ -383,7 +400,7 @@ MA.ui = (() => {
         h('label', { for: 'nickInput' }, tr('닉네임', 'Nickname')),
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
       h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
-      h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
+      codes(h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),
       hash ? null : [
         h('h3', null, tr('친구 코드 추가', 'Add a friend code')),
         h('label', { for: 'friendCode', class: 'sr' }, tr('친구 코드', 'Friend code')),
@@ -397,7 +414,7 @@ MA.ui = (() => {
         h('button', { class: 'px-btn', type: 'button', 'data-remove': f.id, onclick: () => A.removeFriend(f.id) }, tr('삭제', 'Remove')))))
         : h('p', null, tr('아직 친구가 없습니다. 서로 카드 코드를 주고받아 보세요.', 'Exchange card codes to add your first friend.')),
       fs.length ? [h('h3', null, tr('순위 · Ranking', 'Ranking')), h('ol', { class: 'ranking' }, ranking.map(r => h('li', { class: r.me ? 'me' : '' }, r.nick + (r.me ? tr(' (나)', ' (me)') : '') + ' — Lv ' + r.level + ' · ' + r.totalXP + ' XP')))] : null,
-      h('p', null, h('small', null, tr('코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.', 'Receive a new card to update a friend\'s progress.'))),
+      h('p', null, h('small', null, tr('코드로 추가한 친구의 진도는 새 카드를 받으면 갱신됩니다.', 'Receive a new card to update a friend\'s progress.')))),
     ];
   }
   function share(A, c, code) {

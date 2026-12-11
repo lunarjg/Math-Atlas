@@ -4,6 +4,38 @@ The initial loading layer owns the screen until the game has rendered. Native pr
 completed work, including the async world generator. The synchronous generator is used by the
 existing map and catalog checks. Run `site/tests/loading.test.cjs` to verify startup in Chromium.
 
+## Title screen
+
+A new tab opens on a title screen with sign-in, shown before the catalog loads, while the map is
+generated behind it. See "Title screen" in `site/README.md`. Run `site/tests/title.test.cjs`.
+Verified in headless Chromium (synthetic accounts, in-memory server): title 42/42, server 20/20,
+accounts public/invite, friend links, loading, settings, study, questions, world, library 45/45.
+`site.test.cjs` still stops at the existing "Coast is visible" navigation check, as it does on
+`development`. Not verified: real phones, Safari and Firefox, and the live Oracle server.
+
+## Friends by username and the level ranking
+
+On a server page the friends panel connects at once: add friends by username, opt-in level sharing
+that follows progress, and friends / everyone rankings. Settings show the account and sign out,
+which returns to the title screen. Sign-up checks whether a username is free. See
+`server/README.md` ("Level sharing and the ranking"). Branch `claude/friends-ranking`, built on
+`claude/login-screen`.
+
+"Remember me" on the title sign-in (on by default) keeps the username on the device and the
+session cookie for 30 days; off, the username is forgotten and the cookie ends with the browser
+session (the server drops it after 24 hours). The page never stores passwords.
+
+## Study-time XP
+
+Library study time earns level XP: 1 XP per 6 minutes, at most 12 hours (120 XP) per local day.
+`progress.study` keeps the capped minutes per day (`game.recordStudy`, `game.studyXP`), so export,
+import and the shared level include it. It adds to level and total XP only; field XP, unlocks and
+quests still come from chapters. The library desk shows today's study XP against the limit.
+Checks: `site/tests/study.test.cjs` (cap, rounding, clamped imports), `library.test.cjs` 52/52
+(a synthetic 13-hour day gives 120 XP, nothing more after the cap), title 58/58, server 11/11,
+accounts public/invite. Study time is a self-reported local record (the timer does not verify
+focus); with per-device progress, the shared level reflects the device that changed last.
+
 ## Map visits and friend links
 
 A map visit stores the continent ID in `math-atlas-last-continent-v1`. Label targets use the
@@ -26,7 +58,95 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
-Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+## Release without study-time XP (2026-12-11)
+
+Owner requested release of the rest of site-update while holding study-time XP because MA-10 can overwrite newer chapter progress from another tab. This release preserves the library timer and local log, removes automatic XP writes from main/library, excludes study XP from levels and rankings, and hides XP reward UI. Preview study metadata is retained in backups; the dormant helpers are not invoked by the app. The original PR #8 retains the full study-XP implementation and tests for future development. Release CI still runs study-xp.test.cjs, now testing absence of XP and HTTP two-tab data integrity. The existing site reload test uses page-based fixture seeding (PR #7 approach), without dropping assertions. Do not merge PR #8 as-is; MA-10 must be fixed and validated before enabling XP. Existing manual multi-tab whole-progress writes are not redesigned here.
+
+## Independent review of site-update: read docs/SITE_UPDATE_INDEPENDENT_REVIEW.md first
+
+Second independent review of `ec09fea`: P0 core changes confirmed, but MA-03 has follow-ups MA-08 (library XP display uses raw log) and MA-09 (conditional legacy-preview double credit). Study unit logic passed 19 assertions in an isolated JS harness; native CI not verified. No merge/deploy; see review document.
+
+The independent review of `c7ffa49` and the status of every item are in
+`docs/SITE_UPDATE_INDEPENDENT_REVIEW.md`. Fixed on `claude/site-update`: MA-01 (rankings now say
+scores are self-reported; a server-verified ranking is not built), MA-03 (study log credit vs
+reset/import), MA-06 (same "remember me" in both sign-in forms; server default is not remembered),
+MA-07 (late automatic profile updates cannot recreate a revoked profile). Still open: MA-02
+(midnight split), MA-04 (definition-first / kind mix in multi-topic chapters), MA-05 (study day
+validation), PR #1 commit `8079d27` (100 questions not yet integrated; do not close PR #1), and the
+Oracle `setup.sh` issues (separate branch). Not merged; a second independent review is planned.
+
+## Site update branch (claude/site-update, 2026-12-11)
+
+`claude/site-update` = `claude/friends-ranking` (title screen, friends by username, level ranking,
+sign-out, "remember me", study-time XP) merged with `claude/question-banks` (PR 1 banks in the
+game). Ready for review into `development`; not merged. Full run in headless Chromium with
+synthetic accounts and progress, all passed: questions, written-quiz, study, server 11 + library
+tests, world, loading, settings, friend links, accounts public and invite, title 58/58,
+question-banks 10/10, library 52/52, site 64/64 (the "Coast is visible" check, which fails
+intermittently on `development`, passed in this run). Not verified: real phones, Safari, Firefox,
+the GitHub Pages build of this branch, and the Oracle server, which needs a redeploy from the
+merged branch for the account features.
+
+## Question banks in the game (claude/question-banks, 2026-12-11)
+
+Branch `claude/question-banks` = `chatgpt/topic-banks` at `7ae420e` (PR 1) plus three commits. It
+does not include `chatgpt/conquest-combat`: boss battles are on hold at the user's request
+(2026-12-11). An unfinished boss-deck draft is not committed anywhere.
+
+- Integrated bank version: `7ae420e`. In the page: 4,756 registered question IDs (4,609 distinct
+  prompts), 2,012 of 5,451 chapters playable in all 432 scored books, 641 written answers. Every
+  ID is classified in `boss-classification.js` (3,188 chapter-only, 1,175 shared, 246 synthesis
+  distinct prompts). Roles and kinds are author screening; no question here has had an
+  independent mathematical review.
+- Chapter rounds take one question per mapped topic, then fill the slots with unseen questions
+  of new kinds (definition, theorem, calculation, application, counterexample), with a standard
+  definition when the chapter has an unseen one. 964 authored kinds come from the review files
+  through `tools/question_kinds.py` → `site/questions/question-kinds.js`; the other 3,792 get a
+  kind inferred from their wording in `MA.challenge.kindOf` (a mix heuristic, not a label).
+- Choices are shuffled per round (existing). After submitting, the review shows every question
+  with the answer given, the correct answer and the explanation, passed or not.
+- Adding a bank: drop the data file into `site/questions/`, list it in `index.html` before
+  `question-kinds.js` and `boss-classification.js`, classify its IDs, and rerun
+  `tools/question_kinds.py` if it has a types file. `questions.test.cjs` fails when a file is not
+  listed or an ID is unclassified; unclassified IDs can never be boss candidates.
+- Tests (headless Chromium, synthetic progress): questions (all assertions), written-quiz,
+  question-banks 10/10 (plays a tutorial, written, definition, applied and chapter-depth chapter
+  through the book panel), library, world, settings, friend-links, accounts, server, study:
+  pass. `loading.test.cjs` failed once while other suites ran at the same time and passed twice
+  alone. `site.test.cjs` passes every quiz check and then stops at the existing "Coast is
+  visible" navigation check, as on `development`.
+- Not done: mathematical review; KaTeX rendering of formulas (Task 02); boss battles.
+
+## 300-question chapter-depth expansion
+
+Added 300 distinct original questions across 30 topics and 51 previously unbanked chapters in 21 books. Types: 120 standard definitions/characterizations, 60 theorem recall, 90 exercises, 30 applications. 40 new written answers. Provisional roles: 180 chapter-only, 99 shared, 21 synthesis. All 300 assigned; exact-text duplicate screening against prior questions passed; prior mappings and IDs preserved.
+
+Totals: 4,605 distinct assigned prompts, 2,012/5,451 chapters, 432 playable books, 641 written answers, 1,421 distinct assigned boss candidates (1,175 shared + 246 synthesis). 387 books and 54/55 fields have provisional candidates. Continent allocation counts remain unchanged; chapter coverage is selective, not mastery.
+
+Repository question-test logic passed 77,978 assertions in isolated JavaScript with require/assert shim plus 1,120 explicit grading checks. Native CI and independent mathematical/editorial review pending. See docs/chapter-depth-2-types.json. New loaders: exp-chapter-depth-2.js and exp-chapter-depth-3.js. No merge/deployment.
+
+
+
+## Question-bank PR #1 — chapter coverage expansion
+
+155 new original problems in 26 topics, 77 standard definitions/characterizations, 21 exact written answers. 115 new chapter mappings (50 with newly authored pool, 65 existing-topic reuse) in 36 books. Total 4305 assigned distinct prompts, 1961/5451 playable chapters, 432 playable books, 601 written answers. Existing chapter mappings preserved; no merge or deployment. 73878 isolated repository test assertions plus 578 explicit grading checks passed. Native CI and independent mathematical/editorial review pending. See docs/chapter-depth-review.json.
+
+
+## Question-bank PR #1 — 509-question expansion
+
+509 additional original problems: 196 standard definitions and characterizations, 64 theorem recall, 186 calculations/short exercises, 63 applications. 64 new topics, 205 new chapter mappings, 105 written answers. Total: 4,150 distinct assigned prompts, 1,846 playable chapters, 432 playable books (all catalog books with stages), 580 written answers. 387 books and 54/55 fields have provisional boss candidates. Roles: 261 chapter-only, 185 shared, 63 synthesis. Repository test logic passed 71043 isolated-JS assertions; 1826 extra grading checks passed. Three exact duplicate drafts excluded. Native CI and independent math review pending. Existing chapter mappings and stable IDs unchanged. No merge or deployment. See docs/core-concepts-review.json and docs/BOSS_QUESTION_CLASSIFICATION.md.
+
+
+## Question-bank PR #1 — 660-question expansion
+
+Added 660 questions (270 analysis, 280 structure, 110 standard definitions/foundational characterizations), 77 topics, 327 previously unmapped chapters, 101 written answers. Total 3641 assigned distinct prompts, 1641 playable chapters, 353 playable books, 475 written answers. New roles: 233 chapter-only, 376 shared, 51 synthesis. All dedicated definitions are chapter-only, independent of particular textbook terminology. Existing assignments unchanged; all 660 assigned. Repository question test passed 63113 assertions in isolated JS; native CI and independent mathematical review pending. No deployment or merge. See docs/BOSS_QUESTION_CLASSIFICATION.md.
+
+
+## Question-bank PR #1 — applied expansion (2026-12-11)
+
+Draft `chatgpt/topic-banks`, parent `5957842`. See [applied bank handoff](docs/APPLIED_BANK_HANDOFF.md). Added 100 original questions, 25 topics, 102 previously unmapped chapters and 55 written-answer IDs. Total: 2,981 distinct assigned prompts, 1,314 chapters, 232 playable books, 374 written answers. Candidate matching: Applied Mathematics 36/36 books and Combinatorics 8/8; both remain independently unreviewed and not combat-ready. 42,863 isolated JS checks passed using actual banks/catalog; native CI and independent mathematical review pending. No development merge.
+
+Last updated: 2026-12-11 (independent review recorded in `docs/SITE_UPDATE_INDEPENDENT_REVIEW.md`, P0 MA-01/03/06/07 and MA-08 fixed, MA-09 and P1 open, CI runs accounts/title/settings/friend-links/world/site too (loading.test is intermittent, also on development, so not in CI); PR to development opened for CI, not merged; `claude/site-update` combines `claude/friends-ranking` — title screen, friends by username, level ranking, sign-out, "remember me", study-time XP — with `claude/question-banks` — the PR 1 question banks in the game; none merged; before that: shared study library, merged as PR 5; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
@@ -294,3 +414,5 @@ automatically but runs only `server/server.test.mjs`; add `server/library.test.m
 - When a project switches to a different book, should completed chapters be cleared?
 - Should the phone page size (now large because the catalog is embedded) be reduced by loading the
   catalog separately?
+
+Release bank integration: copied the 100 depth-4 questions and authored types from PR #1 `8079d27`, regenerated kinds and boss coverage against this release. Keep PR #1 open as requested; this copy does not merge that branch. No boss combat is enabled.

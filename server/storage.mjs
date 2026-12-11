@@ -5,6 +5,8 @@ import { promisify } from 'node:util';
 const derive = promisify(scrypt);
 const DAY = 86400000;
 export const SESSION_DAYS = 30;
+// A session the player chose not to remember: a browser-session cookie, kept on the server for a day.
+export const SHORT_SESSION_HOURS = 24;
 const dummySalt = randomBytes(16);
 const dummyKey = randomBytes(32);
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -41,7 +43,8 @@ export function openStore(filename, registrationMode = 'public') {
     CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
     CREATE TABLE IF NOT EXISTS profiles (
       user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-      nick TEXT NOT NULL, title TEXT NOT NULL, level INTEGER NOT NULL, total_xp INTEGER NOT NULL
+      nick TEXT NOT NULL, title TEXT NOT NULL, level INTEGER NOT NULL, total_xp INTEGER NOT NULL,
+      ranked INTEGER NOT NULL DEFAULT 0 CHECK (ranked IN (0,1))
     ) STRICT;
     CREATE TABLE IF NOT EXISTS ties (
       a INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, b INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -54,6 +57,11 @@ export function openStore(filename, registrationMode = 'public') {
     ) STRICT;
     CREATE INDEX IF NOT EXISTS limits_expiry ON limits(expires);
   `);
+  // Databases made before the level ranking get its opt-in column; nobody is ranked until they choose.
+  if (!db.prepare('PRAGMA table_info(profiles)').all().some(c => c.name === 'ranked')) {
+    db.exec('ALTER TABLE profiles ADD COLUMN ranked INTEGER NOT NULL DEFAULT 0 CHECK (ranked IN (0,1))');
+  }
+  db.exec('CREATE INDEX IF NOT EXISTS profiles_ranking ON profiles(ranked, total_xp DESC, level DESC)');
   const sql = new Map();
   function stmt(statement) {
     if (!sql.has(statement)) sql.set(statement, db.prepare(statement));
@@ -90,9 +98,9 @@ export function openStore(filename, registrationMode = 'public') {
     try { const result = fn(); db.exec('COMMIT'); return result; }
     catch (error) { db.exec('ROLLBACK'); throw error; }
   }
-  function issueSession(userId) {
+  function issueSession(userId, remember = false) {
     const token = randomBytes(32).toString('hex');
-    stmt('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, Date.now() + SESSION_DAYS * DAY);
+    stmt('INSERT INTO sessions VALUES (?, ?, ?)').run(hash(token), userId, Date.now() + (remember ? SESSION_DAYS * DAY : SHORT_SESSION_HOURS * 3600000));
     return token;
   }
   function getUser(token) {
@@ -108,7 +116,7 @@ export function openStore(filename, registrationMode = 'public') {
     stmt('INSERT INTO signup_invites(digest,expires) VALUES (?,?)').run(hash(token), Date.now() + 7 * DAY);
     return token;
   }
-  async function authenticate(action, name, password, ip, previous, invite) {
+  async function authenticate(action, name, password, ip, previous, invite, remember = false) {
     limit('auth-ip:' + ip, 60, 15 * 60000);
     name = username(name);
     if (typeof password !== 'string' || [...password].length < 10 || [...password].length > 128) {
@@ -133,7 +141,7 @@ export function openStore(filename, registrationMode = 'public') {
           .get(name, salt, key);
         if (!row) throw new HttpError(409, '이미 사용 중인 아이디예요.');
         logout(previous);
-        return issueSession(row.id);
+        return issueSession(row.id, remember);
       });
     }
     limit('login-name:' + name, 40, 15 * 60000);
@@ -142,25 +150,62 @@ export function openStore(filename, registrationMode = 'public') {
     if (!timingSafeEqual(supplied, row?.password_hash || dummyKey) || !row) {
       throw new HttpError(401, '아이디 또는 비밀번호를 확인하세요.');
     }
-    return transaction(() => { logout(previous); return issueSession(row.id); });
+    return transaction(() => { logout(previous); return issueSession(row.id, remember); });
   }
   function profile(id) {
-    return stmt('SELECT nick,title,level,total_xp AS totalXP FROM profiles WHERE user_id=?').get(id) || null;
+    const row = stmt('SELECT nick,title,level,total_xp AS totalXP,ranked FROM profiles WHERE user_id=?').get(id);
+    return row ? { ...row, ranked: row.ranked === 1 } : null;
   }
   function session(user) {
     return { user: user ? { username: user.username } : null, profile: user ? profile(user.id) : null };
   }
+  // `ranked` (optional) joins or leaves the level ranking; when it is left out the choice is kept.
+  // Only `share: true` (an explicit "show my level" or "join the ranking") creates a profile.
+  // Automatic updates leave it out and change an existing profile only, so one that arrives after
+  // the player stopped sharing (a late request, another tab) cannot bring the profile back.
   function saveProfile(id, data) {
-    const { nick, title, level, totalXP } = data;
+    const { nick, title, level, totalXP, ranked, share } = data;
     const valid = (s,min,max) => typeof s === 'string' && [...s.trim()].length >= min &&
       [...s].length <= max && !/[\u0000-\u001f\u007f]/u.test(s);
     if (!valid(nick,1,20) || !valid(title,0,80) || !Number.isInteger(level) || level<1 || level>1000000 ||
-        !Number.isInteger(totalXP) || totalXP<0 || totalXP>1e9) {
+        !Number.isInteger(totalXP) || totalXP<0 || totalXP>1e9 || (ranked !== undefined && typeof ranked !== 'boolean') ||
+        (share !== undefined && share !== true)) {
       throw new HttpError(400, '공유할 프로필 값을 확인하세요.');
     }
-    stmt(`INSERT INTO profiles VALUES (?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
-      nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp`)
-      .run(id,nick.trim(),title.trim(),level,totalXP);
+    limit('profile:' + id, 240, 60 * 60000);
+    if (share !== true) {
+      stmt(`UPDATE profiles SET nick=?,title=?,level=?,total_xp=?${ranked === undefined ? '' : ',ranked=?'} WHERE user_id=?`)
+        .run(...[nick.trim(),title.trim(),level,totalXP,...(ranked === undefined ? [] : [ranked ? 1 : 0]),id]);
+      return;
+    }
+    const keep = ranked === undefined ? 'profiles.ranked' : 'excluded.ranked';
+    stmt(`INSERT INTO profiles VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+      nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp,ranked=${keep}`)
+      .run(id,nick.trim(),title.trim(),level,totalXP,ranked ? 1 : 0);
+  }
+  // Whether a username is free, for the sign-up form. Rate-limited per address, like sign-in.
+  function usernameFree(name, ip) {
+    limit('name-check-ip:' + ip, 120, 15 * 60000);
+    return !stmt('SELECT 1 FROM users WHERE username=?').get(username(name));
+  }
+  // The level ranking holds only players who opted in. Ties go to the higher level, then by username.
+  const RANK_ORDER = 'p.total_xp DESC, p.level DESC, u.username';
+  function ranking(id) {
+    limit('ranking:' + id, 240, 15 * 60000);
+    const top = stmt(`SELECT u.username,p.nick,p.title,p.level,p.total_xp AS totalXP FROM profiles p
+      JOIN users u ON u.id=p.user_id WHERE p.ranked=1 ORDER BY ${RANK_ORDER} LIMIT 50`).all()
+      .map((row, i) => ({ rank: i + 1, ...row }));
+    const total = stmt('SELECT COUNT(*) AS n FROM profiles WHERE ranked=1').get().n;
+    const mine = stmt(`SELECT u.username,p.nick,p.title,p.level,p.total_xp AS totalXP FROM profiles p
+      JOIN users u ON u.id=p.user_id WHERE p.user_id=? AND p.ranked=1`).get(id);
+    let me = null;
+    if (mine) {
+      const ahead = stmt(`SELECT COUNT(*) AS n FROM profiles p JOIN users u ON u.id=p.user_id WHERE p.ranked=1 AND
+        (p.total_xp>? OR (p.total_xp=? AND p.level>?) OR (p.total_xp=? AND p.level=? AND u.username<?))`)
+        .get(mine.totalXP, mine.totalXP, mine.level, mine.totalXP, mine.level, mine.username).n;
+      me = { rank: ahead + 1, ...mine };
+    }
+    return { top, total, me };
   }
   function unshare(id) { stmt('DELETE FROM profiles WHERE user_id=?').run(id); }
   function friends(id) {
@@ -209,7 +254,7 @@ export function openStore(filename, registrationMode = 'public') {
     });
   }
   const closing = [];
-  return { issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie,
+  return { issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, ranking,
     // Shared with server/library.mjs, which keeps its seats in the same database.
     db, stmt, transaction, limit, onClose: fn => closing.push(fn),
     close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };

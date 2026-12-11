@@ -243,3 +243,11 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 @media (min-width: 701px) and (max-width: 1050px) {
   #tools .row .px-btn span { display: none }
 }
+
+.quiz-question .quiz-written { display:grid; gap:6px; cursor:text }
+.quiz-written input { box-sizing:border-box; width:100%; min-height:44px; font:inherit; color:inherit; background:transparent; border:1px solid var(--shade); padding:8px }
+.quiz-result { border-left: 4px solid var(--shade); padding: 2px 10px; margin: 10px 0 }
+.quiz-result[data-correct="true"] { border-left-color: #3f8f4a }
+.quiz-result[data-correct="false"] { border-left-color: #b8432f }
+.quiz-result h3 { font-size: 1em; margin: 6px 0; overflow-wrap: anywhere }
+.quiz-result p { margin: 4px 0; overflow-wrap: anywhere }

@@ -20,3 +20,40 @@ assert.equal(second.tick(),2000);
 assert.equal(second.finish().ms,2000);
 assert.equal(second.totals('pugh').book,2000);
 console.log('PASS superseded page cannot overwrite current study session');
+
+// Study XP: progress keeps minutes per day, capped at 12 hours; 1 XP per 6 minutes.
+global.MA = window.MA;
+require('../js/util.js');
+require('../js/game.js');
+const game = window.MA.game;
+const p0 = game.normalize({ format: 'math-atlas-progress', version: 1, cleared: {} });
+assert.deepEqual(p0.study, {});
+const r1 = game.recordStudy(p0, { '2026-01-05': 13 * 3600000, '2026-01-06': 59 * 60000 + 30000, 'bad-key': 999999 });
+const p1 = r1.progress;
+assert.deepEqual(p1.study, { '2026-01-05': 720, '2026-01-06': 59 });
+assert.deepEqual(r1.used, { '2026-01-05': 13 * 3600000, '2026-01-06': 59 * 60000 }, 'a full day consumes all its time; otherwise whole minutes');
+assert.equal(game.studyXP(p1), 120 + 9);
+const capped = game.recordStudy(p1, { '2026-01-05': 3600000 });
+assert.equal(capped.progress, p1, 'a capped day earns nothing more');
+assert.deepEqual(capped.used, { '2026-01-05': 3600000 }, 'time past the cap is consumed, not saved for later');
+assert.equal(game.recordStudy(p1, { '2026-01-06': 59000 }), null, 'less than a minute waits for more');
+// New time adds on top of what progress already holds (for example an imported backup).
+const imported = game.normalize({ ...p1, study: { '2026-01-06': 600 } });
+assert.equal(game.recordStudy(imported, { '2026-01-06': 12 * 60000 }).progress.study['2026-01-06'], 612);
+assert.equal(game.normalize({ ...p1, study: { '2026-01-07': 5000, x: 3, '2026-01-08': -4 } }).study['2026-01-07'], 720, 'imported days are clamped');
+assert.equal(game.validProgress({ ...p1, study: [] }), false);
+// The log remembers what has been credited, so a reset or an import does not bring time back.
+map.clear();
+const log = create(storage, () => now);
+log.start('pugh', 1, 'solo', 0);
+for (let i = 0; i < 180; i++) { now += 10000; log.tick() } log.finish(); // 30 minutes in 10 s steps
+const day = window.MA.study.dayKey(now);
+assert.equal(log.uncredited()[day], 30 * 60000);
+log.markCredited({ [day]: 25 * 60000 });
+assert.equal(log.uncredited()[day], 5 * 60000, 'only the uncredited part is offered again');
+log.creditAll();
+assert.deepEqual(log.uncredited(), {}, 'after a reset or import, earlier time is not offered');
+log.start('pugh', 1, 'solo', 0); for (let i = 0; i < 6; i++) { now += 10000; log.tick() } log.finish();
+assert.equal(log.uncredited()[day], 60000, 'new time after a reset is offered');
+assert.equal(log.totals('pugh').today, 31 * 60000, 'the log keeps its own totals');
+console.log('PASS study time becomes level XP, at most 12 hours a day; reset and import keep credit consistent');

@@ -30,7 +30,7 @@ MA.game = (() => {
   }
 
   // ---- progress ----
-  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null });
+  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {} });
   function validProgress(p) {
     if (!p || typeof p !== 'object' || p.format !== 'math-atlas-progress' || p.version !== 1) return false;
     if (!p.cleared || typeof p.cleared !== 'object' || Array.isArray(p.cleared)) return false;
@@ -46,9 +46,45 @@ MA.game = (() => {
     if (p.profile != null && (typeof p.profile !== 'object' || Array.isArray(p.profile))) return false;
     if (p.friends != null && !Array.isArray(p.friends)) return false;
     if (p.showFriends != null && (typeof p.showFriends !== 'object' || Array.isArray(p.showFriends))) return false;
+    if (p.study != null && (typeof p.study !== 'object' || Array.isArray(p.study))) return false;
     return true;
   }
-  function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null } }
+  function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) } }
+
+  // ---- dormant study-XP helpers for preview backup compatibility; not invoked by the release app ----
+  // Library time earns STUDY_XP_PER_HOUR (1 XP for every 6 minutes), so a day gives at most 120 XP.
+  // It counts toward the level and total XP only; field XP, unlocks and quests still come from chapters.
+  const STUDY_DAY_MINUTES = 12 * 60, STUDY_MINUTES_PER_XP = 6, STUDY_XP_PER_HOUR = 60 / STUDY_MINUTES_PER_XP;
+  const STUDY_DAY_XP = STUDY_DAY_MINUTES / STUDY_MINUTES_PER_XP, DAY = /^\d{4}-\d\d-\d\d$/;
+  function cleanStudy(raw) {
+    const out = {};
+    if (raw && typeof raw === 'object' && !Array.isArray(raw))
+      for (const [k, v] of Object.entries(raw)) if (DAY.test(k) && Number.isFinite(v) && v > 0) out[k] = Math.min(STUDY_DAY_MINUTES, Math.floor(v));
+    return out;
+  }
+  const studyDayXP = minutes => Math.floor(Math.min(STUDY_DAY_MINUTES, Math.max(0, minutes || 0)) / STUDY_MINUTES_PER_XP);
+  const studyXP = p => sum(Object.values(p.study || {}).map(studyDayXP));
+  // Adds new study time ({ 'YYYY-MM-DD': ms not yet credited }) to progress in whole minutes, at
+  // most 12 hours a day. Returns { progress, used } where `used` is the time to mark as credited:
+  // the whole minutes added, or all of it once the day is full (time past the cap earns nothing
+  // and is not kept for later). Returns null when there is nothing to add or consume.
+  function recordStudy(p, deltas) {
+    let next = p, any = false;
+    const used = {};
+    for (const [k, ms] of Object.entries(deltas || {})) {
+      if (!DAY.test(k) || !Number.isFinite(ms) || ms <= 0) continue;
+      const cur = (next.study || {})[k] || 0;
+      if (cur >= STUDY_DAY_MINUTES) { used[k] = ms; any = true; continue }
+      const add = Math.floor(ms / 60000);
+      if (!add) continue;
+      const minutes = Math.min(STUDY_DAY_MINUTES, cur + add);
+      if (next === p) next = { ...p, study: { ...(p.study || {}) } };
+      next.study[k] = minutes;
+      used[k] = minutes === STUDY_DAY_MINUTES ? ms : add * 60000;
+      any = true;
+    }
+    return any ? { progress: next, used } : null;
+  }
   function load(storage = window.localStorage) {
     try { const p = JSON.parse(storage.getItem(STORE_KEY)); return validProgress(p) ? normalize(p) : empty() } catch { return empty() }
   }
@@ -108,7 +144,8 @@ MA.game = (() => {
       }
       return r;
     });
-    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp, level: level(xp) };
+    // Study-time XP is deferred. Retain preview backup metadata, but never award it in this release.
+    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
     return map;
   }
@@ -223,5 +260,5 @@ MA.game = (() => {
     }
     return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
   }
-  return { prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, atomOf, groupsOf, announce, search, STORE_KEY };
+  return { prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
 })();

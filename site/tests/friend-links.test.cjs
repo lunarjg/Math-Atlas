@@ -7,6 +7,7 @@ const { readFile } = require('node:fs/promises');
 const { createServer } = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 const fixture = require('./fixture-progress.json');
 
 const prefix = '/Math-Atlas/';
@@ -38,6 +39,7 @@ async function check() {
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     const sender = await browser.newContext({ locale: 'ko-KR', reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] });
     const receiver = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+    await Promise.all([sender, receiver].map(skipTitle));
     const alice = await sender.newPage(), bob = await receiver.newPage();
     const errors = [];
     for (const page of [alice, bob]) page.on('pageerror', e => errors.push(e.message));

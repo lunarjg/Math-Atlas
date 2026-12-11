@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const { once } = require('node:events');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 
 const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-library-'));
 const FILE = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
@@ -44,6 +45,7 @@ async function shot(page, name) { await page.screenshot({ path: path.join(OUT, n
 
 async function offline(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await skipTitle(page);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const api = [];
@@ -92,20 +94,42 @@ async function offline(browser) {
   await summary.waitFor();
   const text = await summary.textContent(), m = /이번 공부 (\d+):(\d\d):(\d\d)/.exec(text);
   check(m && +m[3] + 60 * +m[2] >= 3 && text.includes('3장') && text.includes(await page.evaluate(() => MA.app.cat.byId.get('pugh').title)), 'finishing shows the session summary with book and chapter', text);
-  check(text.includes('집중도를 확인한 기록은 아니며 경험치는 주지 않아요'), 'the summary says study time is not verified focus and gives no XP');
+  check(text.includes('집중도를 확인한 기록은 아니며 경험치는 주지 않아요'), 'summary explains study time is not verified focus and grants no XP');
+  check(await summary.locator('[data-lib=gained]').count() === 0, 'study XP reward UI is not released');
   await summary.locator('.px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
   check(await page.locator('#panel h2').textContent() === await page.evaluate(() => MA.app.cat.byId.get('pugh').title), 'leaving returns to the book panel');
   const log = await page.evaluate(() => ({ log: MA.study.log(), session: localStorage.getItem(MA.study.SESSION_KEY) }));
   check(log.log.books.pugh >= 3000 && Object.values(log.log.days).some(v => v >= 3000) && log.session === null, 'per-book and daily totals are recorded and the session is closed', JSON.stringify(log));
   const after = await progressOf(page);
-  check(after.total === before.total && after.cleared === before.cleared, 'library time changes no XP or chapter progress');
+  check(after.total === before.total && after.cleared === before.cleared, 'a few seconds in the library change no XP or chapter progress');
+  // Long synthetic study logs are retained but never folded into XP or chapter progress.
+  await page.evaluate(() => {
+    const today = MA.study.dayKey(Date.now()), log = MA.study.log();
+    log.days = { ...log.days, [today]: 13 * 3600000, '2020-01-02': 31 * 60000 };
+    localStorage.setItem(MA.study.LOG_KEY, JSON.stringify(log));
+  });
+  await page.reload();
+  await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
+  const sx = await progressOf(page);
+  check(sx.total === after.total && sx.cleared === after.cleared, 'long study logs never award XP or clear chapters');
+  await page.evaluate(() => MA.app.study('pugh', 1));
+  await page.locator('#library').waitFor();
+  check(await page.locator('#library [data-lib=study-xp]').count() === 0, 'study XP UI is deferred');
+  await sleep(1200);
+  check((await progressOf(page)).total === after.total, 'timer tick grants no XP');
+  await page.click('[data-lib=finish]');
+  await page.locator('.dialog-wrap').waitFor();
+  check((await page.locator('.dialog-wrap').textContent()).includes('경험치는 주지 않아요'), 'summary explains no study XP');
+  await page.locator('.dialog-wrap .px-btn.primary').click();
+  await page.locator('#library').waitFor({ state: 'detached' });
   check(api.length === 0, 'the offline library makes no network requests', api.join());
   check(!errors.length, 'no page errors offline', errors.join(' | '));
   await page.close();
 
   // Phone: drag to pan and pinch to zoom.
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await skipTitle(ctx);
   const phone = await ctx.newPage();
   await ready(phone, FILE);
   await phone.evaluate(() => MA.settings.set('language', 'en'));
@@ -143,6 +167,7 @@ async function online(browser) {
     const contexts = {};
     async function player(name, nick, avatar, opts = {}) {
       const ctx = contexts[name] = await browser.newContext(opts);
+      await skipTitle(ctx);
       const page = await ctx.newPage();
       page.on('pageerror', e => check(false, name + ' page error', e.message));
       await ready(page, origin);
@@ -158,6 +183,7 @@ async function online(browser) {
 
     // Unauthenticated access to the library API is refused.
     const anon = await browser.newPage();
+    await skipTitle(anon);
     await ready(anon, origin);
     const anonStatus = await anon.evaluate(() => fetch('/api/library/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }).then(r => r.status));
     check(anonStatus === 401, 'the library API refuses unauthenticated requests', String(anonStatus));

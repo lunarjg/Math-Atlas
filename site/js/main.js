@@ -8,6 +8,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const A = { cat: null, world: null, map: null, progress: null, view: null, night: document.documentElement.dataset.theme === 'dark', base: {}, stack: [], canvas: null, mini: null };
   window.MA.app = A; // for tests and debugging
+  // The title screen (title.js) is already up when this runs; the map loads behind it.
+  let intro = null;
 
   function shellLabels() {
     document.title = t('Math Atlas · 수학 전공서 지도', 'Math Atlas · Mathematics book map');
@@ -43,7 +45,17 @@
     if (night === A.night) return;
     A.night = night;
     ui.chrome(night);
-    paint();
+    if (A.view) paint();
+  }
+
+  // Language changes made on the title screen, possibly before the map exists.
+  function relabel() {
+    shellLabels();
+    if (!A.progress) return;
+    A.map = game.summarize(A.cat, A.progress);
+    if (!A.view) return;
+    A.view.v.map = A.map;
+    hud(); tutorialCard(); scaleBar();
   }
 
   function settingsPanel() {
@@ -73,10 +85,47 @@
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
       ], theme => { set('theme', theme); updatePalette(); }),
+      accountSettings(),
     ];
   }
 
+  // Account: who is signed in, with sign-out, on pages served by the account server.
+  function accountSettings() {
+    if (MA.accounts.access().kind !== 'server') return null;
+    const user = MA.accounts.currentUser();
+    return [
+      h('h3', null, t('계정', 'Account')),
+      user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
+        : h('p', null, t('로그인하지 않았어요. 진행 상황은 이 기기에 저장돼요.', 'Not signed in. Progress is saved on this device.')),
+      h('div', { class: 'row' }, user
+        ? h('button', { class: 'px-btn', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
+        : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
+    ];
+  }
+  async function signOut() {
+    if (!await ui.confirmBox(t('로그아웃', 'Sign out'), t('로그아웃하고 시작 화면으로 돌아갈까요? 진행 상황은 이 기기에 그대로 남아요.', 'Sign out and return to the title screen? Your progress stays on this device.'), t('로그아웃', 'Sign out'))) return;
+    try { await MA.accounts.logout() } catch (err) { ui.toast(err.message); return }
+    ui.toast(t('로그아웃했어요.', 'Signed out.'));
+    backToTitle();
+  }
+  // The title screen over the loaded map: the faint world is the map itself and it opens at once.
+  async function backToTitle() {
+    if (intro) return;
+    closePanel();
+    try {
+      intro = MA.title.open();
+      intro.attach({ relabel, palette() { updatePalette(); if (intro && A.canvas) intro.world(A.canvas) } });
+      intro.world(A.canvas);
+      intro.ready();
+      await intro.entered;
+      intro.close();
+    } catch (err) { console.error(err) } finally { intro = null }
+    MA.accounts.sync(MA.accounts.snapshotOf(A));
+    $('map').focus({ preventScroll: true });
+  }
+
   function loadingProgress(percent, label) {
+    if (intro) intro.progress(percent);
     const bar = $('loadingBar');
     if (bar.value !== percent) {
       bar.value = percent;
@@ -110,6 +159,7 @@
   }
 
   function fail(msg) {
+    if (intro) { intro.fail(); intro = null }
     const overlay = $('loading');
     overlay.hidden = false;
     overlay.setAttribute('role', 'alert');
@@ -221,6 +271,7 @@
     A.progress = next; A.map = game.summarize(A.cat, next);
     const a = game.announce(A.progress, A.map); A.progress = a.progress;
     game.save(A.progress);
+    MA.accounts.sync(MA.accounts.snapshotOf(A));
     paint(); hud(); tutorialCard();
     if (A.stack.length) renderPanel(false);
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
@@ -292,14 +343,16 @@
     let p; try { p = JSON.parse(text) } catch { p = null }
     if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
     if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
-    setProgress(tidy(p)); ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
+    setProgress(tidy(p));
+    ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
     return true;
   }
   const importProgress = async file => importText(await file.text());
   async function resetProgress() {
     if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
     try { localStorage.removeItem(visitKey); } catch {}
-    setProgress(MA.friends.ensureProfile(game.empty())); ui.toast(t('초기화했습니다', 'Progress reset'));
+    setProgress(MA.friends.ensureProfile(game.empty()));
+    ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
   async function copyText(text, field) {
@@ -336,7 +389,7 @@
     setProgress(MA.friends.remove(A.progress, id));
   }
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
-  // Study: open the library at a chapter. Study time never changes progress or XP.
+  // Study: record session time only; never write chapter progress or award study XP.
   const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
   Object.assign(A, { study, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
 
@@ -422,6 +475,8 @@
   }
 
   async function boot() {
+    intro = MA.title ? MA.title.current : null;
+    if (intro) intro.attach({ relabel, palette() { updatePalette(); if (A.canvas) intro.world(A.canvas) } });
     shellLabels();
     ui.chrome(A.night);
     if (!window.CATALOG) return fail(t('catalog.js를 불러오지 못했습니다.', 'Could not load the catalog.'));
@@ -446,7 +501,7 @@
     loadingProgress(94, t('책과 탐험 기록을 놓는 중…', 'Placing books and progress markers…'));
     await nextPaint();
     paint(); hud(); tutorialCard(); home();
-    for (const x of first.fresh) ui.toast(x.text);
+    if (intro) intro.world(A.canvas);
     wire();
     function routeFriendLink(event) {
       if (location.hash.startsWith('#friend=') || MA.accounts.inviteToken() || location.hash === '#account') {
@@ -457,7 +512,15 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
+    if (intro) {
+      intro.ready();
+      await intro.entered;
+      intro.close();
+      intro = null;
+    }
     revealMap();
+    for (const x of first.fresh) ui.toast(x.text);
+    MA.accounts.start(() => MA.accounts.snapshotOf(A));
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
@@ -489,7 +552,7 @@
     });
     $('map').addEventListener('pointerleave', ui.hideTip);
     window.addEventListener('keydown', e => {
-      if ($('dialogWrap') || MA.library.open()) return;
+      if (intro || $('dialogWrap') || MA.library.open()) return;
       if (e.key === 'Escape') {
         if (!$('results').hidden) { $('results').hidden = true; s.focus() }
         else if (!$('tip').hidden) ui.hideTip();

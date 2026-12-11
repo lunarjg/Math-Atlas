@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync, realpathSync } from 'node:fs';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { homedir } from 'node:os';
@@ -12,7 +12,7 @@ import { openLibrary } from './library.mjs';
 const SITE = realpathSync(fileURLToPath(new URL('../site/', import.meta.url)));
 const TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'application/javascript; charset=utf-8', '.png':'image/png', '.woff2':'font/woff2', '.txt':'text/plain; charset=utf-8' };
-const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE\.txt))$/;
+const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|title\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE(?:-\w+)?\.txt))$/;
 const ACTIONS = new Map([
   ['POST /api/friends/requests','request'],['DELETE /api/friends/requests','cancel'],
   ['POST /api/friends/accept','accept'],['POST /api/friends/reject','reject'],['DELETE /api/friends','remove'],
@@ -50,6 +50,12 @@ async function staticPage(req,res,path) {
     info=await stat(filename);
   } catch { throw new HttpError(404,'페이지를 찾을 수 없어요.'); }
   if (!info.isFile()) throw new HttpError(404,'페이지를 찾을 수 없어요.');
+  // The page says it came from the account server, so only such pages check sessions on their own.
+  if (path === '/index.html') {
+    const page = Buffer.from((await readFile(filename,'utf8')).replace(/<html\b/,'<html data-host="server"'));
+    res.writeHead(200, {'Content-Type': TYPES['.html'], 'Content-Length': page.length, 'Cache-Control': 'no-cache'});
+    return res.end(req.method==='HEAD' ? undefined : page);
+  }
   res.writeHead(200, {'Content-Type': TYPES[extname(filename)], 'Content-Length': info.size,
     'Cache-Control': 'no-cache' });
   if (req.method==='HEAD') return res.end();
@@ -91,9 +97,16 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
     ['POST /api/library/friend',[['conn','pid'],[],library.befriend]],
   ]);
   const cookieName = secure ? '__Host-atlas_session' : 'atlas_session';
-  function cookie(token) {
-    return cookieName+'='+token+'; Path=/; HttpOnly; SameSite=Lax; Max-Age='+
-      (token ? SESSION_DAYS*86400 : 0)+(secure ? '; Secure' : '');
+  // A remembered session lasts SESSION_DAYS; otherwise the cookie has no Max-Age and ends with the
+  // browser session (the server forgets it after SHORT_SESSION_HOURS either way).
+  function cookie(token, remember = true) {
+    const age = !token ? '; Max-Age=0' : remember ? '; Max-Age='+SESSION_DAYS*86400 : '';
+    return cookieName+'='+token+'; Path=/; HttpOnly; SameSite=Lax'+age+(secure ? '; Secure' : '');
+  }
+
+  function clientIp(req) {
+    const ip=req.socket.remoteAddress||'', forwarded=req.headers['x-real-ip'];
+    return trustedProxy && ip===trustedProxy && typeof forwarded==='string' && isIP(forwarded) ? forwarded : ip;
   }
 
   const server = createServer({maxHeaderSize:16384,headersTimeout:15000,requestTimeout:30000}, async (req,res) => {
@@ -117,14 +130,18 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const signup = route === 'POST /api/signup';
         const keys = ['username','password'];
         if (signup && registrationMode === 'invite') keys.push('invite');
-        const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite'] : []);
-        let ip=req.socket.remoteAddress||'';
-        const forwarded=req.headers['x-real-ip'];
-        if (trustedProxy && ip===trustedProxy && typeof forwarded==='string' && isIP(forwarded)) ip=forwarded;
-        const fresh=await store.authenticate(path.slice(5),data.username,data.password,ip,token,data.invite);
+        const data = await body(req, keys, signup && registrationMode === 'public' ? ['invite','remember'] : ['remember']);
+        if (data.remember !== undefined && typeof data.remember !== 'boolean') throw new HttpError(400, '허용된 항목만 보내 주세요.');
+        // Only an explicit choice gets the 30-day cookie; both sign-in forms always send one.
+        const remember = data.remember === true;
+        const fresh=await store.authenticate(path.slice(5),data.username,data.password,clientIp(req),token,data.invite,remember);
         library.revokeInvalidStreams();
-        res.setHeader('Set-Cookie',cookie(fresh));
+        res.setHeader('Set-Cookie',cookie(fresh,remember));
         return json(res,route==='POST /api/signup'?201:200,store.session(store.getUser(fresh)));
+      }
+      if (route==='POST /api/username') {
+        const data=await body(req,['username']);
+        return json(res,200,{available:store.usernameFree(data.username,clientIp(req))});
       }
       if (route==='POST /api/logout') {
         await body(req,[]);
@@ -149,8 +166,9 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         const data=await body(req,['username']);
         return json(res,200,store.changeTie(user.id,data.username,ACTIONS.get(route)));
       }
+      if (route==='GET /api/ranking') return json(res,200,store.ranking(user.id));
       if (route==='PUT /api/profile' || route==='DELETE /api/profile') {
-        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP']));
+        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked','share']));
         else { await body(req,[]); store.unshare(user.id); }
         return json(res,200,store.session(user));
       }

@@ -72,6 +72,21 @@ test('accounts persist across restart; session rotation, logout and credential s
   assert.equal((await f.send('GET','/api/session',undefined,s.cookie)).data.user,null);
   assert.equal((await f.send('POST','/api/logout',{},login.cookie)).status,200);
   assert.equal((await f.send('GET','/api/session',undefined,login.cookie)).data.user,null);
+  // Remember me: only an explicit `remember: true` gets the 30-day cookie; leaving it out or false
+  // makes a browser-session cookie that the server also drops after a day.
+  assert.ok(!/Max-Age/.test(login.headers['set-cookie'][0]),'a sign-in without a choice is not remembered');
+  const kept=await f.send('POST','/api/login',{username:'atlas_123',password,remember:true});
+  assert.match(kept.headers['set-cookie'][0],/Max-Age=2592000/);
+  const once=await f.send('POST','/api/login',{username:'atlas_123',password,remember:false});
+  assert.equal(once.status,200);
+  assert.ok(!/Max-Age/.test(once.headers['set-cookie'][0]),'an unremembered session cookie ends with the browser');
+  assert.equal((await f.send('GET','/api/session',undefined,once.cookie)).data.user.username,'atlas_123');
+  assert.equal((await f.send('POST','/api/login',{username:'atlas_123',password,remember:'yes'})).status,400);
+  await f.stop();
+  const check=new DatabaseSync(database);
+  const expires=check.prepare('SELECT expires FROM sessions').all().map(r=>r.expires-Date.now());
+  check.close();
+  assert.ok(expires.some(ms=>ms>0&&ms<=24*3600000+60000),'the unremembered session expires within a day');
 });
 
 test('friend actions are scoped to sender/recipient and profile sharing needs consent',async t=>{
@@ -91,10 +106,19 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.equal((await to('POST','/accept','aaa',b)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
+  // Without `share: true` an update cannot create a profile.
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
+  assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
+  assert.equal((await send('PUT','/api/profile',{...profile,share:true},a)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile}]);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   assert.equal((await send('DELETE','/api/profile',{},a)).status,200);
+  assert.equal((await peers(b)).friends[0].profile,null);
+  // An automatic update that arrives after the revoke (a late request, another tab) changes nothing.
+  const late=await send('PUT','/api/profile',{...profile,level:9,totalXP:999},a);
+  assert.equal(late.status,200);
+  assert.equal(late.data.profile,null);
   assert.equal((await peers(b)).friends[0].profile,null);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
@@ -121,7 +145,10 @@ test('two simultaneous signups or friend requests create at most one row',async 
 test('public site serves only release assets and enforces origin, format, size and auth quotas',async t=>{
   const {send,signup,invite}=await fixture(t);
   assert.equal((await send('GET','/api/health')).data.ok,true);
-  assert.match((await send('GET','/')).raw,/Math Atlas/);
+  const page=await send('GET','/');
+  assert.match(page.raw,/Math Atlas/);
+  assert.match(page.raw,/<html data-host="server" lang="ko">/,'the account server marks the page it serves');
+  assert.equal(Number(page.headers['content-length']),Buffer.byteLength(page.raw));
   assert.equal((await send('GET','/server/storage.mjs')).status,404);
   assert.equal((await send('GET','/tests/fixture-progress.json')).status,404);
   const data={username:'sample',password,invite:invite()};
@@ -187,4 +214,61 @@ test('operators can open and close registration on the same database', async t =
   assert.equal((await f.send('POST','/api/signup',{username:'late',password})).status,400);
   assert.equal((await f.send('POST','/api/login',credentials)).status,200);
   assert.throws(() => createAtlasServer({database:':memory:',origin,registrationMode:'typo'}), /ATLAS_REGISTRATION/);
+});
+
+test('sign-up can check whether a username is free, case-insensitively and rate-limited',async t=>{
+  const f=await fixture(t);
+  assert.deepEqual((await f.send('POST','/api/username',{username:'Free_Name'})).data,{available:true});
+  await f.signup('taken_name');
+  assert.deepEqual((await f.send('POST','/api/username',{username:'TAKEN_name'})).data,{available:false});
+  assert.equal((await f.send('POST','/api/username',{username:'no'})).status,400);
+  assert.equal((await f.send('POST','/api/username',{username:'x_y_z',extra:1})).status,400);
+  assert.equal((await f.send('POST','/api/username',{username:'cross_site'},'',{origin:'https://elsewhere.example'})).status,403);
+  let limited;
+  for (let i=0;i<130 && !limited;i++) if ((await f.send('POST','/api/username',{username:'probe_'+i})).status===429) limited=i;
+  assert.ok(limited>=110,'name checks are limited per address, after '+limited);
+});
+
+test('the level ranking lists only players who opted in, in XP order, with the caller\'s place',async t=>{
+  const f=await fixture(t);
+  const players={};
+  for (const [name,level,totalXP,ranked] of [['rank_a',5,900,true],['rank_b',7,1500,true],['rank_c',9,3000,false],['rank_d',5,900,true],['rank_e',2,50,undefined]]) {
+    players[name]=(await f.signup(name)).cookie;
+    const data={nick:name.toUpperCase(),title:'',level,totalXP,share:true,...(ranked===undefined?{}:{ranked})};
+    assert.equal((await f.send('PUT','/api/profile',data,players[name])).status,200);
+  }
+  assert.equal((await f.send('GET','/api/ranking')).status,401);
+  const view=(await f.send('GET','/api/ranking',undefined,players.rank_d)).data;
+  assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),[[1,'rank_b',7,1500],[2,'rank_a',5,900],[3,'rank_d',5,900]]);
+  assert.equal(view.total,3);
+  assert.deepEqual([view.me.rank,view.me.username],[3,'rank_d']);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_c)).data.me,null,'an unranked player has no place');
+  // Updating the summary without `ranked` keeps the choice; leaving the ranking takes effect at once.
+  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000},players.rank_a);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me.rank,1);
+  assert.equal((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile.ranked,true);
+  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_a);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_b)).data.top.map(r=>r.username),['rank_b','rank_d']);
+  assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
+  // Stopping sharing removes the player from the ranking too.
+  await f.send('DELETE','/api/profile',{},players.rank_b);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
+  // A late automatic update with `ranked` cannot put a revoked player back into the ranking.
+  await f.send('PUT','/api/profile',{nick:'B',title:'',level:99,totalXP:99999,ranked:true},players.rank_b);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
+});
+
+test('databases made before the ranking gain the opt-in column with nobody ranked',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'atlas-migrate-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const database=join(dir,'old.sqlite');
+  const old=new DatabaseSync(database);
+  old.exec(`CREATE TABLE users (id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt BLOB NOT NULL, password_hash BLOB NOT NULL) STRICT;
+    CREATE TABLE profiles (user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      nick TEXT NOT NULL, title TEXT NOT NULL, level INTEGER NOT NULL, total_xp INTEGER NOT NULL) STRICT;
+    INSERT INTO users VALUES (1,'old_user',x'00',x'00'); INSERT INTO profiles VALUES (1,'Old','',4,400);`);
+  old.close();
+  const f=await fixture(t,database);
+  const s=await f.signup('new_user');
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,s.cookie)).data,{top:[],total:0,me:null});
 });

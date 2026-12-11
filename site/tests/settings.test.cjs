@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 const fixture = require('./fixture-progress.json');
 
 async function checkSettings(browser, origin, phone) {
@@ -10,6 +11,7 @@ async function checkSettings(browser, origin, phone) {
     viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 },
     isMobile: phone, hasTouch: phone, locale: 'ko-KR', colorScheme: 'dark', reducedMotion: 'reduce'
   });
+  await skipTitle(ctx);
   try {
     const key = 'math-atlas-progress-v1';
     await ctx.addInitScript(({ key, fixture, origin }) => {

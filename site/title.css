@@ -1,0 +1,179 @@
+/* Title screen: a faint world under drifting fog and mathematical symbols, the logo in the upper
+   middle and the sign-in card in the lower middle. It does not use the 9-slice chrome, which is
+   drawn later by ui.js, so it can be shown before the catalog has loaded. */
+@font-face {
+  font-family: 'Atlas Title'; font-display: block;
+  src: url(fonts/atlas-title.woff2) format('woff2');
+}
+
+#intro {
+  position: fixed; inset: 0; z-index: 38; overflow: hidden; isolation: isolate;
+  --fog: rgba(246, 234, 204, .82); --fog-thin: rgba(246, 234, 204, .45); --vignette: rgba(58, 36, 18, .5);
+  --field: #fbf2da;
+  background: radial-gradient(ellipse at 50% 42%, var(--paper) 0%, var(--paper2) 58%, var(--shade) 100%);
+  color: var(--ink);
+}
+:root[data-theme="dark"] #intro {
+  --fog: rgba(88, 76, 68, .7); --fog-thin: rgba(88, 76, 68, .38); --vignette: rgba(6, 3, 1, .62);
+  --field: #2e2014;
+  background: radial-gradient(ellipse at 50% 42%, #3d2d20 0%, #24180f 60%, #120b06 100%);
+}
+#intro::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 46%, transparent 50%, var(--vignette) 100%);
+}
+
+.intro-world {
+  position: absolute; inset: -4%; width: 108%; height: 108%; z-index: 0;
+  object-fit: cover; opacity: 0; filter: blur(1.5px) sepia(.2);
+  transition: opacity 1.8s ease;
+}
+.intro-world.shown { opacity: .4; animation: intro-drift 70s ease-in-out infinite alternate }
+:root[data-theme="dark"] .intro-world.shown { opacity: .5 }
+@keyframes intro-drift { from { transform: scale(1) translate(0, 0) } to { transform: scale(1.07) translate(-2%, -1.2%) } }
+
+.intro-symbols { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; image-rendering: pixelated; pointer-events: none }
+
+.intro-fog { position: absolute; inset: 0; pointer-events: none; z-index: 1 }
+.intro-fog-front { z-index: 3 }
+.intro-fog i {
+  position: absolute; width: 120vmax; height: 46vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--fog) 0%, var(--fog-thin) 55%, transparent 100%);
+  animation: intro-fog-a 80s ease-in-out infinite alternate;
+}
+.intro-fog-back i:nth-child(1) { left: -40vmax; top: 8% }
+.intro-fog-back i:nth-child(2) { right: -50vmax; top: 48%; animation-name: intro-fog-b; animation-duration: 95s }
+.intro-fog-back i:nth-child(3) { left: -20vmax; bottom: -22vmax; animation-duration: 110s }
+.intro-fog-front i { opacity: .55; height: 28vmax }
+.intro-fog-front i:nth-child(1) { left: -60vmax; top: 30%; animation-name: intro-fog-b; animation-duration: 60s }
+.intro-fog-front i:nth-child(2) { right: -70vmax; top: -6%; animation-duration: 75s }
+.intro-fog-front i:nth-child(3) { right: -40vmax; bottom: -10vmax; animation-name: intro-fog-b; animation-duration: 90s }
+@keyframes intro-fog-a { from { transform: translateX(0) } to { transform: translateX(28vmax) } }
+@keyframes intro-fog-b { from { transform: translateX(0) } to { transform: translateX(-30vmax) } }
+
+.intro-corner {
+  position: absolute; z-index: 6; display: flex; gap: 6px;
+  top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+}
+
+.intro-stage {
+  position: relative; z-index: 5; box-sizing: border-box; height: 100%; overflow-y: auto;
+  display: grid; justify-items: center; align-items: center;
+  grid-template-rows: minmax(52px, 1fr) auto minmax(12px, .7fr) auto minmax(16px, 1fr) auto;
+  padding: max(10px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+}
+.intro-head { grid-row: 2; text-align: center }
+.intro-card { grid-row: 4 }
+.intro-foot { grid-row: 6 }
+
+/* A heavy medieval face with sharp, thorn-like terminals (Metal Mania, renamed Atlas Title): gold
+   over a thick dark outline layer. The gold is cracked by a turbulence mask, so the dark layer shows
+   through, and title.js roughens the edges with an SVG displacement filter (#introRough). */
+.intro-logo {
+  position: relative; isolation: isolate; margin: 0; padding: 0 .3em;
+  font: 400 clamp(52px, min(18vw, 18vh), 150px)/1.25 'Atlas Title', serif;
+  white-space: nowrap; letter-spacing: .01em; color: #3b2412;
+}
+.intro-logo::before {
+  content: attr(data-text); position: absolute; inset: 0; padding: inherit; z-index: -1;
+  color: #2a1608; -webkit-text-stroke: .08em #3b2412;
+  text-shadow: .025em .075em 0 #241306, 0 0 .3em rgba(255, 238, 196, .9);
+}
+.intro-ink {
+  display: block;
+  background: linear-gradient(180deg, #fff7d6 8%, #f6d877 36%, #e0a434 58%, #b46a1c 88%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='c' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.018 0.04' numOctaves='3' seed='7' result='t'/%3E%3CfeColorMatrix in='t' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 12 0 0 0 -1' result='v'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' seed='3' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -14 12.5' result='s'/%3E%3CfeComposite in='v' in2='s' operator='in'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='220'%3E%3Cfilter id='c' x='0' y='0' width='100%' height='100%'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.018 0.04' numOctaves='3' seed='7' result='t'/%3E%3CfeColorMatrix in='t' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 12 0 0 0 -1' result='v'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' seed='3' result='n'/%3E%3CfeColorMatrix in='n' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -14 12.5' result='s'/%3E%3CfeComposite in='v' in2='s' operator='in'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23c)'/%3E%3C/svg%3E");
+  -webkit-mask-size: 2.8em 1.47em; mask-size: 2.8em 1.47em;
+}
+.intro-sub {
+  margin: .15em 0 0; font: 15px/1.4 var(--bold); letter-spacing: .32em; text-indent: .32em;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  text-shadow: 0 1px 0 var(--paper);
+}
+.intro-sub::before, .intro-sub::after { content: ""; width: 36px; height: 2px; background: currentColor; opacity: .7 }
+
+.intro-card {
+  box-sizing: border-box; width: min(460px, calc(100vw - 24px)); padding: 14px 16px 10px;
+  background: var(--paper); border: 2px solid var(--ink); font-size: 11px;
+  box-shadow: inset 0 0 0 3px var(--paper2), inset 0 0 0 5px var(--shade), 4px 4px 0 var(--shade), 0 14px 40px rgba(30, 16, 6, .35);
+}
+.intro-card[aria-busy="true"] { cursor: progress }
+
+.intro-btn {
+  box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 4px 14px;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center;
+  font: 11px/1.2 var(--bold); color: var(--ink); text-decoration: none; cursor: pointer;
+  background: var(--paper2); border: 2px solid var(--ink); border-radius: 0;
+  box-shadow: inset -2px -3px 0 var(--shade), inset 2px 2px 0 var(--paper);
+}
+.intro-btn:active { box-shadow: inset 2px 2px 0 var(--shade); transform: translateY(1px) }
+.intro-btn.primary { background: #a8321e; color: #f8ecd0; border-color: #3b1208; box-shadow: inset -2px -3px 0 #6e1c10, inset 2px 2px 0 #d0563c }
+.intro-btn.primary:active { box-shadow: inset 2px 2px 0 #6e1c10 }
+.intro-small { min-height: 36px; padding: 2px 10px; opacity: .92 }
+@media (pointer: coarse) { .intro-small { min-height: 44px } }
+.intro-wide { min-width: 60% }
+.intro-actions .intro-btn.primary { min-height: 48px; font-size: 15px }
+
+.intro-form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; align-items: center }
+.intro-form label { font: 11px/1.2 var(--bold); white-space: nowrap }
+.intro-form input {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px;
+  font: 16px/1.2 var(--font); color: var(--ink); background: var(--field);
+  border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 2px 2px 0 var(--shade);
+}
+.intro-go { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; min-width: 92px; font-size: 22px; line-height: 1 }
+.intro-form.signup .intro-go { grid-row: 1 / span 4 }
+.intro-remember { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; font: 12px/1.3 var(--bold) }
+.intro-form .intro-remember { white-space: normal }
+.intro-remember input { width: 18px; height: 18px; min-height: 0; margin: 0; flex: none; accent-color: var(--gold, #c9952b) }
+.intro-name-hint { grid-column: 2; margin: -4px 0 0; font-size: 11px; line-height: 1.3 }
+.intro-name-hint:empty { display: none }
+.intro-name-hint[data-state="ok"] { color: var(--ok) }
+.intro-name-hint[data-state="taken"], .intro-name-hint[data-state="bad"] { color: var(--accent) }
+
+.intro-note { margin: 2px 0 10px; line-height: 1.6 }
+.intro-hint { display: block; margin-top: 6px; opacity: .85; line-height: 1.5 }
+.intro-status { margin: 6px 0 0; color: var(--accent); font-family: var(--bold) }
+.intro-status:empty { display: none }
+.intro-welcome { margin: 4px 0 12px; text-align: center; font-size: 22px; line-height: 1.3; overflow-wrap: anywhere }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
+.intro-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 6px; border-top: 2px dotted var(--shade); padding-top: 2px }
+.intro-link {
+  min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer;
+  font: 11px/1.2 var(--font); color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
+}
+.intro-link:hover { color: var(--accent) }
+.intro-wait { display: grid; gap: 8px; padding: 6px 0; text-align: center; font: 15px/1.4 var(--bold) }
+
+.intro-card progress, .intro-foot progress {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 12px;
+  border: 2px solid var(--ink); border-radius: 0; background: var(--paper2); color: var(--accent);
+}
+.intro-card progress::-webkit-progress-bar, .intro-foot progress::-webkit-progress-bar { background: var(--paper2) }
+.intro-card progress::-webkit-progress-value, .intro-foot progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--accent) 0 7px, var(--paper2) 7px 8px) }
+.intro-card progress::-moz-progress-bar, .intro-foot progress::-moz-progress-bar { background: var(--accent) }
+.intro-foot { display: flex; align-items: center; gap: 8px; font-size: 11px; text-shadow: 0 1px 0 var(--paper) }
+.intro-foot progress { width: 96px; height: 10px }
+
+#intro.leaving { pointer-events: none; animation: intro-out .5s ease-in both }
+@keyframes intro-out { to { opacity: 0 } }
+
+@media (max-width: 420px) {
+  .intro-form { grid-template-columns: auto minmax(0, 1fr) }
+  .intro-go, .intro-form.signup .intro-go { grid-column: 1 / -1; grid-row: auto; min-height: 48px }
+  .intro-sub { font-size: 11px; letter-spacing: .24em }
+  .intro-sub::before, .intro-sub::after { width: 20px }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .intro-stage { grid-template-rows: 40px auto 8px auto 8px auto }
+  .intro-logo { font-size: clamp(40px, 16vh, 72px) }
+  .intro-sub { font-size: 11px }
+  .intro-card { padding: 10px 12px 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-world.shown, .intro-fog i { animation: none }
+  .intro-world { transition: none }
+  #intro.leaving { animation: none; opacity: 0 }
+}

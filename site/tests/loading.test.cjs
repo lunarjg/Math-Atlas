@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 
 function recordLoading() {
   const trace = { changes: [], frames: [] };
@@ -46,6 +47,7 @@ async function run(browser, url, { phone = false, missingCatalog = false } = {})
     hasTouch: phone, isMobile: phone, reducedMotion: phone ? 'reduce' : 'no-preference'
   });
   try {
+    await skipTitle(context);
     await context.addInitScript(recordLoading);
     let releaseCatalog;
     const held = new Promise(resolve => { releaseCatalog = resolve });
