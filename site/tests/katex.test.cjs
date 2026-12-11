@@ -660,8 +660,8 @@ const compounds=[
     "u_x=v_x,\\ u_y=v_y"
   ],
   [
-    "f(z)=",
-    "z|²|f(z)=|z|^2"
+    "f(z)=|z|²",
+    "f(z)=|z|^2"
   ],
   [
     "∮ eᶻ/z dz",
@@ -2321,3 +2321,43 @@ if(process.env.ATLAS_MATH_AUDIT_PATH)fs.writeFileSync(process.env.ATLAS_MATH_AUD
 console.log({fieldsChecked,residualQuestions:residualQuestions.size,residualFields:residuals.size});
 assert.deepEqual(failures,[]);
 console.log({explicitFormulas:count,migratedFormulaSpans:converted,questionsWithoutConvertedOrExplicitTeX:legacy});
+
+// Embedded arithmetic and malformed absolute-value migration regression.
+for(const [source,raw,expected] of [
+  [
+    "여집합은 n−k개이다.",
+    "n−k",
+    "n-k"
+  ],
+  [
+    "순서 있게 뽑은 8×7가지",
+    "8×7",
+    "8\\times 7"
+  ],
+  [
+    "전체확률은 0.2×1/3 + 0.5×2/3 = 0.4이다.",
+    "0.2×1/3 + 0.5×2/3 = 0.4",
+    "0.2\\times 1/3 + 0.5\\times 2/3 = 0.4"
+  ],
+  [
+    "왼쪽 기울기는 −1이다.",
+    "−1",
+    "-1"
+  ],
+  [
+    "Δ와 편미분",
+    "Δ",
+    "\\Delta"
+  ],
+  [
+    "f(z)=|z|²는 어디에서 복소미분 가능한가?",
+    "f(z)=|z|²",
+    "f(z)=|z|^2"
+  ]
+]) {
+ const spans=tex.migratedParts(source,true);
+ assert.equal(spans.map(p=>p.raw??p.text).join(''),source);
+ assert.ok(spans.some(p=>p.raw===raw&&p.tex===expected),source);
+ assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);
+}
+for(const source of ['2026-12-11','version 2.1','1/0','5×7cm']) assert.ok(tex.migratedParts(source,true).every(p=>p.kind==='text'),source);
