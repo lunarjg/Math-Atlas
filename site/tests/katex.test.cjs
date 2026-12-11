@@ -2447,8 +2447,11 @@ assert.equal(translatedGeometryRep.length,100);
 require('../js/quiz-en-core-advanced.js');
 const translatedAdvanced=MA.challenge.allQuestions().filter(q=>/^(?:module\.(?:basic|pid)|ha\.(?:exact|derived)|cx\.(?:holomorphic|cauchy|singularity|mapping)|at\.(?:cohomology|cellular))\./.test(q.id));
 assert.equal(translatedAdvanced.length,157);
+require('../js/quiz-en-core-applied.js');
+const translatedApplied=MA.challenge.allQuestions().filter(q=>/^ap\.[^.]+\.q0[1-4]$/.test(q.id));
+assert.equal(translatedApplied.length,100);
 let englishFields=0,englishSpans=0;
-for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis,...translatedNumberTheory,...translatedGeometryRep,...translatedAdvanced]){
+for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds,...translatedAnalysis,...translatedNumberTheory,...translatedGeometryRep,...translatedAdvanced,...translatedApplied]){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
