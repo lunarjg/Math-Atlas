@@ -1580,7 +1580,7 @@ const banks={
       "id": "ex.dirichlet.q06",
       "difficulty": 3,
       "language": "ko",
-      "prompt": "mod q의 모든 character에 대해 Σχ χ(a) over χ는 a∈(Z/q)×일 때?",
+      "prompt": "양의 정수 q에 대해 a∈(Z/q)×이고 χ가 모든 Dirichlet characters mod q를 돌 때 Σχ χ(a)는?",
       "why": "dual group orthogonality이다.",
       "choices": [
         "a=1이면 φ(q), 아니면 0",
