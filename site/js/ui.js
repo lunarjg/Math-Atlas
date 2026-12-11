@@ -117,11 +117,18 @@ MA.ui = (() => {
     body.addEventListener('input',readiness);
     groups[0].querySelector('input').focus();
     if (!await result) return false;
-    const missed = questions.filter((q, i) => !MA.challenge.grade(q,valueAt(i)));
-    if (!missed.length) return true;
-    const review = h('div', null, h('p', null, (questions.length - missed.length) + ' / ' + questions.length + tr(' 정답 · 다시 도전할 수 있어요.', ' correct. You can try again.')),
-      missed.map(q => h('section', null, h('h3', null, q.prompt), h('strong', null, q.answer), h('p', null, q.why))));
-    const retry = await dialog(tr('오답 풀이', 'Review missed questions'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
+    const graded = questions.map((q, i) => ({ q, given: valueAt(i), correct: MA.challenge.grade(q, valueAt(i)) }));
+    const right = graded.filter(g => g.correct).length, passed = right === graded.length;
+    // After submitting, every question shows the answer given, the correct answer and why.
+    const review = h('div', { class: 'quiz-review' },
+      h('p', null, right + ' / ' + graded.length + (passed ? tr(' 정답 · 장을 클리어했어요!', ' correct · chapter cleared!') : tr(' 정답 · 모두 맞히면 클리어돼요. 다시 도전할 수 있어요.', ' correct · answer all correctly to clear. You can try again.'))),
+      graded.map((g, i) => h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
+        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ' + g.q.prompt),
+        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.given.trim() || '—')),
+        h('p', null, tr('정답: ', 'Answer: '), h('strong', null, g.q.answer)),
+        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: ') + g.q.why))));
+    if (passed) { await dialog(tr('채점 결과 · 통과', 'Results · passed'), review, [{ label: tr('확인', 'OK'), value: true, primary: true }]); return true }
+    const retry = await dialog(tr('채점 결과 · 해설', 'Results and explanations'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
     return retry ? chapterChallenge(book, stage) : false;
   }
 
