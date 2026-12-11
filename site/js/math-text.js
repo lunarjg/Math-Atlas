@@ -5632,6 +5632,127 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Remaining calculus derivative, radical and series notation.
+  for(const [raw,tex] of [
+  [
+    "f′(c)",
+    "f'(c)"
+  ],
+  [
+    "F′(x)",
+    "F'(x)"
+  ],
+  [
+    "G′(x)",
+    "G'(x)"
+  ],
+  [
+    "F′=f",
+    "F'=f"
+  ],
+  [
+    "y″−3y′+2y=0",
+    "y''-3y'+2y=0"
+  ],
+  [
+    "y″−2y′+y=0",
+    "y''-2y'+y=0"
+  ],
+  [
+    "m x″+k x=0",
+    "mx''+kx=0"
+  ],
+  [
+    "x″+ω²x=0",
+    "x''+\\omega^2 x=0"
+  ],
+  [
+    "u′=v",
+    "u'=v"
+  ],
+  [
+    "v′=−u",
+    "v'=-u"
+  ],
+  [
+    "u′=−v",
+    "u'=-v"
+  ],
+  [
+    "v′=u",
+    "v'=u"
+  ],
+  [
+    "u′=u",
+    "u'=u"
+  ],
+  [
+    "v′=v",
+    "v'=v"
+  ],
+  [
+    "x₁=x₀−f(x₀)/f′(x₀)=1+1/2",
+    "x_1=x_0-\\frac{f(x_0)}{f'(x_0)}=1+\\frac12"
+  ],
+  [
+    "f′(2)=3",
+    "f'(2)=3"
+  ],
+  [
+    "(f⁻¹)′(7)",
+    "(f^{-1})'(7)"
+  ],
+  [
+    "cos(arcsin x)=√(1−x²)",
+    "\\cos(\\arcsin x)=\\sqrt{1-x^2}"
+  ],
+  [
+    "∣gₙ(x)∣≤2⁻ⁿ",
+    "|g_n(x)|\\le 2^{-n}"
+  ],
+  [
+    "Σgₙ",
+    "\\sum g_n"
+  ],
+  [
+    "Σ2⁻ⁿ",
+    "\\sum 2^{-n}"
+  ],
+  [
+    "√(3²+4²)",
+    "\\sqrt{3^2+4^2}"
+  ],
+  [
+    "Σaₙzⁿ",
+    "\\sum a_nz^n"
+  ],
+  [
+    "eᶻ=Σ zⁿ/n!",
+    "e^z=\\sum\\frac{z^n}{n!}"
+  ],
+  [
+    "Σaₖeᵏ=0",
+    "\\sum a_ke^k=0"
+  ],
+  [
+    "Σlog bₖ",
+    "\\sum\\log b_k"
+  ],
+  [
+    "log(Σbₖ)",
+    "\\log(\\sum b_k)"
+  ],
+  [
+    "∣f′∣≤3",
+    "|f'|\\le 3"
+  ],
+  [
+    "∣f(2)−f(0)∣",
+    "|f(2)-f(0)|"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
