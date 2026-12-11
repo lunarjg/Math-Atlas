@@ -2302,5 +2302,275 @@ MA.quizEnglish.register({
       "Enter the set of integers \\(0\\le x<15\\) satisfying \\(x^2\\equiv1\\pmod{15}\\).",
       "Combine the residues \\(\\pm1\\) modulo 3 and 5 using the Chinese remainder theorem."
     ]
+  },
+  "nt.fermat.theorem": {
+    "source": [
+      "소수 p와 p∤a인 정수 a에 대해 Fermat 소정리는?",
+      "Fₚ의 곱셈군 위수 p−1에 Lagrange 정리를 적용한다.",
+      "a^(p−1)≡1 (mod p)",
+      "a^p≡1 (mod p) 항상",
+      "a^(p−1)≡0 (mod p)"
+    ],
+    "en": [
+      "For a prime \\(p\\) and an integer \\(a\\) with \\(p\\nmid a\\), what does Fermat's little theorem state?",
+      "Apply Lagrange's theorem to the multiplicative group of \\(\\mathbb F_p\\), of order \\(p-1\\).",
+      "\\(a^{p-1}\\equiv1\\pmod p\\)",
+      "Always \\(a^p\\equiv1\\pmod p\\)",
+      "\\(a^{p-1}\\equiv0\\pmod p\\)"
+    ]
+  },
+  "nt.fermat.power": {
+    "source": [
+      "2¹⁰⁰의 mod 7 최소 비음 나머지는?",
+      "2³≡1이며 100≡1 mod 3이다."
+    ],
+    "en": [
+      "Find the least nonnegative residue of \\(2^{100}\\) modulo 7.",
+      "\\(2^3\\equiv1\\pmod7\\) and \\(100\\equiv1\\pmod3\\)."
+    ]
+  },
+  "nt.fermat.wilson": {
+    "source": [
+      "10!의 mod 11 최소 비음 나머지는?",
+      "Wilson 정리에 의해 10!≡−1 mod 11이다."
+    ],
+    "en": [
+      "Find the least nonnegative residue of \\(10!\\) modulo 11.",
+      "Wilson's theorem gives \\(10!\\equiv-1\\pmod{11}\\)."
+    ]
+  },
+  "nt.fermat.converse": {
+    "source": [
+      "2^(n−1)≡1 (mod n), n>2이면 n은 반드시 소수인가?",
+      "341=11·31이고 2¹⁰−1=3·341이다.",
+      "아니다: n=341이 반례이다",
+      "그렇다",
+      "짝수일 때만 그렇다"
+    ],
+    "en": [
+      "If \\(2^{n-1}\\equiv1\\pmod n\\) and \\(n>2\\), must \\(n\\) be prime?",
+      "\\(341=11\\cdot31\\) and \\(2^{10}-1=3\\cdot341\\).",
+      "No; 341 is a counterexample.",
+      "Yes.",
+      "Only when n is even."
+    ]
+  },
+  "nt.fermat.all": {
+    "source": [
+      "소수 p와 임의의 정수 a에 대해 항상 성립하는 합동식은?",
+      "p∣a인 경우도 포함하는 Fermat 소정리이다.",
+      "a^p≡a (mod p)",
+      "a^(p−1)≡1 (mod p) 항상",
+      "a^p≡0 (mod p) 항상"
+    ],
+    "en": [
+      "Which congruence holds for every prime \\(p\\) and every integer \\(a\\)?",
+      "This form of Fermat's little theorem also includes the case \\(p\\mid a\\).",
+      "\\(a^p\\equiv a\\pmod p\\)",
+      "Always \\(a^{p-1}\\equiv1\\pmod p\\)",
+      "Always \\(a^p\\equiv0\\pmod p\\)"
+    ]
+  },
+  "nt.fermat.inverse": {
+    "source": [
+      "p∤a인 a의 mod p 역원으로 사용할 수 있는 것은?",
+      "a·a^(p−2)≡1이다.",
+      "a^(p−2)",
+      "a^p 항상",
+      "a^(p−1) 항상"
+    ],
+    "en": [
+      "If \\(p\\nmid a\\) for a prime \\(p\\), which expression gives an inverse of \\(a\\) modulo \\(p\\)?",
+      "\\(a\\cdot a^{p-2}\\equiv1\\pmod p\\).",
+      "\\(a^{p-2}\\)",
+      "Always \\(a^p\\)",
+      "Always \\(a^{p-1}\\)"
+    ]
+  },
+  "nt.fermat.order": {
+    "source": [
+      "mod 13에서 가역원 a의 곱셈 위수로 불가능한 것은?",
+      "위수는 12의 약수이다.",
+      "5",
+      "4",
+      "6"
+    ],
+    "en": [
+      "Which of the following cannot be the multiplicative order of a unit modulo 13?",
+      "The order divides 12.",
+      "5",
+      "4",
+      "6"
+    ]
+  },
+  "nt.fermat.self": {
+    "source": [
+      "소수 p>2일 때 Fₚ의 단위원 중 자기 자신의 역원인 것은?",
+      "x²=1은 (x−1)(x+1)=0과 동치이다.",
+      "1과 −1",
+      "1만",
+      "모든 단위원"
+    ],
+    "en": [
+      "For a prime \\(p>2\\), which units in \\(\\mathbb F_p\\) are their own inverses?",
+      "\\(x^2=1\\) is equivalent to \\((x-1)(x+1)=0\\).",
+      "\\(1\\) and \\(-1\\)",
+      "Only 1",
+      "All units"
+    ]
+  },
+  "nt.functions.phi": {
+    "source": [
+      "Euler totient φ(72)는?",
+      "72=2³·3²이고 72(1−1/2)(1−1/3)=24이다."
+    ],
+    "en": [
+      "Compute Euler's totient \\(\\varphi(72)\\).",
+      "\\(72=2^3\\cdot3^2\\) and \\(72(1-1/2)(1-1/3)=24\\)."
+    ]
+  },
+  "nt.functions.mobius": {
+    "source": [
+      "Möbius 함수 μ(30)의 값은?",
+      "30은 서로 다른 세 소수의 곱이다."
+    ],
+    "en": [
+      "Compute the Möbius function \\(\\mu(30)\\).",
+      "The integer 30 is a product of three distinct primes."
+    ]
+  },
+  "nt.functions.mobius-zero": {
+    "source": [
+      "Möbius 함수 μ(12)의 값은?",
+      "12는 2²의 배수이다."
+    ],
+    "en": [
+      "Compute \\(\\mu(12)\\).",
+      "The integer 12 is divisible by \\(2^2\\)."
+    ]
+  },
+  "nt.functions.divisors": {
+    "source": [
+      "360의 양의 약수 개수는?",
+      "360=2³·3²·5이므로 (3+1)(2+1)(1+1)=24이다."
+    ],
+    "en": [
+      "How many positive divisors does 360 have?",
+      "\\(360=2^3\\cdot3^2\\cdot5\\), so \\((3+1)(2+1)(1+1)=24\\)."
+    ]
+  },
+  "nt.functions.sigma": {
+    "source": [
+      "28의 양의 약수의 합은?",
+      "(1+2+4)(1+7)=56이다."
+    ],
+    "en": [
+      "Find the sum of the positive divisors of 28.",
+      "\\((1+2+4)(1+7)=56\\)."
+    ]
+  },
+  "nt.functions.multiplicative": {
+    "source": [
+      "산술함수 f가 multiplicative라는 조건은?",
+      "서로소인 인수에 대해 곱셈성을 요구한다.",
+      "f(1)=1이고 gcd(m,n)=1이면 f(mn)=f(m)f(n)",
+      "모든 m,n에서 f(m+n)=f(m)+f(n)",
+      "모든 n에서 f(n)=1"
+    ],
+    "en": [
+      "What does it mean for an arithmetic function \\(f\\) to be multiplicative?",
+      "Multiplicativity is required for coprime factors.",
+      "\\(f(1)=1\\) and \\(f(mn)=f(m)f(n)\\) whenever \\(\\gcd(m,n)=1\\)",
+      "\\(f(m+n)=f(m)+f(n)\\) for all m,n",
+      "\\(f(n)=1\\) for all n"
+    ]
+  },
+  "nt.functions.sumphi": {
+    "source": [
+      "Σ_(d∣18) φ(d)의 값은?",
+      "C₁₈의 원소들을 위수별로 분류하면 된다."
+    ],
+    "en": [
+      "Compute \\(\\sum_{d\\mid18}\\varphi(d)\\).",
+      "Classify the elements of the cyclic group \\(C_{18}\\) by their orders."
+    ]
+  },
+  "nt.functions.euler": {
+    "source": [
+      "n≥2, gcd(a,n)=1일 때 Euler 정리는?",
+      "단위원군의 위수는 φ(n)이다.",
+      "a^φ(n)≡1 (mod n)",
+      "a^n≡1 (mod n) 항상",
+      "a^φ(n)≡0 (mod n)"
+    ],
+    "en": [
+      "For \\(n\\ge2\\) and \\(\\gcd(a,n)=1\\), what does Euler's theorem state?",
+      "The group of units has order \\(\\varphi(n)\\).",
+      "\\(a^{\\varphi(n)}\\equiv1\\pmod n\\)",
+      "Always \\(a^n\\equiv1\\pmod n\\)",
+      "\\(a^{\\varphi(n)}\\equiv0\\pmod n\\)"
+    ]
+  },
+  "nt.functions.phi-primepower": {
+    "source": [
+      "φ(125)의 값은?",
+      "125−25=100이다."
+    ],
+    "en": [
+      "Compute \\(\\varphi(125)\\).",
+      "\\(125-25=100\\)."
+    ]
+  },
+  "nt.functions.dirichlet": {
+    "source": [
+      "Dirichlet convolution (μ*1)(n)의 값은 n>1에서?",
+      "Möbius inversion identity이다."
+    ],
+    "en": [
+      "What is the Dirichlet convolution \\((\\mu*1)(n)\\) for \\(n>1\\)?",
+      "This is the Möbius inversion identity."
+    ]
+  },
+  "nt.functions.divisor-sum": {
+    "source": [
+      "소수 p=3에서 σ(3⁴)의 값은?",
+      "1+3+9+27+81=121이다."
+    ],
+    "en": [
+      "Compute the divisor sum \\(\\sigma(3^4)\\).",
+      "\\(1+3+9+27+81=121\\)."
+    ]
+  },
+  "nt.functions.tau": {
+    "source": [
+      "양의 완전제곱수의 양의 약수 개수는 항상?",
+      "√n만 짝이 없다.",
+      "홀수",
+      "짝수",
+      "소수"
+    ],
+    "en": [
+      "What is always true of the number of positive divisors of a positive perfect square?",
+      "Only the divisor \\(\\sqrt n\\) is unpaired.",
+      "It is odd.",
+      "It is even.",
+      "It is prime."
+    ]
+  },
+  "nt.functions.mobius-inv": {
+    "source": [
+      "F(n)=Σ_(d∣n)f(d)일 때 Möbius inversion 식은?",
+      "μ*1=ε이다.",
+      "f(n)=Σ_(d∣n)μ(d)F(n/d)",
+      "f(n)=Σ_(d∣n)F(d) 항상",
+      "f(n)=μ(n)F(n) 항상"
+    ],
+    "en": [
+      "If \\(F(n)=\\sum_{d\\mid n}f(d)\\), what is the Möbius inversion formula?",
+      "\\(\\mu*1=\\varepsilon\\).",
+      "\\(f(n)=\\sum_{d\\mid n}\\mu(d)F(n/d)\\)",
+      "Always \\(f(n)=\\sum_{d\\mid n}F(d)\\)",
+      "Always \\(f(n)=\\mu(n)F(n)\\)"
+    ]
   }
 });
