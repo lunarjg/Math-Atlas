@@ -26,6 +26,36 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Question banks in the game (claude/question-banks, 2026-12-11)
+
+Branch `claude/question-banks` = `chatgpt/topic-banks` at `7ae420e` (PR 1) plus three commits. It
+does not include `chatgpt/conquest-combat`: boss battles are on hold at the user's request
+(2026-12-11). An unfinished boss-deck draft is not committed anywhere.
+
+- Integrated bank version: `7ae420e`. In the page: 4,756 registered question IDs (4,609 distinct
+  prompts), 2,012 of 5,451 chapters playable in all 432 scored books, 641 written answers. Every
+  ID is classified in `boss-classification.js` (3,188 chapter-only, 1,175 shared, 246 synthesis
+  distinct prompts). Roles and kinds are author screening; no question here has had an
+  independent mathematical review.
+- Chapter rounds take one question per mapped topic, then fill the slots with unseen questions
+  of new kinds (definition, theorem, calculation, application, counterexample), with a standard
+  definition when the chapter has an unseen one. 964 authored kinds come from the review files
+  through `tools/question_kinds.py` → `site/questions/question-kinds.js`; the other 3,792 get a
+  kind inferred from their wording in `MA.challenge.kindOf` (a mix heuristic, not a label).
+- Choices are shuffled per round (existing). After submitting, the review shows every question
+  with the answer given, the correct answer and the explanation, passed or not.
+- Adding a bank: drop the data file into `site/questions/`, list it in `index.html` before
+  `question-kinds.js` and `boss-classification.js`, classify its IDs, and rerun
+  `tools/question_kinds.py` if it has a types file. `questions.test.cjs` fails when a file is not
+  listed or an ID is unclassified; unclassified IDs can never be boss candidates.
+- Tests (headless Chromium, synthetic progress): questions (all assertions), written-quiz,
+  question-banks 10/10 (plays a tutorial, written, definition, applied and chapter-depth chapter
+  through the book panel), library, world, settings, friend-links, accounts, server, study:
+  pass. `loading.test.cjs` failed once while other suites ran at the same time and passed twice
+  alone. `site.test.cjs` passes every quiz check and then stops at the existing "Coast is
+  visible" navigation check, as on `development`.
+- Not done: mathematical review; KaTeX rendering of formulas (Task 02); boss battles.
+
 ## 300-question chapter-depth expansion
 
 Added 300 distinct original questions across 30 topics and 51 previously unbanked chapters in 21 books. Types: 120 standard definitions/characterizations, 60 theorem recall, 90 exercises, 30 applications. 40 new written answers. Provisional roles: 180 chapter-only, 99 shared, 21 synthesis. All 300 assigned; exact-text duplicate screening against prior questions passed; prior mappings and IDs preserved.
@@ -56,7 +86,7 @@ Added 660 questions (270 analysis, 280 structure, 110 standard definitions/found
 Draft `chatgpt/topic-banks`, parent `5957842`. See [applied bank handoff](docs/APPLIED_BANK_HANDOFF.md). Added 100 original questions, 25 topics, 102 previously unmapped chapters and 55 written-answer IDs. Total: 2,981 distinct assigned prompts, 1,314 chapters, 232 playable books, 374 written answers. Candidate matching: Applied Mathematics 36/36 books and Combinatorics 8/8; both remain independently unreviewed and not combat-ready. 42,863 isolated JS checks passed using actual banks/catalog; native CI and independent mathematical review pending. No development merge.
 
 
-Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
+Last updated: 2026-12-11 (question banks in the game on `claude/question-banks`; before that: shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
 
