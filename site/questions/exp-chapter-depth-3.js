@@ -597,7 +597,7 @@ const banks={
       "id": "depth.stanley.q07",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "서로 연결되지 않은 두 vertices의 Stanley–Reisner ideal은?",
+      "prompt": "정확히 두 vertices와 공집합 및 두 singleton faces만 갖는 simplicial complex의 Stanley–Reisner ideal은?",
       "why": "두 vertex를 포함하는 edge가 없다.",
       "choices": [
         "(x₁x₂)",
@@ -936,7 +936,7 @@ const banks={
       "prompt": "Cartan homomorphism K₀(R)→G₀(R)의 기본 작용은?",
       "why": "inclusion of projective modules이다.",
       "choices": [
-        "projective module class를 그 module의 G₀ class로 보냄",
+        "finitely generated projective module class를 그 module의 G₀ class로 보냄",
         "모든 module을 its dual로",
         "모든 class를 0으로"
       ],
