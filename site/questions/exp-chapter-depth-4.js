@@ -1,0 +1,1351 @@
+// Original chapter-depth questions; standard definitions, theorems, exercises and applications.
+'use strict';
+(()=>{
+const banks={
+  "depth4.product": [
+    {
+      "id": "depth4.product.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "product topology의 기본 열린집합을 나타내는 조건은?",
+      "why": "product topology의 basis는 유한 개 좌표에 조건을 준 cylinder이다.",
+      "choices": [
+        "유한 개 좌표에서만 열린집합을 제한한다",
+        "모든 좌표에서 동시에 임의의 열린집합을 제한한다",
+        "정확히 한 좌표에서만 제한한다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "box topology와 product topology가 유한 곱에서 가지는 관계는?",
+      "why": "유한 개 좌표라는 제한이 자동으로 만족된다.",
+      "choices": [
+        "두 위상이 일치한다",
+        "box topology가 항상 더 엄격히 세밀하다",
+        "product topology가 항상 더 세밀하다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "곱공간 ∏X_i로 가는 연속함수 f의 표준 판정 조건은?",
+      "why": "product topology는 projection들을 연속으로 만드는 가장 약한 위상이다.",
+      "choices": [
+        "모든 π_i∘f가 연속이다",
+        "모든 π_i∘f가 열린 사상이다",
+        "각 좌표함수가 단사이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "family of sets가 finite intersection property를 갖는다는 뜻은?",
+      "why": "전체 교집합과 유한 교집합을 구별해야 한다.",
+      "choices": [
+        "모든 유한 부분족의 교집합이 비어 있지 않다",
+        "전체 교집합이 반드시 비어 있지 않다",
+        "모든 두 집합이 서로소이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Tychonoff theorem의 결론은?",
+      "why": "일반 곱에 대한 compactness 정리이다.",
+      "choices": [
+        "compact 공간들의 임의 곱은 product topology에서 compact이다",
+        "compact 공간들의 임의 box product는 compact이다",
+        "compact 공간들의 무한 곱은 항상 metrizable이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "compact 공간 X에서 닫힌집합족이 finite intersection property를 가지면?",
+      "why": "여집합들의 열린 덮개에 compactness를 적용한다.",
+      "choices": [
+        "전체 교집합은 비어 있지 않다",
+        "전체 교집합은 반드시 열린집합이다",
+        "어떤 유한 부분족이 X를 덮는다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "{0,1}^ℕ의 product topology에서 각 좌표가 discrete일 때 첫 세 좌표가 모두 0인 cylinder는?",
+      "why": "유한 좌표에서 clopen 조건을 주었다.",
+      "choices": [
+        "clopen이다",
+        "열리지만 닫히지 않는다",
+        "닫히지만 열리지 않는다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℝ^ℕ에서 모든 좌표가 (−1,1)에 속하는 집합은?",
+      "why": "product neighborhood는 제한하지 않는 좌표를 남긴다.",
+      "choices": [
+        "box topology에서는 열리고 product topology에서는 열리지 않는다",
+        "두 위상에서 모두 열린다",
+        "두 위상에서 모두 닫힌다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "각 X_n={0,1}인 countable product에서 서로 다른 두 점을 분리할 방법은?",
+      "why": "서로 다른 두 점은 적어도 한 좌표에서 다르다.",
+      "choices": [
+        "값이 다른 한 좌표의 cylinder를 택한다",
+        "모든 좌표가 서로 달라야 한다",
+        "각 점을 singleton open으로 택한다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.product.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "compact product ∏[0,1]에서 각 닫힌 조건의 유한 부분족이 해를 가진다. 전체 조건은?",
+      "why": "Tychonoff와 closed-set finite intersection property를 결합한다.",
+      "choices": [
+        "공통 해가 존재한다",
+        "해가 유일해야 한다",
+        "조건이 가산일 때만 해가 존재한다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.paracompact": [
+    {
+      "id": "depth4.paracompact.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "open cover가 locally finite라는 뜻은?",
+      "why": "point-finite보다 강한 조건이다.",
+      "choices": [
+        "각 점이 유한 개의 cover member와 만나는 근방을 가진다",
+        "각 점이 정확히 한 cover member에 속한다",
+        "cover member가 모두 유한집합이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "open cover V가 open cover U의 refinement라는 뜻은?",
+      "why": "refinement는 더 세밀한 cover를 뜻한다.",
+      "choices": [
+        "각 V의 원소가 U의 어떤 원소에 포함된다",
+        "각 U의 원소가 V의 모든 원소에 포함된다",
+        "U와 V는 동일한 집합족이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Hausdorff 공간의 paracompactness에 대한 표준 정의는?",
+      "why": "compactness와 달리 refinement를 허용한다.",
+      "choices": [
+        "모든 열린 덮개가 locally finite 열린 refinement를 갖는다",
+        "모든 열린 덮개가 유한 부분덮개를 갖는다",
+        "모든 열린 덮개가 서로소인 refinement를 갖는다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "subordinate partition of unity의 support 조건은?",
+      "why": "국소적으로 합을 이루는 함수가 cover에 맞추어져 있다.",
+      "choices": [
+        "각 함수의 support가 대응하는 cover member에 포함된다",
+        "각 함수가 모든 cover member에서 1이다",
+        "함수들의 support가 반드시 서로소이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "모든 metric space에 대해 성립하는 정리는?",
+      "why": "Stone의 paracompactness 정리이다.",
+      "choices": [
+        "paracompact이다",
+        "compact이다",
+        "locally compact이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "regular T₁ space가 second countable이면?",
+      "why": "Urysohn metrization theorem을 적용한다.",
+      "choices": [
+        "metrizable이다",
+        "반드시 compact이다",
+        "반드시 connected이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℝ의 열린집합족 { (n−1,n+1):n∈ℤ }는?",
+      "why": "모든 점 주변에서 유한 개 정수 중심의 구간만 만난다.",
+      "choices": [
+        "locally finite cover이다",
+        "point-finite이지만 locally finite가 아니다",
+        "cover가 아니다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℝ에서 { (−1/n,1/n):n≥1 }는 0에서 locally finite인가?",
+      "why": "0의 모든 근방이 무한 개 집합과 만난다.",
+      "choices": [
+        "아니다",
+        "그렇다",
+        "0이 열린점일 때만 정의된다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "compact Hausdorff space의 열린 덮개에서 유한 부분덮개를 골랐다. 그 부분덮개는?",
+      "why": "유한 집합족은 locally finite이다.",
+      "choices": [
+        "locally finite refinement이다",
+        "반드시 서로소인 refinement이다",
+        "원래 덮개보다 더 큰 원소만 가진다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.paracompact.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "paracompact Hausdorff space의 열린 덮개 위에서 정의한 실수값 연속함수들을 전역 가중합으로 합칠 때 필요한 도구는?",
+      "why": "국소유한성은 각 점 근방에서 가중합을 유한합으로 만든다.",
+      "choices": [
+        "subordinate locally finite partition of unity",
+        "모든 열린집합의 공통 원소",
+        "well-ordering of all points"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.baire": [
+    {
+      "id": "depth4.baire.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "topological space에서 nowhere dense subset A의 정의는?",
+      "why": "A 자체의 interior만 비어 있는 것보다 강하다.",
+      "choices": [
+        "closure(A)의 interior가 공집합이다",
+        "A의 closure가 공집합이다",
+        "A의 complement가 유한집합이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "meager set의 정의는?",
+      "why": "first category set이라고도 한다.",
+      "choices": [
+        "가산 개 nowhere dense set의 합집합",
+        "유한 개 compact set의 합집합",
+        "모든 점이 isolated인 집합"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Baire space를 dense open sets로 특징짓는 조건은?",
+      "why": "열린 조건과 가산성이 중요하다.",
+      "choices": [
+        "가산 개 dense open set의 교집합이 dense이다",
+        "임의 개 dense set의 교집합이 open이다",
+        "모든 dense subset이 closed이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "comeager subset A의 정의는?",
+      "why": "residual set이라는 용어도 쓰인다.",
+      "choices": [
+        "공간에서 A의 여집합이 meager이다",
+        "A가 compact이다",
+        "A가 반드시 open이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Baire category theorem에 의해 complete metric space는?",
+      "why": "완비성으로 nested balls를 구성할 수 있다.",
+      "choices": [
+        "Baire space이다",
+        "항상 compact이다",
+        "항상 separable이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "locally compact Hausdorff space에 대한 category 정리는?",
+      "why": "local compactness와 Hausdorff 조건으로 Baire 성질을 얻는다.",
+      "choices": [
+        "Baire space이다",
+        "항상 complete metric space이다",
+        "항상 countable이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℚ⊂ℝ의 closure와 nowhere dense 여부는?",
+      "why": "ℚ는 dense이지만 interior는 비어 있다.",
+      "choices": [
+        "closure는 ℝ이고 nowhere dense가 아니다",
+        "closure는 ℚ이고 nowhere dense이다",
+        "closure는 공집합이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℚ 자체에 subspace topology를 주면 Baire space인가?",
+      "why": "ℚ는 countable이고 singleton들이 nowhere dense이다.",
+      "choices": [
+        "아니다",
+        "그렇다",
+        "완비 metric이 항상 존재한다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "ℝ에서 irrational numbers의 집합은?",
+      "why": "그 여집합 ℚ는 가산 singleton의 합집합이다.",
+      "choices": [
+        "comeager이다",
+        "nowhere dense이다",
+        "meager이면서 open이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.baire.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "비어 있지 않은 complete metric space를 가산 개 닫힌 nowhere dense set으로 덮을 수 있는가?",
+      "why": "Baire theorem은 공간 자체가 meager일 수 없음을 말한다.",
+      "choices": [
+        "불가능하다",
+        "항상 가능하다",
+        "공간이 uncountable일 때만 가능하다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.uniform": [
+    {
+      "id": "depth4.uniform.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "uniform space에서 entourage의 역할은?",
+      "why": "entourage는 X×X의 부분집합이다.",
+      "choices": [
+        "두 점이 균일하게 가깝다는 관계를 나타낸다",
+        "한 점의 open neighborhood 하나를 지정한다",
+        "두 점 사이의 순서를 정의한다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "uniformity의 각 entourage가 반드시 포함하는 집합은?",
+      "why": "각 점은 자기 자신과 균일하게 가깝다.",
+      "choices": [
+        "diagonal Δ_X",
+        "X×X 전체",
+        "X×∅"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "entourage의 composition U∘V의 정의는?",
+      "why": "관계의 합성으로 정의한다.",
+      "choices": [
+        "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합",
+        "U∩V",
+        "U×V"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "uniformly continuous map f:X→Y의 entourage 조건은?",
+      "why": "가까움의 제어가 점에 의존하지 않는다.",
+      "choices": [
+        "모든 Y의 entourage V에 대해 (f×f)⁻¹(V)가 X의 entourage이다",
+        "각 V의 역상이 singleton이다",
+        "f가 bijective이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "uniform continuity는 induced topologies에 관해 무엇을 함의하는가?",
+      "why": "entourage 조건에서 각 점의 neighborhood 조건을 얻는다.",
+      "choices": [
+        "continuity",
+        "compactness",
+        "injectivity"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "metric spaces 사이의 uniformly continuous map은 Cauchy sequence를 어떻게 보내는가?",
+      "why": "입력의 tail pairwise distance를 균일하게 제어한다.",
+      "choices": [
+        "Cauchy sequence로 보낸다",
+        "항상 convergent sequence로 보낸다",
+        "eventually constant sequence로 보낸다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "usual metric의 ℝ에서 U={(x,y):거리(x,y)<2}라 할 때 U∘U는?",
+      "why": "중점을 경유하면 역포함도 얻는다.",
+      "choices": [
+        "거리(x,z)<4인 쌍",
+        "거리(x,z)<2인 쌍",
+        "거리(x,z)<1인 쌍"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "f(x)=x²:ℝ→ℝ이 usual metrics에 대해 uniformly continuous인가?",
+      "why": "x_n=n, y_n=n+1/n이면 거리 차는 0으로 가지만 함숫값 차는 2로 간다.",
+      "choices": [
+        "아니다",
+        "그렇다",
+        "bounded domain에서만 연속이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "metric d와 min(d,1)이 만드는 uniformity의 관계는?",
+      "why": "반지름 1보다 작은 entourage들이 동일하다.",
+      "choices": [
+        "동일하다",
+        "항상 서로 다르다",
+        "d가 compact일 때만 동일하다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.uniform.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "metric space의 Cauchy sequence가 completion에서 동일한 점을 나타내는 표준 조건은?",
+      "why": "completion은 이 동치관계로 Cauchy sequences를 몫낸다.",
+      "choices": [
+        "대응하는 항 사이의 거리가 0으로 수렴한다",
+        "두 수열의 처음 항이 같다",
+        "두 수열의 항이 모두 정확히 같다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.jones": [
+    {
+      "id": "depth4.jones.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Kauffman bracket을 oriented link invariant로 정규화할 때 추가로 쓰는 diagram 정보는?",
+      "why": "Reidemeister I에 의한 bracket의 factor를 writhe로 보정한다.",
+      "choices": [
+        "writhe",
+        "Seifert circle 수만",
+        "bridge number만"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "oriented link diagram의 writhe는?",
+      "why": "양의 crossing과 음의 crossing을 부호와 함께 센다.",
+      "choices": [
+        "crossing sign들의 합",
+        "crossing 수의 제곱",
+        "각 component의 genus 합"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Jones polynomial의 unknot normalization으로 통상 사용하는 값은?",
+      "why": "이 convention에서 skein relation과 함께 invariant를 정한다.",
+      "choices": [
+        "V_unknot(t)=1",
+        "V_unknot(t)=0",
+        "V_unknot(t)=t−1"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Kauffman bracket state sum에서 state란 무엇인가?",
+      "why": "한 state는 모든 crossing의 smoothing을 선택한다.",
+      "choices": [
+        "각 crossing에서 두 smoothing 중 하나를 선택한 것",
+        "crossing들의 임의 순열",
+        "각 component에 실수 가중치를 부여한 것"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "정규화된 Jones polynomial에서 mirror image에 대한 관계는?",
+      "why": "crossing change under reflection은 변수 역수를 유도한다.",
+      "choices": [
+        "V_mK(t)=V_K(t⁻¹)",
+        "V_mK(t)=−V_K(t)",
+        "V_mK(t)=tV_K(t)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "두 knots의 connected sum에 대한 Jones polynomial 관계는?",
+      "why": "정규화된 Jones invariant는 connected sum에서 곱셈적이다.",
+      "choices": [
+        "V_(K#J)=V_K V_J",
+        "V_(K#J)=V_K+V_J",
+        "V_(K#J)=V_K−V_J"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "양의 crossing 7개, 음의 crossing 3개인 diagram의 writhe는?",
+      "why": "7−3=4이다.",
+      "written": {
+        "type": "integer",
+        "expected": "4"
+      }
+    },
+    {
+      "id": "depth4.jones.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "V_K(t)=t²+t⁴−t⁵이면 mirror의 Jones polynomial에서 가장 낮은 exponent는?",
+      "why": "모든 exponent의 부호를 바꾼다.",
+      "written": {
+        "type": "integer",
+        "expected": "-5"
+      }
+    },
+    {
+      "id": "depth4.jones.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Kauffman bracket convention ⟨D⊔O⟩=(−A²−A⁻²)⟨D⟩, ⟨O⟩=1에서 3-component unlink의 bracket은?",
+      "why": "기존 원 하나에 두 원을 더하므로 factor가 두 번 곱해진다.",
+      "choices": [
+        "(−A²−A⁻²)²",
+        "−A²−A⁻²",
+        "1"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.jones.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "어떤 knot의 Jones polynomial이 t↦t⁻¹에서 불변이 아니다. 무엇을 결론낼 수 있는가?",
+      "why": "amphichiral knot의 Jones polynomial은 mirror relation을 만족해야 한다.",
+      "choices": [
+        "그 knot은 amphichiral이 아니다",
+        "그 knot은 prime이다",
+        "그 knot은 반드시 alternating이다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.alexander": [
+    {
+      "id": "depth4.alexander.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "knot exterior X의 infinite cyclic cover를 정하는 표준 homomorphism은?",
+      "why": "abelianization에서 meridian을 1로 보낸다.",
+      "choices": [
+        "π₁(X)→H₁(X;ℤ)≅ℤ",
+        "π₁(X)→ℤ/2ℤ만",
+        "π₁(X)→0"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Alexander module에 ℤ[t,t⁻¹] 작용을 주는 t는?",
+      "why": "deck group이 module action을 준다.",
+      "choices": [
+        "infinite cyclic cover의 deck transformation generator",
+        "knot diagram의 crossing 번호",
+        "Seifert surface의 boundary point"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Alexander polynomial의 Laurent polynomial unit ambiguity는?",
+      "why": "ℤ[t,t⁻¹]의 unit은 ±t^k이다.",
+      "choices": [
+        "±t^k",
+        "임의의 nonzero integer 배",
+        "임의의 polynomial 더하기"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "oriented Seifert surface의 Seifert matrix entry의 표준 표현은?",
+      "why": "한 cycle을 양의 normal 방향으로 밀어 linking number를 계산한다.",
+      "choices": [
+        "lk(a_i⁺,a_j)",
+        "교점 수의 절댓값만",
+        "a_i와 a_j의 길이의 곱"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Seifert matrix V에서 Alexander polynomial을 계산하는 determinant는 unit을 무시하면?",
+      "why": "Alexander module의 presentation으로 얻는다.",
+      "choices": [
+        "det(V−tVᵀ)",
+        "det(V+tI)",
+        "tr(V−tVᵀ)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "knot Alexander polynomial의 breadth와 Seifert genus g의 표준 부등식은?",
+      "why": "minimal genus Seifert surface의 matrix는 크기 2g이다.",
+      "choices": [
+        "breadth Δ_K≤2g",
+        "breadth Δ_K≥4g",
+        "breadth Δ_K=g 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Δ(t)=t²−3t+1의 breadth는?",
+      "why": "최고 exponent 2에서 최저 exponent 0을 뺀다.",
+      "written": {
+        "type": "integer",
+        "expected": "2"
+      }
+    },
+    {
+      "id": "depth4.alexander.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "V=[[1,0],[−1,1]]일 때 det(V−tVᵀ)는?",
+      "why": "matrix는 [[1−t,t],[−1,1−t]]이다.",
+      "choices": [
+        "t²−t+1",
+        "t²+t+1",
+        "1−t²"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.alexander.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Δ_K(t)=2t−3+2t⁻¹이면 determinant of K, 즉 abs(Δ_K(−1))는?",
+      "why": "−2−3−2=−7의 절댓값이다.",
+      "written": {
+        "type": "integer",
+        "expected": "7"
+      }
+    },
+    {
+      "id": "depth4.alexander.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "어떤 knot의 Alexander polynomial breadth가 8이다. Seifert genus에 대한 결론은?",
+      "why": "breadth bound는 하한만 주며 equality는 자동이 아니다.",
+      "choices": [
+        "g≥4",
+        "g≤4",
+        "g=4 반드시"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.branched": [
+    {
+      "id": "depth4.branched.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "S³의 knot K를 따라 잡은 2-fold branched cover의 branch locus는?",
+      "why": "K 밖에서는 ordinary 2-sheeted covering이다.",
+      "choices": [
+        "K",
+        "S³ 전체",
+        "knot exterior의 torus boundary만"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "3-manifold에서 branch knot 근방의 2-fold branched covering local model은?",
+      "why": "normal disk 방향에서 두 sheet가 합쳐진다.",
+      "choices": [
+        "(z,s)↦(z²,s) on disk×interval",
+        "(z,s)↦(z,s²)",
+        "(z,s)↦(z,s)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "checkerboard coloring에서 Goeritz matrix는 무엇에 기반하는가?",
+      "why": "signed adjacency를 사용하여 reduced matrix를 만든다.",
+      "choices": [
+        "같은 색 region들 사이 crossing incidence와 signs",
+        "Seifert surface의 genus만",
+        "crossing들의 임의 numbering만"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "knot determinant의 Alexander polynomial 표현은?",
+      "why": "unit ambiguity는 −1에서 절댓값으로 사라진다.",
+      "choices": [
+        "abs(Δ_K(−1))",
+        "abs(Δ_K(0))",
+        "Δ_K(1)²"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Σ₂(K)의 first integral homology order는?",
+      "why": "knot determinant는 double branched cover의 first homology order이다.",
+      "choices": [
+        "det(K)",
+        "2g(K)",
+        "crossing number 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unknot을 branch locus로 한 S³의 double branched cover는?",
+      "why": "표준 unknot에 대한 branched covering construction이다.",
+      "choices": [
+        "S³",
+        "S²×S¹",
+        "ℝP³"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.branched.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Δ_K(t)=t²−t+1이라면 H₁(Σ₂(K);ℤ)의 order는?",
+      "why": "Δ_K(−1)=3이다.",
+      "written": {
+        "type": "integer",
+        "expected": "3"
+      }
+    },
+    {
+      "id": "depth4.branched.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "reduced Goeritz matrix [[3,−1],[−1,2]]의 cokernel order는?",
+      "why": "det=6−1=5이다.",
+      "written": {
+        "type": "integer",
+        "expected": "5"
+      }
+    },
+    {
+      "id": "depth4.branched.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "H₁(Σ₂(K);ℤ)≅ℤ/9⊕ℤ/3이면 dim_F3 H₁(Σ₂(K);F₃)는?",
+      "why": "각 cyclic summand는 ℤ/3과 tensor하여 F₃ 한 개를 준다.",
+      "written": {
+        "type": "integer",
+        "expected": "2"
+      }
+    },
+    {
+      "id": "depth4.branched.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "knot determinant가 1이면 Σ₂(K)에 대해 항상 성립하는 것은?",
+      "why": "H₁=0이고 closed oriented 3-manifold duality로 나머지 homology를 얻는다.",
+      "choices": [
+        "integral homology 3-sphere이다",
+        "S³와 homeomorphic이다",
+        "fundamental group이 trivial이다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.groupcoh": [
+    {
+      "id": "depth4.groupcoh.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "group G의 trivial ℤG-module ℤ에서 group cohomology Hⁿ(G;M)의 Ext 표현은?",
+      "why": "invariants functor Hom_{ℤG}(ℤ,−)의 right derived functor이다.",
+      "choices": [
+        "Extⁿ_{ℤG}(ℤ,M)",
+        "Extⁿ_ℤ(M,ℤ)",
+        "Torⁿ_{ℤG}(ℤ,M)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "group homology H_n(G;M)의 Tor 표현은?",
+      "why": "trivial right module ℤ로 tensor하는 coinvariants의 left derived functor이다.",
+      "choices": [
+        "Tor_n^{ℤG}(ℤ,M)",
+        "Extⁿ_{ℤG}(M,ℤ)",
+        "Hom_ℤ(G,M)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "left G-module M의 invariants M^G는?",
+      "why": "G의 작용으로 고정된 원소들이다.",
+      "choices": [
+        "모든 g∈G에 대해 gm=m인 m들의 집합",
+        "모든 g에 대해 gm=0인 m들의 집합",
+        "M의 모든 orbit의 집합"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "group 1-cocycle f:G→M의 표준 additive condition은?",
+      "why": "inhomogeneous group cochain differential의 kernel 조건이다.",
+      "choices": [
+        "f(gh)=f(g)+g·f(h)",
+        "f(gh)=f(g)f(h)",
+        "f(gh)=f(g)−f(h)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "trivial G-action on abelian group M에 대한 H¹(G;M)는?",
+      "why": "1-cocycles는 homomorphisms이고 1-coboundaries는 0이다.",
+      "choices": [
+        "Hom(G,M)",
+        "M/G 항상",
+        "0 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "finite group G와 characteristic 0 field 위 G-module M에 대해 Hⁿ(G;M), n>0는?",
+      "why": "averaging으로 invariants functor가 exact이다.",
+      "choices": [
+        "0",
+        "M^G 항상",
+        "항상 dimension n"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "trivial action에서 H¹(ℤ/6;ℤ/4)의 order는?",
+      "why": "Hom은 4로 나눈 residue 중 6배가 0인 두 원소에 대응한다.",
+      "written": {
+        "type": "integer",
+        "expected": "2"
+      }
+    },
+    {
+      "id": "depth4.groupcoh.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "H¹(ℤ;ℤ) with trivial action은?",
+      "why": "homomorphism은 generator의 image로 결정된다.",
+      "choices": [
+        "ℤ",
+        "ℤ/2",
+        "0"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "trivial cyclic action에서 H²(ℤ/5;ℤ)는?",
+      "why": "cyclic group의 periodic resolution에서 norm은 5배이다.",
+      "choices": [
+        "ℤ/5",
+        "ℤ",
+        "0"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.groupcoh.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "finite group order가 12이고 F₅[G]-module M이면 H²(G;M)는?",
+      "why": "12가 F₅에서 invertible이므로 averaging이 가능하다.",
+      "choices": [
+        "0",
+        "M 항상",
+        "ℤ/12 항상"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.normal": [
+    {
+      "id": "depth4.normal.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "holomorphic functions의 family가 locally bounded라는 뜻은?",
+      "why": "compact마다 bound가 달라도 된다.",
+      "choices": [
+        "각 compact subset에서 family 전체에 대한 공통 bound가 있다",
+        "각 함수가 전체 domain에서 bounded이다",
+        "각 점에서 모든 함수값이 같다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "locally uniform convergence의 뜻은?",
+      "why": "compact-open 방식의 convergence이다.",
+      "choices": [
+        "모든 compact subset에서 uniform convergence",
+        "각 점에서만 convergence",
+        "domain 전체에서 uniform convergence 반드시"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "finite-valued holomorphic limits를 사용하는 normal family의 정의는?",
+      "why": "이 문항은 spherical ∞ limit를 허용하지 않는 convention이다.",
+      "choices": [
+        "모든 수열이 locally uniformly convergent subsequence를 갖는다",
+        "모든 수열 전체가 같은 함수로 수렴한다",
+        "family가 finite set이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "holomorphic functions의 compact-open topology를 결정하는 seminorm은?",
+      "why": "compact 집합 위 uniform norm으로 위상을 정한다.",
+      "choices": [
+        "p_K(f)=sup_{z∈K} abs(f(z)) for compact K",
+        "p_K(f)=inf_{z∈K} abs(f(z))",
+        "p_K(f)=f(0) 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "Montel theorem의 holomorphic locally bounded version은?",
+      "why": "Cauchy estimates와 Arzelà–Ascoli를 적용한다.",
+      "choices": [
+        "locally bounded family는 normal이다",
+        "pointwise bounded family는 언제나 locally bounded이다",
+        "normal family의 모든 함수는 constant이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "domain에서 nowhere-zero holomorphic functions가 locally uniformly f로 수렴하면 Hurwitz theorem의 결론은?",
+      "why": "identically zero인 limit를 허용한다.",
+      "choices": [
+        "f≡0이거나 f는 nowhere zero이다",
+        "f는 반드시 nowhere zero이다",
+        "f의 zeros는 항상 단순하다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unit disk에서 f_n(z)=z^n의 locally uniform limit는?",
+      "why": "각 compact에서 abs(z)≤r<1이다.",
+      "choices": [
+        "0",
+        "1",
+        "z"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unit disk에서 f_n(z)=nz인 family는 locally bounded인가?",
+      "why": "z=1/2의 함수값이 무한히 커진다.",
+      "choices": [
+        "아니다",
+        "그렇다",
+        "n이 짝수일 때만 locally bounded이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unit disk에서 f_n(z)=z^n의 도함수 f_n′의 locally uniform limit는?",
+      "why": "nr^(n−1)→0 for 0<r<1이다.",
+      "choices": [
+        "0",
+        "1",
+        "무한대"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.normal.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "unit disk의 holomorphic functions f_n이 모든 n에서 abs(f_n)≤1이고 disk 내부에 accumulation point가 있는 부분집합에서 pointwise converge한다면?",
+      "why": "Montel로 subsequential limits를 얻고 identity theorem으로 유일성을 보인다.",
+      "choices": [
+        "전체 수열이 locally uniformly 한 holomorphic limit로 수렴한다",
+        "모든 f_n이 동일하다",
+        "uniform convergence가 닫힌 disk 전체에서 성립한다"
+      ],
+      "answerIndex": 0
+    }
+  ],
+  "depth4.harmonic": [
+    {
+      "id": "depth4.harmonic.q01",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "domain Ω⊂ℂ에서 real-valued C² function u가 harmonic이라는 뜻은?",
+      "why": "Euclidean Laplacian이 0이다.",
+      "choices": [
+        "u_xx+u_yy=0",
+        "u_xx−u_yy=0",
+        "u_x=u_y 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q02",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "u의 harmonic conjugate v가 만족하는 Cauchy–Riemann 관계는?",
+      "why": "u+iv가 holomorphic이라는 조건이다.",
+      "choices": [
+        "v_y=u_x, v_x=−u_y",
+        "v_x=u_x, v_y=u_y",
+        "v_x=v_y=0 항상"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q03",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "unit disk에서 Poisson kernel P_r(θ)의 표준 표현은?",
+      "why": "boundary data를 harmonic extension하는 kernel이다.",
+      "choices": [
+        "(1−r²)/(1−2r cos θ+r²)",
+        "(1+r²)/(1−2r cos θ+r²)",
+        "(1−r)/(1+2r cos θ+r²)"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q04",
+      "language": "ko",
+      "difficulty": 1,
+      "prompt": "Dirichlet problem의 지정 데이터는?",
+      "why": "normal derivative 데이터는 Neumann problem이다.",
+      "choices": [
+        "boundary에서의 function values",
+        "boundary에서의 normal derivative만",
+        "domain 내부의 Laplacian 값만"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q05",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "simply connected plane domain의 real harmonic function은?",
+      "why": "closed differential form의 exactness를 사용한다.",
+      "choices": [
+        "global harmonic conjugate를 갖는다",
+        "반드시 constant이다",
+        "반드시 bounded이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q06",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "connected domain의 harmonic function이 내부에서 global maximum을 얻으면?",
+      "why": "strong maximum principle이다.",
+      "choices": [
+        "constant이다",
+        "항상 negative이다",
+        "항상 polynomial이다"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q07",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "u(x,y)=x²−y²의 harmonic conjugate 중 v(0,0)=0인 것은?",
+      "why": "u+iv=z²이다.",
+      "choices": [
+        "2xy",
+        "−2xy",
+        "x²+y²"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q08",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unit disk에서 boundary data cos(3θ)의 harmonic extension은?",
+      "why": "Re(z³)의 boundary restriction을 이용한다.",
+      "choices": [
+        "r³ cos(3θ)",
+        "r cos(3θ)",
+        "cos(3θ) for all r"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "id": "depth4.harmonic.q09",
+      "language": "ko",
+      "difficulty": 2,
+      "prompt": "unit disk에서 boundary data 2+3cos θ의 harmonic extension의 원점 값은?",
+      "why": "mean value property로 boundary 평균을 취한다.",
+      "written": {
+        "type": "integer",
+        "expected": "2"
+      }
+    },
+    {
+      "id": "depth4.harmonic.q10",
+      "language": "ko",
+      "difficulty": 3,
+      "prompt": "annulus 1<abs(z)<2에서 u(z)=log abs(z)의 global harmonic conjugate가 존재하는가?",
+      "why": "conjugate differential이 d arg z이고 core circle 적분이 2π이다.",
+      "choices": [
+        "아니다",
+        "그렇다",
+        "u 자체가 constant이므로 존재한다"
+      ],
+      "answerIndex": 0
+    }
+  ]
+};
+for(const [topic,rows] of Object.entries(banks)) MA.challenge.registerTopic(topic,rows);
+const mappings={
+  "munkres/5": [
+    "depth4.product"
+  ],
+  "munkres/6": [
+    "depth4.paracompact"
+  ],
+  "munkres/8": [
+    "depth4.baire"
+  ],
+  "kelley/6": [
+    "depth4.uniform"
+  ],
+  "lickorish-kt/3": [
+    "depth4.jones"
+  ],
+  "lickorish-kt/6": [
+    "depth4.alexander"
+  ],
+  "rolfsen-kl/7": [
+    "depth4.alexander"
+  ],
+  "lickorish-kt/9": [
+    "depth4.branched"
+  ],
+  "weibel/6": [
+    "depth4.groupcoh"
+  ],
+  "vermani/11": [
+    "depth4.groupcoh"
+  ],
+  "conway/7": [
+    "depth4.normal"
+  ],
+  "conway/10": [
+    "depth4.harmonic"
+  ],
+  "lang-ca/8": [
+    "depth4.harmonic"
+  ]
+};
+for(const [key,topics] of Object.entries(mappings)){const [book,n]=key.split('/');MA.challenge.assignTopics(book,Number(n),topics);}
+})();

@@ -32,6 +32,8 @@ fields. Combinatorics Island and Pugh are also fully playable. Books share quest
 awaiting questions. Earlier clears keep their recorded XP through reloads and imports.
 The question sources and explicit chapter assignments live in `questions/`.
 
+Structured topic banks (`registerTopic`, `assignTopics`) include stable question IDs, difficulty 1–3 and original explanations. Core algebra and topology banks cover foundational objectives in explicitly mapped chapters, not every theorem. The quiz records recent question IDs locally (up to 4,000) and prioritizes unseen or least-recently-used questions across books, while sampling distinct required topics. History is separate from XP and is not synced/exported yet. Small pools will eventually repeat; larger pools and distinct conceptual objectives are needed for wider coverage.
+
 ## Opening the map
 
 The loading bar follows catalog preparation, terrain generation, and drawing. The level display,
@@ -148,3 +150,11 @@ Chapter questions use their authored Korean text. Book and chapter titles follow
 
 Run `node site/tests/settings.test.cjs` with the same Playwright and Chromium configuration
 to check preference changes, reloads and XP on desktop and mobile viewports.
+
+Written answers: curated structured records may specify `written: {type: 'integer' | 'rational', expected: '...'}` instead of choices. Integers accept signed digits; rationals accept signed integers, fractions or finite decimals and are compared exactly with bounded BigInt arithmetic. No eval, approximate symbolic or proof grading. Legacy choice-only banks are preserved. 
+
+Additional written types: `integer-set` accepts brace-delimited integers, `{}` or `∅`; ordering and duplicates are ignored. `integer-vector` accepts parentheses or square brackets and preserves coordinate order and length. All parsed components are exact bounded integers. History also aliases identical prompt text across legacy bank IDs; semantically similar paraphrases are not automatically detected.
+
+Core analysis expansion: `questions/core-analysis.js` adds original linear algebra, sequence/series, continuity/differentiation, uniform convergence, measure/integration, Lp and Banach-space questions. Sequence and series, continuity and differentiation, and inner-product geometry and operator objectives have separate subtopics for narrower chapters. Chapter mappings are selective core coverage, not full textbook exams.
+
+Further core questions: number theory, differential topology, characteristic classes and finite-group representations in `questions/core-geometry-number.js`. All stored answers and distractors are checked in the test suite rather than only a random draw. Mathematical correctness and distractor plausibility still require human review; chapter assignments cover selected core objectives.

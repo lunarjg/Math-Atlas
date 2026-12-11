@@ -1,46 +1,166 @@
-// Each named bank contains five original questions. The first choice is the key in the source only.
+// Topic-based question banks. Existing five-row banks remain compatible.
 'use strict';
 MA.challenge = (() => {
-  const banks = new Map();
-  const chapters = new Map();
-
+  const banks = new Map(), chapters = new Map(), ids = new Set();
+  const exposureById=new Map(), firstIdByPrompt=new Map();
+  const text = s => typeof s === 'string' && s.trim().length > 0;
+  const validId = s => typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*$/.test(s);
+  // Strict, bounded exact arithmetic. No evaluation of user-supplied expressions.
+  function numberAnswer(value,type) {
+    if(typeof value!=='string'||value.length>128)return null;
+    const s=value.trim().replace(/−/g,'-');
+    if(type==='integer')return /^[+-]?\d{1,60}$/.test(s)?[BigInt(s),1n]:null;
+    if(type!=='rational')return null;
+    const f=/^([+-]?\d{1,60})\s*\/\s*([+-]?\d{1,60})$/.exec(s);
+    if(f){const d=BigInt(f[2]);return d===0n?null:[BigInt(f[1]),d]}
+    const m=/^([+-]?)(\d{1,60})(?:\.(\d{1,60}))?$/.exec(s);
+    if(!m)return null;
+    const tail=m[3]||'';
+    return [BigInt((m[1]==='-'?'-':'')+m[2]+tail),10n**BigInt(tail.length)];
+  }
+  function collectionAnswer(value,type) {
+    if(typeof value!=='string'||value.length>128)return null;
+    const s=value.trim().replace(/−/g,'-');
+    if(type==='integer-set'&&s==='∅')return [];
+    const set=type==='integer-set', vector=type==='integer-vector';
+    if(!set&&!vector)return null;
+    if(set?!(s.startsWith('{')&&s.endsWith('}')):
+        !((s.startsWith('(')&&s.endsWith(')'))||(s.startsWith('[')&&s.endsWith(']'))))return null;
+    const body=s.slice(1,-1).trim();
+    if(!body)return set?[]:null;
+    const parts=body.split(',');
+    if(parts.length>16)return null;
+    const values=parts.map(p=>numberAnswer(p,'integer'));
+    if(values.some(v=>!v))return null;
+    const result=values.map(v=>v[0].toString());
+    return set?[...new Set(result)].sort():result;
+  }
+  function parsedAnswer(value,type) {
+    return type==='integer-set'||type==='integer-vector'?collectionAnswer(value,type):numberAnswer(value,type);
+  }
+  function grade(q,input) {
+    if(!q.written)return typeof input==='string'&&input===q.answer;
+    const type=q.written.type,a=parsedAnswer(input,type),b=parsedAnswer(q.answer,type);
+    if(!a||!b)return false;
+    if(type==='integer-set'||type==='integer-vector')return a.length===b.length&&a.every((x,i)=>x===b[i]);
+    return a[0]*b[1]===a[1]*b[0];
+  }
+  function store(topic, questions) {
+    if (!validId(topic) || banks.has(topic) || questions.length < 3 ||
+        new Set(questions.map(q => q.prompt)).size !== questions.length ||
+        new Set(questions.map(q => q.id)).size !== questions.length ||
+        questions.some(q => ids.has(q.id))) throw Error('Invalid question bank: ' + topic);
+    for (const q of questions) {
+      ids.add(q.id);
+      if(!firstIdByPrompt.has(q.prompt))firstIdByPrompt.set(q.prompt,q.id);
+      exposureById.set(q.id,firstIdByPrompt.get(q.prompt));
+      Object.freeze(q.choices);Object.freeze(q);
+    }
+    banks.set(topic, Object.freeze(questions));
+  }
+  // Legacy IDs are positional; do not reorder existing rows.
   function register(topic, rows) {
-    const questions = rows.trim().split('\n').map(line => {
+    const questions = rows.trim().split('\n').map((line, i) => {
       const parts = line.split('|').map(s => s.trim());
       if (parts.length !== 5 || parts.some(s => !s)) throw Error('Incomplete question: ' + topic);
-      const [prompt, answer, second, third, why] = parts;
-      const choices = [answer, second, third];
+      const [prompt, answer, second, third, why] = parts, choices = [answer, second, third];
       if (new Set(choices).size !== choices.length) throw Error('Duplicate choice: ' + prompt);
-      return { prompt, choices, answer, why };
+      return { id: topic + '.legacy-' + (i+1), topic, difficulty: null, language: 'ko', prompt, choices, answer, why };
     });
-    if (banks.has(topic) || questions.length !== 5 || new Set(questions.map(q => q.prompt)).size !== 5) {
-      throw Error('Invalid question bank: ' + topic);
-    }
-    banks.set(topic, questions);
+    if (questions.length !== 5) throw Error('Invalid legacy bank: ' + topic);
+    store(topic, questions);
   }
-
-  function assign(book, first, topics) {
-    for (const [i, topic] of topics.trim().split(/\s+/).entries()) {
-      if (topic === '-') continue;
-      const key = book + '/' + (first + i);
-      if (chapters.has(key) || !banks.has(topic)) throw Error('Invalid chapter bank: ' + key + ' ' + topic);
-      chapters.set(key, banks.get(topic));
-    }
+  // Structured records preserve pipes and LaTeX backslashes. Grade raw answers, not markup.
+  function registerTopic(topic, records) {
+    if (!Array.isArray(records)) throw Error('Invalid topic records: ' + topic);
+    const questions = records.map(q => {
+      if (!q || !validId(q.id) || !q.id.startsWith(topic + '.') ||
+          !Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 3 ||
+          !['ko','en'].includes(q.language) || !text(q.prompt) || !text(q.why) ||
+          (q.written ? (q.choices!==undefined || q.answerIndex!==undefined || !parsedAnswer(q.written.expected,q.written.type)) :
+          (!Array.isArray(q.choices) || q.choices.length<3 || q.choices.length>5 ||
+          !q.choices.every(text) || new Set(q.choices).size!==q.choices.length ||
+          !Number.isInteger(q.answerIndex) || q.answerIndex<0 || q.answerIndex>=q.choices.length)))
+        throw Error('Invalid question record: ' + topic + '/' + (q?.id ?? '?'));
+      return {id:q.id,topic,difficulty:q.difficulty,language:q.language,prompt:q.prompt,why:q.why,
+        ...(q.written?{choices:[],answer:q.written.expected,written:Object.freeze({type:q.written.type})}:
+          {choices:q.choices.slice(),answer:q.choices[q.answerIndex]})};
+    });
+    store(topic, questions);
   }
-  const bank = (id, n) => chapters.get(id + '/' + n);
-  function shuffled(list) {
-    const result = list.slice();
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [result[i], result[j]] = [result[j], result[i]];
+  function keyFor(book,n) {
+    if (!validId(book) || !Number.isSafeInteger(n) || n < 0) throw Error('Invalid chapter: ' + book + '/' + n);
+    return book + '/' + n;
+  }
+  function mapping(key, topics, options = {}) {
+    if (chapters.has(key) || !Array.isArray(topics) || !topics.length ||
+        new Set(topics).size !== topics.length) throw Error('Invalid chapter bank: ' + key);
+    const {minDifficulty,maxDifficulty} = options;
+    const constrained = minDifficulty !== undefined || maxDifficulty !== undefined;
+    const lo=minDifficulty ?? 1, hi=maxDifficulty ?? 3;
+    if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo<1 || hi>3 || lo>hi)
+      throw Error('Invalid difficulty range: ' + key);
+    const groups=topics.map(topic => {
+      if (!banks.has(topic)) throw Error('Unknown topic: ' + key + ' ' + topic);
+      const pool=banks.get(topic).filter(q=>!constrained || (q.difficulty!==null && q.difficulty>=lo && q.difficulty<=hi));
+      if (!pool.length) throw Error('Empty topic at difficulty range: ' + key + ' ' + topic);
+      return Object.freeze(pool);
+    });
+    const pool=groups.flat();
+    // Reject duplicate prompts across selected topics so every sampled question is distinct.
+    if (pool.length<3 || new Set(pool.map(q=>q.prompt)).size!==pool.length)
+      throw Error('Too few questions or repeated prompts across topics: ' + key);
+    return Object.freeze({topics:Object.freeze(topics.slice()),groups:Object.freeze(groups),pool:Object.freeze(pool)});
+  }
+  function assignTopics(book,n,topics,options) {
+    const key=keyFor(book,n); chapters.set(key,mapping(key,topics,options));
+  }
+  function assign(book,first,topics) {
+    const pending=[];
+    for (const [i,topic] of topics.trim().split(/\s+/).entries()) {
+      if (topic==='-') continue;
+      const key=keyFor(book,first+i); pending.push([key,mapping(key,[topic])]);
+    }
+    for (const [key,value] of pending) chapters.set(key,value);
+  }
+  const bank=(id,n)=>chapters.get(id+'/'+n)?.pool;
+  const chapterTopics=(id,n)=>chapters.get(id+'/'+n)?.topics;
+  const assignments=()=>[...chapters.keys()];
+  function shuffled(list,random) {
+    const result=list.slice();
+    for(let i=result.length-1;i>0;i--) {
+      const j=Math.floor(random()*(i+1)); [result[i],result[j]]=[result[j],result[i]];
     }
     return result;
   }
-  function draw(id, n) {
-    const pool = bank(id, n);
-    if (!pool) return [];
-    return shuffled(pool).slice(0, Math.random() < 0.5 ? 2 : 3)
-      .map(q => ({ ...q, choices: shuffled(q.choices) }));
+  // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
+  // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.
+  function draw(id,n,random=Math.random,history=[]) {
+    const m=chapters.get(id+'/'+n);
+    if(!m) return [];
+    const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
+    const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
+    const count=m.groups.length>=3?3:random()<0.5?2:3;
+    const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
+    const selected=new Set(chosen.map(q=>q.id));
+    const rest=ordered(m.pool.filter(q=>!selected.has(q.id)));
+    return shuffled([...chosen,...rest.slice(0,count-chosen.length)],random)
+      .map(q=>({...q,choices:shuffled(q.choices,random)}));
   }
-  return { register, assign, bank, draw };
+  const HISTORY_KEY='math-atlas-question-history-v1';
+  let fallbackHistory=[];
+  function drawForPlayer(id,n) {
+    let history=fallbackHistory;
+    try {
+      const raw=JSON.parse(window.localStorage.getItem(HISTORY_KEY)||'[]');
+      if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
+    } catch {}
+    const round=draw(id,n,Math.random,history);
+    const seen=new Set(round.map(q=>exposureById.get(q.id)??q.id));
+    fallbackHistory=[...new Set(history.map(x=>exposureById.get(x)??x).reverse())].reverse().filter(x=>!seen.has(x)).concat([...seen]).slice(-4000);
+    try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
+    return round;
+  }
+  const allQuestions=()=>Object.freeze([...banks.values()].flat());
+  return {register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
 })();

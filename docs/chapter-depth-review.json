@@ -1,0 +1,795 @@
+{
+  "version": 1,
+  "note": "Author-time pedagogical types; definition includes standard defining conditions. All chapter mappings cover selected objectives only. Reuse does not count as newly authored problems. Candidate status is not independent review.",
+  "types": {
+    "fill.jacobi.q01": "definition",
+    "fill.jacobi.q02": "definition",
+    "fill.jacobi.q03": "definition",
+    "fill.jacobi.q04": "theorem",
+    "fill.jacobi.q05": "exercise",
+    "fill.jacobi.q06": "application",
+    "fill.submanifold.q01": "definition",
+    "fill.submanifold.q02": "definition",
+    "fill.submanifold.q03": "definition",
+    "fill.submanifold.q04": "theorem",
+    "fill.submanifold.q05": "exercise",
+    "fill.submanifold.q06": "application",
+    "fill.spaceform.q01": "definition",
+    "fill.spaceform.q02": "definition",
+    "fill.spaceform.q03": "definition",
+    "fill.spaceform.q04": "theorem",
+    "fill.spaceform.q05": "exercise",
+    "fill.spaceform.q06": "application",
+    "fill.hodge.q01": "definition",
+    "fill.hodge.q02": "definition",
+    "fill.hodge.q03": "definition",
+    "fill.hodge.q04": "theorem",
+    "fill.hodge.q05": "exercise",
+    "fill.hodge.q06": "application",
+    "fill.characteristic.q01": "definition",
+    "fill.characteristic.q02": "definition",
+    "fill.characteristic.q03": "definition",
+    "fill.characteristic.q04": "theorem",
+    "fill.characteristic.q05": "exercise",
+    "fill.characteristic.q06": "application",
+    "fill.chain.q01": "definition",
+    "fill.chain.q02": "definition",
+    "fill.chain.q03": "definition",
+    "fill.chain.q04": "theorem",
+    "fill.chain.q05": "exercise",
+    "fill.chain.q06": "application",
+    "fill.cup.q01": "definition",
+    "fill.cup.q02": "definition",
+    "fill.cup.q03": "definition",
+    "fill.cup.q04": "theorem",
+    "fill.cup.q05": "exercise",
+    "fill.cup.q06": "application",
+    "fill.duality.q01": "definition",
+    "fill.duality.q02": "definition",
+    "fill.duality.q03": "definition",
+    "fill.duality.q04": "theorem",
+    "fill.duality.q05": "exercise",
+    "fill.duality.q06": "application",
+    "fill.uniformization.q01": "definition",
+    "fill.uniformization.q02": "theorem",
+    "fill.uniformization.q03": "definition",
+    "fill.uniformization.q04": "theorem",
+    "fill.uniformization.q05": "exercise",
+    "fill.uniformization.q06": "application",
+    "fill.rr.q01": "definition",
+    "fill.rr.q02": "definition",
+    "fill.rr.q03": "definition",
+    "fill.rr.q04": "theorem",
+    "fill.rr.q05": "exercise",
+    "fill.rr.q06": "application",
+    "fill.elliptic-functions.q01": "definition",
+    "fill.elliptic-functions.q02": "definition",
+    "fill.elliptic-functions.q03": "definition",
+    "fill.elliptic-functions.q04": "theorem",
+    "fill.elliptic-functions.q05": "exercise",
+    "fill.elliptic-functions.q06": "application",
+    "fill.holomorphic-bundle.q01": "definition",
+    "fill.holomorphic-bundle.q02": "definition",
+    "fill.holomorphic-bundle.q03": "definition",
+    "fill.holomorphic-bundle.q04": "theorem",
+    "fill.holomorphic-bundle.q05": "exercise",
+    "fill.holomorphic-bundle.q06": "application",
+    "fill.localizations.q01": "definition",
+    "fill.localizations.q02": "definition",
+    "fill.localizations.q03": "definition",
+    "fill.localizations.q04": "theorem",
+    "fill.localizations.q05": "exercise",
+    "fill.localizations.q06": "application",
+    "fill.dedekind.q01": "definition",
+    "fill.dedekind.q02": "definition",
+    "fill.dedekind.q03": "definition",
+    "fill.dedekind.q04": "theorem",
+    "fill.dedekind.q05": "exercise",
+    "fill.dedekind.q06": "application",
+    "fill.poisson-process.q01": "definition",
+    "fill.poisson-process.q02": "definition",
+    "fill.poisson-process.q03": "definition",
+    "fill.poisson-process.q04": "theorem",
+    "fill.poisson-process.q05": "exercise",
+    "fill.poisson-process.q06": "application",
+    "fill.levy.q01": "definition",
+    "fill.levy.q02": "definition",
+    "fill.levy.q03": "definition",
+    "fill.levy.q04": "theorem",
+    "fill.levy.q05": "exercise",
+    "fill.levy.q06": "application",
+    "fill.sde.q01": "definition",
+    "fill.sde.q02": "definition",
+    "fill.sde.q03": "definition",
+    "fill.sde.q04": "theorem",
+    "fill.sde.q05": "exercise",
+    "fill.sde.q06": "application",
+    "fill.banach-algebra.q01": "definition",
+    "fill.banach-algebra.q02": "definition",
+    "fill.banach-algebra.q03": "definition",
+    "fill.banach-algebra.q04": "theorem",
+    "fill.banach-algebra.q05": "exercise",
+    "fill.banach-algebra.q06": "application",
+    "fill.riemann-mapping.q01": "definition",
+    "fill.riemann-mapping.q02": "definition",
+    "fill.riemann-mapping.q03": "definition",
+    "fill.riemann-mapping.q04": "theorem",
+    "fill.riemann-mapping.q05": "exercise",
+    "fill.riemann-mapping.q06": "application",
+    "fill.residue.q01": "definition",
+    "fill.residue.q02": "definition",
+    "fill.residue.q03": "definition",
+    "fill.residue.q04": "theorem",
+    "fill.residue.q05": "exercise",
+    "fill.residue.q06": "application",
+    "fill.affine-morphism.q01": "definition",
+    "fill.affine-morphism.q02": "definition",
+    "fill.affine-morphism.q03": "definition",
+    "fill.affine-morphism.q04": "theorem",
+    "fill.affine-morphism.q05": "exercise",
+    "fill.affine-morphism.q06": "application",
+    "fill.dimension.q01": "definition",
+    "fill.dimension.q02": "definition",
+    "fill.dimension.q03": "definition",
+    "fill.dimension.q04": "theorem",
+    "fill.dimension.q05": "exercise",
+    "fill.fiber-product.q01": "definition",
+    "fill.fiber-product.q02": "definition",
+    "fill.fiber-product.q03": "definition",
+    "fill.fiber-product.q04": "theorem",
+    "fill.fiber-product.q05": "exercise",
+    "fill.fiber-product.q06": "application",
+    "fill.coupling.q01": "definition",
+    "fill.coupling.q02": "definition",
+    "fill.coupling.q03": "definition",
+    "fill.coupling.q04": "theorem",
+    "fill.coupling.q05": "exercise",
+    "fill.coupling.q06": "application",
+    "fill.hitting.q01": "definition",
+    "fill.hitting.q02": "definition",
+    "fill.hitting.q03": "definition",
+    "fill.hitting.q04": "theorem",
+    "fill.hitting.q05": "exercise",
+    "fill.hitting.q06": "application",
+    "fill.eilenberg-maclane.q01": "definition",
+    "fill.eilenberg-maclane.q02": "definition",
+    "fill.eilenberg-maclane.q03": "definition",
+    "fill.eilenberg-maclane.q04": "theorem",
+    "fill.eilenberg-maclane.q05": "exercise",
+    "fill.eilenberg-maclane.q06": "application"
+  },
+  "roles": {
+    "fill.jacobi.q01": "chapter",
+    "fill.jacobi.q02": "chapter",
+    "fill.jacobi.q03": "chapter",
+    "fill.jacobi.q04": "chapter",
+    "fill.jacobi.q05": "shared",
+    "fill.jacobi.q06": "synthesis",
+    "fill.submanifold.q01": "chapter",
+    "fill.submanifold.q02": "chapter",
+    "fill.submanifold.q03": "chapter",
+    "fill.submanifold.q04": "chapter",
+    "fill.submanifold.q05": "shared",
+    "fill.submanifold.q06": "shared",
+    "fill.spaceform.q01": "chapter",
+    "fill.spaceform.q02": "chapter",
+    "fill.spaceform.q03": "chapter",
+    "fill.spaceform.q04": "chapter",
+    "fill.spaceform.q05": "shared",
+    "fill.spaceform.q06": "shared",
+    "fill.hodge.q01": "chapter",
+    "fill.hodge.q02": "chapter",
+    "fill.hodge.q03": "chapter",
+    "fill.hodge.q04": "chapter",
+    "fill.hodge.q05": "shared",
+    "fill.hodge.q06": "synthesis",
+    "fill.characteristic.q01": "chapter",
+    "fill.characteristic.q02": "chapter",
+    "fill.characteristic.q03": "chapter",
+    "fill.characteristic.q04": "chapter",
+    "fill.characteristic.q05": "shared",
+    "fill.characteristic.q06": "shared",
+    "fill.chain.q01": "chapter",
+    "fill.chain.q02": "chapter",
+    "fill.chain.q03": "chapter",
+    "fill.chain.q04": "chapter",
+    "fill.chain.q05": "shared",
+    "fill.chain.q06": "synthesis",
+    "fill.cup.q01": "chapter",
+    "fill.cup.q02": "chapter",
+    "fill.cup.q03": "chapter",
+    "fill.cup.q04": "chapter",
+    "fill.cup.q05": "shared",
+    "fill.cup.q06": "shared",
+    "fill.duality.q01": "chapter",
+    "fill.duality.q02": "chapter",
+    "fill.duality.q03": "chapter",
+    "fill.duality.q04": "chapter",
+    "fill.duality.q05": "shared",
+    "fill.duality.q06": "synthesis",
+    "fill.uniformization.q01": "chapter",
+    "fill.uniformization.q02": "chapter",
+    "fill.uniformization.q03": "chapter",
+    "fill.uniformization.q04": "chapter",
+    "fill.uniformization.q05": "shared",
+    "fill.uniformization.q06": "synthesis",
+    "fill.rr.q01": "chapter",
+    "fill.rr.q02": "chapter",
+    "fill.rr.q03": "chapter",
+    "fill.rr.q04": "chapter",
+    "fill.rr.q05": "shared",
+    "fill.rr.q06": "synthesis",
+    "fill.elliptic-functions.q01": "chapter",
+    "fill.elliptic-functions.q02": "chapter",
+    "fill.elliptic-functions.q03": "chapter",
+    "fill.elliptic-functions.q04": "chapter",
+    "fill.elliptic-functions.q05": "shared",
+    "fill.elliptic-functions.q06": "synthesis",
+    "fill.holomorphic-bundle.q01": "chapter",
+    "fill.holomorphic-bundle.q02": "chapter",
+    "fill.holomorphic-bundle.q03": "chapter",
+    "fill.holomorphic-bundle.q04": "chapter",
+    "fill.holomorphic-bundle.q05": "shared",
+    "fill.holomorphic-bundle.q06": "shared",
+    "fill.localizations.q01": "chapter",
+    "fill.localizations.q02": "chapter",
+    "fill.localizations.q03": "chapter",
+    "fill.localizations.q04": "chapter",
+    "fill.localizations.q05": "shared",
+    "fill.localizations.q06": "synthesis",
+    "fill.dedekind.q01": "chapter",
+    "fill.dedekind.q02": "chapter",
+    "fill.dedekind.q03": "chapter",
+    "fill.dedekind.q04": "chapter",
+    "fill.dedekind.q05": "shared",
+    "fill.dedekind.q06": "shared",
+    "fill.poisson-process.q01": "chapter",
+    "fill.poisson-process.q02": "chapter",
+    "fill.poisson-process.q03": "chapter",
+    "fill.poisson-process.q04": "chapter",
+    "fill.poisson-process.q05": "shared",
+    "fill.poisson-process.q06": "shared",
+    "fill.levy.q01": "chapter",
+    "fill.levy.q02": "chapter",
+    "fill.levy.q03": "chapter",
+    "fill.levy.q04": "chapter",
+    "fill.levy.q05": "shared",
+    "fill.levy.q06": "synthesis",
+    "fill.sde.q01": "chapter",
+    "fill.sde.q02": "chapter",
+    "fill.sde.q03": "chapter",
+    "fill.sde.q04": "chapter",
+    "fill.sde.q05": "shared",
+    "fill.sde.q06": "shared",
+    "fill.banach-algebra.q01": "chapter",
+    "fill.banach-algebra.q02": "chapter",
+    "fill.banach-algebra.q03": "chapter",
+    "fill.banach-algebra.q04": "chapter",
+    "fill.banach-algebra.q05": "shared",
+    "fill.banach-algebra.q06": "shared",
+    "fill.riemann-mapping.q01": "chapter",
+    "fill.riemann-mapping.q02": "chapter",
+    "fill.riemann-mapping.q03": "chapter",
+    "fill.riemann-mapping.q04": "chapter",
+    "fill.riemann-mapping.q05": "shared",
+    "fill.riemann-mapping.q06": "shared",
+    "fill.residue.q01": "chapter",
+    "fill.residue.q02": "chapter",
+    "fill.residue.q03": "chapter",
+    "fill.residue.q04": "chapter",
+    "fill.residue.q05": "shared",
+    "fill.residue.q06": "synthesis",
+    "fill.affine-morphism.q01": "chapter",
+    "fill.affine-morphism.q02": "chapter",
+    "fill.affine-morphism.q03": "chapter",
+    "fill.affine-morphism.q04": "chapter",
+    "fill.affine-morphism.q05": "shared",
+    "fill.affine-morphism.q06": "shared",
+    "fill.dimension.q01": "chapter",
+    "fill.dimension.q02": "chapter",
+    "fill.dimension.q03": "chapter",
+    "fill.dimension.q04": "chapter",
+    "fill.dimension.q05": "shared",
+    "fill.fiber-product.q01": "chapter",
+    "fill.fiber-product.q02": "chapter",
+    "fill.fiber-product.q03": "chapter",
+    "fill.fiber-product.q04": "chapter",
+    "fill.fiber-product.q05": "shared",
+    "fill.fiber-product.q06": "synthesis",
+    "fill.coupling.q01": "chapter",
+    "fill.coupling.q02": "chapter",
+    "fill.coupling.q03": "chapter",
+    "fill.coupling.q04": "chapter",
+    "fill.coupling.q05": "shared",
+    "fill.coupling.q06": "synthesis",
+    "fill.hitting.q01": "chapter",
+    "fill.hitting.q02": "chapter",
+    "fill.hitting.q03": "chapter",
+    "fill.hitting.q04": "chapter",
+    "fill.hitting.q05": "shared",
+    "fill.hitting.q06": "shared",
+    "fill.eilenberg-maclane.q01": "chapter",
+    "fill.eilenberg-maclane.q02": "chapter",
+    "fill.eilenberg-maclane.q03": "chapter",
+    "fill.eilenberg-maclane.q04": "chapter",
+    "fill.eilenberg-maclane.q05": "shared",
+    "fill.eilenberg-maclane.q06": "synthesis"
+  },
+  "mappings": {
+    "carmo-rg/5": [
+      "fill.jacobi"
+    ],
+    "carmo-rg/6": [
+      "fill.submanifold"
+    ],
+    "jost/5": [
+      "fill.submanifold"
+    ],
+    "gallot/5": [
+      "fill.submanifold"
+    ],
+    "carmo/5": [
+      "fill.submanifold"
+    ],
+    "carmo-rg/8": [
+      "fill.spaceform"
+    ],
+    "jost/3": [
+      "fill.hodge"
+    ],
+    "morita/4": [
+      "fill.hodge"
+    ],
+    "forster/19": [
+      "fill.hodge"
+    ],
+    "varolin/9": [
+      "fill.hodge"
+    ],
+    "switzer/16": [
+      "fill.characteristic"
+    ],
+    "morita/6": [
+      "fill.characteristic"
+    ],
+    "dk/1": [
+      "fill.chain"
+    ],
+    "fomenko-fuchs/2": [
+      "fill.chain"
+    ],
+    "crossley/9": [
+      "fill.chain"
+    ],
+    "crossley/10": [
+      "fill.chain"
+    ],
+    "dk/3": [
+      "fill.cup"
+    ],
+    "switzer/13": [
+      "fill.cup"
+    ],
+    "switzer/14": [
+      "fill.duality"
+    ],
+    "varolin/10": [
+      "fill.uniformization"
+    ],
+    "freitag2/3": [
+      "fill.uniformization"
+    ],
+    "fk/4": [
+      "fill.uniformization"
+    ],
+    "donaldson/10": [
+      "fill.uniformization"
+    ],
+    "varolin/13": [
+      "fill.rr"
+    ],
+    "forster/16": [
+      "fill.rr"
+    ],
+    "donaldson/6": [
+      "fill.elliptic-functions"
+    ],
+    "simon-bca/10": [
+      "fill.elliptic-functions"
+    ],
+    "forster/29": [
+      "fill.holomorphic-bundle"
+    ],
+    "swan/7": [
+      "fill.localizations"
+    ],
+    "milnor-k/13": [
+      "fill.dedekind"
+    ],
+    "kallenberg/15": [
+      "fill.poisson-process"
+    ],
+    "kallenberg/16": [
+      "fill.levy"
+    ],
+    "karatzas-shreve/5": [
+      "fill.sde"
+    ],
+    "legall/8": [
+      "fill.sde"
+    ],
+    "oksendal/5": [
+      "fill.sde"
+    ],
+    "revuz-yor/9": [
+      "fill.sde"
+    ],
+    "kallenberg/33": [
+      "fill.sde"
+    ],
+    "rudin-fa/10": [
+      "fill.banach-algebra"
+    ],
+    "rudin-fa/11": [
+      "fill.banach-algebra"
+    ],
+    "forster/27": [
+      "fill.riemann-mapping"
+    ],
+    "remmert/10": [
+      "fill.residue"
+    ],
+    "remmert/12": [
+      "fill.residue"
+    ],
+    "remmert/13": [
+      "fill.residue"
+    ],
+    "vakil/7": [
+      "fill.affine-morphism"
+    ],
+    "vakil/9": [
+      "fill.affine-morphism"
+    ],
+    "vakil/12": [
+      "fill.dimension"
+    ],
+    "vakil/10": [
+      "fill.fiber-product"
+    ],
+    "levin-peres/5": [
+      "fill.coupling"
+    ],
+    "levin-peres/10": [
+      "fill.hitting"
+    ],
+    "dk/7": [
+      "fill.eilenberg-maclane"
+    ],
+    "carmo/2": [
+      "ca-line"
+    ],
+    "cheeger-ebin/5": [
+      "next.geodesic"
+    ],
+    "chavel/3": [
+      "next.riemann-metric"
+    ],
+    "chavel/4": [
+      "next.coverings"
+    ],
+    "mccleary/1": [
+      "next.spectral-sequence"
+    ],
+    "switzer/15": [
+      "next.spectral-sequence"
+    ],
+    "mccleary/6": [
+      "next.serre-ss"
+    ],
+    "mccleary/9": [
+      "at.pi1"
+    ],
+    "switzer/1": [
+      "cat.basic"
+    ],
+    "swan/1": [
+      "cat.basic"
+    ],
+    "vakil/1": [
+      "cat.basic"
+    ],
+    "dk/2": [
+      "ha.exact"
+    ],
+    "switzer/10": [
+      "at.homology"
+    ],
+    "crossley/2": [
+      "top.continuity"
+    ],
+    "steen/3": [
+      "top.compact"
+    ],
+    "steen/4": [
+      "top.connected"
+    ],
+    "steen/5": [
+      "ra.metric"
+    ],
+    "crossley/6": [
+      "next.homotopy"
+    ],
+    "crossley/8": [
+      "next.homotopy"
+    ],
+    "forster/6": [
+      "next.sheaf"
+    ],
+    "forster/9": [
+      "next.forms"
+    ],
+    "forster/10": [
+      "next.forms"
+    ],
+    "freitag2/2": [
+      "ex.laplace"
+    ],
+    "varolin/7": [
+      "ex.laplace"
+    ],
+    "freitag2/5": [
+      "ex.scv"
+    ],
+    "varolin/1": [
+      "next.holomorphic"
+    ],
+    "donaldson/1": [
+      "next.holomorphic"
+    ],
+    "varolin/3": [
+      "next.riemann-surface"
+    ],
+    "fk/3": [
+      "next.riemann-surface"
+    ],
+    "donaldson/8": [
+      "next.riemann-surface"
+    ],
+    "vakil/15": [
+      "next.divisor"
+    ],
+    "donaldson/12": [
+      "next.divisor"
+    ],
+    "needham/7": [
+      "next.cauchy"
+    ],
+    "needham/8": [
+      "next.cauchy"
+    ],
+    "needham/9": [
+      "next.cauchy"
+    ],
+    "remmert/6": [
+      "next.cauchy"
+    ],
+    "needham/1": [
+      "ca-complex"
+    ],
+    "remmert/0": [
+      "ca-complex"
+    ],
+    "remmert/4": [
+      "ca-complex-power"
+    ],
+    "forster/11": [
+      "ex.linear-ode"
+    ],
+    "swan/15": [
+      "next.kone"
+    ],
+    "swan/9": [
+      "ag.spec"
+    ],
+    "karoubi/4": [
+      "next.bott"
+    ],
+    "vakil/26": [
+      "next.depth"
+    ],
+    "vakil/24": [
+      "def.flat"
+    ],
+    "vakil/23": [
+      "ha.derived"
+    ],
+    "rudin-fa/6": [
+      "ex.distributions"
+    ],
+    "rudin-fa/7": [
+      "ex.ftransform"
+    ],
+    "rudin-fa/13": [
+      "ex.selfadjoint"
+    ],
+    "schaefer/6": [
+      "ex.cstar"
+    ],
+    "durrett/6": [
+      "ex.ergodic"
+    ],
+    "kallenberg/25": [
+      "ex.ergodic"
+    ],
+    "kallenberg/14": [
+      "next.brownian"
+    ],
+    "kallenberg/18": [
+      "next.ito"
+    ],
+    "kallenberg/19": [
+      "next.martingale"
+    ],
+    "kallenberg/23": [
+      "next.limit-laws"
+    ],
+    "durrett/8": [
+      "pr-walk"
+    ],
+    "feller2/12": [
+      "pr-walk"
+    ],
+    "feller2/11": [
+      "pr-renewal"
+    ],
+    "kallenberg/12": [
+      "pr-renewal"
+    ],
+    "levin-peres/3": [
+      "pr-mcmc"
+    ],
+    "marg/6": [
+      "next.compact-lie"
+    ],
+    "marg/4": [
+      "next.smooth"
+    ],
+    "marg/8": [
+      "next.transverse"
+    ],
+    "marg/11": [
+      "next.transverse"
+    ]
+  },
+  "stats": {
+    "added": 155,
+    "types": {
+      "definition": 77,
+      "theorem": 27,
+      "exercise": 26,
+      "application": 25
+    },
+    "roles": {
+      "chapter": 104,
+      "shared": 38,
+      "synthesis": 13
+    },
+    "topics": 26,
+    "written": 21,
+    "chapters": 1961,
+    "newChapters": 115,
+    "totalChapters": 5451,
+    "reusedOnly": 65,
+    "newPoolChapters": 50,
+    "touchedBooks": 36,
+    "filledBooks": [
+      "carmo",
+      "morita"
+    ],
+    "playableBooks": 432,
+    "totalWritten": 601,
+    "assertions": 73878,
+    "additionalGradingChecks": 578,
+    "summary": {
+      "registeredIds": 4456,
+      "distinctPrompts": 4309,
+      "rolesById": {
+        "chapter": 3153,
+        "shared": 1076,
+        "synthesis": 227
+      },
+      "distinctRole": {
+        "chapter": 3008,
+        "shared": 1076,
+        "synthesis": 225
+      },
+      "heldAliasGroups": 0,
+      "legacyCandidates": 97,
+      "booksWithCandidates": 387,
+      "fieldsWithCandidates": 54,
+      "nonemptyFields": 55,
+      "totalBooks": 435,
+      "fieldSampleThreshold": 5,
+      "fieldsWithFiveCandidates": 53,
+      "assignedIds": 4451,
+      "assignedDistinctPrompts": 4305,
+      "assignedDistinctRole": {
+        "chapter": 3004,
+        "shared": 1076,
+        "synthesis": 225
+      },
+      "assignedBossWritten": 389,
+      "unassignedIds": 5,
+      "unassignedDistinctPrompts": 4
+    },
+    "areas": [
+      [
+        "foundations",
+        38,
+        40
+      ],
+      [
+        "combinatorics",
+        8,
+        8
+      ],
+      [
+        "algebra",
+        58,
+        63
+      ],
+      [
+        "representations",
+        31,
+        34
+      ],
+      [
+        "analysis",
+        100,
+        106
+      ],
+      [
+        "geometry",
+        72,
+        82
+      ],
+      [
+        "numbers",
+        30,
+        31
+      ],
+      [
+        "applied",
+        36,
+        36
+      ],
+      [
+        "tutorial",
+        10,
+        35
+      ]
+    ],
+    "logs": [
+      [
+        {
+          "tutorialBooks": 40,
+          "tutorialStages": 523,
+          "playableBooks": 432,
+          "covered": 1961,
+          "distinctPrompts": 4305
+        }
+      ],
+      [
+        {
+          "bossClassification": {
+            "chapter": 3008,
+            "shared": 1076,
+            "synthesis": 225
+          },
+          "booksWithCandidates": 387
+        }
+      ]
+    ]
+  }
+}

@@ -97,21 +97,27 @@ MA.ui = (() => {
   const confirmBox = (title, text, ok = tr('확인', 'Confirm')) => dialog(title, h('p', null, text), [{ label: tr('취소', 'Cancel'), value: false }, { label: ok, value: true, primary: true }]);
 
   async function chapterChallenge(book, stage) {
-    const questions = MA.challenge.draw(book.id, stage.n);
+    const questions = MA.challenge.drawForPlayer(book.id, stage.n);
     if (!questions.length) return false;
     const title = stage.label + '. ' + stage.title;
     const groups = questions.map((q, i) => h('fieldset', { class: 'quiz-question' },
       h('legend', null, (i + 1) + '. ' + q.prompt),
+      q.written ? h('label', {class:'quiz-written'},
+        h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
+        h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), choice))));
     const body = h('div', { class: 'quiz' },
       h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);
     const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
     const submit = document.querySelector('#dialogWrap [data-dialog=true]');
     submit.disabled = true;
-    body.addEventListener('change', () => { submit.disabled = groups.some(g => !g.querySelector('input:checked')) });
+    const valueAt=i=>groups[i].querySelector(questions[i].written?'input[type=text]':'input:checked')?.value??'';
+    const readiness=()=>{submit.disabled=questions.some((q,i)=>!valueAt(i).trim())};
+    body.addEventListener('change',readiness);
+    body.addEventListener('input',readiness);
     groups[0].querySelector('input').focus();
     if (!await result) return false;
-    const missed = questions.filter((q, i) => groups[i].querySelector('input:checked')?.value !== q.answer);
+    const missed = questions.filter((q, i) => !MA.challenge.grade(q,valueAt(i)));
     if (!missed.length) return true;
     const review = h('div', null, h('p', null, (questions.length - missed.length) + ' / ' + questions.length + tr(' 정답 · 다시 도전할 수 있어요.', ' correct. You can try again.')),
       missed.map(q => h('section', null, h('h3', null, q.prompt), h('strong', null, q.answer), h('p', null, q.why))));

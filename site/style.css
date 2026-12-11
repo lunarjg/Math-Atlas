@@ -243,3 +243,6 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 @media (min-width: 701px) and (max-width: 1050px) {
   #tools .row .px-btn span { display: none }
 }
+
+.quiz-question .quiz-written { display:grid; gap:6px; cursor:text }
+.quiz-written input { box-sizing:border-box; width:100%; min-height:44px; font:inherit; color:inherit; background:transparent; border:1px solid var(--shade); padding:8px }
