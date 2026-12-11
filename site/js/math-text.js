@@ -77,12 +77,108 @@ MA.mathText = (() => {
     if(pos<text.length)out.push({kind:'text',text:text.slice(pos)});
     return out;
   }
+  // Display-only conversion of known expressions and unambiguous atomic scripts.
+  // Do not infer arbitrary formula boundaries from prose.
+  const authored = new Map(Object.entries({
+    'Gal(F₈₁/F₃)': '\\operatorname{Gal}(\\mathbb F_{81}/\\mathbb F_3)',
+    'Gal(ℚ(√2,√3)/ℚ)': '\\operatorname{Gal}(\\mathbb Q(\\sqrt{2},\\sqrt{3})/\\mathbb Q)',
+    'Gal(L/K)◁Gal(L/F)': '\\operatorname{Gal}(L/K)\\triangleleft\\operatorname{Gal}(L/F)',
+    'Gal(L/K)': '\\operatorname{Gal}(L/K)',
+    'Gal(K/F)': '\\operatorname{Gal}(K/F)',
+    'Gal(L/F)≅S₃': '\\operatorname{Gal}(L/F)\\cong S_3',
+    'Gal(L/F)': '\\operatorname{Gal}(L/F)',
+    'H≤Gal(L/F)': 'H\\le\\operatorname{Gal}(L/F)',
+    '[L:Lᴴ]=|H|': '[L:L^H]=|H|',
+    '[Lᴴ:F]=|H|': '[L^H:F]=|H|',
+    '[L:Lᴴ]=[L:F]': '[L:L^H]=[L:F]',
+    'ℚ(ζ₇)/ℚ': '\\mathbb Q(\\zeta_7)/\\mathbb Q',
+    '(ℤ/7ℤ)×': '(\\mathbb Z/7\\mathbb Z)^\\times',
+    '81=3⁴': '81=3^4',
+    'x↦x³': 'x\\mapsto x^3',
+    'x↦x⁴': 'x\\mapsto x^4',
+    'x³−2': 'x^3-2',
+    '∛2': '\\sqrt[3]{2}',
+    'C₂×C₂': 'C_2\\times C_2',
+    'C₄×C₆': 'C_4\\times C_6',
+    'C₄×C₄': 'C_4\\times C_4',
+    'Cₘ×Cₙ': 'C_m\\times C_n',
+    'n/gcd(n,k)': '\\frac{n}{\\gcd(n,k)}',
+    '|H||K|/|H∩K|': '\\frac{|H||K|}{|H\\cap K|}',
+    'ℤ/12ℤ': '\\mathbb Z/12\\mathbb Z',
+    'Ext¹_ℤ': '\\operatorname{Ext}^1_{\\mathbb Z}'
+  }));
+  const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
+  const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
+  const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
+  const letters=Object.keys(bb).join('')+Object.keys(greek).join('');
+  const scriptChars=Object.keys(sub).join('')+Object.keys(sup).join('');
+  const unicodeScript='['+scriptChars+']';
+  const asciiScript='[_^](?:\\{[A-Za-z0-9+\\-]+\\}|[0-9]+|[A-Za-z]|['+letters+'])';
+  const suffixAtom='(?:'+unicodeScript+'+|'+asciiScript+')';
+  const atomBase='(?:[A-Za-z]|[0-9]+|['+letters+']|(?:Ext|Tor|Hom|End|GL|SL|PSL|PGL))';
+  const atom=new RegExp('^('+atomBase+')('+suffixAtom+'+)(?![A-Za-z0-9_{}^'+scriptChars+'])','u');
+  const scriptAtom=new RegExp(unicodeScript+'+|'+asciiScript,'gu');
+  const translateBase=s=>Object.hasOwn(bb,s)?'\\mathbb{'+bb[s]+'}':Object.hasOwn(greek,s)?'\\'+greek[s]:/^(Ext|Tor|Hom|End|GL|SL|PSL|PGL)$/.test(s)?'\\operatorname{'+s+'}':s;
+  const translatedScript=s=>[...s].map(ch=>translateBase(ch)).join(' ');
+  const authoredPattern=new RegExp('(?:'+[...authored.keys()].sort((a,b)=>b.length-a.length).map(escapeRE).join('|')+')(?![A-Za-z0-9_^'+scriptChars+'])','gu');
+  function atomicParts(text){
+    const out=[];let pos=0,plain=0;
+    const emit=(raw,tex)=>{if(pos>plain)out.push({kind:'text',text:text.slice(plain,pos)});out.push({kind:'tex',raw,tex,display:false,converted:true});pos+=raw.length;plain=pos;};
+    while(pos<text.length){
+      const ch=text[pos], before=text[pos-1]||'';
+      if(!/[A-Za-z0-9_\\^{}]/.test(before)){
+        const m=atom.exec(text.slice(pos));
+        if(m){
+          let scriptsSeen=new Set(), code=translateBase(m[1]), valid=true;
+          for(const entry of m[2].matchAll(scriptAtom)){
+            let groups=[];
+            if(entry[0][0]==='_'||entry[0][0]==='^'){
+              groups.push([entry[0][0],entry[0].slice(1).replace(/^\{|\}$/g,'')]);
+            } else {
+              for(const v of entry[0]){
+                const role=Object.hasOwn(sub,v)?'_':'^', val=(role==='_'?sub:sup)[v];
+                if(groups.at(-1)?.[0]===role)groups.at(-1)[1]+=val;else groups.push([role,val]);
+              }
+            }
+            for(const [role,val] of groups){
+              if(scriptsSeen.has(role)||!val){valid=false;break;}
+              scriptsSeen.add(role);
+              code+=role+'{'+(Object.hasOwn(bb,val)||Object.hasOwn(greek,val)?translateBase(val):val)+'}';
+            }
+          }
+          if(valid){emit(m[0],code);continue;}
+          pos+=m[0].length;continue;
+        }
+        // Isolated blackboard symbols only. Don't split ℝP or ℂP.
+        if(Object.hasOwn(bb,ch)&&!/[A-Za-z0-9_^{}]/.test(text[pos+1]||'')&&!Object.hasOwn(sub,text[pos+1])&&!Object.hasOwn(sup,text[pos+1])){
+          emit(ch,translateBase(ch));continue;
+        }
+      }
+      pos++;
+    }
+    if(plain<text.length)out.push({kind:'text',text:text.slice(plain)});
+    return out;
+  }
+  function migratedParts(text, strict=false) {
+    return texParts(text,strict).flatMap(p=>{
+      if(p.kind==='tex')return [p];
+      const out=[];let last=0;
+      for(const m of p.text.matchAll(authoredPattern)){
+        if(/[A-Za-z0-9_\\^]/.test(p.text[m.index-1]||''))continue;
+        if(m.index>last)out.push(...atomicParts(p.text.slice(last,m.index)));
+        out.push({kind:'tex',raw:m[0],tex:authored.get(m[0]),display:false,converted:true});
+        last=m.index+m[0].length;
+      }
+      if(last<p.text.length)out.push(...atomicParts(p.text.slice(last)));
+      return out;
+    });
+  }
   const options=display=>({displayMode:display,output:'htmlAndMathml',trust:false,
     throwOnError:true,strict:'error',maxExpand:500,maxSize:20,macros:{}});
   function render(text) {
     const root=document.createElement('span');
     root.className='math-text';
-    for(const p of texParts(text)){
+    for(const p of migratedParts(text)){
       if(p.kind==='text'){root.append(renderLegacy(p.text));continue;}
       const node=document.createElement('span');
       node.className=p.display?'math-display':'math-inline';
@@ -96,5 +192,5 @@ MA.mathText = (() => {
     }
     return root;
   }
-  return {parts,texParts,options,render};
+  return {parts,texParts,migratedParts,options,render};
 })();
