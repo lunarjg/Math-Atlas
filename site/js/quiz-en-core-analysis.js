@@ -1,4 +1,4 @@
-// Authored English translations of core analysis and linear algebra.
+// Authored English translations of the entire core analysis and linear algebra bank.
 'use strict';
 MA.quizEnglish.register({
   "la.basis.span": {
@@ -1957,6 +1957,772 @@ MA.quizEnglish.register({
       "It converges uniformly to zero, but its derivatives do not converge uniformly to zero.",
       "It does not converge uniformly.",
       "Its derivatives also converge uniformly to zero."
+    ]
+  },
+  "ra.uniform.geometric": {
+    "source": [
+      "[−1/2,1/2]에서 Σₙ≥0 xⁿ은?",
+      "|xⁿ|≤2⁻ⁿ이며 수렴 기하급수로 지배된다.",
+      "M-test로 균등수렴한다",
+      "항상 발산한다",
+      "x=0에서만 수렴한다"
+    ],
+    "en": [
+      "What is true of the series \\(\\sum_{n\\ge0}x^n\\) on \\([-1/2,1/2]\\)?",
+      "Since \\(|x^n|\\le2^{-n}\\), the terms are dominated by a convergent geometric series.",
+      "It converges uniformly by the M-test.",
+      "It always diverges.",
+      "It converges only at \\(x=0\\)."
+    ]
+  },
+  "ra.uniform.cauchy": {
+    "source": [
+      "실수값 함수열의 균등 Cauchy 조건은 무엇을 보장하는가?",
+      "각 점에서 ℝ의 완비성을 적용하고 균등 Cauchy 부등식에서 극한을 취한다.",
+      "실수값 함수로의 균등수렴",
+      "모든 항의 연속성",
+      "모든 항의 미분가능성"
+    ],
+    "en": [
+      "What does the uniform Cauchy condition guarantee for a sequence of real-valued functions?",
+      "Apply completeness of \\(\\mathbb R\\) at each point, then take the limit in the uniform Cauchy inequality.",
+      "Uniform convergence to a real-valued function",
+      "Continuity of every term",
+      "Differentiability of every term"
+    ]
+  },
+  "ra.uniform.sup": {
+    "source": [
+      "f_n(x)=x/(1+nx), x∈[0,∞)와 0 사이 uniform distance는?",
+      "증가함수의 supremum은 1/n이다.",
+      "1/n",
+      "1/(n+1)",
+      "n+1"
+    ],
+    "en": [
+      "What is the uniform distance from \\(f_n(x)=x/(1+nx)\\), \\(x\\in[0,\\infty)\\), to the zero function?",
+      "The function is increasing and its supremum is \\(1/n\\).",
+      "\\(1/n\\)",
+      "\\(1/(n+1)\\)",
+      "\\(n+1\\)"
+    ]
+  },
+  "ra.uniform.moving": {
+    "source": [
+      "f_n(x)=1_[n,n+1](x) on ℝ는 0으로 균등수렴하는가?",
+      "점별로 0이지만 sup norm은 항상 1이다.",
+      "아니다",
+      "그렇다",
+      "연속이므로 그렇다"
+    ],
+    "en": [
+      "Does \\(f_n(x)=\\mathbf1_{[n,n+1]}(x)\\) converge uniformly to zero on \\(\\mathbb R\\)?",
+      "It converges pointwise to zero, but its supremum norm is always one.",
+      "No.",
+      "Yes.",
+      "Yes, because the functions are continuous."
+    ]
+  },
+  "ra.uniform.cauchybound": {
+    "source": [
+      "∥f_n−f∥∞≤2⁻ⁿ이면 보장되는 수렴 방식은?",
+      "sup norm 오차가 0으로 간다.",
+      "uniform convergence",
+      "점별수렴만 가능",
+      "발산"
+    ],
+    "en": [
+      "If \\(\\|f_n-f\\|_\\infty\\le2^{-n}\\), what type of convergence is guaranteed?",
+      "The supremum norm of the error tends to zero.",
+      "Uniform convergence",
+      "Only pointwise convergence",
+      "Divergence"
+    ]
+  },
+  "ra.uniform.powerseries": {
+    "source": [
+      "power series는 유한 양의 수렴반경 R에서 어디서 반드시 균등수렴하는가?",
+      "M-test로 작은 반경에서 절대 majorant를 얻는다.",
+      "모든 닫힌 disk ∣z∣≤r<R",
+      "전체 ∣z∣<R에서 항상",
+      "∣z∣=R에서 항상"
+    ],
+    "en": [
+      "If a power series has a finite positive radius of convergence \\(R\\), where must it converge uniformly?",
+      "The M-test gives an absolutely summable majorant on every smaller closed disk.",
+      "On every closed disk \\(|z|\\le r<R\\)",
+      "Always on the entire open disk \\(|z|<R\\)",
+      "Always on the circle \\(|z|=R\\)"
+    ]
+  },
+  "ra.uniform.product": {
+    "source": [
+      "f_n→f,g_n→g uniformly이고 모든 f_n,g_n이 공통 상수로 유계이면 f_ng_n은?",
+      "곱의 차이를 두 항으로 나눈다.",
+      "fg로 uniformly 수렴",
+      "항상 0으로 수렴",
+      "점별로도 수렴하지 않음"
+    ],
+    "en": [
+      "Suppose \\(f_n\\to f\\) and \\(g_n\\to g\\) uniformly, and all \\(f_n,g_n\\) are bounded by a common constant. What follows for \\(f_ng_n\\)?",
+      "Split the difference of the products into two terms.",
+      "It converges uniformly to \\(fg\\).",
+      "It always converges to zero.",
+      "It does not even converge pointwise."
+    ]
+  },
+  "measure.basic.sigma": {
+    "source": [
+      "σ-대수는 어떤 연산에 대해 닫혀 있어야 하는가?",
+      "전체집합을 포함하며 여집합과 가산 합집합에 대해 닫혀 있다.",
+      "여집합과 가산 합집합",
+      "모든 비가산 합집합",
+      "유한 합집합만"
+    ],
+    "en": [
+      "Under which operations must a \\(\\sigma\\)-algebra be closed?",
+      "It contains the whole space and is closed under complements and countable unions.",
+      "Complements and countable unions",
+      "All uncountable unions",
+      "Only finite unions"
+    ]
+  },
+  "measure.basic.countable": {
+    "source": [
+      "ℝ의 가산 부분집합의 Lebesgue 측도는?",
+      "각 한 점의 측도가 0이고 가산 부분가법성을 적용한다."
+    ],
+    "en": [
+      "What is the Lebesgue measure of a countable subset of \\(\\mathbb R\\)?",
+      "Each singleton has measure zero; apply countable subadditivity."
+    ]
+  },
+  "measure.basic.cantor": {
+    "source": [
+      "표준 삼진 Cantor 집합에 대해 옳은 것은?",
+      "n단계 남은 구간들의 총 길이는 (2/3)ⁿ→0이다.",
+      "비가산이지만 Lebesgue 측도가 0이다",
+      "가산이며 측도가 1이다",
+      "열린집합이다"
+    ],
+    "en": [
+      "Which statement about the standard ternary Cantor set is true?",
+      "The total length of the intervals remaining at stage \\(n\\) is \\((2/3)^n\\to0\\).",
+      "It is uncountable but has Lebesgue measure zero.",
+      "It is countable and has measure one.",
+      "It is open."
+    ]
+  },
+  "measure.basic.below": {
+    "source": [
+      "가측집합 Aₙ이 증가하여 A=∪Aₙ이면?",
+      "측도의 아래로부터의 연속성이다.",
+      "μ(A)=lim μ(Aₙ)",
+      "μ(A)=Σμ(Aₙ) 항상",
+      "μ(A)=0 항상"
+    ],
+    "en": [
+      "If measurable sets \\(A_n\\) increase to \\(A=\\bigcup_n A_n\\), what holds?",
+      "This is continuity of measure from below.",
+      "\\(\\mu(A)=\\lim_{n\\to\\infty}\\mu(A_n)\\)",
+      "Always \\(\\mu(A)=\\sum_n\\mu(A_n)\\)",
+      "Always \\(\\mu(A)=0\\)"
+    ]
+  },
+  "measure.basic.above": {
+    "source": [
+      "가측집합 Aₙ이 감소하고 μ(A₁)<∞이면?",
+      "유한 측도의 A₁에서 여집합 차집합을 취해 아래로부터의 연속성을 적용한다.",
+      "μ(∩Aₙ)=lim μ(Aₙ)",
+      "μ(∩Aₙ)=Σμ(Aₙ) 항상",
+      "교집합은 항상 공집합이다"
+    ],
+    "en": [
+      "If measurable sets \\(A_n\\) decrease and \\(\\mu(A_1)<\\infty\\), what holds?",
+      "Take relative complements in the finite-measure set \\(A_1\\) and use continuity from below.",
+      "\\(\\mu(\\bigcap_n A_n)=\\lim_{n\\to\\infty}\\mu(A_n)\\)",
+      "Always \\(\\mu(\\bigcap_n A_n)=\\sum_n\\mu(A_n)\\)",
+      "The intersection is always empty."
+    ]
+  },
+  "measure.basic.infinite": {
+    "source": [
+      "ℝ에서 Aₙ=[n,∞) (Lebesgue 측도)의 감소열에 대해?",
+      "위로부터 연속성의 유한 측도 가정이 필요한 반례이다.",
+      "교집합은 공집합이나 각 측도는 ∞이다",
+      "교집합의 측도는 ∞이다",
+      "각 측도는 0이다"
+    ],
+    "en": [
+      "For the decreasing sequence \\(A_n=[n,\\infty)\\) in \\(\\mathbb R\\) with Lebesgue measure, what holds?",
+      "This example shows why the finite-measure assumption in continuity from above is needed.",
+      "The intersection is empty, but each set has infinite measure.",
+      "The intersection has infinite measure.",
+      "Each set has measure zero."
+    ]
+  },
+  "measure.basic.borel": {
+    "source": [
+      "ℝ의 Borel σ-대수는 무엇으로 생성되는가?",
+      "Borel σ-대수의 정의이다.",
+      "열린집합들",
+      "유한집합들만",
+      "가산집합들만"
+    ],
+    "en": [
+      "What generates the Borel \\(\\sigma\\)-algebra on \\(\\mathbb R\\)?",
+      "This is the definition of the Borel \\(\\sigma\\)-algebra.",
+      "The open sets",
+      "Only the finite sets",
+      "Only the countable sets"
+    ]
+  },
+  "measure.basic.complete": {
+    "source": [
+      "완비 측도공간에서 측도 0인 가측집합의 모든 부분집합은?",
+      "측도의 완비성이 영집합의 부분집합까지 포함한다.",
+      "가측이고 측도 0이다",
+      "반드시 Borel 집합이다",
+      "반드시 공집합이다"
+    ],
+    "en": [
+      "In a complete measure space, what is true of every subset of a measurable set of measure zero?",
+      "Completeness includes all subsets of null sets.",
+      "It is measurable and has measure zero.",
+      "It must be Borel.",
+      "It must be empty."
+    ]
+  },
+  "measure.basic.union": {
+    "source": [
+      "μ(A)=5, μ(B)=4, μ(A∩B)=2인 가측집합의 μ(A∪B)는?",
+      "유한 측도에서 포함배제 공식이다."
+    ],
+    "en": [
+      "If measurable sets satisfy \\(\\mu(A)=5,\\ \\mu(B)=4,\\ \\mu(A\\cap B)=2\\), what is \\(\\mu(A\\cup B)\\)?",
+      "Use the inclusion-exclusion formula for sets of finite measure."
+    ]
+  },
+  "measure.basic.prob": {
+    "source": [
+      "확률공간의 전체집합 Ω의 측도는?",
+      "확률측도는 μ(Ω)=1로 정규화한 측도이다."
+    ],
+    "en": [
+      "What is the measure of the entire sample space \\(\\Omega\\) in a probability space?",
+      "A probability measure is normalized so that \\(\\mu(\\Omega)=1\\)."
+    ]
+  },
+  "measure.integration.simple": {
+    "source": [
+      "서로소 가측집합 A,B에서 μ(A)=2, μ(B)=3이면 ∫(4·1_A+2·1_B)는?",
+      "단순함수 적분은 4·2+2·3이다."
+    ],
+    "en": [
+      "Suppose disjoint measurable sets \\(A,B\\) satisfy \\(\\mu(A)=2,\\ \\mu(B)=3\\). Compute \\(\\int(4\\mathbf1_A+2\\mathbf1_B)\\,d\\mu\\).",
+      "The integral of the simple function is \\(4\\cdot2+2\\cdot3\\)."
+    ]
+  },
+  "measure.integration.mct": {
+    "source": [
+      "비음 가측함수 fₙ이 점별 단조 증가하여 f로 수렴하면?",
+      "monotone convergence theorem이다.",
+      "∫fₙ→∫f (∞ 허용)",
+      "f는 반드시 적분가능하다",
+      "fₙ은 반드시 균등수렴한다"
+    ],
+    "en": [
+      "If nonnegative measurable functions \\(f_n\\) increase pointwise to \\(f\\), what follows?",
+      "This is the monotone convergence theorem.",
+      "\\(\\int f_n\\to\\int f\\), allowing \\(+\\infty\\)",
+      "The function \\(f\\) must be integrable.",
+      "The sequence \\(f_n\\) must converge uniformly."
+    ]
+  },
+  "measure.integration.fatou": {
+    "source": [
+      "비음 가측함수열에 대한 Fatou 보조정리는?",
+      "infₖ≥ₙ fₖ에 monotone convergence를 적용한다.",
+      "∫liminf fₙ≤liminf∫fₙ",
+      "∫liminf fₙ≥liminf∫fₙ 항상",
+      "항상 두 값이 같다"
+    ],
+    "en": [
+      "What does Fatou's lemma state for a sequence of nonnegative measurable functions?",
+      "Apply monotone convergence to \\(\\inf_{k\\ge n}f_k\\).",
+      "\\(\\int\\liminf_{n\\to\\infty}f_n\\le\\liminf_{n\\to\\infty}\\int f_n\\)",
+      "Always \\(\\int\\liminf_{n\\to\\infty}f_n\\ge\\liminf_{n\\to\\infty}\\int f_n\\)",
+      "The two quantities are always equal."
+    ]
+  },
+  "measure.integration.dct": {
+    "source": [
+      "가측함수열 fₙ이 가측함수 f로 a.e. 수렴하고 |fₙ|≤g a.e., g가 적분가능하면?",
+      "dominated convergence theorem이다.",
+      "∫fₙ→∫f 및 ∫|fₙ−f|→0",
+      "fₙ은 균등수렴한다",
+      "f는 반드시 연속이다"
+    ],
+    "en": [
+      "Suppose measurable functions \\(f_n\\) converge almost everywhere to a measurable function \\(f\\), and \\(|f_n|\\le g\\) almost everywhere for an integrable \\(g\\). What follows?",
+      "This is the dominated convergence theorem.",
+      "\\(\\int f_n\\to\\int f\\) and \\(\\int|f_n-f|\\to0\\)",
+      "The sequence \\(f_n\\) converges uniformly.",
+      "The function \\(f\\) must be continuous."
+    ]
+  },
+  "measure.integration.mass": {
+    "source": [
+      "[0,1]에서 fₙ=n·1_(0,1/n)의 점별극한과 적분의 관계는?",
+      "높이 n과 구간 길이 1/n의 곱은 1이다. 지배수렴 가정 없이 적분 교환은 실패한다.",
+      "점별극한은 0이지만 각 적분은 1이다",
+      "점별극한은 1이다",
+      "각 적분은 0이다"
+    ],
+    "en": [
+      "On \\([0,1]\\), how are the pointwise limit and integrals of \\(f_n=n\\mathbf1_{(0,1/n)}\\) related?",
+      "The height \\(n\\) times the interval length \\(1/n\\) is one. Without domination, interchanging limit and integral can fail.",
+      "The pointwise limit is zero, but every integral equals one.",
+      "The pointwise limit is one.",
+      "Every integral is zero."
+    ]
+  },
+  "measure.integration.ae": {
+    "source": [
+      "적분가능한 두 함수가 a.e. 같으면?",
+      "영집합에서의 변경은 Lebesgue 적분에 영향을 주지 않는다.",
+      "적분값이 같다",
+      "모든 점에서 같다",
+      "둘 다 연속이다"
+    ],
+    "en": [
+      "If two integrable functions agree almost everywhere, what follows?",
+      "Changing a function on a null set does not affect its Lebesgue integral.",
+      "Their integrals are equal.",
+      "They agree everywhere.",
+      "Both functions are continuous."
+    ]
+  },
+  "measure.integration.zero": {
+    "source": [
+      "비음 가측함수 f의 적분이 0이면?",
+      "{f≥1/n}의 측도가 모두 0이므로 {f>0}도 영집합이다.",
+      "f=0 a.e.",
+      "f=0 everywhere",
+      "f가 반드시 미분가능"
+    ],
+    "en": [
+      "If a nonnegative measurable function \\(f\\) has integral zero, what follows?",
+      "Every set \\(\\{f\\ge1/n\\}\\) has measure zero, so \\(\\{f>0\\}\\) is also null.",
+      "\\(f=0\\) almost everywhere",
+      "\\(f=0\\) everywhere",
+      "The function \\(f\\) must be differentiable."
+    ]
+  },
+  "measure.integration.indicator": {
+    "source": [
+      "[0,1]에서 유리수의 지시함수의 Lebesgue 적분은?",
+      "유리수 집합은 가산이며 측도 0이다."
+    ],
+    "en": [
+      "What is the Lebesgue integral of the indicator of the rational numbers on \\([0,1]\\)?",
+      "The rationals are countable and have measure zero."
+    ]
+  },
+  "measure.integration.product": {
+    "source": [
+      "σ-유한 측도공간의 곱에서 비음 가측함수의 반복적분 교환을 보장하는 정리는?",
+      "비음 함수에서는 적분이 ∞인 경우도 Tonelli 정리가 적용된다.",
+      "Tonelli 정리",
+      "중간값 정리",
+      "Rolle 정리"
+    ],
+    "en": [
+      "Which theorem permits interchange of iterated integrals of a nonnegative measurable function on a product of \\(\\sigma\\)-finite measure spaces?",
+      "Tonelli's theorem applies to nonnegative functions even when the integral is infinite.",
+      "Tonelli's theorem",
+      "The intermediate value theorem",
+      "Rolle's theorem"
+    ]
+  },
+  "measure.integration.integrable": {
+    "source": [
+      "실수값 가측함수 f의 Lebesgue 적분가능성의 조건은?",
+      "양의 부분과 음의 부분이 모두 유한해야 한다.",
+      "∫|f|<∞",
+      "∫f⁺=∫f⁻=∞",
+      "f가 반드시 유계"
+    ],
+    "en": [
+      "When is a real-valued measurable function \\(f\\) Lebesgue integrable?",
+      "The integrals of its positive and negative parts must both be finite.",
+      "\\(\\int|f|<\\infty\\)",
+      "\\(\\int f^+=\\int f^-=\\infty\\)",
+      "The function \\(f\\) must be bounded."
+    ]
+  },
+  "measure.lp.holder": {
+    "source": [
+      "1<p,q<∞이고 1/p+1/q=1일 때 Hölder 부등식은?",
+      "켤레지수에 대한 Hölder 부등식이다.",
+      "∫|fg|≤‖f‖ₚ‖g‖_q",
+      "∫|fg|≥‖f‖ₚ‖g‖_q 항상",
+      "‖fg‖ₚ=‖f‖ₚ+‖g‖_q"
+    ],
+    "en": [
+      "For \\(1<p,q<\\infty\\) with \\(1/p+1/q=1\\), what is Hölder's inequality?",
+      "This is Hölder's inequality for conjugate exponents.",
+      "\\(\\int|fg|\\le\\|f\\|_p\\|g\\|_q\\)",
+      "Always \\(\\int|fg|\\ge\\|f\\|_p\\|g\\|_q\\)",
+      "\\(\\|fg\\|_p=\\|f\\|_p+\\|g\\|_q\\)"
+    ]
+  },
+  "measure.lp.minkowski": {
+    "source": [
+      "1≤p≤∞에서 Lᵖ 노름의 삼각부등식은?",
+      "Minkowski 부등식이다.",
+      "‖f+g‖ₚ≤‖f‖ₚ+‖g‖ₚ",
+      "‖f+g‖ₚ≥‖f‖ₚ+‖g‖ₚ 항상",
+      "‖f+g‖ₚ=0 항상"
+    ],
+    "en": [
+      "For \\(1\\le p\\le\\infty\\), what is the triangle inequality for the \\(L^p\\) norm?",
+      "This is Minkowski's inequality.",
+      "\\(\\|f+g\\|_p\\le\\|f\\|_p+\\|g\\|_p\\)",
+      "Always \\(\\|f+g\\|_p\\ge\\|f\\|_p+\\|g\\|_p\\)",
+      "Always \\(\\|f+g\\|_p=0\\)"
+    ]
+  },
+  "measure.lp.complete": {
+    "source": [
+      "측도공간의 Lᵖ 공간 (1≤p≤∞)은?",
+      "a.e. 동치류로 정의한 Lᵖ는 완비 노름공간이다.",
+      "Banach 공간이다",
+      "항상 유한 차원이다",
+      "항상 Hilbert 공간이다"
+    ],
+    "en": [
+      "What is true of \\(L^p\\) on a measure space for \\(1\\le p\\le\\infty\\)?",
+      "Defined as equivalence classes modulo equality almost everywhere, \\(L^p\\) is a complete normed space.",
+      "It is a Banach space.",
+      "It is always finite-dimensional.",
+      "It is always a Hilbert space."
+    ]
+  },
+  "measure.lp.embedding": {
+    "source": [
+      "유한 측도공간에서 1≤p<q≤∞이면?",
+      "Hölder 부등식으로 ‖f‖ₚ≤μ(X)^(1/p−1/q)‖f‖_q이다.",
+      "L^q⊆Lᵖ",
+      "Lᵖ⊆L^q 항상",
+      "두 공간은 항상 같다"
+    ],
+    "en": [
+      "On a finite measure space, what holds if \\(1\\le p<q\\le\\infty\\)?",
+      "Hölder's inequality gives \\(\\|f\\|_p\\le\\mu(X)^{1/p-1/q}\\|f\\|_q\\).",
+      "\\(L^q\\subseteq L^p\\)",
+      "Always \\(L^p\\subseteq L^q\\)",
+      "The two spaces are always equal."
+    ]
+  },
+  "measure.lp.indicator": {
+    "source": [
+      "Lebesgue 측도에서 [0,9]의 지시함수의 L² 노름은?",
+      "제곱 적분이 9이므로 노름은 √9이다."
+    ],
+    "en": [
+      "What is the \\(L^2\\) norm of the indicator of \\([0,9]\\) with respect to Lebesgue measure?",
+      "The integral of its square is nine, so the norm is \\(\\sqrt9\\)."
+    ]
+  },
+  "measure.lp.power": {
+    "source": [
+      "(0,1)에서 f(x)=x^(-1/3)는 L²에 속하는가?",
+      "∫₀¹ x^(-2/3) dx=3<∞이지만 f는 유계가 아니다.",
+      "속한다",
+      "속하지 않는다",
+      "f가 유계이므로 속한다"
+    ],
+    "en": [
+      "Does \\(f(x)=x^{-1/3}\\) on \\((0,1)\\) belong to \\(L^2\\)?",
+      "We have \\(\\int_0^1 x^{-2/3}\\,dx=3<\\infty\\), although \\(f\\) is unbounded.",
+      "Yes.",
+      "No.",
+      "Yes, because \\(f\\) is bounded."
+    ]
+  },
+  "measure.lp.infty": {
+    "source": [
+      "[0,1]에서 f(x)=1 (x≠0), f(0)=10일 때 L∞ 노름은?",
+      "essential supremum은 영집합인 {0}에서의 값을 무시한다."
+    ],
+    "en": [
+      "On \\([0,1]\\), let \\(f(x)=1\\) for \\(x\\ne0\\) and \\(f(0)=10\\). What is its \\(L^\\infty\\) norm?",
+      "The essential supremum ignores values on the null set \\(\\{0\\}\\)."
+    ]
+  },
+  "measure.lp.hilbert": {
+    "source": [
+      "실수 또는 복소 L² 공간에 대해?",
+      "L²의 완비성과 적분 내적을 이용한다.",
+      "표준 적분 내적을 가진 Hilbert 공간이다",
+      "완비가 아니다",
+      "내적을 정의할 수 없다"
+    ],
+    "en": [
+      "What is true of a real or complex \\(L^2\\) space?",
+      "Use completeness of \\(L^2\\) and the integral inner product.",
+      "It is a Hilbert space with the standard integral inner product.",
+      "It is not complete.",
+      "An inner product cannot be defined on it."
+    ]
+  },
+  "measure.lp.convergence": {
+    "source": [
+      "p≥1에서 ‖fₙ−f‖ₚ→0 (p<∞)이면?",
+      "Markov 부등식 μ(|fₙ−f|>ε)≤ε⁻ᵖ‖fₙ−f‖ₚᵖ를 적용한다.",
+      "측도수렴한다",
+      "반드시 균등수렴한다",
+      "반드시 모든 점에서 수렴한다"
+    ],
+    "en": [
+      "If \\(\\|f_n-f\\|_p\\to0\\) for \\(1\\le p<\\infty\\), what follows?",
+      "Apply Markov's inequality: \\(\\mu(\\{|f_n-f|>\\varepsilon\\})\\le\\varepsilon^{-p}\\|f_n-f\\|_p^p\\).",
+      "The sequence converges in measure.",
+      "It must converge uniformly.",
+      "It must converge at every point."
+    ]
+  },
+  "measure.lp.normzero": {
+    "source": [
+      "Lᵖ 노름이 0인 함수는 어떤 동치류에 속하는가?",
+      "노름은 영집합의 변경을 무시한다.",
+      "영함수의 a.e. 동치류",
+      "모든 점에서 1인 함수의 동치류",
+      "반드시 점별로 영함수 자체"
+    ],
+    "en": [
+      "If a function has \\(L^p\\) norm zero, which equivalence class does it belong to?",
+      "The norm ignores changes on null sets.",
+      "The almost-everywhere equivalence class of the zero function",
+      "The equivalence class of the function identically one",
+      "The function must be pointwise identical to zero."
+    ]
+  },
+  "measure.lp.holder-num": {
+    "source": [
+      "Hölder conjugate exponent p=4/3에 대응하는 q는?",
+      "1/p=3/4,1/q=1/4이다."
+    ],
+    "en": [
+      "What is the Hölder conjugate exponent \\(q\\) of \\(p=4/3\\)?",
+      "We have \\(1/p=3/4\\) and \\(1/q=1/4\\)."
+    ]
+  },
+  "measure.lp.norm-l1": {
+    "source": [
+      "[0,2]에서 f(x)=3x의 L¹ norm은?",
+      "∫₀²3x dx=6이다."
+    ],
+    "en": [
+      "What is the \\(L^1\\) norm of \\(f(x)=3x\\) on \\([0,2]\\)?",
+      "\\(\\int_0^2 3x\\,dx=6\\)."
+    ]
+  },
+  "measure.lp.norm-l2": {
+    "source": [
+      "[0,1]에서 f(x)=√(12x)인 함수의 L² norm 제곱은?",
+      "∫₀¹12x dx=6이다."
+    ],
+    "en": [
+      "What is the square of the \\(L^2\\) norm of \\(f(x)=\\sqrt{12x}\\) on \\([0,1]\\)?",
+      "\\(\\int_0^1 12x\\,dx=6\\)."
+    ]
+  },
+  "measure.lp.infinite-counter": {
+    "source": [
+      "ℝ에서 f=1_[0,∞)는 어떤 Lᵖ에 속하는가?",
+      "essential supremum 1이나 유한 p 적분은 ∞이다.",
+      "L∞에만 속하고 유한 p의 Lᵖ에는 속하지 않음",
+      "모든 Lᵖ에 속함",
+      "L∞에도 속하지 않음"
+    ],
+    "en": [
+      "On \\(\\mathbb R\\), to which \\(L^p\\) spaces does \\(f=\\mathbf1_{[0,\\infty)}\\) belong?",
+      "Its essential supremum is one, but its \\(p\\)th-power integral is infinite for finite \\(p\\).",
+      "Only \\(L^\\infty\\), not \\(L^p\\) for any finite \\(p\\)",
+      "Every \\(L^p\\)",
+      "Not even \\(L^\\infty\\)"
+    ]
+  },
+  "measure.lp.dual": {
+    "source": [
+      "1<p<∞, q=p/(p−1)이고 σ-finite measure space에서 (Lᵖ)*의 표준 표현은?",
+      "Hölder와 Radon–Nikodym theorem을 사용한다.",
+      "L^q",
+      "L∞ 항상",
+      "L¹ 항상"
+    ],
+    "en": [
+      "For \\(1<p<\\infty\\), \\(q=p/(p-1)\\), what is the standard representation of \\((L^p)^*\\) on a \\(\\sigma\\)-finite measure space?",
+      "Use Hölder's inequality and the Radon–Nikodym theorem.",
+      "\\(L^q\\)",
+      "Always \\(L^\\infty\\)",
+      "Always \\(L^1\\)"
+    ]
+  },
+  "fa.banach.definition": {
+    "source": [
+      "Banach 공간의 정의는?",
+      "노름에 의해 유도된 거리에서 완비이어야 한다.",
+      "완비 노름 벡터공간",
+      "임의의 유한 집합",
+      "모든 내적공간"
+    ],
+    "en": [
+      "What is the definition of a Banach space?",
+      "The space must be complete in the metric induced by its norm.",
+      "A complete normed vector space",
+      "An arbitrary finite set",
+      "Every inner product space"
+    ]
+  },
+  "fa.banach.bounded": {
+    "source": [
+      "노름공간 사이의 선형사상 T가 연속일 필요충분조건은?",
+      "원점에서의 연속성과 선형성으로 유계성을 얻는다.",
+      "어떤 C≥0에 대해 ‖Tx‖≤C‖x‖가 모든 x에서 성립",
+      "모든 x에서 ‖Tx‖=‖x‖",
+      "T가 전사"
+    ],
+    "en": [
+      "When is a linear map \\(T\\) between normed spaces continuous?",
+      "Continuity at the origin together with linearity implies boundedness.",
+      "There is \\(C\\ge0\\) such that \\(\\|Tx\\|\\le C\\|x\\|\\) for all \\(x\\).",
+      "For all \\(x\\), \\(\\|Tx\\|=\\|x\\|\\).",
+      "The map \\(T\\) is surjective."
+    ]
+  },
+  "fa.banach.finite": {
+    "source": [
+      "실수 또는 복소 유한 차원 노름공간 사이의 모든 선형사상은?",
+      "유한 차원에서 노름들이 서로 동치이다.",
+      "연속이다",
+      "반드시 단사이다",
+      "반드시 등거리이다"
+    ],
+    "en": [
+      "What is true of every linear map between finite-dimensional real or complex normed spaces?",
+      "All norms on a finite-dimensional vector space are equivalent.",
+      "It is continuous.",
+      "It must be injective.",
+      "It must be an isometry."
+    ]
+  },
+  "fa.banach.open": {
+    "source": [
+      "Banach 공간 사이의 유계 선형 전사 T에 대해 open mapping theorem은?",
+      "완비성 및 전사성을 이용하는 열린 사상 정리이다.",
+      "T가 열린 사상이다",
+      "T가 반드시 단사이다",
+      "T가 반드시 compact이다"
+    ],
+    "en": [
+      "What does the open mapping theorem assert for a bounded surjective linear map \\(T\\) between Banach spaces?",
+      "The theorem uses completeness and surjectivity.",
+      "The map \\(T\\) is open.",
+      "The map \\(T\\) must be injective.",
+      "The map \\(T\\) must be compact."
+    ]
+  },
+  "fa.banach.inverse": {
+    "source": [
+      "Banach 공간 사이의 유계 선형 전단사의 역함수는?",
+      "bounded inverse theorem이다.",
+      "유계 선형사상이다",
+      "반드시 불연속이다",
+      "항상 영사상이다"
+    ],
+    "en": [
+      "What is true of the inverse of a bounded linear bijection between Banach spaces?",
+      "This is the bounded inverse theorem.",
+      "It is a bounded linear map.",
+      "It must be discontinuous.",
+      "It is always the zero map."
+    ]
+  },
+  "fa.banach.ubp": {
+    "source": [
+      "Banach 공간 X와 노름공간 Y 사이의 유계 선형사상족 {Tᵢ}가 점별 유계이면?",
+      "uniform boundedness principle이다.",
+      "supᵢ‖Tᵢ‖<∞",
+      "모든 Tᵢ가 같다",
+      "Tᵢ가 항상 compact이다"
+    ],
+    "en": [
+      "If a family \\(\\{T_i\\}\\) of bounded linear maps from a Banach space \\(X\\) to a normed space \\(Y\\) is pointwise bounded, what follows?",
+      "This is the uniform boundedness principle.",
+      "\\(\\sup_i\\|T_i\\|<\\infty\\)",
+      "All \\(T_i\\) are equal.",
+      "Every \\(T_i\\) is compact."
+    ]
+  },
+  "fa.banach.closedgraph": {
+    "source": [
+      "Banach 공간 X,Y 사이의 모든 X에서 정의된 선형사상의 그래프가 닫혀 있으면?",
+      "closed graph theorem이다.",
+      "유계이다",
+      "항상 가역이다",
+      "항상 영사상이다"
+    ],
+    "en": [
+      "If a linear map defined on all of a Banach space \\(X\\) into a Banach space \\(Y\\) has a closed graph, what follows?",
+      "This is the closed graph theorem.",
+      "It is bounded.",
+      "It is always invertible.",
+      "It is always the zero map."
+    ]
+  },
+  "fa.banach.closedsub": {
+    "source": [
+      "Banach 공간 X의 부분공간 M이 상속 노름으로 Banach일 필요충분조건은?",
+      "완비 부분공간은 닫히고 닫힌 부분공간은 완비이다.",
+      "M이 닫혀 있다",
+      "M이 유한 집합이다",
+      "M=X이다"
+    ],
+    "en": [
+      "When is a linear subspace \\(M\\) of a Banach space \\(X\\) itself a Banach space with the inherited norm?",
+      "Complete subspaces are closed, and closed subspaces of complete spaces are complete.",
+      "The subspace \\(M\\) is closed.",
+      "The subspace \\(M\\) is finite as a set.",
+      "\\(M=X\\)"
+    ]
+  },
+  "fa.banach.operatornorm": {
+    "source": [
+      "표준 Euclidean norm에서 T(x,y)=(3x,2y)의 operator norm은?",
+      "‖Tx‖²≤9‖x‖²이며 (1,0)에서 등호이다."
+    ],
+    "en": [
+      "What is the operator norm of \\(T(x,y)=(3x,2y)\\) with the standard Euclidean norm?",
+      "We have \\(\\|Tx\\|^2\\le9\\|x\\|^2\\), with equality at \\((1,0)\\)."
+    ]
+  },
+  "fa.banach.dual": {
+    "source": [
+      "노름공간 X의 연속 dual X*에 대해 항상 참인 것은?",
+      "연속 선형함수의 norm-Cauchy 열은 점별 극한으로 유계 선형함수를 정의하며 노름으로 수렴한다.",
+      "operator norm에서 Banach 공간이다",
+      "X가 완비일 때만 완비이다",
+      "항상 유한 차원이다"
+    ],
+    "en": [
+      "What is always true of the continuous dual \\(X^*\\) of a normed space \\(X\\)?",
+      "A norm-Cauchy sequence of continuous linear functionals defines a bounded linear functional by taking pointwise limits and converges to it in norm.",
+      "It is a Banach space with the operator norm.",
+      "It is complete only if \\(X\\) is complete.",
+      "It is always finite-dimensional."
     ]
   }
 });
