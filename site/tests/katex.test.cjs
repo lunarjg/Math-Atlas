@@ -2303,14 +2303,21 @@ for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g
  require('../questions/'+m[1]+'.js');
 }
 let count=0,converted=0,legacy=0;const failures=[];
+// Collect residual notation separately from syntax errors: prose-only questions are valid.
+const residuals=new Map();let fieldsChecked=0;const residualQuestions=new Set();
+const residualPattern=/[\u2070-\u209f\u2100-\u214f\u2190-\u21ff\u2200-\u22ff\u0370-\u03ff×÷±−′]|[A-Za-z0-9][_^][A-Za-z0-9{(]|[A-Za-z0-9)]\s*[=<>]\s*[A-Za-z0-9(]/u;
+
 for(const q of MA.challenge.allQuestions()){
  let n=0;
  for(const [name,value] of [['prompt',q.prompt],['why',q.why],['answer',q.answer],...q.choices.map((x,i)=>['choice '+i,x])]){
-  try{const spans=tex.migratedParts(value,true);assert.equal(spans.map(p=>p.raw??p.text).join(''),value);for(const p of spans.filter(p=>p.kind==='tex')){katex.renderToString(p.tex,tex.options(p.display));if(p.converted)converted++;else count++;n++;}}
+  try{fieldsChecked++;const spans=tex.migratedParts(value,true);assert.equal(spans.map(p=>p.raw??p.text).join(''),value);for(const p of spans){if(p.kind==='text'&&residualPattern.test(p.text)){residualQuestions.add(q.id);const key=q.id+' '+name;if(!residuals.has(key))residuals.set(key,[]);residuals.get(key).push(p.text);}}for(const p of spans.filter(p=>p.kind==='tex')){katex.renderToString(p.tex,tex.options(p.display));if(p.converted)converted++;else count++;n++;}}
   catch(e){failures.push(q.id+' '+name+': '+e.message);}
  }
  const written=tex.writtenTex(q);if(written!==null){try{katex.renderToString(written,tex.options(false));}catch(e){failures.push(q.id+' written answer: '+e.message);}}
  if(!n)legacy++;
 }
+// Optional machine-readable review queue; never treat an unreviewed heuristic as a mathematical proof.
+if(process.env.ATLAS_MATH_AUDIT_PATH)fs.writeFileSync(process.env.ATLAS_MATH_AUDIT_PATH,JSON.stringify({fieldsChecked,residualQuestions:residualQuestions.size,residualFields:residuals.size,failures,entries:[...residuals].map(([field,segments])=>({field,segments}))},null,2)+'\n');
+console.log({fieldsChecked,residualQuestions:residualQuestions.size,residualFields:residuals.size});
 assert.deepEqual(failures,[]);
 console.log({explicitFormulas:count,migratedFormulaSpans:converted,questionsWithoutConvertedOrExplicitTeX:legacy});
