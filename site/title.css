@@ -88,15 +88,15 @@
   -webkit-mask-size: 2.8em 1.47em; mask-size: 2.8em 1.47em;
 }
 .intro-sub {
-  margin: .15em 0 0; font: 15px/1.4 var(--bold); letter-spacing: .32em; text-indent: .32em;
+  margin: .15em 0 0; font: 1.36364rem/1.4 var(--bold); letter-spacing: .32em; text-indent: .32em;
   display: flex; align-items: center; justify-content: center; gap: 12px;
   text-shadow: 0 1px 0 var(--paper);
 }
 .intro-sub::before, .intro-sub::after { content: ""; width: 36px; height: 2px; background: currentColor; opacity: .7 }
 
 .intro-card {
-  box-sizing: border-box; width: min(460px, calc(100vw - 24px)); padding: 14px 16px 10px;
-  background: var(--paper); border: 2px solid var(--ink); font-size: 11px;
+  box-sizing: border-box; width: min(calc(460px * var(--ui-scale)), calc(100vw - 24px)); padding: 14px 16px 10px;
+  background: var(--paper); border: 2px solid var(--ink); font-size: 1.00000rem;
   box-shadow: inset 0 0 0 3px var(--paper2), inset 0 0 0 5px var(--shade), 4px 4px 0 var(--shade), 0 14px 40px rgba(30, 16, 6, .35);
 }
 .intro-card[aria-busy="true"] { cursor: progress }
@@ -104,7 +104,7 @@
 .intro-btn {
   box-sizing: border-box; min-width: 44px; min-height: 44px; padding: 4px 14px;
   display: inline-flex; align-items: center; justify-content: center; text-align: center;
-  font: 11px/1.2 var(--bold); color: var(--ink); text-decoration: none; cursor: pointer;
+  font: 1.00000rem/1.2 var(--bold); color: var(--ink); text-decoration: none; cursor: pointer;
   background: var(--paper2); border: 2px solid var(--ink); border-radius: 0;
   box-shadow: inset -2px -3px 0 var(--shade), inset 2px 2px 0 var(--paper);
 }
@@ -114,21 +114,21 @@
 .intro-small { min-height: 36px; padding: 2px 10px; opacity: .92 }
 @media (pointer: coarse) { .intro-small { min-height: 44px } }
 .intro-wide { min-width: 60% }
-.intro-actions .intro-btn.primary { min-height: 48px; font-size: 15px }
+.intro-actions .intro-btn.primary { min-height: 48px; font-size: 1.36364rem }
 
 .intro-form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; align-items: center }
-.intro-form label { font: 11px/1.2 var(--bold); white-space: nowrap }
+.intro-form label { font: 1.00000rem/1.2 var(--bold); white-space: nowrap }
 .intro-form input {
   box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px;
-  font: 16px/1.2 var(--font); color: var(--ink); background: var(--field);
+  font: 1.45455rem/1.2 var(--font); color: var(--ink); background: var(--field);
   border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 2px 2px 0 var(--shade);
 }
-.intro-go { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; min-width: 92px; font-size: 22px; line-height: 1 }
+.intro-go { grid-column: 3; grid-row: 1 / span 2; align-self: stretch; min-width: 92px; font-size: 2.00000rem; line-height: 1 }
 .intro-form.signup .intro-go { grid-row: 1 / span 4 }
-.intro-remember { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; font: 12px/1.3 var(--bold) }
+.intro-remember { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; font: 1.09091rem/1.3 var(--bold) }
 .intro-form .intro-remember { white-space: normal }
 .intro-remember input { width: 18px; height: 18px; min-height: 0; margin: 0; flex: none; accent-color: var(--gold, #c9952b) }
-.intro-name-hint { grid-column: 2; margin: -4px 0 0; font-size: 11px; line-height: 1.3 }
+.intro-name-hint { grid-column: 2; margin: -4px 0 0; font-size: 1.00000rem; line-height: 1.3 }
 .intro-name-hint:empty { display: none }
 .intro-name-hint[data-state="ok"] { color: var(--ok) }
 .intro-name-hint[data-state="taken"], .intro-name-hint[data-state="bad"] { color: var(--accent) }
@@ -137,15 +137,15 @@
 .intro-hint { display: block; margin-top: 6px; opacity: .85; line-height: 1.5 }
 .intro-status { margin: 6px 0 0; color: var(--accent); font-family: var(--bold) }
 .intro-status:empty { display: none }
-.intro-welcome { margin: 4px 0 12px; text-align: center; font-size: 22px; line-height: 1.3; overflow-wrap: anywhere }
+.intro-welcome { margin: 4px 0 12px; text-align: center; font-size: 2.00000rem; line-height: 1.3; overflow-wrap: anywhere }
 .intro-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center }
 .intro-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 18px; margin-top: 6px; border-top: 2px dotted var(--shade); padding-top: 2px }
 .intro-link {
   min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer;
-  font: 11px/1.2 var(--font); color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
+  font: 1.00000rem/1.2 var(--font); color: var(--ink); text-decoration: underline; text-underline-offset: 3px;
 }
 .intro-link:hover { color: var(--accent) }
-.intro-wait { display: grid; gap: 8px; padding: 6px 0; text-align: center; font: 15px/1.4 var(--bold) }
+.intro-wait { display: grid; gap: 8px; padding: 6px 0; text-align: center; font: 1.36364rem/1.4 var(--bold) }
 
 .intro-card progress, .intro-foot progress {
   -webkit-appearance: none; appearance: none; width: 100%; height: 12px;
@@ -154,7 +154,7 @@
 .intro-card progress::-webkit-progress-bar, .intro-foot progress::-webkit-progress-bar { background: var(--paper2) }
 .intro-card progress::-webkit-progress-value, .intro-foot progress::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--accent) 0 7px, var(--paper2) 7px 8px) }
 .intro-card progress::-moz-progress-bar, .intro-foot progress::-moz-progress-bar { background: var(--accent) }
-.intro-foot { display: flex; align-items: center; gap: 8px; font-size: 11px; text-shadow: 0 1px 0 var(--paper) }
+.intro-foot { display: flex; align-items: center; gap: 8px; font-size: 1.00000rem; text-shadow: 0 1px 0 var(--paper) }
 .intro-foot progress { width: 96px; height: 10px }
 
 #intro.leaving { pointer-events: none; animation: intro-out .5s ease-in both }
@@ -163,13 +163,13 @@
 @media (max-width: 420px) {
   .intro-form { grid-template-columns: auto minmax(0, 1fr) }
   .intro-go, .intro-form.signup .intro-go { grid-column: 1 / -1; grid-row: auto; min-height: 48px }
-  .intro-sub { font-size: 11px; letter-spacing: .24em }
+  .intro-sub { font-size: 1.00000rem; letter-spacing: .24em }
   .intro-sub::before, .intro-sub::after { width: 20px }
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .intro-stage { grid-template-rows: 40px auto 8px auto 8px auto }
   .intro-logo { font-size: clamp(40px, 16vh, 72px) }
-  .intro-sub { font-size: 11px }
+  .intro-sub { font-size: 1.00000rem }
   .intro-card { padding: 10px 12px 6px }
 }
 @media (prefers-reduced-motion: reduce) {
