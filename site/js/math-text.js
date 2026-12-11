@@ -6600,6 +6600,235 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed advanced chapter-depth and core concept formulas.
+  for(const [raw,tex] of [
+  [
+    "∮γ (z−a)dz",
+    "\\oint_\\gamma(z-a)\\,dz"
+  ],
+  [
+    "∫γ f(z)dz",
+    "\\int_\\gamma f(z)\\,dz"
+  ],
+  [
+    "∮ dz/z",
+    "\\oint\\frac{dz}{z}"
+  ],
+  [
+    "∮ z² dz",
+    "\\oint z^2\\,dz"
+  ],
+  [
+    "∮ dz/(z−2)",
+    "\\oint\\frac{dz}{z-2}"
+  ],
+  [
+    "Σ_{j=1}^n [j]_q",
+    "\\sum_{j=1}^n[j]_q"
+  ],
+  [
+    "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²",
+    "f(p)-\\sum_{i\\le\\lambda}x_i^2+\\sum_{i>\\lambda}x_i^2"
+  ],
+  [
+    "∫_M dA",
+    "\\int_M dA"
+  ],
+  [
+    "∫K dA=area(M)",
+    "\\int K\\,dA=\\operatorname{area}(M)"
+  ],
+  [
+    "∫K dA=0",
+    "\\int K\\,dA=0"
+  ],
+  [
+    "∫K>0",
+    "\\int K>0"
+  ],
+  [
+    "ΣX",
+    "\\Sigma X"
+  ],
+  [
+    "X×∂I",
+    "X\\times\\partial I"
+  ],
+  [
+    "K⁰(ΣX)",
+    "K^0(\\Sigma X)"
+  ],
+  [
+    "∫_A Y=∫_A X",
+    "\\int_A Y=\\int_A X"
+  ],
+  [
+    "ΣVar/n²=9/9",
+    "\\sum\\operatorname{Var}/n^2=9/9"
+  ],
+  [
+    "R(X,Y)=[∇_X,∇_Y]−∇_[X,Y]",
+    "R(X,Y)=[\\nabla_X,\\nabla_Y]-\\nabla_{[X,Y]}"
+  ],
+  [
+    "Σa^n",
+    "\\sum a^n"
+  ],
+  [
+    "∮ dz/(z²−1)",
+    "\\oint\\frac{dz}{z^2-1}"
+  ],
+  [
+    "∫(⟨D_tV,D_tW⟩−⟨R(V,γ')γ',W⟩)dt",
+    "\\int(\\langle D_tV,D_tW\\rangle-\\langle R(V,\\gamma')\\gamma',W\\rangle)\\,dt"
+  ],
+  [
+    "∫⟨V,W⟩dt",
+    "\\int\\langle V,W\\rangle\\,dt"
+  ],
+  [
+    "∫⟨D_tV,W⟩dt",
+    "\\int\\langle D_tV,W\\rangle\\,dt"
+  ],
+  [
+    "∂_sγ_s(t)|_{s=0}",
+    "\\partial_s\\gamma_s(t)|_{s=0}"
+  ],
+  [
+    "∂_tγ_0(t)",
+    "\\partial_t\\gamma_0(t)"
+  ],
+  [
+    "½∫₀²5dt=5",
+    "\\frac12\\int_0^2 5\\,dt=5"
+  ],
+  [
+    "∫|V'|²dt",
+    "\\int|V'|^2\\,dt"
+  ],
+  [
+    "−∫|V|²dt",
+    "-\\int|V|^2\\,dt"
+  ],
+  [
+    "∇X=0",
+    "\\nabla X=0"
+  ],
+  [
+    "g(∇_YX,Z)+g(Y,∇_ZX)=0",
+    "g(\\nabla_YX,Z)+g(Y,\\nabla_ZX)=0"
+  ],
+  [
+    "∇_YX=Y",
+    "\\nabla_YX=Y"
+  ],
+  [
+    "∇_YX=0",
+    "\\nabla_YX=0"
+  ],
+  [
+    "X=−y∂x+x∂y",
+    "X=-y\\partial_x+x\\partial_y"
+  ],
+  [
+    "X=x∂x+y∂y",
+    "X=x\\partial_x+y\\partial_y"
+  ],
+  [
+    "g(∇_{γ'}X,γ')=0",
+    "g(\\nabla_{\\gamma'}X,\\gamma')=0"
+  ],
+  [
+    "π/√k",
+    "\\frac\\pi{\\sqrt k}"
+  ],
+  [
+    "trace_g ∇df",
+    "\\operatorname{trace}_g\\nabla df"
+  ],
+  [
+    "∂W≅M⊔N",
+    "\\partial W\\cong M\\sqcup N"
+  ],
+  [
+    "∂W",
+    "\\partial W"
+  ],
+  [
+    "Σ_{i+j=k}Sq^i(a)∪Sq^j(b)",
+    "\\sum_{i+j=k}Sq^i(a)\\cup Sq^j(b)"
+  ],
+  [
+    "∮dz/z=2πi",
+    "\\oint\\frac{dz}{z}=2\\pi i"
+  ],
+  [
+    "H^{p,q}_{∂̄}",
+    "H^{p,q}_{\\bar\\partial}"
+  ],
+  [
+    "∂̄f=0",
+    "\\bar\\partial f=0"
+  ],
+  [
+    "d=∂+∂̄",
+    "d=\\partial+\\bar\\partial"
+  ],
+  [
+    "d=∂−∂̄",
+    "d=\\partial-\\bar\\partial"
+  ],
+  [
+    "d=∂∂̄",
+    "d=\\partial\\bar\\partial"
+  ],
+  [
+    "∂̄(bar z²)",
+    "\\bar\\partial(\\bar z^2)"
+  ],
+  [
+    "∂̄(z³)",
+    "\\bar\\partial(z^3)"
+  ],
+  [
+    "∂̄u=dbar z",
+    "\\bar\\partial u=d\\bar z"
+  ],
+  [
+    "∂̄bar z=dbar z",
+    "\\bar\\partial\\bar z=d\\bar z"
+  ],
+  [
+    "∂̄",
+    "\\bar\\partial"
+  ],
+  [
+    "∮1/z=2πi",
+    "\\oint 1/z=2\\pi i"
+  ],
+  [
+    "Σ_{n=0}^N z^n/2^{n+1}",
+    "\\sum_{n=0}^N\\frac{z^n}{2^{n+1}}"
+  ],
+  [
+    "Σ a_n/n!",
+    "\\sum\\frac{a_n}{n!}"
+  ],
+  [
+    "Q(A)=∫_A Z dP",
+    "Q(A)=\\int_A Z\\,dP"
+  ],
+  [
+    "∫₀ᵗ f(B_s)ds=f(a)L_t^a",
+    "\\int_0^t f(B_s)\\,ds=f(a)L_t^a"
+  ],
+  [
+    "f_n′",
+    "f_n'"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
@@ -6619,7 +6848,7 @@ MA.mathText = (() => {
     while(pos<text.length){
       const ch=text[pos], before=text[pos-1]||'';
       // In the probability bank, a standalone capital Sigma denotes covariance.
-      if(ch==='Σ'&&/^(?:이면|의 행렬식)/u.test(text.slice(pos+1))&&!/[A-Za-z0-9]/u.test(before)){emit(ch,'\\Sigma');continue;}
+      if(ch==='Σ'&&/^(?:이면|의 행렬식|의 entries)/u.test(text.slice(pos+1))&&!/[A-Za-z0-9]/u.test(before)){emit(ch,'\\Sigma');continue;}
       if(!/[A-Za-z0-9_\\^{}]/.test(before)){
         const m=atom.exec(text.slice(pos));
         if(m){
