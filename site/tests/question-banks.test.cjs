@@ -7,6 +7,7 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+const skipTitle = require('./skip-title.cjs');
 
 const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-banks-'));
 const results = [];
@@ -29,14 +30,15 @@ const PICKS = [
 (async () => {
   const browser = await chromium.launch();
   try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await skipTitle(ctx);
+    const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) });
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
     await page.locator('#loading').waitFor({ state: 'hidden' });
-    if (await page.locator('#intro').count()) { await page.getByRole('button', { name: /시작|Start/ }).first().click() }
 
     const stats = await page.evaluate(() => {
       const C = MA.challenge, keys = C.assignments(), books = new Set(keys.map(k => k.split('/')[0]));

@@ -4,10 +4,13 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
 const {pathToFileURL}=require('node:url');
 const path=require('node:path');
+const skipTitle=require('./skip-title.cjs');
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined});
   try{
-    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await skipTitle(ctx);
+    const page=await ctx.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
     await page.locator('body[data-ready]').waitFor({timeout:90000});
