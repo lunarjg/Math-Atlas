@@ -115,11 +115,10 @@ MA.mathText = (() => {
   const unicodeScript='['+scriptChars+']';
   const asciiScript='[_^](?:\\{[A-Za-z0-9+\\-]+\\}|[0-9]+|[A-Za-z]|['+letters+'])';
   const suffixAtom='(?:'+unicodeScript+'+|'+asciiScript+')';
-  const atomBase='(?:[A-Za-z]|[0-9]+|['+letters+']|(?:Ext|Tor|Hom|End|GL|SL|PSL|PGL))';
+  const atomBase='(?:[ℝℂ]P|[A-Za-z]|[0-9]+|['+letters+']|(?:Ext|Tor|Hom|End|GL|SL|PSL|PGL))';
   const atom=new RegExp('^('+atomBase+')('+suffixAtom+'+)(?![A-Za-z0-9_{}^'+scriptChars+'])','u');
   const scriptAtom=new RegExp(unicodeScript+'+|'+asciiScript,'gu');
-  const translateBase=s=>Object.hasOwn(bb,s)?'\\mathbb{'+bb[s]+'}':Object.hasOwn(greek,s)?'\\'+greek[s]:/^(Ext|Tor|Hom|End|GL|SL|PSL|PGL)$/.test(s)?'\\operatorname{'+s+'}':s;
-  const translatedScript=s=>[...s].map(ch=>translateBase(ch)).join(' ');
+  const translateBase=s=>s==='ℝP'?'\\mathbb{R}P':s==='ℂP'?'\\mathbb{C}P':Object.hasOwn(bb,s)?'\\mathbb{'+bb[s]+'}':Object.hasOwn(greek,s)?'\\'+greek[s]:/^(Ext|Tor|Hom|End|GL|SL|PSL|PGL)$/.test(s)?'\\operatorname{'+s+'}':s;
   const authoredPattern=new RegExp('(?:'+[...authored.keys()].sort((a,b)=>b.length-a.length).map(escapeRE).join('|')+')(?![A-Za-z0-9_^'+scriptChars+'])','gu');
   function atomicParts(text){
     const out=[];let pos=0,plain=0;
@@ -192,5 +191,27 @@ MA.mathText = (() => {
     }
     return root;
   }
-  return {parts,texParts,migratedParts,options,render};
+  // The written answer is trusted bank data, not what the user typed.
+  function writtenTex(q){
+    if(!q.written)return null;
+    const s=q.answer;
+    if(q.written.type==='rational'&&/^-?\d+\/[1-9]\d*$/.test(s)){
+      const [a,b]=s.split('/');
+      return (a.startsWith('-')?'-':'')+'\\frac{'+a.replace(/^-/,'')+'}{'+b+'}';
+    }
+    if(/^-?\d+(?:\.\d+)?$/.test(s))return s;
+    if(q.written.type==='integer-set'&&/^\{(?:-?\d+(?:,-?\d+)*)?\}$/.test(s))return '\\{'+s.slice(1,-1)+'\\}';
+    if(q.written.type==='integer-vector'&&/^\(-?\d+(?:,-?\d+)*\)$/.test(s))return s;
+    return null;
+  }
+  function renderAnswer(q){
+    const formula=writtenTex(q);
+    return render(formula===null?q.answer:'\\('+formula+'\\)');
+  }
+  function cyclicNotation(q){
+    // C_n may denote a chain group elsewhere; only annotate explicit algebra topics.
+    if(!/^(?:group\.|field\.galois|ga\.priority\.(?:products|chars|finitefield|series|cyclotomic))/.test(q.topic||''))return false;
+    return [q.prompt,q.why,...q.choices].some(s=>/(?:^|[^A-Za-z])C(?:[₀₁₂₃₄₅₆₇₈₉ₙₘ]+|_(?:\{[0-9nm]+\}|[0-9]+|[nm]))(?![A-Za-z])/u.test(s));
+  }
+  return {parts,texParts,migratedParts,options,render,writtenTex,renderAnswer,cyclicNotation};
 })();
