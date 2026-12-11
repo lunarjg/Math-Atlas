@@ -521,7 +521,7 @@ const data=[
    [
     "universal",
     2,
-    "R→T가 모든 s∈S를 unit으로 보내면?",
+    "가환 단위원 환 사이의 unital ring map R→T가 multiplicative set S의 모든 원소를 unit으로 보내면?",
     [
      "S⁻¹R→T로 유일하게 factor",
      "반드시 injective",
