@@ -2425,8 +2425,12 @@ console.log({generalAlgebraQuestions:priority.length,generalAlgebraResidualField
 // bank, including shuffled choice display, raw-answer grading, and explicit TeX.
 require('../js/quiz-english.js');
 require('../js/quiz-en-general-algebra.js');
+require('../js/quiz-en-group-theory.js');
+require('../js/quiz-en-core-algebra.js');
+const translatedAlgebra=MA.challenge.allQuestions().filter(q=>q.id.startsWith('ga.priority.')||/^(?:group\.(?:normal|quotient|homomorphism|subgroup|cyclic|action|sylow)|ring\.(?:ideal|factor)|field\.(?:extension|galois))\./.test(q.id));
+assert.equal(translatedAlgebra.length,245);
 let englishFields=0,englishSpans=0;
-for(const q of priority){
+for(const q of translatedAlgebra){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
