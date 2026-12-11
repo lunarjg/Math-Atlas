@@ -414,3 +414,5 @@ automatically but runs only `server/server.test.mjs`; add `server/library.test.m
 - When a project switches to a different book, should completed chapters be cleared?
 - Should the phone page size (now large because the catalog is embedded) be reduced by loading the
   catalog separately?
+
+Release bank integration: copied the 100 depth-4 questions and authored types from PR #1 `8079d27`, regenerated kinds and boss coverage against this release. Keep PR #1 open as requested; this copy does not merge that branch. No boss combat is enabled.
