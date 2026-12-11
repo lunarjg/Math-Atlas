@@ -1336,5 +1336,347 @@ MA.quizEnglish.register({
       "A removable singularity",
       "A simple pole"
     ]
+  },
+  "cx.singularity.res": {
+    "source": [
+      "f(z)=1/(z²−1)의 z=1 residue는?",
+      "lim(z−1)f(z)=1/2이다."
+    ],
+    "en": [
+      "Find the residue of \\(f(z)=1/(z^2-1)\\) at \\(z=1\\).",
+      "\\(\\lim_{z\\to1}(z-1)f(z)=1/2\\)."
+    ]
+  },
+  "cx.singularity.laurent": {
+    "source": [
+      "eᶻ/z³의 z=0 residue는?",
+      "eᶻ의 z² 계수이다."
+    ],
+    "en": [
+      "Find the residue of \\(e^z/z^3\\) at zero.",
+      "It is the coefficient of \\(z^2\\) in \\(e^z\\)."
+    ]
+  },
+  "cx.singularity.sum": {
+    "source": [
+      "양의 방향 원 |z|=2에서 ∮ 1/(z²−1) dz를 2πi로 나눈 값은?",
+      "두 극의 residue는 1/2와 −1/2이다."
+    ],
+    "en": [
+      "Evaluate \\(\\frac1{2\\pi i}\\oint_{|z|=2}\\frac{dz}{z^2-1}\\) with positive orientation.",
+      "The residues at the two poles are \\(1/2\\) and \\(-1/2\\)."
+    ]
+  },
+  "cx.singularity.rouche": {
+    "source": [
+      "|z|<2에서 z⁵+z+1의 영점 개수(중복도 포함)는?",
+      "경계에서 32>3이므로 Rouché 정리를 적용한다."
+    ],
+    "en": [
+      "How many zeros, counted with multiplicity, does \\(z^5+z+1\\) have in \\(|z|<2\\)?",
+      "On the boundary, \\(32>3\\), so apply Rouché's theorem."
+    ]
+  },
+  "cx.singularity.argument": {
+    "source": [
+      "닫힌 단순 양의 방향 경로와 그 내부 근방에서 meromorphic인 f의 내부 영점 총 중복도가 7, 극 총 차수가 2이고 경계에 영점·극이 없을 때 ∮f′/f dz를 2πi로 나눈 값은?",
+      "argument principle에 의해 7−2=5이다."
+    ],
+    "en": [
+      "Suppose a meromorphic function has zeros of total multiplicity 7 and poles of total order 2 inside a positively oriented simple closed contour, and neither zeros nor poles on the contour. It is meromorphic on a neighborhood of the contour and its interior. Evaluate \\(\\frac1{2\\pi i}\\oint\\frac{f'}{f}\\,dz\\).",
+      "By the argument principle, \\(7-2=5\\)."
+    ]
+  },
+  "cx.singularity.series": {
+    "source": [
+      "원점 중심 멱급수 Σ zⁿ/3ⁿ (n≥0)의 수렴반경은?",
+      "공비 z/3인 기하급수이다."
+    ],
+    "en": [
+      "Find the radius of convergence of \\(\\sum_{n=0}^{\\infty}z^n/3^n\\).",
+      "This is a geometric series with ratio \\(z/3\\)."
+    ]
+  },
+  "cx.singularity.res2": {
+    "source": [
+      "f(z)=1/(z−2)³의 z=2 residue는?",
+      "Laurent 전개에는 (z−2)⁻³ 항만 있다."
+    ],
+    "en": [
+      "Find the residue of \\(f(z)=1/(z-2)^3\\) at \\(z=2\\).",
+      "The Laurent expansion contains only the term \\((z-2)^{-3}\\)."
+    ]
+  },
+  "cx.singularity.poleorder": {
+    "source": [
+      "f(z)=(eᶻ−1)²/z⁷의 z=0 극 차수는?",
+      "분자는 원점에서 2차 영점을 가지므로 7−2=5이다."
+    ],
+    "en": [
+      "Find the order of the pole of \\(f(z)=(e^z-1)^2/z^7\\) at zero.",
+      "The numerator has a zero of order two, so \\(7-2=5\\)."
+    ]
+  },
+  "cx.singularity.rescomplex": {
+    "source": [
+      "f(z)=(3+2i)/(z−i)의 z=i residue의 실수부와 허수부를 순서대로 입력하라.",
+      "단순극 계수는 3+2i이다."
+    ],
+    "en": [
+      "Enter the real and imaginary parts, in that order, of the residue of \\(f(z)=(3+2i)/(z-i)\\) at \\(z=i\\).",
+      "The coefficient at the simple pole is \\(3+2i\\)."
+    ]
+  },
+  "cx.singularity.annulus": {
+    "source": [
+      "1/(1−z)의 |z|>1에서의 Laurent 전개는?",
+      "−z⁻¹/(1−z⁻¹)에 기하급수 전개를 적용한다.",
+      "−Σₙ≥₁ z⁻ⁿ",
+      "Σₙ≥₀ zⁿ",
+      "Σₙ≥₁ z⁻ⁿ"
+    ],
+    "en": [
+      "What is the Laurent expansion of \\(1/(1-z)\\) for \\(|z|>1\\)?",
+      "Expand \\(-z^{-1}/(1-z^{-1})\\) as a geometric series.",
+      "\\(-\\sum_{n\\ge1}z^{-n}\\)",
+      "\\(\\sum_{n\\ge0}z^n\\)",
+      "\\(\\sum_{n\\ge1}z^{-n}\\)"
+    ]
+  },
+  "cx.singularity.removable": {
+    "source": [
+      "f(z)=(1−cos z)/z²의 z=0 removable extension 값은?",
+      "1−cos z=z²/2+O(z⁴)이다."
+    ],
+    "en": [
+      "What is the value of the removable extension of \\(f(z)=(1-\\cos z)/z^2\\) at zero?",
+      "\\(1-\\cos z=z^2/2+O(z^4)\\)."
+    ]
+  },
+  "cx.singularity.logderiv": {
+    "source": [
+      "holomorphic f가 a에서 order 4 zero를 가질 때 f′/f의 residue는?",
+      "f=(z−a)^4g이고 g(a)≠0이다."
+    ],
+    "en": [
+      "If a holomorphic function \\(f\\) has a zero of order four at \\(a\\), what is the residue of \\(f'/f\\) at \\(a\\)?",
+      "\\(f=(z-a)^4g\\) with \\(g(a)\\ne0\\)."
+    ]
+  },
+  "cx.singularity.res-exp": {
+    "source": [
+      "f(z)=z²e^(1/z)의 0에서 residue는?",
+      "e^(1/z)의 z⁻³항을 취한다."
+    ],
+    "en": [
+      "Find the residue of \\(f(z)=z^2e^{1/z}\\) at zero.",
+      "Take the coefficient of \\(z^{-3}\\) in \\(e^{1/z}\\)."
+    ]
+  },
+  "cx.singularity.pole-inf": {
+    "source": [
+      "f(z)=z³+2z의 Riemann sphere에서 ∞의 pole order는?",
+      "w=1/z에서 w⁻³+2w⁻¹이다."
+    ],
+    "en": [
+      "What is the order of the pole of \\(f(z)=z^3+2z\\) at infinity on the Riemann sphere?",
+      "In the coordinate \\(w=1/z\\), the function is \\(w^{-3}+2w^{-1}\\)."
+    ]
+  },
+  "cx.singularity.rouche-inner": {
+    "source": [
+      "∣z∣<1에서 z³−4z+1의 zero 개수(중복도 포함)는?",
+      "경계에서 ∣z³+1∣≤2<4이므로 −4z와 같다."
+    ],
+    "en": [
+      "How many zeros, counted with multiplicity, does \\(z^3-4z+1\\) have in \\(|z|<1\\)?",
+      "On the boundary, \\(|z^3+1|\\le2<4\\), so Rouché's theorem gives the same count as for \\(-4z\\)."
+    ]
+  },
+  "cx.mapping.maximum": {
+    "source": [
+      "연결 영역 내부에서 |f|가 국소 최대값을 갖는 holomorphic 함수 f는?",
+      "maximum modulus principle이다.",
+      "상수이다",
+      "항상 영함수이다",
+      "항상 다항식이다"
+    ],
+    "en": [
+      "What can be said of a holomorphic function whose modulus has a local maximum inside a connected domain?",
+      "Apply the maximum modulus principle.",
+      "It is constant.",
+      "It is always identically zero.",
+      "It is always a polynomial."
+    ]
+  },
+  "cx.mapping.schwarz": {
+    "source": [
+      "단위원판 D의 holomorphic 자기 사상 f가 f(0)=0을 만족하면?",
+      "Schwarz lemma이다.",
+      "|f(z)|≤|z| 및 |f′(0)|≤1",
+      "|f(z)|≥|z| 항상",
+      "f가 항상 항등함수"
+    ],
+    "en": [
+      "Suppose a holomorphic self-map \\(f\\) of the unit disk satisfies \\(f(0)=0\\). What follows?",
+      "Apply Schwarz's lemma.",
+      "\\(|f(z)|\\le|z|\\) and \\(|f'(0)|\\le1\\)",
+      "Always \\(|f(z)|\\ge|z|\\)",
+      "The map is always the identity."
+    ]
+  },
+  "cx.mapping.equality": {
+    "source": [
+      "Schwarz lemma의 조건에서 |f′(0)|=1이면?",
+      "등호 성립 조건은 회전이다.",
+      "f(z)=cz, |c|=1",
+      "f(z)=z²",
+      "f(z)=0"
+    ],
+    "en": [
+      "Under the hypotheses of Schwarz's lemma, what follows if \\(|f'(0)|=1\\)?",
+      "Equality occurs for rotations.",
+      "\\(f(z)=cz,\\ |c|=1\\)",
+      "\\(f(z)=z^2\\)",
+      "\\(f(z)=0\\)"
+    ]
+  },
+  "cx.mapping.automorphism": {
+    "source": [
+      "단위원판의 자기동형사상 중 1/2를 0으로 보내는 예는?",
+      "Blaschke 인자이며 역함수도 단위원판을 보존한다.",
+      "(z−1/2)/(1−z/2)",
+      "z−1/2",
+      "z²−1/2"
+    ],
+    "en": [
+      "Which automorphism of the unit disk sends \\(1/2\\) to zero?",
+      "This is a Blaschke factor, and its inverse also preserves the unit disk.",
+      "\\((z-1/2)/(1-z/2)\\)",
+      "\\(z-1/2\\)",
+      "\\(z^2-1/2\\)"
+    ]
+  },
+  "cx.mapping.riemann": {
+    "source": [
+      "ℂ의 공집합이 아닌 단일연결 진영역은 무엇과 conformally equivalent인가?",
+      "Riemann mapping theorem이다.",
+      "단위원판",
+      "ℂ 전체",
+      "punctured disk"
+    ],
+    "en": [
+      "Every nonempty simply connected proper domain in \\(\\mathbb C\\) is conformally equivalent to which domain?",
+      "Apply the Riemann mapping theorem.",
+      "The unit disk",
+      "\\(\\mathbb C\\)",
+      "The punctured disk"
+    ]
+  },
+  "cx.mapping.inverse": {
+    "source": [
+      "holomorphic f의 점 a에서 f′(a)≠0이면?",
+      "복소 역함수 정리이다.",
+      "a의 충분히 작은 근방에서 holomorphic 역함수가 존재한다",
+      "전체 영역에서 반드시 단사이다",
+      "f는 반드시 선형이다"
+    ],
+    "en": [
+      "Suppose \\(f\\) is holomorphic and \\(f'(a)\\ne0\\). What follows?",
+      "Apply the complex inverse function theorem.",
+      "A holomorphic local inverse exists near \\(a\\).",
+      "The function must be injective on the entire domain.",
+      "The function must be linear."
+    ]
+  },
+  "cx.mapping.harmonic": {
+    "source": [
+      "실수값 harmonic 함수 u가 단일연결 평면 영역에서 주어지면?",
+      "CR 방정식으로 얻는 닫힌 1-form은 exact이다.",
+      "harmonic conjugate가 존재하고 상수 차이까지 유일하다",
+      "항상 유계이다",
+      "항상 holomorphic이다"
+    ],
+    "en": [
+      "What is true of a real-valued harmonic function on a simply connected planar domain?",
+      "The closed one-form obtained from the Cauchy–Riemann equations is exact.",
+      "A harmonic conjugate exists and is unique up to an additive constant.",
+      "It is always bounded.",
+      "It is always holomorphic."
+    ]
+  },
+  "cx.mapping.mean": {
+    "source": [
+      "닫힌 단위원판 근방에서 harmonic인 u에 대해 u(eⁱᶿ)=3+2cos θ라면 u(0)은?",
+      "평균값 성질로 cos θ의 평균은 0이다."
+    ],
+    "en": [
+      "Suppose \\(u\\) is harmonic on a neighborhood of the closed unit disk and \\(u(e^{i\\theta})=3+2\\cos\\theta\\). Find \\(u(0)\\).",
+      "By the mean value property, the average of \\(\\cos\\theta\\) is zero."
+    ]
+  },
+  "cx.mapping.disk-fixed": {
+    "source": [
+      "단위원판 자기동형 f가 f(0)=0이면 어떤 꼴인가?",
+      "f와 f⁻¹에 Schwarz lemma를 적용하면 등호가 성립한다.",
+      "f(z)=cz, |c|=1",
+      "f(z)=zⁿ, n≥2",
+      "f(z)=c, |c|<1"
+    ],
+    "en": [
+      "What form must an automorphism \\(f\\) of the unit disk have if \\(f(0)=0\\)?",
+      "Apply Schwarz's lemma to \\(f\\) and \\(f^{-1}\\) to obtain equality.",
+      "\\(f(z)=cz,\\ |c|=1\\)",
+      "\\(f(z)=z^n,\\ n\\ge2\\)",
+      "\\(f(z)=c,\\ |c|<1\\)"
+    ]
+  },
+  "cx.mapping.halfplane": {
+    "source": [
+      "상반평면을 단위원판으로 보내는 Möbius 변환은?",
+      "Im z>0이면 |z−i|<|z+i|이며 역변환이 존재한다.",
+      "(z−i)/(z+i)",
+      "(z+i)/(z−i)",
+      "z²"
+    ],
+    "en": [
+      "Which Möbius transformation maps the upper half-plane onto the unit disk?",
+      "If \\(\\operatorname{Im}z>0\\), then \\(|z-i|<|z+i\\), and the inverse exists.",
+      "\\((z-i)/(z+i)\\)",
+      "\\((z+i)/(z-i)\\)",
+      "\\(z^2\\)"
+    ]
+  },
+  "cx.mapping.harmonic-conj": {
+    "source": [
+      "u(x,y)=x²−y²의 조화켤레 v 중 v(0,0)=0인 것은?",
+      "z²=(x²−y²)+2ixy이다.",
+      "v(x,y)=2xy",
+      "v(x,y)=−2xy",
+      "v(x,y)=x²+y²"
+    ],
+    "en": [
+      "Which harmonic conjugate \\(v\\) of \\(u(x,y)=x^2-y^2\\) satisfies \\(v(0,0)=0\\)?",
+      "\\(z^2=(x^2-y^2)+2ixy\\).",
+      "\\(v(x,y)=2xy\\)",
+      "\\(v(x,y)=-2xy\\)",
+      "\\(v(x,y)=x^2+y^2\\)"
+    ]
+  },
+  "cx.mapping.open-map": {
+    "source": [
+      "연결 영역의 비상수 holomorphic 함수의 상은?",
+      "open mapping theorem이다.",
+      "열린집합이다",
+      "항상 닫힌집합이다",
+      "항상 ℂ 전체이다"
+    ],
+    "en": [
+      "What is the image of a nonconstant holomorphic function on a connected domain?",
+      "Apply the open mapping theorem.",
+      "An open set",
+      "Always a closed set",
+      "Always all of \\(\\mathbb C\\)"
+    ]
   }
 });
