@@ -83,8 +83,12 @@ MA.ui = (() => {
     return new Promise(resolve => {
       const prev = document.activeElement;
       const close = value => { wrap.remove(); if (prev && prev.focus) prev.focus(); resolve(value) };
-      const box = h('div', { class: 'px-panel dialog', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-        h('h2', null, title), body,
+      const quiz = body.classList.contains('quiz') || body.classList.contains('quiz-review');
+      const sizeControl = quiz ? h('select', {id:'quizSize', onchange: e => MA.settings.set('quizScale', e.target.value)},
+        MA.settings.scales.map(size => h('option', {value:size}, size + '%'))) : null;
+      if (sizeControl) sizeControl.value = MA.settings.prefs.quizScale;
+      const box = h('div', { class: 'px-panel dialog' + (quiz ? ' quiz-dialog' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+        h('h2', null, title), quiz ? h('label', {class:'quiz-size-control'}, tr('문제 크기', 'Question size'), sizeControl) : null, body,
         h('div', { class: 'row' }, buttons.map(b => h('button', { class: 'px-btn' + (b.primary ? ' primary' : ''), type: 'button', 'data-dialog': String(b.value), onclick: () => close(b.value) }, b.label))));
       const wrap = h('div', { id: 'dialogWrap', class: 'dialog-wrap', onkeydown: e => {
         if (e.key === 'Escape') { e.stopPropagation(); close(null) }

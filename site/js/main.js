@@ -89,6 +89,15 @@
       h('p', {class:'setting-help'}, t('영어 번역: ', 'English translations: ') +
         MA.quizEnglish.counts().english + ' / ' + MA.quizEnglish.counts().total +
         t('문제 · 미번역 문제는 원문으로 표시됩니다.', ' questions. Untranslated questions use the original text.')),
+      choice('atlasUiScale', t('UI 크기', 'Interface size'), prefs.uiScale,
+        MA.settings.scales.map(size => [size, size + '%']), size => {
+          set('uiScale', size);
+          ui.hideTip();
+          measureInsets();
+        }),
+      choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
+        MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
+      h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
       choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
@@ -318,6 +327,7 @@
   function measureInsets() {
     if (!A.view) return;
     const r = id => $(id).hidden ? null : $(id).getBoundingClientRect(), hud = r('hud'), tools = r('tools'), phone = innerWidth <= 700;
+    document.documentElement.style.setProperty('--hud-bottom', Math.ceil((hud?.bottom || 0) + 8) + 'px');
     A.view.v.blocked = ['hud', 'tools', 'tutorialCard', 'zoom', 'miniWrap', 'panel'].map(r).filter(x => x && x.width).map(x => ({ x: x.left, y: x.top, w: x.width, h: x.height }));
     A.view.redraw();
     A.view.v.insets = phone ? { top: hud ? hud.bottom + 4 : 0, bottom: tools ? innerHeight - tools.top + 4 : 0, left: 0, right: 0 }
