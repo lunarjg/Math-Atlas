@@ -5,6 +5,7 @@ on:
     paths:
       - 'server/**'
       - 'site/**'
+      - 'tools/vendor_katex.mjs'
       - '.github/workflows/library-validation.yml'
 permissions:
   contents: read
@@ -19,12 +20,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Bundle pinned KaTeX
+        run: node tools/vendor_katex.mjs
       - name: Server and timer tests
         run: |
           node --test server/server.test.mjs server/library.test.mjs
           node site/tests/study.test.cjs
           node site/tests/questions.test.cjs
           node site/tests/math-text.test.cjs
+          node site/tests/katex.test.cjs
       - name: Docker packaging
         run: docker build -f server/Dockerfile -t atlas-library-test .
       - name: Install browser
