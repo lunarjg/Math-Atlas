@@ -259,3 +259,10 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .math-run sup { top: -.5em; }
 .quiz-question legend, .quiz-question label, .quiz-result h3, .quiz-result p { line-height: 1.65; }
 .quiz-question label .math-text { min-width: 0; overflow-wrap: anywhere; }
+
+/* Keep KaTeX font metrics; pixel font is for surrounding prose. */
+.math-inline { display:inline; }
+.math-display { display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; }
+.math-display .katex-display { margin:.45em 0; }
+.math-fallback { overflow-wrap:anywhere; }
+.math-text .katex { color:inherit; font-size:1.05em; }
