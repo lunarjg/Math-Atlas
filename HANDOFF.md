@@ -416,3 +416,7 @@ automatically but runs only `server/server.test.mjs`; add `server/library.test.m
   catalog separately?
 
 Release bank integration: copied the 100 depth-4 questions and authored types from PR #1 `8079d27`, regenerated kinds and boss coverage against this release. Keep PR #1 open as requested; this copy does not merge that branch. No boss combat is enabled.
+
+## Workload-based terrain relief (2026-12-11, proposed PR)
+
+Independent branch `chatgpt/workload-relief` from `d2e1b75`. Each province now records the sum of its primary books' chapter XP, with a fixed saturating elevation offset (-0.06 to +0.20, 5000 XP scale), fading near the shore. Mountains have 6/10/14 art-pixel height tiers. This is a curriculum workload proxy, not a measure of research importance or player progress. Existing IDs, catalog, geography layout, chapter XP, and save schema unchanged. Routes may change as terrain changes. Synthetic world tests ran with the actual JS source and an assertion shim (56 assertions passed); native full-catalog CI, screenshots, device tests pending. The separate algebraic-geometry hub, connected continental topology, and additional pure-math field taxonomy still require layout work. Do not merge before CI and visual review.
