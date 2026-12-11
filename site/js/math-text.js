@@ -4966,6 +4966,30 @@ MA.mathText = (() => {
     const ops={'−':'-','×':'\\times ','·':'\\cdot ','≠':'\\ne ','≤':'\\le ','≥':'\\ge ','∈':'\\in ','∉':'\\notin ','⊆':'\\subseteq ','⊂':'\\subset ','→':'\\to ','↦':'\\mapsto ','≅':'\\cong ','≡':'\\equiv '};
     return [...raw].map(c=>Object.hasOwn(ops,c)?ops[c]:Object.hasOwn(bb,c)||Object.hasOwn(greek,c)?translateBase(c)+' ':c).join('').trim();
   }
+  // Embedded relations: accept only complete, narrowly bounded expressions.
+  // Reject partial matches adjacent to another mathematical token or operator.
+  const embeddedRelation=new RegExp('[A-Za-z0-9'+letters+'](?:[A-Za-z0-9'+letters+'()]|[+−×·/]|\\s*[=≠≤≥<>∈∉⊆⊂→↦≅≡]\\s*)*','gu');
+  const mathBoundary=/[A-Za-z0-9_\\^{}'′″+−×·/∪∩⊕⊗⊥∥∣|=≠≤≥<>∈∉⊆⊂→↦≅≡∂∫√∞()[\]\u0370-\u03ff\u2070-\u209f\u2100-\u214f]/u;
+  function embeddedParts(source,from,to) {
+    const text=source.slice(from,to),out=[];let last=0;
+    for(const m of text.matchAll(embeddedRelation)){
+      const raw=m[0],start=m.index,end=start+raw.length;
+      if(!/[=≠≤≥<>∈∉⊆⊂→↦≅≡]/u.test(raw))continue;
+      const left=source.slice(0,from+start),right=source.slice(from+end);
+      if(mathBoundary.test(left.at(-1)||'')||mathBoundary.test(right[0]||''))continue;
+      if(Object.hasOwn(sub,right[0])||Object.hasOwn(sup,right[0])||Object.hasOwn(sub,left.at(-1))||Object.hasOwn(sup,left.at(-1)))continue;
+      // Operators such as det A, dim V, and congruences need whole-expression review.
+      if(/(?:\b(?:dim|det|rank|ker|im|tr|deg|mod|lim|log|sin|cos|sup|inf|ord|char|gcd)\s+|[=+−×·/∪∩⊕⊗→↦]\s*)$/u.test(left))continue;
+      if(/^\s*(?:mod\b|[=+−×·/∪∩⊕⊗→↦])/u.test(right))continue;
+      const tex=algebraFieldTex(raw);
+      if(tex===null)continue;
+      if(start>last)out.push(...atomicParts(text.slice(last,start)));
+      out.push({kind:'tex',raw,tex,display:false,converted:true});
+      last=end;
+    }
+    if(last<text.length)out.push(...atomicParts(text.slice(last)));
+    return out;
+  }
   function migratedParts(text, strict=false) {
     const raw=String(text??'');
     if(!authored.has(raw)){
@@ -4977,11 +5001,11 @@ MA.mathText = (() => {
       const out=[];let last=0;
       for(const m of p.text.matchAll(authoredPattern)){
         if(/[A-Za-z0-9_\\^]/.test(p.text[m.index-1]||''))continue;
-        if(m.index>last)out.push(...atomicParts(p.text.slice(last,m.index)));
+        if(m.index>last)out.push(...embeddedParts(p.text,last,m.index));
         out.push({kind:'tex',raw:m[0],tex:authored.get(m[0]),display:false,converted:true});
         last=m.index+m[0].length;
       }
-      if(last<p.text.length)out.push(...atomicParts(p.text.slice(last)));
+      if(last<p.text.length)out.push(...embeddedParts(p.text,last,p.text.length));
       return out;
     });
   }
