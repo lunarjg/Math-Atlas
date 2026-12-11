@@ -146,6 +146,7 @@ update(){
     if [ "$current_sha" = "$sha" ]; then
       echo "Already on $sha; no restart."
       completed=1
+      trap - EXIT TERM INT
       return
     fi
   fi
@@ -159,7 +160,7 @@ update(){
   # Repository code is executed as the isolated deployment user, not root.
   # The tests use their own temporary synthetic databases, never the live DB.
   as_deployer bash -c 'set -euo pipefail; cd "$1"; /usr/local/bin/node tools/vendor_katex.mjs; /usr/local/bin/node --test server/server.test.mjs server/library.test.mjs; /usr/local/bin/node site/tests/questions.test.cjs; /usr/local/bin/node site/tests/math-text.test.cjs; /usr/local/bin/node site/tests/katex.test.cjs' bash "$candidate"
-  printf '%s\n' "$sha" > "$candidate/.atlas-release-sha"
+  as_deployer bash -c 'printf "%s\n" "$1" > "$2/.atlas-release-sha"' bash "$sha" "$candidate"
   # An online SQLite backup avoids copying a live database/WAL pair.
   backup="$BACKUPS/pre-deploy-$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:12}.sqlite"
   runuser -u atlas -- sqlite3 "$DB" ".timeout 10000" ".backup '$backup'"
@@ -177,6 +178,7 @@ update(){
     if [ "$dir" != "$candidate" ] && [ "$dir" != "$previous" ]; then rm -rf -- "$dir"; fi
   done < <(find "$RELEASES" -mindepth 1 -maxdepth 1 -type d -name 'release.*' -print0)
   find "$BACKUPS" -maxdepth 1 -type f -name 'pre-deploy-*.sqlite' -mtime +14 -delete
+  trap - EXIT TERM INT
 }
 case "${1:---install}" in
   --install) install_timer ;;
