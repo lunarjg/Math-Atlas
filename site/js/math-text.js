@@ -1857,6 +1857,520 @@ MA.mathText = (() => {
     if(authored.has(raw)&&authored.get(raw)!==tex)throw Error('Conflicting formula: '+raw);
     authored.set(raw,tex);
   }
+  // Third-pass exact compound migration; no question text or grading edits.
+  for(const [raw,tex] of [
+  [
+    "g ∈ G",
+    "g\\in G"
+  ],
+  [
+    "g ∈ N",
+    "g\\in N"
+  ],
+  [
+    "n∈ker f",
+    "n\\in\\ker f"
+  ],
+  [
+    "k∈K",
+    "k\\in K"
+  ],
+  [
+    "{g ∈ G : f(g)=e_H}",
+    "\\{g\\in G:f(g)=e_H\\}"
+  ],
+  [
+    "x∈G",
+    "x\\in G"
+  ],
+  [
+    "f(x)∈ker g",
+    "f(x)\\in\\ker g"
+  ],
+  [
+    "f:ℤ→ℤ/10ℤ",
+    "f:\\mathbb Z\\to\\mathbb Z/10\\mathbb Z"
+  ],
+  [
+    "f:ℤ→ℤ/12ℤ",
+    "f:\\mathbb Z\\to\\mathbb Z/12\\mathbb Z"
+  ],
+  [
+    "a,b∈H",
+    "a,b\\in H"
+  ],
+  [
+    "ab⁻¹∈H",
+    "ab^{-1}\\in H"
+  ],
+  [
+    "ab∈G",
+    "ab\\in G"
+  ],
+  [
+    "a∈H",
+    "a\\in H"
+  ],
+  [
+    "a⁻¹∈G",
+    "a^{-1}\\in G"
+  ],
+  [
+    "h∈H∖K",
+    "h\\in H\\setminus K"
+  ],
+  [
+    "k∈K∖H",
+    "k\\in K\\setminus H"
+  ],
+  [
+    "H,K≤G",
+    "H,K\\le G"
+  ],
+  [
+    "n≥0",
+    "n\\ge0"
+  ],
+  [
+    "n≥1",
+    "n\\ge1"
+  ],
+  [
+    "n≥2",
+    "n\\ge2"
+  ],
+  [
+    "x∈X",
+    "x\\in X"
+  ],
+  [
+    "R→S",
+    "R\\to S"
+  ],
+  [
+    "ab∈P",
+    "ab\\in P"
+  ],
+  [
+    "a∈P",
+    "a\\in P"
+  ],
+  [
+    "b∈P",
+    "b\\in P"
+  ],
+  [
+    "1∈I",
+    "1\\in I"
+  ],
+  [
+    "a∈I,b∈J",
+    "a\\in I,b\\in J"
+  ],
+  [
+    "x∈I∩J",
+    "x\\in I\\cap J"
+  ],
+  [
+    "x=xa+xb∈IJ",
+    "x=xa+xb\\in IJ"
+  ],
+  [
+    "f∈ℤ[x]",
+    "f\\in\\mathbb Z[x]"
+  ],
+  [
+    "√3",
+    "\\sqrt{3}"
+  ],
+  [
+    "√2",
+    "\\sqrt{2}"
+  ],
+  [
+    "√5",
+    "\\sqrt{5}"
+  ],
+  [
+    "a,b∈R,b≠0",
+    "a,b\\in R,b\\ne0"
+  ],
+  [
+    "M ≅ ker f",
+    "M\\cong\\ker f"
+  ],
+  [
+    "A→B",
+    "A\\to B"
+  ],
+  [
+    "B→C",
+    "B\\to C"
+  ],
+  [
+    "0→ℤ→ℤ⊕ℤ→ℤ→0",
+    "0\\to\\mathbb Z\\to\\mathbb Z\\oplus\\mathbb Z\\to\\mathbb Z\\to0"
+  ],
+  [
+    "0→0→ℤ→ℤ→0",
+    "0\\to0\\to\\mathbb Z\\to\\mathbb Z\\to0"
+  ],
+  [
+    "f:C→D",
+    "f:C\\to D"
+  ],
+  [
+    "Hₙ(A)→Hₙ₊₁(C)",
+    "H_n(A)\\to H_{n+1}(C)"
+  ],
+  [
+    "Hₙ(B)→Hₙ₋₁(B)",
+    "H_n(B)\\to H_{n-1}(B)"
+  ],
+  [
+    "dim ker ∂₂=9−4=5",
+    "\\dim\\ker\\partial_2=9-4=5"
+  ],
+  [
+    "M→N",
+    "M\\to N"
+  ],
+  [
+    "P→N",
+    "P\\to N"
+  ],
+  [
+    "P→M",
+    "P\\to M"
+  ],
+  [
+    "A→I",
+    "A\\to I"
+  ],
+  [
+    "B→I",
+    "B\\to I"
+  ],
+  [
+    "L₀F",
+    "L_0F"
+  ],
+  [
+    "f,g:(X,x₀)→(Y,y₀)",
+    "f,g:(X,x_0)\\to(Y,y_0)"
+  ],
+  [
+    "Sⁿ→X",
+    "S^n\\to X"
+  ],
+  [
+    "π_n(Sⁿ)≅Z",
+    "\\pi_n(S^n)\\cong\\mathbb Z"
+  ],
+  [
+    "p⁻¹(U)≅U×Fⁿ",
+    "p^{-1}(U)\\cong U\\times F^n"
+  ],
+  [
+    "Λ⁴E",
+    "\\Lambda^4E"
+  ],
+  [
+    "f:G→M",
+    "f:G\\to M"
+  ],
+  [
+    "G→M",
+    "G\\to M"
+  ],
+  [
+    "p:E→B",
+    "p:E\\to B"
+  ],
+  [
+    "S¹→S¹",
+    "S^1\\to S^1"
+  ],
+  [
+    "z↦z⁵",
+    "z\\mapsto z^5"
+  ],
+  [
+    "R→S¹",
+    "\\mathbb R\\to S^1"
+  ],
+  [
+    "t↦e^(2πit)",
+    "t\\mapsto e^{2\\pi it}"
+  ],
+  [
+    "t↦t+n, n∈Z",
+    "t\\mapsto t+n,\\ n\\in\\mathbb Z"
+  ],
+  [
+    "E→B",
+    "E\\to B"
+  ],
+  [
+    "i∈L,p∈R",
+    "i\\in L,p\\in R"
+  ],
+  [
+    "x≤y",
+    "x\\le y"
+  ],
+  [
+    "x≥y",
+    "x\\ge y"
+  ],
+  [
+    "f,g:X→Y",
+    "f,g:X\\to Y"
+  ],
+  [
+    "{x∈X:f(x)=g(x)}",
+    "\\{x\\in X:f(x)=g(x)\\}"
+  ],
+  [
+    "f:X→Z,g:Y→Z",
+    "f:X\\to Z,g:Y\\to Z"
+  ],
+  [
+    "X←A→Y",
+    "X\\leftarrow A\\to Y"
+  ],
+  [
+    "F:C→D",
+    "F:C\\to D"
+  ],
+  [
+    "G:D→C",
+    "G:D\\to C"
+  ],
+  [
+    "Set→Grp",
+    "\\mathrm{Set}\\to\\mathrm{Grp}"
+  ],
+  [
+    "C→Set",
+    "C\\to\\mathrm{Set}"
+  ],
+  [
+    "H≅Hom(A,−)",
+    "H\\cong\\operatorname{Hom}(A,-)"
+  ],
+  [
+    "H≅Hom(−,A)",
+    "H\\cong\\operatorname{Hom}(-,A)"
+  ],
+  [
+    "A≅B",
+    "A\\cong B"
+  ],
+  [
+    "A→X",
+    "A\\to X"
+  ],
+  [
+    "s∈S",
+    "s\\in S"
+  ],
+  [
+    "r∈S",
+    "r\\in S"
+  ],
+  [
+    "0∈S",
+    "0\\in S"
+  ],
+  [
+    "b∈B",
+    "b\\in B"
+  ],
+  [
+    "√I",
+    "\\sqrt I"
+  ],
+  [
+    "√(IJ)",
+    "\\sqrt{IJ}"
+  ],
+  [
+    "√(IJ)=√I∩√J",
+    "\\sqrt{IJ}=\\sqrt I\\cap\\sqrt J"
+  ],
+  [
+    "√(IJ)=√I+√J",
+    "\\sqrt{IJ}=\\sqrt I+\\sqrt J"
+  ],
+  [
+    "√(IJ)=I∪J",
+    "\\sqrt{IJ}=I\\cup J"
+  ],
+  [
+    "I(V(I))=√I",
+    "I(V(I))=\\sqrt I"
+  ],
+  [
+    "{p:f∈p}",
+    "\\{p:f\\in p\\}"
+  ],
+  [
+    "f:A→B",
+    "f:A\\to B"
+  ],
+  [
+    "Spec A→Spec B",
+    "\\operatorname{Spec}A\\to\\operatorname{Spec}B"
+  ],
+  [
+    "Spec(R/I)→Spec R",
+    "\\operatorname{Spec}(R/I)\\to\\operatorname{Spec}R"
+  ],
+  [
+    "Spec(A⊗_B C)",
+    "\\operatorname{Spec}(A\\otimes_B C)"
+  ],
+  [
+    "R→R/I",
+    "R\\to R/I"
+  ],
+  [
+    "V⊗V",
+    "V\\otimes V"
+  ],
+  [
+    "Sym²V⊕Λ²V",
+    "\\operatorname{Sym}^2V\\oplus\\Lambda^2V"
+  ],
+  [
+    "(3+√2)(3−√2)=7",
+    "(3+\\sqrt2)(3-\\sqrt2)=7"
+  ],
+  [
+    "∣a+b∣≤∣a∣+∣b∣",
+    "|a+b|\\le|a|+|b|"
+  ],
+  [
+    "∣a+b∣≥∣a∣+∣b∣",
+    "|a+b|\\ge|a|+|b|"
+  ],
+  [
+    "∣x+y∣ₚ≤max(∣x∣ₚ,∣y∣ₚ)",
+    "|x+y|_p\\le\\max(|x|_p,|y|_p)"
+  ],
+  [
+    "∣x+y∣ₚ≥∣x∣ₚ+∣y∣ₚ",
+    "|x+y|_p\\ge|x|_p+|y|_p"
+  ],
+  [
+    "d(x,z)≤d(x,y)+d(y,z)",
+    "d(x,z)\\le d(x,y)+d(y,z)"
+  ],
+  [
+    "d(x,y)≤0",
+    "d(x,y)\\le0"
+  ],
+  [
+    "2√10",
+    "2\\sqrt{10}"
+  ],
+  [
+    "2√3",
+    "2\\sqrt3"
+  ],
+  [
+    "√(9+16)",
+    "\\sqrt{9+16}"
+  ],
+  [
+    "√(k/m)",
+    "\\sqrt{k/m}"
+  ],
+  [
+    "√(m/k)",
+    "\\sqrt{m/k}"
+  ],
+  [
+    "√n",
+    "\\sqrt n"
+  ],
+  [
+    "√x",
+    "\\sqrt x"
+  ],
+  [
+    "√3/2",
+    "\\sqrt3/2"
+  ],
+  [
+    "0≤x≤1",
+    "0\\le x\\le1"
+  ],
+  [
+    "0≤y≤x≤1",
+    "0\\le y\\le x\\le1"
+  ],
+  [
+    "0≤x≤1, x≤y≤1",
+    "0\\le x\\le1,\\ x\\le y\\le1"
+  ],
+  [
+    "0≤y≤1, 0≤x≤y",
+    "0\\le y\\le1,\\ 0\\le x\\le y"
+  ],
+  [
+    "0≤y≤1, y≤x≤1",
+    "0\\le y\\le1,\\ y\\le x\\le1"
+  ],
+  [
+    "0≤y≤x, 0≤x≤1",
+    "0\\le y\\le x,\\ 0\\le x\\le1"
+  ],
+  [
+    "0≤x<1",
+    "0\\le x<1"
+  ],
+  [
+    "(x,y)→(0,0)",
+    "(x,y)\\to(0,0)"
+  ],
+  [
+    "p≥1",
+    "p\\ge1"
+  ],
+  [
+    "k≥1",
+    "k\\ge1"
+  ],
+  [
+    "x∈S",
+    "x\\in S"
+  ],
+  [
+    "x≤m",
+    "x\\le m"
+  ],
+  [
+    "s−ε<x≤s",
+    "s-\\varepsilon<x\\le s"
+  ],
+  [
+    "f(x)∈S",
+    "f(x)\\in S"
+  ],
+  [
+    "a∈A",
+    "a\\in A"
+  ],
+  [
+    "x∈A",
+    "x\\in A"
+  ]
+]) {
+    if(authored.has(raw)&&authored.get(raw)!==tex)throw Error('Conflicting formula: '+raw);
+    authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
