@@ -1280,5 +1280,805 @@ MA.quizEnglish.register({
       "\\(3\\)",
       "\\(8\\)"
     ]
+  },
+  "di-codes.legacy-1": {
+    "source": [
+      "최소 해밍 거리가 5인 블록 부호는 몇 자리 오류까지 항상 정정할 수 있는가?",
+      "반지름 2인 공은 겹치지 않는다. 일반적으로 ⌊(d−1)/2⌋개까지다.",
+      "2",
+      "4",
+      "5"
+    ],
+    "en": [
+      "How many errors can a block code with minimum Hamming distance \\(5\\) always correct?",
+      "Hamming balls of radius \\(2\\) are disjoint. In general the guaranteed correction radius is \\(\\lfloor(d-1)/2\\rfloor\\).",
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-codes.legacy-2": {
+    "source": [
+      "이진 단어 10110과 00101 사이의 해밍 거리는?",
+      "첫째, 넷째, 다섯째 비트가 다르다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "What is the Hamming distance between the binary words 10110 and 00101?",
+      "The first, fourth, and fifth bits differ.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-codes.legacy-3": {
+    "source": [
+      "2-(7,3,1) 블록 설계에서 블록은 몇 개인가?",
+      "21개의 점 쌍을 블록 하나가 세 쌍씩 정확히 한 번 덮는다.",
+      "7",
+      "21",
+      "3"
+    ],
+    "en": [
+      "How many blocks are in a \\(2\\text{-}(7,3,1)\\) design?",
+      "There are \\(21\\) pairs of points. Each block covers three pairs, and each pair is covered once.",
+      "\\(7\\)",
+      "\\(21\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-codes.legacy-4": {
+    "source": [
+      "3×3 라틴 방진에서 각 기호는 전체에 몇 번 등장하는가?",
+      "세 행 각각에 그 기호가 한 번씩 등장한다.",
+      "3",
+      "1",
+      "9"
+    ],
+    "en": [
+      "How many times does each symbol occur in a \\(3\\times3\\) Latin square?",
+      "The symbol occurs once in each of the three rows.",
+      "\\(3\\)",
+      "\\(1\\)",
+      "\\(9\\)"
+    ]
+  },
+  "di-codes.legacy-5": {
+    "source": [
+      "길이 3 반복 부호 {000,111}에서 101을 한 자리 오류로 복호화하면?",
+      "111까지 거리는 1이고 000까지는 2다.",
+      "111",
+      "000",
+      "두 단어 모두 같은 거리"
+    ],
+    "en": [
+      "In the length-three repetition code \\(\\{000,111\\}\\), how is 101 decoded if there is one bit error?",
+      "Its distance from 111 is \\(1\\), and its distance from 000 is \\(2\\).",
+      "111",
+      "000",
+      "Both codewords are equally distant."
+    ]
+  },
+  "di-orbits.legacy-1": {
+    "source": [
+      "네 꼭짓점 중 한 개만 빨갛게 칠한 정사각형을 회전까지 같다고 본다. 무늬는 몇 종류인가?",
+      "회전이 어느 꼭짓점이든 다른 꼭짓점으로 보낸다.",
+      "1",
+      "2",
+      "4"
+    ],
+    "en": [
+      "Exactly one vertex of a square is colored red. How many patterns are there up to rotation?",
+      "A rotation can send any chosen vertex to any other vertex.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-orbits.legacy-2": {
+    "source": [
+      "번사이드 보조정리에서 궤도 개수는 무엇의 평균인가?",
+      "군 원소별 고정점 수의 합을 군의 크기로 나눈다.",
+      "각 군 원소가 고정하는 대상 수",
+      "각 대상의 궤도 크기",
+      "군 원소의 위수"
+    ],
+    "en": [
+      "In Burnside's lemma, the number of orbits is the average of what?",
+      "Sum the fixed-point counts over the group elements and divide by the order of the group.",
+      "The number of objects fixed by each group element",
+      "The orbit size of each object",
+      "The orders of the group elements"
+    ]
+  },
+  "di-orbits.legacy-3": {
+    "source": [
+      "두 구슬에 각각 빨강 또는 파랑을 칠하고 교환까지 같게 본다. 무늬 수는?",
+      "빨빨, 빨파, 파파 세 종류다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "Each of two beads is colored red or blue. If swapping the beads does not change a pattern, how many patterns are there?",
+      "The patterns are red-red, red-blue, and blue-blue.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-orbits.legacy-4": {
+    "source": [
+      "4개 꼭짓점의 이진 색칠에서 정사각형의 180도 회전에 고정되는 색칠 수는?",
+      "마주 보는 꼭짓점 쌍마다 같은 색을 선택한다.",
+      "4",
+      "2",
+      "8"
+    ],
+    "en": [
+      "How many two-colorings of the four vertices of a square are fixed by a \\(180^\\circ\\) rotation?",
+      "The two vertices in each opposite pair must have the same color.",
+      "\\(4\\)",
+      "\\(2\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-orbits.legacy-5": {
+    "source": [
+      "크기 12인 군이 작용한다. 한 대상의 안정자 크기가 3이면 궤도 크기는?",
+      "궤도-안정자 정리에 의해 12/3이다.",
+      "4",
+      "9",
+      "36"
+    ],
+    "en": [
+      "A group of order \\(12\\) acts on a set. If an element's stabilizer has order \\(3\\), what is the size of its orbit?",
+      "By orbit–stabilizer, the size is \\(12/3\\).",
+      "\\(4\\)",
+      "\\(9\\)",
+      "\\(36\\)"
+    ]
+  },
+  "di-algorithms.legacy-1": {
+    "source": [
+      "가중치 없는 그래프에서 한 정점부터 변 개수가 가장 적은 경로를 찾는 탐색은?",
+      "거리가 한 단계 작은 정점을 모두 방문한 뒤 다음 층을 방문한다.",
+      "너비 우선 탐색",
+      "임의의 깊이 우선 탐색",
+      "정점 번호순 방문"
+    ],
+    "en": [
+      "Which search finds paths from a starting vertex that use the fewest edges in an unweighted graph?",
+      "It visits all vertices at one distance before moving on to the next layer.",
+      "Breadth-first search",
+      "Arbitrary depth-first search",
+      "Visiting vertices in numerical order"
+    ]
+  },
+  "di-algorithms.legacy-2": {
+    "source": [
+      "크루스칼 알고리즘이 다음으로 고르는 변은?",
+      "현재 숲의 서로 다른 성분을 잇는 최소 가중치 변을 추가한다.",
+      "사이클을 만들지 않는 가장 싼 미선택 변",
+      "가장 비싼 미선택 변",
+      "차수가 가장 큰 정점의 변"
+    ],
+    "en": [
+      "Which edge does Kruskal's algorithm select next?",
+      "Add a minimum-weight edge joining different components of the current forest.",
+      "A cheapest unselected edge that does not create a cycle",
+      "A most expensive unselected edge",
+      "An edge incident to a vertex of highest degree"
+    ]
+  },
+  "di-algorithms.legacy-3": {
+    "source": [
+      "음이 아닌 가중치에서 다익스트라 알고리즘이 거리를 확정하는 미방문 정점은?",
+      "아직 확정하지 않은 다른 정점을 경유해 더 짧아질 수 없다.",
+      "출발점에서의 잠정 거리가 최소인 정점",
+      "이름이 가장 앞선 정점",
+      "남은 변 중 가장 싼 변의 끝점"
+    ],
+    "en": [
+      "With nonnegative edge weights, which unvisited vertex has its distance finalized next by Dijkstra's algorithm?",
+      "A route through another vertex whose distance is not yet finalized cannot improve this distance.",
+      "A vertex of minimum tentative distance from the source",
+      "The vertex whose label comes first",
+      "An endpoint of the cheapest remaining edge"
+    ]
+  },
+  "di-algorithms.legacy-4": {
+    "source": [
+      "정렬된 서로 다른 값 64개에서 이진 탐색이 매 비교 뒤 사용하는 정보는?",
+      "정렬 순서 때문에 중간값 한쪽의 모든 후보를 없앨 수 있다.",
+      "목표가 있을 수 있는 구간을 절반가량 버린다",
+      "목표와 이웃한 값만 남긴다",
+      "모든 값을 한 번씩 다시 검사한다"
+    ],
+    "en": [
+      "In binary search on \\(64\\) sorted distinct values, how is each comparison used?",
+      "Sorted order rules out all candidates on one side of the middle element.",
+      "Discard about half of the remaining search interval.",
+      "Keep only the neighbors of the target.",
+      "Scan every value again."
+    ]
+  },
+  "di-algorithms.legacy-5": {
+    "source": [
+      "위상 정렬에서 첫 정점으로 선택할 수 있는 것은?",
+      "선행 정점이 없어 다른 정점보다 먼저 놓아도 된다.",
+      "진입 차수가 0인 정점",
+      "반드시 최대 차수 정점",
+      "진출 차수가 0인 정점만"
+    ],
+    "en": [
+      "Which kind of vertex can come first in a topological ordering?",
+      "It has no predecessor, so it can be placed ahead of the others.",
+      "A vertex of indegree zero",
+      "Necessarily a vertex of maximum degree",
+      "Only a vertex of outdegree zero"
+    ]
+  },
+  "di-complexity.legacy-1": {
+    "source": [
+      "최악의 실행시간 3n²+7n+2의 점근적 차수는?",
+      "가장 빨리 자라는 n²항이 차수를 정한다.",
+      "Θ(n²)",
+      "Θ(n)",
+      "Θ(n³)"
+    ],
+    "en": [
+      "What is the asymptotic order of the worst-case running time \\(3n^2+7n+2\\)?",
+      "The fastest-growing term, \\(n^2\\), determines the order.",
+      "\\(\\Theta(n^2)\\)",
+      "\\(\\Theta(n)\\)",
+      "\\(\\Theta(n^3)\\)"
+    ]
+  },
+  "di-complexity.legacy-2": {
+    "source": [
+      "n비트 입력의 모든 비트 부분집합을 하나씩 출력해야 한다. 출력 개수는?",
+      "각 위치를 포함할지 독립적으로 고른다.",
+      "2ⁿ",
+      "n²",
+      "2n"
+    ],
+    "en": [
+      "An algorithm must output each subset of the bit positions of an \\(n\\)-bit input. How many outputs are there?",
+      "Each position is included or excluded independently.",
+      "\\(2^n\\)",
+      "\\(n^2\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "di-complexity.legacy-3": {
+    "source": [
+      "결정 문제에서 NP의 다항 시간 검증기가 검사하는 것은?",
+      "예인 경우 다항 길이 증명서를 추측하면 다항 시간 안에 확인할 수 있다.",
+      "예인 입력에 대한 증명서",
+      "모든 답을 나열한 지수 크기 목록",
+      "입력 길이와 무관한 상수"
+    ],
+    "en": [
+      "For a decision problem in NP, what does a polynomial-time verifier check?",
+      "For a yes-instance, a certificate of polynomial length can be checked in polynomial time.",
+      "A certificate for a yes-instance",
+      "An exponentially long list of all answers",
+      "A constant unrelated to the input length"
+    ]
+  },
+  "di-complexity.legacy-4": {
+    "source": [
+      "문제 A를 B로 다항 시간 다대일 환원했고 B에 다항 시간 알고리즘이 있다. 결론은?",
+      "A의 입력을 변환한 뒤 B를 풀면 된다.",
+      "A도 다항 시간에 풀린다",
+      "B는 NP-완전이다",
+      "A는 B보다 반드시 어렵다"
+    ],
+    "en": [
+      "If \\(A\\) reduces to \\(B\\) by a polynomial-time many-one reduction and \\(B\\) has a polynomial-time algorithm, what follows?",
+      "Transform an input of \\(A\\) and then solve the resulting instance of \\(B\\).",
+      "\\(A\\) is also solvable in polynomial time.",
+      "\\(B\\) is NP-complete.",
+      "\\(A\\) is necessarily harder than \\(B\\)."
+    ]
+  },
+  "di-complexity.legacy-5": {
+    "source": [
+      "n번 반복할 때마다 독립적으로 길이 n인 배열 전체를 한 번 훑는다. 총 원소 방문 수는?",
+      "바깥 반복 n회마다 안쪽에서 n개를 방문한다.",
+      "n²",
+      "2n",
+      "n log n"
+    ],
+    "en": [
+      "In each of \\(n\\) iterations, an algorithm scans an entire array of length \\(n\\) once. How many element visits are made in total?",
+      "There are \\(n\\) visits in each of \\(n\\) outer iterations.",
+      "\\(n^2\\)",
+      "\\(2n\\)",
+      "\\(n\\log n\\)"
+    ]
+  },
+  "di-recurrences.legacy-1": {
+    "source": [
+      "하노이 탑에서 원판 n개를 옮기는 표준 최소 이동 횟수의 점화식은?",
+      "큰 원판을 한 번 옮기기 전후로 n−1개를 각각 옮긴다.",
+      "T(n)=2T(n−1)+1",
+      "T(n)=T(n−1)+n",
+      "T(n)=2T(n−1)"
+    ],
+    "en": [
+      "Which recurrence gives the minimum number \\(T(n)\\) of moves for the standard Tower of Hanoi with \\(n\\) disks?",
+      "Move the \\(n-1\\) smaller disks before and after moving the largest disk once.",
+      "\\(T(n)=2T(n-1)+1\\)",
+      "\\(T(n)=T(n-1)+n\\)",
+      "\\(T(n)=2T(n-1)\\)"
+    ]
+  },
+  "di-recurrences.legacy-2": {
+    "source": [
+      "a₀=2, aₙ₊₁=3aₙ이면 a₃은?",
+      "2에서 시작해 3을 세 번 곱한다.",
+      "54",
+      "18",
+      "81"
+    ],
+    "en": [
+      "If \\(a_0=2\\) and \\(a_{n+1}=3a_n\\), what is \\(a_3\\)?",
+      "Start at \\(2\\) and multiply by \\(3\\) three times.",
+      "\\(54\\)",
+      "\\(18\\)",
+      "\\(81\\)"
+    ]
+  },
+  "di-recurrences.legacy-3": {
+    "source": [
+      "a₀=1, aₙ=aₙ₋₁+n일 때 aₙ은?",
+      "1부터 n까지 누적해서 더한다.",
+      "1+n(n+1)/2",
+      "1+n²",
+      "n(n−1)/2"
+    ],
+    "en": [
+      "If \\(a_0=1\\) and \\(a_n=a_{n-1}+n\\), what is \\(a_n\\)?",
+      "Add the integers from \\(1\\) through \\(n\\) to the initial term.",
+      "\\(1+n(n+1)/2\\)",
+      "\\(1+n^2\\)",
+      "\\(n(n-1)/2\\)"
+    ]
+  },
+  "di-recurrences.legacy-4": {
+    "source": [
+      "aₙ=5aₙ₋₁−6aₙ₋₂의 특성근은?",
+      "r²−5r+6=(r−2)(r−3)이다.",
+      "2와 3",
+      "−2와 −3",
+      "1과 6"
+    ],
+    "en": [
+      "What are the characteristic roots of \\(a_n=5a_{n-1}-6a_{n-2}\\)?",
+      "The characteristic polynomial factors as \\(r^2-5r+6=(r-2)(r-3)\\).",
+      "\\(2\\) and \\(3\\)",
+      "\\(-2\\) and \\(-3\\)",
+      "\\(1\\) and \\(6\\)"
+    ]
+  },
+  "di-recurrences.legacy-5": {
+    "source": [
+      "F₀=0, F₁=1, Fₙ=Fₙ₋₁+Fₙ₋₂일 때 F₆은?",
+      "0,1,1,2,3,5,8 순이다.",
+      "8",
+      "5",
+      "13"
+    ],
+    "en": [
+      "If \\(F_0=0,\\ F_1=1,\\ F_n=F_{n-1}+F_{n-2}\\), what is \\(F_6\\)?",
+      "The terms are \\(0,1,1,2,3,5,8\\) up to that index.",
+      "\\(8\\)",
+      "\\(5\\)",
+      "\\(13\\)"
+    ]
+  },
+  "di-sums.legacy-1": {
+    "source": [
+      "1부터 20까지 정수의 합은?",
+      "처음과 끝의 합 21인 쌍 10개가 있다.",
+      "210",
+      "190",
+      "220"
+    ],
+    "en": [
+      "What is the sum of the integers from \\(1\\) through \\(20\\)?",
+      "Pair the first with the last, the second with the second-to-last, and so on. There are ten pairs that each sum to \\(21\\).",
+      "\\(210\\)",
+      "\\(190\\)",
+      "\\(220\\)"
+    ]
+  },
+  "di-sums.legacy-2": {
+    "source": [
+      "k=1부터 9까지 1/k−1/(k+1)을 합하면?",
+      "중간 항이 소거되어 1−1/10이 남는다.",
+      "9/10",
+      "1/10",
+      "1"
+    ],
+    "en": [
+      "What is \\(\\sum_{k=1}^9(1/k-1/(k+1))\\)?",
+      "The middle terms cancel, leaving \\(1-1/10\\).",
+      "\\(9/10\\)",
+      "\\(1/10\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-sums.legacy-3": {
+    "source": [
+      "1+3+9+27+81은?",
+      "등비수열 합 (3⁵−1)/(3−1)을 계산한다.",
+      "121",
+      "120",
+      "243"
+    ],
+    "en": [
+      "What is \\(1+3+9+27+81\\)?",
+      "Use the geometric sum \\((3^5-1)/(3-1)\\).",
+      "\\(121\\)",
+      "\\(120\\)",
+      "\\(243\\)"
+    ]
+  },
+  "di-sums.legacy-4": {
+    "source": [
+      "1≤i≤j≤4인 정수 쌍의 개수는?",
+      "j를 고정하면 i의 선택지가 1,2,3,4개다.",
+      "10",
+      "16",
+      "6"
+    ],
+    "en": [
+      "How many integer pairs \\((i,j)\\) satisfy \\(1\\le i\\le j\\le4\\)?",
+      "For \\(j=1,2,3,4\\), there are respectively \\(1,2,3,4\\) choices for \\(i\\).",
+      "\\(10\\)",
+      "\\(16\\)",
+      "\\(6\\)"
+    ]
+  },
+  "di-sums.legacy-5": {
+    "source": [
+      "Σ(k=0,…,n)(k+1)를 j=k+1로 치환하면 j의 범위는?",
+      "양 끝점에 각각 1을 더한다.",
+      "1부터 n+1",
+      "0부터 n",
+      "1부터 n"
+    ],
+    "en": [
+      "If \\(j=k+1\\) in \\(\\sum_{k=0}^n(k+1)\\), what range does \\(j\\) run over?",
+      "Add \\(1\\) to each endpoint of the original index range.",
+      "\\(1\\) through \\(n+1\\)",
+      "\\(0\\) through \\(n\\)",
+      "\\(1\\) through \\(n\\)"
+    ]
+  },
+  "di-floors.legacy-1": {
+    "source": [
+      "⌊−2.3⌋의 값은?",
+      "주어진 값 이하인 정수 중 가장 큰 값이다.",
+      "−3",
+      "−2",
+      "3"
+    ],
+    "en": [
+      "What is \\(\\lfloor-2.3\\rfloor\\)?",
+      "The floor is the greatest integer no larger than the given number.",
+      "\\(-3\\)",
+      "\\(-2\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-floors.legacy-2": {
+    "source": [
+      "⌈17/5⌉은 얼마인가?",
+      "17/5=3.4 이상인 최소 정수는 4다.",
+      "4",
+      "3",
+      "5"
+    ],
+    "en": [
+      "What is \\(\\lceil17/5\\rceil\\)?",
+      "Since \\(17/5=3.4\\), the least integer at least that large is \\(4\\).",
+      "\\(4\\)",
+      "\\(3\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-floors.legacy-3": {
+    "source": [
+      "정수 n에 대하여 ⌊(2n+1)/2⌋는?",
+      "2n+1을 2로 나누면 n+1/2이다.",
+      "n",
+      "n+1",
+      "2n"
+    ],
+    "en": [
+      "For an integer \\(n\\), what is \\(\\lfloor(2n+1)/2\\rfloor\\)?",
+      "Dividing \\(2n+1\\) by \\(2\\) gives \\(n+1/2\\).",
+      "\\(n\\)",
+      "\\(n+1\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "di-floors.legacy-4": {
+    "source": [
+      "1부터 99까지 7의 배수 개수는?",
+      "마지막 배수는 7·14=98이다.",
+      "14",
+      "13",
+      "15"
+    ],
+    "en": [
+      "How many multiples of \\(7\\) are between \\(1\\) and \\(99\\), inclusive?",
+      "The last multiple is \\(7\\cdot14=98\\).",
+      "\\(14\\)",
+      "\\(13\\)",
+      "\\(15\\)"
+    ]
+  },
+  "di-floors.legacy-5": {
+    "source": [
+      "모든 실수 x에 대해 참인 식은?",
+      "부호 반전은 순서를 뒤집어 올림과 내림을 교환한다.",
+      "⌈x⌉=−⌊−x⌋",
+      "⌈x⌉=⌊x⌋+1",
+      "⌊x⌋=−⌊−x⌋"
+    ],
+    "en": [
+      "Which identity holds for every real \\(x\\)?",
+      "Changing sign reverses order and interchanges floor and ceiling.",
+      "\\(\\lceil x\\rceil=-\\lfloor-x\\rfloor\\)",
+      "\\(\\lceil x\\rceil=\\lfloor x\\rfloor+1\\)",
+      "\\(\\lfloor x\\rfloor=-\\lfloor-x\\rfloor\\)"
+    ]
+  },
+  "di-number.legacy-1": {
+    "source": [
+      "유클리드 알고리즘에서 gcd(84,30)을 구하면?",
+      "84를 30으로 나눈 나머지가 24이고 다음 나머지가 6이다.",
+      "6",
+      "3",
+      "12"
+    ],
+    "en": [
+      "What is \\(\\gcd(84,30)\\) by the Euclidean algorithm?",
+      "The remainder on dividing \\(84\\) by \\(30\\) is \\(24\\), and the next remainder is \\(6\\).",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(12\\)"
+    ]
+  },
+  "di-number.legacy-2": {
+    "source": [
+      "17과 합동인 5로 나눈 최소 비음수 나머지는?",
+      "17=3·5+2다.",
+      "2",
+      "3",
+      "4"
+    ],
+    "en": [
+      "What is the least nonnegative residue of \\(17\\) modulo \\(5\\)?",
+      "Use \\(17=3\\cdot5+2\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-number.legacy-3": {
+    "source": [
+      "3의 법 7에서의 곱셈 역원은?",
+      "3·5=15≡1 (mod 7)이다.",
+      "5",
+      "2",
+      "4"
+    ],
+    "en": [
+      "What is the multiplicative inverse of \\(3\\) modulo \\(7\\)?",
+      "We have \\(3\\cdot5=15\\equiv1\\pmod7\\).",
+      "\\(5\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-number.legacy-4": {
+    "source": [
+      "360=2³·3²·5의 양의 약수 수는?",
+      "소인수 지수를 고르는 수는 4·3·2다.",
+      "24",
+      "18",
+      "30"
+    ],
+    "en": [
+      "How many positive divisors does \\(360=2^3\\cdot3^2\\cdot5\\) have?",
+      "There are \\(4\\cdot3\\cdot2\\) choices for the prime exponents.",
+      "\\(24\\)",
+      "\\(18\\)",
+      "\\(30\\)"
+    ]
+  },
+  "di-number.legacy-5": {
+    "source": [
+      "소수 p가 ab를 나누면 반드시 성립하는 것은?",
+      "소수에 대한 유클리드 보조정리다.",
+      "p가 a 또는 b를 나눈다",
+      "p가 a와 b를 모두 나눈다",
+      "a=b이다"
+    ],
+    "en": [
+      "If a prime \\(p\\) divides \\(ab\\), what must be true?",
+      "This is Euclid's lemma for primes.",
+      "\\(p\\) divides \\(a\\) or \\(b\\).",
+      "\\(p\\) divides both \\(a\\) and \\(b\\).",
+      "\\(a=b\\)."
+    ]
+  },
+  "di-special.legacy-1": {
+    "source": [
+      "H₃=1+1/2+1/3은?",
+      "분모를 6으로 맞추면 분자는 6+3+2다.",
+      "11/6",
+      "5/3",
+      "3/2"
+    ],
+    "en": [
+      "What is \\(H_3=1+1/2+1/3\\)?",
+      "Using denominator \\(6\\), the numerators sum to \\(6+3+2\\).",
+      "\\(11/6\\)",
+      "\\(5/3\\)",
+      "\\(3/2\\)"
+    ]
+  },
+  "di-special.legacy-2": {
+    "source": [
+      "제2종 스털링 수 S(4,2)는?",
+      "두 비지 않은 묶음에 붙인 임시 이름을 지우면 (2⁴−2)/2다.",
+      "7",
+      "6",
+      "8"
+    ],
+    "en": [
+      "What is the Stirling number of the second kind \\(S(4,2)\\)?",
+      "Assign the elements to two labeled nonempty blocks, then discard the labels to get \\((2^4-2)/2\\).",
+      "\\(7\\)",
+      "\\(6\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-special.legacy-3": {
+    "source": [
+      "제1종 부호 없는 스털링 수가 세는 대상은?",
+      "한 순열의 서로소 사이클 분해를 기준으로 분류한다.",
+      "지정한 개수의 사이클을 가진 순열",
+      "지정한 개수의 부분집합을 가진 멱집합",
+      "정수의 소인수"
+    ],
+    "en": [
+      "What do unsigned Stirling numbers of the first kind count?",
+      "Permutations are classified by the number of cycles in their disjoint cycle decompositions.",
+      "Permutations with a specified number of cycles",
+      "Power sets with a specified number of subsets",
+      "Prime factors of an integer"
+    ]
+  },
+  "di-special.legacy-4": {
+    "source": [
+      "피보나치 수 F₀=0, F₁=1에서 F₅+F₆은?",
+      "F₅=5, F₆=8이고 합은 F₇이다.",
+      "13",
+      "11",
+      "8"
+    ],
+    "en": [
+      "For Fibonacci numbers with \\(F_0=0,\\ F_1=1\\), what is \\(F_5+F_6\\)?",
+      "We have \\(F_5=5\\), \\(F_6=8\\), and their sum is \\(F_7\\).",
+      "\\(13\\)",
+      "\\(11\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-special.legacy-5": {
+    "source": [
+      "Hₙ−Hₙ₋₁은 n≥1에서 얼마인가? H₀=0이다.",
+      "첫 n−1개 역수 항은 소거된다.",
+      "1/n",
+      "n",
+      "1/(n−1)"
+    ],
+    "en": [
+      "What is \\(H_n-H_{n-1}\\) for \\(n\\ge1\\), where \\(H_0=0\\)?",
+      "The first \\(n-1\\) reciprocal terms cancel.",
+      "\\(1/n\\)",
+      "\\(n\\)",
+      "\\(1/(n-1)\\)"
+    ]
+  },
+  "di-probability.legacy-1": {
+    "source": [
+      "공정한 주사위 둘의 합이 5일 확률은?",
+      "순서 있는 36쌍 중 (1,4),(2,3),(3,2),(4,1) 네 쌍이다.",
+      "1/9",
+      "5/36",
+      "1/6"
+    ],
+    "en": [
+      "Two fair dice are rolled independently. What is the probability that their sum is \\(5\\)?",
+      "Of the \\(36\\) ordered outcomes, four work: \\((1,4),(2,3),(3,2),(4,1)\\).",
+      "\\(1/9\\)",
+      "\\(5/36\\)",
+      "\\(1/6\\)"
+    ]
+  },
+  "di-probability.legacy-2": {
+    "source": [
+      "6개 중 불량이 2개인 제품에서 복원 없이 2개를 뽑는다. 둘 다 불량일 확률은?",
+      "가능한 두 제품 조합 C(6,2)=15개 중 하나다.",
+      "1/15",
+      "1/9",
+      "2/15"
+    ],
+    "en": [
+      "Of six products, two are defective. If two products are selected uniformly without replacement, what is the probability that both are defective?",
+      "Exactly one of the \\(\\binom62=15\\) pairs consists of both defective products.",
+      "\\(1/15\\)",
+      "\\(1/9\\)",
+      "\\(2/15\\)"
+    ]
+  },
+  "di-probability.legacy-3": {
+    "source": [
+      "공정한 동전 4번의 앞면 횟수의 기댓값은?",
+      "각 시행의 앞면 지시변수 기댓값 1/2를 네 번 더한다.",
+      "2",
+      "1",
+      "4"
+    ],
+    "en": [
+      "What is the expected number of heads in four tosses of a fair coin?",
+      "Add the four expected head indicators, each with mean \\(1/2\\).",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-probability.legacy-4": {
+    "source": [
+      "공정한 동전을 두 번 던졌다. 적어도 하나가 앞면임을 안다면 모두 앞면일 조건부 확률은?",
+      "앞앞, 앞뒤, 뒤앞 세 경우가 같은 확률이다.",
+      "1/3",
+      "1/4",
+      "1/2"
+    ],
+    "en": [
+      "A fair coin is tossed twice independently. Given that at least one toss is heads, what is the probability that both are heads?",
+      "The outcomes HH, HT, and TH are equally likely under the condition.",
+      "\\(1/3\\)",
+      "\\(1/4\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "di-probability.legacy-5": {
+    "source": [
+      "독립인 두 사건의 확률이 1/2, 1/3이다. 적어도 하나가 일어날 확률은?",
+      "둘 다 일어나지 않을 확률 (1/2)(2/3)을 1에서 뺀다.",
+      "2/3",
+      "5/6",
+      "1/6"
+    ],
+    "en": [
+      "Two independent events have probabilities \\(1/2\\) and \\(1/3\\). What is the probability that at least one occurs?",
+      "Subtract the probability of neither event, \\((1/2)(2/3)\\), from \\(1\\).",
+      "\\(2/3\\)",
+      "\\(5/6\\)",
+      "\\(1/6\\)"
+    ]
   }
 });
