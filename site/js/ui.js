@@ -300,6 +300,7 @@ MA.ui = (() => {
       heading(tr('데이터 · Data', 'Data')),
       h('p', null, tr('책과 장별 진도는 이 브라우저에 저장됩니다. 동료 화면에서 계정으로 요약을 공유할 수 있습니다.', 'Book and chapter progress is saved in this browser. You can share a summary with your account from Friends.')),
       h('p', null, tr(`Lv ${lv.level} · 총 ${lv.total} XP · 완주 ${cleared}권`, `Lv ${lv.level} · ${lv.total} XP total · Cleared: ${cleared}`)),
+      h('p', { 'data-xp': 'split' }, tr(`장 도전 ${A.map.bookXP} XP · 도서관 공부 ${A.map.studyXP} XP`, `Chapters ${A.map.bookXP} XP · Library study ${A.map.studyXP} XP`)),
       h('div', { class: 'row' },
         h('button', { class: 'px-btn', type: 'button', id: 'exportBtn', onclick: () => A.exportProgress() }, tr('파일로 내보내기', 'Export file')),
         h('button', { class: 'px-btn', type: 'button', id: 'copyBtn', onclick: () => A.copyProgress() }, tr('복사', 'Copy')),

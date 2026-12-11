@@ -1,5 +1,6 @@
 // Study timer and the local study log. Time is recorded while a library session is open and not
-// paused. It records a session, not verified focus, and it never grants XP: chapters are still
+// paused. It records a session, not verified focus. The app folds the per-day totals into progress
+// as study XP (MA.game.recordStudy: 1 XP per 6 minutes, at most 12 hours a day); chapters are still
 // cleared only through their challenges.
 //
 // The open session is checkpointed to storage, so a refresh or a reconnect resumes it. A gap

@@ -387,9 +387,19 @@
     setProgress(MA.friends.remove(A.progress, id));
   }
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
-  // Study: open the library at a chapter. Study time never changes progress or XP.
+  // Study: open the library at a chapter. Library time earns study XP (game.recordStudy), up to 12 hours a day.
   const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
-  Object.assign(A, { study, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
+  // Folds the local study log into progress. The level and the shared profile change only when a
+  // new study XP point is earned; minutes in between are saved quietly. Returns the XP gained.
+  function creditStudy() {
+    const next = game.recordStudy(A.progress, MA.study.log().days);
+    if (!next) return 0;
+    const gained = game.studyXP(next) - game.studyXP(A.progress);
+    if (gained > 0) setProgress(next);
+    else { A.progress = next; try { game.save(A.progress) } catch { } }
+    return gained;
+  }
+  Object.assign(A, { study, creditStudy, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
 
   // ---- search ----
   function search() {
@@ -482,7 +492,8 @@
     await nextPaint();
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
-    const loaded = tidy(game.load());
+    let loaded = tidy(game.load());
+    loaded = game.recordStudy(loaded, MA.study.log().days) || loaded; // time studied before this visit
     A.map = game.summarize(A.cat, loaded);
     const first = game.announce(loaded, A.map); A.progress = first.progress;
     try { game.save(A.progress) } catch { }

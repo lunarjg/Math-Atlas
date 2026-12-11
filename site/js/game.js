@@ -30,7 +30,7 @@ MA.game = (() => {
   }
 
   // ---- progress ----
-  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null });
+  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {} });
   function validProgress(p) {
     if (!p || typeof p !== 'object' || p.format !== 'math-atlas-progress' || p.version !== 1) return false;
     if (!p.cleared || typeof p.cleared !== 'object' || Array.isArray(p.cleared)) return false;
@@ -46,9 +46,35 @@ MA.game = (() => {
     if (p.profile != null && (typeof p.profile !== 'object' || Array.isArray(p.profile))) return false;
     if (p.friends != null && !Array.isArray(p.friends)) return false;
     if (p.showFriends != null && (typeof p.showFriends !== 'object' || Array.isArray(p.showFriends))) return false;
+    if (p.study != null && (typeof p.study !== 'object' || Array.isArray(p.study))) return false;
     return true;
   }
-  function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null } }
+  function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) } }
+
+  // ---- study-time XP: minutes studied in the library per local day, at most 12 hours a day ----
+  // Library time earns STUDY_XP_PER_HOUR (1 XP for every 6 minutes), so a day gives at most 120 XP.
+  // It counts toward the level and total XP only; field XP, unlocks and quests still come from chapters.
+  const STUDY_DAY_MINUTES = 12 * 60, STUDY_MINUTES_PER_XP = 6, STUDY_XP_PER_HOUR = 60 / STUDY_MINUTES_PER_XP;
+  const STUDY_DAY_XP = STUDY_DAY_MINUTES / STUDY_MINUTES_PER_XP, DAY = /^\d{4}-\d\d-\d\d$/;
+  function cleanStudy(raw) {
+    const out = {};
+    if (raw && typeof raw === 'object' && !Array.isArray(raw))
+      for (const [k, v] of Object.entries(raw)) if (DAY.test(k) && Number.isFinite(v) && v > 0) out[k] = Math.min(STUDY_DAY_MINUTES, Math.floor(v));
+    return out;
+  }
+  const studyDayXP = minutes => Math.floor(Math.min(STUDY_DAY_MINUTES, Math.max(0, minutes || 0)) / STUDY_MINUTES_PER_XP);
+  const studyXP = p => sum(Object.values(p.study || {}).map(studyDayXP));
+  // Folds a study log ({ 'YYYY-MM-DD': ms }) into progress. Days only grow and stop at 12 hours;
+  // returns null when nothing changes.
+  function recordStudy(p, days) {
+    let next = null;
+    for (const [k, ms] of Object.entries(days || {})) {
+      if (!DAY.test(k) || !Number.isFinite(ms)) continue;
+      const minutes = Math.min(STUDY_DAY_MINUTES, Math.floor(ms / 60000));
+      if (minutes > ((next || p).study?.[k] || 0)) { next = next || { ...p, study: { ...(p.study || {}) } }; next.study[k] = minutes }
+    }
+    return next;
+  }
   function load(storage = window.localStorage) {
     try { const p = JSON.parse(storage.getItem(STORE_KEY)); return validProgress(p) ? normalize(p) : empty() } catch { return empty() }
   }
@@ -108,7 +134,8 @@ MA.game = (() => {
       }
       return r;
     });
-    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp, level: level(xp) };
+    const study = studyXP(p);
+    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp: xp + study, bookXP: xp, studyXP: study, level: level(xp + study) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
     return map;
   }
@@ -223,5 +250,5 @@ MA.game = (() => {
     }
     return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
   }
-  return { prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, atomOf, groupsOf, announce, search, STORE_KEY };
+  return { prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
 })();
