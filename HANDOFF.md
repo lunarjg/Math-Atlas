@@ -428,3 +428,6 @@ Added 176 explicitly reviewed compound formula strings, with exact raw-span and 
 
 ### Third residual pass (2026-12-11)
 Reviewed 127 additional exact expressions from residual candidate examples, chiefly algebra and analysis. Raw-span fixtures 127/127 passed in isolated JS. Previous complete KaTeX CI 48737535191 succeeded. The remaining-candidate inventory is not an independent mathematical proof/answer review.
+
+### Residual audit snapshot (2026-12-11)
+All 4,856 registered IDs and 27,186 fields checked against baseline 5593c2c and converter 20158a4. All 1,023 prior heuristic candidates accounted for: 341 no longer match, 682 still match. 13,268 correct/distractor grading contract checks, zero parity or grade-contract errors. Three machine-readable files docs/math-migration-audit-{1,2,3}.json preserve exact per-ID residuals; matching does NOT imply an erroneous formula, and absence does NOT establish mathematical correctness. In subsequent targeted source review, found integrating-factor distractor eˣ² had been flattened as e^{x2}; explicitly render e^{x^2} to distinguish it from e^{2x}. Also corrected ODE explanation: solution components tend to zero, not necessarily decrease (negative initial values). Audit counts are a pre-fix snapshot. Full independent mathematical review is still incomplete; no deployment.
