@@ -2386,6 +2386,124 @@ MA.mathText = (() => {
     "\\exp\\left(\\int2\\,dx\\right)"
   ]
 ]) authored.set(raw,tex);
+  // Fourth-pass reviewed residual expressions from core algebra.
+  for(const [raw,tex] of [
+  [
+    "HK=G",
+    "HK=G"
+  ],
+  [
+    "|G|=60",
+    "|G|=60"
+  ],
+  [
+    "|H|=12",
+    "|H|=12"
+  ],
+  [
+    "H=G",
+    "H=G"
+  ],
+  [
+    "m=n",
+    "m=n"
+  ],
+  [
+    "30/5=6",
+    "30/5=6"
+  ],
+  [
+    "|G|=48",
+    "|G|=48"
+  ],
+  [
+    "|X|=8",
+    "|X|=8"
+  ],
+  [
+    "48/8=6",
+    "48/8=6"
+  ],
+  [
+    "|X|≡|Xᴳ| (mod p)",
+    "|X|\\equiv |X^G|\\pmod p"
+  ],
+  [
+    "|X|≡|G| (mod p)",
+    "|X|\\equiv |G|\\pmod p"
+  ],
+  [
+    "|Xᴳ|≡0 (mod p)",
+    "|X^G|\\equiv0\\pmod p"
+  ],
+  [
+    "y=g·x",
+    "y=g\\cdot x"
+  ],
+  [
+    "(27+3+3)/3=11",
+    "(27+3+3)/3=11"
+  ],
+  [
+    "|G|=72",
+    "|G|=72"
+  ],
+  [
+    "p∤(q−1)",
+    "p\\nmid(q-1)"
+  ],
+  [
+    "I=R",
+    "I=R"
+  ],
+  [
+    "I={0}",
+    "I=\\{0\\}"
+  ],
+  [
+    "1=a+b",
+    "1=a+b"
+  ],
+  [
+    "x≠0",
+    "x\\ne0"
+  ],
+  [
+    "(a,b)=(d)",
+    "(a,b)=(d)"
+  ],
+  [
+    "d=ra+sb",
+    "d=ra+sb"
+  ],
+  [
+    "d=ab",
+    "d=ab"
+  ],
+  [
+    "x=0",
+    "x=0"
+  ],
+  [
+    "x−1",
+    "x-1"
+  ],
+  [
+    "(p)=R",
+    "(p)=R"
+  ],
+  [
+    "L=F",
+    "L=F"
+  ],
+  [
+    "q=p",
+    "q=p"
+  ]
+]) {
+    if(authored.has(raw)&&authored.get(raw)!==tex)throw Error('Conflicting formula: '+raw);
+    authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
