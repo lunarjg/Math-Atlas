@@ -749,6 +749,721 @@ const compounds=[
   ]
 ];
 for(const [raw,expected] of compounds){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].raw,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
+const reviewedCompounds=[
+  [
+    "∫₀ˣ² eᵗ dt",
+    "\\int_0^{x^2}e^t\\,dt"
+  ],
+  [
+    "G(x)=∫₀ˣ² eᵗ dt",
+    "G(x)=\\int_0^{x^2}e^t\\,dt"
+  ],
+  [
+    "F(x)=∫₁ˣ cos(t²) dt",
+    "F(x)=\\int_1^x\\cos(t^2)\\,dt"
+  ],
+  [
+    "∫₀² 3x² dx",
+    "\\int_0^2 3x^2\\,dx"
+  ],
+  [
+    "∫₋₂² f(x) dx",
+    "\\int_{-2}^2 f(x)\\,dx"
+  ],
+  [
+    "∫₁⁴ f(x) dx",
+    "\\int_1^4 f(x)\\,dx"
+  ],
+  [
+    "∫₄¹ f(x) dx",
+    "\\int_4^1 f(x)\\,dx"
+  ],
+  [
+    "∫₁³ f(x) dx",
+    "\\int_1^3 f(x)\\,dx"
+  ],
+  [
+    "∫ₓ¹ f(t) dt",
+    "\\int_x^1 f(t)\\,dt"
+  ],
+  [
+    "−∫₁ˣ f(t) dt",
+    "-\\int_1^x f(t)\\,dt"
+  ],
+  [
+    "∫₀²3x dx",
+    "\\int_0^2 3x\\,dx"
+  ],
+  [
+    "∫₀³2x dx",
+    "\\int_0^3 2x\\,dx"
+  ],
+  [
+    "∫₀¹ 2x/(1+x²) dx",
+    "\\int_0^1\\frac{2x}{1+x^2}\\,dx"
+  ],
+  [
+    "∫₁²du/u",
+    "\\int_1^2\\frac{du}{u}"
+  ],
+  [
+    "∫x eˣ dx",
+    "\\int xe^x\\,dx"
+  ],
+  [
+    "∫₀^(π/2) sin²x dx",
+    "\\int_0^{\\pi/2}\\sin^2x\\,dx"
+  ],
+  [
+    "∫₁^∞ x⁻² dx",
+    "\\int_1^\\infty x^{-2}\\,dx"
+  ],
+  [
+    "∫₁ᴿ x⁻² dx",
+    "\\int_1^R x^{-2}\\,dx"
+  ],
+  [
+    "∫₀¹x² dx",
+    "\\int_0^1 x^2\\,dx"
+  ],
+  [
+    "∫C F·dr",
+    "\\int_C F\\cdot dr"
+  ],
+  [
+    "∫1 ds",
+    "\\int 1\\,ds"
+  ],
+  [
+    "∫1 dS",
+    "\\int 1\\,dS"
+  ],
+  [
+    "∮x dy",
+    "\\oint x\\,dy"
+  ],
+  [
+    "∮(−y dx+x dy)",
+    "\\oint(-y\\,dx+x\\,dy)"
+  ],
+  [
+    "∫₀^π sin x dx",
+    "\\int_0^\\pi\\sin x\\,dx"
+  ],
+  [
+    "∫₁ᵉ (1/x)dx",
+    "\\int_1^e\\frac{1}{x}\\,dx"
+  ],
+  [
+    "∫₋π^π cos(nx) dx",
+    "\\int_{-\\pi}^\\pi\\cos(nx)\\,dx"
+  ],
+  [
+    "∫₋π^π sin(nx)sin(mx) dx",
+    "\\int_{-\\pi}^\\pi\\sin(nx)\\sin(mx)\\,dx"
+  ],
+  [
+    "∫₀ᵗ f(t−u)g(u)du",
+    "\\int_0^t f(t-u)g(u)\\,du"
+  ],
+  [
+    "∫₀ᵗe^((t−s)A)b(s)ds",
+    "\\int_0^t e^{(t-s)A}b(s)\\,ds"
+  ],
+  [
+    "∫₀ᵗf(s,y(s))ds",
+    "\\int_0^t f(s,y(s))\\,ds"
+  ],
+  [
+    "∫₀ᵗ f(s,y(s)) ds",
+    "\\int_0^t f(s,y(s))\\,ds"
+  ],
+  [
+    "∫₀²π 1/f(θ) dθ",
+    "\\int_0^{2\\pi}\\frac{1}{f(\\theta)}\\,d\\theta"
+  ],
+  [
+    "∫₀ᵗd(s)ds",
+    "\\int_0^t d(s)\\,ds"
+  ],
+  [
+    "∫₀¹ (3x²+2x)dx",
+    "\\int_0^1(3x^2+2x)\\,dx"
+  ],
+  [
+    "∫_a^x f(t)dt",
+    "\\int_a^x f(t)\\,dt"
+  ],
+  [
+    "∫f(x)g(y)d(μ×ν)",
+    "\\int f(x)g(y)\\,d(\\mu\\times\\nu)"
+  ],
+  [
+    "∫ν(E_x)dμ(x)",
+    "\\int \\nu(E_x)\\,d\\mu(x)"
+  ],
+  [
+    "∫₀¹(y')² dx",
+    "\\int_0^1(y')^2\\,dx"
+  ],
+  [
+    "∫∇u·∇v=∫fv",
+    "\\int\\nabla u\\cdot\\nabla v=\\int fv"
+  ],
+  [
+    "∫|∇u|²=0",
+    "\\int|\\nabla u|^2=0"
+  ],
+  [
+    "∫|∇u|²/2−∫fu",
+    "\\frac12\\int|\\nabla u|^2-\\int fu"
+  ],
+  [
+    "∫Ω f=0",
+    "\\int_\\Omega f=0"
+  ],
+  [
+    "−∫₀∞φ'=φ(0)",
+    "-\\int_0^\\infty\\varphi'(x)\\,dx=\\varphi(0)"
+  ],
+  [
+    "cₙ=(1/2π)∫₀²π f(x)e⁻ⁱⁿˣ dx",
+    "c_n=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(x)e^{-inx}\\,dx"
+  ],
+  [
+    "Ff(ξ)=∫f(x)e^(−2πixξ)dx",
+    "\\mathcal{F}f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\,dx"
+  ],
+  [
+    "∫f(x−y)g(y)dy",
+    "\\int f(x-y)g(y)\\,dy"
+  ],
+  [
+    "∫₀ᵗ3u(s)ds",
+    "\\int_0^t3u(s)\\,ds"
+  ],
+  [
+    "∫₀¹(1−t)^(n−1)dt",
+    "\\int_0^1(1-t)^{n-1}\\,dt"
+  ],
+  [
+    "∫_∂D (x dy−y dx)",
+    "\\int_{\\partial D}(x\\,dy-y\\,dx)"
+  ],
+  [
+    "∫₀² 3 dB_t",
+    "\\int_0^2 3\\,dB_t"
+  ],
+  [
+    "∫₀ᵗ B_s dB_s",
+    "\\int_0^t B_s\\,dB_s"
+  ],
+  [
+    "∫₀ᵀH dB",
+    "\\int_0^T H\\,dB"
+  ],
+  [
+    "∫_M K dA",
+    "\\int_M K\\,dA"
+  ],
+  [
+    "∫K dA=2πχ(M)",
+    "\\int K\\,dA=2\\pi\\chi(M)"
+  ],
+  [
+    "½∫_a^b |γ'|²dt",
+    "\\frac12\\int_a^b|\\gamma'|^2\\,dt"
+  ],
+  [
+    "∫₀ᵗ f(B_s)ds=∫_R f(a)L_t^a da",
+    "\\int_0^t f(B_s)\\,ds=\\int_{\\mathbb R} f(a)L_t^a\\,da"
+  ],
+  [
+    "|B_t|=∫₀ᵗ sign(B_s)dB_s+L_t^0",
+    "|B_t|=\\int_0^t\\operatorname{sgn}(B_s)\\,dB_s+L_t^0"
+  ],
+  [
+    "∫_R L_t^a da",
+    "\\int_{\\mathbb R} L_t^a\\,da"
+  ],
+  [
+    "∫_R L_5^a da",
+    "\\int_{\\mathbb R} L_5^a\\,da"
+  ],
+  [
+    "Σₙ₌₁^∞ 1/nᵖ",
+    "\\sum_{n=1}^\\infty\\frac1{n^p}"
+  ],
+  [
+    "Σₙ₌₁^∞ (−1)ⁿ⁻¹/n",
+    "\\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}n"
+  ],
+  [
+    "Σₙ₌₁^∞ 1/[n(n+1)]",
+    "\\sum_{n=1}^\\infty\\frac1{n(n+1)}"
+  ],
+  [
+    "Σₙ₌₀^∞ (x/3)ⁿ",
+    "\\sum_{n=0}^\\infty(x/3)^n"
+  ],
+  [
+    "Σₙ₌₁^∞ xⁿ/n",
+    "\\sum_{n=1}^\\infty\\frac{x^n}{n}"
+  ],
+  [
+    "Σₙ₌₀^∞ xⁿ",
+    "\\sum_{n=0}^\\infty x^n"
+  ],
+  [
+    "Σₙ₌₁^∞ nxⁿ⁻¹",
+    "\\sum_{n=1}^\\infty nx^{n-1}"
+  ],
+  [
+    "Σₙ₌₀^∞ xⁿ/n!",
+    "\\sum_{n=0}^\\infty\\frac{x^n}{n!}"
+  ],
+  [
+    "Σₙ₌₀^∞ (z/2)ⁿ",
+    "\\sum_{n=0}^\\infty(z/2)^n"
+  ],
+  [
+    "Σₙ₌₀^∞ zⁿ/n!",
+    "\\sum_{n=0}^\\infty\\frac{z^n}{n!}"
+  ],
+  [
+    "∏ₖ₌₂ᴺ (1−1/k²)",
+    "\\prod_{k=2}^N(1-1/k^2)"
+  ],
+  [
+    "Σᵧ≤ₓg(y)",
+    "\\sum_{y\\le x}g(y)"
+  ],
+  [
+    "Σᵧ≤ₓ μ(y,x)f(y)",
+    "\\sum_{y\\le x}\\mu(y,x)f(y)"
+  ],
+  [
+    "Σ_{y≤x} f(y)",
+    "\\sum_{y\\le x}f(y)"
+  ],
+  [
+    "Σ_{y≤x} μ(y,x)g(y)",
+    "\\sum_{y\\le x}\\mu(y,x)g(y)"
+  ],
+  [
+    "Σ_{g∈G}χ(g)",
+    "\\sum_{g\\in G}\\chi(g)"
+  ],
+  [
+    "Σ_(n≥0)5ⁿ",
+    "\\sum_{n\\ge0}5^n"
+  ],
+  [
+    "∏_p(1−p⁻ˢ)⁻¹",
+    "\\prod_p(1-p^{-s})^{-1}"
+  ],
+  [
+    "∏_{j=1}^n [j]_q",
+    "\\prod_{j=1}^n[j]_q"
+  ],
+  [
+    "∏_{j=0}^{k−1}(1−q^(n−j))/(1−q^(k−j))",
+    "\\prod_{j=0}^{k-1}\\frac{1-q^{n-j}}{1-q^{k-j}}"
+  ],
+  [
+    "Σ_{n≥0}(dim_k A_n)t^n",
+    "\\sum_{n\\ge0}(\\dim_k A_n)t^n"
+  ],
+  [
+    "⊕_{n≥0} I^n t^n",
+    "\\bigoplus_{n\\ge0}I^nt^n"
+  ],
+  [
+    "⊕_(i+j=n) H_i(X;k)⊗H_j(Y;k)",
+    "\\bigoplus_{i+j=n}H_i(X;k)\\otimes_k H_j(Y;k)"
+  ],
+  [
+    "K₃,₃",
+    "K_{3,3}"
+  ],
+  [
+    "K₁,₄",
+    "K_{1,4}"
+  ],
+  [
+    "K₁,₅",
+    "K_{1,5}"
+  ],
+  [
+    "K₂,₃,₃",
+    "K_{2,3,3}"
+  ],
+  [
+    "K₃,₄",
+    "K_{3,4}"
+  ],
+  [
+    "K₁,₃",
+    "K_{1,3}"
+  ],
+  [
+    "F⊗_R−",
+    "F\\otimes_R-"
+  ],
+  [
+    "Extⁿ_R(P,M)",
+    "\\operatorname{Ext}^n_R(P,M)"
+  ],
+  [
+    "Torₙ_R(F,M)",
+    "\\operatorname{Tor}_n^R(F,M)"
+  ],
+  [
+    "Tor₁^ℤ",
+    "\\operatorname{Tor}_1^{\\mathbb Z}"
+  ],
+  [
+    "Tor₂^ℤ",
+    "\\operatorname{Tor}_2^{\\mathbb Z}"
+  ],
+  [
+    "(ℤ/12ℤ)⊗_ℤ(ℤ/18ℤ)",
+    "(\\mathbb Z/12\\mathbb Z)\\otimes_{\\mathbb Z}(\\mathbb Z/18\\mathbb Z)"
+  ],
+  [
+    "ℤ/8⊗_ℤℤ/12",
+    "\\mathbb Z/8\\mathbb Z\\otimes_{\\mathbb Z}\\mathbb Z/12\\mathbb Z"
+  ],
+  [
+    "ℤ/7⊗_ℤℚ",
+    "\\mathbb Z/7\\mathbb Z\\otimes_{\\mathbb Z}\\mathbb Q"
+  ],
+  [
+    "ℤ³⊗_ℤℤ⁴",
+    "\\mathbb Z^3\\otimes_{\\mathbb Z}\\mathbb Z^4"
+  ],
+  [
+    "R⊗_R M",
+    "R\\otimes_R M"
+  ],
+  [
+    "M⊗_R−",
+    "M\\otimes_R-"
+  ],
+  [
+    "S⊗_R M",
+    "S\\otimes_R M"
+  ],
+  [
+    "r⊗m↦rm",
+    "r\\otimes m\\mapsto rm"
+  ],
+  [
+    "Hom_R(M⊗N,P)",
+    "\\operatorname{Hom}_R(M\\otimes_R N,P)"
+  ],
+  [
+    "Hom_R(M,Hom_R(N,P))",
+    "\\operatorname{Hom}_R(M,\\operatorname{Hom}_R(N,P))"
+  ],
+  [
+    "0→A→B→C→0",
+    "0\\to A\\to B\\to C\\to0"
+  ],
+  [
+    "0→U→V→W→0",
+    "0\\to U\\to V\\to W\\to0"
+  ],
+  [
+    "0→A→B→P→0",
+    "0\\to A\\to B\\to P\\to0"
+  ],
+  [
+    "0→ℤ/2ℤ→ℤ/4ℤ→ℤ/2ℤ→0",
+    "0\\to\\mathbb Z/2\\mathbb Z\\to\\mathbb Z/4\\mathbb Z\\to\\mathbb Z/2\\mathbb Z\\to0"
+  ],
+  [
+    "0→ℤ→ℤ→ℤ/7→0",
+    "0\\to\\mathbb Z\\to\\mathbb Z\\to\\mathbb Z/7\\mathbb Z\\to0"
+  ],
+  [
+    "A→B→C",
+    "A\\to B\\to C"
+  ],
+  [
+    "C₃→C₂→C₁",
+    "C_3\\to C_2\\to C_1"
+  ],
+  [
+    "C₁→C₀",
+    "C_1\\to C_0"
+  ],
+  [
+    "Hₙ(C)→Hₙ₋₁(A)",
+    "H_n(C)\\to H_{n-1}(A)"
+  ],
+  [
+    "Hₙ(C)⊕Hₙ(D)",
+    "H_n(C)\\oplus H_n(D)"
+  ],
+  [
+    "Hₙ(C)⊗Hₙ(D)",
+    "H_n(C)\\otimes H_n(D)"
+  ],
+  [
+    "A⊕C",
+    "A\\oplus C"
+  ],
+  [
+    "A⊗C",
+    "A\\otimes C"
+  ],
+  [
+    "M=N⊕N'",
+    "M=N\\oplus N'"
+  ],
+  [
+    "F[x]/(x²)⊕F[x]/(x⁴)",
+    "F[x]/(x^2)\\oplus F[x]/(x^4)"
+  ],
+  [
+    "ℤ/2⊕ℤ/4⊕ℤ",
+    "\\mathbb Z/2\\mathbb Z\\oplus\\mathbb Z/4\\mathbb Z\\oplus\\mathbb Z"
+  ],
+  [
+    "ℤ⊕ℤ/2ℤ",
+    "\\mathbb Z\\oplus\\mathbb Z/2\\mathbb Z"
+  ],
+  [
+    "ℤ/6⊕ℤ/35",
+    "\\mathbb Z/6\\mathbb Z\\oplus\\mathbb Z/35\\mathbb Z"
+  ],
+  [
+    "Hom_G(Ind_H^G V,W)≅Hom_H(V,Res_H^G W)",
+    "\\operatorname{Hom}_G(\\operatorname{Ind}_H^G V,W)\\cong\\operatorname{Hom}_H(V,\\operatorname{Res}_H^G W)"
+  ],
+  [
+    "kG⊗_{kH}V",
+    "kG\\otimes_{kH}V"
+  ],
+  [
+    "kG⊗_k k≅kG",
+    "kG\\otimes_k k\\cong kG"
+  ],
+  [
+    "Spec(B⊗_A C)",
+    "\\operatorname{Spec}(B\\otimes_A C)"
+  ],
+  [
+    "Spec(A⊗_R B)",
+    "\\operatorname{Spec}(A\\otimes_R B)"
+  ],
+  [
+    "k[x]⊗_k k[y]",
+    "k[x]\\otimes_k k[y]"
+  ],
+  [
+    "Tρ_V(g)=ρ_W(g)T",
+    "T\\rho_V(g)=\\rho_W(g)T"
+  ],
+  [
+    "X⊗Y→Y⊗X",
+    "X\\otimes Y\\to Y\\otimes X"
+  ],
+  [
+    "v⊗w↦w⊗v",
+    "v\\otimes w\\mapsto w\\otimes v"
+  ],
+  [
+    "x⊗1+1⊗x",
+    "x\\otimes1+1\\otimes x"
+  ],
+  [
+    "(Δ⊗id)Δ=(id⊗Δ)Δ",
+    "(\\Delta\\otimes\\operatorname{id})\\Delta=(\\operatorname{id}\\otimes\\Delta)\\Delta"
+  ],
+  [
+    "H⊗H",
+    "H\\otimes H"
+  ],
+  [
+    "g⊗g",
+    "g\\otimes g"
+  ],
+  [
+    "X⊗X⊗X",
+    "X\\otimes X\\otimes X"
+  ],
+  [
+    "Der_A(B,M)≅Hom_B(Ω_{B/A},M)",
+    "\\operatorname{Der}_A(B,M)\\cong\\operatorname{Hom}_B(\\Omega_{B/A},M)"
+  ],
+  [
+    "C(y,z)⊗C(x,y)→C(x,z)",
+    "C(y,z)\\otimes C(x,y)\\to C(x,z)"
+  ],
+  [
+    "π₁(X)→H₁(X;ℤ)≅ℤ",
+    "\\pi_1(X)\\to H_1(X;\\mathbb Z)\\cong\\mathbb Z"
+  ],
+  [
+    "H^k(M;Z)→H_(n−k)(M;Z)",
+    "H^k(M;\\mathbb Z)\\to H_{n-k}(M;\\mathbb Z)"
+  ],
+  [
+    "H^k×H_n→H_(n−k)",
+    "H^k\\times H_n\\to H_{n-k}"
+  ],
+  [
+    "H^p×H^q→H^{p+q}",
+    "H^p\\times H^q\\to H^{p+q}"
+  ],
+  [
+    "E₃^{2,5}",
+    "E_3^{2,5}"
+  ],
+  [
+    "E₂^{p,q}",
+    "E_2^{p,q}"
+  ],
+  [
+    "T_{F(p)}S",
+    "T_{F(p)}S"
+  ],
+  [
+    "T_{F(p)}N",
+    "T_{F(p)}N"
+  ],
+  [
+    "H⁰(G,M)",
+    "H^0(G,M)"
+  ],
+  [
+    "f(gh)=f(g)+g·f(h)",
+    "f(gh)=f(g)+g\\cdot f(h)"
+  ],
+  [
+    "ω_X⊗L⁻¹",
+    "\\omega_X\\otimes L^{-1}"
+  ],
+  [
+    "w(E⊕F)=w(E)w(F)",
+    "w(E\\oplus F)=w(E)w(F)"
+  ],
+  [
+    "C_n(X)/C_n(A)",
+    "C_n(X)/C_n(A)"
+  ],
+  [
+    "H_n(X,A)→H_(n−1)(A)",
+    "H_n(X,A)\\to H_{n-1}(A)"
+  ],
+  [
+    "S¹→S³→S²",
+    "S^1\\to S^3\\to S^2"
+  ],
+  [
+    "S³→S²",
+    "S^3\\to S^2"
+  ],
+  [
+    "P⊕R²≅R⁵",
+    "P\\oplus R^2\\cong R^5"
+  ],
+  [
+    "[[2,1],[1,2]]",
+    "\\begin{pmatrix}2&1\\\\1&2\\end{pmatrix}"
+  ],
+  [
+    "[[a,b],[c,d]]",
+    "\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"
+  ],
+  [
+    "[[t,1−t],[1−t,t]]",
+    "\\begin{pmatrix}t&1-t\\\\1-t&t\\end{pmatrix}"
+  ],
+  [
+    "ℕ₀→ℕ₀",
+    "\\mathbb N_0\\to\\mathbb N_0"
+  ],
+  [
+    "Ric≥12g",
+    "\\operatorname{Ric}\\ge12g"
+  ],
+  [
+    "0<E[X²]<∞",
+    "0<\\mathbb E[X^2]<\\infty"
+  ],
+  [
+    "P(A∩D)≤P(A)P(D)",
+    "P(A\\cap D)\\le P(A)P(D)"
+  ],
+  [
+    "E[X]²/E[X²]",
+    "\\frac{(\\mathbb E[X])^2}{\\mathbb E[X^2]}"
+  ],
+  [
+    "f(x)=√(4−x²)",
+    "f(x)=\\sqrt{4-x^2}"
+  ],
+  [
+    "1/√(1−x²)",
+    "\\frac1{\\sqrt{1-x^2}}"
+  ],
+  [
+    "√(1+(y′)²)dx",
+    "\\sqrt{1+(y')^2}\\,dx"
+  ],
+  [
+    "√(1+zₓ²+zᵧ²)",
+    "\\sqrt{1+z_x^2+z_y^2}"
+  ],
+  [
+    "f′(x)=1/(2√x)",
+    "f'(x)=\\frac1{2\\sqrt x}"
+  ],
+  [
+    "(√5−1)/2",
+    "\\frac{\\sqrt5-1}{2}"
+  ],
+  [
+    "(1−√(1−4z))/(2z)",
+    "\\frac{1-\\sqrt{1-4z}}{2z}"
+  ],
+  [
+    "T=(1−√(1−4z))/2",
+    "T=\\frac{1-\\sqrt{1-4z}}2"
+  ],
+  [
+    "√(2t/π)",
+    "\\sqrt{2t/\\pi}"
+  ],
+  [
+    "√det(g_ij)",
+    "\\sqrt{\\det(g_{ij})}"
+  ],
+  [
+    "s-lim_{t→∞} e^(itH)e^(−itH₀)P_ac(H₀)",
+    "\\operatorname*{s-lim}_{t\\to\\infty}e^{itH}e^{-itH_0}P_{\\mathrm{ac}}(H_0)"
+  ],
+  [
+    "e^(−isH)Ω=Ωe^(−isH₀)",
+    "e^{-isH}\\Omega=\\Omega e^{-isH_0}"
+  ],
+  [
+    "(1/2πi)∮Γ(zI−A)⁻¹ dz",
+    "\\frac1{2\\pi i}\\oint_\\Gamma(zI-A)^{-1}\\,dz"
+  ],
+  [
+    "(1/2πi)∮γ dz/(z−a)",
+    "\\frac1{2\\pi i}\\oint_\\gamma\\frac{dz}{z-a}"
+  ],
+  [
+    "(1/2πi)∮ f(z)/z² dz",
+    "\\frac1{2\\pi i}\\oint\\frac{f(z)}{z^2}\\,dz"
+  ]
+];
+for(const [raw,expected] of reviewedCompounds){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].raw,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
 require('../js/challenge.js');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
