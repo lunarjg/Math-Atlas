@@ -1,6 +1,6 @@
 # Boss question classification v1
 
-Generated from question-bank commit `cbaed413ba39fb1e3da1e5a0f0647004bbc0f8de`. Source of truth: `site/questions/boss-classification.js`.
+Updated from parent snapshot `595784293d093d1b0bdc9322c60c894f274aab6d` and staged applied bank `805c8a7746f1bb27fbead031151bdbc79b3777b6`. Source of truth: `site/questions/boss-classification.js`.
 
 - **Chapter only:** ordinary teaching and practice; includes legacy/basic or unreviewed items. Not a judgment that every item is easy.
 - **Shared boss candidate:** selected application, counterexample, or calculation; eligible for field and continent pools and ordinary chapters.
@@ -11,33 +11,22 @@ Generated from question-bank commit `cbaed413ba39fb1e3da1e5a0f0647004bbc0f8de`. 
 
 ## Results
 
-The assigned/live bank contains **2,881 distinct prompts**: 2,382 chapter-only, 421 shared boss candidates, 78 synthesis candidates. The registered totals additionally include the five unassigned `ca-complete` IDs (four distinct prompts not otherwise present); they are chapter-only and are not counted as playable boss coverage. Of the assigned boss candidates, 127 stable IDs have exact written-answer grading.
-
-- registeredIds: 3032
-- distinctPrompts: 2885
-- rolesById: {"chapter":2531,"shared":421,"synthesis":80}
-- distinctRole: {"chapter":2386,"shared":421,"synthesis":78}
-- heldAliasGroups: 0
-- legacyCandidates: 96
-- booksWithCandidates: 160
-- fieldsWithCandidates: 28
-- nonemptyFields: 55
-- totalBooks: 435
-- fieldSampleThreshold: 5
-- fieldsWithFiveCandidates: 26
+Assigned distinct prompts: **2981** (2406 chapter-only, 477 shared, 98 synthesis). 167 assigned boss-candidate stable IDs have exact written grading. Registered: 3132 IDs, 2985 distinct prompts. 196 books and 32 fields have candidates; 30 fields have at least five.
 
 | Area | Books | Candidate books | Distinct candidate prompts | Distinct allocated books | Missing |
 |---|---:|---:|---:|---:|---:|
 | 기초·논리 | 40 | 11 | 20 | 11 | 29 |
-| 조합론 섬 | 8 | 7 | 51 | 7 | 1 |
+| 조합론 섬 | 8 | 8 | 52 | 8 | 0 |
 | 대수학 | 63 | 31 | 154 | 31 | 32 |
 | 표현론 | 34 | 10 | 19 | 10 | 24 |
 | 해석학 | 106 | 38 | 100 | 37 | 69 |
 | 기하·위상 | 82 | 34 | 132 | 34 | 48 |
 | 정수론 | 31 | 15 | 54 | 15 | 16 |
-| 응용수학 | 36 | 1 | 6 | 1 | 35 |
+| 응용수학 | 36 | 36 | 81 | 36 | 0 |
 | 튜토리얼 섬 | 35 | 13 | 36 | 10 | 25 |
 
 Full book and field breakdown: `docs/BOSS_QUESTION_COVERAGE.json`.
 
-For new authors: choose role before writing, explicitly list stable IDs in the manifest, preserve independent prompts, check assumptions and distractors, document estimated time and obtain mathematical review before actual boss unlock. Do not auto-promote solely by difficulty label.
+## 2026-12-11 applied expansion
+
+100 original questions across 25 topic pools, 102 previously unmapped chapters, 55 new exact written answers. Initial author-time classification: 25 chapter-only, 55 shared and 20 synthesis. One existing Stanley inclusion-exclusion question was re-reviewed and promoted. Roles remain provisional. 42,863 isolated JavaScript assertions checked actual catalog, prior/new banks, assignment preservation, exact prompts, grading, seeded rounds and matching. Area definitions were transcribed from world.js; the native test will recompute them directly. Native Node/browser CI and independent mathematical review remain pending. Mappings assess selected objectives, not full chapter scope. Do not auto-promote solely by difficulty label.

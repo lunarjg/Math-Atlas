@@ -1,36 +1,36 @@
 {
   "version": 1,
-  "sourceCommit": "cbaed413ba39fb1e3da1e5a0f0647004bbc0f8de",
+  "sourceCommit": "595784293d093d1b0bdc9322c60c894f274aab6d",
   "note": "All classifications are provisional; no independent mathematical approval. Continent synthesis is a subset of shared eligibility, not exclusive. Matching counts are maximum distinct prompt coverage, not combat readiness. Field five-candidate count is a rough planning metric, not actual unlock.",
   "summary": {
-    "registeredIds": 3032,
-    "distinctPrompts": 2885,
+    "registeredIds": 3132,
+    "distinctPrompts": 2985,
     "rolesById": {
-      "chapter": 2531,
-      "shared": 421,
-      "synthesis": 80
+      "chapter": 2555,
+      "shared": 477,
+      "synthesis": 100
     },
     "distinctRole": {
-      "chapter": 2386,
-      "shared": 421,
-      "synthesis": 78
+      "chapter": 2410,
+      "shared": 477,
+      "synthesis": 98
     },
     "heldAliasGroups": 0,
-    "legacyCandidates": 96,
-    "booksWithCandidates": 160,
-    "fieldsWithCandidates": 28,
+    "legacyCandidates": 97,
+    "booksWithCandidates": 196,
+    "fieldsWithCandidates": 32,
     "nonemptyFields": 55,
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
-    "fieldsWithFiveCandidates": 26,
-    "assignedIds": 3027,
-    "assignedDistinctPrompts": 2881,
+    "fieldsWithFiveCandidates": 30,
+    "assignedIds": 3127,
+    "assignedDistinctPrompts": 2981,
     "assignedDistinctRole": {
-      "chapter": 2382,
-      "shared": 421,
-      "synthesis": 78
+      "chapter": 2406,
+      "shared": 477,
+      "synthesis": 98
     },
-    "assignedBossWritten": 127,
+    "assignedBossWritten": 167,
     "unassignedIds": 5,
     "unassignedDistinctPrompts": 4
   },
@@ -1471,9 +1471,9 @@
       "id": "abraham-marsden",
       "field": "math-phys",
       "totalChapters": 10,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "alon-spencer",
@@ -1519,9 +1519,9 @@
       "id": "arnold-mmcm",
       "field": "math-phys",
       "totalChapters": 10,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "arnold-ode",
@@ -1567,17 +1567,17 @@
       "id": "bertsekas-nlp",
       "field": "optimization",
       "totalChapters": 6,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 4,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "bertsimas-tsitsiklis",
       "field": "optimization",
       "totalChapters": 12,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "billingsley",
@@ -1655,9 +1655,9 @@
       "id": "boyd-cvx",
       "field": "optimization",
       "totalChapters": 11,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "bridson-haefliger",
@@ -1695,9 +1695,9 @@
       "id": "burden-faires",
       "field": "numerical",
       "totalChapters": 12,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 6,
+      "candidates": 18,
+      "synthesis": 5
     },
     {
       "id": "cannas-lsg",
@@ -1831,9 +1831,9 @@
       "id": "courant-hilbert-1",
       "field": "math-phys",
       "totalChapters": 7,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "courant-john",
@@ -1855,9 +1855,9 @@
       "id": "cover-thomas",
       "field": "info-theory",
       "totalChapters": 17,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 1
     },
     {
       "id": "crossley",
@@ -1871,8 +1871,8 @@
       "id": "csiszar-korner",
       "field": "info-theory",
       "totalChapters": 17,
-      "coveredChapters": 0,
-      "candidates": 0,
+      "coveredChapters": 2,
+      "candidates": 6,
       "synthesis": 0
     },
     {
@@ -2039,9 +2039,9 @@
       "id": "frankel-gp",
       "field": "math-phys",
       "totalChapters": 22,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "fulton-curves",
@@ -2079,9 +2079,9 @@
       "id": "golub-vanloan",
       "field": "numerical",
       "totalChapters": 12,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "goodman-wallach",
@@ -2247,9 +2247,9 @@
       "id": "iserles",
       "field": "numerical",
       "totalChapters": 17,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 4,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "iwaniec-kowalski",
@@ -2439,9 +2439,9 @@
       "id": "liberzon-cvoc",
       "field": "optimization",
       "totalChapters": 7,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 1,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "liu",
@@ -2463,9 +2463,9 @@
       "id": "luenberger-ovsm",
       "field": "optimization",
       "totalChapters": 10,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "maccluer",
@@ -2479,9 +2479,9 @@
       "id": "mackay-itila",
       "field": "info-theory",
       "totalChapters": 50,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 6,
+      "candidates": 12,
+      "synthesis": 1
     },
     {
       "id": "maclane-moerdijk",
@@ -2695,9 +2695,9 @@
       "id": "polyanskiy-wu",
       "field": "info-theory",
       "totalChapters": 33,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 1
     },
     {
       "id": "revuz-yor",
@@ -2719,9 +2719,9 @@
       "id": "rockafellar-ca",
       "field": "optimization",
       "totalChapters": 39,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "rosen",
@@ -2815,9 +2815,9 @@
       "id": "sontag-mct",
       "field": "optimization",
       "totalChapters": 10,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 1,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "spivak-calc",
@@ -2840,7 +2840,7 @@
       "field": "combinatorics",
       "totalChapters": 4,
       "coveredChapters": 4,
-      "candidates": 0,
+      "candidates": 1,
       "synthesis": 0
     },
     {
@@ -2927,9 +2927,9 @@
       "id": "teschl-mmqm",
       "field": "math-phys",
       "totalChapters": 13,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 1,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "teschl-ode",
@@ -2967,9 +2967,9 @@
       "id": "vandervaart-as",
       "field": "statistics",
       "totalChapters": 25,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "vanlint-wilson",
@@ -3175,9 +3175,9 @@
       "id": "higham-asna",
       "field": "numerical",
       "totalChapters": 28,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "hislop-sigal",
@@ -3247,25 +3247,25 @@
       "id": "lehmann-casella",
       "field": "statistics",
       "totalChapters": 6,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 6,
+      "synthesis": 1
     },
     {
       "id": "lehmann-romano",
       "field": "statistics",
       "totalChapters": 15,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 4,
+      "candidates": 9,
+      "synthesis": 1
     },
     {
       "id": "leveque-fdm",
       "field": "numerical",
       "totalChapters": 11,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 5,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "libermann-marle",
@@ -3319,33 +3319,33 @@
       "id": "nakahara-gtp",
       "field": "math-phys",
       "totalChapters": 14,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 1,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "nesterov-lco",
       "field": "optimization",
       "totalChapters": 7,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "nocedal-wright",
       "field": "optimization",
       "totalChapters": 19,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "quarteroni-sacco-saleri",
       "field": "numerical",
       "totalChapters": 13,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 6,
+      "candidates": 18,
+      "synthesis": 5
     },
     {
       "id": "ratcliffe-fhm",
@@ -3407,9 +3407,9 @@
       "id": "schervish-ts",
       "field": "statistics",
       "totalChapters": 9,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 4,
+      "candidates": 12,
+      "synthesis": 2
     },
     {
       "id": "schmudgen-usa",
@@ -3423,9 +3423,9 @@
       "id": "shao-ms",
       "field": "statistics",
       "totalChapters": 7,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 6,
+      "synthesis": 1
     },
     {
       "id": "soare-res",
@@ -3439,9 +3439,9 @@
       "id": "suli-mayers",
       "field": "numerical",
       "totalChapters": 14,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 6,
+      "candidates": 18,
+      "synthesis": 5
     },
     {
       "id": "takesaki-toa1",
@@ -3455,9 +3455,9 @@
       "id": "takhtajan-qm",
       "field": "math-phys",
       "totalChapters": 8,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 2,
+      "candidates": 6,
+      "synthesis": 2
     },
     {
       "id": "tenenbaum-ianp",
@@ -3479,17 +3479,17 @@
       "id": "trefethen-bau",
       "field": "numerical",
       "totalChapters": 40,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 3
     },
     {
       "id": "tsybakov-ine",
       "field": "statistics",
       "totalChapters": 3,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 1,
+      "candidates": 3,
+      "synthesis": 1
     },
     {
       "id": "vandalen-ls",
@@ -3503,9 +3503,9 @@
       "id": "yeung-itnc",
       "field": "info-theory",
       "totalChapters": 21,
-      "coveredChapters": 0,
-      "candidates": 0,
-      "synthesis": 0
+      "coveredChapters": 3,
+      "candidates": 9,
+      "synthesis": 1
     },
     {
       "id": "zeitz-acps",
@@ -4384,16 +4384,12 @@
       "key": "combinatorics",
       "label": "조합론",
       "books": 8,
-      "booksWithCandidates": 7,
-      "distinctCandidates": 51,
-      "matchedBooks": 7,
-      "missingBooks": [
-        "stanley-ec1"
-      ],
-      "emptyBooks": [
-        "stanley-ec1"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 8,
+      "distinctCandidates": 52,
+      "matchedBooks": 8,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4474,24 +4470,12 @@
       "key": "info-theory",
       "label": "정보이론",
       "books": 5,
-      "booksWithCandidates": 0,
-      "distinctCandidates": 0,
-      "matchedBooks": 0,
-      "missingBooks": [
-        "cover-thomas",
-        "csiszar-korner",
-        "mackay-itila",
-        "polyanskiy-wu",
-        "yeung-itnc"
-      ],
-      "emptyBooks": [
-        "cover-thomas",
-        "csiszar-korner",
-        "mackay-itila",
-        "polyanskiy-wu",
-        "yeung-itnc"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 5,
+      "distinctCandidates": 12,
+      "matchedBooks": 5,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4528,28 +4512,12 @@
       "key": "math-phys",
       "label": "수리물리",
       "books": 7,
-      "booksWithCandidates": 0,
-      "distinctCandidates": 0,
-      "matchedBooks": 0,
-      "missingBooks": [
-        "abraham-marsden",
-        "arnold-mmcm",
-        "courant-hilbert-1",
-        "frankel-gp",
-        "nakahara-gtp",
-        "takhtajan-qm",
-        "teschl-mmqm"
-      ],
-      "emptyBooks": [
-        "abraham-marsden",
-        "arnold-mmcm",
-        "courant-hilbert-1",
-        "frankel-gp",
-        "nakahara-gtp",
-        "takhtajan-qm",
-        "teschl-mmqm"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 7,
+      "distinctCandidates": 15,
+      "matchedBooks": 7,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4606,30 +4574,12 @@
       "key": "numerical",
       "label": "수치해석",
       "books": 8,
-      "booksWithCandidates": 0,
-      "distinctCandidates": 0,
-      "matchedBooks": 0,
-      "missingBooks": [
-        "burden-faires",
-        "golub-vanloan",
-        "higham-asna",
-        "iserles",
-        "leveque-fdm",
-        "quarteroni-sacco-saleri",
-        "suli-mayers",
-        "trefethen-bau"
-      ],
-      "emptyBooks": [
-        "burden-faires",
-        "golub-vanloan",
-        "higham-asna",
-        "iserles",
-        "leveque-fdm",
-        "quarteroni-sacco-saleri",
-        "suli-mayers",
-        "trefethen-bau"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 8,
+      "distinctCandidates": 24,
+      "matchedBooks": 8,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4668,32 +4618,12 @@
       "key": "optimization",
       "label": "최적화·제어",
       "books": 9,
-      "booksWithCandidates": 0,
-      "distinctCandidates": 0,
-      "matchedBooks": 0,
-      "missingBooks": [
-        "bertsekas-nlp",
-        "bertsimas-tsitsiklis",
-        "boyd-cvx",
-        "liberzon-cvoc",
-        "luenberger-ovsm",
-        "nesterov-lco",
-        "nocedal-wright",
-        "rockafellar-ca",
-        "sontag-mct"
-      ],
-      "emptyBooks": [
-        "bertsekas-nlp",
-        "bertsimas-tsitsiklis",
-        "boyd-cvx",
-        "liberzon-cvoc",
-        "luenberger-ovsm",
-        "nesterov-lco",
-        "nocedal-wright",
-        "rockafellar-ca",
-        "sontag-mct"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 9,
+      "distinctCandidates": 21,
+      "matchedBooks": 9,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4758,26 +4688,12 @@
       "key": "statistics",
       "label": "수리통계",
       "books": 7,
-      "booksWithCandidates": 1,
-      "distinctCandidates": 6,
-      "matchedBooks": 1,
-      "missingBooks": [
-        "lehmann-casella",
-        "lehmann-romano",
-        "schervish-ts",
-        "shao-ms",
-        "tsybakov-ine",
-        "vandervaart-as"
-      ],
-      "emptyBooks": [
-        "lehmann-casella",
-        "lehmann-romano",
-        "schervish-ts",
-        "shao-ms",
-        "tsybakov-ine",
-        "vandervaart-as"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 7,
+      "distinctCandidates": 21,
+      "matchedBooks": 7,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -4914,16 +4830,12 @@
       "key": "combinatorics",
       "label": "조합론 섬",
       "books": 8,
-      "booksWithCandidates": 7,
-      "distinctCandidates": 51,
-      "matchedBooks": 7,
-      "missingBooks": [
-        "stanley-ec1"
-      ],
-      "emptyBooks": [
-        "stanley-ec1"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 8,
+      "distinctCandidates": 52,
+      "matchedBooks": 8,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {
@@ -5377,84 +5289,12 @@
       "key": "applied",
       "label": "응용수학",
       "books": 36,
-      "booksWithCandidates": 1,
-      "distinctCandidates": 6,
-      "matchedBooks": 1,
-      "missingBooks": [
-        "abraham-marsden",
-        "arnold-mmcm",
-        "bertsekas-nlp",
-        "bertsimas-tsitsiklis",
-        "boyd-cvx",
-        "burden-faires",
-        "courant-hilbert-1",
-        "cover-thomas",
-        "csiszar-korner",
-        "frankel-gp",
-        "golub-vanloan",
-        "higham-asna",
-        "iserles",
-        "lehmann-casella",
-        "lehmann-romano",
-        "leveque-fdm",
-        "liberzon-cvoc",
-        "luenberger-ovsm",
-        "mackay-itila",
-        "nakahara-gtp",
-        "nesterov-lco",
-        "nocedal-wright",
-        "polyanskiy-wu",
-        "quarteroni-sacco-saleri",
-        "rockafellar-ca",
-        "schervish-ts",
-        "shao-ms",
-        "sontag-mct",
-        "suli-mayers",
-        "takhtajan-qm",
-        "teschl-mmqm",
-        "trefethen-bau",
-        "tsybakov-ine",
-        "vandervaart-as",
-        "yeung-itnc"
-      ],
-      "emptyBooks": [
-        "abraham-marsden",
-        "arnold-mmcm",
-        "bertsekas-nlp",
-        "bertsimas-tsitsiklis",
-        "boyd-cvx",
-        "burden-faires",
-        "courant-hilbert-1",
-        "cover-thomas",
-        "csiszar-korner",
-        "frankel-gp",
-        "golub-vanloan",
-        "higham-asna",
-        "iserles",
-        "lehmann-casella",
-        "lehmann-romano",
-        "leveque-fdm",
-        "liberzon-cvoc",
-        "luenberger-ovsm",
-        "mackay-itila",
-        "nakahara-gtp",
-        "nesterov-lco",
-        "nocedal-wright",
-        "polyanskiy-wu",
-        "quarteroni-sacco-saleri",
-        "rockafellar-ca",
-        "schervish-ts",
-        "shao-ms",
-        "sontag-mct",
-        "suli-mayers",
-        "takhtajan-qm",
-        "teschl-mmqm",
-        "trefethen-bau",
-        "tsybakov-ine",
-        "vandervaart-as",
-        "yeung-itnc"
-      ],
-      "allBooksCandidateAllocatable": false,
+      "booksWithCandidates": 36,
+      "distinctCandidates": 81,
+      "matchedBooks": 36,
+      "missingBooks": [],
+      "emptyBooks": [],
+      "allBooksCandidateAllocatable": true,
       "verifiedReady": false
     },
     {

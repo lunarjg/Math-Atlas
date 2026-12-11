@@ -26,6 +26,11 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Question-bank PR #1 — applied expansion (2026-12-11)
+
+Draft `chatgpt/topic-banks`, parent `5957842`. See [applied bank handoff](docs/APPLIED_BANK_HANDOFF.md). Added 100 original questions, 25 topics, 102 previously unmapped chapters and 55 written-answer IDs. Total: 2,981 distinct assigned prompts, 1,314 chapters, 232 playable books, 374 written answers. Candidate matching: Applied Mathematics 36/36 books and Combinatorics 8/8; both remain independently unreviewed and not combat-ready. 42,863 isolated JS checks passed using actual banks/catalog; native CI and independent mathematical review pending. No development merge.
+
+
 Last updated: 2026-12-10 (shared study library on `claude/shared-library`, PR open, not merged; before that: chapter challenges, weighted geography and Combinatorics Island). Update this file whenever you stop working.
 
 ## Current website
