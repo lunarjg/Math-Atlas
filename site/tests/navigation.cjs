@@ -93,7 +93,7 @@ async function explore(page, phone) {
   await checkIntroLabels(page);
   if (phone) {
     await page.click('#btnSettings');
-    await page.selectOption('#atlasLanguage', 'en');
+    await page.locator('#atlasLanguage > summary').click(); await page.locator('#atlasLanguage [data-choice="en"]').click();
     await page.click('#panelClose');
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     await checkIntroLabels(page);

@@ -61,10 +61,8 @@
   function settingsPanel() {
     const { prefs, set } = MA.settings;
     function choice(id, label, value, options, change) {
-      const select = h('select', { id, onchange: event => change(event.target.value) },
-        options.map(([key, text]) => h('option', { value: key }, text)));
-      select.value = value;
-      return h('label', { class: 'setting-row' }, label, select);
+      return h('div', { class: 'setting-row' }, h('span', null, label),
+        ui.pixelChoice(id, label, value, [{ options }], change));
     }
     return [
       h('h2', { tabindex: '-1' }, t('설정', 'Settings')),
@@ -78,13 +76,26 @@
           if (!$('results').hidden) search();
           ui.hideTip();
           renderPanel(false);
-          $('atlasLanguage').focus({ preventScroll: true });
+          A.view.redraw();
         }),
-      MA.settings.prefs.language === 'en' ? h('p', null, 'Chapter questions are currently in Korean.') : null,
+      h('h3', null, t('언어 상세 설정', 'Language details')),
+      choice('atlasMathTerms', t('수학 용어', 'Mathematical terminology'), prefs.mathTerms,
+        [['ko', t('한국어 원문', 'Original Korean')], ['en', 'English']], value => {
+          set('mathTerms', value);
+          relabel();
+          A.view.redraw();
+          if (!$('results').hidden) search();
+          ui.hideTip();
+          renderPanel(false);
+        }),
+      h('p', { class: 'setting-help' }, t('분야명과 지원되는 수학 용어만 바꿔요. 채점 기준은 그대로이며, 등록되지 않은 용어는 원문으로 표시돼요.', 'Changes field names and supported mathematical terms only. Grading stays unchanged; unlisted terms stay in the original language.')),
+      choice('atlasQuestionLanguage', t('수학 문제 언어', 'Math question language'), prefs.questionLanguage,
+        [['ko', '한국어'], ['en', 'English']], value => { set('questionLanguage', value); renderPanel(false); }),
+      h('p', { class: 'setting-help' }, t('영어 번역이 등록된 문제는 본문·선택지·해설을 영어로 표시해요. 미번역 문제는 원문을 유지해요.', 'Translated questions show English prompts, choices and explanations. Untranslated questions retain their original text.')),
       choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
-      ], theme => { set('theme', theme); updatePalette(); }),
+      ], theme => { set('theme', theme); updatePalette(); renderPanel(false); }),
       accountSettings(),
     ];
   }
@@ -403,7 +414,7 @@
       if (x.kind === 'field') { const r = A.map.region(x.key); return h('button', { class: 'result', role: 'option', type: 'button', onclick: () => pick(() => openField(x.key, { fly: true })) }, h('div', null, t('분야 · ', 'Field · ') + field(r), h('small', null, t(r.en, r.ko)))) }
       const b = A.map.books.get(x.id), s = x.stage && A.cat.byId.get(x.id).stages.find(t => t.n === x.stage);
       return h('button', { class: 'result', role: 'option', type: 'button', onclick: () => pick(() => openBook(x.id, { fly: true })) }, ui.coverOf(A, x.id),
-        h('div', null, b.title, h('small', null, [b.author, s ? (s.label || s.n) + '. ' + s.title : ''].filter(Boolean).join(' · '))));
+        h('div', null, b.title, h('small', null, [b.author, s ? (s.label || s.n) + '. ' + MA.lang.math(s.title) : ''].filter(Boolean).join(' · '))));
     }));
   }
   function pick(go) { $('results').hidden = true; go() }

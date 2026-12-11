@@ -193,7 +193,7 @@ MA.view = (() => {
         ctx.fillStyle = v.pattern; ctx.fillRect(Math.floor(-tx / s) - 2, Math.floor(-ty / s) - 2, Math.ceil(W / s) + 4, Math.ceil(H / s) + 4);
       }
       ctx.drawImage(v.image, 0, 0);
-      if (v.selected && s / d >= LOD.far) {
+      if (v.selected && s / d >= LOD.far && v.map.game.state(v.world.books.get(v.selected)?.province) !== 'locked') {
         const t = selectedTerritory();
         ctx.drawImage(t.tile, t.left, t.top);
       }
@@ -203,6 +203,7 @@ MA.view = (() => {
       const inView = (x, y, m = 80) => x > -m && y > -m && x < v.w + m && y < v.h + m;
       // Mini covers as settlement banners when close.
       if (z >= LOD.near && v.covers) for (const st of world.books.values()) {
+        if (map.game.state(st.province) === 'locked') continue;
         const [x, y] = at(st.x, st.y); if (!inView(x, y)) continue;
         const c = v.covers.mini(st.id); if (!c) continue;
         // A small banner beside the settlement: 1 CSS px per cover pixel, more only when very close.
@@ -254,13 +255,14 @@ MA.view = (() => {
           const name = st === 'locked' ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
             : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
           plaque(name, x, y, { bold: true, sub: 11, fg: st === 'locked' ? INK().soft : undefined, hit: { fieldLabel: p.key } });
-          if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
+          if (st !== 'locked' && !p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
           if (st === 'locked' && z >= 1.4) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;
             plaque([t('도전 조건', 'Requirements'), ...req.text.split(' · ')], lx, ly + 6, { size: 11, bg: INK().red, fg: INK().light, subFg: INK().light, edge: INK().ink, fold: v.night ? '#8a3a28' : '#7a2414' });
           }
         }
         if (z >= LOD.near) for (const st of world.books.values()) {
+          if (map.game.state(st.province) === 'locked') continue;
           const [x, y] = at(st.x, st.y); if (!inView(x, y)) continue;
           const b = map.books.get(st.id), who = shortAuthor(b);
           const maxW = Math.max(60, world.layout.cellW * z - 10), lines = (who ? [who, b.title] : [b.title]).map(t => fitText(t, 11, maxW));
@@ -270,7 +272,7 @@ MA.view = (() => {
       // In-progress markers bob gently (still when reduced motion is on).
       const bob = v.reduce ? 0 : Math.round(Math.sin(performance.now() / 260) * 2);
       for (const st of world.books.values()) {
-        const b = map.books.get(st.id); if (b.status !== 'in-progress') continue;
+        const b = map.books.get(st.id); if (map.game.state(st.province) === 'locked' || b.status !== 'in-progress') continue;
         const [x, y] = at(st.x, st.y - (st.tier >= 2 ? 18 : 12)); if (!inView(x, y)) continue;
         const m = Math.max(2, Math.round(z * 1.5)) * d, px = Math.round(x * d), py = Math.round(y * d - 3 * m + bob * d);
         // A red ink map pin.
@@ -283,7 +285,7 @@ MA.view = (() => {
       if (v.friendMarks && v.friendMarks.size && z >= 1.2) {
         const C = INK();
         for (const st of world.books.values()) {
-          const m = v.friendMarks.get(st.id); if (!m) continue;
+          const m = v.friendMarks.get(st.id); if (!m || map.game.state(st.province) === 'locked') continue;
           const [x, y] = at(st.x - 14, st.y); if (!inView(x, y)) continue;
           let px = Math.round(x * d), py = Math.round(y * d);
           if (m.cleared.length) {
@@ -305,7 +307,7 @@ MA.view = (() => {
       { const C = v.night ? [18, 11, 6] : [74, 44, 20];
         for (let k = 0; k < 6; k++) { ctx.fillStyle = 'rgba(' + C + ',' + (0.32 - k * 0.05) + ')'; const b = k * 3 * d; ctx.fillRect(b, b, W - 2 * b, 3 * d); ctx.fillRect(b, H - b - 3 * d, W - 2 * b, 3 * d); ctx.fillRect(b, b + 3 * d, 3 * d, H - 2 * b - 6 * d); ctx.fillRect(W - b - 3 * d, b + 3 * d, 3 * d, H - 2 * b - 6 * d) } }
       // Selection: pixel corner brackets.
-      if (v.selected && world.books.has(v.selected)) {
+      if (v.selected && world.books.has(v.selected) && map.game.state(world.books.get(v.selected).province) !== 'locked') {
         const st = world.books.get(v.selected), [x, y] = at(st.x, st.y - 6), r = Math.max(10, 14 * z) * d, px = Math.round(x * d), py = Math.round(y * d), k = 4 * d;
         ctx.fillStyle = (v.night ? '#e0644a' : '#a8321e');
         for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.fillRect(px + sx * r - (sx > 0 ? k : 0), py + sy * r - (sy > 0 ? d * 2 : 0), k, 2 * d); ctx.fillRect(px + sx * r - (sx > 0 ? 2 * d : 0), py + sy * r - (sy > 0 ? k : 0), 2 * d, k) }
@@ -373,6 +375,12 @@ MA.view = (() => {
         return [hit, null];
       }
       const [wx, wy] = toWorld(x, y), hit = MA.world.hit(v.world, wx, wy);
+      const locked = key => key && v.map.game.state(key) === 'locked';
+      const bookField = hit.book && v.world.books.get(hit.book)?.province;
+      if (locked(bookField) || locked(hit.province)) {
+        const field = locked(bookField) ? bookField : hit.province;
+        return [{ book: null, province: field, fieldLabel: field }, null];
+      }
       const road = !hit.book && v.cam.z >= LOD.far ? MA.world.nearRoad(v.world, wx, wy, 6 / Math.max(1, v.cam.z) + 2) : null;
       return [hit, road];
     }

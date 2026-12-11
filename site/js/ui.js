@@ -94,20 +94,41 @@ MA.ui = (() => {
       (box.querySelector('.px-btn.primary') || box.querySelector('button')).focus();
     });
   }
+  // Use the existing bitmap chrome instead of a browser-native selection popup.
+  function pixelChoice(id, label, value, groups, change) {
+    const selected = groups.flatMap(g => g.options).find(([key]) => key === value);
+    const summary = h('summary', { class: 'px-btn pixel-choice-trigger', 'aria-label': label + ': ' + (selected?.[1] ?? '') },
+      h('span', null, selected?.[1] ?? ''), h('i', { class: 'pixel-choice-arrow', 'aria-hidden': 'true' }));
+    const root = h('details', { id, class: 'pixel-choice', 'data-value': value, onkeydown: e => {
+      if (e.key === 'Escape' && root.open) { e.stopPropagation(); e.preventDefault(); root.open = false; summary.focus() }
+    } }, summary);
+    const menu = h('div', { class: 'px-panel pixel-choice-menu' }, groups.map(g =>
+      h('div', { class: 'pixel-choice-group', role: 'group', 'aria-label': g.label || label },
+        g.label ? h('small', { class: 'pixel-choice-heading' }, g.label) : null,
+        g.options.map(([key, text]) => h('button', { class: 'px-btn pixel-choice-option', type: 'button',
+          'data-choice': key, 'aria-pressed': String(key === value), onclick: () => {
+            root.open = false;
+            change(key);
+            document.getElementById(id)?.querySelector('summary')?.focus({ preventScroll: true });
+          } }, h('i', { class: 'pixel-choice-mark', 'aria-hidden': 'true' }), h('span', null, text))))));
+    root.append(menu);
+    return root;
+  }
   const confirmBox = (title, text, ok = tr('확인', 'Confirm')) => dialog(title, h('p', null, text), [{ label: tr('취소', 'Cancel'), value: false }, { label: ok, value: true, primary: true }]);
 
   async function chapterChallenge(book, stage) {
     const questions = MA.challenge.drawForPlayer(book.id, stage.n);
     if (!questions.length) return false;
-    const title = stage.label + '. ' + stage.title;
+    const title = stage.label + '. ' + MA.lang.math(stage.title);
+    const display = questions.map(MA.lang.question);
     const groups = questions.map((q, i) => h('fieldset', { class: 'quiz-question' },
-      h('legend', null, (i + 1) + '. ' + q.prompt),
+      h('legend', {lang: display[i].language}, (i + 1) + '. ' + display[i].prompt),
       q.written ? h('label', {class:'quiz-written'},
         h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
         h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
-      q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), choice))));
+      q.choices.map((choice, j) => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), display[i].choices[j]))));
     const body = h('div', { class: 'quiz' },
-      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), groups);
+      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), MA.settings.prefs.questionLanguage === 'en' && display.some(q => q.language !== 'en') ? h('p', {class:'setting-help'}, tr('일부 문제는 아직 영어 번역이 없어 원문으로 표시됩니다.', 'Some questions do not yet have English translations and are shown in the original language.')) : null, groups);
     const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
     const submit = document.querySelector('#dialogWrap [data-dialog=true]');
     submit.disabled = true;
@@ -123,10 +144,10 @@ MA.ui = (() => {
     const review = h('div', { class: 'quiz-review' },
       h('p', null, right + ' / ' + graded.length + (passed ? tr(' 정답 · 장을 클리어했어요!', ' correct · chapter cleared!') : tr(' 정답 · 모두 맞히면 클리어돼요. 다시 도전할 수 있어요.', ' correct · answer all correctly to clear. You can try again.'))),
       graded.map((g, i) => h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
-        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ' + g.q.prompt),
-        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.given.trim() || '—')),
-        h('p', null, tr('정답: ', 'Answer: '), h('strong', null, g.q.answer)),
-        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: ') + g.q.why))));
+        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ' + display[i].prompt),
+        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, (g.q.written ? g.given : display[i].choices[g.q.choices.indexOf(g.given)] ?? g.given).trim() || '—')),
+        h('p', null, tr('정답: ', 'Answer: '), h('strong', null, display[i].answer)),
+        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: ') + display[i].why))));
     if (passed) { await dialog(tr('채점 결과 · 통과', 'Results · passed'), review, [{ label: tr('확인', 'OK'), value: true, primary: true }]); return true }
     const retry = await dialog(tr('채점 결과 · 해설', 'Results and explanations'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
     return retry ? chapterChallenge(book, stage) : false;
@@ -192,7 +213,7 @@ MA.ui = (() => {
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 도전', 'Challenge: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('도전', 'Challenge'))
               : h('small', { class: 'pending-bank' }, tr('출제 준비 중', 'Questions pending')),
           h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
-          h('span', { class: 'name' }, (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
+          h('span', { class: 'name' }, (s.label || s.n) + '. ' + MA.lang.math(s.title), s.why ? h('small', { style: 'display:block;opacity:.75' }, MA.lang.math(s.why)) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
       outs.length ? [h('h3', null, tr('나가는 길 · Roads out', 'Roads out')), outs.map(r => roadLine(r, r.to))] : null,
@@ -205,7 +226,7 @@ MA.ui = (() => {
     const eraText = era && MA.fieldText.eras[era.key];
     const others = r.members.filter(id => !r.settled.includes(id));
     return [
-      heading(MA.lang.field(r), tr(r.en, null)),
+      heading(MA.lang.field(r), MA.lang.field(r) === r.en ? null : r.en),
       era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
       r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
       h('p', null, h('strong', { class: f.state === 'locked' ? 'ahead' : '' }, (f.state === 'locked' ? '🔒 ' : '') + STATE[f.state]), f.why ? ' — ' + f.why : ''),
@@ -234,11 +255,13 @@ MA.ui = (() => {
     const g = A.map.game, chosen = g.titles.includes(A.progress.title) ? A.progress.title : '', seen = new Set();
     const groups = ['tutorial', 'quest', 'field', 'rank'].map(kind => {
       const ts = g.quests.filter(q => q.kind === kind && q.done && q.title && !seen.has(q.title) && seen.add(q.title)).map(q => q.title);
-      return ts.length ? h('optgroup', { label: tr(...KIND_GROUP[kind]) }, ts.map(t => h('option', { value: t, selected: t === chosen }, g.titleLabel(t)))) : null;
-    });
-    return h('div', { class: 'row' }, h('label', { for: 'titleSelect' }, tr('칭호', 'Title')),
-      h('select', { id: 'titleSelect', onchange: e => A.setTitle(e.target.value || null) },
-        h('option', { value: '' }, g.titles.length ? tr('칭호 없음', 'No title') : tr('아직 얻은 칭호가 없습니다', 'No titles earned yet')), groups));
+      return ts.length ? { label: tr(...KIND_GROUP[kind]), options: ts.map(t => [t, g.titleLabel(t)]) } : null;
+    }).filter(Boolean);
+    const label = tr('칭호', 'Title');
+    return h('div', { class: 'setting-row' }, h('span', null, label),
+      pixelChoice('titleSelect', label, chosen,
+        [{ options: [['', g.titles.length ? tr('칭호 없음', 'No title') : tr('아직 얻은 칭호가 없습니다', 'No titles earned yet')]] }, ...groups],
+        value => A.setTitle(value || null)));
   }
   // Tutorial checklist: finished steps, the active step with its progress, later steps hidden.
   function tutorial(A, compact) {
@@ -298,11 +321,11 @@ MA.ui = (() => {
     const areas = A.world.conts.map(c => ({ ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
     return [
       heading(tr('분야 목록 · Fields', 'Fields'), tr('지도 대신 목록으로 둘러보기', 'Browse the fields as a list')),
-      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en)),
+      areas.map(a => [h('h3', null, MA.lang.englishMath() ? a.en : tr(a.ko + ' · ' + a.en, a.en)),
         a.fields.filter(k => A.map.region(k)).map(k => {
           const r = A.map.region(k), st = A.map.game.state(k);
           return h('button', { class: 'line', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) },
-            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r))),
+            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + (MA.lang.englishMath() ? r.en : tr(r.ko + ' · ' + r.en, MA.lang.field(r)))),
               h('small', null, STATE[st] + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
         })]),
     ];
@@ -467,5 +490,5 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  return { chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
+  return { chapterChallenge, pixelChoice, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
 })();

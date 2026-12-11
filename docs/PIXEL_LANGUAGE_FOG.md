@@ -1,0 +1,6 @@
+# Language details, pixel selectors and locked-map fog
+
+- Existing language/theme preferences are unchanged. Persisted mathTerms (default ko) changes field names and a conservative glossary (184 Korean spellings) in chapter/study UI and quizzes. It is not a complete translation. Ambiguous single-character terms and unmatched phrases remain Korean; a choice collision falls back to the original whole question. Raw answers, grading, saves, title IDs and XP are untouched.
+- Titles, map settings and library book/chapter selectors use a native disclosure with existing pixel frames, selectable buttons, visible selected state, Tab/Enter/Space, Escape, and focus restoration. No browser-native select popup for these selectors.
+- Locked provinces use deterministic opaque pixel fog; fully locked continents consequently have all their regions covered. Fog hides buildings, book labels, cover banners, roads over locked territory and friend/reading pins. The minimap uses the same painted image. Regions and their books remain reachable through region panels, list and search; soft-lock study rules are unchanged. Unlocking repaints immediately.
+- Added unit regression checks and updated browser tests. No server config, DB migration, XP activation or deployment changes. Review actual desktop/mobile browser appearance before merging.

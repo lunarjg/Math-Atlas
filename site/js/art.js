@@ -256,18 +256,12 @@ MA.art = (() => {
   function paintDynamic(base, world, map, isNight) {
     const P = isNight ? NIGHT : DAY, s = surface(base.w, base.h), { W, H, prov, cls, coast } = world;
     s.px.set(base.px);
-    // Locked provinces: blank parchment (terra incognita), a dragon doodle and a wax seal.
+    // Locked provinces are painted last so roads, terrain and buildings cannot show through.
     const locked = new Set(world.provinces.map((p, i) => map.game.state(p.key) === 'locked' ? i + 1 : 0).filter(Boolean));
-    if (locked.size) {
-      const paper = paperMaker(W, H, P);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const i = y * W + x; if (!locked.has(prov[i]) || cls[i] <= T.FOAM || cls[i] === T.BORDER || coast[i] <= 1.6) continue;
-        s.px[i] = paper(x, y, (x + 2 * y) % 13 === 0 ? mix(P.paper, P.inkFaint, 0.25) : P.paper);
-      }
-    }
     for (const r of world.roads) if (map.roads.find(x => x.from === r.from && x.to === r.to && x.kind === r.kind)?.ahead) paintRoad(s, r, P, true);
     const settlements = [...world.books.values()].sort((a, b) => a.y - b.y || a.x - b.x);
     for (const st of settlements) {
+      if (map.game.state(st.province) === 'locked') continue;
       const b = map.books.get(st.id), p = world.provinces.find(q => q.key === st.province), E = ERAS[p.era] || ERAS[''];
       const pencil = b.status === 'unexplored' || st.tier === 0;
       const col = pencil ? { k: P.inkFaint, m: P.light, s: P.paper, a: mix(P.paper, P.inkFaint, 0.3), w: P.inkFaint, d: P.inkFaint }
@@ -281,15 +275,28 @@ MA.art = (() => {
       else { s.sprite(TOWER, x - 15, y - 13, col); s.sprite(TOWER, x + 10, y - 13, col); s.sprite(B, x - 8, y - 13, col); for (let k = x - 10; k < x + 10; k += 3) { s.rect(k, y - 3, 2, 3, col.s); s.set(k, y - 4, col.k) } }
       if (b.status === 'cleared') s.sprite(FLAG, x + 6, y - (st.tier >= 2 ? 23 : 16), { k: P.ink, R: P.red, G: P.light });
     }
+    // Opaque deterministic coarse pixel clouds. Keep coast/sea contours and wax seals.
+    // The minimap uses this same layer; unlocking restores original terrain on repaint.
+    if (locked.size) {
+      const cloud = MA.util.field(W + 4, H + 4, 42, 8843, 3);
+      const low = isNight ? 0x171923 : 0x292831, high = isNight ? 0x494753 : 0x69636b;
+      const colors = Array.from({ length: 7 }, (_, i) => mix(low, high, i / 6));
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x;
+        if (!locked.has(prov[i]) || cls[i] <= T.FOAM) continue;
+        const bx = x - x % 4, by = y - y % 4, sample = cloud(bx, by);
+        const n = sample * .78 + .11 * (1 + Math.sin(by / 13 + sample * 6));
+        s.px[i] = colors[Math.max(0, Math.min(6, Math.floor(n * 7)))];
+      }
+    }
     for (const i of locked) {
       const p = world.provinces[i - 1], cx = Math.round(p.x + p.w / 2), cy = Math.round(p.y + p.h / 2);
-      s.sprite(DRAGON, Math.round(cx - p.w * 0.18) - 8, Math.round(cy + p.h * 0.17) - 8, { k: P.inkSoft, m: mix(P.paper, P.green, 0.25), w: P.light });
       // Wax seal with a padlock.
       for (let yy = -8; yy <= 8; yy++) for (let xx = -8; xx <= 8; xx++) { const r = Math.hypot(xx, yy) + (hash(xx, yy, 95) % 3) * 0.3; if (r <= 8.4) s.set(cx + xx, cy - 2 + yy, r > 7 ? mix(P.red, 0x000000, 0.35) : r > 6 ? P.red : mix(P.red, 0xffffff, 0.12)) }
       s.sprite(PADLOCK, cx - 5, cy - 8, { k: mix(P.red, 0x000000, 0.5), G: mix(P.red, 0xffffff, 0.35) });
     }
     // Provinces still waiting for books: a building site (stakes, a cord and a signpost).
-    for (const p of world.provinces) if (!p.books.length) {
+    for (const p of world.provinces) if (!p.books.length && map.game.state(p.key) !== 'locked') {
       const cx = Math.round(p.x + p.w / 2), cy = Math.round(p.y + p.h / 2);
       for (let k = -14; k <= 14; k += 7) { s.rect(cx + k, cy - 4, 1, 5, P.inkSoft); s.set(cx + k, cy - 5, P.ink) }
       for (let k = -14; k < 14; k++) if (k % 2 === 0) s.set(cx + k, cy - 2, P.red);
