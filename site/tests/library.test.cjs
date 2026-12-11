@@ -10,6 +10,7 @@ const fs = require('node:fs');
 const { once } = require('node:events');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 
 const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-library-'));
 const FILE = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
@@ -44,6 +45,7 @@ async function shot(page, name) { await page.screenshot({ path: path.join(OUT, n
 
 async function offline(browser) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await skipTitle(page);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   const api = [];
@@ -106,6 +108,7 @@ async function offline(browser) {
 
   // Phone: drag to pan and pinch to zoom.
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await skipTitle(ctx);
   const phone = await ctx.newPage();
   await ready(phone, FILE);
   await phone.evaluate(() => MA.settings.set('language', 'en'));
@@ -143,6 +146,7 @@ async function online(browser) {
     const contexts = {};
     async function player(name, nick, avatar, opts = {}) {
       const ctx = contexts[name] = await browser.newContext(opts);
+      await skipTitle(ctx);
       const page = await ctx.newPage();
       page.on('pageerror', e => check(false, name + ' page error', e.message));
       await ready(page, origin);
@@ -158,6 +162,7 @@ async function online(browser) {
 
     // Unauthenticated access to the library API is refused.
     const anon = await browser.newPage();
+    await skipTitle(anon);
     await ready(anon, origin);
     const anonStatus = await anon.evaluate(() => fetch('/api/library/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }).then(r => r.status));
     check(anonStatus === 401, 'the library API refuses unauthenticated requests', String(anonStatus));

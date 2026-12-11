@@ -4,6 +4,7 @@
 'use strict';
 const { chromium } = require('playwright');
 const navigation = require('./navigation.cjs');
+const skipTitle = require('./skip-title.cjs');
 const path = require('path'), fs = require('fs'), os = require('os');
 
 const { pathToFileURL } = require('url');
@@ -27,6 +28,7 @@ async function open(browser, { viewport = DESKTOP, scheme = 'light', progress = 
   await ctx.addInitScript(([key, json, site]) => {
     if (location.href === site && !localStorage.getItem('test-seeded')) { localStorage.setItem('test-seeded', '1'); if (json) localStorage.setItem(key, json); else localStorage.removeItem(key) }
   }, [KEY, progress ? JSON.stringify(progress) : null, SITE]);
+  await skipTitle(ctx);
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error') errors.push(name + ': ' + m.text()) });
   page.on('pageerror', e => errors.push(name + ': ' + e.message));

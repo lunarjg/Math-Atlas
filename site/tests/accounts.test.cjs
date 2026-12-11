@@ -4,6 +4,7 @@
 const assert = require('node:assert/strict');
 const { once } = require('node:events');
 const { chromium } = require('playwright');
+const skipTitle = require('./skip-title.cjs');
 
 async function main() {
   const { createAtlasServer } = await import('../../server/index.mjs');
@@ -18,6 +19,7 @@ async function main() {
     browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     const alice = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     const bob = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    await Promise.all([alice, bob].map(skipTitle));
     const requests = [];
     alice.on('request', req => { if (req.url().includes('/api/')) requests.push(req) });
     const btn = (page, name) => page.getByRole('button', { name, exact: true });
