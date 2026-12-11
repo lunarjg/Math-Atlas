@@ -2429,8 +2429,14 @@ require('../js/quiz-en-group-theory.js');
 require('../js/quiz-en-core-algebra.js');
 const translatedAlgebra=MA.challenge.allQuestions().filter(q=>q.id.startsWith('ga.priority.')||/^(?:group\.(?:normal|quotient|homomorphism|subgroup|cyclic|action|sylow)|ring\.(?:ideal|factor)|field\.(?:extension|galois))\./.test(q.id));
 assert.equal(translatedAlgebra.length,245);
+require('../js/quiz-en-core-topology.js');
+const translatedTopology=MA.challenge.allQuestions().filter(q=>/^(?:top\.(?:continuity|compact|connected)|at\.(?:pi1|vankampen|covering|homology))\./.test(q.id));
+assert.equal(translatedTopology.length,94);
+require('../js/quiz-en-core-manifolds.js');
+const translatedManifolds=MA.challenge.allQuestions().filter(q=>/^(?:dg\.(?:curves|curvature|metric|gaussbonnet)|dt\.(?:morse|transverse)|at\.duality)\./.test(q.id));
+assert.equal(translatedManifolds.length,71);
 let englishFields=0,englishSpans=0;
-for(const q of translatedAlgebra){
+for(const q of [...translatedAlgebra,...translatedTopology,...translatedManifolds]){
  assert.ok(MA.quizEnglish.has(q),q.id);
  const fields=[['prompt',q.prompt],['why',q.why],...q.choices.slice().reverse().map(s=>['choice',s])];
  for(const [field,raw] of fields){
