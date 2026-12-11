@@ -640,5 +640,645 @@ MA.quizEnglish.register({
       "\\(a_3b_3\\)",
       "\\(a_0b_0+a_1b_1+a_2b_2+a_3b_3\\)"
     ]
+  },
+  "di-graphs.legacy-1": {
+    "source": [
+      "단순 무향 그래프에서 차수의 합이 26이면 변은 몇 개인가?",
+      "각 변은 양 끝점에서 한 번씩 집계된다.",
+      "13",
+      "26",
+      "52"
+    ],
+    "en": [
+      "In a simple undirected graph, the sum of the degrees is \\(26\\). How many edges are there?",
+      "Every edge is counted once at each endpoint.",
+      "\\(13\\)",
+      "\\(26\\)",
+      "\\(52\\)"
+    ]
+  },
+  "di-graphs.legacy-2": {
+    "source": [
+      "완전그래프 K₆의 변 수는?",
+      "각 정점 쌍이 한 변을 이루어 6·5/2다.",
+      "15",
+      "30",
+      "12"
+    ],
+    "en": [
+      "How many edges does the complete graph \\(K_6\\) have?",
+      "Each pair of vertices gives one edge, so there are \\(6\\cdot5/2\\) edges.",
+      "\\(15\\)",
+      "\\(30\\)",
+      "\\(12\\)"
+    ]
+  },
+  "di-graphs.legacy-3": {
+    "source": [
+      "연결 무향 그래프에서 홀수 차수 정점이 정확히 두 개다. 무엇이 보장되는가?",
+      "오일러 트레일은 홀수 차수인 두 정점에서 시작하고 끝난다.",
+      "서로 다른 끝점을 갖는 오일러 트레일",
+      "오일러 회로",
+      "해밀턴 회로"
+    ],
+    "en": [
+      "A connected undirected graph has exactly two vertices of odd degree. What is guaranteed?",
+      "An Euler trail starts and ends at the two vertices of odd degree.",
+      "An Euler trail with distinct endpoints",
+      "An Euler circuit",
+      "A Hamiltonian circuit"
+    ]
+  },
+  "di-graphs.legacy-4": {
+    "source": [
+      "단순 무향 그래프가 이분 그래프일 필요충분조건은?",
+      "두 색을 번갈아 칠하면 홀수 사이클에서는 처음 색과 충돌한다. 홀수 사이클이 없으면 거리의 홀짝으로 칠할 수 있다.",
+      "홀수 길이 사이클이 없다",
+      "모든 정점의 차수가 짝수다",
+      "변의 수가 짝수다"
+    ],
+    "en": [
+      "What condition is equivalent to a simple undirected graph being bipartite?",
+      "Alternating two colors around an odd cycle causes a conflict. Conversely, with no odd cycle, color each component by distance parity from a chosen vertex.",
+      "It has no odd cycle.",
+      "Every vertex has even degree.",
+      "It has an even number of edges."
+    ]
+  },
+  "di-graphs.legacy-5": {
+    "source": [
+      "변이 있는 단순 무향 그래프의 인접행렬 A에서 (A²)ᵢⱼ는 무엇을 세는가?",
+      "중간 정점 k를 거쳐 두 변을 차례로 택하는 경우의 합이다.",
+      "i에서 j로 가는 길이 2의 보행",
+      "i와 j 사이 최단거리",
+      "i와 j를 잇는 모든 단순 경로"
+    ],
+    "en": [
+      "Let \\(A\\) be the adjacency matrix of a simple undirected graph with at least one edge. What does \\((A^2)_{ij}\\) count?",
+      "Sum the ways to take two consecutive edges through an intermediate vertex \\(k\\).",
+      "Walks of length \\(2\\) from \\(i\\) to \\(j\\)",
+      "The shortest distance from \\(i\\) to \\(j\\)",
+      "All simple paths from \\(i\\) to \\(j\\)"
+    ]
+  },
+  "di-trees.legacy-1": {
+    "source": [
+      "정점 11개인 트리의 변은 몇 개인가?",
+      "정점 n개의 트리는 n−1개의 변을 가진다.",
+      "10",
+      "11",
+      "12"
+    ],
+    "en": [
+      "How many edges does a tree with \\(11\\) vertices have?",
+      "A tree on \\(n\\) vertices has \\(n-1\\) edges.",
+      "\\(10\\)",
+      "\\(11\\)",
+      "\\(12\\)"
+    ]
+  },
+  "di-trees.legacy-2": {
+    "source": [
+      "트리의 인접하지 않은 두 정점 사이에 변을 하나 추가한다. 새 단순 사이클은 몇 개인가?",
+      "기존 두 정점 사이의 유일한 경로와 새 변이 사이클을 만든다.",
+      "1",
+      "0",
+      "2"
+    ],
+    "en": [
+      "One edge is added between two nonadjacent vertices of a tree. How many new simple cycles are created?",
+      "The unique path in the original tree between those vertices combines with the new edge to form a cycle.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-trees.legacy-3": {
+    "source": [
+      "정점 9개, 변 6개인 숲의 연결 성분 수는?",
+      "각 트리에서 변 수는 정점 수보다 1 작으므로 성분 수는 9−6이다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "How many connected components does a forest with \\(9\\) vertices and \\(6\\) edges have?",
+      "Each tree has one fewer edge than vertex, so the number of components is \\(9-6\\).",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-trees.legacy-4": {
+    "source": [
+      "정점이 둘 이상인 트리의 최장 단순 경로에서 끝점의 차수는?",
+      "끝점의 다른 이웃은 경로를 늘리거나 사이클을 만들게 된다.",
+      "1",
+      "2",
+      "경로의 길이"
+    ],
+    "en": [
+      "In a tree with at least two vertices, what is the degree of an endpoint of a longest simple path?",
+      "Any additional neighbor of the endpoint would either extend the path or create a cycle.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "The length of the path"
+    ]
+  },
+  "di-trees.legacy-5": {
+    "source": [
+      "이름표가 붙은 정점 4개 위의 서로 다른 트리는 몇 개인가?",
+      "케일리 공식 n의 n−2승에 n=4를 대입한다.",
+      "16",
+      "12",
+      "24"
+    ],
+    "en": [
+      "How many distinct trees are there on four labeled vertices?",
+      "Use \\(n=4\\) in Cayley's formula \\(n^{n-2}\\).",
+      "\\(16\\)",
+      "\\(12\\)",
+      "\\(24\\)"
+    ]
+  },
+  "di-matching.legacy-1": {
+    "source": [
+      "완전이분그래프 K₃,₃의 완전 매칭 수는?",
+      "한쪽의 세 정점에서 다른 쪽으로 가는 전단사를 고른다.",
+      "6",
+      "9",
+      "3"
+    ],
+    "en": [
+      "How many perfect matchings does \\(K_{3,3}\\) have?",
+      "Choose a bijection from the three vertices on one side to the three on the other.",
+      "\\(6\\)",
+      "\\(9\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-matching.legacy-2": {
+    "source": [
+      "이분 그래프에서 왼쪽 정점 셋의 이웃이 둘뿐이다. 불가능한 것은?",
+      "세 정점을 서로 다른 상대와 연결할 이웃이 부족해 홀 조건을 위반한다.",
+      "왼쪽 전체를 덮는 매칭",
+      "한 변짜리 매칭",
+      "그래프 안에 사이클이 있는 것"
+    ],
+    "en": [
+      "Three vertices on the left of a bipartite graph have only two distinct neighbors in total. What is impossible?",
+      "There are too few distinct neighbors to pair with all three vertices. Hall's condition fails.",
+      "A matching that covers the entire left side",
+      "A matching with a single edge",
+      "A cycle in the graph"
+    ]
+  },
+  "di-matching.legacy-3": {
+    "source": [
+      "매칭의 확대 경로에서 속한 변과 속하지 않은 변을 뒤집으면 크기는?",
+      "두 끝은 매칭에 덮이지 않았고 새로 더하는 변이 하나 더 많다.",
+      "1 증가",
+      "변하지 않음",
+      "2 증가"
+    ],
+    "en": [
+      "How does the size of a matching change when membership is toggled along an augmenting path?",
+      "Both endpoints are unmatched, and the path has one more edge to add than to remove.",
+      "It increases by \\(1\\).",
+      "It does not change.",
+      "It increases by \\(2\\)."
+    ]
+  },
+  "di-matching.legacy-4": {
+    "source": [
+      "이분 그래프의 최대 매칭 크기가 5이면 최소 정점 덮개의 크기는?",
+      "쾨니그 정리에서 이분 그래프의 두 최적값은 같다.",
+      "5",
+      "10",
+      "4"
+    ],
+    "en": [
+      "If a bipartite graph has maximum matching size \\(5\\), what is its minimum vertex cover size?",
+      "Kőnig's theorem equates these two optima in bipartite graphs.",
+      "\\(5\\)",
+      "\\(10\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-matching.legacy-5": {
+    "source": [
+      "삼각형 그래프의 최대 매칭 크기는?",
+      "서로 다른 아무 두 변도 꼭짓점 하나를 공유한다.",
+      "1",
+      "2",
+      "3"
+    ],
+    "en": [
+      "What is the maximum matching size of a triangle graph?",
+      "Any two distinct edges share a vertex.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-planar.legacy-1": {
+    "source": [
+      "연결 평면 그래프의 정점이 8개, 변이 12개일 때 바깥 면을 포함한 면 수는?",
+      "오일러 공식 V−E+F=2를 적용한다.",
+      "6",
+      "4",
+      "8"
+    ],
+    "en": [
+      "A connected plane graph has \\(8\\) vertices and \\(12\\) edges. How many faces does it have, including the outer face?",
+      "Apply Euler's formula \\(V-E+F=2\\).",
+      "\\(6\\)",
+      "\\(4\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-planar.legacy-2": {
+    "source": [
+      "연결 평면 그래프에 변이 9개라면 각 면의 경계 길이를 중복 포함해 더한 값은?",
+      "모든 변에는 두 쪽이 있어 다리도 두 번 센다.",
+      "18",
+      "9",
+      "27"
+    ],
+    "en": [
+      "A connected plane graph has \\(9\\) edges. What is the sum of its face boundary lengths, counted with multiplicity?",
+      "Each edge has two sides, so even a bridge is counted twice.",
+      "\\(18\\)",
+      "\\(9\\)",
+      "\\(27\\)"
+    ]
+  },
+  "di-planar.legacy-3": {
+    "source": [
+      "정점 5개의 단순 평면 그래프가 가질 수 있는 최대 변 수는?",
+      "E≤3V−6이고 삼각형 면을 갖는 삼각화에서 9를 달성한다.",
+      "9",
+      "10",
+      "8"
+    ],
+    "en": [
+      "What is the maximum number of edges in a simple planar graph on five vertices?",
+      "The bound is \\(E\\le3V-6\\), and a planar triangulation attains \\(9\\).",
+      "\\(9\\)",
+      "\\(10\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-planar.legacy-4": {
+    "source": [
+      "K₃,₃이 평면 그래프가 아님을 변의 수로 어떻게 보이는가?",
+      "이분 단순 평면 그래프는 삼각형이 없어 V≥3일 때 E≤2V−4를 만족한다.",
+      "9>2·6−4",
+      "9>3·6−6",
+      "9가 홀수이다"
+    ],
+    "en": [
+      "Which edge count inequality shows that \\(K_{3,3}\\) is not planar?",
+      "A simple bipartite planar graph has no triangular face and satisfies \\(E\\le2V-4\\) when \\(V\\ge3\\).",
+      "\\(9>2\\cdot6-4\\)",
+      "\\(9>3\\cdot6-6\\)",
+      "\\(9\\) is odd."
+    ]
+  },
+  "di-planar.legacy-5": {
+    "source": [
+      "트리를 평면에 변 교차 없이 그리면 바깥 면까지 몇 개의 면이 생기는가?",
+      "트리에서 E=V−1이므로 F=1이다.",
+      "1",
+      "정점 수",
+      "2"
+    ],
+    "en": [
+      "How many faces, including the outer face, does a crossing-free drawing of a tree have?",
+      "For a tree, \\(E=V-1\\); hence \\(F=1\\).",
+      "\\(1\\)",
+      "The number of vertices",
+      "\\(2\\)"
+    ]
+  },
+  "di-ramsey.legacy-1": {
+    "source": [
+      "K₆의 변을 두 색으로 칠한다. 한 정점에서 같은 색으로 뻗는 변이 적어도 몇 개인가?",
+      "다섯 변을 두 색으로 나누므로 어느 색은 세 개 이상이다.",
+      "3",
+      "2",
+      "4"
+    ],
+    "en": [
+      "Color the edges of \\(K_6\\) with two colors. At any chosen vertex, at least how many incident edges must share a color?",
+      "Five incident edges are split between two colors, so at least three have one color.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-ramsey.legacy-2": {
+    "source": [
+      "K₆에서 한 꼭짓점 v의 세 이웃이 모두 빨간 변으로 v에 연결된다. 이 세 이웃 사이에 빨간 변이 하나도 없다면?",
+      "완전그래프의 이웃 사이 세 변이 모두 파랗다.",
+      "세 이웃이 파란 삼각형을 이룬다",
+      "v를 포함하는 파란 삼각형이 생긴다",
+      "빨간 K₄가 생긴다"
+    ],
+    "en": [
+      "In a red-blue coloring of \\(K_6\\), three neighbors are joined to \\(v\\) by red edges. What follows if none of the edges between those three neighbors is red?",
+      "The complete graph has all three mutual edges among the neighbors; each is blue.",
+      "The three neighbors form a blue triangle.",
+      "There is a blue triangle containing \\(v\\).",
+      "There is a red \\(K_4\\)."
+    ]
+  },
+  "di-ramsey.legacy-3": {
+    "source": [
+      "K₅에서 빨간 변이 5-사이클이고 나머지는 파랗다. 단색 삼각형 수는?",
+      "5-사이클과 그 여그래프는 모두 삼각형이 없는 5-사이클이다.",
+      "0",
+      "1",
+      "5"
+    ],
+    "en": [
+      "The red edges in \\(K_5\\) form a \\(5\\)-cycle and the other edges are blue. How many monochromatic triangles are there?",
+      "A \\(5\\)-cycle and its complement are both triangle-free \\(5\\)-cycles.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-ramsey.legacy-4": {
+    "source": [
+      "R(3,3)=6을 독립집합과 클릭으로 표현하면?",
+      "빨간 변을 원래 그래프의 변으로 두면 파란 클릭은 독립집합이 된다.",
+      "6정점 그래프에는 크기 3인 클릭 또는 독립집합이 있다",
+      "모든 6정점 그래프가 삼각형을 가진다",
+      "6정점 그래프는 항상 3색으로 칠해진다"
+    ],
+    "en": [
+      "How can \\(R(3,3)=6\\) be expressed in terms of cliques and independent sets?",
+      "If red edges are the edges of the given graph, a blue clique is an independent set in that graph.",
+      "Every graph on six vertices has a clique or an independent set of size three.",
+      "Every graph on six vertices contains a triangle.",
+      "Every graph on six vertices is \\(3\\)-colorable."
+    ]
+  },
+  "di-ramsey.legacy-5": {
+    "source": [
+      "R(2,k)는 k≥2에서 얼마인가?",
+      "k정점에서 빨간 변이 없으면 전부 파란 Kₖ다. 전부 파란 Kₖ₋₁은 하한 예다.",
+      "k",
+      "2k",
+      "k+1"
+    ],
+    "en": [
+      "What is \\(R(2,k)\\) for \\(k\\ge2\\)?",
+      "If there is no red edge on \\(k\\) vertices, there is a blue \\(K_k\\). An all-blue \\(K_{k-1}\\) gives the lower bound.",
+      "\\(k\\)",
+      "\\(2k\\)",
+      "\\(k+1\\)"
+    ]
+  },
+  "di-patterns.legacy-1": {
+    "source": [
+      "순열 3,1,4,2에서 위치 1,2,4가 이루는 순열 패턴은?",
+      "값 3,1,2의 상대 순위는 차례로 3,1,2다.",
+      "312",
+      "213",
+      "321"
+    ],
+    "en": [
+      "In the permutation \\(3,1,4,2\\), what pattern is formed by the entries in positions \\(1,2,4\\)?",
+      "The relative ranks of the values \\(3,1,2\\) are \\(3,1,2\\), respectively.",
+      "312",
+      "213",
+      "321"
+    ]
+  },
+  "di-patterns.legacy-2": {
+    "source": [
+      "순열 2,1,4,3의 최장 증가 부분수열 길이는?",
+      "두 감소 쌍에서 각각 하나씩만 택할 수 있고 1,4로 길이 2가 된다.",
+      "2",
+      "3",
+      "4"
+    ],
+    "en": [
+      "What is the length of a longest increasing subsequence of \\(2,1,4,3\\)?",
+      "At most one entry can be chosen from each of the two decreasing pairs, and \\(1,4\\) achieves length \\(2\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-patterns.legacy-3": {
+    "source": [
+      "길이 n인 순열이 패턴 21을 피하면 어떤 순열인가?",
+      "앞선 항이 뒤의 항보다 큰 쌍이 하나도 없다.",
+      "증가 순열",
+      "감소 순열",
+      "어떤 순열도 가능"
+    ],
+    "en": [
+      "What kind of permutation of length \\(n\\) avoids the pattern \\(21\\)?",
+      "There is no pair with an earlier entry greater than a later entry.",
+      "An increasing permutation",
+      "A decreasing permutation",
+      "Any permutation is possible."
+    ]
+  },
+  "di-patterns.legacy-4": {
+    "source": [
+      "서로 다른 수 5개를 나열할 때 에르되시–세케레시 정리가 보장하는 것은?",
+      "(3−1)(3−1)+1=5개면 둘 중 한 방향으로 길이 3을 얻는다.",
+      "증가 또는 감소하는 길이 3 부분수열",
+      "반드시 길이 3인 증가 부분수열",
+      "반드시 길이 4인 단조 부분수열"
+    ],
+    "en": [
+      "What does the Erdős–Szekeres theorem guarantee in a sequence of five distinct numbers?",
+      "With \\((3-1)(3-1)+1=5\\) entries, a length-three monotone subsequence exists in at least one direction.",
+      "An increasing or decreasing subsequence of length \\(3\\)",
+      "Necessarily an increasing subsequence of length \\(3\\)",
+      "Necessarily a monotone subsequence of length \\(4\\)"
+    ]
+  },
+  "di-patterns.legacy-5": {
+    "source": [
+      "길이 3인 순열 중 패턴 123을 피하는 것은 몇 개인가?",
+      "길이가 같으므로 123 자신만 그 패턴을 포함한다.",
+      "5",
+      "4",
+      "3"
+    ],
+    "en": [
+      "How many permutations of length \\(3\\) avoid the pattern \\(123\\)?",
+      "Since the length equals the pattern length, only \\(123\\) itself contains that pattern.",
+      "\\(5\\)",
+      "\\(4\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-probabilistic.legacy-1": {
+    "source": [
+      "변 12개의 그래프의 정점을 독립적으로 공평하게 두 색으로 칠한다. 색이 다른 끝점을 가진 변 수의 기댓값은?",
+      "각 변이 서로 다른 색을 이을 확률은 1/2이다.",
+      "6",
+      "3",
+      "12"
+    ],
+    "en": [
+      "The vertices of a graph with \\(12\\) edges are colored independently and uniformly with two colors. What is the expected number of edges with differently colored endpoints?",
+      "Each edge connects endpoints of different colors with probability \\(1/2\\).",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(12\\)"
+    ]
+  },
+  "di-probabilistic.legacy-2": {
+    "source": [
+      "임의 절단에 걸치는 변 수의 기댓값이 4.5다. 적어도 몇 개의 변을 자르는 절단이 존재한다고 결론낼 수 있는가?",
+      "모든 정수 관측값이 4 이하라면 평균도 4 이하다.",
+      "5",
+      "4만 가능",
+      "9"
+    ],
+    "en": [
+      "The expected number of edges crossing a random cut is \\(4.5\\). What lower bound does this give for the number of edges crossed by some cut?",
+      "If every integer-valued outcome were at most \\(4\\), so would the average.",
+      "\\(5\\)",
+      "Only \\(4\\) is possible.",
+      "\\(9\\)"
+    ]
+  },
+  "di-probabilistic.legacy-3": {
+    "source": [
+      "나쁜 사건 개수 X가 음이 아닌 정수이고 E[X]<1이다. 무엇이 존재하는가?",
+      "모든 결과에 나쁜 사건이 적어도 하나라면 기댓값도 1 이상이다.",
+      "X=0인 결과",
+      "모든 나쁜 사건이 동시에 일어나는 결과",
+      "X가 음수인 결과"
+    ],
+    "en": [
+      "The number of bad events that occur is a nonnegative integer \\(X\\) with \\(\\mathbb E[X]<1\\). What must exist?",
+      "If every outcome had at least one bad event, the expectation would be at least \\(1\\).",
+      "An outcome with \\(X=0\\)",
+      "An outcome in which all bad events occur",
+      "An outcome with negative \\(X\\)"
+    ]
+  },
+  "di-probabilistic.legacy-4": {
+    "source": [
+      "의존할 수 있는 사건 A,B에 대해 지시변수 합의 기댓값은?",
+      "기댓값의 선형성에는 독립성이 필요하지 않다.",
+      "P(A)+P(B)",
+      "P(A)P(B)",
+      "P(A∪B)"
+    ],
+    "en": [
+      "Let \\(A,B\\) be events that may be dependent. What is the expected sum of their indicator variables?",
+      "Linearity of expectation does not require independence.",
+      "\\(P(A)+P(B)\\)",
+      "\\(P(A)P(B)\\)",
+      "\\(P(A\\cup B)\\)"
+    ]
+  },
+  "di-probabilistic.legacy-5": {
+    "source": [
+      "나쁜 사건 4개의 확률이 각각 1/8 이하이다. 어느 것도 일어나지 않을 확률의 하한은?",
+      "합집합 확률은 합인 4/8 이하이므로 여사건 확률은 1/2 이상이다.",
+      "1/2",
+      "0만 보장",
+      "7/8"
+    ],
+    "en": [
+      "There are four bad events, each with probability at most \\(1/8\\). What lower bound is guaranteed for the probability that none occurs?",
+      "By the union bound, the probability that at least one occurs is at most \\(4/8\\); take the complement.",
+      "\\(1/2\\)",
+      "Only \\(0\\) is guaranteed.",
+      "\\(7/8\\)"
+    ]
+  },
+  "di-order.legacy-1": {
+    "source": [
+      "집합의 멱집합을 포함 관계로 정렬했다. A와 B의 최소 상계는?",
+      "두 집합을 모두 포함하는 가장 작은 집합이 합집합이다.",
+      "합집합",
+      "교집합",
+      "대칭차"
+    ],
+    "en": [
+      "Order a power set by inclusion. What is the least upper bound of \\(A\\) and \\(B\\)?",
+      "The union is the smallest set that contains both sets.",
+      "The union",
+      "The intersection",
+      "The symmetric difference"
+    ]
+  },
+  "di-order.legacy-2": {
+    "source": [
+      "양의 정수를 나눗셈 관계로 정렬하면 12와 18의 최대 하계는?",
+      "두 수를 나누는 수 중 나머지 모든 공약수가 나누는 수는 최대공약수다.",
+      "6",
+      "36",
+      "3"
+    ],
+    "en": [
+      "Order the positive integers by divisibility. What is the greatest lower bound of \\(12\\) and \\(18\\)?",
+      "Their greatest common divisor is a common divisor divisible by every common divisor.",
+      "\\(6\\)",
+      "\\(36\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-order.legacy-3": {
+    "source": [
+      "포함 순서에서 {1,2}와 {2,3}의 관계는?",
+      "1과 3 때문에 어느 쪽도 다른 쪽의 부분집합이 아니다.",
+      "비교 불가능",
+      "첫 집합이 둘째보다 작다",
+      "둘째 집합이 첫째보다 작다"
+    ],
+    "en": [
+      "How do \\(\\{1,2\\}\\) and \\(\\{2,3\\}\\) compare in the inclusion order?",
+      "Because of \\(1\\) and \\(3\\), neither set is a subset of the other.",
+      "They are incomparable.",
+      "The first set is smaller than the second.",
+      "The second set is smaller than the first."
+    ]
+  },
+  "di-order.legacy-4": {
+    "source": [
+      "부분순서의 반대칭성은 어떤 조건인가?",
+      "양방향 비교가 가능한 서로 다른 두 원소를 금지한다.",
+      "a≤b이고 b≤a이면 a=b",
+      "a≤b이면 b≤a",
+      "항상 a≤b 또는 b≤a"
+    ],
+    "en": [
+      "What is the antisymmetry condition in a partial order?",
+      "Distinct elements cannot be ordered in both directions.",
+      "If \\(a\\le b\\) and \\(b\\le a\\), then \\(a=b\\).",
+      "If \\(a\\le b\\), then \\(b\\le a\\).",
+      "Either \\(a\\le b\\) or \\(b\\le a\\) always holds."
+    ]
+  },
+  "di-order.legacy-5": {
+    "source": [
+      "{1,2,3}의 멱집합에서 한 엄격한 포함 사슬의 최대 원소 수는?",
+      "크기 0,1,2,3을 차례로 지나는 사슬이 있다.",
+      "4",
+      "3",
+      "8"
+    ],
+    "en": [
+      "What is the maximum number of elements in a strictly increasing chain of subsets of \\(\\{1,2,3\\}\\)?",
+      "A longest chain has subsets of sizes \\(0,1,2,3\\), in that order.",
+      "\\(4\\)",
+      "\\(3\\)",
+      "\\(8\\)"
+    ]
   }
 });
