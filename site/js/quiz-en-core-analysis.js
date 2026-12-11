@@ -1194,5 +1194,769 @@ MA.quizEnglish.register({
       "If \\(-1/n\\le a_n\\le2/n\\) for every \\(n\\ge1\\), what is the limit of \\(a_n\\)?",
       "Both bounds converge to zero, so apply the squeeze theorem."
     ]
+  },
+  "ra.sequence.seq.subseq-limit": {
+    "source": [
+      "실수수열의 두 부분수열이 서로 다른 유한한 극한을 가지면?",
+      "수렴하는 수열의 모든 부분수열은 같은 극한을 갖는다.",
+      "원래 수열은 수렴하지 않는다",
+      "원래 수열은 두 극한의 평균으로 수렴한다",
+      "원래 수열은 반드시 유계이다"
+    ],
+    "en": [
+      "If two subsequences of a real sequence have distinct finite limits, what follows?",
+      "All subsequences of a convergent sequence have the same limit.",
+      "The original sequence does not converge.",
+      "The original sequence converges to the average of the two limits.",
+      "The original sequence must be bounded."
+    ]
+  },
+  "ra.sequence.seq.liminf": {
+    "source": [
+      "유계 실수수열에서 liminf aₙ=limsup aₙ이면?",
+      "tail infimum과 tail supremum 사이에 aₙ이 놓인다.",
+      "수열은 그 공통값으로 수렴한다",
+      "수열은 반드시 단조이다",
+      "수열은 반드시 상수이다"
+    ],
+    "en": [
+      "If a bounded real sequence satisfies \\(\\liminf a_n=\\limsup a_n\\), what follows?",
+      "The terms of each tail lie between its infimum and supremum.",
+      "The sequence converges to their common value.",
+      "The sequence must be monotone.",
+      "The sequence must be constant."
+    ]
+  },
+  "ra.sequence.seq.arch": {
+    "source": [
+      "Archimedean 성질에 의해 양의 실수 ε에 대해 항상 가능한 것은?",
+      "n>1/ε인 자연수를 선택하면 된다.",
+      "1/n<ε인 양의 정수 n을 선택",
+      "n<ε인 양의 정수 n을 선택",
+      "nε<1인 양의 정수 n을 선택"
+    ],
+    "en": [
+      "By the Archimedean property, what can always be done for a positive real number \\(\\varepsilon\\)?",
+      "Choose a positive integer \\(n>1/\\varepsilon\\).",
+      "Choose a positive integer \\(n\\) with \\(1/n<\\varepsilon\\).",
+      "Choose a positive integer \\(n\\) with \\(n<\\varepsilon\\).",
+      "Choose a positive integer \\(n\\) with \\(n\\varepsilon<1\\)."
+    ]
+  },
+  "ra.sequence.series.series": {
+    "source": [
+      "급수 Σₙ≥1 1/(n(n+1))의 합을 입력하라.",
+      "1/n−1/(n+1)의 망원급수이다."
+    ],
+    "en": [
+      "Find the sum of \\(\\sum_{n\\ge1}\\frac1{n(n+1)}\\).",
+      "It is the telescoping series with terms \\(1/n-1/(n+1)\\)."
+    ]
+  },
+  "ra.sequence.series.necessary": {
+    "source": [
+      "실수 급수 Σaₙ이 수렴하면 반드시 참인 것은?",
+      "부분합 수열의 연속된 두 항의 차이는 0으로 간다.",
+      "aₙ→0",
+      "Σ|aₙ|가 수렴한다",
+      "aₙ이 결국 모두 0이다"
+    ],
+    "en": [
+      "If a real series \\(\\sum a_n\\) converges, what must hold?",
+      "The difference of two consecutive partial sums tends to zero.",
+      "\\(a_n\\to0\\)",
+      "\\(\\sum|a_n|\\) converges.",
+      "The terms \\(a_n\\) are eventually all zero."
+    ]
+  },
+  "ra.sequence.series.alternating": {
+    "source": [
+      "Σₙ≥1 (−1)ⁿ⁻¹/n에 대해 옳은 것은?",
+      "교대급수 판정법으로 수렴하지만 조화급수는 발산한다.",
+      "조건수렴한다",
+      "절대수렴한다",
+      "발산한다"
+    ],
+    "en": [
+      "Which statement is true of \\(\\sum_{n\\ge1}(-1)^{n-1}/n\\)?",
+      "It converges by the alternating series test, whereas the harmonic series diverges.",
+      "It converges conditionally.",
+      "It converges absolutely.",
+      "It diverges."
+    ]
+  },
+  "ra.sequence.series.ratio": {
+    "source": [
+      "양의 항 급수에서 aₙ₊₁/aₙ→1이면 비율판정법의 결론은?",
+      "1/n과 1/n²가 각각 발산·수렴하는 예이다.",
+      "수렴 여부를 결정하지 못한다",
+      "항상 수렴한다",
+      "항상 발산한다"
+    ],
+    "en": [
+      "If \\(a_{n+1}/a_n\\to1\\) for a series with positive terms, what does the ratio test conclude?",
+      "The series with terms \\(1/n\\) and \\(1/n^2\\) diverges and converges, respectively.",
+      "It is inconclusive.",
+      "The series always converges.",
+      "The series always diverges."
+    ]
+  },
+  "ra.sequence.series.geometric": {
+    "source": [
+      "Σₙ≥0 (−1/3)ⁿ의 합을 입력하라.",
+      "기하급수 합 1/(1+1/3)=3/4이다."
+    ],
+    "en": [
+      "Find the sum of \\(\\sum_{n\\ge0}(-1/3)^n\\).",
+      "The geometric series sums to \\(1/(1+1/3)=3/4\\)."
+    ]
+  },
+  "ra.sequence.series.p": {
+    "source": [
+      "실수 p에 대해 Σₙ≥1 1/nᵖ가 수렴할 필요충분조건은?",
+      "적분판정법 또는 condensation으로 얻는다.",
+      "p>1",
+      "p≥1",
+      "p>0"
+    ],
+    "en": [
+      "For real \\(p\\), when does \\(\\sum_{n\\ge1}1/n^p\\) converge?",
+      "Use the integral test or the condensation test.",
+      "\\(p>1\\)",
+      "\\(p\\ge1\\)",
+      "\\(p>0\\)"
+    ]
+  },
+  "ra.sequence.series.comparison": {
+    "source": [
+      "0≤aₙ≤bₙ이고 Σbₙ이 수렴하면?",
+      "비음 부분합의 단조성과 위로 유계임을 이용한다.",
+      "Σaₙ도 수렴한다",
+      "Σaₙ은 반드시 발산한다",
+      "Σaₙ=Σbₙ 항상"
+    ],
+    "en": [
+      "If \\(0\\le a_n\\le b_n\\) and \\(\\sum b_n\\) converges, what follows?",
+      "The partial sums of the nonnegative terms are nondecreasing and bounded above.",
+      "\\(\\sum a_n\\) also converges.",
+      "\\(\\sum a_n\\) must diverge.",
+      "Always \\(\\sum a_n=\\sum b_n\\)"
+    ]
+  },
+  "ra.sequence.series.root": {
+    "source": [
+      "limsup |aₙ|^(1/n)<1이면 급수 Σaₙ은?",
+      "root test에 의해 충분히 큰 n에서 기하급수로 지배된다.",
+      "절대수렴한다",
+      "반드시 조건수렴한다",
+      "반드시 발산한다"
+    ],
+    "en": [
+      "If \\(\\limsup_{n\\to\\infty}|a_n|^{1/n}<1\\), what is true of \\(\\sum a_n\\)?",
+      "By the root test, the terms are eventually dominated in absolute value by a geometric sequence.",
+      "It converges absolutely.",
+      "It must converge conditionally.",
+      "It must diverge."
+    ]
+  },
+  "ra.sequence.series.condense": {
+    "source": [
+      "양의 단조 감소 수열 aₙ에 대해 Cauchy condensation test는?",
+      "2ᵏ부터 2ᵏ⁺¹−1까지의 항을 단조성으로 묶는다.",
+      "Σaₙ과 Σ₂ᵏa_(2ᵏ)의 수렴성이 동치이다",
+      "Σaₙ과 Σa_(2ᵏ)의 수렴성이 항상 동치이다",
+      "Σaₙ은 항상 발산한다"
+    ],
+    "en": [
+      "What does the Cauchy condensation test state for a positive nonincreasing sequence \\(a_n\\)?",
+      "Group the terms with indices from \\(2^k\\) to \\(2^{k+1}-1\\) using monotonicity.",
+      "\\(\\sum a_n\\) converges if and only if \\(\\sum 2^ka_{2^k}\\) converges.",
+      "\\(\\sum a_n\\) always converges if and only if \\(\\sum a_{2^k}\\) converges.",
+      "\\(\\sum a_n\\) always diverges."
+    ]
+  },
+  "ra.sequence.series.rearrange": {
+    "source": [
+      "절대수렴하는 실수 급수의 임의의 재배열은?",
+      "절대수렴으로 유한 집합 바깥의 항들의 절댓값 합을 임의로 작게 할 수 있다.",
+      "원래 급수와 같은 합으로 수렴한다",
+      "반드시 다른 합으로 수렴한다",
+      "발산할 수 있다"
+    ],
+    "en": [
+      "What is true of any rearrangement of an absolutely convergent real series?",
+      "Absolute convergence makes the sum of absolute values outside a sufficiently large finite set arbitrarily small.",
+      "It converges to the same sum as the original series.",
+      "It must converge to a different sum.",
+      "It may diverge."
+    ]
+  },
+  "ra.sequence.series.telescope": {
+    "source": [
+      "Σₙ≥1 (1/n−1/(n+2))의 합은?",
+      "부분합은 1+1/2−1/(N+1)−1/(N+2)이다."
+    ],
+    "en": [
+      "Find the sum of \\(\\sum_{n\\ge1}(1/n-1/(n+2))\\).",
+      "The partial sum is \\(1+1/2-1/(N+1)-1/(N+2)\\)."
+    ]
+  },
+  "ra.sequence.series.harmonic-block": {
+    "source": [
+      "Σ_(n≥2) 1/(n log n)의 수렴 여부는?",
+      "integral test에서 log log x가 무한히 증가한다.",
+      "발산",
+      "절대수렴",
+      "조건수렴"
+    ],
+    "en": [
+      "Does \\(\\sum_{n\\ge2}1/(n\\log n)\\) converge?",
+      "For the integral test, \\(\\log\\log x\\) increases without bound.",
+      "It diverges.",
+      "It converges absolutely.",
+      "It converges conditionally."
+    ]
+  },
+  "ra.sequence.series.power-sum": {
+    "source": [
+      "Σ_(n≥1) 2^(-n)의 합은?",
+      "첫 항 1/2, 공비 1/2이다."
+    ],
+    "en": [
+      "Find the sum of \\(\\sum_{n\\ge1}2^{-n}\\).",
+      "The first term and the common ratio are both \\(1/2\\)."
+    ]
+  },
+  "ra.sequence.series.ratio-fast": {
+    "source": [
+      "Σ_(n≥1) n!/n^n은?",
+      "항 비율 (n/(n+1))^n→e⁻¹이다.",
+      "수렴",
+      "발산",
+      "항이 0으로 가지 않음"
+    ],
+    "en": [
+      "What is true of \\(\\sum_{n\\ge1}n!/n^n\\)?",
+      "The ratio of successive terms is \\((n/(n+1))^n\\to e^{-1}\\).",
+      "It converges.",
+      "It diverges.",
+      "Its terms do not tend to zero."
+    ]
+  },
+  "ra.sequence.series.conditional": {
+    "source": [
+      "실수 급수 Σa_n이 조건수렴하면 양수 항들의 합과 음수 항들의 합은?",
+      "둘 중 하나라도 유한하면 절대수렴한다.",
+      "각각 +∞,−∞",
+      "둘 다 유한",
+      "양수 항의 합만 유한"
+    ],
+    "en": [
+      "If a real series \\(\\sum a_n\\) converges conditionally, what are the sums of its positive and negative terms?",
+      "If either sum were finite, the series would converge absolutely.",
+      "\\(+\\infty\\) and \\(-\\infty\\), respectively",
+      "Both are finite.",
+      "Only the sum of the positive terms is finite."
+    ]
+  },
+  "ra.sequence.series.alternating-error": {
+    "source": [
+      "decreasing positive a_n→0에서 교대급수의 N번째 부분합 오차 절댓값은?",
+      "교대급수 remainder estimate이다.",
+      "a_(N+1) 이하",
+      "항상 a_N+a_(N+1) 이상",
+      "항상 0"
+    ],
+    "en": [
+      "For a positive nonincreasing sequence \\(a_n\\to0\\), what is the absolute error of the \\(N\\)th partial sum of the associated alternating series?",
+      "This is the alternating series remainder estimate.",
+      "At most \\(a_{N+1}\\)",
+      "Always at least \\(a_N+a_{N+1}\\)",
+      "Always zero"
+    ]
+  },
+  "ra.continuity.continuity.epsilon": {
+    "source": [
+      "f가 실수 a에서 연속이라는 조건은?",
+      "epsilon–delta 연속성의 정의이다.",
+      "모든 ε>0에 대해 적절한 δ>0가 있어 |x−a|<δ이면 |f(x)−f(a)|<ε",
+      "어떤 ε 하나에 대해서만 위 조건 성립",
+      "f가 a에서 반드시 미분가능"
+    ],
+    "en": [
+      "What does it mean for a function \\(f\\) to be continuous at a real number \\(a\\)?",
+      "This is the epsilon–delta definition of continuity.",
+      "For every \\(\\varepsilon>0\\), there exists \\(\\delta>0\\) such that \\(|x-a|<\\delta\\) implies \\(|f(x)-f(a)|<\\varepsilon\\).",
+      "The condition holds for just one value of \\(\\varepsilon\\).",
+      "The function must be differentiable at \\(a\\)."
+    ]
+  },
+  "ra.continuity.continuity.heine": {
+    "source": [
+      "닫힌 유계 구간에서 연속인 실수값 함수는?",
+      "Heine–Cantor 정리이다. √x는 [0,1]에서 Lipschitz가 아니다.",
+      "균등연속이다",
+      "반드시 Lipschitz 연속이다",
+      "반드시 미분가능이다"
+    ],
+    "en": [
+      "What is true of a continuous real-valued function on a closed bounded interval?",
+      "This is the Heine–Cantor theorem. The function \\(\\sqrt{x}\\) is not Lipschitz on \\([0,1]\\).",
+      "It is uniformly continuous.",
+      "It must be Lipschitz continuous.",
+      "It must be differentiable."
+    ]
+  },
+  "ra.continuity.continuity.sqrt": {
+    "source": [
+      "f(x)=√x는 [0,1]에서 어떤가?",
+      "|√x−√y|≤√|x−y|이고 |√x−0|/x=1/√x는 무한히 커진다.",
+      "균등연속이지만 Lipschitz 연속은 아니다",
+      "불연속이다",
+      "Lipschitz 상수 1을 가진다"
+    ],
+    "en": [
+      "What is true of \\(f(x)=\\sqrt{x}\\) on \\([0,1]\\)?",
+      "We have \\(|\\sqrt{x}-\\sqrt{y}|\\le\\sqrt{|x-y|}\\), but \\(|\\sqrt{x}-0|/x=1/\\sqrt{x}\\) grows without bound as \\(x\\to0^+\\).",
+      "It is uniformly continuous but not Lipschitz continuous.",
+      "It is discontinuous.",
+      "It has Lipschitz constant \\(1\\)."
+    ]
+  },
+  "ra.continuity.continuity.uniformfail": {
+    "source": [
+      "f(x)=1/x가 (0,1)에서 균등연속이 아닌 이유를 보여주는 수열 쌍은?",
+      "입력 차이는 0으로 가지만 함수값 차이는 항상 1이다.",
+      "xₙ=1/n, yₙ=1/(n+1), n≥2",
+      "xₙ=yₙ=1/2",
+      "xₙ=1/2, yₙ=1/3 항상"
+    ],
+    "en": [
+      "Which pair of sequences shows that \\(f(x)=1/x\\) is not uniformly continuous on \\((0,1)\\)?",
+      "The difference of the inputs tends to zero, but that of the outputs is always one.",
+      "\\(x_n=1/n,\\ y_n=1/(n+1),\\ n\\ge2\\)",
+      "\\(x_n=y_n=1/2\\)",
+      "Always \\(x_n=1/2,\\ y_n=1/3\\)"
+    ]
+  },
+  "ra.continuity.continuity.ivt": {
+    "source": [
+      "연속함수 f:[0,1]→ℝ에 대해 f(0)<0<f(1)이면?",
+      "중간값 정리는 존재성만 보장한다.",
+      "어떤 c∈(0,1)에서 f(c)=0",
+      "영점이 정확히 하나 존재한다",
+      "f가 반드시 증가한다"
+    ],
+    "en": [
+      "If \\(f:[0,1]\\to\\mathbb R\\) is continuous and \\(f(0)<0<f(1)\\), what follows?",
+      "The intermediate value theorem guarantees existence, not uniqueness.",
+      "There is \\(c\\in(0,1)\\) with \\(f(c)=0\\).",
+      "There is exactly one zero.",
+      "The function must be increasing."
+    ]
+  },
+  "ra.continuity.continuity.differentiable": {
+    "source": [
+      "실함수가 한 점에서 미분가능하면 그 점에서?",
+      "f(a+h)−f(a)=h·차분몫이 0으로 간다.",
+      "연속이다",
+      "반드시 도함수가 연속이다",
+      "반드시 극값을 가진다"
+    ],
+    "en": [
+      "If a real function is differentiable at a point, what is true at that point?",
+      "The difference \\(f(a+h)-f(a)\\) equals \\(h\\) times the difference quotient, and tends to zero.",
+      "It is continuous.",
+      "Its derivative must be continuous.",
+      "It must have a local extremum."
+    ]
+  },
+  "ra.continuity.continuity.compose": {
+    "source": [
+      "연속함수 f,g의 합성 g∘f가 정의될 때?",
+      "연속함수의 합성은 연속이다.",
+      "연속이다",
+      "반드시 단사이다",
+      "반드시 Lipschitz 연속이다"
+    ],
+    "en": [
+      "What is true of the composition \\(g\\circ f\\) of continuous functions whenever it is defined?",
+      "A composition of continuous functions is continuous.",
+      "It is continuous.",
+      "It must be injective.",
+      "It must be Lipschitz continuous."
+    ]
+  },
+  "ra.continuity.continuity.sequence": {
+    "source": [
+      "거리공간 사이 함수 f의 점 a에서 연속성과 동치인 것은?",
+      "거리공간에서는 epsilon–delta 판정과 수열 판정이 동치이다.",
+      "모든 xₙ→a에 대해 f(xₙ)→f(a)",
+      "어떤 수열 하나에서만 f(xₙ)→f(a)",
+      "f가 반드시 유계이다"
+    ],
+    "en": [
+      "What is equivalent to continuity of a map \\(f\\) between metric spaces at \\(a\\)?",
+      "In metric spaces, the epsilon–delta and sequential criteria are equivalent.",
+      "For every sequence \\(x_n\\to a\\), we have \\(f(x_n)\\to f(a)\\).",
+      "The convergence \\(f(x_n)\\to f(a)\\) holds for just one sequence.",
+      "The function must be bounded."
+    ]
+  },
+  "ra.continuity.continuity.extension": {
+    "source": [
+      "균등연속 함수 f:(0,1)→ℝ에 대해?",
+      "끝점으로 가는 수열의 상이 Cauchy이고 ℝ이 완비이므로 극한이 존재하고 유일하다.",
+      "[0,1]로 유일하게 연속 확장할 수 있다",
+      "끝점에서 극한이 존재할 수 없다",
+      "반드시 상수이다"
+    ],
+    "en": [
+      "What is true of a uniformly continuous function \\(f:(0,1)\\to\\mathbb R\\)?",
+      "Sequences approaching the endpoints map to Cauchy sequences. Completeness of \\(\\mathbb R\\) gives unique endpoint limits.",
+      "It has a unique continuous extension to \\([0,1]\\).",
+      "It cannot have limits at the endpoints.",
+      "It must be constant."
+    ]
+  },
+  "ra.continuity.continuity.lipschitz": {
+    "source": [
+      "Lipschitz 함수에 대해 반드시 참인 것은?",
+      "|f(x)−f(y)|≤L|x−y|에서 δ를 선택한다.",
+      "균등연속이다",
+      "항상 미분가능이다",
+      "항상 유계이다"
+    ],
+    "en": [
+      "What must hold for a Lipschitz function?",
+      "Choose \\(\\delta\\) using \\(|f(x)-f(y)|\\le L|x-y|\\).",
+      "It is uniformly continuous.",
+      "It is always differentiable.",
+      "It is always bounded."
+    ]
+  },
+  "ra.continuity.continuity.extreme": {
+    "source": [
+      "연속함수 f:[−1,1]→ℝ, f(x)=x²−2x의 최댓값은?",
+      "f는 이 구간에서 감소하고 x=−1에서 3이다."
+    ],
+    "en": [
+      "Find the maximum of \\(f(x)=x^2-2x\\) on \\([-1,1]\\).",
+      "The function is decreasing on this interval and takes the value \\(3\\) at \\(x=-1\\)."
+    ]
+  },
+  "ra.continuity.continuity.counter": {
+    "source": [
+      "열린 구간의 연속함수가 반드시 최대값을 갖지 않음을 보이는 예는?",
+      "첫 함수의 supremum 1은 정의역에 포함된 점에서 달성되지 않는다.",
+      "f(x)=x, x∈(0,1)",
+      "f(x)=0, x∈(0,1)",
+      "f(x)=−x², x∈(−1,1)"
+    ],
+    "en": [
+      "Which example shows that a continuous function on an open interval need not attain a maximum?",
+      "The supremum \\(1\\) of the first function is not attained at any point of its domain.",
+      "\\(f(x)=x,\\ x\\in(0,1)\\)",
+      "\\(f(x)=0,\\ x\\in(0,1)\\)",
+      "\\(f(x)=-x^2,\\ x\\in(-1,1)\\)"
+    ]
+  },
+  "ra.continuity.derivative.differentiable": {
+    "source": [
+      "실함수가 한 점에서 미분가능하면 그 점에서?",
+      "f(a+h)−f(a)=h·차분몫이 0으로 간다.",
+      "연속이다",
+      "반드시 도함수가 연속이다",
+      "반드시 극값을 가진다"
+    ],
+    "en": [
+      "If a real function is differentiable at a point, what is true at that point?",
+      "The difference \\(f(a+h)-f(a)\\) equals \\(h\\) times the difference quotient, and tends to zero.",
+      "It is continuous.",
+      "Its derivative must be continuous.",
+      "It must have a local extremum."
+    ]
+  },
+  "ra.continuity.derivative.mvt": {
+    "source": [
+      "a<b이고 실함수 f가 [a,b]에서 연속이고 (a,b)에서 미분가능하면 어떤 c∈(a,b)에 대해?",
+      "평균값 정리이다.",
+      "f′(c)=(f(b)−f(a))/(b−a)",
+      "f′(c)=f(a)+f(b)",
+      "f(c)=0 항상"
+    ],
+    "en": [
+      "Let \\(a<b\\), and suppose \\(f\\) is continuous on \\([a,b]\\) and differentiable on \\((a,b)\\). What holds for some \\(c\\in(a,b)\\)?",
+      "This is the mean value theorem.",
+      "\\(f'(c)=\\frac{f(b)-f(a)}{b-a}\\)",
+      "\\(f'(c)=f(a)+f(b)\\)",
+      "Always \\(f(c)=0\\)"
+    ]
+  },
+  "ra.continuity.derivative.rolle": {
+    "source": [
+      "Rolle 정리에서 추가로 필요한 조건은?",
+      "평균값 정리의 기울기를 0으로 만드는 조건이다.",
+      "f(a)=f(b)",
+      "f(a)=0만",
+      "f′(a)=f′(b)"
+    ],
+    "en": [
+      "What additional hypothesis is required for Rolle's theorem?",
+      "It makes the secant slope in the mean value theorem equal to zero.",
+      "\\(f(a)=f(b)\\)",
+      "Only \\(f(a)=0\\)",
+      "\\(f'(a)=f'(b)\\)"
+    ]
+  },
+  "ra.continuity.derivative.zero-deriv": {
+    "source": [
+      "구간에서 미분가능한 f가 모든 점에서 f′=0이면?",
+      "임의의 두 점 사이에서 평균값 정리를 적용한다.",
+      "상수이다",
+      "반드시 0이다",
+      "반드시 엄밀히 증가한다"
+    ],
+    "en": [
+      "If \\(f\\) is differentiable on an interval and \\(f'=0\\) everywhere, what follows?",
+      "Apply the mean value theorem between any two points.",
+      "It is constant.",
+      "It must be zero.",
+      "It must be strictly increasing."
+    ]
+  },
+  "ra.continuity.derivative.deriv-counter": {
+    "source": [
+      "f(x)=|x|에 대해 x=0에서?",
+      "좌우 차분몫은 각각 −1,1이다.",
+      "연속이지만 미분가능하지 않다",
+      "미분가능하지만 불연속이다",
+      "미분가능하고 도함수가 1이다"
+    ],
+    "en": [
+      "What is true of \\(f(x)=|x|\\) at \\(x=0\\)?",
+      "The left and right difference quotients are \\(-1\\) and \\(1\\), respectively.",
+      "It is continuous but not differentiable.",
+      "It is differentiable but discontinuous.",
+      "It is differentiable with derivative \\(1\\)."
+    ]
+  },
+  "ra.continuity.derivative.dar": {
+    "source": [
+      "구간에서 미분가능한 실함수의 도함수에 대해 Darboux 정리가 보장하는 것은?",
+      "도함수는 불연속일 수 있어도 중간값을 건너뛰지 않는다.",
+      "중간값 성질",
+      "항상 연속성",
+      "항상 단조성"
+    ],
+    "en": [
+      "What does Darboux's theorem guarantee about the derivative of a differentiable real function on an interval?",
+      "A derivative may be discontinuous, but it cannot skip intermediate values.",
+      "The intermediate value property",
+      "Continuity in every case",
+      "Monotonicity in every case"
+    ]
+  },
+  "ra.continuity.derivative.ferm": {
+    "source": [
+      "열린 구간의 내부점 c에서 미분가능한 함수가 국소 극값을 가지면?",
+      "Fermat의 극값 정리이다.",
+      "f′(c)=0",
+      "f″(c)>0 항상",
+      "f(c)=0"
+    ],
+    "en": [
+      "If a function differentiable at an interior point \\(c\\) of an open interval has a local extremum there, what follows?",
+      "This is Fermat's theorem on stationary points.",
+      "\\(f'(c)=0\\)",
+      "Always \\(f''(c)>0\\)",
+      "\\(f(c)=0\\)"
+    ]
+  },
+  "ra.continuity.derivative.stationary": {
+    "source": [
+      "f′(0)=0이지만 0에서 국소 극값을 갖지 않는 예는?",
+      "x³은 원점 양쪽에서 부호가 다르고 엄밀히 증가한다.",
+      "f(x)=x³",
+      "f(x)=x²",
+      "f(x)=−x²"
+    ],
+    "en": [
+      "Which example has \\(f'(0)=0\\) but no local extremum at zero?",
+      "The function \\(x^3\\) has opposite signs on either side of zero and is strictly increasing.",
+      "\\(f(x)=x^3\\)",
+      "\\(f(x)=x^2\\)",
+      "\\(f(x)=-x^2\\)"
+    ]
+  },
+  "ra.continuity.derivative.boundedderiv": {
+    "source": [
+      "구간에서 미분가능한 f가 |f′|≤4를 만족하면?",
+      "평균값 정리에 의해 |f(x)−f(y)|≤4|x−y|이다.",
+      "Lipschitz 상수 4를 사용할 수 있다",
+      "f는 반드시 상수이다",
+      "f는 항상 유계이다"
+    ],
+    "en": [
+      "If \\(f\\) is differentiable on an interval and \\(|f'|\\le4\\), what follows?",
+      "By the mean value theorem, \\(|f(x)-f(y)|\\le4|x-y|\\).",
+      "A Lipschitz constant of \\(4\\) can be used.",
+      "The function must be constant.",
+      "The function is always bounded."
+    ]
+  },
+  "ra.continuity.derivative.taylor": {
+    "source": [
+      "f(x)=eˣ의 원점 중심 4차 Taylor 다항식에서 x⁴의 계수는?",
+      "계수는 f⁽⁴⁾(0)/4!=1/24이다."
+    ],
+    "en": [
+      "What is the coefficient of \\(x^4\\) in the fourth-degree Taylor polynomial of \\(f(x)=e^x\\) centered at zero?",
+      "The coefficient is \\(f^{(4)}(0)/4!=1/24\\)."
+    ]
+  },
+  "ra.continuity.derivative.convex": {
+    "source": [
+      "열린 구간의 C² 실함수가 f″≥0을 만족하면?",
+      "f′이 단조 증가하므로 convexity가 따른다. 일차함수는 엄밀히 볼록하지 않다.",
+      "볼록함수이다",
+      "반드시 엄밀히 볼록이다",
+      "반드시 감소한다"
+    ],
+    "en": [
+      "If a \\(C^2\\) real function on an open interval satisfies \\(f''\\ge0\\), what follows?",
+      "The derivative \\(f'\\) is nondecreasing, which gives convexity. Affine functions are not strictly convex.",
+      "It is convex.",
+      "It must be strictly convex.",
+      "It must be decreasing."
+    ]
+  },
+  "ra.uniform.definition": {
+    "source": [
+      "함수열 fₙ이 f로 균등수렴한다는 뜻은?",
+      "균등수렴의 N은 x와 독립적이다.",
+      "모든 ε>0에 대해 하나의 N이 존재해 모든 n≥N, 모든 x에 대해 |fₙ(x)−f(x)|<ε",
+      "N이 항상 x에 따라 달라져야 한다",
+      "모든 함수가 유계이면 자동이다"
+    ],
+    "en": [
+      "What does it mean for a sequence of functions \\(f_n\\) to converge uniformly to \\(f\\)?",
+      "The index \\(N\\) in uniform convergence is independent of \\(x\\).",
+      "For every \\(\\varepsilon>0\\), there exists one \\(N\\) such that \\(|f_n(x)-f(x)|<\\varepsilon\\) for every \\(n\\ge N\\) and every \\(x\\).",
+      "The index \\(N\\) must always depend on \\(x\\).",
+      "Boundedness of all the functions automatically suffices."
+    ]
+  },
+  "ra.uniform.continuous": {
+    "source": [
+      "연속함수열의 균등극한은?",
+      "삼각부등식으로 f와 충분히 큰 fₙ을 비교한다.",
+      "연속이다",
+      "항상 미분가능이다",
+      "항상 상수이다"
+    ],
+    "en": [
+      "What is true of the uniform limit of a sequence of continuous functions?",
+      "Use the triangle inequality to compare \\(f\\) with a sufficiently late \\(f_n\\).",
+      "It is continuous.",
+      "It is always differentiable.",
+      "It is always constant."
+    ]
+  },
+  "ra.uniform.power": {
+    "source": [
+      "[0,1]에서 fₙ(x)=xⁿ의 수렴 방식은?",
+      "극한은 x<1에서 0, x=1에서 1이므로 불연속이다.",
+      "점별수렴하지만 균등수렴하지 않는다",
+      "균등수렴한다",
+      "어느 점에서도 수렴하지 않는다"
+    ],
+    "en": [
+      "How does \\(f_n(x)=x^n\\) converge on \\([0,1]\\)?",
+      "The limit is zero for \\(x<1\\) and one for \\(x=1\\), so it is discontinuous.",
+      "It converges pointwise but not uniformly.",
+      "It converges uniformly.",
+      "It does not converge at any point."
+    ]
+  },
+  "ra.uniform.mtest": {
+    "source": [
+      "|fₙ(x)|≤Mₙ이고 ΣMₙ<∞이면 Σfₙ은?",
+      "Weierstrass M-test이다.",
+      "절대 및 균등수렴한다",
+      "항상 유한합이다",
+      "점별로 반드시 발산한다"
+    ],
+    "en": [
+      "If \\(|f_n(x)|\\le M_n\\) and \\(\\sum M_n<\\infty\\), what follows for \\(\\sum f_n\\)?",
+      "This is the Weierstrass M-test.",
+      "It converges absolutely and uniformly.",
+      "It is always a finite sum.",
+      "It must diverge pointwise."
+    ]
+  },
+  "ra.uniform.integral": {
+    "source": [
+      "[a,b]에서 Riemann 적분 가능한 함수열 fₙ이 f로 균등수렴하면?",
+      "균등 오차에 구간 길이를 곱하여 적분 오차를 제한한다.",
+      "f는 Riemann 적분 가능하고 적분도 수렴한다",
+      "적분은 항상 0으로 수렴한다",
+      "f는 반드시 미분가능하다"
+    ],
+    "en": [
+      "If Riemann-integrable functions \\(f_n\\) on \\([a,b]\\) converge uniformly to \\(f\\), what follows?",
+      "Bound the integration error by the uniform error times the length of the interval.",
+      "The function \\(f\\) is Riemann integrable, and the integrals converge to its integral.",
+      "The integrals always converge to zero.",
+      "The function \\(f\\) must be differentiable."
+    ]
+  },
+  "ra.uniform.norm": {
+    "source": [
+      "[0,2]에서 fₙ(x)=x/n과 0 사이의 sup norm 거리는?",
+      "최댓값은 x=2에서 얻어진다.",
+      "2/n",
+      "1/n",
+      "0 항상"
+    ],
+    "en": [
+      "On \\([0,2]\\), what is the distance in the supremum norm between \\(f_n(x)=x/n\\) and the zero function?",
+      "The maximum is attained at \\(x=2\\).",
+      "\\(2/n\\)",
+      "\\(1/n\\)",
+      "Always zero"
+    ]
+  },
+  "ra.uniform.derivative": {
+    "source": [
+      "[a,b]에서 C¹ 함수열 fₙ의 도함수들이 균등수렴하고 한 점에서 fₙ이 수렴하면?",
+      "수렴이 주어진 점 c에서 fₙ(x)=fₙ(c)+∫_c^x fₙ′(t)dt와 균등수렴을 적용한다.",
+      "fₙ은 균등수렴하고 극한을 미분하면 도함수들의 극한이다",
+      "fₙ은 항상 상수로 수렴한다",
+      "도함수의 극한은 항상 0이다"
+    ],
+    "en": [
+      "Suppose the derivatives of a sequence of \\(C^1\\) functions \\(f_n\\) on \\([a,b]\\) converge uniformly, and \\(f_n\\) converges at one point. What follows?",
+      "At the point \\(c\\) of given convergence, use \\(f_n(x)=f_n(c)+\\int_c^x f_n'(t)\\,dt\\) and uniform convergence.",
+      "The sequence \\(f_n\\) converges uniformly, and the derivative of its limit is the limit of the derivatives.",
+      "The sequence always converges to a constant function.",
+      "The limit of the derivatives is always zero."
+    ]
+  },
+  "ra.uniform.counter": {
+    "source": [
+      "fₙ(x)=sin(nx)/n은 ℝ에서 어떤가?",
+      "‖fₙ‖∞≤1/n이나 fₙ′(0)=1이다.",
+      "0으로 균등수렴하나 도함수는 0으로 균등수렴하지 않는다",
+      "균등수렴하지 않는다",
+      "도함수도 0으로 균등수렴한다"
+    ],
+    "en": [
+      "What is true of \\(f_n(x)=\\sin(nx)/n\\) on \\(\\mathbb R\\)?",
+      "We have \\(\\|f_n\\|_\\infty\\le1/n\\), but \\(f_n'(0)=1\\).",
+      "It converges uniformly to zero, but its derivatives do not converge uniformly to zero.",
+      "It does not converge uniformly.",
+      "Its derivatives also converge uniformly to zero."
+    ]
   }
 });
