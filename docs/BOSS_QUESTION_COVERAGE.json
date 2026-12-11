@@ -3,15 +3,15 @@
   "sourceCommit": "8079d27aa914f6cd2fc7783b2954a5f95bb50389",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 4940,
-    "distinctPrompts": 4793,
+    "registeredIds": 4958,
+    "distinctPrompts": 4811,
     "rolesById": {
-      "chapter": 3486,
+      "chapter": 3504,
       "shared": 1201,
       "synthesis": 253
     },
     "distinctRole": {
-      "chapter": 3341,
+      "chapter": 3359,
       "shared": 1201,
       "synthesis": 251
     },
@@ -23,10 +23,10 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 5,
     "fieldsWithFiveCandidates": 53,
-    "assignedIds": 4935,
-    "assignedDistinctPrompts": 4789,
+    "assignedIds": 4953,
+    "assignedDistinctPrompts": 4807,
     "assignedDistinctRole": {
-      "chapter": 3337,
+      "chapter": 3355,
       "shared": 1201,
       "synthesis": 251
     },
