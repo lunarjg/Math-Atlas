@@ -58,6 +58,22 @@ the service rate-limits by the actual connecting address, which may be shared by
 `GET /api/health` returns a JSON health response. Back up the private database using SQLite's
 online backup facility or snapshot the entire data volume with the service stopped.
 
+### Free VM (Oracle Cloud Always Free or any Ubuntu 24.04 host)
+
+`deploy/oracle/setup.sh` sets up one Ubuntu 24.04 VM end to end: Node 24 (official build, checksum
+verified), the repository in `/opt/math-atlas`, a systemd service running as an unprivileged `atlas`
+user with the database in `/var/lib/math-atlas`, Caddy for automatic HTTPS with `X-Real-IP` and
+unbuffered Server-Sent Events, ports 80/443 in the VM firewall and a daily SQLite backup (14 kept).
+Without `DOMAIN` it uses the free host name `<ip-with-dashes>.sslip.io`, so no domain is needed.
+Before running it, allow inbound TCP 80 and 443 in the cloud network's security list.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lunarjg/Math-Atlas/development/deploy/oracle/setup.sh -o setup.sh
+sudo bash setup.sh                    # or: sudo DOMAIN=atlas.example.org bash setup.sh
+```
+
+Running it again updates the code and keeps the database.
+
 ### Link GitHub Pages to the account server
 
 After deploying the full game, open the repository’s **Settings → Secrets and variables →
