@@ -26,6 +26,11 @@ and the separate account server. Keep tests synthetic and commit on a developmen
 
 # Handoff: status and next steps
 
+## Question-bank PR #1 — 509-question expansion
+
+509 additional original problems: 196 standard definitions and characterizations, 64 theorem recall, 186 calculations/short exercises, 63 applications. 64 new topics, 205 new chapter mappings, 105 written answers. Total: 4,150 distinct assigned prompts, 1,846 playable chapters, 432 playable books (all catalog books with stages), 580 written answers. 387 books and 54/55 fields have provisional boss candidates. Roles: 261 chapter-only, 185 shared, 63 synthesis. Repository test logic passed 71043 isolated-JS assertions; 1826 extra grading checks passed. Three exact duplicate drafts excluded. Native CI and independent math review pending. Existing chapter mappings and stable IDs unchanged. No merge or deployment. See docs/core-concepts-review.json and docs/BOSS_QUESTION_CLASSIFICATION.md.
+
+
 ## Question-bank PR #1 — 660-question expansion
 
 Added 660 questions (270 analysis, 280 structure, 110 standard definitions/foundational characterizations), 77 topics, 327 previously unmapped chapters, 101 written answers. Total 3641 assigned distinct prompts, 1641 playable chapters, 353 playable books, 475 written answers. New roles: 233 chapter-only, 376 shared, 51 synthesis. All dedicated definitions are chapter-only, independent of particular textbook terminology. Existing assignments unchanged; all 660 assigned. Repository question test passed 63113 assertions in isolated JS; native CI and independent mathematical review pending. No deployment or merge. See docs/BOSS_QUESTION_CLASSIFICATION.md.
