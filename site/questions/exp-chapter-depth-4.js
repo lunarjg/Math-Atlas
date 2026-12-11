@@ -33,7 +33,7 @@ const banks={
       "id": "depth4.product.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "곱공간 ∏X_i로 가는 연속함수 f의 표준 판정 조건은?",
+      "prompt": "product topology를 준 곱공간 ∏X_i로 가는 함수 f가 연속일 필요충분조건은?",
       "why": "product topology는 projection들을 연속으로 만드는 가장 약한 위상이다.",
       "choices": [
         "모든 π_i∘f가 연속이다",
