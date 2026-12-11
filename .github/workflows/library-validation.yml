@@ -11,7 +11,7 @@ permissions:
 jobs:
   library:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,3 +37,16 @@ jobs:
           node site/tests/written-quiz.test.cjs
           node site/tests/question-banks.test.cjs
           node site/tests/study-xp.test.cjs
+      - name: Accounts, title and settings browser tests
+        run: |
+          ATLAS_REGISTRATION=public node site/tests/accounts.test.cjs
+          ATLAS_REGISTRATION=invite node site/tests/accounts.test.cjs
+          node site/tests/title.test.cjs
+          node site/tests/settings.test.cjs
+          node site/tests/friend-links.test.cjs
+      - name: Map browser tests
+        # loading.test.cjs is left out: it fails intermittently on development too (see
+        # docs/SITE_UPDATE_INDEPENDENT_REVIEW.md); run it locally.
+        run: |
+          node site/tests/world.test.cjs
+          node site/tests/site.test.cjs

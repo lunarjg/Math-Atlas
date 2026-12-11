@@ -31,6 +31,17 @@ function check(ok, name, detail = '') {
       log.days[day] = (log.days[day] || 0) + m * 60000;
       localStorage.setItem(MA.study.LOG_KEY, JSON.stringify(log));
     }, minutes);
+    // Opens the library, reads its study-XP line, and leaves again.
+    const libraryLine = async () => {
+      await page.evaluate(() => MA.app.study('pugh', 1));
+      await page.locator('#library [data-lib=study-xp]').waitFor();
+      await page.waitForTimeout(1200);
+      const line = await page.locator('#library [data-lib=study-xp]').textContent();
+      await page.click('[data-lib=finish]');
+      await page.locator('.dialog-wrap .px-btn.primary').click();
+      await page.locator('#library').waitFor({ state: 'detached' });
+      return line;
+    };
     const confirm = async label => { const d = page.locator('.dialog-wrap [role=dialog]'); await d.getByRole('button', { name: label }).click() };
 
     await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
@@ -52,6 +63,8 @@ function check(ok, name, detail = '') {
     await reload();
     check(await xp() === 0, 'after a reset, a reload does not restore study XP from the log', String(await xp()));
     check(await page.evaluate(() => Object.values(MA.study.log().days).reduce((a, b) => a + b, 0)) > 0, 'the study log itself is kept');
+    const resetLine = await libraryLine();
+    check(resetLine.includes('0/120') && !resetLine.includes('한도에 도달'), 'after a reset the library shows today\u2019s credited study XP, not the 13-hour log (MA-08)', resetLine);
 
     // New study after a reset counts from zero.
     await study(12);
@@ -78,6 +91,8 @@ function check(ok, name, detail = '') {
     await page.evaluate(() => MA.app.creditStudy());
     check(await xp() === 107, 'study after an import adds to the imported day (600 + 12 min → 102 XP)', String(await xp()));
     await reload();
+    const importLine = await libraryLine();
+    check(importLine.includes('102/120') && !importLine.includes('한도에 도달'), 'after an import the library shows the imported day plus new study (MA-08)', importLine);
     check(await xp() === 107 && await page.evaluate(() => Object.values(MA.app.progress.study).every(m => m <= 720)), 'and survives a reload, within 12 hours a day');
     check(errors.length === 0, 'no page errors', errors.join(' | '));
   } finally { await browser.close() }

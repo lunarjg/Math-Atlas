@@ -16,7 +16,10 @@ Read this file to continue the review work. It records the independent review (r
 | MA-03 | P0 | Study log vs `progress.study` after reset / import | Fixed (see below) |
 | MA-06 | P0 | "Remember me" differs between title and friends panel | Fixed (see below) |
 | MA-07 | P0 | Revoking the profile can be undone by a late auto-update | Fixed (see below) |
+| MA-08 | — | Library study-XP line used the raw timer log | Fixed (see MA-08 below) |
+| MA-09 | — | Pre-fix study logs without `credited` (preview users only) | Open |
 | MA-02 | P1 | Midnight split of study time | Open |
+| Flaky | — | `loading.test.cjs` "HUD … stay invisible" fails intermittently | Open; also on `development` (1 of 4 runs), so not in CI |
 | MA-04 | P1 | Definition-first / kind mix fails in multi-topic chapters | Open |
 | MA-05 | P1 | Study day validation | Open |
 | Banks | P1 | PR #1 commit `8079d27` not yet integrated | Open |
@@ -142,6 +145,12 @@ Conversely, reset after a 13-hour local log: actual progress becomes 0, but libr
 120/120 and falsely claims the cap was reached. The completion dialog has the same cap mismatch.
 Use progress.study[MA.study.dayKey(Date.now())] for daily XP and cap status; retain raw totals
 for the timer. Add UI assertions for reset/import and reaching the cap.
+
+**Fix (2026-12-11):** `site/js/library.js` now takes today's study XP and the cap notice, in the
+library line and the leaving dialog, from `progress.study` for today (`creditedDayXP`); the timer
+and "Today" totals still show the raw log. `site/tests/study-xp.test.cjs` checks the line after
+a reset over a 13-hour log (0/120, no cap notice) and after an import plus 12 min (102/120);
+`library.test.cjs` still checks the 120/120 cap notice.
 
 ### MA-09 (medium, conditional): migration of already-credited pre-fix study logs
 

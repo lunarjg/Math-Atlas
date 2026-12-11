@@ -366,6 +366,8 @@ MA.library = (() => {
     const totalsEl = h('small', { class: 'lib-totals' });
     const xpEl = h('small', { class: 'lib-xp', 'data-lib': 'study-xp' });
     const startXP = A.map.studyXP || 0;
+    // Today's study XP as credited to progress (reset and import make it differ from the timer log).
+    const creditedDayXP = () => MA.game.studyDayXP((A.progress.study || {})[MA.study.dayKey(Date.now())] || 0);
     const peopleEl = h('div', { class: 'lib-people' });
     const card = h('div', { class: 'px-panel lib-card', role: 'dialog', 'aria-modal': 'false', hidden: true });
     const chapterSel = h('select', { id: 'libChapter', onchange: e => setChapter(bookNow(), e.target.value === '' ? null : Number(e.target.value)) });
@@ -456,7 +458,7 @@ MA.library = (() => {
       const tot = MA.study.totals(bookNow());
       totalsEl.textContent = t('오늘 ', 'Today ') + MA.study.clock(tot.today) + t(' · 이 책 ', ' · This book ') + MA.study.clock(tot.book);
       A.creditStudy();
-      const dayXP = MA.game.studyDayXP(Math.floor(tot.today / 60000));
+      const dayXP = creditedDayXP();
       xpEl.textContent = dayXP >= MA.game.STUDY_DAY_XP
         ? t(`오늘 공부 경험치 ${dayXP}/${MA.game.STUDY_DAY_XP} XP · 하루 12시간 한도에 도달했어요`, `Study XP today ${dayXP}/${MA.game.STUDY_DAY_XP} · the 12-hour daily limit is reached`)
         : t(`오늘 공부 경험치 ${dayXP}/${MA.game.STUDY_DAY_XP} XP · 6분마다 1 XP, 하루 12시간까지`, `Study XP today ${dayXP}/${MA.game.STUDY_DAY_XP} · 1 XP every 6 minutes, up to 12 hours a day`);
@@ -705,7 +707,7 @@ MA.library = (() => {
           h('p', null, A.cat.byId.get(done.book)?.title, done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
           h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
-          h('p', { 'data-lib': 'gained' }, t('공부 경험치 +', 'Study XP +') + gained + ' XP' + (MA.game.studyDayXP(Math.floor(done.today / 60000)) >= MA.game.STUDY_DAY_XP ? t(' (오늘 12시간 한도 도달)', ' (today’s 12-hour limit reached)') : '')),
+          h('p', { 'data-lib': 'gained' }, t('공부 경험치 +', 'Study XP +') + gained + ' XP' + (creditedDayXP() >= MA.game.STUDY_DAY_XP ? t(' (오늘 12시간 한도 도달)', ' (today’s 12-hour limit reached)') : '')),
           h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니에요. 6분마다 1 XP, 하루 최대 12시간(120 XP)까지 레벨 경험치가 쌓여요.', 'This records the time the session was open; it does not verify focus. Every 6 minutes earns 1 XP toward your level, up to 12 hours (120 XP) a day.'))),
           [{ label: t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
       } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms) + (gained ? ' · +' + gained + ' XP' : ''), A.cat.byId.get(done.book)?.title, 2600);
