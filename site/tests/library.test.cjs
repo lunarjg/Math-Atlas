@@ -70,7 +70,7 @@ async function offline(browser) {
   await page.click('[data-lib=pause]');
   await sleep(1300);
   check((await state(page)).session.acc > still + 900, 'resume restarts the timer');
-  await page.selectOption('#libChapter', '3');
+  await page.locator('#libChapter > summary').click(); await page.locator('#libChapter [data-choice="3"]').click();
   check((await state(page)).session.chapter === 3, 'the chapter can be changed inside the library');
   await shot(page, 'offline-desktop-day');
   // Refresh: the session and its seat come back.
@@ -223,7 +223,7 @@ async function online(browser) {
     await bob.click('[data-lib=pause]');
     await until(alice, () => MA.library.state().seats.some(s => s.pid !== MA.library.state().me && !s.running));
     check(true, 'pausing is shown to the other reader');
-    await bob.selectOption('#libChapter', '4');
+    await bob.locator('#libChapter > summary').click(); await bob.locator('#libChapter [data-choice="4"]').click();
     await until(alice, () => MA.library.state().seats.some(s => s.chapter === 4));
     check(true, 'changing chapter is shown to the other reader');
     await bob.click('[data-lib=pause]');

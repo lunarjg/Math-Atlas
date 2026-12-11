@@ -251,3 +251,20 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .quiz-result[data-correct="false"] { border-left-color: #b8432f }
 .quiz-result h3 { font-size: 1em; margin: 6px 0; overflow-wrap: anywhere }
 .quiz-result p { margin: 4px 0; overflow-wrap: anywhere }
+
+/* Shared bitmap disclosure picker: titles, settings, library. */
+.pixel-choice { min-width: 0; width: min(100%, 15rem); position: relative; }
+.pixel-choice-trigger { width: 100%; min-height: 44px; justify-content: space-between; text-align: left; line-height: 1.35; list-style: none; font-family: var(--font); }
+.pixel-choice-trigger::-webkit-details-marker { display: none }
+.pixel-choice-trigger > span, .pixel-choice-option > span { min-width: 0; overflow-wrap: anywhere }
+.pixel-choice-arrow { flex: none; width: 12px; height: 8px; background: var(--ink); clip-path: polygon(0 0,100% 0,100% 25%,75% 25%,75% 50%,58% 50%,58% 100%,42% 100%,42% 50%,25% 50%,25% 25%,0 25%) }
+.pixel-choice[open] .pixel-choice-arrow { transform: rotate(180deg) }
+.pixel-choice-menu { max-height: min(38dvh, 270px); overflow: auto; padding: 2px; margin-top: 3px; overscroll-behavior: contain }
+.pixel-choice-group { display: grid; gap: 3px; margin: 2px 0 5px }
+.pixel-choice-heading { display: block; padding: 4px 4px 2px; border-bottom: 1px dashed var(--shade) }
+.pixel-choice-option { width: 100%; min-height: 44px; justify-content: flex-start; text-align: left; line-height: 1.35; }
+.pixel-choice-mark { flex: none; width: 12px; height: 12px; border: 2px solid var(--ink); background: var(--paper2) }
+.pixel-choice-option[aria-pressed=true] .pixel-choice-mark { background: var(--check-img) center / 12px 12px; border: 0 }
+.setting-row:has(.pixel-choice) { align-items: flex-start; }
+.setting-row > span { padding-top: 10px; flex: 1; min-width: 0; }
+.setting-help { opacity: .8; font-size: 12px; line-height: 1.5 }

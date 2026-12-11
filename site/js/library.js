@@ -366,13 +366,13 @@ MA.library = (() => {
     const totalsEl = h('small', { class: 'lib-totals' });
     const peopleEl = h('div', { class: 'lib-people' });
     const card = h('div', { class: 'px-panel lib-card', role: 'dialog', 'aria-modal': 'false', hidden: true });
-    const chapterSel = h('select', { id: 'libChapter', onchange: e => setChapter(bookNow(), e.target.value === '' ? null : Number(e.target.value)) });
-    const bookSel = h('select', { id: 'libBook', onchange: e => { const b = A.cat.byId.get(e.target.value); if (b) setChapter(b.id, nextChapter(b.id)) } });
+    const chapterSel = h('div', { class: 'lib-choice-slot' });
+    const bookSel = h('div', { class: 'lib-choice-slot' });
     const coverBox = h('div', { class: 'lib-cover' });
     const desk = h('aside', { class: 'px-panel lib-desk', 'aria-label': t('공부 패널', 'Study panel') },
       h('div', { class: 'lib-book' }, coverBox, h('div', null,
-        h('label', { class: 'lib-field' }, h('span', null, t('책', 'Book')), bookSel),
-        h('label', { class: 'lib-field' }, h('span', null, t('장', 'Chapter')), chapterSel))),
+        h('div', { class: 'lib-field' }, h('span', null, t('책', 'Book')), bookSel),
+        h('div', { class: 'lib-field' }, h('span', null, t('장', 'Chapter')), chapterSel))),
       h('div', { class: 'row lib-controls' }, pauseBtn, finishBtn),
       totalsEl,
       h('small', { class: 'lib-note' }, t('공부 시간은 도서관에 머문 시간을 기록할 뿐, 실제 집중 여부를 확인하지 않아요. 경험치는 장 도전으로만 얻어요.', 'Study time records how long this session was open; it does not verify focus. XP still comes only from chapter challenges.')),
@@ -398,7 +398,7 @@ MA.library = (() => {
     }
     function stageLabel(id, n) {
       const s = A.cat.byId.get(id)?.stages.find(x => x.n === n);
-      return s ? (s.label || s.n) + '. ' + s.title : null;
+      return s ? (s.label || s.n) + '. ' + MA.lang.math(s.title) : null;
     }
     function chapterShort(id, n) {
       const s = A.cat.byId.get(id)?.stages.find(x => x.n === n);
@@ -425,10 +425,12 @@ MA.library = (() => {
       const id = bookNow(), b = A.cat.byId.get(id);
       const reading = [...A.map.books.values()].filter(x => x.status === 'in-progress' && A.cat.byId.get(x.id)?.stages.length).map(x => x.id);
       const ids = [...new Set([id, ...reading])];
-      bookSel.replaceChildren(...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
-      bookSel.value = id;
-      chapterSel.replaceChildren(h('option', { value: '' }, t('장 선택 안 함', 'No chapter')), ...b.stages.map(s => h('option', { value: String(s.n) }, stageLabel(id, s.n))));
-      chapterSel.value = chapterNow() === null ? '' : String(chapterNow());
+      bookSel.replaceChildren(MA.ui.pixelChoice('libBook', t('책', 'Book'), id,
+        [{ options: ids.map(x => [x, A.cat.byId.get(x).title]) }],
+        value => { const book = A.cat.byId.get(value); if (book) setChapter(book.id, nextChapter(book.id)) }));
+      chapterSel.replaceChildren(MA.ui.pixelChoice('libChapter', t('장', 'Chapter'), chapterNow() === null ? '' : String(chapterNow()),
+        [{ options: [['', t('장 선택 안 함', 'No chapter')], ...b.stages.map(s => [String(s.n), stageLabel(id, s.n)])] }],
+        value => setChapter(bookNow(), value === '' ? null : Number(value))));
       coverBox.replaceChildren(MA.covers.element(b, 'list', null));
     }
     function render() {

@@ -203,7 +203,7 @@ MA.game = (() => {
     const titleLabels = new Map();
     for (const q of quests) {
       const en = MA.questText?.quest(q, cat.catByKey.get(q.field)?.en);
-      q.displayTitle = t(q.title, en?.[1] ?? q.title);
+      q.displayTitle = MA.lang?.math?.(t(q.title, en?.[1] ?? q.title)) ?? t(q.title, en?.[1] ?? q.title);
       q.name = t(q.name, en?.[0] ?? q.name);
       q.why = t(q.why, en?.[2] ?? q.why);
       if (q.title) titleLabels.set(q.title, q.displayTitle);
@@ -256,7 +256,7 @@ MA.game = (() => {
     for (const k of cat.categories) if (fold(k.ko).includes(q) || fold(k.en).includes(q) || fold(k.key).includes(q)) out.push({ kind: 'field', key: k.key, rank: 0 });
     for (const b of cat.books) {
       if (fold(b.title).includes(q) || fold(b.author).includes(q)) out.push({ kind: 'book', id: b.id, rank: 1 });
-      else { const s = b.stages.find(s => fold(s.title).includes(q)); if (s) out.push({ kind: 'book', id: b.id, stage: s.n, rank: 2 }) }
+      else { const s = b.stages.find(s => fold(s.title).includes(q) || fold(MA.lang?.math?.(s.title)).includes(q)); if (s) out.push({ kind: 'book', id: b.id, stage: s.n, rank: 2 }) }
     }
     return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
   }

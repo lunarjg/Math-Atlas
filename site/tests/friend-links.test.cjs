@@ -77,7 +77,7 @@ async function check() {
     await Promise.all([ready(alice), ready(bob)]);
     assert.equal(await alice.locator('html').getAttribute('lang'), 'ko');
     await bob.click('#btnSettings');
-    await bob.selectOption('#atlasLanguage', 'en');
+    await bob.locator('#atlasLanguage > summary').click(); await bob.locator('#atlasLanguage [data-choice="en"]').click();
     await bob.waitForFunction(() => document.documentElement.lang === 'en');
     const link = await makeLink();
     await alice.click('#copyFriendLink');

@@ -58,22 +58,29 @@ async function checkSettings(browser, origin, phone) {
     assert(xp > 0);
     await settings();
     await assertLanguage('ko');
-    assert.equal(await page.inputValue('#atlasTheme'), 'system');
+    assert.equal(await page.locator('#atlasMathTerms').getAttribute('data-value'), 'ko');
+    await page.locator('#atlasMathTerms > summary').click();
+    await page.locator('#atlasMathTerms [data-choice="en"]').click();
+    assert.equal(await page.evaluate(() => MA.lang.field({ko:'선형대수학',en:'Linear Algebra'})), 'Linear Algebra');
+    assert.equal(await page.evaluate(() => MA.lang.math('벡터공간의 부분공간')), 'vector space의 subspace');
+    assert.equal(await page.evaluate(() => document.documentElement.lang), 'ko');
+    assert.deepEqual(await progress(), saved);
+    assert.equal(await page.locator('#atlasTheme').getAttribute('data-value'), 'system');
     await assertTheme('dark');
     await changeOS('light');
     await assertTheme('light');
 
-    await page.selectOption('#atlasTheme', 'dark');
+    await page.locator('#atlasTheme > summary').click(); await page.locator('#atlasTheme [data-choice="dark"]').click();
     await assertTheme('dark');
     await changeOS('dark');
     await changeOS('light');
     await assertTheme('dark');
     await settings();
-    await page.selectOption('#atlasTheme', 'light');
+    await page.locator('#atlasTheme > summary').click(); await page.locator('#atlasTheme [data-choice="light"]').click();
     await changeOS('dark');
     await assertTheme('light');
     await settings();
-    await page.selectOption('#atlasLanguage', 'en');
+    await page.locator('#atlasLanguage > summary').click(); await page.locator('#atlasLanguage [data-choice="en"]').click();
     await assertLanguage('en');
     assert.deepEqual(await progress(), saved, 'Settings preserve the existing save');
     await page.reload();
@@ -81,23 +88,38 @@ async function checkSettings(browser, origin, phone) {
     await assertTheme('light');
     await assertLanguage('en');
     await settings();
-    assert.equal(await page.inputValue('#atlasLanguage'), 'en');
-    assert.equal(await page.inputValue('#atlasTheme'), 'light');
+    assert.equal(await page.locator('#atlasLanguage').getAttribute('data-value'), 'en');
+    assert.equal(await page.locator('#atlasMathTerms').getAttribute('data-value'), 'en');
+    assert.equal(await page.locator('#atlasTheme').getAttribute('data-value'), 'light');
 
-    await page.selectOption('#atlasTheme', 'system');
+    await page.locator('#atlasTheme > summary').click(); await page.locator('#atlasTheme [data-choice="system"]').click();
     await assertTheme('dark');
     await changeOS('light');
     await assertTheme('light');
     await settings();
-    await page.selectOption('#atlasLanguage', 'ko');
+    await page.locator('#atlasLanguage > summary').click(); await page.locator('#atlasLanguage [data-choice="ko"]').click();
     await assertLanguage('ko');
     await page.reload();
     await ready();
     await settings();
-    assert.equal(await page.inputValue('#atlasLanguage'), 'ko');
-    assert.equal(await page.inputValue('#atlasTheme'), 'system');
+    assert.equal(await page.locator('#atlasLanguage').getAttribute('data-value'), 'ko');
+    assert.equal(await page.locator('#atlasTheme').getAttribute('data-value'), 'system');
     assert.deepEqual(await progress(), saved);
     assert.equal(await page.evaluate(() => MA.app.map.level.total), xp);
+    await page.locator('#atlasMathTerms > summary').click();
+    await page.locator('#atlasMathTerms [data-choice="ko"]').click();
+    assert.equal(await page.evaluate(() => MA.lang.math('벡터공간')), '벡터공간');
+    await page.click('#btnQuests');
+    const title = page.locator('#titleSelect');
+    await title.locator('summary').click();
+    const earned = await page.evaluate(() => MA.app.map.game.titles[0] || '');
+    if (earned) {
+      await title.locator('[data-choice]').evaluateAll((buttons, key) => buttons.find(b => b.dataset.choice === key).click(), earned);
+      assert.equal(await page.evaluate(() => MA.app.progress.title), earned);
+      await title.locator('summary').click();
+    }
+    await title.locator('[data-choice=""]').click();
+    assert.equal(await page.evaluate(() => MA.app.progress.title), null);
     assert.deepEqual(errors, []);
     console.log('PASS', phone ? 'phone' : 'desktop', 'language, live system theme, manual overrides, persistence and XP');
   } finally {

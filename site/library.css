@@ -48,3 +48,6 @@
   .lib-zoom { left: auto; right: 6px; bottom: auto; top: 70px }
   .lib-card { left: 8px !important; right: 8px; top: 70px !important; width: auto }
 }
+
+.lib-choice-slot, .lib-choice-slot .pixel-choice { min-width: 0; width: 100% }
+.lib-choice-slot .pixel-choice-menu { max-height: min(25dvh, 200px) }
