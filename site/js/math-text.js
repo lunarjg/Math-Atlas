@@ -2371,6 +2371,21 @@ MA.mathText = (() => {
     if(authored.has(raw)&&authored.get(raw)!==tex)throw Error('Conflicting formula: '+raw);
     authored.set(raw,tex);
   }
+  // Clarify the intended nested exponent in the integrating-factor distractor.
+  for(const [raw,tex] of [
+  [
+    "eˣ²",
+    "e^{x^2}"
+  ],
+  [
+    "(e²ˣy)′",
+    "(e^{2x}y)'"
+  ],
+  [
+    "exp(∫2dx)",
+    "\\exp\\left(\\int2\\,dx\\right)"
+  ]
+]) authored.set(raw,tex);
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
