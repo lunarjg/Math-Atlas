@@ -10266,6 +10266,663 @@ MA.mathText = (() => {
 ]) {
     if(!authored.has(raw))authored.set(raw,tex);
   }
+  // Reviewed advanced core concepts and chapter depth expressions.
+  for(const [raw,tex] of [
+  [
+    "g=4dx²+9dy²",
+    "g=4dx^2+9dy^2"
+  ],
+  [
+    "g=4dx²+dy²",
+    "g=4dx^2+dy^2"
+  ],
+  [
+    "g^{-1}df=(1/4,1)",
+    "g^{-1}df=(1/4,1)"
+  ],
+  [
+    "C∞",
+    "C^\\infty"
+  ],
+  [
+    "V=γ'",
+    "V=\\gamma'"
+  ],
+  [
+    "n(n−1)K=4·3·3",
+    "n(n-1)K=4\\cdot3\\cdot3"
+  ],
+  [
+    "(n−1)K=−4",
+    "(n-1)K=-4"
+  ],
+  [
+    "γ'=0",
+    "\\gamma'=0"
+  ],
+  [
+    "F:R²→R³",
+    "F:R^2\\to R^3"
+  ],
+  [
+    "F:R³→R",
+    "F:R^3\\to R"
+  ],
+  [
+    "F(x,y,z)=x²+y²+z²",
+    "F(x,y,z)=x^2+y^2+z^2"
+  ],
+  [
+    "R→R²",
+    "R\\to R^2"
+  ],
+  [
+    "F(x,y)=(x²,y)",
+    "F(x,y)=(x^2,y)"
+  ],
+  [
+    "p∈F⁻¹(y)",
+    "p\\in F^{-1}(y)"
+  ],
+  [
+    "F:M^m→R^k",
+    "F:M^m\\to R^k"
+  ],
+  [
+    "F:R³→R²",
+    "F:R^3\\to R^2"
+  ],
+  [
+    "F*α",
+    "F^*\\alpha"
+  ],
+  [
+    "α(dF v₁,…,dF v_k)",
+    "\\alpha(dFv_1,\\ldots,dFv_k)"
+  ],
+  [
+    "dF(α(v₁,…,v_k))",
+    "dF(\\alpha(v_1,\\ldots,v_k))"
+  ],
+  [
+    "dx∧dy∧dx",
+    "dx\\wedge dy\\wedge dx"
+  ],
+  [
+    "dx∧dy∧dz",
+    "dx\\wedge dy\\wedge dz"
+  ],
+  [
+    "2dx∧dy∧dx",
+    "2dx\\wedge dy\\wedge dx"
+  ],
+  [
+    "α=x dy+2y dx",
+    "\\alpha=x\\,dy+2y\\,dx"
+  ],
+  [
+    "dx∧dy",
+    "dx\\wedge dy"
+  ],
+  [
+    "d(xdy)=dx∧dy",
+    "d(xdy)=dx\\wedge dy"
+  ],
+  [
+    "d(2ydx)=−2dx∧dy",
+    "d(2ydx)=-2dx\\wedge dy"
+  ],
+  [
+    "F:R²→R²",
+    "F:R^2\\to R^2"
+  ],
+  [
+    "F*(dx∧dy)",
+    "F^*(dx\\wedge dy)"
+  ],
+  [
+    "(2du)∧(3dv)=6du∧dv",
+    "(2du)\\wedge(3dv)=6du\\wedge dv"
+  ],
+  [
+    "dα=2dx∧dy",
+    "d\\alpha=2dx\\wedge dy"
+  ],
+  [
+    "ker d_k / im d_(k−1)",
+    "\\ker d_k/\\operatorname{im}d_{k-1}"
+  ],
+  [
+    "d(α∧β)=(−1)^deg α α∧dβ",
+    "d(\\alpha\\wedge\\beta)=(-1)^{\\deg\\alpha}\\alpha\\wedge d\\beta"
+  ],
+  [
+    "z↦z³",
+    "z\\mapsto z^3"
+  ],
+  [
+    "f(z)=z²/(z−1)",
+    "f(z)=\\frac{z^2}{z-1}"
+  ],
+  [
+    "E∞",
+    "E_\\infty"
+  ],
+  [
+    "(2+3,5+1−3)",
+    "(2+3,5+1-3)"
+  ],
+  [
+    "(5−2,1+2−1)",
+    "(5-2,1+2-1)"
+  ],
+  [
+    "F×{b}",
+    "F\\times\\{b\\}"
+  ],
+  [
+    "{b}×B",
+    "\\{b\\}\\times B"
+  ],
+  [
+    "π₁(E)→π₁(B)",
+    "\\pi_1(E)\\to\\pi_1(B)"
+  ],
+  [
+    "[P⊕Q]=[P]+[Q]",
+    "[P\\oplus Q]=[P]+[Q]"
+  ],
+  [
+    "[P⊕Q]=[P][Q]",
+    "[P\\oplus Q]=[P][Q]"
+  ],
+  [
+    "[P⊕Q]=0",
+    "[P\\oplus Q]=0"
+  ],
+  [
+    "K⁰(X)→K⁰(pt)",
+    "K^0(X)\\to K^0(\\mathrm{pt})"
+  ],
+  [
+    "k×",
+    "k^\\times"
+  ],
+  [
+    "K₀(k)≅Z",
+    "K_0(k)\\cong Z"
+  ],
+  [
+    "[k³]−[k]",
+    "[k^3]-[k]"
+  ],
+  [
+    "K₀(k×k)",
+    "K_0(k\\times k)"
+  ],
+  [
+    "x_i∈m",
+    "x_i\\in m"
+  ],
+  [
+    "M/(x₁,…,x_(i−1))M",
+    "M/(x_1,\\ldots,x_{i-1})M"
+  ],
+  [
+    "depth R=dim R",
+    "\\operatorname{depth}R=\\dim R"
+  ],
+  [
+    "a^n≡1 mod m",
+    "a^n\\equiv1\\pmod m"
+  ],
+  [
+    "a≡n mod m",
+    "a\\equiv n\\pmod m"
+  ],
+  [
+    "a^p≡0 mod p",
+    "a^p\\equiv0\\pmod p"
+  ],
+  [
+    "a^(p+1)≡1 mod p",
+    "a^{p+1}\\equiv1\\pmod p"
+  ],
+  [
+    "3³≡−1, 3²≡2, 3⁶≡1",
+    "3^3\\equiv-1,\\ 3^2\\equiv2,\\ 3^6\\equiv1"
+  ],
+  [
+    "20≡2 mod 3",
+    "20\\equiv2\\pmod3"
+  ],
+  [
+    "2⁴≡1",
+    "2^4\\equiv1"
+  ],
+  [
+    "φ(45)",
+    "\\phi(45)"
+  ],
+  [
+    "45(1−1/3)(1−1/5)",
+    "45(1-1/3)(1-1/5)"
+  ],
+  [
+    "∅⊆x",
+    "\\varnothing\\subseteq x"
+  ],
+  [
+    "A∪B",
+    "A\\cup B"
+  ],
+  [
+    "(f(z+h)−f(z))/h",
+    "\\frac{f(z+h)-f(z)}h"
+  ],
+  [
+    "u_x=v_y, u_y=−v_x",
+    "u_x=v_y,\\ u_y=-v_x"
+  ],
+  [
+    "u_x=−v_y, u_y=v_x",
+    "u_x=-v_y,\\ u_y=v_x"
+  ],
+  [
+    "f(z)=z³−2z",
+    "f(z)=z^3-2z"
+  ],
+  [
+    "f(z)=conj(z)",
+    "f(z)=\\operatorname{conj}(z)"
+  ],
+  [
+    "1,−1",
+    "1,-1"
+  ],
+  [
+    "f'=e^z≠0",
+    "f'=e^z\\ne0"
+  ],
+  [
+    "x⁴=−1",
+    "x^4=-1"
+  ],
+  [
+    "x⁸−1",
+    "x^8-1"
+  ],
+  [
+    "x⁴−1",
+    "x^4-1"
+  ],
+  [
+    "x²−x+1",
+    "x^2-x+1"
+  ],
+  [
+    "f(gh)=f(g)+f(h)",
+    "f(gh)=f(g)+f(h)"
+  ],
+  [
+    "0=V₀⊂V₁⊂…⊂V_n=V",
+    "0=V_0\\subset V_1\\subset\\cdots\\subset V_n=V"
+  ],
+  [
+    "dim V_i=i",
+    "\\dim V_i=i"
+  ],
+  [
+    "k(n−k)=2·3",
+    "k(n-k)=2\\cdot3"
+  ],
+  [
+    "CP^(n−1)",
+    "CP^{n-1}"
+  ],
+  [
+    "U*=−U",
+    "U^*=-U"
+  ],
+  [
+    "Aᵀ=−A",
+    "A^T=-A"
+  ],
+  [
+    "A=diag(1,−2,5)",
+    "A=\\operatorname{diag}(1,-2,5)"
+  ],
+  [
+    "det(tI−P⁻¹AP)=det(tI−A)",
+    "\\det(tI-P^{-1}AP)=\\det(tI-A)"
+  ],
+  [
+    "A=[[3,i],[−i,3]]",
+    "A=\\begin{pmatrix}3&i\\\\-i&3\\end{pmatrix}"
+  ],
+  [
+    "(3−λ)²−1",
+    "(3-\\lambda)^2-1"
+  ],
+  [
+    "C×",
+    "C^\\times"
+  ],
+  [
+    "z↦(az+b)/(cz+d)",
+    "z\\mapsto\\frac{az+b}{cz+d}"
+  ],
+  [
+    "z↦az+b+cz+d",
+    "z\\mapsto az+b+cz+d"
+  ],
+  [
+    "z↦(a+c)z",
+    "z\\mapsto(a+c)z"
+  ],
+  [
+    "γ=[[a,b],[c,d]]∈SL₂(R)",
+    "\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in SL_2(R)"
+  ],
+  [
+    "Im γz",
+    "\\operatorname{Im}\\gamma z"
+  ],
+  [
+    "[[0,−1],[1,0]]",
+    "\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}"
+  ],
+  [
+    "z²=−1",
+    "z^2=-1"
+  ],
+  [
+    "z↦conj z",
+    "z\\mapsto\\operatorname{conj}z"
+  ],
+  [
+    "(az+b)/(cz+d), ad−bc≠0",
+    "\\frac{az+b}{cz+d},\\ ad-bc\\ne0"
+  ],
+  [
+    "(z₁−z₃)(z₂−z₄)/((z₁−z₄)(z₂−z₃))",
+    "\\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}"
+  ],
+  [
+    "z₁+z₂−z₃−z₄",
+    "z_1+z_2-z_3-z_4"
+  ],
+  [
+    "A↦diag(A,1)",
+    "A\\mapsto\\operatorname{diag}(A,1)"
+  ],
+  [
+    "I+aE_ij",
+    "I+aE_{ij}"
+  ],
+  [
+    "I−aI",
+    "I-aI"
+  ],
+  [
+    "R×",
+    "R^\\times"
+  ],
+  [
+    "F₇×",
+    "F_7^\\times"
+  ],
+  [
+    "I+3E₁₂",
+    "I+3E_{12}"
+  ],
+  [
+    "S²×S¹→S²",
+    "S^2\\times S^1\\to S^2"
+  ],
+  [
+    "H²(S²)⊗H⁰(S¹)",
+    "H^2(S^2)\\otimes H^0(S^1)"
+  ],
+  [
+    "p⁻¹(U)=E",
+    "p^{-1}(U)=E"
+  ],
+  [
+    "p∘h=p",
+    "p\\circ h=p"
+  ],
+  [
+    "P(|X_n−X|>ε)→0",
+    "P(|X_n-X|>\\varepsilon)\\to0"
+  ],
+  [
+    "P({ω:X_n(ω)→X(ω)})=1",
+    "P(\\{\\omega:X_n(\\omega)\\to X(\\omega)\\})=1"
+  ],
+  [
+    "P(X_n=X)=1",
+    "P(X_n=X)=1"
+  ],
+  [
+    "F_n(x)→F(x)",
+    "F_n(x)\\to F(x)"
+  ],
+  [
+    "E|X_n−X|²→0",
+    "E|X_n-X|^2\\to0"
+  ],
+  [
+    "E[X_n−X]=0",
+    "E[X_n-X]=0"
+  ],
+  [
+    "X_n→X",
+    "X_n\\to X"
+  ],
+  [
+    "X_n→0",
+    "X_n\\to0"
+  ],
+  [
+    "X×_Y X",
+    "X\\times_Y X"
+  ],
+  [
+    "f:{1,2,3}→{a,b}",
+    "f:\\{1,2,3\\}\\to\\{a,b\\}"
+  ],
+  [
+    "D_t²J+R(J,γ')γ'=0",
+    "D_t^2J+R(J,\\gamma')\\gamma'=0"
+  ],
+  [
+    "D_tJ=0",
+    "D_tJ=0"
+  ],
+  [
+    "D_t²J=J",
+    "D_t^2J=J"
+  ],
+  [
+    "γ(0),γ(a)",
+    "\\gamma(0),\\gamma(a)"
+  ],
+  [
+    "D_tJ(0)",
+    "D_tJ(0)"
+  ],
+  [
+    "J(t)=A+tB",
+    "J(t)=A+tB"
+  ],
+  [
+    "J(t)=e^tA",
+    "J(t)=e^tA"
+  ],
+  [
+    "J(t)=sin(t)A",
+    "J(t)=\\sin(t)A"
+  ],
+  [
+    "J(0)=J(2)=0",
+    "J(0)=J(2)=0"
+  ],
+  [
+    "J(t)=sin(t)E(t)",
+    "J(t)=\\sin(t)E(t)"
+  ],
+  [
+    "j''+j=0",
+    "j''+j=0"
+  ],
+  [
+    "II(X,Y)=g(X,Y)",
+    "II(X,Y)=g(X,Y)"
+  ],
+  [
+    "n(n−1)K=−20",
+    "n(n-1)K=-20"
+  ],
+  [
+    "Δ=dδ+δd",
+    "\\Delta=d\\delta+\\delta d"
+  ],
+  [
+    "Δ=d²",
+    "\\Delta=d^2"
+  ],
+  [
+    "Δα=0",
+    "\\Delta\\alpha=0"
+  ],
+  [
+    "(Δα,α)=‖dα‖²+‖δα‖²",
+    "(\\Delta\\alpha,\\alpha)=\\|d\\alpha\\|^2+\\|\\delta\\alpha\\|^2"
+  ],
+  [
+    "dx∧*dx=dx∧dy",
+    "dx\\wedge *dx=dx\\wedge dy"
+  ],
+  [
+    "−dy",
+    "-dy"
+  ],
+  [
+    "c(f*E)=f*c(E)",
+    "c(f^*E)=f^*c(E)"
+  ],
+  [
+    "c(f*E)=0",
+    "c(f^*E)=0"
+  ],
+  [
+    "w(E⊕F)=w(E)+w(F)",
+    "w(E\\oplus F)=w(E)+w(F)"
+  ],
+  [
+    "w(E⊕F)=0",
+    "w(E\\oplus F)=0"
+  ],
+  [
+    "w₁(L⊕M)",
+    "w_1(L\\oplus M)"
+  ],
+  [
+    "d_(n−1) d_n=0",
+    "d_{n-1}d_n=0"
+  ],
+  [
+    "d_D f_n=f_(n−1)d_C",
+    "d_D f_n=f_{n-1}d_C"
+  ],
+  [
+    "H^p×H^q→H^{p−q}",
+    "H^p\\times H^q\\to H^{p-q}"
+  ],
+  [
+    "a∪b=(−1)^{pq} b∪a",
+    "a\\cup b=(-1)^{pq}b\\cup a"
+  ],
+  [
+    "a∪b=−b∪a",
+    "a\\cup b=-b\\cup a"
+  ],
+  [
+    "a∪b=b∪a",
+    "a\\cup b=b\\cup a"
+  ],
+  [
+    "2(a∪a)",
+    "2(a\\cup a)"
+  ],
+  [
+    "a²=−a²",
+    "a^2=-a^2"
+  ],
+  [
+    "H*(CP²;Z)=Z[x]/(x³)",
+    "H^*(CP^2;Z)=Z[x]/(x^3)"
+  ],
+  [
+    "H^k×H_n→H_(n+k)",
+    "H^k\\times H_n\\to H_{n+k}"
+  ],
+  [
+    "H^k(M)→H_k(M)",
+    "H^k(M)\\to H_k(M)"
+  ],
+  [
+    "H^k(M)→H^{k+1}(M)",
+    "H^k(M)\\to H^{k+1}(M)"
+  ],
+  [
+    "b_k=b_(n−k)",
+    "b_k=b_{n-k}"
+  ],
+  [
+    "b_k=−b_(n−k)",
+    "b_k=-b_{n-k}"
+  ],
+  [
+    "div(f)+D≥0",
+    "\\operatorname{div}(f)+D\\ge0"
+  ],
+  [
+    "l(D)−l(K−D)=deg D+1−g",
+    "l(D)-l(K-D)=\\deg D+1-g"
+  ],
+  [
+    "l(D)+l(K−D)=deg D",
+    "l(D)+l(K-D)=\\deg D"
+  ],
+  [
+    "deg(K−D)=−5",
+    "\\deg(K-D)=-5"
+  ],
+  [
+    "l(K−D)=0",
+    "l(K-D)=0"
+  ],
+  [
+    "deg(K−D)=2−5<0",
+    "\\deg(K-D)=2-5<0"
+  ],
+  [
+    "Zω₁+Zω₂",
+    "Z\\omega_1+Z\\omega_2"
+  ],
+  [
+    "ω₁,ω₂",
+    "\\omega_1,\\omega_2"
+  ],
+  [
+    "Λ=Z+iZ",
+    "\\Lambda=Z+iZ"
+  ]
+]) {
+    if(!authored.has(raw))authored.set(raw,tex);
+  }
   const escapeRE=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c);
   const bb={'ℕ':'N','ℤ':'Z','ℚ':'Q','ℝ':'R','ℂ':'C','ℍ':'H','ℙ':'P'};
   const greek={α:'alpha',β:'beta',γ:'gamma',δ:'delta',ε:'varepsilon',ζ:'zeta',η:'eta',θ:'theta',ι:'iota',κ:'kappa',λ:'lambda',μ:'mu',ν:'nu',ξ:'xi',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',χ:'chi',ψ:'psi',ω:'omega',Γ:'Gamma',Δ:'Delta',Θ:'Theta',Λ:'Lambda',Ξ:'Xi',Π:'Pi',Σ:'Sigma',Φ:'Phi',Ψ:'Psi',Ω:'Omega'};
