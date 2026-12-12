@@ -358,5 +358,377 @@ MA.quizEnglish.register({
       "What is the scalar curvature of a 5-dimensional space form of curvature −1?",
       "We have n(n−1)K=−20."
     ]
+  },
+  "fill.hodge.q01": {
+    "source": [
+      "oriented Riemannian n-manifold의 Hodge star가 k-form을 보내는 차수는?",
+      "metric과 orientation으로 exterior power의 duality를 정한다.",
+      "n−k",
+      "k+1",
+      "k−1"
+    ],
+    "en": [
+      "To what degree does the Hodge star send a k-form on an oriented Riemannian n-manifold?",
+      "The metric and orientation determine a duality between exterior powers.",
+      "n−k",
+      "k+1",
+      "k−1"
+    ]
+  },
+  "fill.hodge.q02": {
+    "source": [
+      "Hodge Laplacian의 표준 nonnegative convention은?",
+      "δ는 d의 formal adjoint이다.",
+      "Δ=dδ+δd",
+      "Δ=d²",
+      "Δ=d+δ"
+    ],
+    "en": [
+      "What is the standard nonnegative convention for the Hodge Laplacian?",
+      "δ is the formal adjoint of d.",
+      "Δ=dδ+δd",
+      "Δ=d²",
+      "Δ=d+δ"
+    ]
+  },
+  "fill.hodge.q03": {
+    "source": [
+      "harmonic differential form의 정의는?",
+      "Hodge Laplacian의 kernel이다.",
+      "Δα=0",
+      "dα=0만",
+      "α가 exact이면 충분"
+    ],
+    "en": [
+      "How is a harmonic differential form defined?",
+      "It lies in the kernel of the Hodge Laplacian.",
+      "Δα=0",
+      "Only dα=0",
+      "It suffices for α to be exact"
+    ]
+  },
+  "fill.hodge.q04": {
+    "source": [
+      "closed oriented Riemannian manifold의 harmonic form은?",
+      "(Δα,α)=‖dα‖²+‖δα‖²이다.",
+      "closed이고 coclosed",
+      "항상 exact",
+      "항상 zero"
+    ],
+    "en": [
+      "What property does a harmonic form on a closed oriented Riemannian manifold have?",
+      "We have (Δα,α)=‖dα‖²+‖δα‖².",
+      "It is closed and coclosed",
+      "It is always exact",
+      "It is always zero"
+    ]
+  },
+  "fill.hodge.q05": {
+    "source": [
+      "standard orientation의 Euclidean R²에서 *dx는?",
+      "dx∧*dx=dx∧dy이다.",
+      "dy",
+      "−dy",
+      "dx"
+    ],
+    "en": [
+      "What is *dx on Euclidean R² with the standard orientation?",
+      "We have dx∧*dx=dx∧dy.",
+      "dy",
+      "−dy",
+      "dx"
+    ]
+  },
+  "fill.hodge.q06": {
+    "source": [
+      "closed oriented manifold의 exact harmonic form은?",
+      "exact form은 harmonic forms에 직교한다.",
+      "zero",
+      "항상 nonzero",
+      "아무 closed form"
+    ],
+    "en": [
+      "What can be said about an exact harmonic form on a closed oriented manifold?",
+      "Exact forms are orthogonal to harmonic forms.",
+      "It is zero",
+      "It is always nonzero",
+      "It can be any closed form"
+    ]
+  },
+  "fill.characteristic.q01": {
+    "source": [
+      "real vector bundle E의 ith Stiefel–Whitney class가 속하는 군은?",
+      "mod 2 characteristic class이다.",
+      "H^i(B;Z/2)",
+      "H^i(B;Z) 항상",
+      "H_i(B;R)"
+    ],
+    "en": [
+      "To which group does the ith Stiefel–Whitney class of a real vector bundle E belong?",
+      "It is a characteristic class modulo 2.",
+      "H^i(B;Z/2)",
+      "Always H^i(B;Z)",
+      "H_i(B;R)"
+    ]
+  },
+  "fill.characteristic.q02": {
+    "source": [
+      "complex vector bundle E의 ith Chern class가 속하는 군은?",
+      "even degree integral cohomology class이다.",
+      "H^{2i}(B;Z)",
+      "H^i(B;Z/2)",
+      "H_i(B;Z)"
+    ],
+    "en": [
+      "To which group does the ith Chern class of a complex vector bundle E belong?",
+      "It is an integral cohomology class of even degree.",
+      "H^{2i}(B;Z)",
+      "H^i(B;Z/2)",
+      "H_i(B;Z)"
+    ]
+  },
+  "fill.characteristic.q03": {
+    "source": [
+      "하나의 characteristic class c에 대한 pullback naturality 조건은?",
+      "pullback과 characteristic class가 commute한다.",
+      "c(f*E)=f*c(E)",
+      "c(f*E)=0 항상",
+      "c(E)=f 항상"
+    ],
+    "en": [
+      "What is the pullback naturality condition for a characteristic class c?",
+      "Taking characteristic classes commutes with pullback.",
+      "c(f*E)=f*c(E)",
+      "Always c(f*E)=0",
+      "Always c(E)=f"
+    ]
+  },
+  "fill.characteristic.q04": {
+    "source": [
+      "total Stiefel–Whitney class의 Whitney sum formula는?",
+      "cup product로 total class를 곱한다.",
+      "w(E⊕F)=w(E)w(F)",
+      "w(E⊕F)=w(E)+w(F)",
+      "w(E⊕F)=0"
+    ],
+    "en": [
+      "What is the Whitney sum formula for the total Stiefel–Whitney class?",
+      "The total classes are multiplied using the cup product.",
+      "w(E⊕F)=w(E)w(F)",
+      "w(E⊕F)=w(E)+w(F)",
+      "w(E⊕F)=0"
+    ]
+  },
+  "fill.characteristic.q05": {
+    "source": [
+      "rank 2 complex bundle의 c₃는?",
+      "rank를 넘는 Chern class는 0이다.",
+      "0",
+      "c₁",
+      "항상 nonzero"
+    ],
+    "en": [
+      "What is c₃ of a rank-2 complex vector bundle?",
+      "Chern classes above the rank vanish.",
+      "0",
+      "c₁",
+      "Always nonzero"
+    ]
+  },
+  "fill.characteristic.q06": {
+    "source": [
+      "real line bundles L,M에서 w₁(L⊕M)는?",
+      "Whitney formula의 degree 1 term이다.",
+      "w₁(L)+w₁(M)",
+      "w₁(L)w₁(M)",
+      "0 항상"
+    ],
+    "en": [
+      "For real line bundles L,M, what is w₁(L⊕M)?",
+      "This is the degree-1 term in the Whitney sum formula.",
+      "w₁(L)+w₁(M)",
+      "w₁(L)w₁(M)",
+      "Always 0"
+    ]
+  },
+  "fill.chain.q01": {
+    "source": [
+      "chain complex (C_n,d_n)의 defining identity는?",
+      "boundaries가 cycles에 포함된다.",
+      "d_(n−1) d_n=0",
+      "d_n²=id 항상",
+      "모든 d_n이 injective"
+    ],
+    "en": [
+      "What is the defining identity of a chain complex (C_n,d_n)?",
+      "Every boundary is a cycle.",
+      "d_(n−1) d_n=0",
+      "Always d_n²=id",
+      "Every d_n is injective"
+    ]
+  },
+  "fill.chain.q02": {
+    "source": [
+      "nth homology group H_n(C)의 정의는?",
+      "cycles modulo boundaries이다.",
+      "ker d_n / im d_(n+1)",
+      "im d_n / ker d_(n+1)",
+      "C_n 자체"
+    ],
+    "en": [
+      "How is the nth homology group H_n(C) defined?",
+      "It consists of cycles modulo boundaries.",
+      "ker d_n / im d_(n+1)",
+      "im d_n / ker d_(n+1)",
+      "C_n itself"
+    ]
+  },
+  "fill.chain.q03": {
+    "source": [
+      "chain map f:C→D의 differential compatibility는?",
+      "differentials와 commute한다.",
+      "d_D f_n=f_(n−1)d_C",
+      "모든 f_n이 zero",
+      "f_n이 항상 isomorphism"
+    ],
+    "en": [
+      "What compatibility with the differentials is required of a chain map f:C→D?",
+      "A chain map commutes with the differentials.",
+      "d_D f_n=f_(n−1)d_C",
+      "Every f_n is zero",
+      "Every f_n is an isomorphism"
+    ]
+  },
+  "fill.chain.q04": {
+    "source": [
+      "exact chain complex의 모든 homology groups는?",
+      "image와 kernel이 일치한다.",
+      "zero",
+      "항상 Z",
+      "항상 C_n"
+    ],
+    "en": [
+      "What are all the homology groups of an exact chain complex?",
+      "The image and kernel coincide at each degree.",
+      "Zero",
+      "Always Z",
+      "Always C_n"
+    ]
+  },
+  "fill.chain.q05": {
+    "source": [
+      "chain complex 0→Z --×4→ Z→0에서 오른쪽 Z가 degree 0이면 H_0는?",
+      "degree 0 kernel 전체를 4Z로 나눈다.",
+      "Z/4",
+      "0",
+      "Z"
+    ],
+    "en": [
+      "In the chain complex 0→Z --×4→ Z→0, with the right-hand Z in degree 0, what is H_0?",
+      "Quotient the entire kernel in degree 0 by 4Z.",
+      "Z/4",
+      "0",
+      "Z"
+    ]
+  },
+  "fill.chain.q06": {
+    "source": [
+      "chain complex of vector spaces에서 dim C_n=7, rank d_n=2, rank d_(n+1)=3이면 dim H_n은?",
+      "nullity 5에서 boundary dimension 3을 뺀다."
+    ],
+    "en": [
+      "In a chain complex of vector spaces, suppose dim C_n=7, rank d_n=2, and rank d_(n+1)=3. What is dim H_n?",
+      "Subtract the boundary dimension 3 from the nullity 5."
+    ]
+  },
+  "fill.cup.q01": {
+    "source": [
+      "cohomology cup product의 degree는?",
+      "graded multiplication이다.",
+      "H^p×H^q→H^{p+q}",
+      "H^p×H^q→H^{p−q}",
+      "항상 H^0"
+    ],
+    "en": [
+      "What is the degree of the cup product in cohomology?",
+      "It is a graded multiplication.",
+      "H^p×H^q→H^{p+q}",
+      "H^p×H^q→H^{p−q}",
+      "Always H^0"
+    ]
+  },
+  "fill.cup.q02": {
+    "source": [
+      "commutative coefficient ring에 대한 cohomology ring에서 degrees p,q인 homogeneous classes a,b의 graded commutativity 부호는?",
+      "a,b의 degrees p,q를 곱한다.",
+      "a∪b=(−1)^{pq} b∪a",
+      "a∪b=−b∪a 항상",
+      "a∪b=b∪a 항상"
+    ],
+    "en": [
+      "In a cohomology ring over a commutative coefficient ring, what is the graded commutativity sign for homogeneous classes a,b of degrees p,q?",
+      "Multiply the degrees p and q of a and b.",
+      "a∪b=(−1)^{pq} b∪a",
+      "Always a∪b=−b∪a",
+      "Always a∪b=b∪a"
+    ]
+  },
+  "fill.cup.q03": {
+    "source": [
+      "cohomology cross product의 target은?",
+      "두 공간에서 pullback한 classes를 cup product한다.",
+      "H^{p+q}(X×Y)",
+      "H^p(X∩Y)",
+      "H^q(X)만"
+    ],
+    "en": [
+      "What is the target of the cross product in cohomology?",
+      "Take the cup product of the classes pulled back from the two spaces.",
+      "H^{p+q}(X×Y)",
+      "H^p(X∩Y)",
+      "Only H^q(X)"
+    ]
+  },
+  "fill.cup.q04": {
+    "source": [
+      "cohomology ring에서 continuous map의 induced pullback은?",
+      "cup product naturality이다.",
+      "graded ring homomorphism",
+      "항상 multiplication을 뒤집음",
+      "항상 zero"
+    ],
+    "en": [
+      "What kind of map is the pullback induced by a continuous map on cohomology rings?",
+      "This follows from the naturality of the cup product.",
+      "A graded ring homomorphism",
+      "It always reverses multiplication",
+      "It is always zero"
+    ]
+  },
+  "fill.cup.q05": {
+    "source": [
+      "integral cohomology의 odd-degree class a에 대해 2(a∪a)는?",
+      "graded commutativity로 a²=−a²이다.",
+      "0",
+      "a",
+      "항상 nonzero"
+    ],
+    "en": [
+      "For an odd-degree integral cohomology class a, what is 2(a∪a)?",
+      "Graded commutativity gives a²=−a².",
+      "0",
+      "a",
+      "Always nonzero"
+    ]
+  },
+  "fill.cup.q06": {
+    "source": [
+      "H*(CP²;Z)=Z[x]/(x³), deg x=2에서 x²의 degree는?",
+      "cup product에서 차수가 더해진다."
+    ],
+    "en": [
+      "In H*(CP²;Z)=Z[x]/(x³), with deg x=2, what is the degree of x²?",
+      "Degrees add under the cup product."
+    ]
   }
 });
