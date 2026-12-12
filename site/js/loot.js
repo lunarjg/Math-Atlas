@@ -69,5 +69,15 @@ MA.loot = (() => {
       if (c!=='.') {g.fillStyle=palette[c];g.fillRect(x+i*scale,y+j*scale,scale,scale)}
     }));
   }
-  return {catalog, inventory, equipped, roll, label, stats, hint, announce, draw};
+  function drawArmor(g,item,x,y,scale) {
+    if (!item) return;
+    const palette={k:'#251832',s:item.shadow,c:item.tint,w:'#fff5cd',g:'#eea53f'};
+    const rows=['..kkk....kkk..','.kwcck..kccck.','kwccsckkcsccck','kccksccccskcck',
+      'kskkwcggcckksk','kk.kwgcwgsk.kk','...kscggcck...','...kssccssk...',
+      '...kggkkggk...','...kssggssk...','....kssssk....','.....kkkk.....'];
+    rows.forEach((row,j)=>[...row].forEach((c,i)=>{
+      if (c!=='.') { g.fillStyle=palette[c]; g.fillRect(x+i*scale,y+j*scale,scale,scale) }
+    }));
+  }
+  return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, announce, draw};
 })();

@@ -58,6 +58,7 @@ MA.combat = (() => {
       attack,critChance,critMultiplier,armor,penalty,index:0,status:'active',
       deadline:now+deck[0].seconds*1000,lastAt:now,last:null});
   }
+  const damageTaken = (penalty,armor) => Math.max(1,Math.ceil(penalty*(1-armor)));
   function resolve(s, questionId, correct, now, random=Math.random) {
     clock(now);
     if (s.status!=='active' || questionId!==s.questions[s.index]?.id) return s;
@@ -74,7 +75,7 @@ MA.combat = (() => {
       damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)));
       sealed.add(s.questions[s.index].bookId);
     } else {
-      loss=Math.max(1,Math.ceil(s.penalty*(1-s.armor)));
+      loss=damageTaken(s.penalty,s.armor);
     }
     const playerHP=Math.max(0,s.playerHP-loss),bossHP=Math.max(0,s.bossHP-damage);
     const complete=s.requiredBooks.every(b=>sealed.has(b));
@@ -96,5 +97,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {reward,weapon,continentReady,start,resolve,tick,victoryReward};
+  return {damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
 })();

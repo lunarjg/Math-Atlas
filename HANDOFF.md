@@ -36,7 +36,7 @@ The translation integration branch, question content and deployment configuratio
 - Progress v1 gains optional `bossWins`. Unique scoped IDs determine the first-win wallet and
   level bonus. Chapter records, book completion, field XP and prerequisites stay independent.
   Current field/continent/final bonuses are 100/1000/2000 XP. Gold and diamonds are displayed.
-  The shop and detailed balancing remain deferred. Saves remain local and exportable.
+  Shop purchases reduce the balance without spending XP. Saves remain local and exportable.
 - Each victory, including a replay, rolls once for a source-specific [weapon](docs/lobby/drop.png).
   Chapter replays grant no XP. Equipment is opt-in. A weapon can be owned only once and a single
   equipped weapon increases boss attack from 20. It cannot bypass seals or shorten a chapter.
@@ -49,6 +49,38 @@ The translation integration branch, question content and deployment configuratio
 - [Dungeon](docs/dungeon/chapter.png) · [Counterattack](docs/dungeon/counter.png) ·
   [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
   [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
+
+### Armor, mastery and conquest
+
+- Open **Equipment → Equipment shop** to [buy armor](docs/armory/shop.png) with first-win
+  currency. Confirming buys once. Equipping is a separate action in either panel. The
+  [lodge](docs/armory/armored-hub.png) and dungeon draw the equipped armor. Weapon drops
+  remain the only source of weapons. Cloaks remain cosmetic.
+- Initial prices and damage reductions are provisional. One piece affects boss errors and
+  timeouts only. At the base penalty of 20 the [Induction vest](docs/armory/defense.png)
+  leaves 18 damage. Chapter battles keep three HP and one damage per miss.
+
+| Item | Gold | Diamonds | Reduction | Boss damage taken |
+| --- | ---: | ---: | ---: | ---: |
+| Induction vest | 300 | 0 | 10% | 18 |
+| Vector cuirass | 900 | 0 | 20% | 16 |
+| Topology mail | 1,500 | 3 | 30% | 14 |
+| Infinity plate | 3,000 | 10 | 40% | 12 |
+
+- Optional v1 fields `purchases` and `armor` hold purchase IDs and the active ID. The
+  balance is derived from distinct boss victories less distinct valid purchases. Keep old
+  prices tied to their IDs. Allocate a new ID for a changed price. Unsupported items and
+  unfunded purchases cannot provide armor. Imported balances are ignored. These local
+  saves are self-reported, with no server validation.
+- [Regional mastery](docs/armory/mastery.png) uses the existing combat rules once per
+  distinct field boss. The equipped chapter, field or continent weapon uses its home
+  region even when fighting elsewhere. A bare character and the final weapon have no
+  regional bonus. Base critical chance is 5% with a 1.5 multiplier. The first Combinatorics
+  victory lifts the chance to 8% with a Combinatorics weapon. Rematches grant no mastery.
+- A [field crown](docs/armory/field-crown.png) reveals the terrain even when the recommended
+  study prerequisites are pending. [Continent and island crowns](docs/armory/island-crown.png)
+  use their own victories. The [field list](docs/armory/conquest-list.png) reports both
+  counts. Map labels retain tap-to-zoom. Conquest changes no study requirement or book record.
 
 ### Content handoff
 
@@ -74,7 +106,7 @@ plus missing boss assignments by scope. The live loaders take precedence over ea
 Bundled pinned KaTeX 0.19.1 with `node tools/vendor_katex.mjs`. Ran
 `node site/tests/<name>.test.cjs` for `combat`, `battles`, `questions`, `study`, `math-text`,
 `katex`, `written-quiz`, `question-banks` (10/10), `settings` (desktop and mobile),
-`site` (64/64), `title` (58/58), `hub`, `loot`, `pickers` and `dungeon`. The picker test
+`site` (64/64), `title` (58/58), `hub`, `loot`, `pickers`, `armory` and `dungeon`. The picker test
 checks touch and keyboard selection, the checkmark sprite, Escape and [dark mode](docs/lobby/language-dark.png). Browser tests used Playwright with local Chromium and synthetic
 profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.html` served by
 `python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
@@ -85,7 +117,11 @@ the island once, then reloads at 1,115 XP. All covered encounter decks run in pu
 The final victory test uses a separate one-book fixture. The actual final remains locked.
 The loot browser test forces a drop, checks zero replay XP, equips the weapon and cloak, reloads,
 checks real boss damage and verifies the [tutorial notice](docs/lobby/equipped.png) at 390px.
-Pure tests cover the chance boundaries and progression for every source. The cloud browser
+The armory browser test seeds synthetic victories and checks a cancelled purchase, a confirmed
+purchase, persistence, a real wrong answer at 82 HP, map crown navigation and unequipping in
+English dark mode at 320px and 200% UI scale. The dungeon test verifies the first mastery
+notice and its absence on rematch. Pure tests cover every armor tier, invalid imports, regional
+mastery, timeout mitigation, chance boundaries and progression for every source. The cloud browser
 blocked file URLs, so static checks used the loopback copy. No physical phone, Safari, live
 data or deployment was used.
 

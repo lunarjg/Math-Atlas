@@ -118,6 +118,7 @@ MA.hub = (() => {
       g.drawImage(hero,0,0,12,13,102,24,36,39);
       fill(107,65,26,3,ink);fill(117,64,6,5,brass);
       if (shade) {fill(105,58,30,4,shade);fill(118,58,4,4,glow)}
+      MA.loot.drawArmor(g,MA.bosses.account(A.cat,A.progress).armor,106,55,2);
       MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),133,49,2);
       loaded?.();
     };
@@ -222,10 +223,80 @@ MA.hub = (() => {
     return canvas;
   }
 
+  const itemName = item => t(item.ko,item.en);
+  const money = item => item.gold + t(' 골드',' Gold') + (item.diamonds ? ' + ' + item.diamonds + ' ◆' : '');
+  const balance = wallet => h('div',{class:'purse',role:'status'},
+    h('span',null,t('보유 재화','Balance')),h('strong',null,wallet.gold+t(' 골드',' Gold')),
+    h('strong',null,wallet.diamonds+t(' 다이아',' Diamonds')));
+  const mitigation = item => t('피해 −','Damage −')+item.reduction+'%';
+  function armorIcon(item) {
+    const icon=h('canvas',{width:32,height:32,class:'armor-icon','aria-hidden':'true'});
+    MA.loot.drawArmor(icon.getContext('2d'),item,2,4,2);
+    return icon;
+  }
+  function armorButton(A,item) {
+    const equipped=A.progress.armor===item.id;
+    return h('button',{type:'button',class:'px-btn armor-choice','aria-pressed':String(equipped),
+      'data-armor':item.id,onclick:()=>{
+        A.setProgress(MA.bosses.equip(A.cat,A.progress,equipped?null:item.id));
+        document.querySelector('[data-armor="'+item.id+'"]')?.focus();
+      }},armorIcon(item),h('span',null,itemName(item),h('small',null,mitigation(item))),
+      equipped?t('해제','Remove'):t('장착','Equip'));
+  }
+  function shop(A) {
+    const B=MA.bosses, {owned,wallet}=B.account(A.cat,A.progress);
+    async function buy(item) {
+      if (document.getElementById('dialogWrap')) return;
+      const ok=await MA.ui.confirmBox(itemName(item),
+        t(money(item)+'를 사용해 구매할까요? 구매 후 장착할 수 있어요.',
+          'Spend '+money(item)+'? You can equip this after purchase.'),t('구매','Buy'));
+      if (!ok) return;
+      const next=B.buy(A.cat,A.progress,item.id);
+      if (next===A.progress) return;
+      A.setProgress(next);
+      document.querySelector('[data-armor="'+item.id+'"]')?.focus();
+      MA.ui.toast(t('구매 완료','Purchased'),itemName(item)+' · '+mitigation(item));
+    }
+    return [h('h2',{tabindex:'-1'},t('장비 상점','Equipment shop')),balance(wallet),
+      h('p',null,t('보스 첫 승리로 재화를 얻어요. 방어구는 한 벌만 착용하며 보스전에서만 피해를 줄여요.',
+        'Earn currency on first boss victories. Wear one armor piece to reduce damage in boss battles only.')),
+      h('div',{class:'offer-list'},B.offers.map(item=>{
+        if (owned.includes(item)) return armorButton(A,item);
+        const canBuy=B.affordable(wallet,item);
+        return h('div',{class:'armor-offer'},armorIcon(item),
+          h('div',null,h('strong',null,itemName(item)),h('small',null,mitigation(item)),h('small',null,money(item))),
+          h('button',{type:'button',class:'px-btn'+(canBuy?' primary':''),'data-buy':item.id,
+            'aria-label':itemName(item)+' · '+money(item),disabled:!canBuy,onclick:()=>buy(item)},
+            canBuy?t('구매','Buy'):t('부족','Need more')));
+      })),
+      h('small',null,t('무기는 던전과 보스전 승리 시 확률적으로 획득해요.','Weapons can drop after a dungeon or boss victory.'))];
+  }
+  const crit = stats => t('치명타 ','Crit ')+Math.round(stats.critChance*100)+'% ×'+Number(stats.critMultiplier.toFixed(2));
+  function masteryList(A) {
+    return h('details',{class:'mastery-list'},h('summary',null,t('대륙별 무기 숙련도','Weapon mastery by region')),
+      h('p',null,t('분야 보스를 처음 처치하면 그 대륙의 무기가 강해져요. 무기의 출신지에 따라 한 가지 숙련도만 적용돼요.',
+        'First field victories power up weapons from that region. Only the equipped weapon’s home region counts.')),
+      MA.world.areasFor(A.cat).map(area=>{
+        const stats=MA.bosses.mastery(area,A.progress);
+        return h('div',{'data-area':area.key},h('strong',null,itemName(area)+' '+stats.mastery+'/'+area.fields.length),
+          h('small',null,t('공격력 +','ATK +')+(stats.attack-20)+' · '+crit(stats)));
+      }));
+  }
+
   function equipment(A) {
     const weapons=MA.loot.inventory(A.cat,A.progress), active=MA.loot.equipped(A.cat,A.progress);
+    const {owned,wallet}=MA.bosses.account(A.cat,A.progress);
+    const stats=MA.bosses.loadout(A.cat,A.progress);
     return [h('h2',{tabindex:'-1'},t('장비','Equipment')),room(A),
-      h('h3',null,t('무기 · 보스 공격력 ','Weapons · Boss attack ')+(20+(active?.attack||0))),
+      h('button',{id:'gearShop',type:'button',class:'px-btn shop-link',onclick:()=>A.openPanel(()=>shop(A),true)},
+        t('장비 상점','Equipment shop'),h('strong',null,wallet.gold+' G · '+wallet.diamonds+' ◆  ›')),
+      h('h3',null,t('보스전 능력치','Boss stats')),
+      h('p',{id:'gearStats'},t('공격력 ','ATK ')+stats.attack+' · '+crit(stats)+' · '+t('받는 피해 ','Damage taken ')+stats.loss),
+      stats.area?h('small',null,itemName(stats.area)+t(' 숙련도 ',' mastery ')+stats.mastery+'/'+stats.area.fields.length):null,
+      masteryList(A),
+      h('h3',null,t('방어구','Armor')),
+      owned.length?owned.map(item=>armorButton(A,item)):h('small',null,t('상점에서 방어구를 구매할 수 있어요.','Find armor in the shop.')),
+      h('h3',null,t('무기','Weapons')),
       weapons.length ? weapons.map(item=>h('button',{type:'button',class:'px-btn weapon-choice',
         'data-weapon':item.id,'aria-pressed':String(item===active),onclick:()=>{
           A.setProgress({...A.progress,weapon:item===active?null:item.id});
@@ -251,7 +322,7 @@ MA.hub = (() => {
     const go=(id,icon,label,click)=>h('button',{id,type:'button',class:id==='hubExplore'?'px-btn primary':'px-btn',onclick:click},
       h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),label);
     const open=id=>()=>document.getElementById(id).click();
-    const weapon=MA.loot.equipped(A.cat,A.progress);
+    const weapon=MA.loot.equipped(A.cat,A.progress), armor=MA.bosses.account(A.cat,A.progress).armor;
     hub.replaceChildren(h('div',{class:'hub-inner'},backdrop(A),
       h('header',{class:'hub-header'},
         h('h1',null,'Math Atlas'),
@@ -265,6 +336,7 @@ MA.hub = (() => {
           h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP'))),
       h('div',{class:'hero-meta px-panel'},
         h('span',{class:'worn-weapon'},t('무기 · ','Weapon · '),weapon?MA.loot.stats(weapon):name(cloaks[0])),
+        armor?h('span',{class:'worn-armor'},itemName(armor)+' −'+armor.reduction+'%'):null,
         h('span',{class:'worn-cloak'},t('망토 · ','Cloak · '),name(worn(A.progress)))),
       h('nav',{class:'hub-nav','aria-label':t('메인 메뉴','Main menu')},
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),

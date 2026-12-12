@@ -86,6 +86,7 @@ const skipTitle = require('./skip-title.cjs');
     await page.click('#btnSettings');
     await page.selectOption('#atlasBossSeconds','120');
     await page.evaluate(() => MA.app.openField('combinatorics'));
+    let firstField=true;
     for (const [id, bonus] of [[field,100],[field,100],[area,1100]]) {
       await enter(id);
       assert.match(await dialog.locator('[role=timer]').textContent(),/^(119|120)초/);
@@ -95,7 +96,13 @@ const skipTitle = require('./skip-title.cjs');
         seen.add(q.prompt);
         assert.equal(await dialog.locator('.seals').textContent(),'인장 '+(i+1)+'/8');
         assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===7?'victory':'active');
-        if (i===7) { await page.waitForTimeout(860); await shot(id) }
+        if (i===7) {
+          if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/1/);
+          else assert.equal(await dialog.locator('.mastery-gain').count(),0);
+          firstField=false;
+          await page.waitForTimeout(860);
+          await shot(id);
+        }
         await next();
       }
       assert.equal(seen.size,8);

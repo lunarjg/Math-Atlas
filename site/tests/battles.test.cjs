@@ -129,3 +129,71 @@ for (const item of items) {
   assert.equal(B.encounter(cat,equipped,'field','combinatorics',60).attack,20+item.attack);
 }
 console.log('PASS loot thresholds, level scaling, weapon ownership, duplicate drops and boss attack');
+
+// Spending is reconstructed from unique first wins, never from an imported balance.
+const free=game.empty(), first={...free,bossWins:['field.combinatorics','field.combinatorics']};
+assert.equal(B.buy(cat,free,'induction'),free);
+assert.equal(B.buy(cat,first,'unknown'),first);
+assert.equal(B.buy(cat,first,'infinity'),first);
+assert.equal(B.equip(cat,first,'induction'),first);
+const bought=B.buy(cat,first,'induction');
+assert.equal(B.buy(cat,bought,'induction'),bought);
+assert.deepEqual(B.wallet(cat,bought),{gold:0,bonusXP:100,diamonds:1});
+const worn=B.equip(cat,bought,'induction');
+assert.equal(B.loadout(cat,worn).loss,18);
+assert.equal(B.loadout(cat,B.equip(cat,worn,null)).loss,20);
+const forged={...free,purchases:['infinity'],armor:'infinity',gold:5000,diamonds:20};
+assert.equal(B.loadout(cat,forged).armor,0);
+assert.equal(B.wallet(cat,forged).gold,0);
+const backup=game.load({getItem:()=>JSON.stringify({...worn,purchases:['induction','bad','induction']})});
+assert.equal(B.account(cat,backup).owned.length,1);
+assert.equal(B.wallet(cat,backup).gold,0);
+assert.equal(game.summarize(cat,backup).level.total,100);
+assert.equal(B.loadout(cat,backup).loss,18);
+assert.equal(B.loadout(cat,game.empty()).loss,20);
+const afterIsland={...worn,bossWins:[...worn.bossWins,'continent.combinatorics']};
+assert.deepEqual(B.wallet(cat,afterIsland),{gold:2500,bonusXP:1100,diamonds:11});
+let wealthy={...free,bossWins:report.fields.filter(f=>f.covered).map(f=>f.id)};
+for (const item of B.offers) {
+  wealthy=B.equip(cat,B.buy(cat,wealthy,item.id),item.id);
+  const cfg=B.encounter(cat,wealthy,'field','combinatorics',60);
+  const state=combat.start(cfg,0);
+  const expected=20-item.reduction/5;
+  assert.equal(state.armor,item.reduction/100);
+  assert.equal(combat.resolve(state,cfg.questions[0].id,false,1).last.loss,expected);
+  assert.equal(combat.tick(state,60000).last.loss,expected);
+}
+assert.deepEqual(B.wallet(cat,wealthy),{gold:5100,diamonds:23,bonusXP:3600});
+const armorFreeChapter=C.startChapter(C.draw('stewart',1));
+assert.equal(armorFreeChapter.playerHP,3);
+assert.equal(C.submitChapter(armorFreeChapter,0,'x').playerHP,2);
+for (const area of MA.world.areasFor(cat)) {
+  const victories=area.fields.map(k=>'field.'+k);
+  const allWins=[...victories,...victories,'continent.'+area.key,'field.unknown','final'];
+  const expected=combat.weapon(area.key,area.fields);
+  for (const id of ['chapter.'+area.fields[0],'field.'+area.fields[0],'continent.'+area.key]) {
+    const p={...free,bossWins:allWins,weapons:[id],weapon:id};
+    const stats=B.loadout(cat,p);
+    assert.equal(stats.mastery,area.fields.length);
+    assert.equal(stats.attack,expected.attack+loot.catalog(cat).get(id).attack);
+    assert.equal(stats.critChance,expected.critChance);
+    assert.equal(stats.critMultiplier,expected.critMultiplier);
+  }
+}
+const combo='chapter.combinatorics';
+assert.equal(B.loadout(cat,{...first,weapon:combo}).mastery,0);
+assert.equal(B.loadout(cat,{...first,weapons:['chapter.calculus'],weapon:'chapter.calculus'}).mastery,0);
+assert.equal(B.encounter(cat,{...first,weapons:[combo],weapon:combo},'field','combinatorics',60).critChance,0.08);
+console.log('PASS shop spending, save replay, armor cap, timeout and regional mastery for all weapon types');
+const clean=B.restore(cat,forged);
+assert.deepEqual(clean.purchases,[]);
+assert.equal(clean.armor,undefined);
+assert.equal(B.restore(cat,free),free);
+assert.deepEqual(B.restore(cat,worn),worn);
+assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,10800);
+const before=game.summarize(cat,free), after=game.summarize(cat,first);
+assert.ok(before.unexploredLand('combinatorics'));
+assert.ok(!after.unexploredLand('combinatorics'));
+assert.equal(before.game.state('combinatorics'),after.game.state('combinatorics'));
+assert.equal(before.bookXP,after.bookXP);
+console.log('PASS malformed import cannot spend future rewards, conquest reveals terrain without study credit');

@@ -128,9 +128,10 @@ MA.battleUI = (() => {
   async function battle(A, info, title) {
     if (!info.ready || document.getElementById('dialogWrap')) return;
     const seconds = Number(MA.settings.prefs.bossSeconds);
+    const {attack,loss} = MA.bosses.loadout(A.cat,A.progress);
     const ok = await MA.ui.confirmBox(title, tr(
-      '문제당 ' + seconds + '초 (설정에서 연장 가능). 오답·시간 초과 시 HP −20. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
-      seconds + 's per question (extend in Settings). Wrong answers and timeouts cost 20 HP. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.'),
+      '문제당 ' + seconds + '초 (설정에서 연장 가능). 오답·시간 초과 시 HP −' + loss + '. 공격력 ' + attack + '. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
+      seconds + 's per question (extend in Settings). Wrong answers and timeouts cost ' + loss + ' HP. Attack ' + attack + '. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.'),
       tr('전투 시작', 'Start battle'));
     if (!ok) return;
     return fight({
@@ -142,8 +143,12 @@ MA.battleUI = (() => {
         const first = next !== A.progress;
         const drop = MA.loot.roll(A.cat, next, state.bossId);
         if (drop.progress !== A.progress) A.setProgress(drop.progress);
+        const area = first && state.kind==='field' && MA.world.areasFor(A.cat).find(a=>a.fields.includes(info.key));
+        const mastery = area && MA.bosses.mastery(area,next);
         return [first ? '+' + rewardText(MA.combat.reward(state.kind)) :
-          tr('이미 첫 승리 보상을 받았어요.', 'First victory already rewarded.'), MA.loot.announce(drop)];
+          tr('이미 첫 승리 보상을 받았어요.', 'First victory already rewarded.'),
+          area ? h('p',{class:'mastery-gain'},tr(area.ko,area.en)+tr(' 무기 숙련도 ',' weapon mastery ')+mastery.mastery+'/'+area.fields.length) : null,
+          MA.loot.announce(drop)];
       }
     });
   }
@@ -191,7 +196,7 @@ MA.battleUI = (() => {
     const area = MA.world.areasFor(A.cat).find(a => a.fields.includes(key));
     const info = (kind, id) => MA.bosses.inspect(A.cat, A.progress, kind, id);
     return h('section', {class:'boss-panel'},
-      h('small', null, tr('보스 첫 승리 보상 합계 ', 'First victories ') + rewardText(A.map.wallet)),
+      h('small', null, tr('보스 XP와 보유 재화 ', 'Boss XP and balance ') + rewardText(A.map.wallet)),
       h('small', {class:'setting-help'}, tr('주 분야 기준 · 보스 후보 분류 v', 'Primary fields · Candidate pool v') + MA.bossQuestions.version),
       card(A, info('field', key), tr('분야 보스', 'Field boss')),
       card(A, info('continent', area.key), tr(area.ko, area.en) + tr(' 보스',' boss')),

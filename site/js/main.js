@@ -392,7 +392,7 @@
     const a = h('a', { href: url, download: 'math-atlas-progress-' + new Date().toISOString().slice(0, 10) + '.json' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
-  const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(game.normalize(p), A.cat));
+  const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(MA.bosses.restore(A.cat,game.normalize(p)), A.cat));
   async function importText(text) {
     let p; try { p = JSON.parse(text) } catch { p = null }
     if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }

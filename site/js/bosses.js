@@ -8,7 +8,7 @@ MA.bosses = (() => {
     ['final', 'final']
   ]);
   // A single ledger is both the unlock record and the source of first-kill rewards.
-  function wallet(cat, progress) {
+  function earnings(cat, progress) {
     const totals = {gold: 0, bonusXP: 0, diamonds: 0};
     const kinds = names(cat);
     for (const id of new Set(progress.bossWins)) {
@@ -18,6 +18,63 @@ MA.bosses = (() => {
     }
     return totals;
   }
+  // IDs encode the original price. A future price change needs a new offer ID.
+  const offers = [
+    {id:'induction', ko:'귀납의 조끼', en:'Induction vest', gold:300, diamonds:0, reduction:10, tint:'#71c4a1', shadow:'#256669'},
+    {id:'vector', ko:'벡터 흉갑', en:'Vector cuirass', gold:900, diamonds:0, reduction:20, tint:'#6fcbfe', shadow:'#354981'},
+    {id:'topology', ko:'위상의 갑주', en:'Topology mail', gold:1500, diamonds:3, reduction:30, tint:'#da95ff', shadow:'#723894'},
+    {id:'infinity', ko:'무한의 갑주', en:'Infinity plate', gold:3000, diamonds:10, reduction:40, tint:'#ffd975', shadow:'#b85335'}
+  ];
+  const affordable = (funds, item) => funds.gold >= item.gold && funds.diamonds >= item.diamonds;
+  // Replay distinct purchases against first victories. A forged balance or armor slot
+  // never grants a free item. Reject an invalid ledger as a whole, not just its tail.
+  function account(cat, p) {
+    const wallet = earnings(cat,p), owned = [];
+    for (const id of new Set(Array.isArray(p.purchases) ? p.purchases : [])) {
+      const item = offers.find(o => o.id === id);
+      if (!item) continue;
+      if (!affordable(wallet,item)) return {wallet:earnings(cat,p),owned:[]};
+      owned.push(item);
+      wallet.gold -= item.gold;
+      wallet.diamonds -= item.diamonds;
+    }
+    return {wallet,owned,armor:owned.find(o => o.id === p.armor)};
+  }
+  const wallet = (cat,p) => account(cat,p).wallet;
+  // Discard invalid entries on import so they cannot consume later earnings.
+  function restore(cat,p) {
+    if (!('purchases' in p || 'armor' in p)) return p;
+    const {owned,armor} = account(cat,p);
+    const clean = {...p,purchases:owned.map(item=>item.id)};
+    if (!armor && p.armor !== null) delete clean.armor;
+    return clean;
+  }
+  function buy(cat,p,id) {
+    const item = offers.find(o => o.id === id);
+    const {wallet,owned} = account(cat,p);
+    if (!item || owned.includes(item) || !affordable(wallet,item)) return p;
+    return {...p,purchases:[...owned.map(o => o.id),id]};
+  }
+  function equip(cat,p,id) {
+    if (id !== null && !account(cat,p).owned.some(o => o.id === id)) return p;
+    return {...p,armor:id};
+  }
+  function mastery(area,p) {
+    const fields = area.fields.filter(key => p.bossWins?.includes(fieldId(key)));
+    return MA.combat.weapon(area.key,fields);
+  }
+  function loadout(cat,p) {
+    const {armor} = account(cat,p);
+    const item = MA.loot.equipped(cat,p);
+    const area = item?.region && MA.world.areasFor(cat).find(a => item.id.startsWith('continent.')
+      ? a.key === item.region.key : a.fields.includes(item.region.key));
+    const base = area ? mastery(area,p) : {attack:20,critChance:0.05,critMultiplier:1.5,mastery:0};
+    const reduction = (armor?.reduction || 0)/100;
+    const penalty = 20;
+    return {...base,area,attack:base.attack+(item?.attack || 0),armor:reduction,penalty,
+      loss:MA.combat.damageTaken(penalty,reduction)};
+  }
+
   function claim(progress, state) {
     const wins = progress.bossWins || [];
     if (!MA.combat.victoryReward(state, wins)) return progress;
@@ -74,7 +131,7 @@ MA.bosses = (() => {
       add(item);
     }
     return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100,
-      attack:20+(MA.loot.equipped(cat,progress)?.attack || 0)};
+      ...loadout(cat,progress)};
   }
-  return {inspect, encounter, wallet, claim};
+  return {inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};
 })();

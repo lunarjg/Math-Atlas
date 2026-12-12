@@ -102,19 +102,26 @@ MA.view = (() => {
       : { paper: '#e8d3a2', light: '#f4e6c0', ink: '#3b2412', soft: '#6e4a2a', faint: '#a8875a', red: '#a8321e', halo: '#f1e0b6', fold: '#d2b680' };
     // Labels: 'ribbon' (a banner with forked tails), 'halo' (ink text with a paper halo) or
     // 'title' (big Korean with spaced English capitals). Labels that collide are skipped.
+    const crown = ['.....k.....','....kgk....','k..kwggk..k','kgkkgggkkgk','kwgggrgggwk','.kgggggggk.','.kkkkkkkkk.','.kwwgggggk.','.kkkkkkkkk.'];
+    const enamel = {k:'#37192b',g:'#ffc133',w:'#fffbd0',r:'#ae2544'};
     function plaque(text, x, y, opt = {}) {
+      const scope = opt.hit?.fieldLabel ? 'field.'+opt.hit.fieldLabel :
+        opt.hit?.continentLabel ? 'continent.'+opt.hit.continentLabel : null;
+      const crowned = !!scope && v.map.conquered.has(scope);
       const d = v.dpr, size = opt.size || 11, style = opt.style || 'ribbon', C = INK();
       const lines = Array.isArray(text) ? text : [text], sizes = lines.map((t, i) => i === 0 ? size : opt.sub || 11);
       const widths = lines.map((t, i) => { ctx.font = font(sizes[i], i === 0 && opt.bold); return Math.ceil(ctx.measureText(t).width) });
       const lhs = sizes.map(z => Math.round(z * 1.3) * d), tail = style === 'ribbon' ? 7 * d : 0;
-      const w = Math.max(...widths) + 10 * d, h = lhs.reduce((a, b) => a + b, 0) + 4 * d;
+      const unit = Math.max(1,Math.round(d * (size>=15 ? 2 : 1)));
+      const badge = crowned ? 11 * unit + 4 * d : 0;
+      const w = Math.max(widths[0]+badge,...widths) + 10 * d, h = lhs.reduce((a, b) => a + b, 0) + 4 * d;
       const px = Math.round(x * d - w / 2), py = Math.round(y * d);
       const box = { x: (px - tail) / d - 2, y: py / d - 1, w: (w + 2 * tail) / d + 4, h: h / d + 4 };
       const hits = r => box.x < r.x + r.w && r.x < box.x + box.w && box.y < r.y + r.h && r.y < box.y + box.h;
       if (taken.some(hits) || (!opt.force && v.blocked.some(hits))) return null;
       taken.push(box);
       if (opt.hit && box.x < v.w && box.y < v.h && box.x + box.w > 0 && box.y + box.h > 0) {
-        v.labelHits.push({ ...box, ...opt.hit });
+        v.labelHits.push({ ...box, ...opt.hit, crowned });
       }
       const fg = opt.fg || C.ink, bg = opt.bg || C.light, edge = opt.edge || C.ink;
       if (style === 'ribbon') {
@@ -131,11 +138,19 @@ MA.view = (() => {
         ctx.fillStyle = bg; ctx.fillRect(px, py, w, h);
         ctx.fillStyle = edge; ctx.fillRect(px - d, py, d, h);  ctx.fillRect(px + w, py, d, h);
       }
+      if (crowned) {
+        const left=Math.round(x*d-(widths[0]+badge)/2), top=Math.round(py+2*d+(lhs[0]-9*unit)/2);
+        crown.forEach((row,j)=>[...row].forEach((pixel,i)=>{
+          if (pixel==='.') return;
+          ctx.fillStyle=enamel[pixel];
+          ctx.fillRect(left+i*unit,top+j*unit,unit,unit);
+        }));
+      }
       ctx.textBaseline = 'top';
       let ly = py + 2 * d + d;
       lines.forEach((t, i) => {
         ctx.font = font(sizes[i], i === 0 && opt.bold);
-        const tx = Math.round(x * d - widths[i] / 2);
+        const tx = Math.round(x * d + ((i===0 ? badge : 0) - widths[i]) / 2);
         if (style !== 'ribbon') { ctx.fillStyle = opt.halo || C.halo; for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]) ctx.fillText(t, tx + ox * d, ly + oy * d) }
         ctx.fillStyle = i === 0 ? fg : opt.subFg || (style === 'ribbon' ? C.soft : fg); ctx.fillText(t, tx, ly); ly += lhs[i];
       });
@@ -224,7 +239,7 @@ MA.view = (() => {
             if (!inView(x, y, 0)) continue;
             const text = fieldName(map.region(p.key));
             ctx.font = font(11, true);
-            const half = ctx.measureText(text).width / (2 * d) + 8;
+            const half = ctx.measureText(text).width / (2 * d) + (map.conquered.has('field.'+p.key) ? 18 : 8);
             const cx = clamp(x, half, v.w - half);
             for (const offset of [0, -24, 24, -48, 48]) {
               if (plaque(text, cx, y - 8 + offset, { size: 11, bold: true, style: 'halo', hit: { fieldLabel: p.key } })) break;
@@ -236,7 +251,7 @@ MA.view = (() => {
           if (compact) {
             const text = fieldName(c), size = v.w < 360 ? 11 : 12;
             ctx.font = font(size, true);
-            const half = ctx.measureText(text).width / (2 * d) + 5;
+            const half = ctx.measureText(text).width / (2 * d) + (map.conquered.has('continent.'+c.key) ? 15 : 5);
             const labelX = z <= fitZoom() * 1.05 ? clamp(x, half, v.w - half) : x;
             for (const shift of [0, -24, 24, -48, 48, -72, 72]) {
               if (plaque(text, labelX, y - 7 + shift, { size, bold: true, force: true, style: 'halo', hit: { continentLabel: c.key } })) break;
@@ -246,17 +261,17 @@ MA.view = (() => {
             plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft, hit: { continentLabel: c.key } });
           }
         }
-        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.game.state(p.key) === 'locked' ? INK().faint : undefined, hit: { fieldLabel: p.key } }) }
+        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.unexploredLand(p.key) ? INK().faint : undefined, hit: { fieldLabel: p.key } }) }
       } else {
         for (const p of world.provinces) {
-          const r = map.region(p.key), st = map.game.state(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
+          const r = map.region(p.key), hidden = map.unexploredLand(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
           if (!inView(x, y, 300)) continue;
           const label = fieldName(r);
-          const name = st === 'locked' ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
+          const name = hidden ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
             : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
-          plaque(name, x, y, { bold: true, sub: 11, fg: st === 'locked' ? INK().soft : undefined, hit: { fieldLabel: p.key } });
+          plaque(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } });
           if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
-          if (st === 'locked' && z >= 1.4) {
+          if (hidden && z >= 1.4) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;
             plaque([t('도전 조건', 'Requirements'), ...req.text.split(' · ')], lx, ly + 6, { size: 11, bg: INK().red, fg: INK().light, subFg: INK().light, edge: INK().ink, fold: v.night ? '#8a3a28' : '#7a2414' });
           }

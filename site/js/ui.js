@@ -276,15 +276,21 @@ MA.ui = (() => {
     ];
   }
   function list(A) {
-    const areas = A.world.conts.map(c => ({ ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
+    const areas = A.world.conts.map(c => ({ key:c.key, ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
+    const won = id => A.map.conquered.has(id);
+    const conquest = id => won(id) ? h('strong',{class:'conquest','data-won':id},tr(' · 정복',' · Conquered')) : null;
+    const fields = areas.flatMap(a=>a.fields);
     return [
       heading(tr('분야 목록 · Fields', 'Fields'), tr('지도 대신 목록으로 둘러보기', 'Browse the fields as a list')),
-      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en)),
+      h('p',{class:'conquest'},tr('왕관은 보스 정복 표시예요.','Crowns mark boss victories.')),
+      h('p',{id:'conquestTotals'},tr('분야 ','Fields ')+fields.filter(k=>won('field.'+k)).length+'/'+fields.length+
+        tr(' · 대륙과 섬 ',' · Continents and islands ')+areas.filter(a=>won('continent.'+a.key)).length+'/'+areas.length),
+      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en), conquest('continent.'+a.key)),
         a.fields.filter(k => A.map.region(k)).map(k => {
           const r = A.map.region(k), st = A.map.game.state(k);
           return h('button', { class: 'line', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) },
-            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r))),
-              h('small', null, STATE[st] + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
+            h('div', null, h('span', null, (A.map.unexploredLand(k) ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r)),conquest('field.'+k)),
+              h('small', null, (won('field.'+k) && st==='locked' ? tr('학습 선행 조건 미달','Study prerequisites pending') : STATE[st]) + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
         })]),
     ];
   }

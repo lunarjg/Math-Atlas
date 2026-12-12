@@ -172,8 +172,10 @@ MA.game = (() => {
     });
     // Study-time XP is deferred. Retain preview backup metadata, but never award it in this release.
     const wallet = MA.bosses ? MA.bosses.wallet(cat, p) : {bonusXP: 0, gold: 0, diamonds: 0};
-    const map = { books, roads, regions, wallet, region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp + wallet.bonusXP) };
+    const map = { books, roads, regions, wallet, conquered: new Set(p.bossWins), region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp + wallet.bonusXP) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
+    // A conquest reveals the terrain but never grants study XP or prerequisites.
+    map.unexploredLand = key => map.game.state(key) === 'locked' && !map.conquered.has('field.'+key);
     return map;
   }
 

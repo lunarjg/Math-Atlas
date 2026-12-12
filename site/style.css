@@ -365,7 +365,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .hero-name, .hero-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px }
 .hero-name strong { font:1.22rem/1.35 var(--bold); max-width:60% }
 .lodge { width:100%; display:block; image-rendering:pixelated; background:#21172a; border:2px solid var(--ink) }
-.hero-meta { position:absolute; top:66%; left:50%; transform:translateX(-50%); padding:6px 12px; width:min(52%,620px); justify-content:space-around }
+.hero-meta { position:absolute; top:66%; max-height:12%; overflow:auto; left:50%; transform:translateX(-50%); padding:6px 12px; width:min(52%,620px); justify-content:space-around }
 .worn-cloak { font-size:.95rem }
 .hub-nav button { position:absolute; width:21%; min-height:max(9%,58px); font:1.24rem/1.25 var(--bold); padding:6px; flex-wrap:wrap; overflow-wrap:anywhere; gap:10px }
 #hubLibrary, #hubFriends { left:5% }
@@ -386,7 +386,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   .hub-inner { min-height:max(100dvh,calc(490px + 15rem)) }
   .hub-header { width:92%; top:3.5% }
   .hero-card { padding:4px 6px }
-  .hero-meta { top:55%; width:92%; font-size:.94rem; padding:3px 5px }
+  .hero-meta { top:55%; max-height:10%; width:92%; font-size:.94rem; padding:3px 5px }
   .hub-nav { position:absolute; bottom:3%; height:31%; left:4%; width:92%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
   .hub-nav button, #hubExplore { position:static; width:auto; min-height:52px; font-size:1.06rem; gap:6px }
   #hubExplore { grid-column:1/-1; font-size:1.32rem }
@@ -439,3 +439,22 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
     select optgroup { padding:4px 0; border-top:2px dashed var(--shade); font:1em/1.5 var(--bold) }
   }
 }
+
+/* The lodge armory and the shop share the same equipped-item controls. */
+.purse, .shop-link, .armor-offer, .armor-choice {
+  display:flex; align-items:center; width:100%; gap:8px; justify-content:space-between;
+  flex-wrap:wrap; line-height:1.35; overflow-wrap:anywhere
+}
+.shop-link { margin-top:6px; font-family:var(--bold) }
+.purse { padding:9px; color:#fff0bd; background:#36233a; border:3px double #dfaa56 }
+.purse strong:first-of-type { color:#ffd15f }
+.purse strong:last-child { color:#94ebf1 }
+.offer-list { margin:8px 0; display:grid; gap:6px }
+.armor-offer { padding:7px; border:2px solid var(--shade); background:var(--paper2) }
+.armor-icon { width:48px; height:48px; image-rendering:pixelated; background:#2d1e34; border:2px solid #a6754a }
+.armor-offer div, .armor-choice span { flex:1 1 110px; text-align:left }
+.armor-offer small, .armor-choice small, .mastery-list small { display:block }
+.armor-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }
+.mastery-list summary { cursor:pointer; padding:8px 0; color:var(--accent); font-family:var(--bold) }
+.mastery-list div { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; border-top:1px dashed var(--shade); padding:5px 0 }
+.conquest { color:var(--accent); font-family:var(--bold) }
