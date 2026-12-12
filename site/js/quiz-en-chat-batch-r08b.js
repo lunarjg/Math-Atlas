@@ -1462,5 +1462,371 @@ MA.quizEnglish.register({
       "1−e⁻⁶",
       "e⁻³"
     ]
+  },
+  "fill.levy.q01": {
+    "source": [
+      "Lévy process의 표준 특징은?",
+      "보통 càdlàg version을 택한다.",
+      "X_0=0 a.s., stationary independent increments, stochastic continuity",
+      "sample paths가 반드시 continuous",
+      "모든 increments가 deterministic"
+    ],
+    "en": [
+      "What are the standard defining properties of a Lévy process?",
+      "A càdlàg version is usually chosen.",
+      "X_0=0 a.s., stationary independent increments, and stochastic continuity",
+      "The sample paths must be continuous",
+      "All increments are deterministic"
+    ]
+  },
+  "fill.levy.q02": {
+    "source": [
+      "characteristic function of real random variable X의 정의는?",
+      "Fourier transform of probability law이다.",
+      "E[e^(itX)]",
+      "E[e^(tX)] 항상",
+      "E[X]t"
+    ],
+    "en": [
+      "How is the characteristic function of a real random variable X defined?",
+      "It is the Fourier transform of the probability law.",
+      "E[e^(itX)]",
+      "Always E[e^(tX)]",
+      "E[X]t"
+    ]
+  },
+  "fill.levy.q03": {
+    "source": [
+      "infinitely divisible distribution의 뜻은?",
+      "임의 개수의 i.i.d. summands로 분해된다.",
+      "모든 n≥1에 대해 어떤 probability law의 n-fold convolution",
+      "항상 continuous density",
+      "항상 Gaussian"
+    ],
+    "en": [
+      "What does it mean for a distribution to be infinitely divisible?",
+      "It can be decomposed into a sum of any prescribed number of i.i.d. random variables.",
+      "For every n≥1, it is the n-fold convolution of some probability law",
+      "It always has a continuous density",
+      "It is always Gaussian"
+    ]
+  },
+  "fill.levy.q04": {
+    "source": [
+      "standard Brownian motion은 Lévy process인가?",
+      "stationary independent increments와 continuity를 갖는다.",
+      "그렇다",
+      "아니다",
+      "stopped Brownian motion만"
+    ],
+    "en": [
+      "Is standard Brownian motion a Lévy process?",
+      "It has stationary independent increments and continuous paths.",
+      "Yes",
+      "No",
+      "Only stopped Brownian motion is"
+    ]
+  },
+  "fill.levy.q05": {
+    "source": [
+      "rate 4 Poisson process의 time 1 law는?",
+      "increment parameter는 4이다.",
+      "Poisson(4)",
+      "N(4,0)",
+      "Bernoulli(4)"
+    ],
+    "en": [
+      "What is the time-1 distribution of a Poisson process of rate 4?",
+      "The increment parameter is 4.",
+      "Poisson(4)",
+      "N(4,0)",
+      "Bernoulli(4)"
+    ]
+  },
+  "fill.levy.q06": {
+    "source": [
+      "Lévy process의 time 1 law가 infinitely divisible인 이유는?",
+      "stationary independent increments를 사용한다.",
+      "길이 1/n increments n개의 i.i.d. 합으로 표현",
+      "모든 sample path가 smooth",
+      "X_1이 반드시 Gaussian"
+    ],
+    "en": [
+      "Why is the time-1 law of a Lévy process infinitely divisible?",
+      "Use stationary independent increments.",
+      "It is the law of a sum of n i.i.d. increments of length 1/n",
+      "Every sample path is smooth",
+      "X_1 must be Gaussian"
+    ]
+  },
+  "fill.sde.q01": {
+    "source": [
+      "Itô SDE dX_t=b(X_t)dt+σ(X_t)dB_t의 drift coefficient는?",
+      "dt 항의 coefficient이다.",
+      "b",
+      "σ",
+      "B_t 자체"
+    ],
+    "en": [
+      "What is the drift coefficient of the Itô SDE dX_t=b(X_t)dt+σ(X_t)dB_t?",
+      "It is the coefficient of the dt term.",
+      "b",
+      "σ",
+      "B_t itself"
+    ]
+  },
+  "fill.sde.q02": {
+    "source": [
+      "같은 SDE의 noise amplitude는?",
+      "dB_t 항의 coefficient이다.",
+      "σ",
+      "b",
+      "X_0"
+    ],
+    "en": [
+      "What is the noise amplitude in the same SDE?",
+      "It is the coefficient of the dB_t term.",
+      "σ",
+      "b",
+      "X_0"
+    ]
+  },
+  "fill.sde.q03": {
+    "source": [
+      "Itô SDE의 strong solution에서 driving Brownian motion과 filtration에 관한 핵심 조건은?",
+      "주어진 driving noise에 대해 해를 구성한다.",
+      "주어진 Brownian motion과 filtration에 adapted인 해가 integral equation을 만족",
+      "Brownian motion을 반드시 새로 구성",
+      "모든 해가 deterministic"
+    ],
+    "en": [
+      "What is the essential condition on the driving Brownian motion and filtration for a strong solution of an Itô SDE?",
+      "The solution is constructed for the given driving noise.",
+      "A solution adapted to the given Brownian motion and filtration satisfies the integral equation",
+      "A new Brownian motion must be constructed",
+      "Every solution is deterministic"
+    ]
+  },
+  "fill.sde.q04": {
+    "source": [
+      "globally Lipschitz drift와 noise coefficient 및 square-integrable initial data에서 보장되는 것은?",
+      "표준 Lipschitz SDE theorem이다.",
+      "전역 strong existence 및 pathwise uniqueness",
+      "해가 항상 폭발",
+      "weak solution만 가능"
+    ],
+    "en": [
+      "What is guaranteed for globally Lipschitz drift and diffusion coefficients and square-integrable initial data?",
+      "This is the standard Lipschitz SDE theorem.",
+      "Global strong existence and pathwise uniqueness",
+      "Solutions always explode",
+      "Only weak solutions are possible"
+    ]
+  },
+  "fill.sde.q05": {
+    "source": [
+      "dX_t=2dt+3dB_t, X_0=1이면 E[X_2]는?",
+      "X_t=1+2t+3B_t이다."
+    ],
+    "en": [
+      "If dX_t=2dt+3dB_t and X_0=1, what is E[X_2]?",
+      "We have X_t=1+2t+3B_t."
+    ]
+  },
+  "fill.sde.q06": {
+    "source": [
+      "dX_t=σdB_t, X_0=0에서 σ=2일 때 Var(X_3)는?",
+      "4 Var(B_3)=12이다."
+    ],
+    "en": [
+      "For dX_t=σdB_t with X_0=0, what is Var(X_3) when σ=2?",
+      "We have 4 Var(B_3)=12."
+    ]
+  },
+  "fill.banach-algebra.q01": {
+    "source": [
+      "complex Banach algebra의 defining norm inequality는?",
+      "complete normed algebra의 multiplication이 submultiplicative이다.",
+      "‖ab‖≤‖a‖‖b‖",
+      "‖ab‖=‖a‖+‖b‖ 항상",
+      "‖ab‖=0 항상"
+    ],
+    "en": [
+      "What is the defining norm inequality for a complex Banach algebra?",
+      "Multiplication in a complete normed algebra is submultiplicative.",
+      "‖ab‖≤‖a‖‖b‖",
+      "Always ‖ab‖=‖a‖+‖b‖",
+      "Always ‖ab‖=0"
+    ]
+  },
+  "fill.banach-algebra.q02": {
+    "source": [
+      "unital algebra의 invertible element a는?",
+      "two-sided inverse의 존재이다.",
+      "ab=ba=1인 b가 존재",
+      "ab=0인 b가 존재",
+      "a가 반드시 scalar"
+    ],
+    "en": [
+      "What does it mean for an element a of a unital algebra to be invertible?",
+      "It means that a two-sided inverse exists.",
+      "There exists b such that ab=ba=1",
+      "There exists b such that ab=0",
+      "a must be a scalar"
+    ]
+  },
+  "fill.banach-algebra.q03": {
+    "source": [
+      "commutative unital complex Banach algebra의 character란?",
+      "unit을 1로 보내는 scalar algebra homomorphism이다.",
+      "nonzero multiplicative complex-linear functional",
+      "모든 bounded linear maps",
+      "항상 zero map"
+    ],
+    "en": [
+      "What is a character on a commutative unital complex Banach algebra?",
+      "It is a scalar-valued algebra homomorphism sending the unit to 1.",
+      "A nonzero multiplicative complex-linear functional",
+      "Any bounded linear map",
+      "Always the zero map"
+    ]
+  },
+  "fill.banach-algebra.q04": {
+    "source": [
+      "unital Banach algebra에서 ‖a‖<1일 때 1−a는?",
+      "Neumann series Σa^n으로 inverse를 얻는다.",
+      "invertible",
+      "항상 noninvertible",
+      "항상 zero"
+    ],
+    "en": [
+      "In a unital Banach algebra, what can be said about 1−a if ‖a‖<1?",
+      "The Neumann series Σa^n gives its inverse.",
+      "Invertible",
+      "Always noninvertible",
+      "Always zero"
+    ]
+  },
+  "fill.banach-algebra.q05": {
+    "source": [
+      "C([0,1])에서 f(t)=1+t의 pointwise inverse는?",
+      "f가 nowhere zero이다.",
+      "1/(1+t)",
+      "1−t",
+      "−f(t)"
+    ],
+    "en": [
+      "In C([0,1]), what is the pointwise inverse of f(t)=1+t?",
+      "The function f is nowhere zero.",
+      "1/(1+t)",
+      "1−t",
+      "−f(t)"
+    ]
+  },
+  "fill.banach-algebra.q06": {
+    "source": [
+      "commutative unital Banach algebra의 character χ에서 a가 invertible이면 χ(a)는?",
+      "χ(a)χ(a⁻¹)=χ(1)=1이다.",
+      "nonzero",
+      "항상 zero",
+      "항상 1"
+    ],
+    "en": [
+      "For a character χ on a commutative unital Banach algebra, what can be said about χ(a) if a is invertible?",
+      "We have χ(a)χ(a⁻¹)=χ(1)=1.",
+      "Nonzero",
+      "Always zero",
+      "Always 1"
+    ]
+  },
+  "fill.riemann-mapping.q01": {
+    "source": [
+      "domain in C의 표준 의미는?",
+      "open과 connected 조건이다.",
+      "nonempty connected open subset",
+      "arbitrary closed subset",
+      "항상 compact set"
+    ],
+    "en": [
+      "What is the standard meaning of a domain in C?",
+      "It must be open and connected.",
+      "A nonempty connected open subset",
+      "An arbitrary closed subset",
+      "Always a compact set"
+    ]
+  },
+  "fill.riemann-mapping.q02": {
+    "source": [
+      "conformal bijection between plane domains의 complex analytic 조건은?",
+      "holomorphic inverse가 존재한다.",
+      "biholomorphic map",
+      "arbitrary real-linear bijection",
+      "항상 translation"
+    ],
+    "en": [
+      "What is the complex-analytic condition for a conformal bijection between plane domains?",
+      "Its inverse is holomorphic.",
+      "A biholomorphic map",
+      "An arbitrary real-linear bijection",
+      "Always a translation"
+    ]
+  },
+  "fill.riemann-mapping.q03": {
+    "source": [
+      "unit disk의 automorphism이란?",
+      "holomorphic isomorphism이다.",
+      "disk에서 자신으로의 biholomorphism",
+      "모든 holomorphic self-map",
+      "constant self-map"
+    ],
+    "en": [
+      "What is an automorphism of the unit disk?",
+      "It is a holomorphic isomorphism.",
+      "A biholomorphism from the disk onto itself",
+      "Any holomorphic self-map",
+      "A constant self-map"
+    ]
+  },
+  "fill.riemann-mapping.q04": {
+    "source": [
+      "Riemann mapping theorem의 domain 가정은?",
+      "proper simply connected domain은 disk와 biholomorphic이다.",
+      "simply connected proper domain of C",
+      "모든 domain including C",
+      "모든 disconnected open sets"
+    ],
+    "en": [
+      "What is the domain hypothesis of the Riemann mapping theorem?",
+      "A proper simply connected domain is biholomorphic to the disk.",
+      "A simply connected proper domain of C",
+      "Every domain, including C",
+      "All disconnected open sets"
+    ]
+  },
+  "fill.riemann-mapping.q05": {
+    "source": [
+      "upper half-plane에서 disk로 가는 map (z−i)/(z+i)의 i에서 값은?",
+      "분자가 0이다."
+    ],
+    "en": [
+      "What is the value at i of the map (z−i)/(z+i) from the upper half-plane to the disk?",
+      "The numerator is zero."
+    ]
+  },
+  "fill.riemann-mapping.q06": {
+    "source": [
+      "unit disk automorphism f가 f(0)=0이고 f'(0)>0 real이면?",
+      "Schwarz lemma의 equality case로 rotation이고 양의 derivative는 1이다.",
+      "identity",
+      "항상 f(z)=z²",
+      "항상 f(z)=−z"
+    ],
+    "en": [
+      "What is a unit disk automorphism f satisfying f(0)=0 and f'(0)>0 real?",
+      "By the equality case of Schwarz's lemma, f is a rotation, and its positive derivative must be 1.",
+      "The identity",
+      "Always f(z)=z²",
+      "Always f(z)=−z"
+    ]
   }
 });
