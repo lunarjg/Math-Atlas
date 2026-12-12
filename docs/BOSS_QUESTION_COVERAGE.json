@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 5792,
-    "distinctPrompts": 5645,
+    "registeredIds": 6566,
+    "distinctPrompts": 6419,
     "rolesById": {
-      "chapter": 4188,
+      "chapter": 4962,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 4072,
+      "chapter": 4846,
       "shared": 1292,
       "synthesis": 281
     },
@@ -23,16 +23,16 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 5729,
-    "assignedDistinctPrompts": 5583,
+    "assignedIds": 6517,
+    "assignedDistinctPrompts": 6371,
     "assignedDistinctRole": {
-      "chapter": 4010,
+      "chapter": 4798,
       "shared": 1292,
       "synthesis": 281
     },
     "assignedBossWritten": 467,
-    "unassignedIds": 63,
-    "unassignedDistinctPrompts": 62,
+    "unassignedIds": 49,
+    "unassignedDistinctPrompts": 49,
     "fieldsWithFifteenCandidates": 51
   },
   "byBook": [
@@ -112,7 +112,7 @@
       "id": "fraleigh",
       "field": "general-algebra",
       "totalChapters": 57,
-      "coveredChapters": 30,
+      "coveredChapters": 57,
       "candidates": 56,
       "synthesis": 15
     },
@@ -128,7 +128,7 @@
       "id": "hunger",
       "field": "general-algebra",
       "totalChapters": 11,
-      "coveredChapters": 8,
+      "coveredChapters": 11,
       "candidates": 33,
       "synthesis": 8
     },
@@ -136,7 +136,7 @@
       "id": "lang",
       "field": "general-algebra",
       "totalChapters": 21,
-      "coveredChapters": 11,
+      "coveredChapters": 21,
       "candidates": 47,
       "synthesis": 13
     },
@@ -168,7 +168,7 @@
       "id": "oneill",
       "field": "diff-geom",
       "totalChapters": 8,
-      "coveredChapters": 5,
+      "coveredChapters": 8,
       "candidates": 12,
       "synthesis": 6
     },
@@ -192,7 +192,7 @@
       "id": "lee-riem",
       "field": "diff-geom",
       "totalChapters": 11,
-      "coveredChapters": 9,
+      "coveredChapters": 11,
       "candidates": 10,
       "synthesis": 3
     },
@@ -520,7 +520,7 @@
       "id": "rotman-ama",
       "field": "general-algebra",
       "totalChapters": 10,
-      "coveredChapters": 3,
+      "coveredChapters": 10,
       "candidates": 5,
       "synthesis": 2
     },
@@ -528,7 +528,7 @@
       "id": "grillet",
       "field": "general-algebra",
       "totalChapters": 16,
-      "coveredChapters": 9,
+      "coveredChapters": 16,
       "candidates": 33,
       "synthesis": 6
     },
@@ -680,7 +680,7 @@
       "id": "jost",
       "field": "diff-geom",
       "totalChapters": 11,
-      "coveredChapters": 8,
+      "coveredChapters": 11,
       "candidates": 23,
       "synthesis": 6
     },
@@ -800,9 +800,9 @@
       "id": "aluffi",
       "field": "general-algebra",
       "totalChapters": 9,
-      "coveredChapters": 7,
-      "candidates": 33,
-      "synthesis": 8
+      "coveredChapters": 9,
+      "candidates": 36,
+      "synthesis": 11
     },
     {
       "id": "apostol-ant",
@@ -896,7 +896,7 @@
       "id": "carmo-rg",
       "field": "diff-geom",
       "totalChapters": 14,
-      "coveredChapters": 11,
+      "coveredChapters": 14,
       "candidates": 29,
       "synthesis": 7
     },
@@ -1264,7 +1264,7 @@
       "id": "petersen",
       "field": "diff-geom",
       "totalChapters": 12,
-      "coveredChapters": 9,
+      "coveredChapters": 12,
       "candidates": 23,
       "synthesis": 6
     },
@@ -1760,7 +1760,7 @@
       "id": "chavel",
       "field": "diff-geom",
       "totalChapters": 9,
-      "coveredChapters": 5,
+      "coveredChapters": 9,
       "candidates": 15,
       "synthesis": 4
     },
@@ -1768,7 +1768,7 @@
       "id": "cheeger-ebin",
       "field": "diff-geom",
       "totalChapters": 9,
-      "coveredChapters": 3,
+      "coveredChapters": 9,
       "candidates": 8,
       "synthesis": 2
     },
@@ -2352,7 +2352,7 @@
       "id": "kn1",
       "field": "diff-geom",
       "totalChapters": 6,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 4,
       "synthesis": 0
     },
@@ -2360,7 +2360,7 @@
       "id": "kn2",
       "field": "diff-geom",
       "totalChapters": 6,
-      "coveredChapters": 2,
+      "coveredChapters": 6,
       "candidates": 15,
       "synthesis": 2
     },
