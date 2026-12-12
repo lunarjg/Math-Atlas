@@ -560,5 +560,565 @@ MA.quizEnglish.register({
       "3",
       "6"
     ]
+  },
+  "vw-vdw.legacy-1": {
+    "source": [
+      "n×n 이중확률행렬 A의 퍼머넌트에 대한 판 데르 바르던 하한은?",
+      "모든 항이 1/n인 행렬이 n!/nⁿ을 달성한다.",
+      "n!/nⁿ",
+      "1/n!",
+      "n!"
+    ],
+    "en": [
+      "What is the van der Waerden lower bound for the permanent of an \\(n\\times n\\) doubly stochastic matrix \\(A\\)?",
+      "The matrix with every entry equal to \\(1/n\\) attains \\(n!/n^n\\).",
+      "\\(n!/n^n\\)",
+      "\\(1/n!\\)",
+      "\\(n!\\)"
+    ]
+  },
+  "vw-vdw.legacy-2": {
+    "source": [
+      "3×3 행렬의 모든 항이 1/3이다. 퍼머넌트는?",
+      "6개의 순열에서 각각 1/27을 더한다.",
+      "2/9",
+      "1/3",
+      "1/27"
+    ],
+    "en": [
+      "Every entry of a \\(3\\times3\\) matrix equals \\(1/3\\). What is its permanent?",
+      "Each of the six permutations contributes \\(1/27\\).",
+      "\\(2/9\\)",
+      "\\(1/3\\)",
+      "\\(1/27\\)"
+    ]
+  },
+  "vw-vdw.legacy-3": {
+    "source": [
+      "이중확률행렬의 정의는?",
+      "두 방향의 합 제약이 모두 필요하다.",
+      "비음수이고 각 행합과 열합이 모두 1이다",
+      "대칭이고 대각선이 모두 1이다",
+      "각 행합만 1이면 된다"
+    ],
+    "en": [
+      "What is the definition of a doubly stochastic matrix?",
+      "Both sets of sum constraints are required.",
+      "It is nonnegative, and every row sum and column sum is one.",
+      "It is symmetric, with every diagonal entry equal to one.",
+      "Only the row sums need to equal one."
+    ]
+  },
+  "vw-vdw.legacy-4": {
+    "source": [
+      "[[t,1−t],[1−t,t]]의 퍼머넌트가 최소인 t는 (0≤t≤1)?",
+      "t²+(1−t)²=2(t−1/2)²+1/2이다.",
+      "1/2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "For which \\(t\\) is the permanent of \\(\\begin{pmatrix}t&1-t\\\\1-t&t\\end{pmatrix}\\) minimized, where \\(0\\le t\\le1\\)?",
+      "The permanent is \\(t^2+(1-t)^2=2(t-1/2)^2+1/2\\).",
+      "\\(1/2\\)",
+      "0",
+      "1"
+    ]
+  },
+  "vw-vdw.legacy-5": {
+    "source": [
+      "양쪽에 각각 n개 정점인 d-정칙 이분그래프(d>0)의 0–1 인접행렬을 이중확률로 만드는 방법은?",
+      "행합과 열합이 모두 d이다.",
+      "모든 항을 d로 나눈다",
+      "모든 항을 n!로 나눈다",
+      "전치만 한다"
+    ],
+    "en": [
+      "How can the \\(0\\)-\\(1\\) adjacency matrix of a \\(d\\)-regular bipartite graph with \\(n\\) vertices on each side, \\(d>0\\), be made doubly stochastic?",
+      "Every row and column sum equals \\(d\\).",
+      "Divide every entry by \\(d\\).",
+      "Divide every entry by \\(n!\\).",
+      "Simply transpose it."
+    ]
+  },
+  "vw-binarymat.legacy-1": {
+    "source": [
+      "0–1 행렬의 행합이 3,2,1이라면 모든 열합의 합은?",
+      "1인 항을 행별로 세거나 열별로 세도 같다.",
+      "6",
+      "3",
+      "9"
+    ],
+    "en": [
+      "If the row sums of a \\(0\\)-\\(1\\) matrix are \\(3,2,1\\), what is the sum of all column sums?",
+      "Counting the entries equal to one by rows or by columns gives the same result.",
+      "6",
+      "3",
+      "9"
+    ]
+  },
+  "vw-binarymat.legacy-2": {
+    "source": [
+      "행합과 열합을 보존하는 2×2 스위치는?",
+      "각 행과 열에서 1 하나를 빼고 하나를 더한다.",
+      "대각의 두 1과 나머지 두 0을 서로 뒤집는다",
+      "한 행의 모든 비트를 뒤집는다",
+      "아무 항이나 하나 바꾼다"
+    ],
+    "en": [
+      "Which \\(2\\times2\\) switch preserves row and column sums?",
+      "In each row and column, one entry changes from one to zero and one from zero to one.",
+      "Flip two diagonal ones and the other two zeros.",
+      "Flip every bit in one row.",
+      "Change an arbitrary single entry."
+    ]
+  },
+  "vw-binarymat.legacy-3": {
+    "source": [
+      "행합이 전부 1, 열합도 전부 1인 n×n 0–1 행렬은 몇 개인가?",
+      "각 행의 유일한 1이 서로 다른 열에 있어 순열행렬이다.",
+      "n!",
+      "2ⁿ",
+      "n²"
+    ],
+    "en": [
+      "How many \\(n\\times n\\) binary matrices have every row and column sum equal to one?",
+      "The unique ones in each row occupy distinct columns, giving a permutation matrix.",
+      "\\(n!\\)",
+      "\\(2^n\\)",
+      "\\(n^2\\)"
+    ]
+  },
+  "vw-binarymat.legacy-4": {
+    "source": [
+      "3×4 0–1 행렬의 한 열이 가질 수 있는 최대 열합은?",
+      "각 행이 해당 열에 최대 한 개의 1을 보탠다.",
+      "3",
+      "4",
+      "7"
+    ],
+    "en": [
+      "What is the largest possible column sum of a \\(3\\times4\\) binary matrix?",
+      "Each row contributes at most one to that column.",
+      "3",
+      "4",
+      "7"
+    ]
+  },
+  "vw-binarymat.legacy-5": {
+    "source": [
+      "행마다 합 2이고 열마다 합 3인 6×b 행렬이라면 b는?",
+      "행으로 센 12와 열로 센 3b가 같다.",
+      "4",
+      "9",
+      "6"
+    ],
+    "en": [
+      "A \\(6\\times b\\) matrix has every row sum equal to two and every column sum equal to three. What is \\(b\\)?",
+      "Counting by rows gives \\(12\\), and counting by columns gives \\(3b\\).",
+      "4",
+      "9",
+      "6"
+    ]
+  },
+  "vw-latin.legacy-1": {
+    "source": [
+      "차수 n인 라틴 방진에서 한 기호가 전체 표에 나오는 횟수는?",
+      "각 행에 정확히 한 번씩 나온다.",
+      "n",
+      "n²",
+      "1"
+    ],
+    "en": [
+      "How many times does a given symbol occur in the entire Latin square of order \\(n\\)?",
+      "It occurs exactly once in each row.",
+      "\\(n\\)",
+      "\\(n^2\\)",
+      "1"
+    ]
+  },
+  "vw-latin.legacy-2": {
+    "source": [
+      "ℤ/nℤ에서 L(i,j)=i+j로 만든 표가 라틴 방진인 이유는?",
+      "고정한 한 좌표를 더하는 연산은 어느 n에서도 순열이다.",
+      "각 행과 열에서 덧셈 이동이 전단사다",
+      "n이 반드시 소수다",
+      "모든 원소가 자기 자신의 역원이다"
+    ],
+    "en": [
+      "Why is the table defined by \\(L(i,j)=i+j\\) in \\(\\mathbb Z/n\\mathbb Z\\) a Latin square?",
+      "Adding a fixed coordinate gives a permutation for every \\(n\\).",
+      "Addition by a fixed element is a bijection in each row and column.",
+      "\\(n\\) must be prime.",
+      "Every element is its own inverse."
+    ]
+  },
+  "vw-latin.legacy-3": {
+    "source": [
+      "라틴 방진의 한 행과 다른 행을 통째로 바꾸면?",
+      "행의 내용과 각 열의 기호 집합이 보존된다.",
+      "여전히 라틴 방진이다",
+      "열마다 기호가 반드시 중복된다",
+      "차수가 1 감소한다"
+    ],
+    "en": [
+      "What happens if two entire rows of a Latin square are interchanged?",
+      "The row contents and the set of symbols in each column are preserved.",
+      "It is still a Latin square.",
+      "Every column must now contain repeated symbols.",
+      "Its order decreases by one."
+    ]
+  },
+  "vw-latin.legacy-4": {
+    "source": [
+      "차수 3인 라틴 방진의 한 행이 1,3,□이다. 빈칸은?",
+      "한 행에 세 기호가 모두 한 번씩 있어야 한다.",
+      "2",
+      "1",
+      "3"
+    ],
+    "en": [
+      "A row of a Latin square of order three is \\(1,3,\\square\\). What fills the blank?",
+      "All three symbols must occur exactly once in each row.",
+      "2",
+      "1",
+      "3"
+    ]
+  },
+  "vw-latin.legacy-5": {
+    "source": [
+      "n×n 라틴 방진은 Kₙ,ₙ의 변을 어떻게 분해하는 것과 같은가?",
+      "한 기호는 각 행 정점과 열 정점에 한 번씩 접한다.",
+      "기호마다 하나씩 총 n개의 완전매칭",
+      "n개의 생성트리",
+      "n개의 삼각형"
+    ],
+    "en": [
+      "An \\(n\\times n\\) Latin square is equivalent to which decomposition of the edges of \\(K_{n,n}\\)?",
+      "Each symbol is incident exactly once to each row vertex and each column vertex.",
+      "\\(n\\) perfect matchings, one for each symbol",
+      "\\(n\\) spanning trees",
+      "\\(n\\) triangles"
+    ]
+  },
+  "vw-hadamard.legacy-1": {
+    "source": [
+      "차수 n의 ±1 아다마르 행렬 H가 만족하는 식은?",
+      "행은 서로 직교하고 각 행의 제곱 노름은 n이다.",
+      "HHᵀ=nI",
+      "HHᵀ=I",
+      "HHᵀ=nJ (J는 전부 1)"
+    ],
+    "en": [
+      "What equation does a \\(\\pm1\\) Hadamard matrix \\(H\\) of order \\(n\\) satisfy?",
+      "The rows are mutually orthogonal and each has squared norm \\(n\\).",
+      "\\(HH^T=nI\\)",
+      "\\(HH^T=I\\)",
+      "\\(HH^T=nJ\\), where \\(J\\) is all ones"
+    ]
+  },
+  "vw-hadamard.legacy-2": {
+    "source": [
+      "서로 직교하는 길이 8의 ±1 행 둘은 몇 좌표에서 다른가?",
+      "내적은 일치 좌표 수에서 불일치 좌표 수를 뺀 값이다.",
+      "4",
+      "2",
+      "8"
+    ],
+    "en": [
+      "In how many coordinates do two orthogonal \\(\\pm1\\) rows of length eight differ?",
+      "Their inner product equals the number of matching coordinates minus the number of differing coordinates.",
+      "4",
+      "2",
+      "8"
+    ]
+  },
+  "vw-hadamard.legacy-3": {
+    "source": [
+      "길이 2ᵐ인 이진 1차 리드·뮬러 부호 RM(1,m)의 차원은 (m≥1)?",
+      "상수항과 m개의 일차항 계수를 고른다.",
+      "m+1",
+      "2ᵐ+1",
+      "m−1"
+    ],
+    "en": [
+      "What is the dimension of the binary first-order Reed–Muller code \\(RM(1,m)\\) of length \\(2^m\\), where \\(m\\ge1\\)?",
+      "Choose the constant coefficient and the \\(m\\) linear coefficients.",
+      "\\(m+1\\)",
+      "\\(2^m+1\\)",
+      "\\(m-1\\)"
+    ]
+  },
+  "vw-hadamard.legacy-4": {
+    "source": [
+      "RM(1,3)에서 상수가 아닌 아핀 함수의 해밍 무게는?",
+      "8개의 입력 중 절반에서 1이다.",
+      "4",
+      "3",
+      "8"
+    ],
+    "en": [
+      "What is the Hamming weight of a nonconstant affine function in \\(RM(1,3)\\)?",
+      "It equals one on half of the eight inputs.",
+      "4",
+      "3",
+      "8"
+    ]
+  },
+  "vw-hadamard.legacy-5": {
+    "source": [
+      "H가 아다마르 행렬이면 [[H,H],[H,−H]]의 차수는?",
+      "위·아래 행 블록 사이의 내적은 두 항이 상쇄된다.",
+      "2n",
+      "n+1",
+      "n²이면 항상 같다"
+    ],
+    "en": [
+      "If \\(H\\) is a Hadamard matrix, what is the order of \\(\\begin{pmatrix}H&H\\\\H&-H\\end{pmatrix}\\)?",
+      "The two terms in an inner product between the upper and lower row blocks cancel.",
+      "\\(2n\\)",
+      "\\(n+1\\)",
+      "Always \\(n^2\\)"
+    ]
+  },
+  "vw-design.legacy-1": {
+    "source": [
+      "2-(7,3,1) 설계에서 한 점이 들어 있는 블록 수는?",
+      "r(k−1)=λ(v−1)에 따라 2r=6이다.",
+      "3",
+      "7",
+      "2"
+    ],
+    "en": [
+      "In a \\(2\\)-\\((7,3,1)\\) design, how many blocks contain a given point?",
+      "The identity \\(r(k-1)=\\lambda(v-1)\\) gives \\(2r=6\\).",
+      "3",
+      "7",
+      "2"
+    ]
+  },
+  "vw-design.legacy-2": {
+    "source": [
+      "2-(7,3,1) 설계의 블록 수는?",
+      "점 쌍 21개를 블록마다 3쌍씩 한 번 덮는다.",
+      "7",
+      "3",
+      "21"
+    ],
+    "en": [
+      "How many blocks are in a \\(2\\)-\\((7,3,1)\\) design?",
+      "Each of the 21 pairs of points is covered once, and each block covers three pairs.",
+      "7",
+      "3",
+      "21"
+    ]
+  },
+  "vw-design.legacy-3": {
+    "source": [
+      "2-(v,k,λ) 설계에서 매개변수 λ의 뜻은?",
+      "모든 점 쌍에 대해 같은 횟수를 요구한다.",
+      "서로 다른 두 점을 함께 포함하는 블록 수",
+      "한 블록의 원소 수",
+      "총 블록 수"
+    ],
+    "en": [
+      "What does the parameter \\(\\lambda\\) mean in a \\(2\\)-\\((v,k,\\lambda)\\) design?",
+      "Every pair of points is required to occur equally often.",
+      "The number of blocks containing a given pair of distinct points",
+      "The number of elements in a block",
+      "The total number of blocks"
+    ]
+  },
+  "vw-design.legacy-4": {
+    "source": [
+      "v개의 점, b개의 블록, 블록 크기 k, 점별 반복수 r에서 성립하는 식은?",
+      "점과 그 점을 포함하는 블록의 쌍을 두 방향으로 센다.",
+      "vr=bk",
+      "vk=br",
+      "v+b=r+k"
+    ],
+    "en": [
+      "For \\(v\\) points, \\(b\\) blocks, block size \\(k\\), and replication number \\(r\\), which equation holds?",
+      "Count incident point-block pairs in two ways.",
+      "\\(vr=bk\\)",
+      "\\(vk=br\\)",
+      "\\(v+b=r+k\\)"
+    ]
+  },
+  "vw-design.legacy-5": {
+    "source": [
+      "비자명한 2-설계에서 피셔 부등식은?",
+      "점-블록 연결행렬의 행이 독립이므로 열 수는 행 수 이상이다.",
+      "b≥v",
+      "b<v",
+      "b=2v"
+    ],
+    "en": [
+      "What is Fisher's inequality for a nontrivial \\(2\\)-design?",
+      "The rows of the point-block incidence matrix are independent, so there are at least as many columns as rows.",
+      "\\(b\\ge v\\)",
+      "\\(b<v\\)",
+      "\\(b=2v\\)"
+    ]
+  },
+  "vw-coding.legacy-1": {
+    "source": [
+      "블록 B의 지시벡터와 C의 지시벡터의 해밍 거리는?",
+      "한 좌표가 다른 것은 두 블록 중 한 곳에만 그 점이 있을 때다.",
+      "대칭차 B△C의 크기",
+      "교집합의 크기",
+      "합집합의 크기"
+    ],
+    "en": [
+      "What is the Hamming distance between the indicator vectors of blocks \\(B\\) and \\(C\\)?",
+      "A coordinate differs exactly when the corresponding point belongs to just one of the two blocks.",
+      "The cardinality of the symmetric difference \\(B\\triangle C\\)",
+      "The cardinality of their intersection",
+      "The cardinality of their union"
+    ]
+  },
+  "vw-coding.legacy-2": {
+    "source": [
+      "길이 v의 무게 k인 두 이진어의 지지집합 교집합 크기가 t이면 거리는?",
+      "한쪽에만 있는 좌표가 양쪽 각각 k−t개다.",
+      "2(k−t)",
+      "k+t",
+      "2k+t"
+    ],
+    "en": [
+      "Two binary words of length \\(v\\) and weight \\(k\\) have supports whose intersection has size \\(t\\). What is their distance?",
+      "Each support has \\(k-t\\) coordinates not in the other.",
+      "\\(2(k-t)\\)",
+      "\\(k+t\\)",
+      "\\(2k+t\\)"
+    ]
+  },
+  "vw-coding.legacy-3": {
+    "source": [
+      "최소거리 5인 부호로 반드시 정정할 수 있는 오류 수는?",
+      "반지름 2인 해밍 공들은 서로 겹치지 않는다.",
+      "2",
+      "3",
+      "4"
+    ],
+    "en": [
+      "How many errors can a code of minimum distance five always correct?",
+      "Hamming balls of radius two are disjoint.",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "vw-coding.legacy-4": {
+    "source": [
+      "무게 3인 부호어의 지지집합들이 2-(7,3,1) 설계를 이룬다. 고정된 두 좌표가 함께 1인 부호어 수는?",
+      "두 점이 함께 들어 있는 블록 수는 λ=1이다.",
+      "1",
+      "3",
+      "7"
+    ],
+    "en": [
+      "The supports of codewords of weight three form a \\(2\\)-\\((7,3,1)\\) design. How many codewords have ones in both of two fixed coordinates?",
+      "The number of blocks containing both points is \\(\\lambda=1\\).",
+      "1",
+      "3",
+      "7"
+    ]
+  },
+  "vw-coding.legacy-5": {
+    "source": [
+      "서로 다른 모든 블록의 교집합 크기가 같은 균일 블록족의 지시벡터들은?",
+      "해밍 거리는 두 블록 크기와 교집합 크기로 결정된다.",
+      "서로 같은 거리에 있다",
+      "모두 같은 벡터다",
+      "항상 선형부호를 이룬다"
+    ],
+    "en": [
+      "What is true of the indicator vectors of a uniform family of blocks in which every pair of distinct blocks has the same intersection size?",
+      "The Hamming distance is determined by the two block sizes and the intersection size.",
+      "They are mutually equidistant.",
+      "They are all the same vector.",
+      "They always form a linear code."
+    ]
+  },
+  "vw-srg.legacy-1": {
+    "source": [
+      "강정칙 그래프 (v,k,λ,μ)에서 인접한 두 정점의 공통 이웃 수는?",
+      "λ는 인접한 쌍에, μ는 비인접한 쌍에 사용한다.",
+      "λ",
+      "μ",
+      "k−λ"
+    ],
+    "en": [
+      "In a strongly regular graph with parameters \\((v,k,\\lambda,\\mu)\\), how many common neighbors do two adjacent vertices have?",
+      "The parameter \\(\\lambda\\) applies to adjacent pairs, and \\(\\mu\\) to nonadjacent pairs.",
+      "\\(\\lambda\\)",
+      "\\(\\mu\\)",
+      "\\(k-\\lambda\\)"
+    ]
+  },
+  "vw-srg.legacy-2": {
+    "source": [
+      "5-순환 C₅의 강정칙 매개변수는?",
+      "삼각형은 없고 비인접한 두 정점은 한 이웃을 공유한다.",
+      "(5,2,0,1)",
+      "(5,2,1,0)",
+      "(5,4,3,2)"
+    ],
+    "en": [
+      "What are the strongly regular parameters of the cycle \\(C_5\\)?",
+      "There are no triangles, and two nonadjacent vertices share one neighbor.",
+      "\\((5,2,0,1)\\)",
+      "\\((5,2,1,0)\\)",
+      "\\((5,4,3,2)\\)"
+    ]
+  },
+  "vw-srg.legacy-3": {
+    "source": [
+      "강정칙 그래프에서 고정한 정점의 이웃과 비이웃 사이 변 수를 이중계수한 식은?",
+      "각 이웃은 출발점과 λ개 공통 이웃 이외의 변으로 비이웃에 닿는다.",
+      "k(k−λ−1)=(v−k−1)μ",
+      "kλ=(v−1)μ",
+      "vλ=kμ"
+    ],
+    "en": [
+      "Which identity follows by double-counting edges between the neighbors and nonneighbors of a fixed vertex in a strongly regular graph?",
+      "Each neighbor is joined to the fixed vertex and to \\(\\lambda\\) common neighbors; its remaining edges lead to nonneighbors.",
+      "\\(k(k-\\lambda-1)=(v-k-1)\\mu\\)",
+      "\\(k\\lambda=(v-1)\\mu\\)",
+      "\\(v\\lambda=k\\mu\\)"
+    ]
+  },
+  "vw-srg.legacy-4": {
+    "source": [
+      "단순그래프의 인접행렬 A에서 i≠j일 때 (A²)ᵢⱼ는?",
+      "길이 2인 보행의 중간 정점을 센다.",
+      "두 정점의 공통 이웃 수",
+      "최단거리",
+      "두 정점의 차수의 합"
+    ],
+    "en": [
+      "For the adjacency matrix \\(A\\) of a simple graph, what is \\((A^2)_{ij}\\) when \\(i\\ne j\\)?",
+      "It counts intermediate vertices of walks of length two.",
+      "The number of common neighbors of the two vertices",
+      "The shortest-path distance",
+      "The sum of their degrees"
+    ]
+  },
+  "vw-srg.legacy-5": {
+    "source": [
+      "부분기하 pg(s,t,α)의 점 그래프에서 한 점에 t+1개 직선이 지나고 선마다 s+1개 점이 있다. 그 점의 차수는?",
+      "각 직선에 다른 점이 s개이고 두 점은 둘 이상의 직선을 공유하지 않는다.",
+      "s(t+1)",
+      "t(s+1)",
+      "st"
+    ],
+    "en": [
+      "In the point graph of a partial geometry \\(pg(s,t,\\alpha)\\), each point lies on \\(t+1\\) lines, each containing \\(s+1\\) points. What is the degree of a point?",
+      "Each line contains \\(s\\) other points, and two points share at most one line.",
+      "\\(s(t+1)\\)",
+      "\\(t(s+1)\\)",
+      "\\(st\\)"
+    ]
   }
 });
