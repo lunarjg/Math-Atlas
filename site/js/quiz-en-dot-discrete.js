@@ -2720,5 +2720,485 @@ MA.quizEnglish.register({
       "abba",
       "baaa"
     ]
+  },
+  "di-fib.legacy-1": {
+    "source": [
+      "F₀=0, F₁=1일 때 F₇−F₆은?",
+      "점화식에서 차는 F₅=5다.",
+      "5",
+      "8",
+      "3"
+    ],
+    "en": [
+      "If \\(F_0=0\\) and \\(F_1=1\\), what is \\(F_7-F_6\\)?",
+      "By the recurrence, the difference is \\(F_5=5\\).",
+      "\\(5\\)",
+      "\\(8\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-fib.legacy-2": {
+    "source": [
+      "한 번에 1칸 또는 2칸 오를 때 4칸 계단을 오르는 방법은 몇 개인가?",
+      "마지막에 1칸 오르는 3가지와 2칸 오르는 2가지를 더한다.",
+      "5",
+      "4",
+      "6"
+    ],
+    "en": [
+      "How many ways can you climb a four-step staircase if you take one or two steps at a time?",
+      "There are three ways to finish with a one-step move and two ways to finish with a two-step move.",
+      "\\(5\\)",
+      "\\(4\\)",
+      "\\(6\\)"
+    ]
+  },
+  "di-fib.legacy-3": {
+    "source": [
+      "Fₙ=Fₙ₋₁+Fₙ₋₂에 rⁿ을 대입하면 특성방정식은?",
+      "양변을 r의 n−2승으로 나누면 된다.",
+      "r²=r+1",
+      "r²=2r",
+      "r=r²+1"
+    ],
+    "en": [
+      "What characteristic equation results from substituting \\(r^n\\) into \\(F_n=F_{n-1}+F_{n-2}\\)?",
+      "Divide both sides by \\(r^{n-2}\\).",
+      "\\(r^2=r+1\\)",
+      "\\(r^2=2r\\)",
+      "\\(r=r^2+1\\)"
+    ]
+  },
+  "di-fib.legacy-4": {
+    "source": [
+      "F₀=0, F₁=1인 피보나치 수열에서 F₁+⋯+Fₙ은?",
+      "Fₖ=Fₖ₊₂−Fₖ₊₁를 합하면 가운데 항들이 소거된다.",
+      "Fₙ₊₂−1",
+      "Fₙ₊₁+1",
+      "2Fₙ"
+    ],
+    "en": [
+      "For the Fibonacci sequence with \\(F_0=0\\) and \\(F_1=1\\), what is \\(F_1+\\cdots+F_n\\)?",
+      "Sum \\(F_k=F_{k+2}-F_{k+1}\\); the intermediate terms cancel.",
+      "\\(F_{n+2}-1\\)",
+      "\\(F_{n+1}+1\\)",
+      "\\(2F_n\\)"
+    ]
+  },
+  "di-fib.legacy-5": {
+    "source": [
+      "한 줄의 인접한 1이 없는 길이 3 이진 문자열 수는?",
+      "000,001,010,100,101이다. 끝이 0인 경우와 01인 경우로 나눌 수도 있다.",
+      "5",
+      "4",
+      "6"
+    ],
+    "en": [
+      "How many binary strings of length \\(3\\) have no consecutive ones?",
+      "They are \\(000,001,010,100,101\\). You can also count strings ending in \\(0\\) and those ending in \\(01\\) separately.",
+      "\\(5\\)",
+      "\\(4\\)",
+      "\\(6\\)"
+    ]
+  },
+  "di-mst.legacy-1": {
+    "source": [
+      "세 변의 가중치가 2,3,8인 삼각형 그래프의 최소 신장 트리 가중치는?",
+      "가장 싼 두 변으로 이미 세 정점이 연결된다.",
+      "5",
+      "10",
+      "11"
+    ],
+    "en": [
+      "A triangle has edge weights \\(2,3,8\\). What is the weight of a minimum spanning tree?",
+      "The two lightest edges already connect all three vertices.",
+      "\\(5\\)",
+      "\\(10\\)",
+      "\\(11\\)"
+    ]
+  },
+  "di-mst.legacy-2": {
+    "source": [
+      "프림 알고리즘에서 현재 트리의 정점 집합 S를 확장할 때 고르는 변은?",
+      "현재 절단을 가로지르는 안전한 변을 골라 새 정점을 연결한다.",
+      "S와 바깥을 잇는 최소 가중치 변",
+      "S 내부의 최소 가중치 변",
+      "그래프 전체의 최대 가중치 변"
+    ],
+    "en": [
+      "Which edge does Prim's algorithm choose to grow a tree whose current vertex set is \\(S\\)?",
+      "It picks a safe edge crossing the current cut and thereby adds a new vertex.",
+      "A lightest edge from \\(S\\) to its complement",
+      "A lightest edge within \\(S\\)",
+      "A heaviest edge in the graph"
+    ]
+  },
+  "di-mst.legacy-3": {
+    "source": [
+      "가중치가 모두 다른 연결 그래프에서 한 사이클의 가장 무거운 변은?",
+      "그 변을 포함한 트리에서 사이클의 더 싼 변으로 교환할 수 있다.",
+      "최소 신장 트리에 들어갈 수 없다",
+      "모든 신장 트리에 들어간다",
+      "항상 다리다"
+    ],
+    "en": [
+      "In a connected graph with distinct edge weights, what can you say about the heaviest edge on a cycle?",
+      "In any tree containing that edge, it can be exchanged for a lighter edge of the cycle.",
+      "It belongs to no minimum spanning tree.",
+      "It belongs to every spanning tree.",
+      "It is always a bridge."
+    ]
+  },
+  "di-mst.legacy-4": {
+    "source": [
+      "연결 그래프의 모든 변 가중치에 같은 7을 더하면 최소 신장 트리 집합은?",
+      "모든 신장 트리가 똑같이 7(n−1)만큼 비싸진다.",
+      "그대로다",
+      "항상 달라진다",
+      "트리가 하나도 남지 않는다"
+    ],
+    "en": [
+      "What happens to the set of minimum spanning trees when \\(7\\) is added to every edge weight of a connected graph?",
+      "The weight of every spanning tree goes up by \\(7(n-1)\\).",
+      "It stays the same.",
+      "It always changes.",
+      "No spanning trees remain."
+    ]
+  },
+  "di-mst.legacy-5": {
+    "source": [
+      "연결 가중 그래프에서 다리는 최소 신장 트리에 몇 번 포함되는가? 트리 하나를 기준으로 답하자.",
+      "다리를 빼면 양쪽 성분을 연결할 다른 변이 없다.",
+      "반드시 한 번",
+      "항상 0번",
+      "가중치가 양수면 0번"
+    ],
+    "en": [
+      "How many times does a bridge of a connected weighted graph occur in a given minimum spanning tree?",
+      "Removing the bridge leaves two components with no other edge between them.",
+      "Exactly once",
+      "Never",
+      "Never if its weight is positive"
+    ]
+  },
+  "di-geometry.legacy-1": {
+    "source": [
+      "평면의 5점 중 어느 세 점도 한 직선 위에 있지 않다. 두 점으로 결정되는 직선 수는?",
+      "각 점 쌍이 서로 다른 직선을 결정한다.",
+      "10",
+      "20",
+      "5"
+    ],
+    "en": [
+      "Five points in the plane have no three collinear. How many lines do they determine?",
+      "Each pair of points determines a distinct line.",
+      "\\(10\\)",
+      "\\(20\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-geometry.legacy-2": {
+    "source": [
+      "볼록 육각형의 대각선 수는?",
+      "점 쌍 15개에서 변 6개를 뺀다.",
+      "9",
+      "6",
+      "15"
+    ],
+    "en": [
+      "How many diagonals does a convex hexagon have?",
+      "Of the \\(15\\) vertex pairs, \\(6\\) are sides.",
+      "\\(9\\)",
+      "\\(6\\)",
+      "\\(15\\)"
+    ]
+  },
+  "di-geometry.legacy-3": {
+    "source": [
+      "서로 평행한 쌍도, 한 점에서 동시에 만나는 세 직선도 없는 직선 4개가 평면을 나누는 영역 수는?",
+      "새 직선이 차례로 1,2,3,4개의 영역을 추가한다.",
+      "11",
+      "10",
+      "16"
+    ],
+    "en": [
+      "Four lines in the plane have no parallel pair and no three concurrent lines. How many regions do they form?",
+      "The four lines add \\(1,2,3,4\\) new regions, respectively.",
+      "\\(11\\)",
+      "\\(10\\)",
+      "\\(16\\)"
+    ]
+  },
+  "di-geometry.legacy-4": {
+    "source": [
+      "볼록 오각형의 내부에서 세 대각선이 한 점에서 만나지 않는다. 대각선의 내부 교차점 수는?",
+      "꼭짓점 4개를 고르면 그 사각형의 두 대각선이 한 번 교차한다.",
+      "5",
+      "10",
+      "3"
+    ],
+    "en": [
+      "No three diagonals of a convex pentagon meet at the same interior point. How many interior intersection points are there?",
+      "Every choice of four vertices determines a quadrilateral whose diagonals cross once.",
+      "\\(5\\)",
+      "\\(10\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-geometry.legacy-5": {
+    "source": [
+      "볼록 n각형을 교차하지 않는 대각선으로 삼각분할할 때 삼각형 개수는?",
+      "삼각형들의 내각 합이 원래 다각형의 내각 합 (n−2)π다.",
+      "n−2",
+      "n−3",
+      "n"
+    ],
+    "en": [
+      "How many triangles result from triangulating a convex \\(n\\)-gon using noncrossing diagonals?",
+      "The sum of the angles of all the triangles equals \\((n-2)\\pi\\), the polygon's interior angle sum.",
+      "\\(n-2\\)",
+      "\\(n-3\\)",
+      "\\(n\\)"
+    ]
+  },
+  "di-color.legacy-1": {
+    "source": [
+      "길이가 5인 사이클의 꼭짓점 색칠수는?",
+      "홀수 사이클은 2색이 불가능하고 세 번째 색 하나로 마무리할 수 있다.",
+      "3",
+      "2",
+      "5"
+    ],
+    "en": [
+      "What is the chromatic number of a cycle of length \\(5\\)?",
+      "An odd cycle cannot be colored with two colors, but using a third color on one vertex suffices.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-color.legacy-2": {
+    "source": [
+      "클릭 크기가 4인 그래프의 꼭짓점 색칠수에 대한 결론은?",
+      "클릭의 네 정점은 모든 쌍이 인접하므로 다른 색이어야 한다.",
+      "적어도 4다",
+      "정확히 4다",
+      "많아야 4다"
+    ],
+    "en": [
+      "A graph contains a clique of size \\(4\\). What follows about its chromatic number?",
+      "The four vertices of the clique are pairwise adjacent, so they need different colors.",
+      "It is at least \\(4\\).",
+      "It is exactly \\(4\\).",
+      "It is at most \\(4\\)."
+    ]
+  },
+  "di-color.legacy-3": {
+    "source": [
+      "변이 하나 이상 있는 이분 그래프의 꼭짓점 색칠수는?",
+      "두 부분에 서로 다른 색을 쓰면 되고 변 때문에 하나로는 안 된다.",
+      "2",
+      "1",
+      "분할 집합 크기의 합"
+    ],
+    "en": [
+      "What is the chromatic number of a bipartite graph with at least one edge?",
+      "Use one color for each part. A single edge rules out a one-coloring.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "The sum of the sizes of its two parts"
+    ]
+  },
+  "di-color.legacy-4": {
+    "source": [
+      "최대 차수 Δ인 단순 그래프를 순서대로 탐욕 색칠할 때 보장되는 색 수의 상한은?",
+      "이미 색칠한 이웃이 Δ개 이하여서 Δ+1색 중 하나가 남는다.",
+      "Δ+1",
+      "항상 Δ",
+      "항상 2"
+    ],
+    "en": [
+      "What upper bound on the number of colors is guaranteed by greedy vertex coloring of a simple graph with maximum degree \\(\\Delta\\)?",
+      "At most \\(\\Delta\\) neighbors have already been colored, so at least one of \\(\\Delta+1\\) colors remains available.",
+      "\\(\\Delta+1\\)",
+      "Always \\(\\Delta\\)",
+      "Always \\(2\\)"
+    ]
+  },
+  "di-color.legacy-5": {
+    "source": [
+      "평면 지도에서 변을 공유하는 두 지역만 다른 색을 요구한다. 이를 어떤 그래프로 바꾸는가?",
+      "서로 다른 색을 써야 하는 두 지역 쌍만 인접하게 만든다.",
+      "지역을 정점, 공유 경계를 변으로 둔 인접 그래프",
+      "꼭짓점만 한 점에서 만나도 무조건 변으로 잇는 그래프",
+      "모든 지역 쌍을 잇는 완전그래프"
+    ],
+    "en": [
+      "A planar map requires different colors only for regions that share a boundary segment. Which graph models the problem?",
+      "Join exactly those pairs of regions that must get different colors.",
+      "The graph with regions as vertices and shared boundary segments defining adjacency",
+      "The graph that also joins regions touching only at a point",
+      "The complete graph on the regions"
+    ]
+  },
+  "di-crypto.legacy-1": {
+    "source": [
+      "RSA의 작은 예에서 p=5, q=11을 택했다. n=pq의 오일러 φ(n)은?",
+      "서로 다른 소수의 곱이므로 φ(n)=(p−1)(q−1)=4·10이다.",
+      "40",
+      "55",
+      "50"
+    ],
+    "en": [
+      "In a toy RSA example, take \\(p=5\\), \\(q=11\\), and \\(n=pq\\). What is Euler's totient \\(\\varphi(n)\\)?",
+      "For two distinct primes, \\(\\varphi(pq)=(p-1)(q-1)=4\\cdot10\\).",
+      "\\(40\\)",
+      "\\(55\\)",
+      "\\(50\\)"
+    ]
+  },
+  "di-crypto.legacy-2": {
+    "source": [
+      "법 11에서 2⁵의 나머지는?",
+      "32=2·11+10이다.",
+      "10",
+      "9",
+      "3"
+    ],
+    "en": [
+      "What is the remainder of \\(2^5\\) modulo \\(11\\)?",
+      "\\(32=2\\cdot11+10\\).",
+      "\\(10\\)",
+      "\\(9\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-crypto.legacy-3": {
+    "source": [
+      "RSA에서 ed≡1 (mod 40)이고 e=3일 때 가능한 d는?",
+      "3·27=81=2·40+1이다.",
+      "27",
+      "13",
+      "17"
+    ],
+    "en": [
+      "In RSA, suppose \\(ed\\equiv1\\pmod{40}\\) and \\(e=3\\). Which value of \\(d\\) works?",
+      "\\(3\\cdot27=81=2\\cdot40+1\\).",
+      "\\(27\\)",
+      "\\(13\\)",
+      "\\(17\\)"
+    ]
+  },
+  "di-crypto.legacy-4": {
+    "source": [
+      "밑의 거듭제곱을 제곱-곱 방식으로 계산할 때 13의 이진 전개가 고르는 지수는?",
+      "13=8+4+1은 1101₂이다.",
+      "8,4,1",
+      "8,3,2",
+      "4,4,4,1만 가능"
+    ],
+    "en": [
+      "To compute the thirteenth power of a base by repeated squaring, which powers do you multiply together according to the binary expansion of \\(13\\)?",
+      "\\(13=8+4+1\\), or \\(1101_2\\) in binary.",
+      "\\(8,4,1\\)",
+      "\\(8,3,2\\)",
+      "Only \\(4,4,4,1\\)"
+    ]
+  },
+  "di-crypto.legacy-5": {
+    "source": [
+      "법 m에서 a의 곱셈 역원이 존재할 필요충분조건은?",
+      "베주 항등식으로 ax+my=1인 x가 있을 때 역원을 얻는다.",
+      "gcd(a,m)=1",
+      "a가 짝수다",
+      "a<m이다"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition for \\(a\\) to have a multiplicative inverse modulo \\(m\\)?",
+      "Bézout's identity gives an inverse \\(x\\) when \\(ax+my=1\\).",
+      "\\(\\gcd(a,m)=1\\)",
+      "\\(a\\) is even.",
+      "\\(a<m\\)."
+    ]
+  },
+  "di-boolean.legacy-1": {
+    "source": [
+      "불 대수에서 x∧(x∨y)를 간단히 하면?",
+      "흡수 법칙이며 x가 0일 때와 1일 때 나누어 확인할 수 있다.",
+      "x",
+      "y",
+      "x∨y"
+    ],
+    "en": [
+      "In Boolean algebra, what does \\(x\\land(x\\lor y)\\) simplify to?",
+      "This is the absorption law; check the cases \\(x=0\\) and \\(x=1\\).",
+      "\\(x\\)",
+      "\\(y\\)",
+      "\\(x\\lor y\\)"
+    ]
+  },
+  "di-boolean.legacy-2": {
+    "source": [
+      "입력이 둘 다 1일 때만 0을 출력하는 게이트는?",
+      "AND한 결과를 부정한다.",
+      "NAND",
+      "NOR",
+      "XOR"
+    ],
+    "en": [
+      "Which gate outputs \\(0\\) exactly when both inputs are \\(1\\)?",
+      "It negates the output of AND.",
+      "NAND",
+      "NOR",
+      "XOR"
+    ]
+  },
+  "di-boolean.legacy-3": {
+    "source": [
+      "x XOR y가 1이 되는 경우는?",
+      "배타적 논리합은 정확히 한 입력이 1일 때 참이다.",
+      "두 입력이 다르다",
+      "두 입력이 모두 1이다",
+      "두 입력이 같다"
+    ],
+    "en": [
+      "When does \\(x\\mathbin{\\mathrm{XOR}}y\\) equal \\(1\\)?",
+      "Exclusive OR is true exactly when one input is \\(1\\).",
+      "The two inputs differ.",
+      "Both inputs are \\(1\\).",
+      "The two inputs agree."
+    ]
+  },
+  "di-boolean.legacy-4": {
+    "source": [
+      "세 불 변수의 진리표에는 입력 행이 몇 개인가?",
+      "각 입력이 독립적으로 0 또는 1이다.",
+      "8",
+      "6",
+      "9"
+    ],
+    "en": [
+      "How many input rows are in the truth table for three Boolean variables?",
+      "Each variable can independently be \\(0\\) or \\(1\\).",
+      "\\(8\\)",
+      "\\(6\\)",
+      "\\(9\\)"
+    ]
+  },
+  "di-boolean.legacy-5": {
+    "source": [
+      "불 함수 ¬(x∧y)의 드모르간 표현은?",
+      "두 입력 중 적어도 하나가 거짓이면 논리곱의 부정은 참이다.",
+      "¬x∨¬y",
+      "¬x∧¬y",
+      "x∨y"
+    ],
+    "en": [
+      "Which expression is equivalent to \\(\\neg(x\\land y)\\) by De Morgan's law?",
+      "The negation of a conjunction is true when at least one input is false.",
+      "\\(\\neg x\\lor\\neg y\\)",
+      "\\(\\neg x\\land\\neg y\\)",
+      "\\(x\\lor y\\)"
+    ]
   }
 });
