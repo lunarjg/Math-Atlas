@@ -107,7 +107,8 @@ async function main() {
       await page.click('#hubFriends');
       await page.locator('.friend-panel .friends-heading').waitFor();
     };
-    await ranks(bob); await btn(bob,'친구').click();
+    await ranks(bob);
+    await online(bob).getByRole('button',{name:'친구',exact:true}).click();
     await expectText(bob, '레벨을 공개하지 않은 친구 1명은 순위에 없어요.');
     await ranks(alice);
     await alice.locator('#shareLevel').check();
