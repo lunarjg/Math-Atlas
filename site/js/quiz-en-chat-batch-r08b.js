@@ -2178,5 +2178,105 @@ MA.quizEnglish.register({
       "k×k",
       "k[x]"
     ]
+  },
+  "fill.coupling.q01": {
+    "source": [
+      "두 probability distributions μ,ν의 coupling은?",
+      "joint distribution을 선택하는 것이다.",
+      "marginals가 μ,ν인 joint probability law",
+      "두 laws의 차이",
+      "반드시 independent pair"
+    ],
+    "en": [
+      "What is a coupling of two probability distributions μ,ν?",
+      "It amounts to choosing a joint distribution.",
+      "A joint probability law with marginals μ,ν",
+      "The difference of the two laws",
+      "Necessarily an independent pair"
+    ]
+  },
+  "fill.coupling.q02": {
+    "source": [
+      "finite state space에서 total variation distance의 표준 formula는?",
+      "L¹ distance의 절반이다.",
+      "(1/2)Σ_x |μ(x)−ν(x)|",
+      "Σ_x μ(x)ν(x)",
+      "max_x μ(x) 항상"
+    ],
+    "en": [
+      "What is the standard formula for total variation distance on a finite state space?",
+      "It is half the L¹ distance.",
+      "(1/2)Σ_x |μ(x)−ν(x)|",
+      "Σ_x μ(x)ν(x)",
+      "Always max_x μ(x)"
+    ]
+  },
+  "fill.coupling.q03": {
+    "source": [
+      "coalescing Markov chain coupling에서 두 chains가 처음 만난 뒤의 조건은?",
+      "coupling을 같은 이후 randomness로 구성한다.",
+      "두 coupled chains가 만난 후 함께 움직이는 것",
+      "두 chains가 독립임을 보장",
+      "두 chains가 반드시 서로 다른 상태"
+    ],
+    "en": [
+      "In a coalescing coupling of Markov chains, what is required after the two chains first meet?",
+      "The coupling is constructed using the same randomness thereafter.",
+      "The two coupled chains move together after meeting",
+      "The two chains are guaranteed to be independent",
+      "The two chains must be in different states"
+    ]
+  },
+  "fill.coupling.q04": {
+    "source": [
+      "finite state space에서 laws μ,ν를 갖는 임의의 coupling (X,Y)의 total variation inequality는?",
+      "events의 probability 차이는 mismatch 확률 이하이다.",
+      "‖μ−ν‖_TV≤P(X≠Y)",
+      "‖μ−ν‖_TV≥P(X≠Y) 항상",
+      "P(X≠Y)=0 항상"
+    ],
+    "en": [
+      "On a finite state space, what total variation inequality holds for any coupling (X,Y) with laws μ,ν?",
+      "The difference in probabilities of an event is bounded by the probability of a mismatch.",
+      "‖μ−ν‖_TV≤P(X≠Y)",
+      "Always ‖μ−ν‖_TV≥P(X≠Y)",
+      "Always P(X≠Y)=0"
+    ]
+  },
+  "fill.coupling.q05": {
+    "source": [
+      "Bernoulli(1/4)와 Bernoulli(3/4)의 total variation distance는?",
+      "success probabilities의 차이이다."
+    ],
+    "en": [
+      "What is the total variation distance between Bernoulli(1/4) and Bernoulli(3/4)?",
+      "It is the difference between the success probabilities."
+    ]
+  },
+  "fill.coupling.q06": {
+    "source": [
+      "coupled chains에서 Y_0∼π stationary이고 P(X_t≠Y_t)≤1/10이면 X_t law와 π의 TV distance 상계는?",
+      "Y_t∼π이고 coupling inequality를 적용한다."
+    ],
+    "en": [
+      "For coupled chains with Y_0∼π, where π is stationary, suppose P(X_t≠Y_t)≤1/10. What is an upper bound on the total variation distance between the law of X_t and π?",
+      "We have Y_t∼π, so apply the coupling inequality."
+    ]
+  },
+  "fill.hitting.q01": {
+    "source": [
+      "Markov chain의 hitting time of A는?",
+      "첫 방문 시간을 뜻한다.",
+      "inf{n≥0:X_n∈A}",
+      "sup{n:X_n∈A}",
+      "A의 cardinality"
+    ],
+    "en": [
+      "What is the hitting time of A for a Markov chain?",
+      "It is the time of the first visit.",
+      "inf{n≥0:X_n∈A}",
+      "sup{n:X_n∈A}",
+      "The cardinality of A"
+    ]
   }
 });
