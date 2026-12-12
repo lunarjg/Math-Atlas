@@ -2438,6 +2438,7 @@ assert.equal(translatedManifolds.length,71);
 require('../js/quiz-en-core-analysis.js');
 require('../js/quiz-en-algebra-topology.js');
 require('../js/quiz-en-general-algebra-chapters-01.js');
+require('../js/quiz-en-general-algebra-chapters-02.js');
 // Later translation files are picked up from the page, so each new batch is TeX-checked too.
 for (const m of require('node:fs').readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8').matchAll(/<script src="js\/(quiz-en-[\w-]+\.js)"><\/script>/g)) require('../js/'+m[1]);
 assert.deepEqual(MA.quizEnglish.problems(),[]);

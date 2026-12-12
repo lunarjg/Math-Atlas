@@ -57,7 +57,7 @@ const PICKS = [
           written: (b, s) => bank(b, s).some(q => q.written),
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
           applied: b => (b.categories || []).includes('statistics'),
-          generalAlgebraChapter: (b, s) => b.primary === 'general-algebra' && bank(b,s).some(q => /^ga01[ab]\./.test(q.id)),
+          generalAlgebraChapter: (b, s) => b.primary === 'general-algebra' && bank(b,s).some(q => /^ga01[abcd]\./.test(q.id)),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
