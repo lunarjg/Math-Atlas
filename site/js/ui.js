@@ -10,6 +10,7 @@ MA.ui = (() => {
   // Wax seal: a red button with a rough, darker rim.
   const SEAL = ['..kkkkkkkk..', '.kllllllllk.', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kspppppppssk', '.kssssssssk.', '..kkkkkkkk..'];
   const ICONS = {
+    mail: ['............','............','kkkkkkkkkkkk','kwwwwwwwwwwk','kkwwwwwwwwkk','kskwwwwwwksk','ksskrrrrkssk','kskkrrrrkksk','kkssskkssskk','kkkkkkkkkkkk','............','............'],
     settings: ['.....kk.....', '..kk.kk.kk..', '.kkkkkkkkkk.', '..kkkppkkk..', '..kkp..pkk..', 'kkkp....pkkk', 'kkkp....pkkk', '..kkp..pkk..', '..kkkppkkk..', '.kkkkkkkkkk.', '..kk.kk.kk..', '.....kk.....'],
     quest: ['.kkkkkkkkk..', 'kpppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', 'kpppppppppk.', '.kkkkkkkkk..'],
     shelf: ['.kkk........', '.krk.kkk....', '.krk.kbk..kk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kwk.kgk', '.krk.kbk.kgk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kbk.kgk', 'kkkkkkkkkkkk', 'ks........sk'],

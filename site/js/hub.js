@@ -398,6 +398,54 @@ MA.hub = (() => {
       h('h3',null,t('칭호','Title')),MA.ui.titlePicker(A)];
   }
 
+  // Newest first. Each new entry needs a stable ID for the local unread marker.
+  const notices = [
+    {id:'field-guide', date:'2026-12-12', title:['아홉 지역의 탐험 도감','A field guide to nine regions'],
+      lines:[
+        ['장비에서 탐험 도감을 열어 지역별 몬스터와 보스가 떨어뜨리는 무기를 확인하세요.',
+         'Open the field guide in Equipment to see local monsters and the weapons each boss drops.'],
+        ['한 지역에서 서로 다른 챕터를 1·3·6·10개 깨면 방어구를, 2·4·8·12개 깨면 무기를 얻어요. 이미 깬 챕터도 포함돼요.',
+         'Clear 1, 3, 6 or 10 distinct chapters in one region for armor, and 2, 4, 8 or 12 for weapons. Previous clears count.']
+      ]},
+    {id:'conquest', date:'2026-12-12', title:['보스 정복과 장비 상점','Conquest and the equipment shop'],
+      lines:[
+        ['분야 보스를 처음 쓰러뜨리면 지도에 왕관이 나타나고 그 지역 무기의 숙련도가 올라가요.',
+         'Defeat a field boss for the first time to reveal a map crown and improve mastery of weapons from that region.'],
+        ['첫 승리로 얻은 골드와 다이아로 방어구를 구매하세요. 착용하면 보스전에서 받는 피해가 줄어요.',
+         'Spend first-win gold and diamonds on armor. Equip it to reduce damage in boss battles.']
+      ]}
+  ];
+  const readKey='math-atlas-notice-read-v1';
+  let lastRead;
+  try { lastRead=localStorage.getItem(readKey) } catch {}
+  function bulletin(A) {
+    const label=t('공지','News');
+    const button=h('button',{id:'hubNews',type:'button',class:'px-btn',title:label,'aria-label':label,
+      onclick:()=>{
+        lastRead=notices[0].id;
+        try { localStorage.setItem(readKey,lastRead) } catch {}
+        button.removeAttribute('data-unread');
+        button.setAttribute('aria-label',label);
+        A.openPanel(()=>[
+          h('h2',{tabindex:'-1'},t('공지 · 업데이트 노트','News · Update notes')),
+          notices.map((note,i)=>h('article',{class:'news-entry'},
+            h('time',{datetime:note.date},note.date),
+            h('h3',null,t(...note.title)),
+            i===0?h('div',{class:'notice-art','aria-hidden':'true'},
+              ...['monster.tutorial.2','field.combinatorics','continent.combinatorics','final']
+                .map(id=>portrait(MA.bestiary.list(A.cat).find(e=>e.id===id)))):null,
+            note.lines.map(line=>h('p',null,t(...line))),
+            i===0?h('button',{class:'px-btn primary',type:'button',onclick:()=>folio(A)},
+              t('탐험 도감 열기','Open field guide')+'  ›'):null))
+        ]);
+      }},h('i',{class:'ic ic-mail','aria-hidden':'true'}),h('span',null,label));
+    if(lastRead!==notices[0].id) {
+      button.dataset.unread='true';
+      button.setAttribute('aria-label',t('공지 · 새 소식','News · Unread'));
+    }
+    return button;
+  }
+
   function render(A) {
     const hub=document.getElementById('hub');
     if(hub.hidden)return;
@@ -422,6 +470,7 @@ MA.hub = (() => {
         h('span',{class:'worn-weapon'},t('무기 · ','Weapon · '),weapon?MA.loot.stats(weapon):name(cloaks[0])),
         armor?h('span',{class:'worn-armor'},itemName(armor)+' −'+armor.reduction+'%'):null,
         h('span',{class:'worn-cloak'},t('망토 · ','Cloak · '),name(worn(A.progress)))),
+      bulletin(A),
       h('nav',{class:'hub-nav','aria-label':t('메인 메뉴','Main menu')},
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
         go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')),

@@ -495,3 +495,19 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .gear-list { max-height:clamp(150px,32dvh,300px); overflow:auto; padding:4px }
 .gear-list button { margin-bottom:3px; overflow-wrap:anywhere }
 .gear-list .weapon-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }
+
+/* Wax-sealed lodge mail and the offline update log. */
+#hubNews { position:absolute; right:3%; top:max(16px,3.5%); min-height:46px; min-width:46px; gap:6px; font:1.12rem var(--bold) }
+#hubNews[data-unread]::after { content:'!'; position:absolute; right:-8px; top:-9px; color:#fff4c2; background:#b02e24; font:18px/18px var(--bold); width:16px; height:18px; border:2px solid #ffdc7c; box-shadow:0 2px #38172b }
+#hubNews:focus-visible { outline:3px solid #ffdc7c; outline-offset:4px }
+.news-entry { margin-top:1rem; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere }
+.news-entry time { font-size:.9em }
+.news-entry h3 { margin-top:0 }
+.notice-art { display:flex; align-items:center; justify-content:space-evenly; background:#19132c; border:3px double #c59a55; padding:6px 0 }
+.notice-art canvas { width:min(21%,78px); height:auto; image-rendering:pixelated }
+.news-entry .px-btn { width:100%; min-height:44px }
+@media(max-width:700px) {
+  #hubNews { right:4%; top:3%; padding:2px }
+  #hubNews span { display:none }
+  .hub-inner h1 { font-size:min(10.8vw,44px); line-height:1.3 }
+}
