@@ -188,12 +188,16 @@ MA.world = (() => {
     return used.map(a => ({ ...a, provinces: provinces.filter(p => p.area === a.key) }));
   }
 
-  function* layoutProvinces(cat) {
+  function areasFor(cat) {
     const areas = AREAS.map(a => ({ ...a, fields: a.fields.filter(k => cat.catByKey.has(k)) }));
     const placed = new Set(areas.flatMap(a => a.fields));
     // Tutorial fields (and any field no area lists) form the Tutorial Island, open from the start.
     const tutorial = { ...TUTORIAL, fields: cat.categories.filter(k => k.tutorial).map(k => k.key).concat(cat.categories.map(k => k.key).filter(k => !placed.has(k) && !cat.catByKey.get(k).tutorial)) };
     if (tutorial.fields.length) areas.push(tutorial);
+    return areas;
+  }
+  function* layoutProvinces(cat) {
+    const areas = areasFor(cat);
     const provinces = [], books = new Map(), weights = roadWeights(cat.roads);
     for (const area of areas) {
       for (const key of area.fields) {
@@ -646,5 +650,5 @@ MA.world = (() => {
     }
     return found;
   }
-  return { AREAS, TUTORIAL, generate, generateAsync, hit, nearRoad, T, tierOf };
+  return { areasFor, AREAS, TUTORIAL, generate, generateAsync, hit, nearRoad, T, tierOf };
 })();

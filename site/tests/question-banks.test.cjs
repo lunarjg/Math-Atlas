@@ -3,7 +3,7 @@
 // and grader, the review explains every answer, XP is added once, and chapters without a bank
 // offer no challenge. Progress is synthetic (a fresh browser profile).
 'use strict';
-const assert = require('node:assert/strict');
+const answerTurn = require('./answer-turn.cjs');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
@@ -28,7 +28,7 @@ const PICKS = [
 ];
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await skipTitle(ctx);
@@ -36,7 +36,7 @@ const PICKS = [
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) });
-    await page.goto(pathToFileURL(path.resolve(__dirname, '../index.html')).href);
+    await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
     await page.locator('#loading').waitFor({ state: 'hidden' });
 
@@ -55,11 +55,11 @@ const PICKS = [
           tutorial: b => b.id === 'stewart',
           written: (b, s) => bank(b, s).some(q => q.written),
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
-          applied: b => (b.categories || []).includes('numerical'),
+          applied: b => (b.categories || []).includes('statistics'),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
-          if (bank(b, s) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
+          if (C.ready(b.id, s.n) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
         return null;
       }, pick.kind);
       if (!target) { check(false, pick.why + ': a playable chapter exists'); continue }
@@ -69,31 +69,22 @@ const PICKS = [
       await chip.waitFor();
       await chip.click();
       const dialog = page.getByRole('dialog');
-      const groups = dialog.locator('fieldset.quiz-question');
-      await groups.first().waitFor();
-      const count = await groups.count();
-      const bank = await page.evaluate(t => MA.challenge.bank(t.book, t.n).map(q => ({ prompt: q.prompt, answer: q.answer, written: !!q.written, choices: q.choices })), target);
-      // Choices are shown in a shuffled order; the correct one is found by its text.
-      let shuffledSeen = false;
-      for (const group of await groups.all()) {
-        const prompt = await group.locator('legend').getAttribute('data-raw-prompt');
-        const q = bank.find(x => x.prompt === prompt);
-        assert.ok(q, 'drawn prompt is in the chapter bank: ' + prompt);
-        if (q.written) await group.locator('input[type=text]').fill(q.answer);
-        else {
-          const shown = await group.locator('input[type=radio]').evaluateAll(els => els.map(e => e.value));
-          if (shown.join('\n') !== q.choices.join('\n')) shuffledSeen = true;
-          await group.locator(`input[type=radio][value="${q.answer.replace(/["\\]/g, '\\$&')}"]`).check();
-        }
+      let why = 0, shuffledSeen = false;
+      const prompts = new Set();
+      for (let turn = 0; turn < 5; turn++) {
+        const q = await answerTurn(page);
+        prompts.add(q.prompt);
+        if (q.shuffled) shuffledSeen = true;
+        why += await dialog.locator('.quiz-why').count();
+        if (turn < 4) await dialog.locator('[data-dialog=true]').click();
       }
-      await dialog.locator('[data-dialog=true]').click();
-      await dialog.getByRole('heading', { name: '채점 결과 · 통과' }).waitFor();
-      const why = await dialog.locator('.quiz-why').count();
+      const count = prompts.size;
+      await dialog.locator('[data-result=victory]').waitFor();
       if (pick === PICKS[1]) await page.screenshot({ path: path.join(OUT, 'review-written.png') });
       await dialog.getByRole('button', { name: '확인' }).click();
       await page.waitForFunction(b => MA.app.map.level.total > b, before);
       const after = await page.evaluate(() => MA.app.map.level.total);
-      check([2, 3].includes(count) && why === count && after === before + target.xp,
+      check(count === 5 && why === count && after === before + target.xp,
         `${pick.why} (${target.book}/${target.n}): ${count} questions, ${why} explanations, +${target.xp} XP`, JSON.stringify({ count, why, before, after }));
       if (shuffledSeen) results.shuffled = true;
       await page.keyboard.press('Escape');

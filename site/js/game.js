@@ -50,7 +50,7 @@ MA.game = (() => {
   }
 
   // ---- progress ----
-  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {} });
+  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {}, bossWins: [] });
   function validProgress(p) {
     if (!p || typeof p !== 'object' || p.format !== 'math-atlas-progress' || p.version !== 1) return false;
     if (!p.cleared || typeof p.cleared !== 'object' || Array.isArray(p.cleared)) return false;
@@ -69,7 +69,13 @@ MA.game = (() => {
     if (p.study != null && (typeof p.study !== 'object' || Array.isArray(p.study))) return false;
     return true;
   }
-  function normalize(p) { return { ...empty(), ...p, started: p.started || {}, warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [], tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) } }
+  function normalize(p) {
+    const validBoss = x => typeof x === 'string' && /^(final|(field|continent)\.[a-z0-9._-]{1,80})$/.test(x);
+    return { ...empty(), ...p, started: p.started || {},
+      bossWins: Array.isArray(p.bossWins) ? [...new Set(p.bossWins.filter(validBoss))] : [],
+      warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [],
+      tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) };
+  }
 
   // ---- dormant study-XP helpers for preview backup compatibility; not invoked by the release app ----
   // Library time earns STUDY_XP_PER_HOUR (1 XP for every 6 minutes), so a day gives at most 120 XP.
@@ -165,7 +171,8 @@ MA.game = (() => {
       return r;
     });
     // Study-time XP is deferred. Retain preview backup metadata, but never award it in this release.
-    const map = { books, roads, regions, region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp) };
+    const wallet = MA.bosses ? MA.bosses.wallet(cat, p) : {bonusXP: 0, gold: 0, diamonds: 0};
+    const map = { books, roads, regions, wallet, region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp + wallet.bonusXP) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
     return map;
   }

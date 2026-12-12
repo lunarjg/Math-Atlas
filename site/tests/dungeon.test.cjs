@@ -1,0 +1,105 @@
+// Exercise the shipped dungeon and the complete Combinatorics Island unlock chain.
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+const answer = require('./answer-turn.cjs');
+const skipTitle = require('./skip-title.cjs');
+(async () => {
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await skipTitle(page);
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.locator('body[data-ready]').waitFor({timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    const shot = async name => {
+      if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS, name+'.png')});
+    };
+    const total = () => page.evaluate(() => MA.app.map.level.total);
+    const next = () => page.locator('#dialogWrap [data-dialog=true]').click();
+    const dialog = page.getByRole('dialog');
+    const hp = side => dialog.locator('[data-hp='+side+']').textContent();
+    await page.evaluate(() => MA.app.openBook('stewart'));
+    await page.locator('[data-stage="1"]').click();
+    assert.equal(await dialog.locator('[role=timer]').count(),0);
+    await page.waitForTimeout(500);
+    await shot('chapter');
+    const missed = await answer(page,false);
+    assert.equal(await hp('player'),'나 HP 2');
+    assert.equal(await dialog.locator('.dungeon').getAttribute('data-attack'),'enemy');
+    await page.waitForTimeout(490);
+    await shot('counter');
+    await next();
+    for (let i=0; i<5; i++) {
+      const q = await answer(page);
+      assert.equal(q.id === missed.id, i===4);
+      assert.equal(await hp('enemy'),'몬스터 HP '+(4-i));
+      if (!i) { await page.waitForTimeout(300); await shot('magic') }
+      await next();
+    }
+    const xp = await total();
+    assert.equal(xp,15);
+    await page.evaluate(() => MA.app.openBook('frankel-gp'));
+    assert.equal(await page.locator('[data-stage="2"]').count(),0);
+    assert.match(await page.locator('.stage:has([data-study="2"])').innerText(),/5문제 전투 준비 중/);
+    await page.evaluate(() => MA.app.openField('combinatorics'));
+    const card = id => page.locator('[data-boss="'+id+'"]');
+    const field = 'field.combinatorics', area = 'continent.combinatorics';
+    assert.equal(await card(area).locator('button').count(),0);
+    assert.equal(await card('final').locator('button').count(),0);
+    async function enter(id) {
+      const c = card(id);
+      if (!await c.evaluate(d=>d.open)) await c.locator('summary').first().click();
+      await c.locator('button').click();
+      await next();
+    }
+    await enter(field);
+    await page.waitForTimeout(350);
+    await shot('boss');
+    assert.match(await dialog.locator('[role=timer]').textContent(),/^(59|60)초/);
+    // Advance the monotonic clock once. Reading the explanation costs no extra HP.
+    await page.evaluate(() => {
+      const initial = performance.now.bind(performance);
+      performance.now = () => initial() + 65000;
+    });
+    await dialog.locator('.quiz-review').waitFor();
+    assert.match(await dialog.innerText(),/시간 초과/);
+    assert.equal(await hp('player'),'나 HP 80');
+    await page.evaluate(() => { delete performance.now });
+    await page.keyboard.press('Escape');
+    assert.equal(await total(),xp);
+    await page.click('#panelClose');
+    await page.click('#btnSettings');
+    await page.selectOption('#atlasBossSeconds','120');
+    await page.evaluate(() => MA.app.openField('combinatorics'));
+    for (const [id, bonus] of [[field,100],[field,100],[area,1100]]) {
+      await enter(id);
+      assert.match(await dialog.locator('[role=timer]').textContent(),/^(119|120)초/);
+      const seen = new Set();
+      for (let i=0; i<8; i++) {
+        const q = await answer(page);
+        seen.add(q.prompt);
+        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+(i+1)+'/8');
+        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===7?'victory':'active');
+        if (i===7) { await page.waitForTimeout(860); await shot(id) }
+        await next();
+      }
+      assert.equal(seen.size,8);
+      assert.equal(await total(),xp+bonus);
+      if (id===field) {
+        assert.equal(await card(area).locator('button').count(),1);
+        await shot('unlocked');
+      }
+    }
+    await page.reload();
+    await page.locator('body[data-ready]').waitFor({timeout:90000});
+    assert.equal(await total(),xp+1100);
+    assert.deepEqual(await page.evaluate(()=>MA.app.progress.bossWins),[field,area]);
+    assert.deepEqual(errors,[]);
+    console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, island, rematch, reload');
+  } finally { await browser.close() }
+})().catch(e=>{ console.error(e); process.exitCode=1 });

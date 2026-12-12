@@ -97,6 +97,8 @@
           ui.hideTip();
           measureInsets();
         }),
+      choice('atlasBossSeconds', t('보스전 제한 시간', 'Boss timer'), prefs.bossSeconds,
+        [['60', t('기본 · 60초', 'Standard · 60s')], ['120', t('연장 · 120초', 'Extended · 120s')]], value => set('bossSeconds', value)),
       choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
         MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
       h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
@@ -309,13 +311,20 @@
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
     if (!stage || (n in (A.progress.cleared[id] || {})) === on || $('dialogWrap')) return;
-    if (on && !await ui.chapterChallenge(b, stage)) return;
-    if (!on && !MA.challenge.bank(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+    if (on) {
+      await ui.chapterChallenge(b, stage, () => {
+        if (n in (A.progress.cleared[id] || {})) return;
+        warnLocked(id);
+        setProgress(game.clearStage(A.progress, b, n));
+        ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+      });
+      return;
+    }
+    if (!MA.challenge.ready(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
-    if ((n in (A.progress.cleared[id] || {})) === on) return;
+    if (!(n in (A.progress.cleared[id] || {}))) return;
     warnLocked(id);
-    setProgress(game.clearStage(A.progress, b, n, on));
-    if (on) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+    setProgress(game.clearStage(A.progress, b, n, false));
   }
   const clearNext = id => { const b = A.map.books.get(id); if (b.next) toggleStage(id, b.next.n, true) };
   const start = id => { warnLocked(id); setProgress(game.start(A.progress, A.cat.byId.get(id))) };

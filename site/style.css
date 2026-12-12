@@ -313,3 +313,32 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   #searchBox { width: 100%; }
   .quiz-dialog { max-height: 92dvh; padding-inline: 6px; }
 }
+
+/* Combat uses the same scalable dialog and math controls as chapter questions. */
+.battle-stats { display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
+.battle-stats strong { flex:1 1 5em; align-self:center; text-align:center }
+.dungeon { display:block; width:100%; height:auto; image-rendering:pixelated; background:#151224 }
+.dialog-wrap:has(.dungeon) { background:#0d0b20e8 }
+.quiz-dialog:has(.dungeon) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px }
+.quiz-dialog:has(.dungeon) .quiz-size-control { position:static; border:0; font-size:0.8em }
+.quiz-dialog:has(.dungeon) :is(.quiz,.quiz-review,.row) { grid-column:1/-1; min-width:0 }
+.quiz-dialog:has(.dungeon) .row { justify-content:space-between }
+@media(max-width:540px) {
+  .quiz-dialog:has(.dungeon) .quiz-size-control { flex-direction:column; gap:0 }
+  .quiz-dialog:has(.dungeon) h2 { font-size:1.05em }
+}
+.battle-stats .seals { flex-basis:100%; text-align:center }
+.hp-track { display:block; height:10px; margin-top:3px; border:2px solid var(--ink); background:var(--paper2) }
+.hp-track span { display:block; height:100%; background:var(--ok) }
+[data-hp=enemy] .hp-track span { background:var(--accent) }
+.battle-source { margin:6px 0; overflow-wrap:anywhere }
+.battle-source [role=timer] { font-variant-numeric:tabular-nums }
+.quiz-dialog .px-btn, .boss-card .px-btn { min-height:44px; white-space:normal }
+.boss-panel { margin-block:10px; overflow-wrap:anywhere }
+.boss-card { border-bottom:1px solid var(--shade) }
+.boss-panel summary { cursor:pointer; padding:12px 2px; min-height:44px; line-height:1.4 }
+.boss-card > summary { font-weight:bold }
+.boss-scope ol { padding-inline-start:2em }
+.boss-scope small { display:block }
+
+.boss-panel > small { display:block }

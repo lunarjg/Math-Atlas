@@ -1,0 +1,160 @@
+// Original pixel stage, rendered at 240×80. The battle rules own HP and timing.
+// One canvas follows the encounter between prompts and explanations.
+'use strict';
+MA.dungeon = (() => {
+  const ink = '#151224', gold = '#ffc864', ice = '#75eeff';
+  const slime = [
+    '..........kk....','.........kbk....','.....kkkkbbkk...','...kkwwhhbbcck..',
+    '..kwwhhbbbbbbck.','.kwhhbbbbbbbbck.','.khbbbbbbbbbbbck',
+    'kbbkkbbbbkkbbbck','kbkggkbbkggkbbck','kbkwwkbbkwwkbbck',
+    'kbbkkbbbbkkbbcck','kccbbkkkkbbcccdk','.kccckwwkcccddk.','.kddcckkccddddk.',
+    'kccddddddddddcck','kkkkkkkkkkkkkkkk'
+  ];
+  const warden = [
+    'k........kk........k','kgk.....kggk.....kgk','kwgk...kgwwgk...kgwk','kgwgkkkgwrrwgkkkgwgk',
+    '.kggggggwrrwggggggk.','.kddddgggwwgggddddk.','..kggggggggggggggk..','..kbbbbkkkkbbbbbbk..',
+    '.kbbkkbbkkkkbbkkbbk.','.kbkrgkkkkkkkkgrkbk.','kcbkrwwgkkkkgwwrkbbk','kcbckrrkkkkkkrrkcbbk',
+    'kcbbckkkkggkkkkcbbck','.kcbcckkkggkkkccbcck','..kcbbckkkkkkcbbcck.','.kgkccbgwwwwgbcckgk.',
+    'kggrkkbgkwwkgbkkrggk','kgrrgkkbkkkkbkkgrrgk','kgggkcbkgrrgkcbkgggk','.kkkccbbkggkbbcckkk.',
+    '..kdccbbckkcbbccdk..','.kdckdccckkcccdkcdk.','.kk..kcdk..kcdk..kk.','......kk....kk......'
+  ];
+  const book = ['gg......gg','kwwg..gwwk','kwbwggwbwk','kwwwggwwwk','krrrkkrrrk','..kkggkk..'];
+  function create(boss) {
+    const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    const hero = new Image();
+    hero.src = MA.friends.avatarURL(MA.friends.profileOf(MA.app.progress).avatar, 1);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rect = (x,y,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),w,h) };
+    function sprite(rows,x,y,scale,colors) {
+      rows.forEach((row,j) => [...row].forEach((p,i) => {
+        if (p!=='.') rect(x+i*scale,y+j*scale,scale,scale,colors[p]);
+      }));
+    }
+    function glow(x,y,r,color) {
+      const light = ctx.createRadialGradient(x,y,0,x,y,r);
+      light.addColorStop(0,color); light.addColorStop(1,'transparent');
+      ctx.fillStyle=light; ctx.fillRect(x-r,y-r,2*r,2*r);
+    }
+    const colors = {k:ink, w:'#fff9cd', g:gold, r:'#fd573c', d:'#492c5b',
+      b:boss ? '#9c4468' : '#24bfae', c:boss ? '#742849' : '#24658a', h:'#88ffdc'};
+    const magic = boss ? '#f79bca' : ice;
+    function hall() {
+      rect(0,0,240,80,ink);
+      for (let y=0;y<56;y+=8) for (let x=-(y%16);x<240;x+=16) {
+        rect(x,y,15,7,['#262640','#292943','#22243d'][(x+16+y*2)%3]);
+        rect(x+1,y,13,1,'#353452');
+      }
+      // Recessed arch, stairs and the rune beyond the gate.
+      for (let j=0;j<4;j++) {
+        const w=34-j*4, top=j*3-4;
+        for (let y=0;y<56;y++) {
+          const inset=Math.max(0,20+top-y);
+          const edge=2*Math.floor(Math.sqrt(Math.max(0,w*w-inset*inset))/2);
+          rect(120-edge,y,edge*2,1,['#474465','#26243f','#495074','#101329'][j]);
+        }
+      }
+      glow(120,40,38,boss?'#ae336d':'#165e94');
+      for (let i=0;i<4;i++) {
+        rect(97-3*i,45+3*i,46+6*i,3,'#20213c');
+        rect(97-3*i,45+3*i,46+6*i,1,'#656a8a');
+      }
+      for (const x of [10,76,150,216]) {
+        rect(x,0,14,56,'#17192e');
+        for (let y=0;y<51;y+=10) {
+          rect(x+1,y,12,9,'#3a3959'); rect(x+3,y,2,9,'#55597a'); rect(x+11,y,2,9,'#28273d');
+        }
+        for (const y of [1,49,53]) {
+          rect(x-3,y,20,4,ink);rect(x-2,y,18,3,'#444460');rect(x-2,y,18,1,'#787394');
+        }
+      }
+      for (let y=57;y<80;y+=6) for (let x=-(y%12);x<240;x+=24) {
+        rect(x,y,23,5,y<70?'#44405e':'#2a2844');
+        rect(x+2,y,20,1,y<70?'#626080':'#44435f');
+      }
+      glow(119,58,30,'#5298d238');
+      for (const x of [17,83,157,223]) {
+        rect(x-1,25,3,11,ink);rect(x-4,25,9,3,'#a75139');rect(x-3,28,7,1,gold);
+        glow(x,21,23,'#fb713698');
+      }
+    }
+    hall();
+    const wall=ctx.getImageData(0,0,240,80);
+    function star(x,y,r,c) {
+      rect(x-r,y,r*2+1,1,c); rect(x,y-r,1,r*2+1,c); rect(x-1,y-1,3,3,'#fffcd6');
+    }
+    let impact = null, lastFrame = -100;
+    function render(time) {
+      ctx.putImageData(wall,0,0);
+      const t = still ? 0 : time/240;
+      for (const x of [17,83,157,223]) {
+        const rise = Math.round(2*Math.sin(t*2+x));
+        rect(x-3,20,7,5,'#ff662e');rect(x-1,16+rise,3,7-rise,'#ffa12e');
+        rect(x-1,21,3,4,'#fff7ae');rect(x+2,12+rise,1,2,gold);
+      }
+      const bob = Math.round(2*Math.sin(t));
+      glow(120,28+bob,17,magic+'77');
+      for (let j=-9;j<=9;j++) for (const side of [-1,1]) rect(120+side*(9-Math.abs(j)),28+bob+j,1,1,magic);
+      star(120,28+bob,4,magic);
+      for (let i=0;i<17;i++) rect(94+i*13%53,44-((i*23+t*2)%39),1,1,magic);
+      for (const x of [49,191]) {
+        rect(x-20,65,40,3,'#17152c');rect(x-14,64,28,5,'#17152c');
+      }
+      const a=impact, elapsed=a ? Math.max(0,time-a.start) : Infinity;
+      const wind=Math.min(1,elapsed/390), recoil=Math.max(0,1-Math.abs(elapsed-455)/135);
+      const hit=a?.hit, cast=Math.sin(Math.PI*wind);
+      const px=49+Math.round(hit ? 9*cast : -8*recoil);
+      const ex=191+Math.round(hit ? 8*recoil : -30*cast);
+      const heroY=66-Math.round((hit?5*cast:6*recoil)+Math.abs(bob));
+      const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
+      if (!a?.dead || elapsed<750) {
+        // Use the player's actual hat and face, with boots, cloak and a spellbook.
+        rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
+        rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,'#48528d');
+        rect(px-9,heroY-10,17,2,gold);
+        if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
+        sprite(book,px+4,heroY-17-(hit?Math.round(cast*6):0),1,colors);
+      }
+      if (!a?.won || elapsed<750) {
+        const rows=boss ? warden : slime;
+        sprite(rows,ex-rows[0].length,enemyY-rows.length*2,2,colors);
+      }
+      if (!a || elapsed>1050) return;
+      const target=hit?191:49, color=hit?ice:'#ff8464';
+      if (wind<1) {
+        for (let j=6;j>=0;j--) {
+          const d=Math.max(0,wind-j*0.035), x=hit ? 63+128*d : 171-122*d, y=48-19*Math.sin(Math.PI*d);
+          if (j) rect(x,y,3,2,color);
+          else { glow(x,y,15,color); star(x,y,6,color) }
+        }
+      } else {
+        const u=(elapsed-390)/660;
+        for (let j=0;j<12;j++) {
+          const angle=j*Math.PI/6, dist=9+u*29;
+          rect(target+Math.cos(angle)*dist,45+Math.sin(angle)*dist+17*u*u,2,2,j%2?color:gold);
+        }
+        if (u<0.32) star(target,45,11,color);
+        ctx.font='bold 12px monospace';ctx.textAlign='center';
+        ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.fillStyle='#fff7b0';
+        const y=Math.round(24-u*12);
+        const label = a.amount ? '-'+a.amount : '+1 ◆';
+        ctx.strokeText(label,target,y);ctx.fillText(label,target,y);
+      }
+    }
+    function frame(time) {
+      if (!canvas.isConnected) return;
+      if (time-lastFrame>=32) { render(time); lastFrame=time }
+      if (!still) requestAnimationFrame(frame);
+    }
+    hero.onload=()=>render(performance.now());
+    requestAnimationFrame(frame);
+    function strike(hit,amount,status) {
+      impact={hit,amount,won:status==='victory',dead:status==='dead',start:performance.now()-(still?1100:0)};
+      canvas.dataset.attack=hit?'player':'enemy';
+      render(performance.now());
+    }
+    return {canvas, strike};
+  }
+  return {create};
+})();

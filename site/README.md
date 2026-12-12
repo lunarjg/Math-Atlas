@@ -22,15 +22,18 @@ service in [server/README.md](../server/README.md). The offline file supports co
 
 ## Chapter challenges
 
-Open a book and choose **도전** beside a chapter. The offline bank supplies five questions for that
-chapter. Each attempt samples two or three without replacement and shuffles their answer choices.
-Answer all of them correctly to earn the chapter's listed XP. A failed attempt shows the missed
-questions with solutions. Leaving the dialog or retrying a failed attempt awards zero XP.
+Open a book and choose **던전 입장** (Enter dungeon) beside a chapter. Your avatar faces a
+monster in a turn-based encounter. Each round draws five distinct questions and shuffles
+the choices. A correct answer costs the monster 1 HP. A mistake costs you 1 HP and sends
+the question to the back. Defeat the monster before losing your 3 HP to earn the listed XP
+once. There is no chapter clock. Study is available even where a bank has fewer than five
+questions. Earlier clears retain their recorded XP. Question data lives in `questions/`.
 
-The five tutorial fields have banks for all their tagged books, including books shared with other
-fields. Combinatorics Island and Pugh are also fully playable. Books share questions when chapters teach the same objective. **출제 준비 중** marks chapters
-awaiting questions. Earlier clears keep their recorded XP through reloads and imports.
-The question sources and explicit chapter assignments live in `questions/`.
+Open a field to inspect boss requirements. Defeat all its continent's field bosses to unlock
+the continent challenge. The final boss requires every catalog book cleared. Each boss also
+requires distinct question coverage across its books. Answer an assigned question per book
+to seal it and bring boss HP to zero. Extend the per-question clock in Settings. A failed
+attempt leaves all prior rewards intact. See [the handoff](../HANDOFF.md) for coverage.
 
 Structured topic banks (`registerTopic`, `assignTopics`) include stable question IDs, difficulty 1–3 and original explanations. Core algebra and topology banks cover foundational objectives in explicitly mapped chapters, not every theorem. The quiz records recent question IDs locally (up to 4,000) and prioritizes unseen or least-recently-used questions across books, while sampling distinct required topics. History is separate from XP and is not synced/exported yet. Small pools will eventually repeat; larger pools and distinct conceptual objectives are needed for wider coverage.
 

@@ -12,6 +12,7 @@
     quizLanguage: ['ko','en','auto'].includes(saved?.quizLanguage) ? saved.quizLanguage : 'auto',
     theme: ['light', 'dark'].includes(saved?.theme) ? saved.theme : 'system',
     uiScale: scales.includes(saved?.uiScale) ? saved.uiScale : '125',
+    bossSeconds: saved?.bossSeconds === '120' ? '120' : '60',
     quizScale: scales.includes(saved?.quizScale) ? saved.quizScale : '150',
   };
   function apply() {
@@ -23,7 +24,7 @@
       ? (media.matches ? 'dark' : 'light') : prefs.theme;
   }
   function set(name, value) {
-    const choices = { language: ['ko', 'en'], quizLanguage: ['auto','ko','en'], theme: ['system', 'light', 'dark'], uiScale: scales, quizScale: scales };
+    const choices = { bossSeconds: ['60','120'], language: ['ko', 'en'], quizLanguage: ['auto','ko','en'], theme: ['system', 'light', 'dark'], uiScale: scales, quizScale: scales };
     if (!choices[name]?.includes(value)) return;
     prefs[name] = value;
     apply();

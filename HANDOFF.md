@@ -1,3 +1,66 @@
+## Chapter dungeons and boss encounters (2026-12-12)
+
+`feature/atlas-battles` starts at development `8e2489c`. It adapts only the rules and tests
+from `chatgpt/conquest-combat` at `08355f0`. This supersedes the earlier combat hold.
+The translation integration branch, question content and deployment configuration are unchanged.
+
+### Play and storage
+
+- Open a book and select **던전 입장**. The profile avatar and an original pixel slime face
+  each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
+  and queues that question at the back. Five distinct correct answers win, three mistakes end
+  the attempt. No clock. Study remains available independently of question coverage.
+- Open a field to see its boss, the local island/continent boss and the final boss. Expand a card
+  for requirements, missing assignments, book IDs and incomplete chapter numbers. Try **조합론**.
+  Defeating its field boss unlocks the island fight. Field prerequisites remain recommendations.
+- Every current encounter requires one seal per primary book. The classification v1 candidate
+  pools are author-screened shared and synthesis items, without independent mathematical review.
+  Reserve a distinct canonical prompt per book by maximum matching, then add unique spares.
+  No spare is guaranteed. Once HP reaches zero, only missing seals remain in play.
+  Exhausting the deck, leaving or reloading ends the attempt. No checkpoint or background
+  timeout cascade. Settings offer 60 or 120 seconds per boss question, with untimed feedback.
+- Progress v1 gains optional `bossWins`. Unique scoped IDs determine the first-win wallet and
+  level bonus. Chapter records, book completion, field XP and prerequisites stay independent.
+  Current field/continent/final bonuses are 100/1000/2000 XP. Gold and diamonds are displayed.
+  Balancing, purchases and equipment are deferred. Saves remain local and exportable.
+- [Dungeon](docs/dungeon/chapter.png) · [Counterattack](docs/dungeon/counter.png) ·
+  [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
+  [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
+
+### Content handoff
+
+Run `node tools/audit-battles.cjs` for JSON with question IDs and every affected book/chapter,
+plus missing boss assignments by scope. The live loaders take precedence over earlier totals.
+
+- Of 5,451 chapters, 2,054 have banks. 1,952 support combat, 102 have four questions and 3,397
+  have no bank. The 25 short pools all start with `ap.` and need at least one distinct original
+  question each, with classification and kind metadata. No repeated questions were added.
+- 36/55 field bosses have full allocations. Locked field keys are `basic-analysis`, `finite-groups`,
+  `rings`, `homological`, `category`, `complex`, `diff-top`, `diff-geom`, `rep-finite`,
+  `rep-general`, `elem-nt`, `functional`, `calculus`, `proofs`, `discrete`, `ode`, `prob-intro`,
+  `classical-ode` and `geom-top`.
+- Combinatorics Island and Applied Mathematics have full decks after their field victories.
+  Missing allocations elsewhere are Foundations 2, Algebra 5, Representation Theory 3,
+  Analysis 6, Geometry & Topology 10, Number Theory 1 and Tutorial Island 25.
+- Final requires all 435 books cleared and a complete allocation. Currently 48 books lack
+  candidates, including the three unscored entries `silver`, `weil`, `cartan`. Four additional
+  books cannot receive distinct prompts in the current matching. No scope exceptions.
+
+### Local verification
+
+Bundled pinned KaTeX 0.19.1 with `node tools/vendor_katex.mjs`. Ran
+`node site/tests/<name>.test.cjs` for `combat`, `battles`, `questions`, `study`, `math-text`,
+`katex`, `written-quiz`, `question-banks` (10/10), `settings` (desktop and mobile),
+`site` (64/64) and `dungeon`. Browser tests used Playwright with local Chromium and synthetic
+profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.html` served by
+`python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
+
+The mobile viewport test plays Stewart 1, checks a short pool, forces one boss timeout by
+advancing the browser clock, selects extended time, defeats the Combinatorics field twice and
+the island once, then reloads at 1,115 XP. All covered encounter decks run in pure tests.
+The final victory test uses a separate one-book fixture. The actual final remains locked.
+No physical phone, Safari, live data or deployment was used.
+
 ## Startup
 
 The initial loading layer owns the screen until the game has rendered. Native progress follows
