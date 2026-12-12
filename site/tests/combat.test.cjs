@@ -9,12 +9,16 @@ const cfg={bossId:'geometry',kind:'continent',requiredBooks:['a','b'],questions:
 const noCrit=()=>0.99;
 let s=C.start(cfg,0);
 let x=C.resolve(s,'q.a',true,1000,noCrit);
-assert.equal(x.bossHP,0);
+assert.equal(x.bossHP,1);
+assert.equal(x.guarded,true);
+assert.equal(x.last.damage,19);
 assert.equal(x.status,'active','damage alone cannot skip required book');
 assert.equal(x.playerHP,100);
 assert.equal(C.resolve(x,'q.a',true,1500,noCrit),x,'duplicate submission ignored');
 x=C.resolve(x,'q.b',true,2000,noCrit);
 assert.equal(x.status,'victory');
+assert.equal(x.bossHP,0);
+assert.equal(x.guarded,false);
 assert.deepEqual(C.victoryReward(x,[]),{gold:2500,bonusXP:1000,diamonds:10});
 assert.equal(C.victoryReward(x,['geometry']),null);
 assert.equal(C.resolve(x,'q.c',true,3000,noCrit),x);
@@ -73,15 +77,25 @@ for(let i=2;i<17;i++) {
   assert.equal(win.status,'active');
   win=C.resolve(win,'f.'+i,true,30000+i,()=>0);
   assert.equal(win.correctCount,i-1);
-  assert.equal(win.bossHP,0);
+  assert.equal(win.bossHP,i===16?0:1);
+  assert.equal(win.guarded,i!==16);
 }
 assert.equal(win.status,'victory');
 assert.deepEqual(C.victoryReward(win,[]),{gold:300,bonusXP:100,diamonds:1});
 let spare=C.start({...cfg,questions:[q[0],q[1],q[2],{id:'q.d',bookId:'b',seconds:30}]},0);
 spare=C.resolve(spare,'q.a',true,1,noCrit);
 spare=C.tick(spare,30001);
-assert.equal(spare.index,3,'skip a spare for an already sealed book at zero HP');
+assert.equal(spare.index,3,'skip a spare for an already sealed book during shield');
 spare=C.resolve(spare,'q.d',true,30002,noCrit);
-assert.equal(spare.last.damage,0);
+assert.equal(spare.last.damage,1);
+assert.equal(spare.bossHP,0);
 assert.equal(spare.status,'victory');
+let strong=C.start({...trial,bossHP:300,attack:40},0);
+for(let i=0;i<15;i++) {
+  const previous=strong.bossHP;
+  strong=C.resolve(strong,'f.'+i,true,i+1,noCrit);
+  assert.equal(strong.bossHP,Math.max(300-40*(i+1),14-i));
+  assert.equal(strong.last.damage,previous-strong.bossHP);
+  assert.equal(strong.status,strong.bossHP===0?'victory':'active');
+}
 console.log('PASS conquest combat rules, seals, HP, timeout, mastery, claim checks');

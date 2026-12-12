@@ -322,6 +322,8 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .battle-stats { display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
 .battle-stats strong { flex:1 1 5em; align-self:center; text-align:center }
 .dungeon { display:block; width:100%; height:auto; image-rendering:pixelated; background:#151224 }
+.battle-unlocks { padding:8px; margin-bottom:8px; text-align:center; font-family:var(--bold); background:var(--paper2); border:2px solid var(--gold); text-wrap:balance }
+.battle-stats .battle-guard { flex-basis:100%; color:var(--accent); text-wrap:balance }
 .battle-prize { font-family:var(--bold) }
 .drop-stage { position:relative; container-type:inline-size; isolation:isolate }
 .drop-light {

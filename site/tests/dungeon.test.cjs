@@ -114,7 +114,15 @@ const skipTitle = require('./skip-title.cjs');
         assert.equal(await dialog.locator('.seals').textContent(),'인장 '+Math.min(i+1,13)+'/13');
         assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1)+'/15');
         assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===14?'victory':'active');
+        assert.equal((await hp('enemy'))==='보스 HP 0',i===14);
         if (i===14) {
+          const banner=dialog.locator('.battle-unlocks');
+          if (firstField) {
+            assert.equal(await banner.isVisible(),true);
+            assert.match(await banner.innerText(),/새 지역 해금!.*기초 해석학/);
+            await page.waitForTimeout(500);
+            await shot('unlock');
+          } else assert.equal(await banner.count(),0);
           if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
           else assert.equal(await dialog.locator('.mastery-gain').count(),0);
           firstField=false;
@@ -156,6 +164,12 @@ const skipTitle = require('./skip-title.cjs');
     for(let i=1;i<=39;i++) {
       islandPrompts.add((await answer(page)).prompt);
       assert.equal(await dialog.locator('.seals').textContent(),'인장 '+i+'/39');
+      assert.equal((await hp('enemy'))==='보스 HP 0',i===39);
+      if(i===38) {
+        assert.equal(await hp('enemy'),'보스 HP 1');
+        assert.match(await dialog.locator('.battle-guard').innerText(),/인장 1개/);
+        await shot('seal-guard');
+      }
       assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===39?'victory':'active');
       await next();
     }

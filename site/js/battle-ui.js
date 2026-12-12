@@ -10,14 +10,22 @@ MA.battleUI = (() => {
 
   function stats(state) {
     const boss = !!state.bossId;
+    const needed = [];
+    if (state.guarded && state.status === 'active') {
+      const answers = state.minimum - state.correctCount;
+      const seals = state.requiredBooks.length - state.sealedBooks.length;
+      if (answers > 0) needed.push(tr('정답 '+answers+'개', answers+' correct'));
+      if (seals > 0) needed.push(tr('인장 '+seals+'개', seals+' seal'+(seals===1?'':'s')));
+    }
     const hp = (side, name, value, max) => h('strong', {'data-hp':side}, name + ' HP ' + value,
-      h('span', {class:'hp-track', 'aria-hidden':'true'}, h('span', {style:'width:' + value / max * 100 + '%'})));
+      h('span', {class:'hp-track', 'aria-hidden':'true'}, h('span', {style:'width:' + value / max * 100 + '%' + (value ? ';min-width:2px' : '')})));
     return h('div', {class:'battle-stats', 'aria-live':'polite'},
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
       h('small',{class:'enemy-name'},MA.bestiary.name(state.enemy)),
       state.minimum ? h('strong',{class:'field-score'},tr('정답 ','Correct ')+state.correctCount+'/'+state.minimum) : null,
-      boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null);
+      boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null,
+      needed.length ? h('strong',{class:'battle-guard'},tr('보호막 해제까지 ', 'Shield remaining · ')+needed.join(' · ')) : null);
   }
 
   // Keep the original dialog, answers and deadline alive while confirming a retreat.
@@ -105,7 +113,7 @@ MA.battleUI = (() => {
         h('strong',{role:'status'},tr('아이템 획득!','Item acquired!'))));
   }
 
-  async function feedback(state, q, i, given, shown, prize, arena) {
+  async function feedback(state, q, i, given, shown, prize, arena, unlocked) {
     const outcome = state.last?.outcome ?? state.outcome;
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
@@ -115,10 +123,13 @@ MA.battleUI = (() => {
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
-    const body = h('div', {class:'quiz-review', 'data-result':state.status}, stats(state), reveal(arena.canvas,prize?.items),
+    const body = h('div', {class:'quiz-review', 'data-result':state.status},
+      unlocked.length ? h('div',{class:'battle-unlocks',role:'status'},
+        tr('새 지역 해금! ', 'Region unlocked! ')+unlocked.join(' · ')) : null,
+      stats(state), reveal(arena.canvas,prize?.items),
       h('p', {role:'status'}, result + ' · ' + damage, state.last?.critical ? tr(' · 치명타!', ' · Critical!') : null),
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
-      state.bossId && !won && (!state.bossHP || !active) && state.sealedBooks.length < state.requiredBooks.length
+      state.bossId && !won && (state.guarded || !active) && state.sealedBooks.length < state.requiredBooks.length
         ? h('details', null, h('summary', null, tr('남은 책의 인장이 필요해요.', 'Collect the remaining book seals.')),
           state.requiredBooks.filter(id => !state.sealedBooks.includes(id)).map(id => MA.app.cat.byId.get(id).title).join(', ')) : null,
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
@@ -172,8 +183,15 @@ MA.battleUI = (() => {
         state = boss ? MA.combat.resolve(state, q.id, MA.challenge.grade(q, answer.given), answer.at)
           : MA.challenge.submitChapter(state, i, answer.given);
         const won = state.status === 'victory';
+        const before = MA.app.map;
         const prize = won ? victory(state) : null;
-        const advance = await feedback(state, q, i, answer.given, shown, prize, arena);
+        // Toasts sit behind the dialog. Keep every newly reachable region
+        // visible until the player dismisses this victory (including chapters).
+        const after = MA.app.map;
+        const unlocked = won && before !== after ? after.regions
+          .filter(r => before.unexploredLand(r.key) && !after.unexploredLand(r.key))
+          .map(r => MA.lang.field(r)) : [];
+        const advance = await feedback(state, q, i, answer.given, shown, prize, arena, unlocked);
         if (won) return true;
         if (!advance) return false;
       }
