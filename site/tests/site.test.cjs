@@ -150,6 +150,7 @@ async function lookAt(page, key, z) {
       if (i < 4) await quiz.locator('[data-dialog=true]').click();
     }
     check(await quiz.locator('[data-result=victory]').isVisible(), 'five correct answers clear the chapter');
+    check(!await page.locator('#toasts .toast').filter({hasText:'새 지역 개방'}).count(), 'unlock waits for chapter exit');
     await quiz.getByRole('button', { name: '확인' }).click();
     await wait(300);
     const xp1 = await total(page);

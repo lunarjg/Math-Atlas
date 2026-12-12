@@ -113,7 +113,7 @@ MA.battleUI = (() => {
         h('strong',{role:'status'},tr('아이템 획득!','Item acquired!'))));
   }
 
-  async function feedback(state, q, i, given, shown, prize, arena, unlocked) {
+  async function feedback(state, q, i, given, shown, prize, arena) {
     const outcome = state.last?.outcome ?? state.outcome;
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
@@ -123,10 +123,7 @@ MA.battleUI = (() => {
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
-    const body = h('div', {class:'quiz-review', 'data-result':state.status},
-      unlocked.length ? h('div',{class:'battle-unlocks',role:'status'},
-        tr('새 지역 해금! ', 'Region unlocked! ')+unlocked.join(' · ')) : null,
-      stats(state), reveal(arena.canvas,prize?.items),
+    const body = h('div', {class:'quiz-review', 'data-result':state.status}, stats(state), reveal(arena.canvas,prize?.items),
       h('p', {role:'status'}, result + ' · ' + damage, state.last?.critical ? tr(' · 치명타!', ' · Critical!') : null),
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
       state.bossId && !won && (state.guarded || !active) && state.sealedBooks.length < state.requiredBooks.length
@@ -183,16 +180,19 @@ MA.battleUI = (() => {
         state = boss ? MA.combat.resolve(state, q.id, MA.challenge.grade(q, answer.given), answer.at)
           : MA.challenge.submitChapter(state, i, answer.given);
         const won = state.status === 'victory';
-        const before = MA.app.map;
-        const prize = won ? victory(state) : null;
-        // Toasts sit behind the dialog. Keep every newly reachable region
-        // visible until the player dismisses this victory (including chapters).
-        const after = MA.app.map;
-        const unlocked = won && before !== after ? after.regions
-          .filter(r => before.unexploredLand(r.key) && !after.unexploredLand(r.key))
-          .map(r => MA.lang.field(r)) : [];
-        const advance = await feedback(state, q, i, answer.given, shown, prize, arena, unlocked);
-        if (won) return true;
+        // Save immediately, but start the unlock toast only after the victory
+        // dialog closes, even when the player spends time reading the solution.
+        const battleUnlocks = [];
+        const prize = won ? victory(state, battleUnlocks) : null;
+        const advance = await feedback(state, q, i, answer.given, shown, prize, arena);
+        if (won) {
+          if (battleUnlocks.length) {
+            const notice = MA.ui.toast(tr('새 지역 개방: ', 'Region unlocked: ') + battleUnlocks.join(' · ') + '!',
+              tr('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.'), 5200);
+            notice.parentNode.prepend(notice);
+          }
+          return true;
+        }
         if (!advance) return false;
       }
     }
@@ -214,7 +214,7 @@ MA.battleUI = (() => {
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
       source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
-      victory: () => clear?.() ?? ('+' + stage.xp + ' XP')
+      victory: (_, battleUnlocks) => clear?.(battleUnlocks) ?? ('+' + stage.xp + ' XP')
     });
   }
 
@@ -235,12 +235,12 @@ MA.battleUI = (() => {
       title, enemy:MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),
       start: () => MA.bosses.encounter(A.cat, A.progress, info.kind, info.key, seconds),
       source: q => A.cat.byId.get(q.bookId).title,
-      victory: state => {
+      victory: (state, battleUnlocks) => {
         if(info.kind==='field' && A.map.unexploredLand(info.key))return tr('항로 잠김','Route locked');
         const next = MA.bosses.claim(A.progress, state);
         const first = next !== A.progress;
         const drop = MA.loot.roll(A.cat, next, state.bossId);
-        if (drop.progress !== A.progress && !A.setProgress(drop.progress))
+        if (drop.progress !== A.progress && !A.setProgress(drop.progress, {battleUnlocks}))
           return tr('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const area = first && state.kind==='field' && MA.world.areasFor(A.cat).find(a=>a.fields.includes(info.key));
         const mastery = area && MA.bosses.mastery(area,next);

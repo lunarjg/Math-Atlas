@@ -103,6 +103,7 @@ const skipTitle = require('./skip-title.cjs');
       return Object.hasOwn(MA.settings.prefs,'bossSeconds');
     }),false);
     await page.evaluate(() => MA.app.openField('calculus'));
+    const unlock=page.locator('#toasts .toast').filter({hasText:'새 지역 개방'});
     let firstField=true;
     for (const [id, bonus] of [[field,100],[field,100]]) {
       await enter(id,firstField);
@@ -116,21 +117,22 @@ const skipTitle = require('./skip-title.cjs');
         assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===14?'victory':'active');
         assert.equal((await hp('enemy'))==='보스 HP 0',i===14);
         if (i===14) {
-          const banner=dialog.locator('.battle-unlocks');
-          if (firstField) {
-            assert.equal(await banner.isVisible(),true);
-            assert.match(await banner.innerText(),/새 지역 해금!.*기초 해석학/);
-            await page.waitForTimeout(500);
-            await shot('unlock');
-          } else assert.equal(await banner.count(),0);
+          assert.equal(await unlock.count(),0,'no region toast behind victory');
           if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
           else assert.equal(await dialog.locator('.mastery-gain').count(),0);
-          firstField=false;
           await page.waitForTimeout(860);
           await shot(id);
         }
         await next();
       }
+      assert.equal(await dialog.count(),0);
+      if (firstField) {
+        assert.equal(await unlock.count(),1);
+        assert.match(await unlock.innerText(),/새 지역 개방.*기초 해석학/);
+        await page.waitForTimeout(540);
+        await shot('unlock-exit');
+      } else assert.equal(await unlock.count(),0,'no repeat on rematch');
+      firstField=false;
       assert.equal(seen.size,15);
       assert.equal(await total(),xp+bonus);
       assert.equal(await card(area).locator('button').count(),0);
