@@ -640,5 +640,645 @@ MA.quizEnglish.register({
       "All earlier cases including \\(P(k+1)\\)",
       "Only \\(P(k)\\) may be used."
     ]
+  },
+  "pf-functions.legacy-1": {
+    "source": [
+      "f:ℤ→ℤ, f(n)=2n의 성질은?",
+      "서로 다른 입력의 두 배는 다르지만 홀수는 상에 없다.",
+      "단사이지만 전사가 아니다",
+      "전사이지만 단사가 아니다",
+      "전단사이다"
+    ],
+    "en": [
+      "What property does \\(f:\\mathbb Z\\to\\mathbb Z,\\ f(n)=2n\\) have?",
+      "Distinct inputs have distinct doubles, but odd integers are not in the image.",
+      "Injective but not surjective",
+      "Surjective but not injective",
+      "Bijective"
+    ]
+  },
+  "pf-functions.legacy-2": {
+    "source": [
+      "f:A→B가 전사라는 말은?",
+      "공역의 모든 원소가 상에 속해야 한다.",
+      "모든 b∈B에 대해 f(a)=b인 a∈A가 있다",
+      "모든 b에 원상이 정확히 하나다",
+      "f(a)=f(a′)이면 a=a′이다"
+    ],
+    "en": [
+      "What does it mean for \\(f:A\\to B\\) to be surjective?",
+      "Every element of the codomain must lie in the image.",
+      "For every \\(b\\in B\\), there exists \\(a\\in A\\) with \\(f(a)=b\\).",
+      "Every \\(b\\) has exactly one preimage.",
+      "If \\(f(a)=f(a')\\), then \\(a=a'\\)."
+    ]
+  },
+  "pf-functions.legacy-3": {
+    "source": [
+      "g∘f가 단사이면 반드시 단사인 함수는?",
+      "f가 두 입력을 합치면 합성도 그 입력을 구별할 수 없다.",
+      "f",
+      "g",
+      "두 함수 모두"
+    ],
+    "en": [
+      "If \\(g\\circ f\\) is injective, which function must be injective?",
+      "If \\(f\\) identifies two inputs, the composition cannot distinguish them either.",
+      "\\(f\\)",
+      "\\(g\\)",
+      "Both functions"
+    ]
+  },
+  "pf-functions.legacy-4": {
+    "source": [
+      "f:ℝ→[0,∞), f(x)=x²에 대해 f⁻¹({4})는?",
+      "원상은 제곱이 4인 모든 실수의 집합이다.",
+      "{−2,2}",
+      "{2}",
+      "{16}"
+    ],
+    "en": [
+      "For \\(f:\\mathbb R\\to[0,\\infty),\\ f(x)=x^2\\), what is \\(f^{-1}(\\{4\\})\\)?",
+      "The preimage consists of all real numbers whose square is 4.",
+      "\\(\\{-2,2\\}\\)",
+      "\\(\\{2\\}\\)",
+      "\\(\\{16\\}\\)"
+    ]
+  },
+  "pf-functions.legacy-5": {
+    "source": [
+      "함수 f:A→B에 양쪽 역함수가 존재할 필요충분조건은?",
+      "B의 각 원소가 정확히 하나의 원상 원소를 가져야 한다.",
+      "f가 전단사이다",
+      "f가 단사이기만 하면 된다",
+      "f가 전사이기만 하면 된다"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition for \\(f:A\\to B\\) to have a two-sided inverse?",
+      "Every element of \\(B\\) must have exactly one preimage.",
+      "The function is bijective.",
+      "Injectivity alone suffices.",
+      "Surjectivity alone suffices."
+    ]
+  },
+  "pf-relations.legacy-1": {
+    "source": [
+      "정수에서 a∼b를 3이 a−b를 나눌 때로 정의한다. 동치류 수는?",
+      "나머지 0, 1, 2가 각각 한 동치류를 이룬다.",
+      "3",
+      "무한",
+      "1"
+    ],
+    "en": [
+      "Define \\(a\\sim b\\) on the integers when 3 divides \\(a-b\\). How many equivalence classes are there?",
+      "The residues 0, 1 and 2 each form an equivalence class.",
+      "3",
+      "Infinitely many",
+      "1"
+    ]
+  },
+  "pf-relations.legacy-2": {
+    "source": [
+      "실수에서 ≤가 동치관계가 되지 못하는 이유는?",
+      "1≤2이지만 2≤1은 거짓이다.",
+      "대칭성이 없다",
+      "반사성이 없다",
+      "추이성이 없다"
+    ],
+    "en": [
+      "Why is \\(\\le\\) not an equivalence relation on the real numbers?",
+      "\\(1\\le2\\), but \\(2\\le1\\) is false.",
+      "It is not symmetric.",
+      "It is not reflexive.",
+      "It is not transitive."
+    ]
+  },
+  "pf-relations.legacy-3": {
+    "source": [
+      "동치관계에서 두 동치류가 한 원소를 공유하면?",
+      "대칭성과 추이성으로 한쪽 원소가 모두 다른 쪽에 속함을 보인다.",
+      "두 동치류가 같다",
+      "정확히 한 원소만 공유한다",
+      "항상 둘 다 유한하다"
+    ],
+    "en": [
+      "If two equivalence classes share an element, what follows?",
+      "Symmetry and transitivity show that every element of either class belongs to the other.",
+      "The classes are equal.",
+      "They share exactly one element.",
+      "Both are always finite."
+    ]
+  },
+  "pf-relations.legacy-4": {
+    "source": [
+      "전체 집합의 분할이 주어졌다. 대응하는 동치관계는?",
+      "각 원소가 정확히 한 조각에 있어 반사·대칭·추이가 성립한다.",
+      "같은 조각에 속한다",
+      "서로 다른 조각에 속한다",
+      "두 원소가 반드시 같다"
+    ],
+    "en": [
+      "Given a partition of a set, what is the corresponding equivalence relation?",
+      "Each element belongs to exactly one part, so reflexivity, symmetry and transitivity hold.",
+      "Belonging to the same part",
+      "Belonging to different parts",
+      "The two elements must be equal."
+    ]
+  },
+  "pf-relations.legacy-5": {
+    "source": [
+      "x∼y를 정수에서 x²=y²로 정의한다. 3의 동치류는?",
+      "제곱이 9인 정수는 두 개다.",
+      "{−3,3}",
+      "{9}",
+      "{3}뿐이다"
+    ],
+    "en": [
+      "Define \\(x\\sim y\\) on the integers by \\(x^2=y^2\\). What is the equivalence class of 3?",
+      "There are two integers whose square is 9.",
+      "\\(\\{-3,3\\}\\)",
+      "\\(\\{9\\}\\)",
+      "Only \\(\\{3\\}\\)"
+    ]
+  },
+  "pf-infinite.legacy-1": {
+    "source": [
+      "자연수를 {0,1,…}로 잡을 때 자연수와 짝수 자연수 사이의 전단사는?",
+      "모든 짝수에 정확히 하나의 절반이 있다.",
+      "n↦2n",
+      "n↦2n+1",
+      "n↦n²"
+    ],
+    "en": [
+      "Taking the natural numbers to be \\(\\{0,1,\\dots\\}\\), what is a bijection from them to the even natural numbers?",
+      "Every even natural number has a unique half.",
+      "\\(n\\mapsto 2n\\)",
+      "\\(n\\mapsto2n+1\\)",
+      "\\(n\\mapsto n^2\\)"
+    ]
+  },
+  "pf-infinite.legacy-2": {
+    "source": [
+      "A에서 멱집합 P(A)로 가는 f가 전사일 수 없음을 보일 대각 집합은?",
+      "이 집합이 f(b)라면 b의 소속 여부가 자기 부정과 동치이다.",
+      "{a∈A : a∉f(a)}",
+      "{a∈A : a∈A}",
+      "공집합만으로 충분하다"
+    ],
+    "en": [
+      "Which diagonal set shows that a function \\(f:A\\to\\mathcal P(A)\\) cannot be surjective?",
+      "If this set is \\(f(b)\\), then membership of \\(b\\) is equivalent to its own negation.",
+      "\\(\\{a\\in A:a\\notin f(a)\\}\\)",
+      "\\(\\{a\\in A:a\\in A\\}\\)",
+      "The empty set alone suffices."
+    ]
+  },
+  "pf-infinite.legacy-3": {
+    "source": [
+      "양의 유리수가 가산임을 보이는 방법은?",
+      "각 합에 해당하는 양의 정수쌍이 유한개다.",
+      "분자·분모의 합이 작은 순으로 쌍을 열거하고 중복을 건너뛴다",
+      "크기가 작은 유리수부터 차례로 센다",
+      "모두 유한소수로 쓴다"
+    ],
+    "en": [
+      "How can one show that the positive rationals are countable?",
+      "There are finitely many pairs of positive integers with each given sum.",
+      "Enumerate numerator-denominator pairs in increasing order of their sum, skipping duplicates.",
+      "List the rationals in increasing numerical order.",
+      "Write them all as terminating decimals."
+    ]
+  },
+  "pf-infinite.legacy-4": {
+    "source": [
+      "가산무한집합의 부분집합에 대해 항상 참인 것은?",
+      "원래 열거에서 해당 원소만 골라낼 수 있다.",
+      "유한이거나 가산무한이다",
+      "항상 가산무한이다",
+      "항상 유한이다"
+    ],
+    "en": [
+      "What is always true of a subset of a countably infinite set?",
+      "Select just the relevant elements from the original enumeration.",
+      "It is finite or countably infinite.",
+      "It is always countably infinite.",
+      "It is always finite."
+    ]
+  },
+  "pf-infinite.legacy-5": {
+    "source": [
+      "무한 이진수열 목록에 대한 칸토어의 대각 논법에서 새 수열은?",
+      "각 n에 대해 새 수열과 n번째 수열을 구별하는 자리가 있다.",
+      "n번째 자리에서 목록의 n번째 수열과 다르게 정한다",
+      "모든 수열의 첫 자리를 복사한다",
+      "목록의 마지막 수열을 뒤집는다"
+    ],
+    "en": [
+      "In Cantor's diagonal argument for a list of infinite binary sequences, how is the new sequence defined?",
+      "For every \\(n\\), there is a position distinguishing the new sequence from the \\(n\\)th listed sequence.",
+      "At position \\(n\\), choose a digit different from that of the \\(n\\)th listed sequence.",
+      "Copy the first digit of every sequence.",
+      "Reverse the last sequence on the list."
+    ]
+  },
+  "pf-count.legacy-1": {
+    "source": [
+      "다섯 명 중 서로 다른 회장과 서기를 고르는 방법 수는?",
+      "두 역할은 구별되므로 5×4이다.",
+      "20",
+      "10",
+      "25"
+    ],
+    "en": [
+      "How many ways are there to choose distinct president and secretary from five people?",
+      "The two roles are distinct, giving \\(5\\times4\\).",
+      "20",
+      "10",
+      "25"
+    ]
+  },
+  "pf-count.legacy-2": {
+    "source": [
+      "원소가 네 개인 집합의 부분집합 수는?",
+      "각 원소마다 넣기와 빼기 두 선택이 있다.",
+      "16",
+      "8",
+      "24"
+    ],
+    "en": [
+      "How many subsets does a four-element set have?",
+      "For each element there are two choices: include or exclude it.",
+      "16",
+      "8",
+      "24"
+    ]
+  },
+  "pf-count.legacy-3": {
+    "source": [
+      "A에 7명, B에 6명, 양쪽에 2명이 있다. 합집합 크기는?",
+      "7+6에서 중복 계산한 2를 한 번 뺀다.",
+      "11",
+      "13",
+      "9"
+    ],
+    "en": [
+      "There are 7 people in \\(A\\), 6 in \\(B\\), and 2 in both. What is the cardinality of the union?",
+      "Subtract the 2 people counted twice from \\(7+6\\).",
+      "11",
+      "13",
+      "9"
+    ]
+  },
+  "pf-count.legacy-4": {
+    "source": [
+      "13명을 출생 월별로 분류했다. 반드시 참인 것은?",
+      "12개 상자에 13명을 넣는 비둘기집 원리다.",
+      "같은 달에 태어난 두 사람이 있다",
+      "매달 적어도 한 명이 있다",
+      "정확히 한 달에만 두 명이 있다"
+    ],
+    "en": [
+      "Thirteen people are classified by birth month. What must be true?",
+      "Apply the pigeonhole principle to 13 people and 12 boxes.",
+      "Two people were born in the same month.",
+      "Every month has at least one person.",
+      "Exactly one month has two people."
+    ]
+  },
+  "pf-count.legacy-5": {
+    "source": [
+      "n원소 집합에서 k원소 부분집합과 (n−k)원소 부분집합 사이 전단사는?",
+      "여집합 연산을 두 번 하면 원래 집합으로 돌아온다.",
+      "여집합을 취한다",
+      "항상 공집합을 더한다",
+      "원소를 하나씩 무조건 뺀다"
+    ],
+    "en": [
+      "What is a bijection between the \\(k\\)-element and \\((n-k)\\)-element subsets of an \\(n\\)-element set?",
+      "Taking the complement twice returns the original set.",
+      "Take complements.",
+      "Always adjoin the empty set.",
+      "Remove one element at a time unconditionally."
+    ]
+  },
+  "pf-divisors.legacy-1": {
+    "source": [
+      "18과 30의 최대공약수는?",
+      "18=2·3², 30=2·3·5의 공통 소인수는 2와 3이다.",
+      "6",
+      "3",
+      "12"
+    ],
+    "en": [
+      "What is the greatest common divisor of 18 and 30?",
+      "The common prime factors of \\(18=2\\cdot3^2\\) and \\(30=2\\cdot3\\cdot5\\) are 2 and 3.",
+      "6",
+      "3",
+      "12"
+    ]
+  },
+  "pf-divisors.legacy-2": {
+    "source": [
+      "a가 b와 c를 모두 나눈다. 반드시 나누는 것은?",
+      "b와 c의 모든 정수 선형결합은 a의 배수이다.",
+      "3b−2c",
+      "b/a+1",
+      "a+1"
+    ],
+    "en": [
+      "Suppose \\(a\\) divides both \\(b\\) and \\(c\\). Which expression must it divide?",
+      "Every integer linear combination of \\(b,c\\) is a multiple of \\(a\\).",
+      "\\(3b-2c\\)",
+      "\\(b/a+1\\)",
+      "\\(a+1\\)"
+    ]
+  },
+  "pf-divisors.legacy-3": {
+    "source": [
+      "정수 a,b,c에 대해 a가 bc를 나누면 a가 b 또는 c를 나눈다는 주장에 대한 반례는?",
+      "6은 곱 6을 나누지만 2와 3 각각을 나누지 않는다.",
+      "(6,2,3)",
+      "(5,2,5)",
+      "(3,6,1)"
+    ],
+    "en": [
+      "Which triple \\((a,b,c)\\) is a counterexample to the claim that if \\(a\\) divides \\(bc\\), then \\(a\\) divides \\(b\\) or \\(c\\)?",
+      "Six divides the product 6 but divides neither 2 nor 3.",
+      "\\((6,2,3)\\)",
+      "\\((5,2,5)\\)",
+      "\\((3,6,1)\\)"
+    ]
+  },
+  "pf-divisors.legacy-4": {
+    "source": [
+      "양의 정수 d가 n을 나눈다는 정의는?",
+      "몫이 정수라는 조건이 필요하다.",
+      "어떤 정수 k에 대해 n=dk",
+      "모든 정수 k에 대해 n=dk",
+      "어떤 실수 k에 대해 n=dk"
+    ],
+    "en": [
+      "What does it mean for a positive integer \\(d\\) to divide \\(n\\)?",
+      "The quotient must be an integer.",
+      "There exists an integer \\(k\\) such that \\(n=dk\\).",
+      "For every integer \\(k\\), \\(n=dk\\).",
+      "There exists a real \\(k\\) such that \\(n=dk\\)."
+    ]
+  },
+  "pf-divisors.legacy-5": {
+    "source": [
+      "정수 m에 대해 3m+1과 m이 항상 서로소인 이유는?",
+      "공약수는 모든 정수 선형결합을 나눈다.",
+      "공약수가 (3m+1)−3m=1을 나눈다",
+      "둘 중 하나는 항상 소수이다",
+      "두 수가 항상 홀수이다"
+    ],
+    "en": [
+      "Why are \\(3m+1\\) and \\(m\\) relatively prime for every integer \\(m\\)?",
+      "A common divisor divides every integer linear combination.",
+      "Every common divisor divides \\((3m+1)-3m=1\\).",
+      "One of them is always prime.",
+      "Both are always odd."
+    ]
+  },
+  "pf-euclid.legacy-1": {
+    "source": [
+      "252=2·105+42일 때 gcd(252,105)와 같은 것은?",
+      "공약수는 나머지로 한 항을 바꾸어도 같다.",
+      "gcd(105,42)",
+      "gcd(2,42)",
+      "gcd(252,2)"
+    ],
+    "en": [
+      "Given \\(252=2\\cdot105+42\\), which expression equals \\(\\gcd(252,105)\\)?",
+      "The common divisors are unchanged when a term is replaced by the remainder in the Euclidean algorithm.",
+      "\\(\\gcd(105,42)\\)",
+      "\\(\\gcd(2,42)\\)",
+      "\\(\\gcd(252,2)\\)"
+    ]
+  },
+  "pf-euclid.legacy-2": {
+    "source": [
+      "유클리드 알고리즘에서 48,18의 나머지는 12,6,0이다. 최대공약수는?",
+      "마지막으로 0이 아닌 나머지가 최대공약수다.",
+      "6",
+      "0",
+      "12"
+    ],
+    "en": [
+      "The remainders in the Euclidean algorithm for 48 and 18 are 12, 6, and 0. What is their gcd?",
+      "The last nonzero remainder is the greatest common divisor.",
+      "6",
+      "0",
+      "12"
+    ]
+  },
+  "pf-euclid.legacy-3": {
+    "source": [
+      "유클리드 알고리즘이 끝나는 이유는?",
+      "무한히 감소하는 음이 아닌 정수열은 없다.",
+      "음이 아닌 나머지가 매번 엄격히 감소한다",
+      "몫이 매번 엄격히 감소한다",
+      "입력 두 수가 서로소다"
+    ],
+    "en": [
+      "Why does the Euclidean algorithm terminate?",
+      "There is no infinite strictly decreasing sequence of nonnegative integers.",
+      "The nonnegative remainders strictly decrease at each step.",
+      "The quotients strictly decrease at each step.",
+      "The two inputs are relatively prime."
+    ]
+  },
+  "pf-euclid.legacy-4": {
+    "source": [
+      "35와 12의 정수 선형결합으로 1을 나타낸 식은?",
+      "36−35=1이다.",
+      "3·12−35",
+      "35−2·12",
+      "2·35−5·12"
+    ],
+    "en": [
+      "Which expression represents 1 as an integer linear combination of 35 and 12?",
+      "\\(36-35=1\\).",
+      "\\(3\\cdot12-35\\)",
+      "\\(35-2\\cdot12\\)",
+      "\\(2\\cdot35-5\\cdot12\\)"
+    ]
+  },
+  "pf-euclid.legacy-5": {
+    "source": [
+      "ax+by=c가 정수해를 가질 필요충분조건은 (a,b>0)?",
+      "베주 항등식의 양변에 c/gcd(a,b)를 곱할 수 있다.",
+      "gcd(a,b)가 c를 나눈다",
+      "c가 a와 b를 모두 나눈다",
+      "a와 b가 반드시 서로소다"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition for \\(ax+by=c\\) to have an integer solution, with \\(a,b>0\\)?",
+      "One can multiply both sides of Bézout's identity by \\(c/\\gcd(a,b)\\).",
+      "\\(\\gcd(a,b)\\) divides \\(c\\).",
+      "\\(c\\) divides both \\(a\\) and \\(b\\).",
+      "\\(a,b\\) must be relatively prime."
+    ]
+  },
+  "pf-mod.legacy-1": {
+    "source": [
+      "음이 아닌 최소 나머지로 −3 mod 7은?",
+      "−3+7=4이다.",
+      "4",
+      "3",
+      "−3"
+    ],
+    "en": [
+      "What is the least nonnegative residue of \\(-3\\) modulo 7?",
+      "\\(-3+7=4\\).",
+      "4",
+      "3",
+      "−3"
+    ]
+  },
+  "pf-mod.legacy-2": {
+    "source": [
+      "5x≡1 (mod 7)의 해는?",
+      "5·3=15≡1이다.",
+      "x≡3",
+      "x≡2",
+      "x≡5"
+    ],
+    "en": [
+      "What is the solution to \\(5x\\equiv1\\pmod7\\)?",
+      "\\(5\\cdot3=15\\equiv1\\pmod7\\).",
+      "\\(x\\equiv3\\)",
+      "\\(x\\equiv2\\)",
+      "\\(x\\equiv5\\)"
+    ]
+  },
+  "pf-mod.legacy-3": {
+    "source": [
+      "a≡b (mod m)의 정의는?",
+      "두 정수의 차가 m의 배수이다.",
+      "m이 a−b를 나눈다",
+      "a와 b의 몫이 같다",
+      "a가 b를 나눈다"
+    ],
+    "en": [
+      "What is the definition of \\(a\\equiv b\\pmod m\\)?",
+      "The difference of the integers is a multiple of \\(m\\).",
+      "\\(m\\) divides \\(a-b\\).",
+      "\\(a,b\\) have the same quotient.",
+      "\\(a\\) divides \\(b\\)."
+    ]
+  },
+  "pf-mod.legacy-4": {
+    "source": [
+      "2x≡2 (mod 6)에서 2로 나눈 뒤 얻는 동치 조건은?",
+      "6이 2(x−1)을 나누는 것은 3이 x−1을 나누는 것과 같다.",
+      "x≡1 (mod 3)",
+      "x≡1 (mod 6)",
+      "x≡0 (mod 3)"
+    ],
+    "en": [
+      "What equivalent condition is obtained by dividing \\(2x\\equiv2\\pmod6\\) by 2?",
+      "Six divides \\(2(x-1)\\) exactly when 3 divides \\(x-1\\).",
+      "\\(x\\equiv1\\pmod3\\)",
+      "\\(x\\equiv1\\pmod6\\)",
+      "\\(x\\equiv0\\pmod3\\)"
+    ]
+  },
+  "pf-mod.legacy-5": {
+    "source": [
+      "3¹⁰⁰을 4로 나눈 나머지는?",
+      "3≡−1이고 지수가 짝수이다.",
+      "1",
+      "3",
+      "0"
+    ],
+    "en": [
+      "What is the remainder when \\(3^{100}\\) is divided by 4?",
+      "\\(3\\equiv-1\\pmod4\\), and the exponent is even.",
+      "1",
+      "3",
+      "0"
+    ]
+  },
+  "pf-counter.legacy-1": {
+    "source": [
+      "모든 소수가 홀수라는 주장을 반박하는 수는?",
+      "2는 소수이고 짝수이다.",
+      "2",
+      "1",
+      "9"
+    ],
+    "en": [
+      "Which number disproves the claim that all primes are odd?",
+      "Two is prime and even.",
+      "2",
+      "1",
+      "9"
+    ]
+  },
+  "pf-counter.legacy-2": {
+    "source": [
+      "모든 연속함수가 미분 가능하다는 주장의 반례는?",
+      "절댓값은 원점에서 연속이지만 좌우 기울기가 다르다.",
+      "f(x)=abs(x)를 x=0에서 본다",
+      "f(x)=x²를 x=0에서 본다",
+      "f(x)=sin x를 x=0에서 본다"
+    ],
+    "en": [
+      "Which is a counterexample to the claim that every continuous function is differentiable?",
+      "The absolute value function is continuous at the origin, but its one-sided slopes differ.",
+      "Consider \\(f(x)=\\lvert x\\rvert\\) at \\(x=0\\).",
+      "Consider \\(f(x)=x^2\\) at \\(x=0\\).",
+      "Consider \\(f(x)=\\sin x\\) at \\(x=0\\)."
+    ]
+  },
+  "pf-counter.legacy-3": {
+    "source": [
+      "실수 x가 x²>x를 항상 만족한다는 주장을 반박하는 값은?",
+      "1/4는 1/2보다 작다.",
+      "1/2",
+      "2",
+      "−1"
+    ],
+    "en": [
+      "Which value disproves the claim that every real \\(x\\) satisfies \\(x^2>x\\)?",
+      "\\(1/4<1/2\\).",
+      "\\(1/2\\)",
+      "2",
+      "−1"
+    ]
+  },
+  "pf-counter.legacy-4": {
+    "source": [
+      "“어떤 정수 n에 대해 n²=2”를 반박하려면?",
+      "존재 명제의 부정은 전칭 명제다.",
+      "모든 정수 n에 대해 n²≠2임을 보인다",
+      "n=0만 점검한다",
+      "n=2만 점검한다"
+    ],
+    "en": [
+      "How can one disprove “There exists an integer \\(n\\) such that \\(n^2=2\\)”?",
+      "The negation of an existential statement is a universal statement.",
+      "Show \\(n^2\\ne2\\) for every integer \\(n\\).",
+      "Check only \\(n=0\\).",
+      "Check only \\(n=2\\)."
+    ]
+  },
+  "pf-counter.legacy-5": {
+    "source": [
+      "임의의 집합 A,B에 대해 A∩B=A라는 주장에 대한 반례는?",
+      "교집합이 공집합이어서 비어 있지 않은 A와 다르다.",
+      "A={1}, B={2}",
+      "A=∅, B={2}",
+      "A=B={1}"
+    ],
+    "en": [
+      "Which is a counterexample to the claim that \\(A\\cap B=A\\) for arbitrary sets \\(A,B\\)?",
+      "The intersection is empty, unlike the nonempty set \\(A\\).",
+      "\\(A=\\{1\\}, B=\\{2\\}\\)",
+      "\\(A=\\varnothing,B=\\{2\\}\\)",
+      "\\(A=B=\\{1\\}\\)"
+    ]
   }
 });
