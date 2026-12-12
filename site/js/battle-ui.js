@@ -118,7 +118,8 @@ MA.battleUI = (() => {
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
-    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over') : tr('문항 소진', 'Deck exhausted');
+    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over')
+      : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
