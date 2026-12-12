@@ -3520,5 +3520,645 @@ MA.quizEnglish.register({
       "The target can always be converted to a normal distribution.",
       "The proposal is always accepted."
     ]
+  },
+  "pr-poisson.legacy-1": {
+    "source": [
+      "분당 평균 2회인 균질 포아송 과정에서 3분간 사건 수의 기댓값은?",
+      "길이 t인 구간의 평균 사건 수는 비율과 t의 곱이다.",
+      "6",
+      "2/3",
+      "1.5"
+    ],
+    "en": [
+      "In a homogeneous Poisson process with an average rate of two events per minute, what is the expected number of events in three minutes?",
+      "The expected number of events in an interval of length \\(t\\) is the rate multiplied by \\(t\\).",
+      "6",
+      "\\(2/3\\)",
+      "1.5"
+    ]
+  },
+  "pr-poisson.legacy-2": {
+    "source": [
+      "비율 3인 균질 포아송 과정에서 첫 도착까지의 평균 시간은?",
+      "도착 간격은 비율 3의 지수분포를 따른다.",
+      "1/3",
+      "3",
+      "9"
+    ],
+    "en": [
+      "In a homogeneous Poisson process of rate three, what is the mean waiting time until the first arrival?",
+      "The interarrival times have an exponential distribution with rate three.",
+      "\\(1/3\\)",
+      "3",
+      "9"
+    ]
+  },
+  "pr-poisson.legacy-3": {
+    "source": [
+      "비율 2인 균질 포아송 과정에서 길이 1인 구간에 사건이 없을 확률은?",
+      "평균 2인 포아송 분포의 0에서의 확률이다.",
+      "exp(−2)",
+      "1−exp(−2)",
+      "2exp(−2)"
+    ],
+    "en": [
+      "In a homogeneous Poisson process of rate two, what is the probability of no events in an interval of length one?",
+      "It is the probability of zero in a Poisson distribution of mean two.",
+      "\\(\\exp(-2)\\)",
+      "\\(1-\\exp(-2)\\)",
+      "\\(2\\exp(-2)\\)"
+    ]
+  },
+  "pr-poisson.legacy-4": {
+    "source": [
+      "서로 독립인 비율 2와 5의 포아송 과정을 합치면 새 비율은?",
+      "독립인 구간별 포아송 사건 수를 더하면 평균이 합쳐진다.",
+      "7",
+      "10",
+      "3"
+    ],
+    "en": [
+      "If two independent Poisson processes with rates two and five are superimposed, what is the new rate?",
+      "When independent Poisson counts over an interval are added, their means add.",
+      "7",
+      "10",
+      "3"
+    ]
+  },
+  "pr-poisson.legacy-5": {
+    "source": [
+      "비율 10인 포아송 과정에서 각 도착을 독립적으로 확률 0.3으로 표시한다. 표시된 과정의 비율은?",
+      "독립 솎아내기에서 표시된 과정은 원래 비율에 표시확률을 곱한 포아송 과정이다.",
+      "3",
+      "7",
+      "0.3"
+    ],
+    "en": [
+      "Each arrival in a Poisson process of rate ten is independently marked with probability \\(0.3\\). What is the rate of the marked process?",
+      "Under independent thinning, the marked process is Poisson with rate equal to the original rate times the marking probability.",
+      "3",
+      "7",
+      "0.3"
+    ]
+  },
+  "pr-special.legacy-1": {
+    "source": [
+      "성공확률 1/4인 독립 시행에서 첫 성공까지 걸린 시행 횟수의 평균은?",
+      "첫 시행부터 세는 기하분포의 평균은 1/p이다.",
+      "4",
+      "3",
+      "1/4"
+    ],
+    "en": [
+      "In independent trials with success probability \\(1/4\\), what is the expected number of trials until the first success?",
+      "The geometric distribution counting trials from the first trial has mean \\(1/p\\).",
+      "4",
+      "3",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-special.legacy-2": {
+    "source": [
+      "평균 3인 포아송 확률변수의 분산은?",
+      "포아송 분포의 평균과 분산은 같은 모수다.",
+      "3",
+      "9",
+      "√3"
+    ],
+    "en": [
+      "What is the variance of a Poisson random variable with mean three?",
+      "The mean and variance of a Poisson distribution are equal to the same parameter.",
+      "3",
+      "9",
+      "\\(\\sqrt3\\)"
+    ]
+  },
+  "pr-special.legacy-3": {
+    "source": [
+      "독립 시행 5번, 성공확률 0.2이면 한 번도 성공하지 않을 확률은?",
+      "다섯 번 모두 실패할 확률을 곱한다.",
+      "0.8⁵",
+      "0.2⁵",
+      "1−0.8⁵"
+    ],
+    "en": [
+      "In five independent trials with success probability \\(0.2\\), what is the probability of no successes?",
+      "Multiply the probabilities of failure on all five trials.",
+      "\\(0.8^5\\)",
+      "\\(0.2^5\\)",
+      "\\(1-0.8^5\\)"
+    ]
+  },
+  "pr-special.legacy-4": {
+    "source": [
+      "평균 10, 표준편차 2인 정규분포를 표준화할 때 X=13의 z값은?",
+      "평균에서 얼마나 떨어졌는지 표준편차 단위로 재면 (13−10)/2다.",
+      "1.5",
+      "0.75",
+      "6"
+    ],
+    "en": [
+      "For a normal distribution with mean ten and standard deviation two, what is the standardized \\(z\\)-score for \\(X=13\\)?",
+      "Measure the deviation from the mean in standard deviation units: \\((13-10)/2\\).",
+      "1.5",
+      "0.75",
+      "6"
+    ]
+  },
+  "pr-special.legacy-5": {
+    "source": [
+      "빨간 공 5개와 흰 공 7개에서 복원 없이 4개를 뽑을 때 빨간 공 수의 분포는?",
+      "유한 모집단에서 비복원 추출한 성공 개수를 센다.",
+      "초기하분포",
+      "포아송분포",
+      "기하분포"
+    ],
+    "en": [
+      "Four balls are drawn without replacement from five red balls and seven white balls. What is the distribution of the number of red balls?",
+      "It counts successes in a sample drawn without replacement from a finite population.",
+      "Hypergeometric distribution",
+      "Poisson distribution",
+      "Geometric distribution"
+    ]
+  },
+  "pr-estimate.legacy-1": {
+    "source": [
+      "모수 θ를 추정하는 T에 대해 모든 θ에서 Eθ[T]=θ라 한다. T의 성질은?",
+      "추정량의 평균이 목표 모수와 같다는 것이 불편성이다.",
+      "불편성",
+      "완전성",
+      "충분성"
+    ],
+    "en": [
+      "An estimator \\(T\\) of a parameter \\(\\theta\\) satisfies \\(E_\\theta[T]=\\theta\\) for every \\(\\theta\\). What property does \\(T\\) have?",
+      "Unbiasedness means that the expectation of the estimator equals the target parameter.",
+      "Unbiasedness",
+      "Completeness",
+      "Sufficiency"
+    ]
+  },
+  "pr-estimate.legacy-2": {
+    "source": [
+      "추정량의 편향이 2, 분산이 3이다. 평균제곱오차는?",
+      "평균제곱오차는 분산에 편향의 제곱을 더한 값이다.",
+      "7",
+      "5",
+      "13"
+    ],
+    "en": [
+      "An estimator has bias two and variance three. What is its mean squared error?",
+      "Mean squared error is the variance plus the squared bias.",
+      "7",
+      "5",
+      "13"
+    ]
+  },
+  "pr-estimate.legacy-3": {
+    "source": [
+      "베르누이 독립표본 10개 중 성공이 7개이다. 성공확률의 최대우도추정값은?",
+      "로그우도 7 log p + 3 log(1−p)를 최대화하는 비율은 7/10이다.",
+      "0.7",
+      "0.3",
+      "7"
+    ],
+    "en": [
+      "An independent Bernoulli sample of size ten contains seven successes. What is the maximum likelihood estimate of the success probability?",
+      "The proportion maximizing the log-likelihood \\(7\\log p+3\\log(1-p)\\) is \\(7/10\\).",
+      "0.7",
+      "0.3",
+      "7"
+    ]
+  },
+  "pr-estimate.legacy-4": {
+    "source": [
+      "모평균이 2θ인 모형에서 표본평균이 6이다. 첫 모멘트를 맞추는 적률추정값은?",
+      "이론 평균 2θ를 관측 평균 6과 같게 놓는다.",
+      "3",
+      "6",
+      "12"
+    ],
+    "en": [
+      "In a model with population mean \\(2\\theta\\), the observed sample mean is six. What is the method-of-moments estimate obtained by matching the first moment?",
+      "Equate the theoretical mean \\(2\\theta\\) with the observed mean six.",
+      "3",
+      "6",
+      "12"
+    ]
+  },
+  "pr-estimate.legacy-5": {
+    "source": [
+      "θ의 추정량 Tₙ이 표본수가 커질수록 θ로 확률수렴한다. 이를 무엇이라 하는가?",
+      "일치성은 추정량이 목표 모수로 확률수렴한다는 성질이다.",
+      "일치성",
+      "대칭성",
+      "독립성"
+    ],
+    "en": [
+      "An estimator \\(T_n\\) of \\(\\theta\\) converges in probability to \\(\\theta\\) as the sample size increases. What is this property called?",
+      "Consistency means that an estimator converges in probability to its target parameter.",
+      "Consistency",
+      "Symmetry",
+      "Independence"
+    ]
+  },
+  "pr-sampling.legacy-1": {
+    "source": [
+      "분산 25인 독립 동일분포 표본 100개의 평균의 표준오차는?",
+      "표준편차 5를 √100으로 나눈다.",
+      "0.5",
+      "0.25",
+      "5"
+    ],
+    "en": [
+      "What is the standard error of the mean of 100 independent, identically distributed observations with variance 25?",
+      "Divide the standard deviation five by \\(\\sqrt{100}\\).",
+      "0.5",
+      "0.25",
+      "5"
+    ]
+  },
+  "pr-sampling.legacy-2": {
+    "source": [
+      "정규모집단에서 크기 8의 독립표본을 뽑아 표본표준편차로 평균을 표준화한다. t 분포의 자유도는?",
+      "표본평균을 추정하면서 자유도 하나가 소모된다.",
+      "7",
+      "8",
+      "9"
+    ],
+    "en": [
+      "An independent sample of size eight is drawn from a normal population, and the mean is standardized using the sample standard deviation. How many degrees of freedom does the resulting \\(t\\)-distribution have?",
+      "Estimating the sample mean uses one degree of freedom.",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "pr-sampling.legacy-3": {
+    "source": [
+      "정규 독립표본 n개의 불편표본분산이 S²이다. (n−1)S²/σ²의 분포는?",
+      "평균을 추정한 표준화 잔차 제곱합의 분포다.",
+      "자유도 n−1의 카이제곱",
+      "표준정규",
+      "자유도 n의 t"
+    ],
+    "en": [
+      "For an independent normal sample of size \\(n\\), let \\(S^2\\) denote the unbiased sample variance. What is the distribution of \\((n-1)S^2/\\sigma^2\\)?",
+      "It is the distribution of the sum of squared standardized residuals after estimating the mean.",
+      "Chi-square with \\(n-1\\) degrees of freedom",
+      "Standard normal",
+      "\\(t\\)-distribution with \\(n\\) degrees of freedom"
+    ]
+  },
+  "pr-sampling.legacy-4": {
+    "source": [
+      "독립 베르누이(0.5) 표본 4개의 표본평균이 정확히 0.5일 확률은?",
+      "성공 2개인 6가지 배열이 각각 확률 1/16이다.",
+      "6/16",
+      "4/16",
+      "8/16"
+    ],
+    "en": [
+      "What is the probability that the sample mean of four independent Bernoulli\\((0.5)\\) observations is exactly \\(0.5\\)?",
+      "There are six arrangements with two successes, each having probability \\(1/16\\).",
+      "\\(6/16\\)",
+      "\\(4/16\\)",
+      "\\(8/16\\)"
+    ]
+  },
+  "pr-sampling.legacy-5": {
+    "source": [
+      "정규 독립표본의 표본평균과 표본분산 사이의 관계는?",
+      "정규모형에서 평균 방향과 그 직교 잔차 성분이 독립이다.",
+      "서로 독립이다",
+      "항상 같다",
+      "합이 항상 1이다"
+    ],
+    "en": [
+      "What is the relationship between the sample mean and sample variance of an independent normal sample?",
+      "In a normal model, the component in the mean direction and its orthogonal residual component are independent.",
+      "They are independent.",
+      "They are always equal.",
+      "Their sum is always one."
+    ]
+  },
+  "pr-test.legacy-1": {
+    "source": [
+      "유의수준 0.05에서 p값이 0.03이다. 정해진 기각 규칙의 결론은?",
+      "p값이 유의수준 이하이므로 기각한다. p값은 가설의 사후확률과 다르다.",
+      "귀무가설 기각",
+      "귀무가설이 참일 확률 0.03",
+      "귀무가설이 거짓일 확률 0.97"
+    ],
+    "en": [
+      "At significance level \\(0.05\\), a test gives a \\(p\\)-value of \\(0.03\\). What conclusion follows from the specified rejection rule?",
+      "The \\(p\\)-value is at most the significance level, so reject. A \\(p\\)-value is not a posterior probability of a hypothesis.",
+      "Reject the null hypothesis.",
+      "The probability that the null hypothesis is true is \\(0.03\\).",
+      "The probability that the null hypothesis is false is \\(0.97\\)."
+    ]
+  },
+  "pr-test.legacy-2": {
+    "source": [
+      "참인 귀무가설을 기각하는 오류는?",
+      "제1종 오류의 확률을 유의수준으로 통제한다.",
+      "제1종 오류",
+      "제2종 오류",
+      "표집틀 오류"
+    ],
+    "en": [
+      "What error is made by rejecting a true null hypothesis?",
+      "The significance level controls the probability of a Type I error.",
+      "Type I error",
+      "Type II error",
+      "Sampling frame error"
+    ]
+  },
+  "pr-test.legacy-3": {
+    "source": [
+      "특정 대립모수 아래 제2종 오류 확률이 0.2이다. 이 대립에서의 검정력은?",
+      "검정력은 대립이 참일 때 올바르게 기각할 확률이다.",
+      "0.8",
+      "0.2",
+      "0.04"
+    ],
+    "en": [
+      "For a particular alternative parameter, the probability of a Type II error is \\(0.2\\). What is the power against that alternative?",
+      "Power is the probability of correctly rejecting the null when the alternative is true.",
+      "0.8",
+      "0.2",
+      "0.04"
+    ]
+  },
+  "pr-test.legacy-4": {
+    "source": [
+      "공정 동전을 귀무가설로 놓고 앞면 쪽 단측 검정을 한다. 3번 던져 전부 앞면이면 정확한 p값은?",
+      "귀무가설에서 앞면이 3개 이상인 경우는 세 번 모두 앞면인 한 가지다.",
+      "1/8",
+      "1/4",
+      "3/8"
+    ],
+    "en": [
+      "Test the null hypothesis of a fair coin against the one-sided alternative favoring heads. If all three tosses are heads, what is the exact \\(p\\)-value?",
+      "Under the null, the only outcome with at least three heads is heads on all three tosses.",
+      "\\(1/8\\)",
+      "\\(1/4\\)",
+      "\\(3/8\\)"
+    ]
+  },
+  "pr-test.legacy-5": {
+    "source": [
+      "각각 유의수준 0.01인 검정 5개의 귀무가설이 모두 참이다. 하나 이상 잘못 기각할 확률의 본페로니 상한은?",
+      "전체 오류 사건은 개별 오류 사건의 합집합이고 각 확률 합이 0.05다.",
+      "0.05",
+      "0.01⁵",
+      "0.5"
+    ],
+    "en": [
+      "Five tests each have significance level \\(0.01\\), and all five null hypotheses are true. What is the Bonferroni upper bound on the probability of at least one false rejection?",
+      "The overall error event is the union of the individual error events, whose probabilities sum to \\(0.05\\).",
+      "0.05",
+      "\\(0.01^5\\)",
+      "0.5"
+    ]
+  },
+  "pr-categorical.legacy-1": {
+    "source": [
+      "3×4 분할표에서 행과 열의 독립성을 검정한다. 통상적인 카이제곱 검정 자유도는?",
+      "(행 수−1)(열 수−1)=2×3이다.",
+      "6",
+      "12",
+      "7"
+    ],
+    "en": [
+      "In a \\(3\\times4\\) contingency table, independence of rows and columns is tested. What are the degrees of freedom of the usual chi-square test?",
+      "The degrees of freedom are (number of rows minus one) times (number of columns minus one), giving \\(2\\times3\\).",
+      "6",
+      "12",
+      "7"
+    ]
+  },
+  "pr-categorical.legacy-2": {
+    "source": [
+      "전체 100명 중 행 합계 20, 열 합계 30이다. 독립 가설에서 해당 칸의 기대도수는?",
+      "독립 가정의 적합 기대도수는 행 합계와 열 합계의 곱을 전체로 나눈다.",
+      "6",
+      "50",
+      "15"
+    ],
+    "en": [
+      "Of 100 individuals, the row total is 20 and the column total is 30. Under the independence hypothesis, what is the expected count in that cell?",
+      "The fitted expected count under independence is the product of the row and column totals divided by the overall total.",
+      "6",
+      "50",
+      "15"
+    ]
+  },
+  "pr-categorical.legacy-3": {
+    "source": [
+      "관측도수 14, 기대도수 10인 칸의 피어슨 카이제곱 통계량 기여분은?",
+      "관측과 기대의 차이 4를 제곱해 기대도수 10으로 나눈다.",
+      "1.6",
+      "0.4",
+      "16"
+    ],
+    "en": [
+      "A cell has observed count 14 and expected count 10. What is its contribution to Pearson's chi-square statistic?",
+      "Square the observed-minus-expected difference of four and divide by the expected count of ten.",
+      "1.6",
+      "0.4",
+      "16"
+    ]
+  },
+  "pr-categorical.legacy-4": {
+    "source": [
+      "두 독립 집단의 분포가 같은지 순열검정한다. 귀무가설에서 교환가능한 것은?",
+      "동일분포의 독립 관측치는 귀무가설 아래 집단 배정 라벨을 바꿔도 결합법칙이 같다.",
+      "관측치의 집단 라벨",
+      "관측값의 수치와 단위",
+      "집단별 관측치의 총개수"
+    ],
+    "en": [
+      "A permutation test compares whether two independent groups have the same distribution. What is exchangeable under the null hypothesis?",
+      "Under the null, the joint distribution of independent, identically distributed observations is unchanged when the group assignment labels are permuted.",
+      "The group labels of the observations",
+      "The numerical values and units of the observations",
+      "The total number of observations in each group"
+    ]
+  },
+  "pr-categorical.legacy-5": {
+    "source": [
+      "윌콕슨 순위합 검정에서 두 집단의 관측값을 합친 다음 무엇을 계산하는가?",
+      "합친 표본의 순위를 구하고 한 집단에 속한 순위의 합을 통계량으로 쓴다.",
+      "각 값의 순위",
+      "각 값의 제곱근",
+      "각 집단 평균의 로그"
+    ],
+    "en": [
+      "In the Wilcoxon rank-sum test, what is calculated after pooling the observations from both groups?",
+      "Rank the pooled sample and use the sum of the ranks belonging to one group as the statistic.",
+      "The rank of each value",
+      "The square root of each value",
+      "The logarithm of each group mean"
+    ]
+  },
+  "pr-regress.legacy-1": {
+    "source": [
+      "회귀식 E[Y given x]=2+3x에서 x=4일 때 예측 평균은?",
+      "절편 2에 기울기 3과 x의 곱을 더한다.",
+      "14",
+      "12",
+      "20"
+    ],
+    "en": [
+      "In the regression equation \\(E[Y\\mid x]=2+3x\\), what is the predicted mean at \\(x=4\\)?",
+      "Add the intercept two to the product of the slope three and \\(x\\).",
+      "14",
+      "12",
+      "20"
+    ]
+  },
+  "pr-regress.legacy-2": {
+    "source": [
+      "보통최소제곱법이 최소화하는 양은?",
+      "예측오차를 제곱해 모든 관측치에 대해 합산한 기준을 쓴다.",
+      "잔차 제곱합",
+      "잔차 절댓값 합",
+      "잔차 최댓값"
+    ],
+    "en": [
+      "What quantity does ordinary least squares minimize?",
+      "It uses a criterion that squares the prediction errors and sums them over all observations.",
+      "The sum of squared residuals",
+      "The sum of absolute residuals",
+      "The maximum residual"
+    ]
+  },
+  "pr-regress.legacy-3": {
+    "source": [
+      "절편을 포함한 단순회귀에서 기울기의 최소제곱 추정량은?",
+      "절편을 최적화한 뒤 남는 정규방정식을 기울기에 대해 푼 식이다.",
+      "중심화 교차곱의 합 / x의 중심화 제곱합",
+      "y의 평균 / x의 평균",
+      "x의 표준편차 / y의 표준편차"
+    ],
+    "en": [
+      "In simple regression with an intercept, what is the least squares estimator of the slope?",
+      "After optimizing the intercept, solve the remaining normal equation for the slope.",
+      "The sum of centered cross-products divided by the centered sum of squares of \\(x\\)",
+      "The mean of \\(y\\) divided by the mean of \\(x\\)",
+      "The standard deviation of \\(x\\) divided by that of \\(y\\)"
+    ]
+  },
+  "pr-regress.legacy-4": {
+    "source": [
+      "실제 y=8, 예측값 6이다. 잔차 y−ŷ는?",
+      "관측값에서 예측값을 뺀다.",
+      "2",
+      "−2",
+      "14"
+    ],
+    "en": [
+      "The observed value is \\(y=8\\) and the predicted value is six. What is the residual \\(y-\\hat y\\)?",
+      "Subtract the predicted value from the observed value.",
+      "2",
+      "\\(-2\\)",
+      "14"
+    ]
+  },
+  "pr-regress.legacy-5": {
+    "source": [
+      "절편을 포함한 최소제곱 회귀에서 잔차의 합은?",
+      "절편에 대한 정상조건은 모든 잔차의 합이 0임을 뜻한다.",
+      "0",
+      "항상 표본 수와 같다",
+      "항상 잔차 제곱합과 같다"
+    ],
+    "en": [
+      "In least squares regression with an intercept, what is the sum of the residuals?",
+      "The first-order condition for the intercept states that the sum of all residuals is zero.",
+      "0",
+      "Always the sample size",
+      "Always the sum of squared residuals"
+    ]
+  },
+  "pr-sim.legacy-1": {
+    "source": [
+      "독립 모의실험 1,000회 중 사건이 230번 발생했다. 몬테카를로 확률 추정값은?",
+      "사건 지시변수의 표본평균인 230/1000을 쓴다.",
+      "0.23",
+      "2.3",
+      "0.77"
+    ],
+    "en": [
+      "An event occurs 230 times in 1,000 independent simulations. What is the Monte Carlo estimate of its probability?",
+      "Use \\(230/1000\\), the sample mean of the event indicators.",
+      "0.23",
+      "2.3",
+      "0.77"
+    ]
+  },
+  "pr-sim.legacy-2": {
+    "source": [
+      "독립 모의표본에서 몬테카를로 평균의 표준오차를 절반으로 줄이려면 반복수를 몇 배로 하는가?",
+      "표준오차가 반복수의 제곱근에 반비례한다.",
+      "4배",
+      "2배",
+      "8배"
+    ],
+    "en": [
+      "For independent simulated observations, by what factor must the number of repetitions increase to halve the standard error of a Monte Carlo mean?",
+      "The standard error is inversely proportional to the square root of the number of repetitions.",
+      "A factor of four",
+      "A factor of two",
+      "A factor of eight"
+    ]
+  },
+  "pr-sim.legacy-3": {
+    "source": [
+      "U가 (0,1)의 균등분포다. 비율 λ의 지수변수를 만드는 변환은? (λ>0)",
+      "지수분포의 꼬리확률 exp(−λx)를 균등변수에 대응시킨다.",
+      "−log(U)/λ",
+      "λU",
+      "U²/λ"
+    ],
+    "en": [
+      "Let \\(U\\) be uniform on \\((0,1)\\). Which transformation produces an exponential random variable with rate \\(\\lambda>0\\)?",
+      "Match the exponential tail probability \\(\\exp(-\\lambda x)\\) to the uniform variable.",
+      "\\(-\\log(U)/\\lambda\\)",
+      "\\(\\lambda U\\)",
+      "\\(U^2/\\lambda\\)"
+    ]
+  },
+  "pr-sim.legacy-4": {
+    "source": [
+      "중요도표집에서 목표밀도 f 대신 제안밀도 g에서 뽑는다. g>0인 지점의 표준 가중치는?",
+      "g에 대한 적분에서 f에 대한 적분으로 바꾸는 밀도비다.",
+      "f/g",
+      "g/f",
+      "f+g"
+    ],
+    "en": [
+      "In importance sampling, draws are taken from a proposal density \\(g\\) instead of the target density \\(f\\). What is the standard weight at a point where \\(g>0\\)?",
+      "It is the density ratio that converts integration with respect to \\(g\\) into integration with respect to \\(f\\).",
+      "\\(f/g\\)",
+      "\\(g/f\\)",
+      "\\(f+g\\)"
+    ]
+  },
+  "pr-sim.legacy-5": {
+    "source": [
+      "거절표집에서 f(x) ≤ M g(x)이고 두 밀도가 정규화되어 있다. 평균 수락확률은?",
+      "제안밀도 g에 대해 수락확률 f/(Mg)를 적분하면 1/M이다.",
+      "1/M",
+      "M",
+      "1/M²"
+    ],
+    "en": [
+      "In rejection sampling, suppose \\(f(x)\\le Mg(x)\\) and both densities are normalized. What is the average acceptance probability?",
+      "Integrating the acceptance probability \\(f/(Mg)\\) against the proposal density \\(g\\) gives \\(1/M\\).",
+      "\\(1/M\\)",
+      "\\(M\\)",
+      "\\(1/M^2\\)"
+    ]
   }
 });
