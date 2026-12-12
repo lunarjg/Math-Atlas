@@ -4160,5 +4160,645 @@ MA.quizEnglish.register({
       "\\(M\\)",
       "\\(1/M^2\\)"
     ]
+  },
+  "pr-sums.legacy-1": {
+    "source": [
+      "독립인 포아송(2), 포아송(4) 변수의 합은?",
+      "독립 포아송 합의 비율 모수는 합산된다.",
+      "포아송(6)",
+      "포아송(8)",
+      "이항(6,1/2)"
+    ],
+    "en": [
+      "What is the distribution of the sum of independent Poisson\\((2)\\) and Poisson\\((4)\\) random variables?",
+      "The rate parameters of independent Poisson variables add when the variables are summed.",
+      "Poisson\\((6)\\)",
+      "Poisson\\((8)\\)",
+      "Binomial\\((6,1/2)\\)"
+    ]
+  },
+  "pr-sums.legacy-2": {
+    "source": [
+      "독립이고 분산이 2와 5인 두 변수 합의 분산은?",
+      "독립이면 공분산항이 0이라 분산을 더한다.",
+      "7",
+      "10",
+      "3"
+    ],
+    "en": [
+      "What is the variance of the sum of two independent variables with variances two and five?",
+      "Independence makes the covariance term zero, so the variances add.",
+      "7",
+      "10",
+      "3"
+    ]
+  },
+  "pr-sums.legacy-3": {
+    "source": [
+      "공정한 주사위 두 개를 독립적으로 던져 합이 7일 확률은?",
+      "가능한 36개 순서쌍 중 6개가 합 7이다.",
+      "1/6",
+      "1/12",
+      "7/36"
+    ],
+    "en": [
+      "Two fair dice are rolled independently. What is the probability that their sum is seven?",
+      "Of the 36 possible ordered pairs, six sum to seven.",
+      "\\(1/6\\)",
+      "\\(1/12\\)",
+      "\\(7/36\\)"
+    ]
+  },
+  "pr-sums.legacy-4": {
+    "source": [
+      "독립 이산변수 X,Y의 합이 k일 확률을 구하는 방법은?",
+      "서로소인 합의 각 분해를 독립성으로 계산하는 합성곱이다.",
+      "모든 j에 대해 P(X=j)P(Y=k−j)를 합산",
+      "P(X=k)P(Y=k)만 계산",
+      "두 누적분포를 더함"
+    ],
+    "en": [
+      "How can the probability that the sum of independent discrete random variables \\(X,Y\\) equals \\(k\\) be calculated?",
+      "This is a convolution, using independence to calculate the probabilities of mutually exclusive decompositions of the sum.",
+      "Sum \\(P(X=j)P(Y=k-j)\\) over all \\(j\\).",
+      "Calculate only \\(P(X=k)P(Y=k)\\).",
+      "Add the two cumulative distribution functions."
+    ]
+  },
+  "pr-sums.legacy-5": {
+    "source": [
+      "Var(X)=Var(Y)=1, Cov(X,Y)=0.5이면 Var(X+Y)는?",
+      "두 분산의 합에 공분산의 두 배를 더한다.",
+      "3",
+      "2",
+      "2.5"
+    ],
+    "en": [
+      "If \\(\\operatorname{Var}(X)=\\operatorname{Var}(Y)=1\\) and \\(\\operatorname{Cov}(X,Y)=0.5\\), what is \\(\\operatorname{Var}(X+Y)\\)?",
+      "Add twice the covariance to the sum of the two variances.",
+      "3",
+      "2",
+      "2.5"
+    ]
+  },
+  "pr-pgf.legacy-1": {
+    "source": [
+      "음이 아닌 정수값 X의 확률생성함수 G(s)=E[sˣ]에서 s=1을 넣은 값은?",
+      "1의 모든 음이 아닌 정수 지수는 1이고 확률 질량의 합은 1이다.",
+      "1",
+      "E[X]",
+      "0"
+    ],
+    "en": [
+      "For the probability-generating function \\(G(s)=E[s^X]\\) of a nonnegative integer-valued random variable \\(X\\), what is its value at \\(s=1\\)?",
+      "Every nonnegative integer power of one equals one, and the probability masses sum to one.",
+      "1",
+      "\\(E[X]\\)",
+      "0"
+    ]
+  },
+  "pr-pgf.legacy-2": {
+    "source": [
+      "G(s)=0.2+0.5s+0.3s²이면 P(X=2)는?",
+      "s²의 계수가 값 2의 질량이다.",
+      "0.3",
+      "0.5",
+      "0.8"
+    ],
+    "en": [
+      "If \\(G(s)=0.2+0.5s+0.3s^2\\), what is \\(P(X=2)\\)?",
+      "The coefficient of \\(s^2\\) is the probability mass at two.",
+      "0.3",
+      "0.5",
+      "0.8"
+    ]
+  },
+  "pr-pgf.legacy-3": {
+    "source": [
+      "유한 평균을 가진 음이 아닌 정수변수의 G′(1−)은?",
+      "멱급수를 미분한 뒤 1에 접근하면 kP(X=k)의 합을 얻는다.",
+      "E[X]",
+      "Var(X)",
+      "P(X=1)"
+    ],
+    "en": [
+      "For a nonnegative integer-valued random variable with finite mean, what is \\(G'(1^-)\\)?",
+      "Differentiate the power series and approach one to obtain the sum of \\(kP(X=k)\\).",
+      "\\(E[X]\\)",
+      "\\(\\operatorname{Var}(X)\\)",
+      "\\(P(X=1)\\)"
+    ]
+  },
+  "pr-pgf.legacy-4": {
+    "source": [
+      "독립인 음이 아닌 정수변수 X,Y의 합의 생성함수는?",
+      "s의 거듭제곱이 곱으로 분해되고 독립성이 기댓값을 분리한다.",
+      "G_X(s)G_Y(s)",
+      "G_X(s)+G_Y(s)",
+      "G_X(G_Y(s))"
+    ],
+    "en": [
+      "What is the probability-generating function of the sum of independent nonnegative integer-valued random variables \\(X,Y\\)?",
+      "The power of \\(s\\) factors into a product, and independence separates the expectations.",
+      "\\(G_X(s)G_Y(s)\\)",
+      "\\(G_X(s)+G_Y(s)\\)",
+      "\\(G_X(G_Y(s))\\)"
+    ]
+  },
+  "pr-pgf.legacy-5": {
+    "source": [
+      "베르누이(p)의 확률생성함수는?",
+      "0과 1에서의 질량 1−p와 p가 각각 상수항과 일차항이다.",
+      "1−p+ps",
+      "p+(1−p)s²",
+      "exp(ps)"
+    ],
+    "en": [
+      "What is the probability-generating function of a Bernoulli\\((p)\\) variable?",
+      "The masses \\(1-p\\) and \\(p\\) at zero and one are the constant and linear coefficients, respectively.",
+      "\\(1-p+ps\\)",
+      "\\(p+(1-p)s^2\\)",
+      "\\(\\exp(ps)\\)"
+    ]
+  },
+  "pr-walk.legacy-1": {
+    "source": [
+      "0에서 시작해 매번 ±1만큼 걷는다. 정확히 세 걸음 후 0일 확률은?",
+      "홀수 번 걸으면 위치가 홀수다.",
+      "0",
+      "1/8",
+      "3/8"
+    ],
+    "en": [
+      "A walk starts at zero and moves by \\(\\pm1\\) at each step. What is the probability of being at zero after exactly three steps?",
+      "After an odd number of steps, the position is odd.",
+      "0",
+      "\\(1/8\\)",
+      "\\(3/8\\)"
+    ]
+  },
+  "pr-walk.legacy-2": {
+    "source": [
+      "공정한 독립 ±1 걸음 두 번 후 출발점에 있을 확률은?",
+      "+,−와 −,+ 두 경로가 각각 확률 1/4이다.",
+      "1/2",
+      "1/4",
+      "3/4"
+    ],
+    "en": [
+      "What is the probability of being back at the starting point after two independent, fair \\(\\pm1\\) steps?",
+      "The two paths \\((+,-)\\) and \\((-,+)\\) each have probability \\(1/4\\).",
+      "\\(1/2\\)",
+      "\\(1/4\\)",
+      "\\(3/4\\)"
+    ]
+  },
+  "pr-walk.legacy-3": {
+    "source": [
+      "오른쪽 확률 0.6, 왼쪽 확률 0.4인 독립 보행의 10걸음 후 평균 변위는?",
+      "한 걸음 평균 0.6−0.4=0.2에 걸음 수를 곱한다.",
+      "2",
+      "6",
+      "4"
+    ],
+    "en": [
+      "An independent-step random walk moves right with probability \\(0.6\\) and left with probability \\(0.4\\). What is the mean displacement after ten steps?",
+      "Multiply the mean displacement per step, \\(0.6-0.4=0.2\\), by the number of steps.",
+      "2",
+      "6",
+      "4"
+    ]
+  },
+  "pr-walk.legacy-4": {
+    "source": [
+      "공정 독립 ±1 보행이 0에서 출발했다. 25걸음 후 위치의 분산은?",
+      "각 걸음의 분산이 1이므로 독립 합의 분산은 25다.",
+      "25",
+      "5",
+      "625"
+    ],
+    "en": [
+      "A fair random walk with independent \\(\\pm1\\) steps starts at zero. What is the variance of its position after 25 steps?",
+      "Each step has variance one, so the independent sum has variance 25.",
+      "25",
+      "5",
+      "625"
+    ]
+  },
+  "pr-walk.legacy-5": {
+    "source": [
+      "경계 0과 10에 닿으면 멈추는 공정 보행이 3에서 출발한다. 먼저 10에 닿을 확률은?",
+      "도달확률은 내부에서 양옆의 평균이며 경계값 0,1을 잇는 선형함수 i/10이다.",
+      "0.3",
+      "0.7",
+      "0.5"
+    ],
+    "en": [
+      "A fair random walk starts at three and stops upon hitting either zero or ten. What is the probability that it hits ten first?",
+      "At an interior point, the hitting probability equals the average of its two neighboring values. The linear function \\(i/10\\) connects the boundary values zero and one.",
+      "0.3",
+      "0.7",
+      "0.5"
+    ]
+  },
+  "pr-model.legacy-1": {
+    "source": [
+      "성공확률 p 하나로 가능한 모든 베르누이 분포를 표현한다. 이 모형은?",
+      "미지 분포가 실수 모수 하나로 정해진다.",
+      "유한차원 모수모형",
+      "항상 비모수모형",
+      "결정론적 모형"
+    ],
+    "en": [
+      "All Bernoulli distributions are parameterized by a single success probability \\(p\\). What kind of model is this?",
+      "The unknown distribution is determined by one real parameter.",
+      "A finite-dimensional parametric model",
+      "Always a nonparametric model",
+      "A deterministic model"
+    ]
+  },
+  "pr-model.legacy-2": {
+    "source": [
+      "통계량을 올바르게 설명하는 것은?",
+      "추정이나 검정에 쓰는 통계량은 알려지지 않은 모수를 입력으로 요구하지 않는다.",
+      "관측 표본만으로 계산하는 함수",
+      "참 모수값이 반드시 필요한 함수",
+      "모집단 자체"
+    ],
+    "en": [
+      "Which statement correctly describes a statistic?",
+      "A statistic used for estimation or testing does not require an unknown parameter as an input.",
+      "A function calculated solely from the observed sample",
+      "A function that necessarily requires the true parameter value",
+      "The population itself"
+    ]
+  },
+  "pr-model.legacy-3": {
+    "source": [
+      "서로 다른 두 모수값이 정확히 같은 관측분포를 만든다. 문제가 되는 성질은?",
+      "관측분포만으로 두 모수값을 구별할 수 없다.",
+      "식별가능성",
+      "표본의 유한성",
+      "관측값의 정렬 가능성"
+    ],
+    "en": [
+      "Two distinct parameter values yield exactly the same distribution of observations. Which property is at issue?",
+      "The two parameter values cannot be distinguished using the distribution of observations alone.",
+      "Identifiability",
+      "Finiteness of the sample",
+      "The ability to sort the observations"
+    ]
+  },
+  "pr-model.legacy-4": {
+    "source": [
+      "자료를 훈련·테스트 집합으로 나누는 주된 목적은?",
+      "학습 과정에 쓰지 않은 표본으로 일반화 오차를 평가한다.",
+      "새 관측에 대한 예측 성능을 추정",
+      "훈련오차를 항상 0으로 만들기",
+      "관측치가 자동으로 독립이 되게 하기"
+    ],
+    "en": [
+      "What is the main purpose of splitting data into training and test sets?",
+      "Evaluate generalization error on a sample that was not used in training.",
+      "To estimate predictive performance on new observations",
+      "To always make the training error zero",
+      "To automatically make the observations independent"
+    ]
+  },
+  "pr-model.legacy-5": {
+    "source": [
+      "모집단 평균을 범위로 추정해 표본 변동성을 표현하는 대표적 방법은?",
+      "신뢰구간은 반복 표집에서의 포괄률을 기준으로 설계한다.",
+      "신뢰구간",
+      "단일 최대우도값",
+      "표본 정렬"
+    ],
+    "en": [
+      "What is a standard way to express sampling variability by estimating a population mean with a range of values?",
+      "Confidence intervals are designed according to their coverage probability under repeated sampling.",
+      "A confidence interval",
+      "A single maximum likelihood estimate",
+      "Sorting the sample"
+    ]
+  },
+  "pr-ecdf.legacy-1": {
+    "source": [
+      "자료 1,2,2,5의 경험분포함수 Fₙ(2)는?",
+      "네 관측 중 세 개가 2 이하다.",
+      "3/4",
+      "1/2",
+      "1/4"
+    ],
+    "en": [
+      "For the data \\(1,2,2,5\\), what is the empirical distribution function \\(F_n(2)\\)?",
+      "Three of the four observations are at most two.",
+      "\\(3/4\\)",
+      "\\(1/2\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-ecdf.legacy-2": {
+    "source": [
+      "중복 없는 표본 n개로 만든 경험분포함수가 각 관측점에서 뛰는 크기는?",
+      "각 관측에 동일한 질량 1/n을 둔다.",
+      "1/n",
+      "1/n²",
+      "n"
+    ],
+    "en": [
+      "For an empirical distribution function based on \\(n\\) distinct observations, how large is its jump at each observation?",
+      "Each observation is assigned the same mass \\(1/n\\).",
+      "\\(1/n\\)",
+      "\\(1/n^2\\)",
+      "\\(n\\)"
+    ]
+  },
+  "pr-ecdf.legacy-3": {
+    "source": [
+      "평균 함수 T(F)=∫x dF(x)의 플러그인 추정량은?",
+      "F에 경험분포를 대입하면 각 관측에 1/n의 가중치를 주는 평균이다.",
+      "표본평균",
+      "표본범위",
+      "표본크기"
+    ],
+    "en": [
+      "What is the plug-in estimator of the mean functional \\(T(F)=\\int x\\,dF(x)\\)?",
+      "Substituting the empirical distribution for \\(F\\) gives an average that assigns weight \\(1/n\\) to each observation.",
+      "The sample mean",
+      "The sample range",
+      "The sample size"
+    ]
+  },
+  "pr-ecdf.legacy-4": {
+    "source": [
+      "분포함수의 한 점 x에 대해 nFₙ(x)의 분포는? (독립 동일분포 표본)",
+      "각 관측이 x 이하인지 나타내는 독립 베르누이 지시변수를 더한다.",
+      "이항(n,F(x))",
+      "포아송(F(x))",
+      "표준정규"
+    ],
+    "en": [
+      "For a fixed point \\(x\\) of the distribution function, what is the distribution of \\(nF_n(x)\\) for an independent, identically distributed sample?",
+      "Sum the independent Bernoulli indicators of whether each observation is at most \\(x\\).",
+      "Binomial\\((n,F(x))\\)",
+      "Poisson\\((F(x))\\)",
+      "Standard normal"
+    ]
+  },
+  "pr-ecdf.legacy-5": {
+    "source": [
+      "x를 고정하고 F(x)=0.5, n=100이라 하자. Fₙ(x)의 표준오차는?",
+      "분산은 0.5(1−0.5)/100=0.0025이다.",
+      "0.05",
+      "0.25",
+      "0.005"
+    ],
+    "en": [
+      "Fix \\(x\\), with \\(F(x)=0.5\\) and \\(n=100\\). What is the standard error of \\(F_n(x)\\)?",
+      "The variance is \\(0.5(1-0.5)/100=0.0025\\).",
+      "0.05",
+      "0.25",
+      "0.005"
+    ]
+  },
+  "pr-bootstrap.legacy-1": {
+    "source": [
+      "표본 크기가 n인 비모수 부트스트랩에서 한 복제표본은 어떻게 만드는가?",
+      "경험분포를 모집단의 대용으로 삼아 독립적으로 재표집한다.",
+      "원표본에서 복원 추출로 n개 뽑기",
+      "원표본 전체를 순서만 섞기",
+      "모집단에서 비복원으로 n개 뽑기"
+    ],
+    "en": [
+      "In a nonparametric bootstrap with sample size \\(n\\), how is one bootstrap replicate sample constructed?",
+      "Resample independently, using the empirical distribution as a stand-in for the population distribution.",
+      "Draw \\(n\\) observations with replacement from the original sample.",
+      "Only shuffle the order of the entire original sample.",
+      "Draw \\(n\\) observations without replacement from the population."
+    ]
+  },
+  "pr-bootstrap.legacy-2": {
+    "source": [
+      "크기 4인 원표본에서 복원추출로 크기 4인 부트스트랩 표본을 만든다. 특정 관측 인덱스가 한 번도 선택되지 않을 확률은?",
+      "독립 복원추출 네 번 모두 해당 관측치를 피해야 한다.",
+      "(3/4)⁴",
+      "1/4",
+      "3/4"
+    ],
+    "en": [
+      "A bootstrap sample of size four is drawn with replacement from an original sample of size four. What is the probability that a particular observation index is never selected?",
+      "All four independent draws with replacement must avoid that observation.",
+      "\\((3/4)^4\\)",
+      "\\(1/4\\)",
+      "\\(3/4\\)"
+    ]
+  },
+  "pr-bootstrap.legacy-3": {
+    "source": [
+      "부트스트랩으로 통계량의 표준오차를 추정하려면 반복 통계량들의 무엇을 쓰는가?",
+      "복제 통계량들의 흩어짐이 원 추정량의 표집 변동성을 근사한다.",
+      "표준편차",
+      "최댓값",
+      "표준편차를 반복수로 나눈 값"
+    ],
+    "en": [
+      "To estimate the standard error of a statistic by bootstrap, which quantity from the replicate statistics is used?",
+      "The spread of the replicate statistics approximates the sampling variability of the original estimator.",
+      "Their standard deviation",
+      "Their maximum",
+      "Their standard deviation divided by the number of replicates"
+    ]
+  },
+  "pr-bootstrap.legacy-4": {
+    "source": [
+      "95% 백분위 부트스트랩 구간은 복제 통계량의 어떤 분위수를 사용하는가?",
+      "양꼬리에 각각 2.5%를 남긴 중앙 구간을 사용한다.",
+      "2.5%, 97.5%",
+      "5%, 95%",
+      "0%, 95%"
+    ],
+    "en": [
+      "Which percentiles of the replicate statistics are used for a 95% percentile bootstrap interval?",
+      "Use the central interval leaving 2.5% in each tail.",
+      "2.5th and 97.5th percentiles",
+      "5th and 95th percentiles",
+      "0th and 95th percentiles"
+    ]
+  },
+  "pr-bootstrap.legacy-5": {
+    "source": [
+      "부트스트랩 반복수 B만 늘릴 때 직접 줄어드는 오차는?",
+      "원자료는 그대로이고 경험분포에서 계산한 근사의 반복 정밀도만 높아진다.",
+      "재표집을 유한 번 한 몬테카를로 오차",
+      "원자료의 측정 편향",
+      "원표본의 표집오차 전부"
+    ],
+    "en": [
+      "If only the number \\(B\\) of bootstrap replicates is increased, which error is directly reduced?",
+      "The original data remain unchanged; only the precision of the approximation computed by repeated sampling from the empirical distribution improves.",
+      "Monte Carlo error due to a finite number of resamples",
+      "Measurement bias in the original data",
+      "All sampling error in the original sample"
+    ]
+  },
+  "pr-parametric.legacy-1": {
+    "source": [
+      "독립 표본의 우도는 각 관측의 모형 밀도를 어떻게 결합하는가?",
+      "독립 관측들의 결합밀도가 주변밀도들의 곱이다.",
+      "곱한다",
+      "중앙값을 구한다",
+      "최댓값만 고른다"
+    ],
+    "en": [
+      "How does the likelihood of an independent sample combine the model densities of the individual observations?",
+      "The joint density of independent observations is the product of their marginal densities.",
+      "Multiply them.",
+      "Take their median.",
+      "Select only the maximum."
+    ]
+  },
+  "pr-parametric.legacy-2": {
+    "source": [
+      "로그우도 ℓ(θ)의 점수함수는?",
+      "우도 최대화의 내부 정상점을 찾는 데 쓰는 모수 미분이다.",
+      "θ에 대한 ℓ의 일차 도함수",
+      "관측량에 대한 ℓ의 도함수",
+      "ℓ의 제곱"
+    ],
+    "en": [
+      "What is the score function of the log-likelihood \\(\\ell(\\theta)\\)?",
+      "It is the parameter derivative used to locate interior stationary points in likelihood maximization.",
+      "The first derivative of \\(\\ell\\) with respect to \\(\\theta\\)",
+      "The derivative of \\(\\ell\\) with respect to the observed quantity",
+      "The square of \\(\\ell\\)"
+    ]
+  },
+  "pr-parametric.legacy-3": {
+    "source": [
+      "정규성 조건 아래 독립 동일분포 표본 하나의 피셔 정보가 I이다. n개의 정보는?",
+      "독립 관측의 점수들이 더해지고 정보가 가산적이다.",
+      "nI",
+      "I/n",
+      "√n I"
+    ],
+    "en": [
+      "Under regularity conditions, one observation from an independent, identically distributed sample has Fisher information \\(I\\). What is the information in \\(n\\) observations?",
+      "The scores of independent observations add, and information is additive.",
+      "\\(nI\\)",
+      "\\(I/n\\)",
+      "\\(\\sqrt n\\,I\\)"
+    ]
+  },
+  "pr-parametric.legacy-4": {
+    "source": [
+      "성공확률 p의 최대우도 추정값이 0.4이다. θ=2p의 최대우도 추정값은?",
+      "일대일 재매개화에 대한 최대우도 추정의 불변성을 적용한다.",
+      "0.8",
+      "0.2",
+      "0.16"
+    ],
+    "en": [
+      "The maximum likelihood estimate of a success probability \\(p\\) is \\(0.4\\). What is the maximum likelihood estimate of \\(\\theta=2p\\)?",
+      "Apply the invariance of maximum likelihood estimation under a one-to-one reparameterization.",
+      "0.8",
+      "0.2",
+      "0.16"
+    ]
+  },
+  "pr-parametric.legacy-5": {
+    "source": [
+      "표준오차가 0.1인 점추정값 2에 정규근사로 95% 왈드 구간을 붙이면?",
+      "2에서 양쪽으로 1.96×0.1만큼 간다.",
+      "[1.804, 2.196]",
+      "[1.9, 2.1]",
+      "[0.04, 3.96]"
+    ],
+    "en": [
+      "Using a normal approximation, what is the 95% Wald interval for a point estimate of two with standard error \\(0.1\\)?",
+      "Extend \\(1.96\\times0.1\\) in both directions from two.",
+      "\\([1.804,2.196]\\)",
+      "\\([1.9,2.1]\\)",
+      "\\([0.04,3.96]\\)"
+    ]
+  },
+  "pr-bayes.legacy-1": {
+    "source": [
+      "베르누이 성공확률의 사전분포가 Beta(2,3)이다. 성공 4, 실패 1을 보았다. 사후분포는?",
+      "베타-베르누이 켤레성으로 성공 수와 실패 수를 각 모수에 더한다.",
+      "Beta(6,4)",
+      "Beta(3,7)",
+      "Beta(8,3)"
+    ],
+    "en": [
+      "The prior distribution for a Bernoulli success probability is \\(\\operatorname{Beta}(2,3)\\). Four successes and one failure are observed. What is the posterior distribution?",
+      "By beta–Bernoulli conjugacy, add the numbers of successes and failures to the respective parameters.",
+      "\\(\\operatorname{Beta}(6,4)\\)",
+      "\\(\\operatorname{Beta}(3,7)\\)",
+      "\\(\\operatorname{Beta}(8,3)\\)"
+    ]
+  },
+  "pr-bayes.legacy-2": {
+    "source": [
+      "사후분포가 Beta(6,4)라면 다음 베르누이 시행의 사후예측 성공확률은?",
+      "사후예측에서 성공확률 p를 사후분포로 평균내면 6/(6+4)이다.",
+      "0.6",
+      "0.4",
+      "1.5"
+    ],
+    "en": [
+      "If the posterior distribution is \\(\\operatorname{Beta}(6,4)\\), what is the posterior predictive probability of success on the next Bernoulli trial?",
+      "Average the success probability \\(p\\) over the posterior distribution to obtain \\(6/(6+4)\\).",
+      "0.6",
+      "0.4",
+      "1.5"
+    ]
+  },
+  "pr-bayes.legacy-3": {
+    "source": [
+      "모수 θ의 사후밀도는 θ에 대해 무엇에 비례하는가?",
+      "베이즈 정리에서 자료의 주변확률은 θ에 관한 정규화 상수다.",
+      "우도 × 사전밀도",
+      "우도 + 사전밀도",
+      "우도 / 사전밀도"
+    ],
+    "en": [
+      "As a function of the parameter \\(\\theta\\), what is its posterior density proportional to?",
+      "In Bayes' theorem, the marginal probability of the data is the normalizing constant with respect to \\(\\theta\\).",
+      "Likelihood times prior density",
+      "Likelihood plus prior density",
+      "Likelihood divided by prior density"
+    ]
+  },
+  "pr-bayes.legacy-4": {
+    "source": [
+      "95% 사후 신용구간의 의미는?",
+      "베이지안 구간은 자료를 관측한 뒤의 모수 분포에서 확률질량을 잰다.",
+      "관측 자료에 조건부인 모수의 사후확률이 0.95인 구간",
+      "구간 내의 모든 점이 같은 확률을 갖는다는 뜻",
+      "다음 관측이 반드시 들어가는 구간"
+    ],
+    "en": [
+      "What is the meaning of a 95% posterior credible interval?",
+      "A Bayesian interval measures probability mass in the parameter distribution after observing the data.",
+      "An interval containing the parameter with posterior probability \\(0.95\\), conditional on the observed data",
+      "Every point in the interval has the same probability.",
+      "An interval that necessarily contains the next observation"
+    ]
+  },
+  "pr-bayes.legacy-5": {
+    "source": [
+      "가설 A 대 B의 사전 오즈가 2이고 A 대 B의 베이즈 인자가 3이다. 사후 오즈는?",
+      "사후 오즈는 사전 오즈와 주변우도비의 곱이다.",
+      "6",
+      "5",
+      "2/3"
+    ],
+    "en": [
+      "The prior odds for hypothesis \\(A\\) versus \\(B\\) are two, and the Bayes factor for \\(A\\) versus \\(B\\) is three. What are the posterior odds?",
+      "Posterior odds are the product of prior odds and the marginal likelihood ratio.",
+      "6",
+      "5",
+      "\\(2/3\\)"
+    ]
   }
 });
