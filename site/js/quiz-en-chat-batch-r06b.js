@@ -1558,5 +1558,363 @@ MA.quizEnglish.register({
       "It always increases.",
       "It is always zero."
     ]
+  },
+  "next.connection.q08": {
+    "source": [
+      "torsion-free connection에서 commuting coordinate vector fields에 대한 Γ^k_ij의 관계는?",
+      "Lie bracket이 0이므로 torsion 식을 쓴다.",
+      "Γ^k_ij=Γ^k_ji",
+      "Γ^k_ij=−Γ^k_ji",
+      "모두 0"
+    ],
+    "en": [
+      "For a torsion-free connection, what relation do the Christoffel symbols Γ^k_ij satisfy for commuting coordinate vector fields?",
+      "Use the torsion formula, since the Lie bracket vanishes.",
+      "Γ^k_ij=Γ^k_ji",
+      "Γ^k_ij=−Γ^k_ji",
+      "They are all zero."
+    ]
+  },
+  "next.curvature.q01": {
+    "source": [
+      "R(X,Y)Z=∇_X∇_Y Z−∇_Y∇_X Z−∇_[X,Y]Z로 정의할 때 R은 무엇인가?",
+      "covariant derivatives의 교환 실패를 측정한다.",
+      "curvature tensor",
+      "torsion tensor",
+      "gradient"
+    ],
+    "en": [
+      "What tensor is R, defined by R(X,Y)Z=∇_X∇_Y Z−∇_Y∇_X Z−∇_[X,Y]Z?",
+      "It measures the failure of covariant derivatives to commute.",
+      "The curvature tensor",
+      "The torsion tensor",
+      "The gradient"
+    ]
+  },
+  "next.curvature.q02": {
+    "source": [
+      "sectional curvature는 어떤 데이터에 붙는 scalar인가?",
+      "2-plane의 곡률을 측정한다.",
+      "tangent space의 2차원 부분공간",
+      "점 하나와 함수 하나",
+      "모든 1차원 부분공간"
+    ],
+    "en": [
+      "To what geometric data does sectional curvature assign a scalar?",
+      "It measures the curvature of a 2-plane.",
+      "A two-dimensional subspace of a tangent space",
+      "A point and a function",
+      "Every one-dimensional subspace"
+    ]
+  },
+  "next.curvature.q03": {
+    "source": [
+      "Ricci curvature를 Riemann tensor에서 얻는 연산은?",
+      "한 쌍의 index를 contraction한다.",
+      "trace contraction",
+      "외미분만",
+      "determinant만"
+    ],
+    "en": [
+      "What operation yields Ricci curvature from the Riemann curvature tensor?",
+      "One contracts a pair of indices.",
+      "Trace contraction",
+      "Exterior differentiation alone",
+      "The determinant alone"
+    ]
+  },
+  "next.curvature.q04": {
+    "source": [
+      "2차원 Riemannian manifold에서 sectional curvature는?",
+      "tangent 2-plane이 유일하다.",
+      "Gaussian curvature",
+      "항상 0",
+      "mean curvature의 두 배 항상"
+    ],
+    "en": [
+      "What is sectional curvature on a two-dimensional Riemannian manifold?",
+      "There is a unique tangent 2-plane at each point.",
+      "Gaussian curvature",
+      "Always zero",
+      "Always twice the mean curvature"
+    ]
+  },
+  "next.curvature.q05": {
+    "source": [
+      "반지름 2인 round sphere의 sectional curvature는?",
+      "1/r²이다."
+    ],
+    "en": [
+      "What is the sectional curvature of a round sphere of radius 2?",
+      "It is 1/r²."
+    ]
+  },
+  "next.curvature.q06": {
+    "source": [
+      "constant sectional curvature 3인 4-manifold의 scalar curvature는?",
+      "n(n−1)K=4·3·3이다."
+    ],
+    "en": [
+      "What is the scalar curvature of a 4-manifold of constant sectional curvature 3?",
+      "n(n−1)K=4·3·3."
+    ]
+  },
+  "next.curvature.q07": {
+    "source": [
+      "3차원 constant curvature −2인 공간에서 unit vector v에 대한 Ric(v,v)는?",
+      "(n−1)K=−4이다."
+    ],
+    "en": [
+      "In a three-dimensional space of constant sectional curvature −2, what is Ric(v,v) for a unit vector v?",
+      "(n−1)K=−4."
+    ]
+  },
+  "next.curvature.q08": {
+    "source": [
+      "Euclidean R⁵의 curvature tensor는?",
+      "Cartesian connection에서 curvature가 0이다.",
+      "0",
+      "identity",
+      "항상 nonzero"
+    ],
+    "en": [
+      "What is the curvature tensor of Euclidean R⁵?",
+      "The curvature vanishes for the Cartesian connection.",
+      "0",
+      "The identity",
+      "Always nonzero"
+    ]
+  },
+  "next.geodesic.q01": {
+    "source": [
+      "affinely parametrized geodesic γ의 미분방정식은?",
+      "속도벡터가 평행이동한다.",
+      "∇_{γ'}γ'=0",
+      "∇_{γ'}γ'=γ'",
+      "γ'=0만"
+    ],
+    "en": [
+      "What differential equation defines an affinely parametrized geodesic γ?",
+      "The velocity vector is parallel along the curve.",
+      "∇_{γ'}γ'=0",
+      "∇_{γ'}γ'=γ'",
+      "Only γ'=0"
+    ]
+  },
+  "next.geodesic.q02": {
+    "source": [
+      "exponential map exp_p(v)의 정의는?",
+      "geodesic flow로 정의한다.",
+      "초기속도 v인 geodesic의 시간 1 위치",
+      "p+v 항상",
+      "v의 norm만"
+    ],
+    "en": [
+      "What is the definition of the exponential map exp_p(v)?",
+      "It is defined by the geodesic flow.",
+      "The position at time 1 of the geodesic with initial velocity v",
+      "Always p+v",
+      "Only the norm of v"
+    ]
+  },
+  "next.geodesic.q03": {
+    "source": [
+      "cut locus가 나타내는 기본 현상은?",
+      "cut point는 해당 geodesic segment의 최소성이 끝나는 지점이다.",
+      "점에서 출발한 geodesic의 최대 minimizing segment들의 끝점 집합",
+      "manifold의 실제 boundary만",
+      "모든 critical points"
+    ],
+    "en": [
+      "What basic phenomenon does the cut locus describe?",
+      "A cut point is where the corresponding geodesic segment ceases to minimize distance beyond that point.",
+      "The set of endpoints of maximal minimizing geodesic segments emanating from a point",
+      "Only the actual boundary of the manifold",
+      "All critical points"
+    ]
+  },
+  "next.geodesic.q04": {
+    "source": [
+      "Riemannian geodesic은 항상 전역 최단경로인가?",
+      "round sphere에서 충분히 긴 great-circle arc는 최단이 아니다.",
+      "아니다",
+      "그렇다",
+      "compact이면 그렇다"
+    ],
+    "en": [
+      "Is a Riemannian geodesic always a globally shortest path?",
+      "A sufficiently long great-circle arc on a round sphere is not minimizing.",
+      "No",
+      "Yes",
+      "Yes, if the manifold is compact."
+    ]
+  },
+  "next.geodesic.q05": {
+    "source": [
+      "단위구면에서 북극의 cut locus는?",
+      "최소 great-circle arc의 길이 π에서 갈림이 생긴다.",
+      "남극 한 점",
+      "적도 전체",
+      "북극 자체"
+    ],
+    "en": [
+      "What is the cut locus of the north pole on the unit sphere?",
+      "At the minimum great-circle arc length π, the minimizing arcs branch.",
+      "The single point at the south pole",
+      "The entire equator",
+      "The north pole itself"
+    ]
+  },
+  "next.geodesic.q06": {
+    "source": [
+      "Euclidean R²에서 p=(1,2), v=(3,−1)의 exp_p(v) 첫 좌표는?",
+      "p+v=(4,1)이다."
+    ],
+    "en": [
+      "In Euclidean R², for p=(1,2) and v=(3,−1), what is the first coordinate of exp_p(v)?",
+      "p+v=(4,1)."
+    ]
+  },
+  "next.geodesic.q07": {
+    "source": [
+      "연결 Riemannian manifold에서 metric completeness와 geodesic completeness의 관계는?",
+      "Hopf–Rinow theorem이다.",
+      "동치",
+      "서로 독립",
+      "compact에서만 동치"
+    ],
+    "en": [
+      "How are metric completeness and geodesic completeness related on a connected Riemannian manifold?",
+      "This is the Hopf–Rinow theorem.",
+      "They are equivalent.",
+      "They are independent of each other.",
+      "They are equivalent only on compact manifolds."
+    ]
+  },
+  "next.geodesic.q08": {
+    "source": [
+      "constant speed 3인 geodesic을 t∈[0,2]에서 따라갈 때 length는?",
+      "속도 적분이다."
+    ],
+    "en": [
+      "What is the length of a geodesic of constant speed 3 over t∈[0,2]?",
+      "Integrate the speed."
+    ]
+  },
+  "next.smooth.q01": {
+    "source": [
+      "smooth map F:M→N이 immersion이라는 조건은?",
+      "미분의 full domain rank가 핵심이다.",
+      "모든 p에서 dF_p가 injective",
+      "모든 p에서 dF_p가 surjective",
+      "F가 set injection인 것만"
+    ],
+    "en": [
+      "When is a smooth map F:M→N an immersion?",
+      "The key condition is that the differential has full rank equal to the dimension of the domain.",
+      "dF_p is injective at every p.",
+      "dF_p is surjective at every p.",
+      "Merely that F is injective as a set map"
+    ]
+  },
+  "next.smooth.q02": {
+    "source": [
+      "submersion F:M→N의 defining condition은?",
+      "target dimension만큼 rank가 있다.",
+      "모든 p에서 dF_p가 surjective",
+      "모든 p에서 dF_p가 zero",
+      "F가 항상 globally bijective"
+    ],
+    "en": [
+      "What is the defining condition for a submersion F:M→N?",
+      "The rank equals the dimension of the target.",
+      "dF_p is surjective at every p.",
+      "dF_p is zero at every p.",
+      "F is always globally bijective."
+    ]
+  },
+  "next.smooth.q03": {
+    "source": [
+      "smooth embedding의 표준 조건은?",
+      "subspace topology도 일치해야 한다.",
+      "injective immersion이며 image onto homeomorphism",
+      "immersion이면 항상 충분",
+      "injective continuous map이면 충분"
+    ],
+    "en": [
+      "What is the standard condition for a smooth embedding?",
+      "The subspace topology must also agree.",
+      "An injective immersion that is a homeomorphism onto its image",
+      "Being an immersion is always sufficient.",
+      "Being an injective continuous map is sufficient."
+    ]
+  },
+  "next.smooth.q04": {
+    "source": [
+      "compact M에서 Hausdorff N으로의 injective immersion은?",
+      "compact-to-Hausdorff continuous bijection onto image는 homeomorphism이다.",
+      "embedding",
+      "항상 covering map onto N",
+      "절대 embedding 아님"
+    ],
+    "en": [
+      "What is an injective immersion from a compact manifold M into a Hausdorff manifold N?",
+      "A continuous bijection from a compact space onto its image in a Hausdorff space is a homeomorphism.",
+      "An embedding",
+      "Always a covering map onto N",
+      "Never an embedding"
+    ]
+  },
+  "next.smooth.q05": {
+    "source": [
+      "F:R²→R³, F(x,y)=(x,y,xy)의 미분 rank는?",
+      "첫 두 좌표의 Jacobian minor가 identity이다."
+    ],
+    "en": [
+      "What is the rank of the differential of F:R²→R³, F(x,y)=(x,y,xy)?",
+      "The Jacobian minor from the first two coordinates is the identity matrix."
+    ]
+  },
+  "next.smooth.q06": {
+    "source": [
+      "F:R³→R, F(x,y,z)=x²+y²+z²가 submersion이 아닌 점은?",
+      "gradient가 원점에서만 0이다.",
+      "원점",
+      "모든 단위구면 점",
+      "공집합"
+    ],
+    "en": [
+      "At which point is F:R³→R, F(x,y,z)=x²+y²+z² not a submersion?",
+      "The gradient vanishes only at the origin.",
+      "The origin",
+      "Every point on the unit sphere",
+      "The empty set"
+    ]
+  },
+  "next.smooth.q07": {
+    "source": [
+      "injective immersion R→R²가 항상 embedding인가?",
+      "image의 subspace topology에서 inverse가 불연속일 수 있다.",
+      "아니다",
+      "그렇다",
+      "미분이 존재하면 그렇다"
+    ],
+    "en": [
+      "Is every injective immersion R→R² an embedding?",
+      "The inverse may fail to be continuous with respect to the subspace topology on the image.",
+      "No",
+      "Yes",
+      "Yes, if the derivative exists."
+    ]
+  },
+  "next.smooth.q08": {
+    "source": [
+      "F(x,y)=(x²,y)의 differential determinant를 (3,2)에서 구하면?",
+      "Jacobian은 diag(2x,1)이다."
+    ],
+    "en": [
+      "What is the determinant of the differential of F(x,y)=(x²,y) at (3,2)?",
+      "The Jacobian is diag(2x,1)."
+    ]
   }
 });
