@@ -2240,5 +2240,645 @@ MA.quizEnglish.register({
       "Having every team among an odd number of teams play one game per round",
       "Having the same two teams play each other again in every game"
     ]
+  },
+  "pr-count.legacy-1": {
+    "source": [
+      "서로 다른 책 6권 중 순서를 정해 3권을 읽는 방법은 몇 가지인가?",
+      "첫째 자리부터 선택지가 각각 6, 5, 4개다.",
+      "120",
+      "20",
+      "216"
+    ],
+    "en": [
+      "In how many ways can three of six distinct books be chosen and read in order?",
+      "There are \\(6,5,4\\) choices for the successive positions.",
+      "120",
+      "20",
+      "216"
+    ]
+  },
+  "pr-count.legacy-2": {
+    "source": [
+      "빨간 공 4개와 파란 공 3개에서 동시에 2개를 뽑는다. 적어도 하나가 파란색일 확률은?",
+      "전체 21쌍에서 빨간 공끼리인 6쌍을 빼면 15쌍이다.",
+      "5/7",
+      "3/7",
+      "6/7"
+    ],
+    "en": [
+      "Two balls are drawn simultaneously from four red balls and three blue balls. What is the probability that at least one is blue?",
+      "Subtract the six all-red pairs from the 21 pairs in total, leaving 15.",
+      "\\(5/7\\)",
+      "\\(3/7\\)",
+      "\\(6/7\\)"
+    ]
+  },
+  "pr-count.legacy-3": {
+    "source": [
+      "서로 구별되는 조교 5명에게 같은 연필 3자루를 모두 나눈다. 0자루도 허용하면 분배 수는?",
+      "별 3개와 칸막이 4개의 배열 수는 7개 중 3개를 고르는 수다.",
+      "35",
+      "125",
+      "10"
+    ],
+    "en": [
+      "In how many ways can three identical pencils be distributed among five distinct teaching assistants if all pencils are distributed and zero pencils per person is allowed?",
+      "Arranging three stars and four bars amounts to choosing three positions out of seven.",
+      "35",
+      "125",
+      "10"
+    ]
+  },
+  "pr-count.legacy-4": {
+    "source": [
+      "A,A,B,C를 모두 써서 만드는 서로 다른 문자열 수는?",
+      "서로 다른 네 문자라면 4!가지이고 두 A를 바꾼 중복을 2!로 나눈다.",
+      "12",
+      "24",
+      "6"
+    ],
+    "en": [
+      "How many distinct strings can be formed using all four letters \\(A,A,B,C\\)?",
+      "There would be \\(4!\\) arrangements of four distinct letters; divide by \\(2!\\) to account for interchanging the two A's.",
+      "12",
+      "24",
+      "6"
+    ]
+  },
+  "pr-count.legacy-5": {
+    "source": [
+      "학생 8명에서 같은 역할의 대표 2명을 뽑는 방법은?",
+      "순서 있게 뽑은 8×7가지를 두 대표의 순서 2가지로 나눈다.",
+      "28",
+      "56",
+      "64"
+    ],
+    "en": [
+      "In how many ways can two representatives with identical roles be chosen from eight students?",
+      "Divide the \\(8\\times7\\) ordered selections by the two possible orders of the representatives.",
+      "28",
+      "56",
+      "64"
+    ]
+  },
+  "pr-axioms.legacy-1": {
+    "source": [
+      "P(A)=0.5, P(B)=0.4, P(A∩B)=0.2이다. P(A∪B)는?",
+      "합 0.9에서 두 번 센 교집합 0.2를 한 번 뺀다.",
+      "0.7",
+      "0.9",
+      "0.2"
+    ],
+    "en": [
+      "Suppose \\(P(A)=0.5,\\ P(B)=0.4,\\ P(A\\cap B)=0.2\\). What is \\(P(A\\cup B)\\)?",
+      "Subtract the intersection probability \\(0.2\\), counted twice, from the sum \\(0.9\\).",
+      "0.7",
+      "0.9",
+      "0.2"
+    ]
+  },
+  "pr-axioms.legacy-2": {
+    "source": [
+      "A와 B가 서로 배반이고 각각 확률이 0.3, 0.4이면 둘 다 일어나지 않을 확률은?",
+      "합사건의 확률이 0.7이므로 여사건은 0.3이다.",
+      "0.3",
+      "0.12",
+      "0.7"
+    ],
+    "en": [
+      "Events \\(A\\) and \\(B\\) are mutually exclusive and have probabilities \\(0.3\\) and \\(0.4\\), respectively. What is the probability that neither occurs?",
+      "The union has probability \\(0.7\\), so its complement has probability \\(0.3\\).",
+      "0.3",
+      "0.12",
+      "0.7"
+    ]
+  },
+  "pr-axioms.legacy-3": {
+    "source": [
+      "A가 B의 부분집합이다. 항상 성립하는 관계는?",
+      "B는 A와 B에서 A를 뺀 사건의 서로소 합이다.",
+      "P(A) ≤ P(B)",
+      "P(A) = 1 − P(B)",
+      "P(A∩B) = 0"
+    ],
+    "en": [
+      "Suppose \\(A\\subseteq B\\). Which relation always holds?",
+      "The event \\(B\\) is the disjoint union of \\(A\\) and \\(B\\setminus A\\).",
+      "\\(P(A)\\le P(B)\\)",
+      "\\(P(A)=1-P(B)\\)",
+      "\\(P(A\\cap B)=0\\)"
+    ]
+  },
+  "pr-axioms.legacy-4": {
+    "source": [
+      "두 사건 A, B가 독립이고 각각 확률이 0.5이면 둘 중 정확히 하나만 일어날 확률은?",
+      "A만과 B만은 각각 0.25이며 서로 배반이다.",
+      "0.5",
+      "0.25",
+      "0.75"
+    ],
+    "en": [
+      "Two independent events \\(A,B\\) each have probability \\(0.5\\). What is the probability that exactly one occurs?",
+      "The events that only \\(A\\) occurs and that only \\(B\\) occurs each have probability \\(0.25\\) and are mutually exclusive.",
+      "0.5",
+      "0.25",
+      "0.75"
+    ]
+  },
+  "pr-axioms.legacy-5": {
+    "source": [
+      "P(Aₙ)=2⁻ⁿ이고 n=1,2,…에서 사건들이 쌍마다 배반이다. 합사건의 확률은?",
+      "가산가법성에 의해 확률은 첫 항 1/2인 등비급수의 합이다.",
+      "1",
+      "1/2",
+      "0"
+    ],
+    "en": [
+      "Suppose \\(P(A_n)=2^{-n}\\) for \\(n=1,2,\\ldots\\), and the events are pairwise disjoint. What is the probability of their union?",
+      "By countable additivity, the probability is the sum of a geometric series with first term \\(1/2\\).",
+      "1",
+      "\\(1/2\\)",
+      "0"
+    ]
+  },
+  "pr-conditional.legacy-1": {
+    "source": [
+      "공정한 주사위를 던져 짝수임을 알았다. 눈이 4 이상일 조건부 확률은?",
+      "가능한 눈 2,4,6 중 4,6이 조건을 만족한다.",
+      "2/3",
+      "1/2",
+      "1/3"
+    ],
+    "en": [
+      "A fair die is rolled and its outcome is known to be even. What is the conditional probability that the outcome is at least four?",
+      "Of the possible outcomes \\(2,4,6\\), the outcomes \\(4,6\\) satisfy the condition.",
+      "\\(2/3\\)",
+      "\\(1/2\\)",
+      "\\(1/3\\)"
+    ]
+  },
+  "pr-conditional.legacy-2": {
+    "source": [
+      "상자 A와 B를 같은 확률로 고른다. 빨간 공의 비율이 A에서 3/4, B에서 1/4일 때 빨간 공을 뽑았다면 A였을 확률은?",
+      "베이즈 공식에서 분자는 3/8, 빨간 공이 나올 전체 확률은 1/2이다.",
+      "3/4",
+      "1/2",
+      "3/8"
+    ],
+    "en": [
+      "Boxes \\(A\\) and \\(B\\) are selected with equal probability. The proportions of red balls in \\(A\\) and \\(B\\) are \\(3/4\\) and \\(1/4\\), respectively. Given that a red ball is drawn, what is the probability that box \\(A\\) was selected?",
+      "In Bayes' formula, the numerator is \\(3/8\\) and the total probability of drawing a red ball is \\(1/2\\).",
+      "\\(3/4\\)",
+      "\\(1/2\\)",
+      "\\(3/8\\)"
+    ]
+  },
+  "pr-conditional.legacy-3": {
+    "source": [
+      "P(B)=0.4이고 B가 일어났을 때 A의 확률은 0.3이다. 교집합의 확률은?",
+      "조건부 확률과 조건 사건의 확률을 곱한다.",
+      "0.12",
+      "0.7",
+      "0.75"
+    ],
+    "en": [
+      "Suppose \\(P(B)=0.4\\) and the probability of \\(A\\) given \\(B\\) is \\(0.3\\). What is the probability of their intersection?",
+      "Multiply the conditional probability by the probability of the conditioning event.",
+      "0.12",
+      "0.7",
+      "0.75"
+    ]
+  },
+  "pr-conditional.legacy-4": {
+    "source": [
+      "빨간 공 2개, 흰 공 3개가 있다. 되넣지 않고 뽑은 첫 공이 흰색일 때 둘째 공이 빨간색일 확률은?",
+      "남은 네 공 중 두 개가 빨간색이다.",
+      "1/2",
+      "2/5",
+      "1/4"
+    ],
+    "en": [
+      "There are two red balls and three white balls. Two balls are drawn without replacement. Given that the first is white, what is the probability that the second is red?",
+      "Two of the four remaining balls are red.",
+      "\\(1/2\\)",
+      "\\(2/5\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-conditional.legacy-5": {
+    "source": [
+      "양성 비율이 A집단에서 0.2, B집단에서 0.5이다. 전체의 1/3이 A, 나머지가 B라면 양성일 확률은?",
+      "전체확률은 0.2×1/3 + 0.5×2/3 = 0.4이다.",
+      "0.4",
+      "0.35",
+      "0.7"
+    ],
+    "en": [
+      "The positive rates in groups \\(A\\) and \\(B\\) are \\(0.2\\) and \\(0.5\\), respectively. If one third of the population belongs to \\(A\\) and the rest to \\(B\\), what is the probability of a positive result?",
+      "The total probability is \\(0.2\\times1/3+0.5\\times2/3=0.4\\).",
+      "0.4",
+      "0.35",
+      "0.7"
+    ]
+  },
+  "pr-variable.legacy-1": {
+    "source": [
+      "X가 0,1,2를 각각 0.2,0.5,0.3의 확률로 갖는다. 누적분포함수 F(1)은?",
+      "F(1)은 1 이하의 확률이므로 0과 1의 질량을 더한다.",
+      "0.7",
+      "0.5",
+      "0.3"
+    ],
+    "en": [
+      "A random variable \\(X\\) takes values \\(0,1,2\\) with probabilities \\(0.2,0.5,0.3\\), respectively. What is the value \\(F(1)\\) of its cumulative distribution function?",
+      "Since \\(F(1)\\) is the probability of a value at most one, add the masses at zero and one.",
+      "0.7",
+      "0.5",
+      "0.3"
+    ]
+  },
+  "pr-variable.legacy-2": {
+    "source": [
+      "분포함수 F가 점 a에서 0.25만큼 뛴다. P(X=a)는?",
+      "점의 확률 질량은 F(a)에서 왼쪽 극한을 뺀 값이다.",
+      "0.25",
+      "0",
+      "1"
+    ],
+    "en": [
+      "The distribution function \\(F\\) jumps by \\(0.25\\) at \\(a\\). What is \\(P(X=a)\\)?",
+      "The probability mass at a point is \\(F(a)\\) minus its left-hand limit.",
+      "0.25",
+      "0",
+      "1"
+    ]
+  },
+  "pr-variable.legacy-3": {
+    "source": [
+      "이산확률변수의 세 질량이 c, 2c, 3c이다. c는?",
+      "질량의 합 6c가 1이어야 한다.",
+      "1/6",
+      "1/3",
+      "1/5"
+    ],
+    "en": [
+      "A discrete random variable has three probability masses \\(c,2c,3c\\). What is \\(c\\)?",
+      "The sum \\(6c\\) of the masses must equal one.",
+      "\\(1/6\\)",
+      "\\(1/3\\)",
+      "\\(1/5\\)"
+    ]
+  },
+  "pr-variable.legacy-4": {
+    "source": [
+      "공정한 동전 2회를 던져 앞면 수를 X라 한다. X=1일 확률은?",
+      "앞뒤와 뒤앞이 가능하고 각각 확률이 1/4이다.",
+      "1/2",
+      "1/3",
+      "1/4"
+    ],
+    "en": [
+      "A fair coin is tossed twice, and \\(X\\) is the number of heads. What is the probability that \\(X=1\\)?",
+      "The possible outcomes are heads-tails and tails-heads, each with probability \\(1/4\\).",
+      "\\(1/2\\)",
+      "\\(1/3\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-variable.legacy-5": {
+    "source": [
+      "누적분포함수 F에 대해 P(a < X ≤ b)는? (a < b)",
+      "b 이하인 사건에서 a 이하인 부분을 뺀다.",
+      "F(b) − F(a)",
+      "F(b) + F(a)",
+      "1 − F(b)"
+    ],
+    "en": [
+      "For a cumulative distribution function \\(F\\), what is \\(P(a<X\\le b)\\), where \\(a<b\\)?",
+      "Remove the event of values at most \\(a\\) from the event of values at most \\(b\\).",
+      "\\(F(b)-F(a)\\)",
+      "\\(F(b)+F(a)\\)",
+      "\\(1-F(b)\\)"
+    ]
+  },
+  "pr-expect.legacy-1": {
+    "source": [
+      "X의 평균이 4일 때 3X−2의 평균은?",
+      "기댓값의 선형성으로 3×4−2이다.",
+      "10",
+      "6",
+      "12"
+    ],
+    "en": [
+      "If the mean of \\(X\\) is four, what is the mean of \\(3X-2\\)?",
+      "By linearity of expectation, it is \\(3\\times4-2\\).",
+      "10",
+      "6",
+      "12"
+    ]
+  },
+  "pr-expect.legacy-2": {
+    "source": [
+      "사건 A의 확률이 0.35이다. 지시변수 1_A의 기댓값은?",
+      "A에서만 값이 1이고 나머지는 0이다.",
+      "0.35",
+      "0.65",
+      "1"
+    ],
+    "en": [
+      "An event \\(A\\) has probability \\(0.35\\). What is the expectation of its indicator variable \\(1_A\\)?",
+      "The indicator equals one on \\(A\\) and zero otherwise.",
+      "0.35",
+      "0.65",
+      "1"
+    ]
+  },
+  "pr-expect.legacy-3": {
+    "source": [
+      "매번 앞면 확률이 0.3인 동전 10회의 앞면 수 기댓값은? 시행 간 독립은 가정하지 않는다.",
+      "각 시행의 지시변수 10개의 기댓값을 더한다.",
+      "3",
+      "독립성 없이는 계산 불가",
+      "0.3¹⁰"
+    ],
+    "en": [
+      "A coin is tossed ten times, with probability \\(0.3\\) of heads on each toss. What is the expected number of heads? Independence between trials is not assumed.",
+      "Add the expectations of the ten trial indicators.",
+      "3",
+      "It cannot be calculated without independence.",
+      "\\(0.3^{10}\\)"
+    ]
+  },
+  "pr-expect.legacy-4": {
+    "source": [
+      "E[X²]=13이고 E[X]=3이면 Var(X)는?",
+      "분산은 제곱의 평균에서 평균의 제곱을 뺀 값이다.",
+      "4",
+      "10",
+      "16"
+    ],
+    "en": [
+      "If \\(E[X^2]=13\\) and \\(E[X]=3\\), what is \\(\\operatorname{Var}(X)\\)?",
+      "Variance is the mean of the square minus the square of the mean.",
+      "4",
+      "10",
+      "16"
+    ]
+  },
+  "pr-expect.legacy-5": {
+    "source": [
+      "확률 1/4로 9점, 나머지는 −3점인 게임의 평균 점수는?",
+      "9×1/4−3×3/4 = 0이다.",
+      "0",
+      "3",
+      "6"
+    ],
+    "en": [
+      "A game awards nine points with probability \\(1/4\\) and minus three points otherwise. What is the mean score?",
+      "The mean is \\(9\\times1/4-3\\times3/4=0\\).",
+      "0",
+      "3",
+      "6"
+    ]
+  },
+  "pr-density.legacy-1": {
+    "source": [
+      "0 < x < 2에서 f(x)=cx이고 그 밖에서는 0이다. 밀도가 되려면 c는?",
+      "0에서 2까지 cx의 적분은 2c이다.",
+      "1/2",
+      "1",
+      "1/4"
+    ],
+    "en": [
+      "Let \\(f(x)=cx\\) for \\(0<x<2\\) and zero elsewhere. What must \\(c\\) be for \\(f\\) to be a probability density?",
+      "Integrating \\(cx\\) from zero to two gives \\(2c\\).",
+      "\\(1/2\\)",
+      "1",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-density.legacy-2": {
+    "source": [
+      "X가 구간 [2,6]의 균등분포를 따른다. P(3 < X < 5)는?",
+      "전체 구간 길이 4 중 사건 길이가 2다.",
+      "1/2",
+      "1/3",
+      "2/3"
+    ],
+    "en": [
+      "Let \\(X\\) be uniformly distributed on \\([2,6]\\). What is \\(P(3<X<5)\\)?",
+      "The event occupies a length of two out of the total interval length of four.",
+      "\\(1/2\\)",
+      "\\(1/3\\)",
+      "\\(2/3\\)"
+    ]
+  },
+  "pr-density.legacy-3": {
+    "source": [
+      "X가 밀도를 가지면 특정한 점 a에 대해 P(X=a)는?",
+      "한 점에서의 적분은 0이다.",
+      "0",
+      "f(a)",
+      "1 − f(a)"
+    ],
+    "en": [
+      "If \\(X\\) has a probability density, what is \\(P(X=a)\\) for a particular point \\(a\\)?",
+      "The integral over a single point is zero.",
+      "0",
+      "\\(f(a)\\)",
+      "\\(1-f(a)\\)"
+    ]
+  },
+  "pr-density.legacy-4": {
+    "source": [
+      "0 ≤ x ≤ 1에서 F(x)=x³인 확률변수의 0 < x < 1에서의 밀도는?",
+      "이 구간에서 F(x)=x³은 C¹이므로 확률밀도는 F′(x)=3x²이다.",
+      "3x²",
+      "x⁴/4",
+      "x³"
+    ],
+    "en": [
+      "A random variable has distribution function \\(F(x)=x^3\\) for \\(0\\le x\\le1\\). What is its density on \\(0<x<1\\)?",
+      "On this interval, \\(F(x)=x^3\\) is \\(C^1\\), so the density is \\(F'(x)=3x^2\\).",
+      "\\(3x^2\\)",
+      "\\(x^4/4\\)",
+      "\\(x^3\\)"
+    ]
+  },
+  "pr-density.legacy-5": {
+    "source": [
+      "X가 비율 2의 지수분포를 따를 때 P(X>1)는?",
+      "비율 λ인 지수분포의 꼬리확률은 exp(−λt)다.",
+      "exp(−2)",
+      "exp(−1/2)",
+      "2exp(−2)"
+    ],
+    "en": [
+      "If \\(X\\) has an exponential distribution with rate two, what is \\(P(X>1)\\)?",
+      "The tail probability of an exponential distribution with rate \\(\\lambda\\) is \\(\\exp(-\\lambda t)\\).",
+      "\\(\\exp(-2)\\)",
+      "\\(\\exp(-1/2)\\)",
+      "\\(2\\exp(-2)\\)"
+    ]
+  },
+  "pr-moments.legacy-1": {
+    "source": [
+      "X의 평균이 2, 분산이 5이면 두 번째 원점 모멘트는?",
+      "E[X²]=Var(X)+(E[X])²=5+4다.",
+      "9",
+      "5",
+      "7"
+    ],
+    "en": [
+      "If \\(X\\) has mean two and variance five, what is its second raw moment?",
+      "We have \\(E[X^2]=\\operatorname{Var}(X)+(E[X])^2=5+4\\).",
+      "9",
+      "5",
+      "7"
+    ]
+  },
+  "pr-moments.legacy-2": {
+    "source": [
+      "X의 두 번째 중심 모멘트는 무엇인가?",
+      "중심 모멘트는 평균에서 뺀 편차의 거듭제곱을 평균한다.",
+      "분산",
+      "평균",
+      "표준편차"
+    ],
+    "en": [
+      "What is the second central moment of \\(X\\)?",
+      "A central moment averages a power of the deviation from the mean.",
+      "Variance",
+      "Mean",
+      "Standard deviation"
+    ]
+  },
+  "pr-moments.legacy-3": {
+    "source": [
+      "M(t)=E[exp(tX)]가 0의 근방에서 유한하다. M′(0)은?",
+      "지수함수를 미분하면 X가 앞으로 나오고 t=0에서 지수항은 1이다.",
+      "E[X]",
+      "Var(X)",
+      "E[X²]"
+    ],
+    "en": [
+      "Suppose \\(M(t)=E[\\exp(tX)]\\) is finite in a neighborhood of zero. What is \\(M'(0)\\)?",
+      "Differentiating the exponential introduces a factor of \\(X\\), and the exponential equals one at \\(t=0\\).",
+      "\\(E[X]\\)",
+      "\\(\\operatorname{Var}(X)\\)",
+      "\\(E[X^2]\\)"
+    ]
+  },
+  "pr-moments.legacy-4": {
+    "source": [
+      "독립인 X,Y의 적률생성함수가 존재한다. X+Y의 적률생성함수는?",
+      "독립성으로 두 지수항의 곱의 기댓값이 분리된다.",
+      "M_X(t)M_Y(t)",
+      "M_X(t)+M_Y(t)",
+      "M_X(t²)+M_Y(t²)"
+    ],
+    "en": [
+      "Independent random variables \\(X,Y\\) have moment-generating functions. What is the moment-generating function of \\(X+Y\\)?",
+      "By independence, the expectation of the product of the exponential factors is the product of their expectations.",
+      "\\(M_X(t)M_Y(t)\\)",
+      "\\(M_X(t)+M_Y(t)\\)",
+      "\\(M_X(t^2)+M_Y(t^2)\\)"
+    ]
+  },
+  "pr-moments.legacy-5": {
+    "source": [
+      "Y=−3X+4이고 Var(X)=2이다. Var(Y)는?",
+      "상수 이동은 분산을 바꾸지 않으며 척도 −3은 제곱되어 9가 된다.",
+      "18",
+      "−6",
+      "22"
+    ],
+    "en": [
+      "Suppose \\(Y=-3X+4\\) and \\(\\operatorname{Var}(X)=2\\). What is \\(\\operatorname{Var}(Y)\\)?",
+      "Adding a constant does not change variance, and the scale factor \\(-3\\) is squared to give nine.",
+      "18",
+      "\\(-6\\)",
+      "22"
+    ]
+  },
+  "pr-joint.legacy-1": {
+    "source": [
+      "X,Y의 결합질량 중 P(X=1,Y=0)=0.2, P(X=1,Y=1)=0.3이다. Y가 0,1만 취할 때 P(X=1)은?",
+      "Y의 모든 가능한 값에 대해 결합질량을 더한다.",
+      "0.5",
+      "0.06",
+      "0.1"
+    ],
+    "en": [
+      "The joint masses of \\(X,Y\\) include \\(P(X=1,Y=0)=0.2\\) and \\(P(X=1,Y=1)=0.3\\). If \\(Y\\) takes only the values zero and one, what is \\(P(X=1)\\)?",
+      "Sum the joint masses over all possible values of \\(Y\\).",
+      "0.5",
+      "0.06",
+      "0.1"
+    ]
+  },
+  "pr-joint.legacy-2": {
+    "source": [
+      "X,Y가 독립이고 P(X>0)=0.6, P(Y>0)=0.5이다. 두 변수 모두 양수일 확률은?",
+      "독립 사건의 교집합 확률은 각 확률의 곱이다.",
+      "0.3",
+      "0.55",
+      "1.1"
+    ],
+    "en": [
+      "Suppose \\(X,Y\\) are independent, with \\(P(X>0)=0.6\\) and \\(P(Y>0)=0.5\\). What is the probability that both variables are positive?",
+      "The probability of the intersection of independent events is the product of their probabilities.",
+      "0.3",
+      "0.55",
+      "1.1"
+    ]
+  },
+  "pr-joint.legacy-3": {
+    "source": [
+      "(0,1)² 위에서 f(x,y)=4xy이다. X의 주변밀도는? (0 < x < 1)",
+      "y에 대해 0에서 1까지 적분하면 4x×1/2=2x이다.",
+      "2x",
+      "4x",
+      "x²"
+    ],
+    "en": [
+      "The joint density is \\(f(x,y)=4xy\\) on \\((0,1)^2\\). What is the marginal density of \\(X\\) for \\(0<x<1\\)?",
+      "Integrating over \\(y\\) from zero to one gives \\(4x\\times1/2=2x\\).",
+      "\\(2x\\)",
+      "\\(4x\\)",
+      "\\(x^2\\)"
+    ]
+  },
+  "pr-joint.legacy-4": {
+    "source": [
+      "P(X=1,Y=2)=0.18이고 P(X=1)=0.6이다. X=1일 때 Y=2일 확률은?",
+      "결합확률을 조건 사건의 주변확률로 나눈다.",
+      "0.3",
+      "0.108",
+      "0.42"
+    ],
+    "en": [
+      "Suppose \\(P(X=1,Y=2)=0.18\\) and \\(P(X=1)=0.6\\). Given \\(X=1\\), what is the probability that \\(Y=2\\)?",
+      "Divide the joint probability by the marginal probability of the conditioning event.",
+      "0.3",
+      "0.108",
+      "0.42"
+    ]
+  },
+  "pr-joint.legacy-5": {
+    "source": [
+      "E[X]=2, E[Y]=3, E[XY]=7이다. 공분산은?",
+      "공분산은 곱의 평균에서 평균의 곱을 뺀 값이다.",
+      "1",
+      "7",
+      "13"
+    ],
+    "en": [
+      "Suppose \\(E[X]=2,\\ E[Y]=3,\\ E[XY]=7\\). What is the covariance?",
+      "Covariance is the expectation of the product minus the product of the expectations.",
+      "1",
+      "7",
+      "13"
+    ]
   }
 });
