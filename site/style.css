@@ -342,3 +342,9 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .boss-scope small { display:block }
 
 .boss-panel > small { display:block }
+
+/* Exploration and dungeon return glints never intercept map or dialog controls. */
+#travel-glint { position:fixed; z-index:2; pointer-events:none; width:0; height:0; color:#ffe29c }
+#travel-glint[data-travel=return] { z-index:39; color:#92f6ff }
+#travel-glint span { position:absolute; inset:-22px; border:3px solid currentColor; box-shadow:0 0 0 2px #362440, inset 0 0 0 2px #362440, 0 0 20px currentColor }
+#travel-glint i { position:absolute; width:4px; height:4px; background:#fff9dc; box-shadow:0 -4px currentColor, 0 4px currentColor, -4px 0 currentColor, 4px 0 currentColor; filter:drop-shadow(1px 2px #362440) }

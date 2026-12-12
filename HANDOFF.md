@@ -10,6 +10,10 @@ The translation integration branch, question content and deployment configuratio
   each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
   and queues that question at the back. Five distinct correct answers win, three mistakes end
   the attempt. No clock. Study remains available independently of question coverage.
+- [Map arrivals](docs/dungeon/arrival.png) sparkle at the camera destination.
+  [Dungeon entry](docs/dungeon/entry.png) opens the rune gate over 520 ms and
+  [return](docs/dungeon/return.png) closes it over 460 ms. These effects never block input.
+  The mobile dungeon test also checks that reduced motion skips the glints.
 - Open a field to see its boss, the local island/continent boss and the final boss. Expand a card
   for requirements, missing assignments, book IDs and incomplete chapter numbers. Try **조합론**.
   Defeating its field boss unlocks the island fight. Field prerequisites remain recommendations.

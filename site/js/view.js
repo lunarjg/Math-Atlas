@@ -90,6 +90,7 @@ MA.view = (() => {
         v.target = null;
         hooks.onCamera?.(v);
         if (t.explore) reportExploration();
+        if (t.destination && !v.reduce) hooks.onArrival?.(...toScreen(...t.destination));
       }
       v.dirty = true;
     }
@@ -461,7 +462,7 @@ MA.view = (() => {
     function panBy(dx, dy) { animateTo({ x: v.cam.x + dx, y: v.cam.y + dy, explore: true }) }
     function fitView() { const z = fitZoom(), I = v.insets; return { z, x: v.world.W / 2 - (I.left - I.right) / 2 / z, y: v.world.H / 2 - (I.top - I.bottom) / 2 / z } }
     function fit() { v.focusContinent = null; animateTo(fitView()) }
-    function flyTo(x, y, z) { animateTo({ x, y, z: z === undefined ? v.cam.z : clamp(z, minZoom(), maxZoom) }) }
+    function flyTo(x, y, z, destination) { animateTo({ x, y, destination, z: z === undefined ? v.cam.z : clamp(z, minZoom(), maxZoom) }) }
     function fitRect(x, y, w, h, pad = 40) { const z = Math.min((v.w - pad * 2) / w, (v.h - pad * 2) / h), d = z * v.dpr; flyTo(x + w / 2, y + h / 2, d >= 1 ? Math.floor(d) / v.dpr : z) }
     let miniPointer = null;
     function moveMini(e) {

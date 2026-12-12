@@ -85,11 +85,16 @@ MA.battleUI = (() => {
 
   async function fight({title, start, source, victory}) {
     if (document.getElementById('dialogWrap')) return false;
+    const result = await runRounds({title, start, source, victory});
+    if (result !== null) MA.dungeon.shimmer('return');
+    return result === true;
+  }
+  async function runRounds({title, start, source, victory}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
     for (;;) {
       const round = start();
-      if (!round) return false;
+      if (!round) return null;
       const boss = !!round.bossId;
       const arena = MA.dungeon.create(boss);
       let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round);

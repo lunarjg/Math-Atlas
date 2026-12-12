@@ -23,10 +23,17 @@ const skipTitle = require('./skip-title.cjs');
     const next = () => page.locator('#dialogWrap [data-dialog=true]').click();
     const dialog = page.getByRole('dialog');
     const hp = side => dialog.locator('[data-hp='+side+']').textContent();
+    await page.evaluate(() => MA.app.flyToField('calculus'));
+    const glint = page.locator('#travel-glint');
+    await page.waitForFunction(() => document.querySelector('[data-travel=arrival]'));
+    assert.equal(await glint.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+    if (process.env.SHOTS) { await page.waitForTimeout(100); await shot('arrival') }
+    await glint.waitFor({state:'detached'});
     await page.evaluate(() => MA.app.openBook('stewart'));
     await page.locator('[data-stage="1"]').click();
     assert.equal(await dialog.locator('[role=timer]').count(),0);
-    await page.waitForTimeout(500);
+    if (process.env.SHOTS) { await page.waitForTimeout(100); await shot('entry') }
+    await page.waitForTimeout(550);
     await shot('chapter');
     const missed = await answer(page,false);
     assert.equal(await hp('player'),'나 HP 2');
@@ -43,6 +50,9 @@ const skipTitle = require('./skip-title.cjs');
     }
     const xp = await total();
     assert.equal(xp,15);
+    assert.equal(await glint.getAttribute('data-travel'),'return');
+    if (process.env.SHOTS) { await page.waitForTimeout(90); await shot('return') }
+    await glint.waitFor({state:'detached'});
     await page.evaluate(() => MA.app.openBook('frankel-gp'));
     assert.equal(await page.locator('[data-stage="2"]').count(),0);
     assert.match(await page.locator('.stage:has([data-study="2"])').innerText(),/5문제 전투 준비 중/);
@@ -99,6 +109,15 @@ const skipTitle = require('./skip-title.cjs');
     await page.locator('body[data-ready]').waitFor({timeout:90000});
     assert.equal(await total(),xp+1100);
     assert.deepEqual(await page.evaluate(()=>MA.app.progress.bossWins),[field,area]);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>MA.app.view.v.reduce);
+    await page.evaluate(()=>MA.app.flyToField('calculus'));
+    assert.equal(await glint.count(),0);
+    await page.evaluate(()=>MA.app.openBook('stewart'));
+    await page.locator('[data-stage="2"]').click();
+    await page.keyboard.press('Escape');
+    assert.equal(await glint.count(),0);
+    assert.equal(await total(),xp+1100);
     assert.deepEqual(errors,[]);
     console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, island, rematch, reload');
   } finally { await browser.close() }

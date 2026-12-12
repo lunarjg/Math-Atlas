@@ -19,7 +19,39 @@ MA.dungeon = (() => {
     '..kdccbbckkcbbccdk..','.kdckdccckkcccdkcdk.','.kk..kcdk..kcdk..kk.','......kk....kk......'
   ];
   const book = ['gg......gg','kwwg..gwwk','kwbwggwbwk','kwwwggwwwk','krrrkkrrrk','..kkggkk..'];
+  // A destination marker after camera arrival, or the closing rune on return.
+  // Pointer and keyboard focus remain with the game during the entire effect.
+  function shimmer(mode, x = innerWidth / 2, y = innerHeight / 2) {
+    document.getElementById('travel-glint')?.remove();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const leaving = mode === 'return';
+    const layer = MA.ui.h('div', {id:'travel-glint', 'aria-hidden':'true', 'data-travel':mode,
+      style:'left:' + Math.round(x) + 'px;top:' + Math.round(y) + 'px'});
+    document.body.append(layer);
+    const ring = MA.ui.h('span');
+    layer.append(ring);
+    const duration = leaving ? 460 : 600;
+    const run = ring.animate([
+      {transform:'rotate(45deg) scale(' + (leaving ? 2 : 0.3) + ')', opacity:0},
+      {opacity:1, offset:0.25},
+      {transform:'rotate(45deg) scale(' + (leaving ? 0.1 : 1.7) + ')', opacity:0}
+    ], {duration, easing:'ease-out', fill:'forwards'});
+    for (let i=0; i<12; i++) {
+      const spark = MA.ui.h('i');
+      layer.append(spark);
+      const angle = Math.PI*i/6;
+      const position = r => 'translate(' + Math.round(r*Math.cos(angle)) + 'px,' + Math.round(r*Math.sin(angle)) + 'px)';
+      spark.animate([
+        {transform:position(leaving ? 95 : 10), opacity:0},
+        {opacity:1, offset:0.22},
+        {transform:position(leaving ? 0 : i%2 ? 75 : 55), opacity:0}
+      ], {duration, easing:'steps(14)', fill:'forwards'});
+    }
+    run.onfinish = () => layer.remove();
+  }
+
   function create(boss) {
+    document.getElementById('travel-glint')?.remove();
     const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
@@ -84,6 +116,7 @@ MA.dungeon = (() => {
     function star(x,y,r,c) {
       rect(x-r,y,r*2+1,1,c); rect(x,y-r,1,r*2+1,c); rect(x-1,y-1,3,3,'#fffcd6');
     }
+    const entry = performance.now();
     let impact = null, lastFrame = -100;
     function render(time) {
       ctx.putImageData(wall,0,0);
@@ -104,7 +137,8 @@ MA.dungeon = (() => {
       const a=impact, elapsed=a ? Math.max(0,time-a.start) : Infinity;
       const wind=Math.min(1,elapsed/390), recoil=Math.max(0,1-Math.abs(elapsed-455)/135);
       const hit=a?.hit, cast=Math.sin(Math.PI*wind);
-      const px=49+Math.round(hit ? 9*cast : -8*recoil);
+      const opening=still || a ? 0 : Math.max(0,1-Math.max(0,time-entry)/520);
+      const px=49+Math.round(hit ? 9*cast : -8*recoil + 62*opening*opening);
       const ex=191+Math.round(hit ? 8*recoil : -30*cast);
       const heroY=66-Math.round((hit?5*cast:6*recoil)+Math.abs(bob));
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
@@ -119,6 +153,17 @@ MA.dungeon = (() => {
       if (!a?.won || elapsed<750) {
         const rows=boss ? warden : slime;
         sprite(rows,ex-rows[0].length,enemyY-rows.length*2,2,colors);
+      }
+      if (opening) {
+        // Arch lights up as the hero steps out. The curtain opens in pixel-wide strips.
+        const spread = Math.round(126*(1-opening*opening));
+        for (let y=0; y<80; y+=4) {
+          const edge = Math.max(0,120-spread+(y%12)-5);
+          rect(0,y,edge,4,ink); rect(240-edge,y,edge,4,ink);
+          if (edge) { rect(edge,y,1,4,magic); rect(239-edge,y,1,4,magic) }
+        }
+        glow(120,35,Math.round(44*opening)+1,magic+'99');
+        star(120,35,Math.ceil(13*opening),magic);
       }
       if (!a || elapsed>1050) return;
       const target=hit?191:49, color=hit?ice:'#ff8464';
@@ -156,5 +201,5 @@ MA.dungeon = (() => {
     }
     return {canvas, strike};
   }
-  return {create};
+  return {create, shimmer};
 })();

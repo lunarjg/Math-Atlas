@@ -272,7 +272,7 @@
   function flyToBook(id) {
     const st = A.world.books.get(id); if (!st) return;
     const z = Math.max(A.view.v.cam.z, 3), [dx, dy] = offset(z);
-    A.view.flyTo(st.x + dx, st.y + dy, z);
+    A.view.flyTo(st.x + dx, st.y + dy, z, [st.x, st.y]);
   }
   function flyToField(key) {
     const p = province(key);
@@ -285,7 +285,7 @@
     }
     v.focusContinent = p.area;
     const camera = frameLand([p], insets, 6);
-    A.view.flyTo(camera.x, camera.y, camera.z);
+    A.view.flyTo(camera.x, camera.y, camera.z, camera.destination);
   }
 
   // ---- progress ----
@@ -358,6 +358,7 @@
     let z = Math.min(width / (right - left + 1), height / (bottom - top + 1), maxZoom);
     if (z * v.dpr >= 1) z = Math.floor(z * v.dpr) / v.dpr;
     return {
+      destination: [(left + right) / 2, (top + bottom) / 2],
       x: (left + right) / 2 + (insets.right - insets.left) / (2 * z),
       y: (top + bottom) / 2 + (insets.bottom - insets.top) / (2 * z),
       z,
@@ -478,6 +479,9 @@
         A.view.redraw();
       }
     },
+    onArrival(x, y) {
+      if (!$('dialogWrap') && !MA.library.open()) MA.dungeon.shimmer('arrival', x, y);
+    },
     onCamera() { scaleBar() },
   };
 
@@ -485,9 +489,9 @@
     const view = A.view;
     view.v.focusContinent = continent.key;
     const cam = frameLand(continent.provinces, view.v.insets, 4);
-    if (animate) view.flyTo(cam.x, cam.y, cam.z);
+    if (animate) view.flyTo(cam.x, cam.y, cam.z, cam.destination);
     else {
-      view.v.cam = cam;
+      view.v.cam = {x:cam.x, y:cam.y, z:cam.z};
       view.redraw();
       scaleBar();
     }
