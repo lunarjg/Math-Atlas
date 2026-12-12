@@ -1878,5 +1878,375 @@ MA.quizEnglish.register({
       "Only χ(g)=det ρ(g)",
       "χ(g)=rank ρ(g)"
     ]
+  },
+  "next.rep-char.q03": {
+    "source": [
+      "같은 군 G의 두 표현 (V,ρ_V),(W,ρ_W) 사이의 linear map T:V→W가 intertwiner일 조건은?",
+      "G-action과 교환하는 linear map이다.",
+      "Tρ_V(g)=ρ_W(g)T",
+      "Tρ_V(g)=0 항상",
+      "T가 반드시 invertible"
+    ],
+    "en": [
+      "What is the condition for a linear map T:V→W between two representations (V,ρ_V),(W,ρ_W) of the same group G to be an intertwiner?",
+      "It is a linear map that commutes with the G-action.",
+      "Tρ_V(g)=ρ_W(g)T",
+      "Always Tρ_V(g)=0",
+      "T must be invertible"
+    ]
+  },
+  "next.rep-char.q04": {
+    "source": [
+      "χ는 conjugacy class 위에서 왜 일정한가?",
+      "ρ(hgh⁻¹)=ρ(h)ρ(g)ρ(h)⁻¹이다.",
+      "similar matrices의 trace가 같음",
+      "모든 matrices가 diagonal",
+      "trace가 항상 0"
+    ],
+    "en": [
+      "Why is χ constant on conjugacy classes?",
+      "ρ(hgh⁻¹)=ρ(h)ρ(g)ρ(h)⁻¹.",
+      "Similar matrices have the same trace",
+      "All matrices are diagonal",
+      "The trace is always zero"
+    ]
+  },
+  "next.rep-char.q05": {
+    "source": [
+      "dimension 7 representation의 χ(e)는?",
+      "identity matrix의 trace이다."
+    ],
+    "en": [
+      "For a representation of dimension 7, what is χ(e)?",
+      "It is the trace of the identity matrix."
+    ]
+  },
+  "next.rep-char.q06": {
+    "source": [
+      "V,W의 characters χ,ψ에 대해 V⊕W의 character는?",
+      "block diagonal trace이다.",
+      "χ+ψ",
+      "χψ",
+      "χ−ψ"
+    ],
+    "en": [
+      "If V and W have characters χ and ψ, what is the character of V⊕W?",
+      "It is the trace of a block diagonal matrix.",
+      "χ+ψ",
+      "χψ",
+      "χ−ψ"
+    ]
+  },
+  "next.rep-char.q07": {
+    "source": [
+      "complex representation V의 dual character χ*는 finite G에서?",
+      "χ(g⁻¹)=overline χ(g)이다.",
+      "χ의 복소켤레",
+      "항상 −χ",
+      "항상 χ²"
+    ],
+    "en": [
+      "For a finite group G, what is the dual character χ* of a complex representation V?",
+      "χ(g⁻¹)=overline χ(g).",
+      "The complex conjugate of χ",
+      "Always −χ",
+      "Always χ²"
+    ]
+  },
+  "next.modular-rep.q01": {
+    "source": [
+      "G-representation의 invariant subspace W란?",
+      "action 아래 닫혀 있다.",
+      "모든 g에서 ρ(g)W⊆W",
+      "모든 g에서 ρ(g)W=0",
+      "W가 반드시 1차원"
+    ],
+    "en": [
+      "What is an invariant subspace W of a G-representation?",
+      "It is closed under the action.",
+      "ρ(g)W⊆W for every g",
+      "ρ(g)W=0 for every g",
+      "W must be one-dimensional"
+    ]
+  },
+  "next.modular-rep.q02": {
+    "source": [
+      "irreducible representation의 정의는?",
+      "nontrivial proper invariant subspace가 없다.",
+      "nonzero이고 invariant subspaces가 0과 전체뿐",
+      "모든 g가 다른 matrix",
+      "dimension이 반드시 1"
+    ],
+    "en": [
+      "What is the definition of an irreducible representation?",
+      "There are no nontrivial proper invariant subspaces.",
+      "It is nonzero and its only invariant subspaces are zero and the whole space",
+      "Every g gives a different matrix",
+      "Its dimension must be 1"
+    ]
+  },
+  "next.modular-rep.q03": {
+    "source": [
+      "indecomposable module의 정의는?",
+      "simple보다 약한 조건이다.",
+      "두 nonzero submodules의 direct sum으로 분해 불가능",
+      "항상 simple",
+      "항상 cyclic"
+    ],
+    "en": [
+      "What is the definition of an indecomposable module?",
+      "This condition is weaker than simplicity.",
+      "It cannot be decomposed as a direct sum of two nonzero submodules",
+      "It is always simple",
+      "It is always cyclic"
+    ]
+  },
+  "next.modular-rep.q04": {
+    "source": [
+      "Maschke theorem의 field characteristic 가정은?",
+      "averaging에 |G|의 역원이 필요하다.",
+      "char k가 |G|를 나누지 않음",
+      "char k=|G|만",
+      "char k가 반드시 양수"
+    ],
+    "en": [
+      "What is the assumption on the characteristic of the field in Maschke's theorem?",
+      "Averaging requires the inverse of |G|.",
+      "The characteristic of k does not divide |G|",
+      "Only char k=|G|",
+      "The characteristic of k must be positive"
+    ]
+  },
+  "next.modular-rep.q05": {
+    "source": [
+      "C₂의 complex irreducible representation 수는?",
+      "abelian group의 두 characters이다."
+    ],
+    "en": [
+      "How many irreducible complex representations does C₂ have, up to isomorphism?",
+      "They are the two characters of this abelian group."
+    ]
+  },
+  "next.modular-rep.q06": {
+    "source": [
+      "F₂[C₂]에서 g²=1일 때 (g−1)²는?",
+      "g²−2g+1=0 in characteristic 2이다.",
+      "0",
+      "g−1",
+      "1"
+    ],
+    "en": [
+      "In F₂[C₂], where g²=1, what is (g−1)²?",
+      "g²−2g+1=0 in characteristic 2.",
+      "0",
+      "g−1",
+      "1"
+    ]
+  },
+  "next.modular-rep.q07": {
+    "source": [
+      "F_p[C_p]가 semisimple인가?",
+      "nonzero nilpotent radical (g−1)이 존재한다.",
+      "아니다",
+      "그렇다",
+      "p=2일 때만 그렇다"
+    ],
+    "en": [
+      "Is F_p[C_p] semisimple?",
+      "It has a nonzero nilpotent radical (g−1).",
+      "No",
+      "Yes",
+      "Yes, only when p=2"
+    ]
+  },
+  "next.modular-rep.q08": {
+    "source": [
+      "complex irreducible V의 equivariant endomorphism은?",
+      "Schur lemma이다.",
+      "scalar multiple of identity",
+      "항상 zero",
+      "모든 linear map"
+    ],
+    "en": [
+      "What are the equivariant endomorphisms of a complex irreducible representation V?",
+      "This is Schur's lemma.",
+      "Scalar multiples of the identity",
+      "Always zero",
+      "All linear maps"
+    ]
+  },
+  "next.compact-lie.q01": {
+    "source": [
+      "Lie group의 기본 정의는?",
+      "곱셈과 역원 사상이 smooth이다.",
+      "smooth manifold이면서 group operations가 smooth",
+      "finite group만",
+      "arbitrary topological space with multiplication"
+    ],
+    "en": [
+      "What is the basic definition of a Lie group?",
+      "Multiplication and inversion are smooth maps.",
+      "A smooth manifold that is also a group with smooth group operations",
+      "Only a finite group",
+      "An arbitrary topological space with multiplication"
+    ]
+  },
+  "next.compact-lie.q02": {
+    "source": [
+      "compact group의 normalized Haar measure 조건은?",
+      "left invariance와 total mass 1이다.",
+      "left-invariant probability measure",
+      "항상 counting measure",
+      "모든 point에 질량 1"
+    ],
+    "en": [
+      "What conditions characterize normalized Haar measure on a compact group?",
+      "It is left-invariant and has total mass 1.",
+      "A left-invariant probability measure",
+      "Always counting measure",
+      "Mass 1 at every point"
+    ]
+  },
+  "next.compact-lie.q03": {
+    "source": [
+      "maximal torus of compact connected Lie group이란?",
+      "torus subgroup의 최대성이다.",
+      "포함에 대해 maximal인 connected compact abelian Lie subgroup",
+      "모든 finite subgroups의 합",
+      "center 전체 항상"
+    ],
+    "en": [
+      "What is a maximal torus of a compact connected Lie group?",
+      "It is maximal among torus subgroups.",
+      "A connected compact abelian Lie subgroup maximal under inclusion",
+      "The sum of all finite subgroups",
+      "Always the entire center"
+    ]
+  },
+  "next.compact-lie.q04": {
+    "source": [
+      "compact group의 finite-dimensional complex continuous representation은 어떤 inner product에 대해 unitary로 만들 수 있는가?",
+      "Haar measure로 평균낸다.",
+      "G-invariant positive inner product",
+      "항상 불가능",
+      "원래 임의 inner product가 반드시 invariant"
+    ],
+    "en": [
+      "With respect to what kind of inner product can a finite-dimensional continuous complex representation of a compact group be made unitary?",
+      "Average an inner product using Haar measure.",
+      "A G-invariant positive-definite inner product",
+      "This is always impossible",
+      "Every original choice of inner product must be invariant"
+    ]
+  },
+  "next.compact-lie.q05": {
+    "source": [
+      "SU(2)의 real manifold dimension은?",
+      "traceless skew-Hermitian 2×2 matrices의 real dimension이다."
+    ],
+    "en": [
+      "What is the real manifold dimension of SU(2)?",
+      "It is the real dimension of the space of traceless skew-Hermitian 2×2 matrices."
+    ]
+  },
+  "next.compact-lie.q06": {
+    "source": [
+      "U(1)의 normalized Haar measure에서 z↦z³의 적분은?",
+      "nontrivial character의 평균은 0이다."
+    ],
+    "en": [
+      "What is the integral of z↦z³ with respect to normalized Haar measure on U(1)?",
+      "The average of a nontrivial character is zero."
+    ]
+  },
+  "next.compact-lie.q07": {
+    "source": [
+      "compact group G의 유한차원 continuous complex representation ρ에 대해 normalized Haar measure로 P=∫ρ(g)dg를 정의하면 image는?",
+      "Haar invariance로 projection onto fixed vectors이다.",
+      "G-invariant vectors",
+      "항상 전체 V",
+      "항상 zero"
+    ],
+    "en": [
+      "For a finite-dimensional continuous complex representation ρ of a compact group G, define P=∫ρ(g)dg using normalized Haar measure. What is its image?",
+      "By Haar invariance, it is a projection onto the fixed vectors.",
+      "The G-invariant vectors",
+      "Always the entire space V",
+      "Always zero"
+    ]
+  },
+  "next.compact-lie.q08": {
+    "source": [
+      "SU(2)의 standard maximal torus dimension은?",
+      "diag(e^{it},e^{−it})이다."
+    ],
+    "en": [
+      "What is the dimension of the standard maximal torus of SU(2)?",
+      "It is given by diag(e^{it},e^{−it})."
+    ]
+  },
+  "next.induced.q01": {
+    "source": [
+      "finite group induction Ind_H^G V의 group algebra 표현은?",
+      "extension of scalars이다.",
+      "kG⊗_{kH}V",
+      "kH⊗_{kG}V",
+      "V/H 항상"
+    ],
+    "en": [
+      "What is the group algebra expression for induction Ind_H^G V for finite groups?",
+      "It is extension of scalars.",
+      "kG⊗_{kH}V",
+      "kH⊗_{kG}V",
+      "Always V/H"
+    ]
+  },
+  "next.induced.q02": {
+    "source": [
+      "restriction Res_H^G W는 무엇인가?",
+      "representation의 domain group만 바꾼다.",
+      "같은 vector space에서 action을 H로 제한",
+      "H-fixed vectors만",
+      "H-orbits의 quotient"
+    ],
+    "en": [
+      "What is the restriction Res_H^G W?",
+      "Only the domain group of the representation is changed.",
+      "Restrict the action to H on the same vector space",
+      "Only the H-fixed vectors",
+      "The quotient by H-orbits"
+    ]
+  },
+  "next.induced.q03": {
+    "source": [
+      "finite group H≤G의 induction과 restriction에 대한 Frobenius reciprocity의 표준 Hom isomorphism은?",
+      "induction이 restriction의 left adjoint이다.",
+      "Hom_G(Ind_H^G V,W)≅Hom_H(V,Res_H^G W)",
+      "Hom_G(V,W)≅Hom_H(V,W) 항상",
+      "Hom_G(W,W)=0"
+    ],
+    "en": [
+      "For finite groups H≤G, what is the standard Hom isomorphism of Frobenius reciprocity for induction and restriction?",
+      "Induction is left adjoint to restriction.",
+      "Hom_G(Ind_H^G V,W)≅Hom_H(V,Res_H^G W)",
+      "Always Hom_G(V,W)≅Hom_H(V,W)",
+      "Hom_G(W,W)=0"
+    ]
+  },
+  "next.induced.q04": {
+    "source": [
+      "finite G에서 dim Ind_H^G V는?",
+      "coset representatives가 kG의 right kH basis를 준다.",
+      "[G:H]dim V",
+      "dim V/[G:H]",
+      "|H|dim V 항상"
+    ],
+    "en": [
+      "For finite G, what is dim Ind_H^G V?",
+      "Coset representatives give a right kH-basis of kG.",
+      "[G:H]dim V",
+      "dim V/[G:H]",
+      "Always |H|dim V"
+    ]
   }
 });
