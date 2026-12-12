@@ -442,7 +442,7 @@ MA.library = (() => {
 
     function fillSelectors() {
       const id = bookNow(), b = A.cat.byId.get(id);
-      const ids = A.cat.books.filter(x => x.stages.length).map(x => x.id);
+      const ids = A.cat.books.filter(x => x.stages.length && A.map.canRead(x.id)).map(x => x.id);
       bookSel.replaceChildren(h('option', { value: '' }, t('책 선택 안 함', 'No book selected')), ...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
       bookSel.value = id ?? '';
       chapterSel.replaceChildren(h('option', { value: '' }, t('장 선택 안 함', 'No chapter')), ...(b?.stages || []).map(s => h('option', { value: String(s.n) }, stageLabel(id, s.n))));

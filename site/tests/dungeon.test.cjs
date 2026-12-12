@@ -1,4 +1,4 @@
-// Exercise the shipped dungeon and the complete Combinatorics Island unlock chain.
+// Exercise the shipped dungeon and the first field boss and the analysis route.
 'use strict';
 const assert = require('node:assert/strict');
 const path = require('node:path');
@@ -58,10 +58,12 @@ const skipTitle = require('./skip-title.cjs');
     await glint.waitFor({state:'detached'});
     await page.evaluate(() => MA.app.openBook('frankel-gp'));
     assert.equal(await page.locator('[data-stage="2"]').count(),0);
-    assert.match(await page.locator('.stage:has([data-study="2"])').innerText(),/5문제 전투 준비 중/);
-    await page.evaluate(() => MA.app.openField('combinatorics'));
+    await page.locator('[data-locked]').waitFor();
+    await page.evaluate(() => MA.app.openBook('leon'));
+    assert.match(await page.locator('.stage:has([data-study="1"])').innerText(),/출제 준비 중/);
+    await page.evaluate(() => MA.app.openField('calculus'));
     const card = id => page.locator('[data-boss="'+id+'"]');
-    const field = 'field.combinatorics', area = 'continent.combinatorics';
+    const field = 'field.calculus', area = 'continent.tutorial';
     assert.equal(await card(area).locator('button').count(),0);
     assert.equal(await card('final').locator('button').count(),0);
     async function enter(id,extended=false) {
@@ -99,19 +101,20 @@ const skipTitle = require('./skip-title.cjs');
       MA.settings.set('bossSeconds','120');
       return Object.hasOwn(MA.settings.prefs,'bossSeconds');
     }),false);
-    await page.evaluate(() => MA.app.openField('combinatorics'));
+    await page.evaluate(() => MA.app.openField('calculus'));
     let firstField=true;
-    for (const [id, bonus] of [[field,100],[field,100],[area,1100]]) {
+    for (const [id, bonus] of [[field,100],[field,100]]) {
       await enter(id,firstField);
       assert.match(await dialog.locator('[role=timer]').textContent(),firstField?/^(119|120)초/:/^(59|60)초/);
       const seen = new Set();
-      for (let i=0; i<8; i++) {
+      for (let i=0; i<15; i++) {
         const q = await answer(page);
         seen.add(q.prompt);
-        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+(i+1)+'/8');
-        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===7?'victory':'active');
-        if (i===7) {
-          if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/1/);
+        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+Math.min(i+1,13)+'/13');
+        assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1)+'/15');
+        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===14?'victory':'active');
+        if (i===14) {
+          if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
           else assert.equal(await dialog.locator('.mastery-gain').count(),0);
           firstField=false;
           await page.waitForTimeout(860);
@@ -119,17 +122,17 @@ const skipTitle = require('./skip-title.cjs');
         }
         await next();
       }
-      assert.equal(seen.size,8);
+      assert.equal(seen.size,15);
       assert.equal(await total(),xp+bonus);
-      if (id===field) {
-        assert.equal(await card(area).locator('button').count(),1);
-        await shot('unlocked');
-      }
+      assert.equal(await card(area).locator('button').count(),0);
+      await page.waitForFunction(()=>MA.app.world.books.has('pugh'));
+      assert.equal(await page.evaluate(()=>MA.app.world.books.has('df')),false);
+      await shot('unlocked');
     }
     await page.reload();
     await page.locator('body[data-ready]').waitFor({timeout:90000});
-    assert.equal(await total(),xp+1100);
-    assert.deepEqual(await page.evaluate(()=>MA.app.progress.bossWins),[field,area]);
+    assert.equal(await total(),xp+100);
+    assert.deepEqual(await page.evaluate(()=>MA.app.progress.bossWins),[field]);
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForFunction(()=>MA.app.view.v.reduce);
     await page.evaluate(()=>MA.app.flyToField('calculus'));
@@ -138,8 +141,27 @@ const skipTitle = require('./skip-title.cjs');
     await page.locator('[data-stage="2"]').click();
     await page.keyboard.press('Escape');
     assert.equal(await glint.count(),0);
-    assert.equal(await total(),xp+1100);
+    assert.equal(await total(),xp+100);
+    // Seed the other five victories on this disposable profile. The island
+    // still requires its own distinct answer for each of the 39 resident books.
+    await page.evaluate(()=>{
+      const A=MA.app;
+      const fields=MA.world.areasFor(A.cat).find(a=>a.key==='tutorial').fields;
+      A.setProgress({...A.progress,bossWins:fields.map(k=>'field.'+k)});
+      A.openField('calculus');
+    });
+    await enter(area);
+    const islandPrompts=new Set();
+    for(let i=1;i<=39;i++) {
+      islandPrompts.add((await answer(page)).prompt);
+      assert.equal(await dialog.locator('.seals').textContent(),'인장 '+i+'/39');
+      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===39?'victory':'active');
+      await next();
+    }
+    assert.equal(islandPrompts.size,39);
+    assert.equal(await total(),xp+600+1000);
+    assert.equal(await page.evaluate(()=>MA.app.map.bookXP),xp);
     assert.deepEqual(errors,[]);
-    console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, island, rematch, reload');
+    console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, 15 answers, analysis, rematch, reload, 39 island seals');
   } finally { await browser.close() }
 })().catch(e=>{ console.error(e); process.exitCode=1 });

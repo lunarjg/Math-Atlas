@@ -106,3 +106,23 @@ for (const id of books) {
   assert(visited[y * world.W + x], id + ' is on the connected mainland of Combinatorics Island');
 }
 console.log('PASS Combinatorics Island settlements, separation, connectivity and Tutorial Island membership');
+
+// The playable chart keeps fog silhouettes, with no hidden settlements or road endpoints.
+const progress=MA.game.empty();
+for (const unlocked of [false,true]) {
+  if (unlocked) {
+    progress.bossWins=['field.calculus','field.proofs','field.discrete','field.intro-linear'];
+    for (const id of ['df','pugh','munkres']) progress.cleared[id]={1:20,2:20,3:20};
+  }
+  const map=MA.game.summarize(catalog,progress), chart=MA.world.generate(catalog,map);
+  assert.equal(chart.books.size,unlocked?112:39);
+  assert.equal(chart.chartKey,map.chartKey);
+  for (const b of catalog.books) assert.equal(chart.books.has(b.id),map.canRead(b.id),b.id);
+  for (const p of chart.provinces) assert.equal(!!p.fog,map.unexploredLand(p.key));
+  for (const r of chart.roads) assert(chart.books.has(r.from) && chart.books.has(r.to));
+  for (const st of chart.books.values()) assert.equal(MA.world.hit(chart,st.x,st.y).province,st.province);
+  const island=chart.conts.find(c=>c.key==='combinatorics');
+  assert.equal(island.provinces.length,5);
+  assert(island.provinces.every(p=>p.fog && !p.books.length && map.game.fields.get(p.key).soon));
+}
+console.log('PASS campaign omits locked settlements and roads, retains four sealed island previews');

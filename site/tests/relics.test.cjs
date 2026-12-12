@@ -6,14 +6,14 @@ require('../js/bestiary.js');
 const {relics:R,bestiary:E,game:G,bosses:B,loot:L}=MA;
 const groups=R.sets(cat);
 assert.equal(groups.length,9);
-assert.equal(new Set(R.keys).size,55);
+assert.equal(new Set(R.keys).size,56);
 for (const field of cat.categories) assert.ok(R.keys.includes(field.key));
 const items=[...L.catalog(cat).values(),...groups.flatMap(g=>g.rewards),...B.offers];
-assert.equal(new Set(items.map(i=>i.id)).size,196);
+assert.equal(new Set(items.map(i=>i.id)).size,198);
 assert.equal(items.filter(i=>i.kind==='armor').length,40);
 assert.equal(new Set(items.filter(i=>i.kind!=='armor').map(i=>i.shape)).size,20);
 const all=E.list(cat), reached=new Set();
-assert.equal(new Set(all.map(i=>i.id)).size,101);
+assert.equal(new Set(all.map(i=>i.id)).size,102);
 assert.equal(new Set(all.map(i=>i.shape)).size,24);
 for (const group of groups) {
   const available=[];

@@ -28,7 +28,7 @@ const server = createServer((req,res) => {
     for(const page of [a,b]){await page.goto(url);await ready(page);}
     const stored=page=>page.evaluate(()=>localStorage.getItem(MA.game.STORE_KEY));
     const initial=await stored(b);
-    await a.evaluate(()=>MA.app.study('pugh',1));
+    await a.evaluate(()=>MA.app.study('stewart',1));
     await a.locator('#library').waitFor();
     assert.equal(await a.locator('[data-lib=study-xp]').count(),0);
     await b.evaluate(()=>{const p=MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('leon'),1,true);MA.app.setProgress(p);});

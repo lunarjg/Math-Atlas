@@ -16,6 +16,7 @@ MA.battleUI = (() => {
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
       h('small',{class:'enemy-name'},MA.bestiary.name(state.enemy)),
+      state.minimum ? h('strong',{class:'field-score'},tr('정답 ','Correct ')+state.correctCount+'/'+state.minimum) : null,
       boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null);
   }
 
@@ -96,7 +97,7 @@ MA.battleUI = (() => {
     const won = state.status === 'victory', active = state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
     const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over') : tr('문항 소진', 'Deck exhausted');
-    const damage = state.last?.damage === 0 && g.correct ? tr('인장 획득', 'Seal earned')
+    const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
@@ -175,10 +176,11 @@ MA.battleUI = (() => {
   }
 
   async function battle(A, info, title) {
-    if (!info.ready || document.getElementById('dialogWrap')) return;
+    if (!info.ready || (info.kind==='field' && A.map.unexploredLand(info.key)) || document.getElementById('dialogWrap')) return;
     const {attack,loss} = MA.bosses.loadout(A.cat,A.progress);
     const extra=h('input',{type:'checkbox',id:'bossExtraTime',autocomplete:'off'});
-    const rules=tr(
+    const rules=(info.kind==='field' ? tr('최소 '+info.minimum+'문제 정답과 모든 인장이 필요해요. ',
+      'At least '+info.minimum+' correct answers and every seal are required. ') : '')+tr(
       '문제당 60초. 오답·시간 초과 시 HP −' + loss + '. 공격력 ' + attack + '. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
       '60s per question. Wrong answers and timeouts cost ' + loss + ' HP. Attack ' + attack + '. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.');
     const details=h('div',null,h('p',null,rules),h('label',{class:'toggle'},extra,
@@ -191,6 +193,7 @@ MA.battleUI = (() => {
       start: () => MA.bosses.encounter(A.cat, A.progress, info.kind, info.key, seconds),
       source: q => A.cat.byId.get(q.bookId).title,
       victory: state => {
+        if(info.kind==='field' && A.map.unexploredLand(info.key))return tr('항로 잠김','Route locked');
         const next = MA.bosses.claim(A.progress, state);
         const first = next !== A.progress;
         const drop = MA.loot.roll(A.cat, next, state.bossId);
@@ -233,11 +236,13 @@ MA.battleUI = (() => {
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
       MA.hub.trophy(A,MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),MA.loot.catalog(A.cat).get(info.bossId)),
+      kind==='field' ? h('p',{class:'boss-target'},tr('승리 조건 · 최소 '+info.minimum+'문제 정답, 보스 HP 0, 모든 인장',
+        'Victory · '+info.minimum+'+ correct answers, zero boss HP and all seals')) : null,
       h('p', null, tr('필수 인장 ', 'Required seals ') + books.length + tr('개 · 책마다 지정 문제 1개 정답', ' · Answer a distinct assigned question per book')),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
       kind === 'final' ? h('p', null, tr('모든 책 완주 필요 · 미완주 ', 'Clear every book · Remaining ') + incomplete.length + '/' + books.length) : null,
-      info.count < 5 ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/5') : null,
+      info.count < info.minimum ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/' + info.minimum) : null,
       empty.length ? h('p', null, tr('보스 문제 없음 ', 'No boss question for ') + names(empty)) : null,
       conflicts.length ? h('p', null, tr('중복 없는 배정 불가 ', 'No distinct allocation for ') + names(conflicts)) : null,
 

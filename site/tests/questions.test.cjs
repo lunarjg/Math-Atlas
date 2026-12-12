@@ -198,10 +198,10 @@ assert.deepEqual(report.summary.distinctRole,distinctRoles);
 global.window=global;
 require('../js/util.js');
 require('../js/world.js');
-const actualAreas=MA.world.AREAS.map(a=>({...a,fields:a.fields.filter(k=>cat.categories.some(c=>c.key===k))}));
-const placed=new Set(actualAreas.flatMap(a=>a.fields));
-actualAreas.push({...MA.world.TUTORIAL,fields:cat.categories.filter(c=>c.tutorial).map(c=>c.key).concat(cat.categories.filter(c=>!placed.has(c.key)&&!c.tutorial).map(c=>c.key))});
-const coverage=boss.coverage(cat,actualAreas);
+require('../js/game.js');
+const prepared=MA.game.prepare(cat);
+const actualAreas=MA.world.areasFor(prepared);
+const coverage=boss.coverage(prepared,actualAreas);
 assert.deepEqual(coverage.byBook,report.byBook);
 assert.deepEqual(coverage.fields,report.fields);
 assert.deepEqual(coverage.areas,report.areas);
@@ -212,7 +212,7 @@ for(const b of cat.books){
   assert.ok(pool.every(q=>allowed.has(q.id)&&boss.isCandidate(q)));
 }
 for(const area of actualAreas){
-  const books=cat.books.filter(b=>area.fields.includes(b.categories[0]));
+  const books=prepared.books.filter(b=>area.fields.includes(b.primary));
   const a=boss.allocate(books),selected=new Set(a.allocated.map(x=>x.canonicalId));
   assert.equal(selected.size,a.allocated.length);
   assert.equal(a.allocated.length+a.missing.length,books.length);

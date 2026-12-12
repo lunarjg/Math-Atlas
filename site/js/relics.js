@@ -41,7 +41,7 @@ MA.relics = (() => {
     'linear-algebra general-algebra group-theory finite-groups rings fields commutative homological k-theory '+
     'rep-finite rep-general rep-compact alg-groups quantum-alg basic-analysis measure complex scv fourier functional '+
     'spectral operator-alg classical-ode pde dynamical probability point-set alg-top geom-top diff-top diff-geom '+
-    'symplectic metric-geom riemann-surfaces alg-geom elem-nt alg-nt analytic-nt modular numerical optimization statistics math-phys info-theory').split(' ');
+    'symplectic metric-geom riemann-surfaces alg-geom elem-nt alg-nt analytic-nt modular numerical optimization statistics math-phys info-theory intro-linear').split(' ');
   function dropStyle(area,field,bonus) {
     const index = Math.max(0,keys.indexOf(field));
     const shape = field==='combinatorics' && bonus===1 ? 'twin' : bonus>=2 ? theme(area)[7] : types[(index*7+bonus*11+5)%types.length];

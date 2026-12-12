@@ -56,10 +56,10 @@ async function offline(browser) {
   check(await page.locator('[data-lib=pause]').isDisabled(), 'study timer requires a selected book');
   await page.click('[data-lib=exit]');
   await page.locator('#library').waitFor({ state: 'detached' });
-  await page.evaluate(() => MA.app.openBook('pugh'));
-  check(await page.locator('#panel [data-study]').count() === await page.evaluate(() => MA.app.cat.byId.get('pugh').stages.length), 'every chapter of a scored book has a Study button');
+  await page.evaluate(() => MA.app.openBook('stewart'));
+  check(await page.locator('#panel [data-study]').count() === await page.evaluate(() => MA.app.cat.byId.get('stewart').stages.length), 'every chapter of a scored book has a Study button');
   const before = await progressOf(page);
-  await study(page, 'pugh', 1);
+  await study(page, 'stewart', 1);
   let s = await state(page);
   check(s.mode === 'solo' && s.reason === 'file', 'file:// opens the personal library', JSON.stringify(s));
   check(s.drawn === 1 && s.seats === null, 'the personal library shows only the player, no invented readers', 'drawn ' + s.drawn);
@@ -98,14 +98,14 @@ async function offline(browser) {
   const summary = page.locator('.dialog-wrap');
   await summary.waitFor();
   const text = await summary.textContent(), m = /이번 공부 (\d+):(\d\d):(\d\d)/.exec(text);
-  check(m && +m[3] + 60 * +m[2] >= 3 && text.includes('3장') && text.includes(await page.evaluate(() => MA.app.cat.byId.get('pugh').title)), 'finishing shows the session summary with book and chapter', text);
+  check(m && +m[3] + 60 * +m[2] >= 3 && text.includes('3장') && text.includes(await page.evaluate(() => MA.app.cat.byId.get('stewart').title)), 'finishing shows the session summary with book and chapter', text);
   check(text.includes('집중도를 확인한 기록은 아니며 경험치는 주지 않아요'), 'summary explains study time is not verified focus and grants no XP');
   check(await summary.locator('[data-lib=gained]').count() === 0, 'study XP reward UI is not released');
   await summary.locator('.px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
-  check(await page.locator('#panel h2').textContent() === await page.evaluate(() => MA.app.cat.byId.get('pugh').title), 'leaving returns to the book panel');
+  check(await page.locator('#panel h2').textContent() === await page.evaluate(() => MA.app.cat.byId.get('stewart').title), 'leaving returns to the book panel');
   const log = await page.evaluate(() => ({ log: MA.study.log(), session: localStorage.getItem(MA.study.SESSION_KEY) }));
-  check(log.log.books.pugh >= 3000 && Object.values(log.log.days).some(v => v >= 3000) && log.session === null, 'per-book and daily totals are recorded and the session is closed', JSON.stringify(log));
+  check(log.log.books.stewart >= 3000 && Object.values(log.log.days).some(v => v >= 3000) && log.session === null, 'per-book and daily totals are recorded and the session is closed', JSON.stringify(log));
   const after = await progressOf(page);
   check(after.total === before.total && after.cleared === before.cleared, 'a few seconds in the library change no XP or chapter progress');
   // Long synthetic study logs are retained but never folded into XP or chapter progress.
@@ -118,7 +118,7 @@ async function offline(browser) {
   await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
   const sx = await progressOf(page);
   check(sx.total === after.total && sx.cleared === after.cleared, 'long study logs never award XP or clear chapters');
-  await page.evaluate(() => MA.app.study('pugh', 1));
+  await page.evaluate(() => MA.app.study('stewart', 1));
   await page.locator('#library').waitFor();
   check(await page.locator('#library [data-lib=study-xp]').count() === 0, 'study XP UI is deferred');
   await sleep(1200);
@@ -139,7 +139,7 @@ async function offline(browser) {
   await ready(phone, FILE);
   await phone.evaluate(() => MA.settings.set('language', 'en'));
   await ready(phone, FILE);
-  await study(phone, 'pugh', 2);
+  await study(phone, 'stewart', 2);
   check(await phone.locator('.lib-online').textContent() === 'Personal room' && await phone.locator('[data-lib=finish]').textContent() === 'Finish',
     'the library follows the English setting');
   await sleep(300);
@@ -193,7 +193,7 @@ async function online(browser) {
     await ready(anon, origin);
     const anonStatus = await anon.evaluate(() => fetch('/api/library/join', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) }).then(r => r.status));
     check(anonStatus === 401, 'the library API refuses unauthenticated requests', String(anonStatus));
-    await study(anon, 'pugh', 1);
+    await study(anon, 'stewart', 1);
     await until(anon, () => MA.library.state()?.reason === 'signed-out');
     check((await state(anon)).drawn === 1, 'signed-out players get the personal room with only themselves');
     await anon.close();
@@ -207,7 +207,7 @@ async function online(browser) {
       A.setTitle('대수의 정복자');
     });
     // Two players press Study at the same moment.
-    await Promise.all([study(alice, 'pugh', 2), study(bob, 'pugh', 3)]);
+    await Promise.all([study(alice, 'stewart', 2), study(bob, 'stewart', 3)]);
     await Promise.all([accept(alice), accept(bob)]);
     await Promise.all([until(alice, () => MA.library.state()?.online === 2), until(bob, () => MA.library.state()?.online === 2)]);
     const sa = await state(alice), sb = await state(bob);
@@ -250,10 +250,10 @@ async function online(browser) {
     await until(alice, () => MA.library.state().online === 2);
     // A third player fills the room; a fourth finds it full.
     const carol = await player('carol', '캐럴', 1, { viewport: { width: 1024, height: 768 } });
-    await study(carol, 'pugh', 1); await accept(carol);
+    await study(carol, 'stewart', 1); await accept(carol);
     await until(alice, () => MA.library.state().online === 3);
     const dave = await player('dave', '데이브', 2, { viewport: { width: 1024, height: 768 } });
-    await study(dave, 'pugh', 1); await accept(dave);
+    await study(dave, 'stewart', 1); await accept(dave);
     await until(dave, () => MA.library.state()?.reason === 'full');
     check((await state(dave)).drawn === 1, 'a full room sends the next player to a personal room');
     // Carol's browser disappears without leaving: the seat is freed after the grace period.

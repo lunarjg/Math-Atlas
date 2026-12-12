@@ -107,10 +107,11 @@ MA.bosses = (() => {
     const incomplete = books.filter(b => !b.scored || b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
     const {missing, empty} = MA.bossQuestions.allocate(books);
     const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
-    const covered = books.length > 0 && !missing.length && count >= 5;
+    const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;
+    const covered = books.length > 0 && !missing.length && count >= minimum;
     const ready = covered && (kind !== 'continent' || MA.combat.continentReady(fields.map(fieldId), wins))
       && (kind !== 'final' || !incomplete.length);
-    return {kind, key, bossId, books, fields, pendingFields, missing, empty, count, incomplete, covered, ready,
+    return {kind, key, bossId, books, fields, pendingFields, missing, empty, count, minimum, incomplete, covered, ready,
       won: wins.includes(bossId)};
   }
 
@@ -142,10 +143,10 @@ MA.bosses = (() => {
       if (deck.length > before) backed.add(item.bookId);
     }
     for (const item of spare) {
-      if (deck.length >= 8) break;
+      if (deck.length >= (kind==='field' ? info.minimum+6 : 8)) break;
       add(item);
     }
-    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100,
+    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: kind==='field' ? 20*info.minimum : 100,
       ...loadout(cat,progress)};
   }
   return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};

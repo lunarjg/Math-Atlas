@@ -1,3 +1,44 @@
+## Tutorial routes, field bosses and white cloud cover (2026-12-12)
+
+- The first visit opens six tutorial fields. Leon, Anton, Spence and Strang
+  (`leon`, `anton`, `elementary`, `strang-laa`) now belong to introductory
+  linear algebra. Existing book IDs and clears stay intact. Field XP and regional
+  milestone equipment are derived from current geography, so moving those four
+  books can change previously available algebra gear or titles. Check a veteran
+  account before release. Old wins still pay once and do not bypass a route.
+- Calculus opens basic analysis. Proofs opens point-set topology. Both discrete
+  mathematics and introductory linear algebra are required for general algebra.
+  Clearing three distinct chapters in each introductory field opens, respectively,
+  complex analysis and measure theory, algebraic topology, and commutative algebra.
+  Existing clears count. Skipping the guide has no effect on gates. All other
+  regions are locked, including advanced linear algebra and the four map-only
+  combinatorics previews. These previews add no fictional bosses or rewards.
+- Every field boss requires 15 distinct correct answers, zero HP and all book
+  seals. High attack or critical hits cannot bypass the minimum. Each field
+  starts at 300 HP. The fixed clock, one-attempt accessibility extension, retry
+  rules, and first-win rewards are unchanged. See BOSS_QUESTION_CLASSIFICATION.md.
+  All six tutorial decks are available. The island boss requires six wins
+  and 39 seals. Basic analysis and complex analysis bosses remain unavailable
+  because `cartan` and `silver` lack chapters. The final allocation is short
+  by 26 books. The 25 four-question pools affecting 102 chapters remain pending.
+  Run `node tools/audit-battles.cjs` for IDs. English fallback remains for
+  untranslated questions. The candidate review is provisional.
+- Only unlocked districts generate settlements, roads and detailed terrain.
+  White cloud banks are cached in the base art. The chart rebuilds asynchronously
+  on a route change and discards stale results. Shared catalog and question scripts
+  still load up front. On localhost, two fresh Chromium contexts per version at
+  1280×820 with reduced motion and the title skipped reached body[data-ready]
+  in 7.33–7.93 seconds on 5ab82aa and 2.65–2.83 seconds here. Initial settlement
+  and road counts fell from 435/550 to 39/26. This is a local smoke measurement.
+- Ran Node combat, battles (including algebra-topology), questions, relics, world,
+  study, math-text, KaTeX and the 26 server/library tests. Chromium checks covered
+  the mobile dungeon, 15 answers, rematch, reload, a tutorial island encounter
+  with the five other field wins seeded, the 55 map assertions, loading, title,
+  hub, settings, gear, loot, pickers, field guide, progress tabs, friend links,
+  mixed answer input, banks and study-XP. The shared HTTP library passed 24 checks
+  on rerun after a seat-transfer timeout. Managed Chromium blocked file://,
+  so the direct-file library run remains for CI. No real accounts or device tests.
+
 ## Guest play and algebra / topology dungeons (2026-12-12)
 
 - Start as a guest from the title, including a remembered account's welcome screen.

@@ -101,7 +101,7 @@ async function explore(page, phone) {
   await page.click('#zoomFit');
   await page.waitForFunction(() => !MA.app.view.v.target);
   await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
-  const continent = 'numbers';
+  const continent = 'tutorial';
   await tapLabel(page, phone, continent, false);
   await tapLabel(page, phone, continent, true);
   if (phone) await doubleTapBook(page);
@@ -111,6 +111,8 @@ async function explore(page, phone) {
   await framed(page, continent);
   assert.equal(await page.evaluate(() => MA.app.map.level.total), 0);
   if (!phone) {
+    await page.evaluate(()=>MA.app.setProgress({...MA.app.progress,bossWins:['field.calculus']}));
+    await page.waitForFunction(()=>MA.app.world.books.has('abbott'));
     const destination = await page.evaluate(() => {
       const { world } = MA.app;
       const r = document.querySelector('#minimap').getBoundingClientRect();
@@ -122,7 +124,7 @@ async function explore(page, phone) {
     await page.reload();
     await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
     await framed(page, 'analysis');
-    assert.equal(await page.evaluate(() => MA.app.map.level.total), 0);
+    assert.equal(await page.evaluate(() => MA.app.map.level.total), 100);
   }
 }
 

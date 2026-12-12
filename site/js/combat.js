@@ -33,6 +33,7 @@ MA.combat = (() => {
     if (kind==='final') return {gold:5000,bonusXP:2000,diamonds:20};
     throw Error('Invalid boss kind');
   }
+  const fieldMinimum = 15;
   function start({bossId,kind,requiredBooks,questions,playerHP=100,bossHP=120,attack=20,critChance=0.05,critMultiplier=1.5,armor=0,penalty=20},now) {
     clock(now);
     if (!id(bossId) || !['field','continent','final'].includes(kind) ||
@@ -45,6 +46,8 @@ MA.combat = (() => {
         !Number.isFinite(critMultiplier) || critMultiplier<1 || critMultiplier>2.5 ||
         !Number.isFinite(armor) || armor<0 || armor>0.4)
       throw Error('Invalid encounter');
+    const minimum = kind==='field' ? fieldMinimum : 0;
+    if (questions.length < minimum) throw Error('Insufficient distinct field questions');
     const books = new Set(requiredBooks), seen=new Set(), covered=new Set();
     const deck = questions.map(q=>{
       if (!q || !id(q.id) || !books.has(q.bookId) || seen.has(q.id) ||
@@ -55,7 +58,7 @@ MA.combat = (() => {
     if (requiredBooks.some(b=>!covered.has(b))) throw Error('Missing required book coverage');
     return Object.freeze({bossId,kind,requiredBooks:Object.freeze(requiredBooks.slice()),
       questions:Object.freeze(deck),sealedBooks:Object.freeze([]),playerHP,bossHP,
-      attack,critChance,critMultiplier,armor,penalty,index:0,status:'active',
+      attack,critChance,critMultiplier,armor,penalty,minimum,correctCount:0,index:0,status:'active',
       deadline:now+deck[0].seconds*1000,lastAt:now,last:null});
   }
   const damageTaken = (penalty,armor) => Math.max(1,Math.ceil(penalty*(1-armor)));
@@ -78,12 +81,14 @@ MA.combat = (() => {
       loss=damageTaken(s.penalty,s.armor);
     }
     const playerHP=Math.max(0,s.playerHP-loss),bossHP=Math.max(0,s.bossHP-damage);
+    const correctCount=s.correctCount+Number(hit);
+    const enough=correctCount>=s.minimum;
     const complete=s.requiredBooks.every(b=>sealed.has(b));
     let index=s.index+1;
-    // Once HP is exhausted, spend remaining questions only on missing seals.
-    while (!bossHP && !complete && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
-    const status=playerHP===0?'dead':bossHP===0&&complete?'victory':index>=s.questions.length?'retry':'active';
-    return Object.freeze({...s,playerHP,bossHP,index,status,sealedBooks:Object.freeze([...sealed]),
+    // Once HP and the correct-answer target are exhausted, spend remaining questions only on missing seals.
+    while (!bossHP && enough && !complete && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
+    const status=playerHP===0?'dead':bossHP===0&&complete&&enough?'victory':index>=s.questions.length?'retry':'active';
+    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,sealedBooks:Object.freeze([...sealed]),
       deadline:status==='active'?now+s.questions[index].seconds*1000:null,lastAt:now,
       last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss})});
   }
@@ -97,5 +102,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
+  return {fieldMinimum,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
 })();

@@ -337,7 +337,7 @@ MA.hub = (() => {
           const rows=[];
           for(const field of set.area.fields) {
             const item=items.get('chapter.'+field);
-            const playable=set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
+            const playable=!A.map.unexploredLand(field)&&set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
             rows.push(h('h3',null,itemName(item.region)),h('div',{class:'relic-detail'},MA.sprites.icon(item),
               h('div',null,h('strong',null,MA.loot.stats(item)),h('small',null,
                 (owned.has(item.id)?'✓ ':'')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))))));
@@ -348,7 +348,7 @@ MA.hub = (() => {
             const enemy=all.find(e=>e.id===info.bossId);
             return h('section',{class:'folio-boss','data-foe':info.bossId},
               h('small',null,(kind==='field'?t('분야 보스','Field boss'):kind==='final'?t('최종 보스','Final boss'):t('지역 보스','Region boss'))+
-                ' · '+(info.won?t('정복','Conquered'):info.ready?t('도전 가능','Ready'):t('잠김','Locked'))+
+                ' · '+(info.won?t('정복','Conquered'):info.ready && (kind!=='field'||!A.map.unexploredLand(id))?t('도전 가능','Ready'):t('잠김','Locked'))+
                 (owned.has(info.bossId)?t(' · 무기 보유',' · Weapon owned'):'')),
               trophy(A,enemy,items.get(info.bossId)));
           }

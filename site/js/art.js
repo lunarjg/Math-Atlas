@@ -219,6 +219,9 @@ MA.art = (() => {
     for (let k = 0; k < 5; k++) { s.rect(sx + k * 20, sy, 20, 4, k % 2 ? P.light : P.ink); s.rect(sx + k * 20, sy - 3, 1, 3, P.ink) }
     s.outline(sx - 1, sy - 1, 102, 6, P.ink); s.rect(sx + 100, sy - 3, 1, 3, P.ink);
     let lx = sx + 8; for (const ch of 'LEAGUES') { s.sprite(GLYPH[ch], lx, sy + 8, { k: P.inkSoft }); lx += 12 }
+    // The chart changes only on unlock, not on every cleared chapter.
+    const fog=new Set(world.provinces.map((p,i)=>p.fog ? i+1 : 0).filter(Boolean));
+    if (fog.size) paintClouds(s,world,fog);
     world.roses = roses;
     return s;
   }
@@ -252,22 +255,77 @@ MA.art = (() => {
     return s;
   }
 
+  // Stack scalloped banks from back to front. Keep the same white highlights
+  // at night. All offsets depend on the chart grid so neighbouring clouds stay put.
+  function paintClouds(s,{W,H,prov},locked) {
+    const tones=[0xb0c8da,0xc4dae9,0xd8e9f3,0xeaf4fa,0xf7fcff,0xffffff];
+    const hidden = new Uint8Array(Math.max(...locked)+1);
+    for (const index of locked) hidden[index]=1;
+    const banks=[];
+    for (let y=0;y<H;y+=56) for (let x=(y/56%2)*55;x<W;x+=110) {
+      const cx=x+hash(x,y,31)%27-13,cy=y+hash(x,y,32)%23-11;
+      if (cx<0 || cy<0 || cx>=W || cy>=H || !hidden[prov[cy*W+cx]]) continue;
+      const a=33+hash(x,y,33)%24;
+      banks.push([cx,cy,a]);
+    }
+    // Stitch the gaps along narrow coastlines with smaller tufts.
+    for (let y=0;y<H;y+=24) for (let x=0;x<W;x+=30) {
+      const i=y*W+x;
+      if (hidden[prov[i]] && (!prov[i-22] || !prov[i+22] || !prov[i-W*22] || !prov[i+W*22]))
+        banks.push([x,y,18+hash(x,y,41)%16]);
+    }
+    banks.sort((a,b)=>a[1]-b[1]);
+    function puff(cx,cy,rx,ry,shade) {
+      for (let dy=-ry;dy<=ry;dy+=2) {
+        const span=2*Math.round(rx*.5*Math.sqrt(1-(dy/ry)**2));
+        const k=dy/ry;
+        // Light follows the dome instead of making horizontal bands.
+        const x0=Math.max(0,cx-span),x1=Math.min(W-1,cx+span);
+        for (let y=cy+dy;y<=cy+dy+1;y++) {
+          if (y<0 || y>=H) continue;
+          for (let x=x0;x<=x1;x++) {
+            const i=y*W+x;
+            if (prov[i] && !hidden[prov[i]]) continue;
+            const u=(x-cx)/rx+.14, v=k+.86, d=u*u+.62*v*v;
+            s.px[i]=tones[shade ? 0 : d<.33 ? 5 : d<.68 ? 4 : d<1.07 ? 3 : d<1.56 ? 2 : 1];
+          }
+        }
+      }
+    }
+    for (let i=0;i<prov.length;i++) if (hidden[prov[i]]) s.px[i]=tones[2];
+    for (const shade of [true,false]) for (const [x,y,r] of banks) {
+      const cy=y+(shade?7:0);
+      puff(x,cy,r+6,r,shade);
+      puff(x-r,cy+9,r-5,Math.floor(r*.69),shade);
+      puff(x+r,cy+8,r-8,Math.floor(r*.64),shade);
+      puff(x-4,cy+18,Math.floor(r*1.45),Math.floor(r*.55),shade);
+    }
+  }
+
   // ---- progress layer over a copy of the base ----
   function paintDynamic(base, world, map, isNight) {
     const P = isNight ? NIGHT : DAY, s = surface(base.w, base.h), { W, H, prov, cls, coast } = world;
     s.px.set(base.px);
-    // Locked provinces: blank parchment (terra incognita), a dragon doodle and a wax seal.
-    const locked = new Set(world.provinces.map((p, i) => map.unexploredLand(p.key) ? i + 1 : 0).filter(Boolean));
-    if (locked.size) {
-      const paper = paperMaker(W, H, P);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-        const i = y * W + x; if (!locked.has(prov[i]) || cls[i] <= T.FOAM || cls[i] === T.BORDER || coast[i] <= 1.6) continue;
-        s.px[i] = paper(x, y, (x + 2 * y) % 13 === 0 ? mix(P.paper, P.inkFaint, 0.25) : P.paper);
+    const locked = new Set(world.provinces.map((p,i) => p.fog || map.unexploredLand(p.key) ? i+1 : 0).filter(Boolean));
+    if ([...locked].some(i=>!world.provinces[i-1].fog)) paintClouds(s,world,locked);
+    // Sea lanes connect the tutorial's harbours with the three northern gates.
+    for (const route of map.game.routes) {
+      const port=world.provinces.find(p=>p.key===route.intro);
+      const source=world.provinces.find(p=>p.key===route.bosses[0]);
+      if(!port || !source)continue;
+      const x0=source.x+source.w/2, y0=source.y+source.h/2;
+      const x1=port.x+port.w/2, y1=port.y+port.h/2;
+      for(let k=0;k<1;k+=.04) {
+        const x=Math.round(x0+(x1-x0)*k+18*Math.sin(k*Math.PI*2)), y=Math.round(y0+(y1-y0)*k);
+        if(coast[y*W+x]>-9)continue;
+        s.rect(x-3,y-3,7,7,route.open?P.red:P.inkSoft);
+        s.rect(x-2,y-2,5,5,route.open?P.gold:P.paper);
       }
     }
     for (const r of world.roads) if (map.roads.find(x => x.from === r.from && x.to === r.to && x.kind === r.kind)?.ahead) paintRoad(s, r, P, true);
     const settlements = [...world.books.values()].sort((a, b) => a.y - b.y || a.x - b.x);
     for (const st of settlements) {
+      if (map.unexploredLand(st.province)) continue;
       const b = map.books.get(st.id), p = world.provinces.find(q => q.key === st.province), E = ERAS[p.era] || ERAS[''];
       const pencil = b.status === 'unexplored' || st.tier === 0;
       const col = pencil ? { k: P.inkFaint, m: P.light, s: P.paper, a: mix(P.paper, P.inkFaint, 0.3), w: P.inkFaint, d: P.inkFaint }
@@ -283,13 +341,12 @@ MA.art = (() => {
     }
     for (const i of locked) {
       const p = world.provinces[i - 1], cx = Math.round(p.x + p.w / 2), cy = Math.round(p.y + p.h / 2);
-      s.sprite(DRAGON, Math.round(cx - p.w * 0.18) - 8, Math.round(cy + p.h * 0.17) - 8, { k: P.inkSoft, m: mix(P.paper, P.green, 0.25), w: P.light });
       // Wax seal with a padlock.
       for (let yy = -8; yy <= 8; yy++) for (let xx = -8; xx <= 8; xx++) { const r = Math.hypot(xx, yy) + (hash(xx, yy, 95) % 3) * 0.3; if (r <= 8.4) s.set(cx + xx, cy - 2 + yy, r > 7 ? mix(P.red, 0x000000, 0.35) : r > 6 ? P.red : mix(P.red, 0xffffff, 0.12)) }
       s.sprite(PADLOCK, cx - 5, cy - 8, { k: mix(P.red, 0x000000, 0.5), G: mix(P.red, 0xffffff, 0.35) });
     }
     // Provinces still waiting for books: a building site (stakes, a cord and a signpost).
-    for (const p of world.provinces) if (!p.books.length) {
+    for (const p of world.provinces) if (!p.books.length && !p.fog) {
       const cx = Math.round(p.x + p.w / 2), cy = Math.round(p.y + p.h / 2);
       for (let k = -14; k <= 14; k += 7) { s.rect(cx + k, cy - 4, 1, 5, P.inkSoft); s.set(cx + k, cy - 5, P.ink) }
       for (let k = -14; k < 14; k++) if (k % 2 === 0) s.set(cx + k, cy - 2, P.red);
