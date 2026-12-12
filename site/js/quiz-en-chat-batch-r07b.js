@@ -708,5 +708,357 @@ MA.quizEnglish.register({
       "In Euclid's formula with \\(m=5,n=2\\), what is the hypotenuse \\(m^2+n^2\\)?",
       "\\(25+4=29\\)."
     ]
+  },
+  "next.pythagoras.q07": {
+    "source": [
+      "primitive triple에서 hypotenuse c가 even일 수 있는가?",
+      "한 leg가 odd이고 다른 leg가 even이므로 c² odd이다.",
+      "아니다",
+      "그렇다",
+      "두 legs가 홀수일 때 가능"
+    ],
+    "en": [
+      "Can the hypotenuse c of a primitive Pythagorean triple be even?",
+      "One leg is odd and the other is even, so \\(c^2\\) is odd.",
+      "No",
+      "Yes",
+      "It is possible when both legs are odd."
+    ]
+  },
+  "next.pythagoras.q08": {
+    "source": [
+      "m=4,n=1의 Euclid formula에서 두 legs의 합은?",
+      "m²−n²=15, 2mn=8이다."
+    ],
+    "en": [
+      "In Euclid's formula with \\(m=4,n=1\\), what is the sum of the two legs?",
+      "\\(m^2-n^2=15\\), \\(2mn=8\\)."
+    ]
+  },
+  "next.depth.q01": {
+    "source": [
+      "local ring (R,m) 위 finite nonzero M의 regular sequence x₁,…,x_r 조건은?",
+      "순차적으로 곱셈 사상이 injective인지 검사한다.",
+      "각 x_i∈m이 M/(x₁,…,x_(i−1))M 위 nonzerodivisor이고 최종 quotient가 nonzero",
+      "각 x_i가 unit",
+      "각 x_i가 nilpotent"
+    ],
+    "en": [
+      "For a finite nonzero module M over a local ring \\((R,\\mathfrak m)\\), what conditions make \\(x_1,\\ldots,x_r\\) a regular sequence on M?",
+      "Check that the successive multiplication maps are injective.",
+      "Each \\(x_i\\in\\mathfrak m\\) is a nonzerodivisor on \\(M/(x_1,\\ldots,x_{i-1})M\\), and the final quotient is nonzero.",
+      "Each \\(x_i\\) is a unit.",
+      "Each \\(x_i\\) is nilpotent."
+    ]
+  },
+  "next.depth.q02": {
+    "source": [
+      "Noetherian local ring의 finite nonzero module M의 depth란?",
+      "regular sequence의 길이로 측정한다.",
+      "maximal ideal 안의 M-regular sequence의 최대 길이",
+      "M의 generating set 크기",
+      "M의 cardinality"
+    ],
+    "en": [
+      "What is the depth of a finite nonzero module M over a Noetherian local ring?",
+      "It is measured by the length of a regular sequence.",
+      "The maximum length of an M-regular sequence in the maximal ideal",
+      "The size of a generating set of M",
+      "The cardinality of M"
+    ]
+  },
+  "next.depth.q03": {
+    "source": [
+      "Noetherian local ring R이 Cohen–Macaulay라는 조건은?",
+      "depth가 Krull dimension에 도달한다.",
+      "depth R=dim R",
+      "depth R=0 항상",
+      "R이 반드시 field"
+    ],
+    "en": [
+      "When is a Noetherian local ring R Cohen–Macaulay?",
+      "Its depth attains its Krull dimension.",
+      "\\(\\operatorname{depth}R=\\dim R\\)",
+      "Always \\(\\operatorname{depth}R=0\\)",
+      "R must be a field."
+    ]
+  },
+  "next.depth.q04": {
+    "source": [
+      "regular local ring은 Cohen–Macaulay인가?",
+      "regular system of parameters는 regular sequence이다.",
+      "그렇다",
+      "아니다",
+      "dimension 0에서만"
+    ],
+    "en": [
+      "Is a regular local ring Cohen–Macaulay?",
+      "A regular system of parameters is a regular sequence.",
+      "Yes",
+      "No",
+      "Only in dimension 0"
+    ]
+  },
+  "next.depth.q05": {
+    "source": [
+      "k[[x,y]]에서 (x,y)는 regular sequence인가?",
+      "x가 nonzerodivisor이고 quotient는 k[[y]]이다.",
+      "그렇다",
+      "아니다",
+      "x=y일 때만"
+    ],
+    "en": [
+      "Is \\((x,y)\\) a regular sequence in \\(k[[x,y]]\\)?",
+      "x is a nonzerodivisor, and the quotient is \\(k[[y]]\\).",
+      "Yes",
+      "No",
+      "Only when \\(x=y\\)"
+    ]
+  },
+  "next.depth.q06": {
+    "source": [
+      "k[[x,y]]/(x)의 Krull dimension은?",
+      "k[[y]]와 동형이다."
+    ],
+    "en": [
+      "What is the Krull dimension of \\(k[[x,y]]/(x)\\)?",
+      "It is isomorphic to \\(k[[y]]\\)."
+    ]
+  },
+  "next.depth.q07": {
+    "source": [
+      "k[[x,y]]/(xy)에서 x의 상은 nonzerodivisor인가?",
+      "nonzero y의 상을 곱하면 0이다.",
+      "아니다",
+      "그렇다",
+      "y가 unit일 때만"
+    ],
+    "en": [
+      "Is the image of x in \\(k[[x,y]]/(xy)\\) a nonzerodivisor?",
+      "Multiplication by the nonzero image of y gives zero.",
+      "No",
+      "Yes",
+      "Only if y is a unit"
+    ]
+  },
+  "next.depth.q08": {
+    "source": [
+      "field k의 local ring으로서 depth는?",
+      "maximal ideal이 0이다."
+    ],
+    "en": [
+      "What is the depth of a field k viewed as a local ring?",
+      "Its maximal ideal is zero."
+    ]
+  },
+  "next.fermat.q01": {
+    "source": [
+      "mod m에서 unit residue class의 조건은?",
+      "Bezout identity이다.",
+      "gcd(a,m)=1",
+      "a가 prime",
+      "a<m/2"
+    ],
+    "en": [
+      "When is a residue class a modulo m a unit?",
+      "This follows from Bézout's identity.",
+      "\\(\\gcd(a,m)=1\\)",
+      "a is prime.",
+      "\\(a<m/2\\)"
+    ]
+  },
+  "next.fermat.q02": {
+    "source": [
+      "multiplicative order of a modulo m (a가 unit)의 뜻은?",
+      "unit group에서 원소의 위수이다.",
+      "a^n≡1 mod m인 최소 양의 n",
+      "a≡n mod m인 최소 n",
+      "항상 m"
+    ],
+    "en": [
+      "What is the multiplicative order of a modulo m, assuming a is a unit?",
+      "It is the order of the element in the unit group.",
+      "The least positive n such that \\(a^n\\equiv1\\pmod m\\)",
+      "The least n such that \\(a\\equiv n\\pmod m\\)",
+      "Always m"
+    ]
+  },
+  "next.fermat.q03": {
+    "source": [
+      "Euler totient φ(m)는 무엇을 세는가?",
+      "unit group의 크기이다.",
+      "mod m의 invertible residue classes",
+      "m의 모든 약수",
+      "m 이하 모든 소수"
+    ],
+    "en": [
+      "What does Euler's totient function \\(\\varphi(m)\\) count?",
+      "It is the size of the unit group.",
+      "The invertible residue classes modulo m",
+      "All divisors of m",
+      "All primes less than or equal to m"
+    ]
+  },
+  "next.fermat.q04": {
+    "source": [
+      "소수 p와 p∤a에 대한 Fermat little theorem은?",
+      "F_p의 unit group 위수가 p−1이다.",
+      "a^(p−1)≡1 mod p",
+      "a^p≡0 mod p",
+      "a^(p+1)≡1 mod p 항상"
+    ],
+    "en": [
+      "What does Fermat's little theorem state for a prime p with \\(p\\nmid a\\)?",
+      "The unit group of \\(\\mathbb F_p\\) has order \\(p-1\\).",
+      "\\(a^{p-1}\\equiv1\\pmod p\\)",
+      "\\(a^p\\equiv0\\pmod p\\)",
+      "Always \\(a^{p+1}\\equiv1\\pmod p\\)"
+    ]
+  },
+  "next.fermat.q05": {
+    "source": [
+      "3의 modulo 7 multiplicative order는?",
+      "3³≡−1, 3²≡2, 3⁶≡1이다."
+    ],
+    "en": [
+      "What is the multiplicative order of 3 modulo 7?",
+      "\\(3^3\\equiv-1\\), \\(3^2\\equiv2\\), and \\(3^6\\equiv1\\) modulo 7."
+    ]
+  },
+  "next.fermat.q06": {
+    "source": [
+      "2^20 mod 7의 least nonnegative residue는?",
+      "2³≡1이고 20≡2 mod 3이다."
+    ],
+    "en": [
+      "What is the least nonnegative residue of \\(2^{20}\\) modulo 7?",
+      "\\(2^3\\equiv1\\pmod7\\), and \\(20\\equiv2\\pmod3\\)."
+    ]
+  },
+  "next.fermat.q07": {
+    "source": [
+      "mod 15에서 2의 multiplicative order는?",
+      "2⁴≡1이고 낮은 양의 지수는 안 된다."
+    ],
+    "en": [
+      "What is the multiplicative order of 2 modulo 15?",
+      "\\(2^4\\equiv1\\pmod{15}\\), and no smaller positive exponent works."
+    ]
+  },
+  "next.fermat.q08": {
+    "source": [
+      "φ(45)는?",
+      "45(1−1/3)(1−1/5)이다."
+    ],
+    "en": [
+      "What is \\(\\varphi(45)\\)?",
+      "It is \\(45(1-1/3)(1-1/5)\\)."
+    ]
+  },
+  "next.foundation-set.q01": {
+    "source": [
+      "transitive set A의 정의는?",
+      "원소의 원소도 A에 속한다.",
+      "x∈A이면 x⊆A",
+      "A의 모든 원소가 동일",
+      "A가 반드시 ordinal"
+    ],
+    "en": [
+      "What is the definition of a transitive set A?",
+      "Elements of elements of A also belong to A.",
+      "If \\(x\\in A\\), then \\(x\\subseteq A\\).",
+      "All elements of A are identical.",
+      "A must be an ordinal."
+    ]
+  },
+  "next.foundation-set.q02": {
+    "source": [
+      "well-founded relation R의 표준 set-based 조건은?",
+      "minimal element 조건이다.",
+      "모든 nonempty subset에 R-minimal element가 존재",
+      "모든 두 원소가 비교 가능",
+      "모든 subset에 greatest element가 존재"
+    ],
+    "en": [
+      "What is the standard set-based condition for a relation R to be well-founded?",
+      "It is the minimal-element condition.",
+      "Every nonempty subset has an R-minimal element.",
+      "Every two elements are comparable.",
+      "Every subset has a greatest element."
+    ]
+  },
+  "next.foundation-set.q03": {
+    "source": [
+      "Axiom of Extensionality의 내용은?",
+      "membership가 집합을 결정한다.",
+      "같은 원소를 가진 두 집합은 같다",
+      "모든 집합은 유한",
+      "모든 집합의 원소는 ordinal"
+    ],
+    "en": [
+      "What does the axiom of extensionality state?",
+      "Membership determines a set.",
+      "Two sets with the same elements are equal.",
+      "All sets are finite.",
+      "The elements of every set are ordinals."
+    ]
+  },
+  "next.foundation-set.q04": {
+    "source": [
+      "ZF의 Foundation axiom은 어떤 관계를 배제하는가?",
+      "singleton {x}에 적용한다.",
+      "x∈x",
+      "x⊆x",
+      "∅⊆x"
+    ],
+    "en": [
+      "Which relation does the axiom of foundation in ZF rule out?",
+      "Apply it to the singleton \\(\\{x\\}\\).",
+      "\\(x\\in x\\)",
+      "\\(x\\subseteq x\\)",
+      "\\(\\varnothing\\subseteq x\\)"
+    ]
+  },
+  "next.foundation-set.q05": {
+    "source": [
+      "A={∅,{∅}}는 transitive set인가?",
+      "{∅}의 원소 ∅도 A에 속한다.",
+      "그렇다",
+      "아니다",
+      "A가 공집합일 때만"
+    ],
+    "en": [
+      "Is \\(A=\\{\\varnothing,\\{\\varnothing\\}\\}\\) a transitive set?",
+      "The element \\(\\varnothing\\) of \\(\\{\\varnothing\\}\\) also belongs to A.",
+      "Yes",
+      "No",
+      "Only if A is empty"
+    ]
+  },
+  "next.foundation-set.q06": {
+    "source": [
+      "von Neumann ordinal 4의 cardinality는?",
+      "0,1,2,3을 원소로 갖는다."
+    ],
+    "en": [
+      "What is the cardinality of the von Neumann ordinal 4?",
+      "Its elements are 0, 1, 2, and 3."
+    ]
+  },
+  "next.foundation-set.q07": {
+    "source": [
+      "Foundation 아래 x∈y와 y∈x가 동시에 성립할 수 있는가?",
+      "{x,y}가 ∈-minimal element를 갖지 못한다.",
+      "아니다",
+      "그렇다",
+      "x≠y일 때 가능"
+    ],
+    "en": [
+      "Under the axiom of foundation, can \\(x\\in y\\) and \\(y\\in x\\) hold simultaneously?",
+      "The set \\(\\{x,y\\}\\) would have no \\(\\in\\)-minimal element.",
+      "No",
+      "Yes",
+      "It is possible when \\(x\\ne y\\)."
+    ]
   }
 });
