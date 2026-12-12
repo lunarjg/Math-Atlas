@@ -4222,5 +4222,355 @@ MA.quizEnglish.register({
       "Always \\(\\max(v_p(x),v_p(y))\\)",
       "The sum of the two valuations"
     ]
+  },
+  "ra.riemann.darboux": {
+    "source": [
+      "bounded real f on [a,b]의 Riemann integrability 조건은?",
+      "상합의 infimum과 하합의 supremum이 일치해야 한다.",
+      "upper Darboux integral과 lower Darboux integral이 같음",
+      "모든 upper sum이 0",
+      "f가 반드시 differentiable"
+    ],
+    "en": [
+      "What is the condition for a bounded real-valued function \\(f\\) on \\([a,b]\\) to be Riemann integrable?",
+      "The infimum of the upper sums must equal the supremum of the lower sums.",
+      "The upper and lower Darboux integrals are equal.",
+      "All upper sums are zero.",
+      "\\(f\\) must be differentiable."
+    ]
+  },
+  "ra.riemann.refine": {
+    "source": [
+      "partition을 refine하면 Darboux upper sum은?",
+      "각 세분 구간의 supremum은 원래 구간의 supremum 이하이다.",
+      "증가하지 않는다",
+      "반드시 엄밀히 증가한다",
+      "항상 0이 된다"
+    ],
+    "en": [
+      "What happens to the upper Darboux sum when a partition is refined?",
+      "The supremum over each refined subinterval is at most the supremum over the original subinterval.",
+      "It does not increase.",
+      "It must strictly increase.",
+      "It always becomes zero."
+    ]
+  },
+  "ra.riemann.lower": {
+    "source": [
+      "partition을 refine하면 Darboux lower sum은?",
+      "각 세분 구간의 infimum은 원래 infimum 이상이다.",
+      "감소하지 않는다",
+      "반드시 감소한다",
+      "항상 upper sum과 같다"
+    ],
+    "en": [
+      "What happens to the lower Darboux sum when a partition is refined?",
+      "The infimum over each refined subinterval is at least the original infimum.",
+      "It does not decrease.",
+      "It must decrease.",
+      "It always equals the upper sum."
+    ]
+  },
+  "ra.riemann.criterion": {
+    "source": [
+      "bounded f:[a,b]→ℝ가 Riemann integrable일 Lebesgue criterion은?",
+      "유계 함수의 적분 가능성 판정이다.",
+      "불연속점 집합이 Lebesgue null",
+      "불연속점이 반드시 공집합",
+      "f가 반드시 Lipschitz"
+    ],
+    "en": [
+      "What is Lebesgue's criterion for a bounded function \\(f:[a,b]\\to\\mathbb R\\) to be Riemann integrable?",
+      "This is a criterion for integrability of bounded functions.",
+      "Its set of discontinuities has Lebesgue measure zero.",
+      "Its set of discontinuities must be empty.",
+      "\\(f\\) must be Lipschitz."
+    ]
+  },
+  "ra.riemann.dirichlet": {
+    "source": [
+      "[0,1]에서 유리수 indicator는 Riemann integrable인가?",
+      "모든 비퇴화 소구간에서 sup=1, inf=0이다.",
+      "아니다",
+      "그렇다, 적분 0",
+      "그렇다, 적분 1"
+    ],
+    "en": [
+      "Is the indicator function of the rationals on \\([0,1]\\) Riemann integrable?",
+      "On every nondegenerate subinterval, the supremum is 1 and the infimum is 0.",
+      "No",
+      "Yes, with integral 0",
+      "Yes, with integral 1"
+    ]
+  },
+  "ra.riemann.monotone": {
+    "source": [
+      "닫힌 유계 구간 위 유한 실수값 단조함수는?",
+      "상하합 차이를 mesh와 전체 variation으로 제한한다.",
+      "Riemann integrable",
+      "반드시 연속",
+      "반드시 differentiable"
+    ],
+    "en": [
+      "What is true of a finite real-valued monotone function on a closed bounded interval?",
+      "Bound the difference between the upper and lower sums by the mesh and the total variation.",
+      "It is Riemann integrable.",
+      "It must be continuous.",
+      "It must be differentiable."
+    ]
+  },
+  "ra.riemann.single": {
+    "source": [
+      "[0,1]에서 f(1/2)=7이고 나머지 점에서 f=0일 때 Riemann 적분은?",
+      "한 점에서의 값은 적분에 영향을 주지 않는다."
+    ],
+    "en": [
+      "On \\([0,1]\\), suppose \\(f(1/2)=7\\) and \\(f=0\\) elsewhere. What is its Riemann integral?",
+      "The value at a single point does not affect the integral."
+    ]
+  },
+  "ra.riemann.bound": {
+    "source": [
+      "[1,4]에서 integrable f가 2≤f≤5이면 ∫f의 가능한 범위는?",
+      "구간 길이 3을 경계값에 곱한다.",
+      "6 이상 15 이하",
+      "2 이상 5 이하",
+      "0 이상 3 이하"
+    ],
+    "en": [
+      "If \\(f\\) is integrable on \\([1,4]\\) and \\(2\\le f\\le5\\), what is the possible range of \\(\\int f\\)?",
+      "Multiply the bounds by the interval length 3.",
+      "From 6 to 15, inclusive",
+      "From 2 to 5, inclusive",
+      "From 0 to 3, inclusive"
+    ]
+  },
+  "ra.riemann.primitive": {
+    "source": [
+      "continuous f에 대해 F(x)=∫_a^x f(t)dt이면 내부점에서 F′(x)는?",
+      "미적분학의 기본정리이다.",
+      "f(x)",
+      "f′(x) 항상",
+      "0 항상"
+    ],
+    "en": [
+      "For continuous \\(f\\), let \\(F(x)=\\int_a^x f(t)\\,dt\\). What is \\(F'(x)\\) at an interior point?",
+      "This is the fundamental theorem of calculus.",
+      "\\(f(x)\\)",
+      "Always \\(f'(x)\\)",
+      "Always 0"
+    ]
+  },
+  "ra.riemann.poly": {
+    "source": [
+      "∫₀¹ (3x²+2x)dx의 값은?",
+      "원시함수 x³+x²에 끝점을 대입한다."
+    ],
+    "en": [
+      "Evaluate \\(\\int_0^1(3x^2+2x)\\,dx\\).",
+      "Evaluate the antiderivative \\(x^3+x^2\\) at the endpoints."
+    ]
+  },
+  "ra.metric.triangle": {
+    "source": [
+      "metric d가 만족해야 하는 triangle inequality는?",
+      "metric의 공리이다.",
+      "d(x,z)≤d(x,y)+d(y,z)",
+      "d(x,z)=d(x,y)+d(y,z) 항상",
+      "d(x,y)≤0 항상"
+    ],
+    "en": [
+      "Which triangle inequality must a metric \\(d\\) satisfy?",
+      "This is a metric axiom.",
+      "\\(d(x,z)\\le d(x,y)+d(y,z)\\)",
+      "Always \\(d(x,z)=d(x,y)+d(y,z)\\)",
+      "Always \\(d(x,y)\\le0\\)"
+    ]
+  },
+  "ra.metric.cauchy": {
+    "source": [
+      "complete metric space에서 모든 Cauchy sequence는?",
+      "완비성의 정의이다.",
+      "공간 안에서 수렴",
+      "반드시 상수",
+      "반드시 발산"
+    ],
+    "en": [
+      "What is true of every Cauchy sequence in a complete metric space?",
+      "This is the definition of completeness.",
+      "It converges in the space.",
+      "It must be constant.",
+      "It must diverge."
+    ]
+  },
+  "ra.metric.closed": {
+    "source": [
+      "complete metric space의 closed subset은 induced metric으로?",
+      "Cauchy sequence의 극한이 closed subset에 남는다.",
+      "complete",
+      "반드시 compact",
+      "반드시 finite"
+    ],
+    "en": [
+      "What is true of a closed subset of a complete metric space with the induced metric?",
+      "The limit of a Cauchy sequence remains in the closed subset.",
+      "It is complete.",
+      "It must be compact.",
+      "It must be finite."
+    ]
+  },
+  "ra.metric.compact": {
+    "source": [
+      "metric space의 compactness와 동치인 것은?",
+      "거리공간의 표준 compactness 판정이다.",
+      "complete이고 totally bounded",
+      "bounded이기만 함",
+      "complete이기만 함"
+    ],
+    "en": [
+      "Which condition is equivalent to compactness of a metric space?",
+      "This is the standard compactness criterion for metric spaces.",
+      "Completeness and total boundedness",
+      "Boundedness alone",
+      "Completeness alone"
+    ]
+  },
+  "ra.metric.discrete": {
+    "source": [
+      "무한 집합에 discrete metric을 주면?",
+      "서로 다른 점의 거리가 1이라 finite 1/2-net이 없다.",
+      "complete이고 bounded이지만 compact가 아님",
+      "compact",
+      "complete가 아님"
+    ],
+    "en": [
+      "What happens when an infinite set is equipped with the discrete metric?",
+      "Distinct points have distance 1, so there is no finite \\(1/2\\)-net.",
+      "It is complete and bounded, but not compact.",
+      "It is compact.",
+      "It is not complete."
+    ]
+  },
+  "ra.metric.distance": {
+    "source": [
+      "ℝ²에서 d₁((1,2),(4,−2))의 값은?",
+      "Manhattan metric으로 3+4이다."
+    ],
+    "en": [
+      "In \\(\\mathbb R^2\\), what is \\(d_1((1,2),(4,-2))\\)?",
+      "The Manhattan metric gives \\(3+4\\)."
+    ]
+  },
+  "ra.metric.contraction": {
+    "source": [
+      "비어 있지 않은 complete metric space의 contraction self-map은?",
+      "Banach fixed point theorem이다.",
+      "유일한 fixed point 존재",
+      "fixed point가 반드시 무한히 많음",
+      "fixed point 없음"
+    ],
+    "en": [
+      "What is true of a contraction from a nonempty complete metric space to itself?",
+      "This is the Banach fixed-point theorem.",
+      "There exists a unique fixed point.",
+      "There must be infinitely many fixed points.",
+      "There is no fixed point."
+    ]
+  },
+  "ra.metric.ball": {
+    "source": [
+      "metric space의 모든 open ball은?",
+      "triangle inequality로 각 내부점 근처 작은 ball을 얻는다.",
+      "open set",
+      "항상 closed set",
+      "항상 compact"
+    ],
+    "en": [
+      "What is true of every open ball in a metric space?",
+      "The triangle inequality gives a small ball around each point inside it.",
+      "It is open.",
+      "It is always closed.",
+      "It is always compact."
+    ]
+  },
+  "ra.metric.equiv": {
+    "source": [
+      "같은 위상을 유도하는 두 metric은?",
+      "완비성은 일반적으로 위상 불변량이 아니다.",
+      "수렴 수열은 같지만 Cauchy 수열은 다를 수 있음",
+      "항상 같은 Cauchy 수열을 가짐",
+      "반드시 metric 값도 동일"
+    ],
+    "en": [
+      "What is true of two metrics inducing the same topology?",
+      "Completeness is not a topological invariant in general.",
+      "They have the same convergent sequences, but their Cauchy sequences may differ.",
+      "They always have the same Cauchy sequences.",
+      "Their metric values must be identical."
+    ]
+  },
+  "ra.metric.counter": {
+    "source": [
+      "usual metric에서 (0,1)이 완비가 아닌 예는?",
+      "첫 수열의 극한 0이 공간 밖에 있다.",
+      "1/n (n≥2)",
+      "상수 수열 1/2",
+      "수렴 수열 1/2+1/(4n)"
+    ],
+    "en": [
+      "Which example shows that \\((0,1)\\) with the usual metric is not complete?",
+      "The first sequence has limit 0 outside the space.",
+      "The sequence \\(1/n\\), \\(n\\ge2\\)",
+      "The constant sequence \\(1/2\\)",
+      "The convergent sequence \\(1/2+1/(4n)\\)"
+    ]
+  },
+  "top.separation.t1": {
+    "source": [
+      "T₁ 공간에서 singleton은?",
+      "T₁의 동치 조건이다.",
+      "closed",
+      "항상 open",
+      "항상 dense"
+    ],
+    "en": [
+      "In a \\(T_1\\) space, what is true of every singleton?",
+      "This is an equivalent condition for the \\(T_1\\) axiom.",
+      "It is closed.",
+      "It is always open.",
+      "It is always dense."
+    ]
+  },
+  "top.separation.haus": {
+    "source": [
+      "Hausdorff 공간에서 서로 다른 두 점은?",
+      "T₂ 정의이다.",
+      "서로소 열린 근방으로 분리 가능",
+      "같은 열린 근방만 가짐",
+      "반드시 isolated"
+    ],
+    "en": [
+      "In a Hausdorff space, what is true of any two distinct points?",
+      "This is the definition of the \\(T_2\\) axiom.",
+      "They can be separated by disjoint open neighborhoods.",
+      "They have only the same open neighborhoods.",
+      "They must be isolated."
+    ]
+  },
+  "top.separation.regular": {
+    "source": [
+      "regular T₁ 공간의 분리 대상은?",
+      "서로소 open neighborhoods를 요구한다.",
+      "점과 그 점을 포함하지 않는 closed set",
+      "서로 다른 점만",
+      "임의의 두 open set"
+    ],
+    "en": [
+      "Which objects can be separated in a regular \\(T_1\\) space?",
+      "Disjoint open neighborhoods are required.",
+      "A point and a closed set not containing it",
+      "Only two distinct points",
+      "Any two open sets"
+    ]
   }
 });
