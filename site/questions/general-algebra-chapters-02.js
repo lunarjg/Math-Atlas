@@ -3727,4 +3727,17 @@ MA.challenge.registerKinds({
   "ga01d.rotman-ama-s10-regular-local.q02": "theorem",
   "ga01d.rotman-ama-s10-regular-local.q03": "calculation"
 });
+
+// The coastal pass ran while these stages were unassigned. Apply only its
+// existing anchors for the stages just created, without changing other banks.
+const coastal = MA.coast?.fields.get("general-algebra");
+if (coastal) {
+  for (const key of ["fraleigh/56", "grillet/2", "grillet/6", "grillet/7", "grillet/11", "grillet/13", "grillet/14", "grillet/15", "hunger/2", "hunger/8", "hunger/9", "lang/7", "lang/8", "lang/9", "lang/10", "lang/11", "lang/12", "lang/14", "lang/15", "lang/19", "lang/21", "rotman-ama/1", "rotman-ama/2", "rotman-ama/4", "rotman-ama/5", "rotman-ama/6", "rotman-ama/9", "rotman-ama/10"]) {
+    const [book, stage] = key.split('/');
+    const n = Number(stage);
+    const current = new Set(MA.challenge.chapterTopics(book,n));
+    const topics = [...coastal.anchors].filter(([topic, stages]) => stages.includes(key) && !current.has(topic)).map(([topic]) => topic);
+    if (topics.length) MA.challenge.supplement(book,n,topics);
+  }
+}
 })();
