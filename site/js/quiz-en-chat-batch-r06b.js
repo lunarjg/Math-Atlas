@@ -382,5 +382,405 @@ MA.quizEnglish.register({
       "The integral of w over the entire space must be 1.",
       "w is always bounded."
     ]
+  },
+  "def.conservation.q01": {
+    "source": [
+      "scalar conservation law의 표준 형태는?",
+      "flux의 divergence와 시간 변화의 합이 0이다.",
+      "u_t+div F(u)=0",
+      "u_t=Δu만",
+      "u=F(u)만"
+    ],
+    "en": [
+      "What is the standard form of a scalar conservation law?",
+      "The sum of the time derivative and the divergence of the flux is zero.",
+      "u_t+div F(u)=0",
+      "Only u_t=Δu",
+      "Only u=F(u)"
+    ]
+  },
+  "def.conservation.q02": {
+    "source": [
+      "conservation law의 weak solution에서 요구되는 것은?",
+      "미분을 시험함수로 옮긴다.",
+      "compactly supported smooth test function에 대한 적분 항등식",
+      "모든 곳에서 고전미분 가능",
+      "모든 값이 0"
+    ],
+    "en": [
+      "What is required of a weak solution of a conservation law?",
+      "The derivatives are transferred to the test function.",
+      "An integral identity against compactly supported smooth test functions",
+      "Classical differentiability everywhere",
+      "All values are zero."
+    ]
+  },
+  "def.conservation.q03": {
+    "source": [
+      "1차원 보존법칙의 jump discontinuity에 대한 Rankine–Hugoniot 조건은?",
+      "jump를 가로지르는 flux balance이다.",
+      "s(u_R−u_L)=F(u_R)−F(u_L)",
+      "s=u_R+u_L 항상",
+      "u_L=u_R만"
+    ],
+    "en": [
+      "What is the Rankine–Hugoniot condition across a jump discontinuity in a one-dimensional conservation law?",
+      "It expresses flux balance across the jump.",
+      "s(u_R−u_L)=F(u_R)−F(u_L)",
+      "Always s=u_R+u_L",
+      "Only u_L=u_R"
+    ]
+  },
+  "def.conservation.q04": {
+    "source": [
+      "scalar entropy pair (η,q)의 정의적 미분 관계는?",
+      "매끄러운 해에서 entropy conservation을 준다.",
+      "q'=η'F'",
+      "q'=η+F",
+      "q=η'만"
+    ],
+    "en": [
+      "What differential relation defines a scalar entropy pair (η,q)?",
+      "It yields entropy conservation for smooth solutions.",
+      "q'=η'F'",
+      "q'=η+F",
+      "Only q=η'"
+    ]
+  },
+  "def.conservation.q05": {
+    "source": [
+      "scalar convex entropy inequality의 distributional 형태는?",
+      "admissible weak solution을 선택하는 조건이다.",
+      "∂_tη(u)+∂_x q(u)≤0",
+      "항상 ≥1",
+      "η(u)=0"
+    ],
+    "en": [
+      "What is the distributional form of the scalar convex entropy inequality?",
+      "It selects admissible weak solutions.",
+      "∂_tη(u)+∂_x q(u)≤0",
+      "Always ≥1",
+      "η(u)=0"
+    ]
+  },
+  "def.contact.q01": {
+    "source": [
+      "(2n+1)-manifold의 contact form α가 만족하는 조건은?",
+      "contact distribution의 최대 nonintegrability 조건이다.",
+      "α∧(dα)^n이 nowhere zero",
+      "dα=0만",
+      "α가 exact"
+    ],
+    "en": [
+      "What condition must a contact form α on a (2n+1)-manifold satisfy?",
+      "This is the maximal nonintegrability condition for the contact distribution.",
+      "α∧(dα)^n is nowhere zero.",
+      "Only dα=0",
+      "α is exact."
+    ]
+  },
+  "def.contact.q02": {
+    "source": [
+      "cooriented contact distribution의 정의는?",
+      "α의 kernel은 codimension one이다.",
+      "ker α인 hyperplane field, α는 contact form",
+      "모든 tangent space 전체",
+      "0-dimensional field"
+    ],
+    "en": [
+      "What is the definition of a cooriented contact distribution?",
+      "The kernel of α has codimension one.",
+      "A hyperplane field ker α, where α is a contact form",
+      "The entire tangent space at every point",
+      "A zero-dimensional field"
+    ]
+  },
+  "def.contact.q03": {
+    "source": [
+      "contact form의 Reeb vector field R 조건은?",
+      "contact form이 유일한 Reeb field를 정한다.",
+      "α(R)=1, i_R dα=0",
+      "α(R)=0, i_R dα=α",
+      "R=0"
+    ],
+    "en": [
+      "What conditions characterize the Reeb vector field R of a contact form?",
+      "The contact form determines a unique Reeb vector field.",
+      "α(R)=1, i_R dα=0",
+      "α(R)=0, i_R dα=α",
+      "R=0"
+    ]
+  },
+  "def.contact.q04": {
+    "source": [
+      "contactomorphism의 기본 조건은?",
+      "coorientation을 보존하면 α의 positive multiple을 pullback한다.",
+      "contact distribution을 보존",
+      "모든 contact form 자체를 반드시 보존",
+      "Riemannian metric을 반드시 보존"
+    ],
+    "en": [
+      "What is the basic condition for a contactomorphism?",
+      "If it preserves the coorientation, it pulls α back to a positive multiple of α.",
+      "It preserves the contact distribution.",
+      "It must preserve every contact form itself.",
+      "It must preserve the Riemannian metric."
+    ]
+  },
+  "def.contact.q05": {
+    "source": [
+      "Legendrian submanifold of contact (2n+1)-manifold의 정의는?",
+      "maximal integral submanifold of contact distribution이다.",
+      "n차원이며 tangent space가 contact distribution에 포함",
+      "2n차원 hypersurface 아무거나",
+      "모든 1차원 curve"
+    ],
+    "en": [
+      "What is the definition of a Legendrian submanifold of a contact (2n+1)-manifold?",
+      "It is a maximal integral submanifold of the contact distribution.",
+      "It is n-dimensional, and its tangent spaces lie in the contact distribution.",
+      "Any 2n-dimensional hypersurface",
+      "Every one-dimensional curve"
+    ]
+  },
+  "def.almost-complex.q01": {
+    "source": [
+      "almost complex structure J의 점별 조건은?",
+      "tangent bundle 위 복소수 i의 작용이다.",
+      "J²=−Id",
+      "J²=Id",
+      "J=0"
+    ],
+    "en": [
+      "What pointwise condition does an almost complex structure J satisfy?",
+      "It represents multiplication by the complex number i on the tangent bundle.",
+      "J²=−Id",
+      "J²=Id",
+      "J=0"
+    ]
+  },
+  "def.almost-complex.q02": {
+    "source": [
+      "ω-compatible J의 metric 조건은?",
+      "호환성은 symplectic form과 positive metric을 연결한다.",
+      "g(v,w)=ω(v,Jw)가 symmetric positive definite",
+      "ω(v,Jv)=0 항상",
+      "J가 모든 tangent vector를 고정"
+    ],
+    "en": [
+      "What metric condition characterizes an ω-compatible J?",
+      "Compatibility links the symplectic form to a positive definite metric.",
+      "g(v,w)=ω(v,Jw) is symmetric and positive definite.",
+      "Always ω(v,Jv)=0",
+      "J fixes every tangent vector."
+    ]
+  },
+  "def.almost-complex.q03": {
+    "source": [
+      "integrable almost complex structure란?",
+      "holomorphic coordinate charts가 존재한다.",
+      "complex atlas에서 유도되는 J",
+      "모든 smooth J",
+      "J=Id인 구조"
+    ],
+    "en": [
+      "What is an integrable almost complex structure?",
+      "Holomorphic coordinate charts exist.",
+      "A J induced by a complex atlas",
+      "Every smooth J",
+      "A structure with J=Id"
+    ]
+  },
+  "def.almost-complex.q04": {
+    "source": [
+      "Kähler manifold의 표준 정의 중 하나는?",
+      "complex, metric, symplectic 구조가 호환된다.",
+      "Hermitian manifold의 fundamental 2-form이 closed",
+      "모든 complex manifold",
+      "모든 Riemannian manifold"
+    ],
+    "en": [
+      "Which is a standard definition of a Kähler manifold?",
+      "The complex, metric, and symplectic structures are compatible.",
+      "A Hermitian manifold whose fundamental 2-form is closed",
+      "Every complex manifold",
+      "Every Riemannian manifold"
+    ]
+  },
+  "def.almost-complex.q05": {
+    "source": [
+      "complex manifold의 holomorphic tangent bundle T^{1,0}은 J의 complexification에서?",
+      "complexified tangent bundle의 type decomposition이다.",
+      "+i eigensubbundle",
+      "−1 eigensubbundle",
+      "kernel J"
+    ],
+    "en": [
+      "What is the holomorphic tangent bundle T^{1,0} of a complex manifold in terms of the complexification of J?",
+      "It is part of the type decomposition of the complexified tangent bundle.",
+      "The +i eigensubbundle",
+      "The −1 eigensubbundle",
+      "The kernel of J"
+    ]
+  },
+  "def.lagrangian.q01": {
+    "source": [
+      "symplectic vector space의 isotropic subspace W의 정의는?",
+      "모든 두 W 원소의 symplectic pairing이 0이다.",
+      "ω|_{W×W}=0",
+      "ω|_W가 nondegenerate",
+      "W가 전체 공간"
+    ],
+    "en": [
+      "What is the definition of an isotropic subspace W of a symplectic vector space?",
+      "The symplectic pairing of any two elements of W is zero.",
+      "ω|_{W×W}=0",
+      "ω|_W is nondegenerate.",
+      "W is the entire space."
+    ]
+  },
+  "def.lagrangian.q02": {
+    "source": [
+      "coisotropic subspace W의 조건은?",
+      "symplectic orthogonal을 포함한다.",
+      "W^ω⊂W",
+      "W⊂W^ω만",
+      "W^ω=0 반드시"
+    ],
+    "en": [
+      "What condition characterizes a coisotropic subspace W?",
+      "It contains its symplectic orthogonal.",
+      "W^ω⊂W",
+      "Only W⊂W^ω",
+      "Necessarily W^ω=0"
+    ]
+  },
+  "def.lagrangian.q03": {
+    "source": [
+      "symplectic subspace W란?",
+      "제한된 skew form이 symplectic이다.",
+      "ω의 W 제한이 nondegenerate",
+      "ω의 W 제한이 0",
+      "W가 반드시 1차원"
+    ],
+    "en": [
+      "What is a symplectic subspace W?",
+      "The restricted skew-symmetric form is symplectic.",
+      "The restriction of ω to W is nondegenerate.",
+      "The restriction of ω to W is zero.",
+      "W must be one-dimensional."
+    ]
+  },
+  "def.lagrangian.q04": {
+    "source": [
+      "Lagrangian subspace의 표준 특징은?",
+      "maximal isotropic이며 절반 차원이다.",
+      "W=W^ω",
+      "W∩W^ω=0만",
+      "W^ω=전체 공간"
+    ],
+    "en": [
+      "What is a standard characterization of a Lagrangian subspace?",
+      "It is maximal isotropic and has half the dimension of the ambient space.",
+      "W=W^ω",
+      "Only W∩W^ω=0",
+      "W^ω is the entire space."
+    ]
+  },
+  "def.lagrangian.q05": {
+    "source": [
+      "symplectic orthogonal W^ω의 정의는?",
+      "ω를 이용해 orthogonality를 정의한다.",
+      "모든 w∈W에 대해 ω(v,w)=0인 v들의 집합",
+      "W의 집합론적 여집합",
+      "Euclidean orthogonal과 항상 동일"
+    ],
+    "en": [
+      "What is the definition of the symplectic orthogonal W^ω?",
+      "Orthogonality is defined using ω.",
+      "The set of v such that ω(v,w)=0 for every w∈W",
+      "The set-theoretic complement of W",
+      "Always the same as the Euclidean orthogonal complement"
+    ]
+  },
+  "def.pseudoconvex.q01": {
+    "source": [
+      "Cⁿ domain의 pseudoconvexity를 나타내는 표준 조건은?",
+      "plurisubharmonic exhaustion characterization이다.",
+      "continuous plurisubharmonic exhaustion의 존재",
+      "Euclidean convexity와 항상 동치",
+      "domain이 유계인 조건만"
+    ],
+    "en": [
+      "What standard condition characterizes pseudoconvexity of a domain in Cⁿ?",
+      "This is the plurisubharmonic exhaustion characterization.",
+      "The existence of a continuous plurisubharmonic exhaustion function",
+      "It is always equivalent to Euclidean convexity.",
+      "The domain is merely bounded."
+    ]
+  },
+  "def.pseudoconvex.q02": {
+    "source": [
+      "C² smooth real function ρ가 plurisubharmonic이라는 조건은?",
+      "Levi form의 nonnegativity이다.",
+      "complex Hessian (∂²ρ/∂z_j∂bar z_k)이 positive semidefinite",
+      "real Hessian이 negative definite",
+      "ρ가 반드시 holomorphic"
+    ],
+    "en": [
+      "What condition characterizes a C² real-valued plurisubharmonic function ρ?",
+      "The Levi form is nonnegative.",
+      "The complex Hessian (∂²ρ/∂z_j∂bar z_k) is positive semidefinite.",
+      "The real Hessian is negative definite.",
+      "ρ must be holomorphic."
+    ]
+  },
+  "def.pseudoconvex.q03": {
+    "source": [
+      "domain Ω의 exhaustion function의 핵심 조건은?",
+      "경계 또는 무한대로 접근할 때 값이 충분히 커진다.",
+      "모든 유한 sublevel set이 Ω에서 상대 compact",
+      "항상 constant",
+      "모든 boundary point에서 0만"
+    ],
+    "en": [
+      "What is the key condition on an exhaustion function of a domain Ω?",
+      "Its values grow sufficiently large as one approaches the boundary or infinity.",
+      "Every finite sublevel set is relatively compact in Ω.",
+      "It is always constant.",
+      "It is merely zero at every boundary point."
+    ]
+  },
+  "def.pseudoconvex.q04": {
+    "source": [
+      "smooth domain ρ<0의 boundary에서 complex tangent vector v의 조건은?",
+      "complex differential의 kernel이다.",
+      "Σ ρ_{z_j}v_j=0",
+      "v=0만",
+      "Σv_j=1"
+    ],
+    "en": [
+      "What condition must a complex tangent vector v satisfy at the boundary of a smooth domain ρ<0?",
+      "It lies in the kernel of the complex differential.",
+      "Σ ρ_{z_j}v_j=0",
+      "Only v=0",
+      "Σv_j=1"
+    ]
+  },
+  "def.pseudoconvex.q05": {
+    "source": [
+      "strictly pseudoconvex smooth domain의 boundary Levi form은?",
+      "defining function을 ρ<0으로 택한다.",
+      "nonzero complex tangent vector 위 positive definite",
+      "negative definite",
+      "항상 0"
+    ],
+    "en": [
+      "What property does the boundary Levi form of a smoothly bounded strictly pseudoconvex domain have?",
+      "The defining function is chosen so that ρ<0 in the domain.",
+      "It is positive definite on nonzero complex tangent vectors.",
+      "It is negative definite.",
+      "It is always zero."
+    ]
   }
 });
