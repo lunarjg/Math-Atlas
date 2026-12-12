@@ -24,6 +24,8 @@ const PICKS = [
   { kind: 'written', why: 'a chapter with a written answer' },
   { kind: 'definition', why: 'a standard-definition chapter' },
   { kind: 'generalAlgebraChapter', why: 'new general algebra chapter' },
+  { kind:'basicAnalysisA', why:'new basic analysis A chapter' },
+  { kind:'basicAnalysisB', why:'new basic analysis B chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
   { kind: 'depth', why: 'a chapter-depth chapter' },
 ];
@@ -58,6 +60,8 @@ const PICKS = [
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
           applied: b => (b.categories || []).includes('statistics'),
           generalAlgebraChapter: (b, s) => b.primary === 'general-algebra' && bank(b,s).some(q => /^ga01[abcd]\./.test(q.id)),
+          basicAnalysisA: (b,s) => b.primary==='basic-analysis' && bank(b,s).some(q=>q.id.startsWith('ba01a.')),
+          basicAnalysisB: (b,s) => b.primary==='basic-analysis' && bank(b,s).some(q=>q.id.startsWith('ba01b.')),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
