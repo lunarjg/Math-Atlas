@@ -6,6 +6,8 @@ on:
       - 'server/**'
       - 'site/**'
       - 'tools/vendor_katex.mjs'
+      - 'tools/audit-battles.cjs'
+      - 'catalog.json'
       - '.github/workflows/library-validation.yml'
 permissions:
   contents: read
@@ -27,6 +29,9 @@ jobs:
           node --test server/server.test.mjs server/library.test.mjs
           node site/tests/study.test.cjs
           node site/tests/questions.test.cjs
+          node site/tests/combat.test.cjs
+          node site/tests/battles.test.cjs
+          node site/tests/relics.test.cjs
           node site/tests/math-text.test.cjs
           ATLAS_MATH_AUDIT_PATH="$RUNNER_TEMP/atlas-math-audit.json" node site/tests/katex.test.cjs
       - name: Upload math migration audit
@@ -56,6 +61,16 @@ jobs:
           node site/tests/title.test.cjs
           node site/tests/settings.test.cjs
           node site/tests/friend-links.test.cjs
+      - name: Dungeon, equipment, lodge and cross-tab browser tests
+        run: |
+          python3 -m http.server 34882 --bind 127.0.0.1 --directory site > "$RUNNER_TEMP/atlas-http.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export ATLAS_TEST_URL=http://127.0.0.1:34882/index.html
+          curl --retry 5 --retry-connrefused --silent --fail "$ATLAS_TEST_URL" >/dev/null
+          for suite in dungeon loot armory hub pickers field-guide progress-tabs; do
+            node "site/tests/$suite.test.cjs"
+          done
       - name: Map browser tests
         # loading.test.cjs is left out: it fails intermittently on development too (see
         # docs/SITE_UPDATE_INDEPENDENT_REVIEW.md); run it locally.

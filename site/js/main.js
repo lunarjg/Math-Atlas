@@ -24,6 +24,7 @@
       button.title = id === 'btnSettings' ? t('설정 / Settings', 'Settings / 설정') : t(ko, en) + shortcut;
       button.setAttribute('aria-label', button.title);
     }
+    $('btnHub').textContent = t('메인', 'Home');
     $('btnLibrary').textContent = t('도서관', 'Library');
     $('btnLibrary').setAttribute('aria-label', t('도서관 입장', 'Enter library'));
     $('search').placeholder = t('검색 · Search (/)', 'Search (/)');
@@ -97,6 +98,8 @@
           ui.hideTip();
           measureInsets();
         }),
+      choice('atlasBossSeconds', t('보스전 제한 시간', 'Boss timer'), prefs.bossSeconds,
+        [['60', t('기본 · 60초', 'Standard · 60s')], ['120', t('연장 · 120초', 'Extended · 120s')]], value => set('bossSeconds', value)),
       choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
         MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
       h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
@@ -140,7 +143,7 @@
       intro.close();
     } catch (err) { console.error(err) } finally { intro = null }
     MA.accounts.sync(MA.accounts.snapshotOf(A));
-    $('map').focus({ preventScroll: true });
+    showHub(true);
   }
 
   function loadingProgress(percent, label) {
@@ -208,6 +211,7 @@
   // ---- HUD and scale bar ----
   function hud() {
     const lv = A.map.level, g = A.map.game, title = g.titles.includes(A.progress.title) ? A.progress.title : '';
+    MA.hub.render(A);
     $('lv').textContent = 'Lv ' + lv.level;
     $('title').textContent = title ? g.titleLabel(title) : '';
     $('title').classList.toggle('atlas-medal', Boolean(title));
@@ -231,16 +235,30 @@
   }
 
   // ---- panels ----
+  const hubKey = 'math-atlas-hub-v1';
+  function showHub(on) {
+    closePanel();
+    $('results').hidden = true;
+    ui.hideTip();
+    $('hub').hidden = !on;
+    document.body.classList.toggle('at-hub', on);
+    try { sessionStorage.setItem(hubKey, on ? '1' : '0') } catch {}
+    if (on) MA.hub.render(A);
+    else { measureInsets(); A.view.resize() }
+    $(on ? 'hubExplore' : 'map').focus({preventScroll:true});
+  }
   function renderPanel(focus) {
     const top = A.stack[A.stack.length - 1]; if (!top) return closePanel();
     const body = $('panelBody'), panel = $('panel'), y = panel.scrollTop;
     body.replaceChildren(...[top()].flat(Infinity).filter(Boolean));
+    $('hub').inert = true;
     panel.hidden = false; document.body.classList.add('panel-open'); measureInsets();
     $('panelBack').hidden = A.stack.length < 2;
     if (focus) { panel.scrollTop = 0; body.querySelector('h2')?.focus({ preventScroll: true }) } else panel.scrollTop = y;
   }
   function openPanel(render, push) { if (!push) A.stack = []; A.stack.push(render); renderPanel(true) }
   function closePanel() {
+    $('hub').inert = false;
     A.stack = []; $('panel').hidden = true; document.body.classList.remove('panel-open'); measureInsets();
     if (A.view) { A.view.v.selected = null; A.view.v.focusProvince = null; A.view.redraw() }
   }
@@ -252,12 +270,14 @@
   }
   function openBook(id, o = {}) {
     if (!A.map.books.has(id)) return;
+    if (!$('hub').hidden) showHub(false);
     rememberContinent(province(A.world.books.get(id)?.province)?.area);
     A.view.v.selected = id; A.view.v.focusProvince = null;
     openPanel(() => ui.panels.book(A, id), o.push); if (o.fly) flyToBook(id); A.view.redraw();
   }
   function openField(key, o = {}) {
     if (!A.map.region(key)) return;
+    if (!$('hub').hidden) showHub(false);
     rememberContinent(province(key)?.area);
     A.view.v.focusProvince = key; A.view.v.selected = null;
     openPanel(() => ui.panels.field(A, key), o.push); if (o.fly) flyToField(key); A.view.redraw();
@@ -270,7 +290,7 @@
   function flyToBook(id) {
     const st = A.world.books.get(id); if (!st) return;
     const z = Math.max(A.view.v.cam.z, 3), [dx, dy] = offset(z);
-    A.view.flyTo(st.x + dx, st.y + dy, z);
+    A.view.flyTo(st.x + dx, st.y + dy, z, [st.x, st.y]);
   }
   function flyToField(key) {
     const p = province(key);
@@ -283,20 +303,63 @@
     }
     v.focusContinent = p.area;
     const camera = frameLand([p], insets, 6);
-    A.view.flyTo(camera.x, camera.y, camera.z);
+    A.view.flyTo(camera.x, camera.y, camera.z, camera.destination);
   }
 
   // ---- progress ----
-  function setProgress(next) {
+  let savedText, unsaved = false;
+  function currentSave() {
+    try { return localStorage.getItem(game.STORE_KEY) } catch { return undefined }
+  }
+  // A suspended tab may not have received its storage event when it resumes.
+  // Never overwrite an intervening reset/import or resurrect a removed chapter.
+  function refreshSave() {
+    const raw = currentSave();
+    if (raw === undefined || raw === savedText) return false;
+    if (unsaved) {
+      ui.toast(t('다른 탭에서도 기록이 바뀌었어요.', 'Progress also changed in another tab.'),
+        t('이 탭의 기록을 내보낸 뒤 새로고침하세요.', 'Export this tab’s progress before reloading.'));
+      return true;
+    }
+    savedText = raw;
+    setProgress(tidy(game.load()), true);
+    return true;
+  }
+  function setProgress(next, external = false) {
+    if (!external && refreshSave()) {
+      if (!unsaved) ui.toast(t('다른 탭의 변경을 불러왔어요. 다시 시도하세요.', 'Loaded changes from another tab. Please try again.'));
+      return false;
+    }
+    const prev = A.progress;
     const before = A.map.level.level;
     A.progress = next; A.map = game.summarize(A.cat, next);
     const a = game.announce(A.progress, A.map); A.progress = a.progress;
-    game.save(A.progress);
-    MA.accounts.sync(MA.accounts.snapshotOf(A));
-    paint(); hud(); tutorialCard();
+    if (!external) {
+      try {
+        game.save(A.progress);
+        savedText = JSON.stringify(A.progress);
+        unsaved = false;
+      } catch {
+        unsaved = true;
+        ui.toast(t('저장 실패 · 현재 탭에서만 유지돼요.', 'Save failed. Changes are only in this tab.'),
+          t('닫기 전에 기록을 내보내세요.', 'Export your progress before closing.'), 9000);
+      }
+      MA.accounts.sync(MA.accounts.snapshotOf(A));
+    }
+    if (!A.view || !A.canvas) return true;
+    const terrain = ['cleared','started','tutorial','bossWins'];
+    if (terrain.some(key => prev[key] !== next[key] && JSON.stringify(prev[key]) !== JSON.stringify(next[key]))) paint();
+    else {
+      A.view.v.map = A.map;
+      A.view.v.friendMarks = MA.friends.marks(A.progress);
+      A.view.redraw();
+    }
+    hud(); tutorialCard();
     if (A.stack.length) renderPanel(false);
+    if (external) return true;
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
     for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
+    return true;
   }
   // Soft locks: studying in a locked field is allowed; the first time, say what is recommended first.
   function warnLocked(id) {
@@ -305,17 +368,33 @@
     ui.toast(t('권장 선행 미충족', 'Recommended prerequisites pending'), field(A.map.region(f)) + ': ' + A.map.game.fields.get(f).requirement.text, 5200);
     A.progress = { ...A.progress, warned: [...A.progress.warned, f] };
   }
-  async function toggleStage(id, n, on) {
+  async function toggleStage(id, n, on, replay = false) {
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
-    if (!stage || (n in (A.progress.cleared[id] || {})) === on || $('dialogWrap')) return;
-    if (on && !await ui.chapterChallenge(b, stage)) return;
-    if (!on && !MA.challenge.bank(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+    const cleared = n in (A.progress.cleared[id] || {});
+    if (!stage || $('dialogWrap') || (replay ? !on || !cleared : cleared === on)) return;
+    if (on) {
+      await ui.chapterChallenge(b, stage, () => {
+        const first = !(n in (A.progress.cleared[id] || {}));
+        if (first) warnLocked(id);
+        const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
+        const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
+        if (drop.progress !== A.progress && !setProgress(drop.progress))
+          return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
+        if (first) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+        const prize = first && MA.relics.reward(A.cat,earned,b.primary);
+        return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop),
+          prize ? ui.h('p',{class:'relic-prize'},MA.sprites.icon(prize),
+            t('지역 보상 · ','Region reward · ')+MA.relics.label(prize)) : null];
+      }, replay);
+      return;
+    }
+    if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+      MA.challenge.ready(id,n) ? t('획득한 XP가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes the XP and may relock regional equipment.') :
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
-    if ((n in (A.progress.cleared[id] || {})) === on) return;
+    if (!(n in (A.progress.cleared[id] || {}))) return;
     warnLocked(id);
-    setProgress(game.clearStage(A.progress, b, n, on));
-    if (on) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+    setProgress(game.clearStage(A.progress, b, n, false));
   }
   const clearNext = id => { const b = A.map.books.get(id); if (b.next) toggleStage(id, b.next.n, true) };
   const start = id => { warnLocked(id); setProgress(game.start(A.progress, A.cat.byId.get(id))) };
@@ -349,6 +428,7 @@
     let z = Math.min(width / (right - left + 1), height / (bottom - top + 1), maxZoom);
     if (z * v.dpr >= 1) z = Math.floor(z * v.dpr) / v.dpr;
     return {
+      destination: [(left + right) / 2, (top + bottom) / 2],
       x: (left + right) / 2 + (insets.right - insets.left) / (2 * z),
       y: (top + bottom) / 2 + (insets.bottom - insets.top) / (2 * z),
       z,
@@ -360,12 +440,12 @@
     const a = h('a', { href: url, download: 'math-atlas-progress-' + new Date().toISOString().slice(0, 10) + '.json' });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
   }
-  const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(game.normalize(p), A.cat));
+  const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(MA.bosses.restore(A.cat,game.normalize(p)), A.cat));
   async function importText(text) {
     let p; try { p = JSON.parse(text) } catch { p = null }
     if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
     if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
-    setProgress(tidy(p));
+    if (!setProgress(tidy(p))) return false;
     ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
     return true;
   }
@@ -373,7 +453,7 @@
   async function resetProgress() {
     if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
     try { localStorage.removeItem(visitKey); } catch {}
-    setProgress(MA.friends.ensureProfile(game.empty()));
+    if (!setProgress(MA.friends.ensureProfile(game.empty()))) return;
     ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
@@ -413,7 +493,7 @@
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
   // Study: record session time only; never write chapter progress or award study XP.
   const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
-  Object.assign(A, { study, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
+  Object.assign(A, { study, showHub, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
 
   // ---- search ----
   function search() {
@@ -469,6 +549,9 @@
         A.view.redraw();
       }
     },
+    onArrival(x, y) {
+      if (!$('dialogWrap') && !MA.library.open()) MA.dungeon.shimmer('arrival', x, y);
+    },
     onCamera() { scaleBar() },
   };
 
@@ -476,9 +559,9 @@
     const view = A.view;
     view.v.focusContinent = continent.key;
     const cam = frameLand(continent.provinces, view.v.insets, 4);
-    if (animate) view.flyTo(cam.x, cam.y, cam.z);
+    if (animate) view.flyTo(cam.x, cam.y, cam.z, cam.destination);
     else {
-      view.v.cam = cam;
+      view.v.cam = {x:cam.x, y:cam.y, z:cam.z};
       view.redraw();
       scaleBar();
     }
@@ -506,10 +589,17 @@
     await nextPaint();
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
+    savedText = currentSave();
     const loaded = tidy(game.load());
     A.map = game.summarize(A.cat, loaded);
     const first = game.announce(loaded, A.map); A.progress = first.progress;
-    try { game.save(A.progress) } catch { }
+    // Preserve the original ledger on startup. Only a new profile needs an initial write.
+    if (savedText === null) {
+      try { game.save(A.progress); savedText = JSON.stringify(A.progress) } catch {}
+    }
+    window.addEventListener('storage', e => {
+      if (e.key === game.STORE_KEY || e.key === null) refreshSave();
+    });
     loadingProgress(8, t('육지와 바닷길을 그리는 중…', 'Charting the land and sea…'));
     A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)));
     loadingProgress(80, t('지도 글꼴을 준비하는 중…', 'Preparing map labels…'));
@@ -534,13 +624,17 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
+    let toHub = !!intro;
+    try { toHub ||= sessionStorage.getItem(hubKey) === '1' } catch {}
     if (intro) {
       intro.ready();
       await intro.entered;
       intro.close();
       intro = null;
     }
+    if (toHub) showHub(true);
     revealMap();
+    if (toHub) $('hubExplore').focus({preventScroll:true});
     for (const x of first.fresh) ui.toast(x.text);
     MA.accounts.start(() => MA.accounts.snapshotOf(A));
     routeFriendLink();
@@ -552,6 +646,7 @@
     $('zoomIn').onclick = () => A.view.zoomBy(1.5);
     $('zoomOut').onclick = () => A.view.zoomBy(1 / 1.5);
     $('zoomFit').onclick = () => A.view.fit();
+    $('btnHub').onclick = () => showHub(true);
     $('btnLibrary').onclick = () => { closePanel(); study(null, null) };
     $('btnQuests').onclick = () => openPanel(() => ui.panels.quests(A));
     $('btnShelf').onclick = () => openPanel(() => ui.panels.shelf(A));
@@ -574,14 +669,22 @@
       if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? items[i - 1] : s).focus() }
     });
     $('map').addEventListener('pointerleave', ui.hideTip);
+    // Customizable native pickers bubble Escape to the surrounding panel/dialog.
+    // Leave the default close action to the browser and keep the parent open.
+    if (CSS.supports('selector(select:open)')) {
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.querySelector('select:open')) e.stopPropagation();
+      }, true);
+    }
     window.addEventListener('keydown', e => {
       if (intro || $('dialogWrap') || MA.library.open()) return;
       if (e.key === 'Escape') {
         if (!$('results').hidden) { $('results').hidden = true; s.focus() }
         else if (!$('tip').hidden) ui.hideTip();
-        else if (!$('panel').hidden) { closePanel(); $('map').focus() }
+        else if (!$('panel').hidden) { closePanel(); $($('hub').hidden ? 'map' : 'hubExplore').focus() }
         return;
       }
+      if (!$('hub').hidden) return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;
       if (e.key === '/') { e.preventDefault(); s.focus(); return }
       const k = e.key.toLowerCase();
@@ -595,7 +698,11 @@
     MA.settings.media.addEventListener('change', updatePalette);
     updatePalette();
     still.addEventListener('change', () => { A.view.v.reduce = still.matches });
-    window.addEventListener('resize', () => { measureInsets(); scaleBar() });
+    let resizeFrame;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame=requestAnimationFrame(()=>{ measureInsets(); scaleBar(); MA.hub.render(A) });
+    });
   }
 
   boot().catch(err => { console.error(err); fail(t('지도를 그리지 못했습니다: ', 'Could not draw the map: ') + err.message) });

@@ -159,16 +159,48 @@ MA.challenge = (() => {
     }
     return result;
   }
+  const chapterRules = Object.freeze({ monsterHP: 5, playerHP: 3 });
+  const roundSize = Math.max(5, chapterRules.monsterHP);
+  const ready = (id,n) => (bank(id,n)?.length || 0) >= roundSize;
+  function startChapter(questions, { monsterHP, playerHP } = chapterRules) {
+    if (![monsterHP, playerHP].every(n => Number.isSafeInteger(n) && n > 0) ||
+        questions.length < Math.max(5, monsterHP) ||
+        new Set(questions.map(q => q.id)).size !== questions.length ||
+        new Set(questions.map(q => q.prompt)).size !== questions.length) throw Error('Invalid chapter deck');
+    return { monsterHP, playerHP, queue: questions.slice(), turn: 0, status: 'active' };
+  }
+  // Turn numbers distinguish a stale click from a later legitimate retry of the same ID.
+  function submitChapter(state, turn, input) {
+    if (state.status !== 'active' || turn !== state.turn || typeof input !== 'string' || !input.trim()) return state;
+    const [question, ...queue] = state.queue;
+    const hit = grade(question, input);
+    if (!hit) {
+      // Keep the same question and answer, but never reward memorizing a button position.
+      if (question.written) queue.push(question);
+      else {
+        const choices = shuffled(question.choices, Math.random);
+        const slot = choices.indexOf(question.answer);
+        if (slot === question.choices.indexOf(question.answer)) {
+          const other = (slot + 1 + Math.floor(Math.random() * (choices.length - 1))) % choices.length;
+          [choices[slot], choices[other]] = [choices[other], choices[slot]];
+        }
+        queue.push({...question, choices});
+      }
+    }
+    const monsterHP = state.monsterHP - Number(hit), playerHP = state.playerHP - Number(!hit);
+    return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome: hit ? 'correct' : 'wrong',
+      status: playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active' };
+  }
   // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
   // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.
   // A round first takes one question from each mapped topic, then fills the remaining slots so that
   // kinds differ, with a standard definition included whenever the chapter has an unseen one.
   function draw(id,n,random=Math.random,history=[]) {
     const m=chapters.get(id+'/'+n);
-    if(!m) return [];
+    if(!ready(id,n)) return [];
     const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
     const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
-    const count=m.groups.length>=3?3:random()<0.5?2:3;
+    const count=roundSize;
     const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
     const taken=new Set(chosen.map(q=>exposureById.get(q.id))), kinds=new Set(chosen.map(kindOf));
     const rest=ordered(m.pool.filter(q=>!taken.has(exposureById.get(q.id))));
@@ -195,5 +227,5 @@ MA.challenge = (() => {
     return round;
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
+  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
 })();

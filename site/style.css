@@ -165,8 +165,12 @@ body.panel-open #zoom { right: calc(var(--panel-width) + 20px) }
 select { border: 2px solid var(--ink); background: var(--paper); min-height: 36px; padding: 2px 6px }
 details summary { cursor: pointer; min-height: 32px; font-family: var(--bold) }
 
-#toasts { position: fixed; top: 12px; left: 50%; translate: -50% 0; display: flex; flex-direction: column; gap: 6px; z-index: 30; pointer-events: none }
-.toast { padding: 8px 16px; font: 2.00000rem/1.3 var(--bold); border: 8px solid transparent; border-image: var(--toast-img) 8 fill / 8px round; color: #f4e6c0; image-rendering: pixelated; animation: drop .25s steps(4) }
+#toasts { position: fixed; top: max(12px, env(safe-area-inset-top)); width:max-content; max-width:min(680px,calc(100vw - 20px)); left: 50%; translate: -50% 0; display: flex; flex-direction: column; gap: 6px; z-index: 30; pointer-events: none }
+.toast { word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; padding: 8px 16px; font: 2.00000rem/1.3 var(--bold); border: 8px solid transparent; border-image: var(--toast-img) 8 fill / 8px round; color: #f4e6c0; image-rendering: pixelated; animation: drop .25s steps(4) }
+@media (max-width:700px) {
+  #toasts { width:calc(100vw - 20px) }
+  .toast { font-size:1.25rem; line-height:1.45; text-align:center; padding:5px 10px }
+}
 .toast small { display: block; font: 1.00000rem/1.4 var(--font) }
 @keyframes drop { from { translate: 0 -20px; opacity: 0 } }
 #tip { position: fixed; z-index: 25; max-width: 320px; pointer-events: none; padding: 2px 6px }
@@ -313,3 +317,235 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   #searchBox { width: 100%; }
   .quiz-dialog { max-height: 92dvh; padding-inline: 6px; }
 }
+
+/* Combat uses the same scalable dialog and math controls as chapter questions. */
+.battle-stats { display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
+.battle-stats strong { flex:1 1 5em; align-self:center; text-align:center }
+.dungeon { display:block; width:100%; height:auto; image-rendering:pixelated; background:#151224 }
+.dialog-wrap:has(.dungeon) { background:#0d0b20e8 }
+.quiz-dialog:has(.dungeon) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px }
+.quiz-dialog:has(.dungeon) .quiz-size-control { position:static; border:0; font-size:0.8em }
+.quiz-dialog:has(.dungeon) :is(.quiz,.quiz-review,.row) { grid-column:1/-1; min-width:0 }
+.quiz-dialog:has(.dungeon) .row { justify-content:space-between }
+@media(max-width:540px) {
+  .quiz-dialog:has(.dungeon) .quiz-size-control { flex-direction:column; gap:0 }
+  .quiz-dialog:has(.dungeon) h2 { font-size:1.05em }
+}
+.battle-stats .seals { flex-basis:100%; text-align:center }
+.hp-track { display:block; height:10px; margin-top:3px; border:2px solid var(--ink); background:var(--paper2) }
+.hp-track span { display:block; height:100%; background:var(--ok) }
+[data-hp=enemy] .hp-track span { background:var(--accent) }
+.battle-source { margin:6px 0; overflow-wrap:anywhere }
+.battle-source [role=timer] { font-variant-numeric:tabular-nums }
+.quiz-dialog .px-btn, .boss-card .px-btn { min-height:44px; white-space:normal }
+.boss-panel { margin-block:10px; overflow-wrap:anywhere }
+.boss-card { border-bottom:1px solid var(--shade) }
+.boss-panel summary { cursor:pointer; padding:12px 2px; min-height:44px; line-height:1.4 }
+.boss-card > summary { font-weight:bold }
+.boss-scope ol { padding-inline-start:2em }
+.boss-scope small { display:block }
+
+.boss-panel > small { display:block }
+
+/* Exploration and dungeon return glints never intercept map or dialog controls. */
+#travel-glint { position:fixed; z-index:2; pointer-events:none; width:0; height:0; color:#ffe29c }
+#travel-glint[data-travel=return] { z-index:39; color:#92f6ff }
+#travel-glint span { position:absolute; inset:-22px; border:3px solid currentColor; box-shadow:0 0 0 2px #362440, inset 0 0 0 2px #362440, 0 0 20px currentColor }
+#travel-glint i { position:absolute; width:4px; height:4px; background:#fff9dc; box-shadow:0 -4px currentColor, 0 4px currentColor, -4px 0 currentColor, 4px 0 currentColor; filter:drop-shadow(1px 2px #362440) }
+
+/* Keep the map measured while the lodge covers it. */
+.at-hub #game > :is(#map,#hud,#tools,#tutorialCard,#zoom,#miniWrap) { visibility:hidden }
+#hub { position:fixed; inset:0; z-index:6; overflow:auto; background:#201522 }
+.hub-inner { width:100%; min-height:max(100dvh,700px); position:relative; isolation:isolate; text-align:center; --edge:clamp(12px,1.6vw,36px); --top:max(14px,env(safe-area-inset-top)); --bottom:max(12px,env(safe-area-inset-bottom)) }
+.hub-world { position:absolute; inset:0; z-index:-2; width:100%; height:100%; image-rendering:pixelated }
+.hub-inner::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at center,transparent 32%,#160b206e 100%) }
+.hub-inner h1 { position:absolute; top:2%; left:0; right:0; margin:0; font:clamp(36px,6.7dvh,70px)/1.12 'Atlas Title',var(--bold); color:#f7db99; text-shadow:0 4px #8b4335,0 7px #100c19; letter-spacing:.04em }
+.hub-header, .hero-level { position:absolute; left:50%; transform:translateX(-50%); width:min(40%,380px); color:#ffedc3 }
+.hub-header { top:12%; display:grid; justify-items:center; gap:6px; grid-template-columns:minmax(0,1fr) }
+.hero-name { font:clamp(18px,1.65rem,3.4dvh)/1.3 var(--bold); color:#fff3c8; text-shadow:2px 2px #170f23,-2px -2px #251227; max-width:100% }
+.hero-name, .hero-title span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.hero-title { position:relative; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 12px; cursor:pointer; width:88%; height:44px; border:2px solid #efbf68; box-shadow:0 0 0 3px #261624,inset 0 0 0 3px #632438,0 6px #241323; color:#fff1b9; background:linear-gradient(#a33b46 50%,#872e40 50%); font:clamp(14px,1.1rem,19px) var(--bold) }
+.hero-title::before,.hero-title::after { content:""; width:8px; height:8px; background:#ffda7d; transform:rotate(45deg); flex:none }
+.hero-level { top:65%; padding:4px 12px 6px; background:#21192dec; box-shadow:0 0 0 3px #201324,inset 0 0 0 2px #52324a,0 6px #211021; border:2px solid #eab864 }
+.hero-level strong { font:clamp(20px,1.6rem,26px)/1.2 var(--bold); color:#ffdf80; text-shadow:2px 2px #743839 }
+.hero-level small { font-size:clamp(11px,.94rem,15px) }
+.hero-level .xpbar { background:#0e0c1c; border:2px solid #866053; margin:3px 0 0; height:10px }
+.hero-level .xpbar span { background:repeating-linear-gradient(90deg,#49dca0 0 8px,#2ea183 8px 10px) }
+.lodge { width:100%; display:block; image-rendering:pixelated; background:#21172a; border:2px solid var(--ink) }
+.hero-meta, .hub-side { position:absolute; top:44%; transform:translateY(-50%); display:grid; gap:8px }
+.hero-meta { left:max(var(--edge),env(safe-area-inset-left)); width:min(21%,282px); padding:10px; background:#382236; border:2px solid #ebb86a; box-shadow:0 0 0 3px #211326,inset 0 0 0 3px #784136,0 6px #241323 }
+.hero-meta strong { color:#ffe49a; font:clamp(14px,1.16rem,20px)/1.2 var(--bold) }
+.rack-slot { min-width:0; width:100%; min-height:54px; display:flex; align-items:center; gap:6px; cursor:pointer; border:2px solid #ae7444; box-shadow:inset 0 0 0 2px #100f22; background:#201931; color:#fff0c9; padding:4px; text-align:left; font-size:clamp(12px,1rem,16px) }
+.rack-slot span { overflow-wrap:anywhere }
+.rack-slot :is(.ic,.armor-icon) { flex:none; width:42px; height:42px; background-size:100% 100%; image-rendering:pixelated }
+.rack-slot[data-empty=true] .ic { filter:grayscale(1); opacity:.55 }
+.hub-side { top:calc(var(--top) + 54px); transform:none; right:max(var(--edge),env(safe-area-inset-right)); width:min(16%,176px); gap:8px }
+.hub-side button, .hub-nav button { font:clamp(16px,1.3rem,23px)/1.15 var(--bold); min-width:0; padding:6px; gap:9px; overflow-wrap:anywhere; height:clamp(62px,9dvh,100px) }
+.hub-side .ic, .hub-nav .ic { width:36px; height:36px; background-size:100% }
+.hub-nav { position:absolute; left:max(var(--edge),env(safe-area-inset-left)); right:max(var(--edge),env(safe-area-inset-right)); bottom:var(--bottom); display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:8px }
+#hubGear, #hubLibrary { width:min(100%,23vw,300px); margin-bottom:4px }
+#hubGear { justify-self:start }
+#hubLibrary { justify-self:end }
+#hubExplore { width:clamp(126px,18dvh,180px); height:auto; aspect-ratio:1; border-radius:50%; color:#ffeab0; font:clamp(19px,1.7rem,28px)/1.15 var(--bold); flex-direction:column; gap:4px; text-shadow:2px 2px #632037; border:0; background:radial-gradient(circle,#ba412d 0 48%,#8b2632 49% 52%,#ffdf88 53% 54%,#cb8347 55% 58%,#62313b 59% 61%,#f2bb63 62% 64%,#231429 65% 68%,transparent 69%); filter:drop-shadow(0 5px #211027) }
+#hubExplore .ic { width:33%; height:33%; background-size:100% 100% }
+.hub-inner button:hover { filter:brightness(1.14) }
+.hub-inner button:focus-visible { outline:3px solid #ffdc7c; outline-offset:3px }
+@media(max-width:960px) {
+  .hub-side button, .hub-nav button { flex-direction:column; gap:3px; font-size:clamp(12px,1rem,17px); padding:0; min-height:74px }
+  .rack-slot { justify-content:center }
+  .rack-slot span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .hero-meta { width:78px; padding:8px }
+  .hub-side { width:90px }
+  .hub-inner #hubNews { width:90px }
+}
+@media(max-width:700px) {
+  .hub-inner { min-height:max(100dvh,640px); --edge:8px }
+  .hub-header { width:58%; top:11% }
+  .hero-meta { top:41% }
+  .hero-meta { width:clamp(60px,16vw,78px); padding:6px; gap:4px }
+  .rack-slot { min-height:44px; padding:0 }
+  .rack-slot :is(.ic,.armor-icon) { width:36px; height:36px }
+  .hub-side { width:clamp(56px,15vw,74px); gap:6px }
+  .hub-side button { font-size:clamp(11px,3.1vw,14px); min-height:52px; padding:0; height:56px }
+  .hub-side .ic { width:24px; height:24px }
+  .hero-level { width:min(72%,310px); top:58% }
+  .hub-nav { gap:6px }
+  #hubGear, #hubLibrary { width:min(100%,25vw,132px) }
+  .hub-nav button { height:clamp(80px,11dvh,116px); font-size:clamp(12px,3.7vw,18px) }
+  #hubExplore { width:clamp(108px,35vw,160px); font-size:clamp(17px,5vw,23px) }
+}
+.at-hub #panel { inset:0; margin:auto; width:min(560px,calc(100vw - 18px)); height:fit-content; max-height:90dvh; box-shadow:0 0 0 100vmax #0e0b20c9 }
+.cloak-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px }
+.cloak-swatch { width:14px; height:14px; flex:none; border:2px solid var(--ink) }
+.weapon-choice { width:100%; line-height:1.4 }
+.drop-hint, .loot-drop { padding:6px 8px; background:var(--paper2); border-left:4px solid var(--gold) }
+.stage .replay { display:block; margin-bottom:3px }
+.stage.done:has(.replay) .name { text-decoration:none }
+@media(max-width:700px) {
+  .stage:has(.replay) { flex-wrap:wrap }
+  .stage:has(.replay) .name { order:1; flex-basis:100% }
+}
+
+/* Keep real form controls for native keyboard, touch and assistive technology. */
+@media (forced-colors:none) {
+  :root {
+    --pixel-tick: polygon(0 37%,25% 37%,25% 50%,38% 50%,38% 63%,50% 63%,50% 50%,63% 50%,63% 37%,75% 37%,75% 24%,88% 24%,88% 11%,100% 11%,100% 49%,88% 49%,88% 62%,75% 62%,75% 75%,63% 75%,63% 88%,50% 88%,50% 100%,25% 100%,25% 88%,13% 88%,13% 75%,0 75%);
+  }
+  input[type=checkbox], select option::before {
+    appearance:none; box-sizing:border-box; flex:none; width:20px; height:20px; cursor:pointer;
+    display:inline-grid; place-content:center; border:2px solid var(--ink); border-radius:0; background:var(--paper);
+    box-shadow:inset 2px 2px var(--shade), 2px 2px var(--shade);
+  }
+  input[type=checkbox]:checked, select option:checked::before { background:#edba59; border-color:#402617; box-shadow:inset 2px 2px #ffde82,2px 2px var(--shade) }
+  input[type=checkbox]:checked::before { content:""; width:14px; height:14px; background:#402617; clip-path:var(--pixel-tick) }
+  input[type=checkbox]:disabled { cursor:default; opacity:.55 }
+  #game select, #library select {
+    max-width:100%; border:6px solid transparent; border-image:var(--btn-img) 8 fill / 7px round;
+    padding:4px 9px; min-height:44px; border-radius:0; image-rendering:pixelated; cursor:pointer
+  }
+  @supports (appearance:base-select) {
+    select, select::picker(select) { appearance:base-select }
+    select { -webkit-tap-highlight-color:transparent; align-items:center; gap:12px; white-space:normal; overflow-wrap:anywhere }
+    select::picker-icon {
+      content:""; width:14px; height:8px; flex:none; background:var(--ink);
+      clip-path:polygon(0 0,100% 0,100% 25%,85% 25%,85% 50%,70% 50%,70% 75%,58% 75%,58% 100%,42% 100%,42% 75%,30% 75%,30% 50%,15% 50%,15% 25%,0 25%);
+    }
+    select:open::picker-icon { transform:rotate(180deg) }
+    select::picker(select) {
+      color:var(--ink); background:var(--paper); font:inherit; margin-block:4px; padding:2px;
+      border:8px solid transparent; border-image:var(--panel-img) 8 fill / 8px round;
+      box-shadow:4px 4px #160d1d66; border-radius:0; image-rendering:pixelated;
+      min-width:min(172px,calc(100vw - 28px)); max-width:calc(100vw - 24px); max-height:45dvh; overflow:auto; overscroll-behavior:contain
+    }
+    select option { min-height:44px; padding:7px 12px; gap:12px; display:flex; align-items:center; cursor:pointer;
+      font:inherit; color:var(--ink); line-height:1.4; white-space:normal; overflow-wrap:anywhere; border-radius:0 }
+    select option::checkmark { display:none }
+    select option::before { content:"" }
+    select option:checked::before { background-image:var(--check-img); background-size:cover }
+    select option:checked { color:var(--accent); font-family:var(--bold) }
+    select option:is(:hover,:focus-visible) { background:var(--paper2); outline:2px solid var(--accent); outline-offset:-2px }
+    select optgroup { padding:4px 0; border-top:2px dashed var(--shade); font:1em/1.5 var(--bold) }
+  }
+}
+
+/* The lodge armory and the shop share the same equipped-item controls. */
+.purse, .shop-link, .armor-offer, .armor-choice {
+  display:flex; align-items:center; width:100%; gap:8px; justify-content:space-between;
+  flex-wrap:wrap; line-height:1.35; overflow-wrap:anywhere
+}
+.shop-link { margin-top:6px; font-family:var(--bold) }
+.purse { padding:9px; color:#fff0bd; background:#36233a; border:3px double #dfaa56 }
+.purse strong:first-of-type { color:#ffd15f }
+.purse strong:last-child { color:#94ebf1 }
+.offer-list { margin:8px 0; display:grid; gap:6px }
+.armor-offer { padding:7px; border:2px solid var(--shade); background:var(--paper2) }
+.armor-icon { width:48px; height:48px; image-rendering:pixelated; background:#2d1e34; border:2px solid #a6754a }
+.armor-offer div, .armor-choice span { flex:1 1 110px; text-align:left }
+.armor-offer small, .armor-choice small, .mastery-list small { display:block }
+.armor-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }
+.mastery-list summary { cursor:pointer; padding:8px 0; color:var(--accent); font-family:var(--bold) }
+.mastery-list div { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; border-top:1px dashed var(--shade); padding:5px 0 }
+.conquest { color:var(--accent); font-family:var(--bold) }
+
+/* Field guide and illustrated reward cards */
+.enemy-name { flex-basis:100%; color:var(--accent); font-family:var(--bold); text-align:center; overflow-wrap:anywhere }
+.enemy-trophy,.relic-detail,.relic-prize,.loot-drop,.folio-heading {
+  display:flex; align-items:center; gap:9px; overflow-wrap:anywhere; line-height:1.4
+}
+.enemy-trophy,.relic-detail { padding:7px; background:var(--paper2); border:2px solid var(--shade) }
+.enemy-trophy div,.relic-detail div { flex:1; min-width:0 }
+.enemy-trophy small,.relic-detail small { display:block }
+.beast-icon { width:72px; max-width:100%; image-rendering:pixelated }
+.armor-icon { flex:none }
+.weapon-choice { justify-content:flex-start; text-align:left; margin:2px 0 }
+.folio-heading { justify-content:space-between; flex-wrap:wrap }
+.folio-tabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:8px 0 }
+.folio-tabs button { line-height:1.3; padding:5px; overflow-wrap:anywhere }
+.folio-tabs [aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent); font-family:var(--bold) }
+.residents,.relic-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+.residents { padding:8px 2px; text-align:center; color:#ffe7b0; background:#221b36; border:3px double #dea44a }
+.residents small { display:block; overflow-wrap:anywhere }
+.relic-grid { margin:9px 0 }
+.relic-cell { background:#221b36; border:2px solid #574969; min-height:60px; color:#fff3d1; padding:3px 0; line-height:1.3; cursor:pointer; overflow-wrap:anywhere }
+.relic-cell[data-owned=true] { color:#afffca; border-color:#427962 }
+.relic-cell[aria-pressed=true] { border-color:#ffcb58; background:#433151; box-shadow:inset 0 0 0 1px #ffcb58 }
+.relic-cell .armor-icon { display:block; margin:auto; border:0; background:transparent; max-width:100%; height:auto }
+.relic-detail .armor-icon { width:68px; height:68px }
+.folio-boss { margin-top:12px }
+.folio-boss>small { display:block; padding:4px 8px; background:#38253e; color:#ffe6aa }
+@media(max-width:370px) {
+  .enemy-trophy .beast-icon { width:56px }
+  .relic-detail .armor-icon { width:48px; height:48px }
+}
+.gear-links { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.gear-links button { flex-direction:column; justify-content:center; gap:2px; padding:2px }
+.gear-links :is(small,strong) { font: .9rem/1.35 var(--font) }
+.gear-list { max-height:clamp(150px,32dvh,300px); overflow:auto; padding:4px }
+.gear-list button { margin-bottom:3px; overflow-wrap:anywhere }
+.gear-list .weapon-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }
+
+/* Wax-sealed lodge mail and the offline update log. */
+#hubNews { position:absolute; right:max(var(--edge),env(safe-area-inset-right)); top:var(--top); width:min(16%,176px); height:46px; min-width:46px; gap:6px; font:1.12rem var(--bold) }
+#hubNews[data-unread]::after { content:'!'; position:absolute; right:-5px; top:-8px; color:#fff4c2; background:#b02e24; font:18px/18px var(--bold); width:16px; height:18px; border:2px solid #ffdc7c; box-shadow:0 2px #38172b }
+#hubNews:focus-visible { outline:3px solid #ffdc7c; outline-offset:4px }
+.news-entry { margin-top:1rem; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere }
+.news-entry time { font-size:.9em }
+.news-entry h3 { margin-top:0 }
+.notice-art { display:flex; align-items:center; justify-content:space-evenly; background:#19132c; border:3px double #c59a55; padding:6px 0 }
+.notice-art canvas { width:min(21%,78px); height:auto; image-rendering:pixelated }
+.news-entry .px-btn { width:100%; min-height:44px }
+@media(max-width:700px) {
+  .hub-inner #hubNews { padding:2px; width:clamp(56px,15vw,74px) }
+  #hubNews span { display:none }
+  :lang(en) .hub-side, :lang(en) .hub-inner #hubNews { width:clamp(70px,19vw,88px) }
+  :lang(en) .hub-side button { font-size:clamp(11px,3vw,13px) }
+  :lang(en) .hub-header { width:52% }
+  :lang(en) #hubGear, :lang(en) #hubLibrary { width:min(100%,29vw,140px); font-size:clamp(11px,3.3vw,16px) }
+  .hub-inner h1 { font-size:min(10.8vw,44px); line-height:1.3 }
+}
+
+.quiz-dialog:has(.dungeon) > .row { position:sticky; bottom:-10px; background:var(--paper); padding:6px 0; z-index:2 }
+.quiz-dialog .retreat:not([hidden]) { width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:space-between }
+.quiz-dialog .retreat strong { flex:1 1 8em }
+.quiz-dialog .row [hidden] { display:none }
+.quiz-dialog:has(.dungeon) { scroll-padding-bottom:76px }

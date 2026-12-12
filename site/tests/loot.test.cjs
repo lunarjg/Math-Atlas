@@ -1,0 +1,79 @@
+// Real grading, deterministic reward roll. The production RNG is unchanged.
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const answer=require('./answer-turn.cjs');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await require('./skip-title.cjs')(page);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const shot=async name=>{
+      if (!process.env.SHOTS) return;
+      await page.waitForTimeout(350);
+      await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')});
+    };
+    const next=()=>page.locator('#dialogWrap [data-dialog=true]').click();
+    await page.goto(process.env.ATLAS_TEST_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.waitForSelector('body[data-ready]',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    await page.evaluate(()=>{
+      const roll=MA.loot.roll;
+      MA.loot.roll=(cat,p,source)=>roll(cat,p,source,()=>0);
+      MA.app.openBook('stewart');
+    });
+    await page.click('[data-stage="1"]');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(()=>MA.app.progress.weapons),undefined);
+    for (let i=0;i<2;i++) {
+      await page.click(i?'[data-replay="1"]':'[data-stage="1"]');
+      for(let j=0;j<5;j++) {
+        await answer(page);
+        if(j<4)await next();
+      }
+      assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
+      if(!i){ await page.waitForTimeout(600);await shot('drop') }
+      await next();
+      assert.equal(await page.evaluate(()=>MA.app.map.level.total),15);
+      assert.deepEqual(await page.evaluate(()=>MA.app.progress.weapons),['chapter.calculus']);
+    }
+    await page.click('#panelClose');
+    await page.click('#btnHub');
+    await page.click('#hubGear');
+    await page.click('[data-weapon="chapter.calculus"]');
+    await page.click('[data-cloak=iris]');
+    // Use the same first-stage notice even on a slow machine where the original has expired.
+    await page.evaluate(()=>{
+      document.getElementById('toasts').replaceChildren();
+      MA.ui.toast("튜토리얼 완료: 첫 스테이지 — 칭호 '새내기'");
+    });
+    const notice=page.locator('#toasts .toast');
+    const bounds=await notice.boundingBox();
+    assert.ok(bounds.width>=360 && bounds.width<=390 && bounds.height<100);
+    assert.ok(bounds.y+bounds.height<(await page.locator('#panel h2').boundingBox()).y);
+    await shot('equipped');
+    await page.click('#panelClose');
+    await page.reload();
+    await page.waitForSelector('#hubExplore',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.match(await page.innerText('.worn-weapon'),/미적분학.*\+3/);
+    await shot('lobby-phone');
+    await page.setViewportSize({width:1440,height:850});
+    await shot('lobby');
+    await page.click('#hubExplore');
+    await page.evaluate(()=>MA.app.openField('combinatorics'));
+    await page.click('[data-boss="field.combinatorics"] > summary');
+    await page.click('[data-boss="field.combinatorics"] > button');
+    await next();
+    await answer(page);
+    assert.match(await page.innerText('[data-hp=enemy]'),/77|65/);
+    await page.keyboard.press('Escape');
+    await page.click('.retreat button:last-child');
+    assert.deepEqual(errors,[]);
+    console.log('PASS forced loot, replay XP, equip, reload, lobby and real boss damage');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

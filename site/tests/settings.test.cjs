@@ -76,7 +76,7 @@ async function checkSettings(browser, origin, phone) {
       const book=MA.app.cat.byId.get('conway'), stage=book.stages.find(s=>s.n===4);
       const question=MA.challenge.bank(book.id,stage.n).find(q=>q.id==='cx.cauchy.derivative');
       const original=MA.challenge.drawForPlayer;
-      MA.challenge.drawForPlayer=()=>[question];
+      MA.challenge.drawForPlayer=()=>[question,...MA.challenge.bank(book.id,stage.n).filter(q=>q!==question).slice(0,4)];
       MA.ui.chapterChallenge(book,stage);
       MA.challenge.drawForPlayer=original;
     });

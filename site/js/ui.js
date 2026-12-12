@@ -10,6 +10,9 @@ MA.ui = (() => {
   // Wax seal: a red button with a rough, darker rim.
   const SEAL = ['..kkkkkkkk..', '.kllllllllk.', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kspppppppssk', '.kssssssssk.', '..kkkkkkkk..'];
   const ICONS = {
+    blade: ['.........kk.','........kwk.','.......kwbk.','......kwbk..','.....kwbk...','..k.kwbk....','..kkwbk.....','...kgk......','..krkkk.....','.krk..k.....','.kk.........','............'],
+    vest: ['............','..kk....kk..','.kwwkkkkwwk.','kwwbwwwwbwwk','kkkbwbbwbkkk','..kbwbbwbk..','..kbwbbwbk..','..kwwwwwwk..','..kkkggkkk..','..kbbbbbbk..','..kkkkkkkk..','............'],
+    mail: ['............','............','kkkkkkkkkkkk','kwwwwwwwwwwk','kkwwwwwwwwkk','kskwwwwwwksk','ksskrrrrkssk','kskkrrrrkksk','kkssskkssskk','kkkkkkkkkkkk','............','............'],
     settings: ['.....kk.....', '..kk.kk.kk..', '.kkkkkkkkkk.', '..kkkppkkk..', '..kkp..pkk..', 'kkkp....pkkk', 'kkkp....pkkk', '..kkp..pkk..', '..kkkppkkk..', '.kkkkkkkkkk.', '..kk.kk.kk..', '.....kk.....'],
     quest: ['.kkkkkkkkk..', 'kpppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', 'kpppppppppk.', '.kkkkkkkkk..'],
     shelf: ['.kkk........', '.krk.kkk....', '.krk.kbk..kk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kwk.kgk', '.krk.kbk.kgk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kbk.kgk', 'kkkkkkkkkkkk', 'ks........sk'],
@@ -19,6 +22,8 @@ MA.ui = (() => {
     minus: ['............', '............', '............', '............', '............', '.kkkkkkkkkk.', '.kkkkkkkkkk.', '............', '............', '............', '............', '............'],
     fit: ['kkkk....kkkk', 'k..........k', 'k..........k', 'k..........k', '............', '....kkkk....', '....kkkk....', '............', 'k..........k', 'k..........k', 'k..........k', 'kkkk....kkkk'],
     friends: ['............', '..kkk...kkk.', '.kpppk.kpppk', '.kpppk.kpppk', '.kpppk.kpppk', '..kkk...kkk.', '...k.....k..', '.kkkkk.kkkkk', 'krrrrrkbbbbk', 'krrrrrkbbbbk', 'krrrrrkbbbbk', 'kkkkkkkkkkkk'],
+    compass: ['....kkkk....','..kkwwwwkk..','.kwwwwwwkrk.','.kwwwwwkrrk.','kwwwwwkrrkwk','kwwwwkggkwwk','kwwwkggkwwwk','kwwkbbkwwwwk','.kkbbkwwwwk.','.kbkkwwwwwk.','..kkwwwwkk..','....kkkk....'],
+    cloak: ['....kkkk....','...krrrrk...','..krkkkkrk..','..krkggkrk..','.krrkkkkrrk.','.krrrbbrrrk.','.krrkrrkrrk.','krrrkrrkrrrk','krrkrrrrkrrk','krggrrrrggrk','kkrrkkkkrrkk','..kk....kk..'],
     close: ['............', '.kk......kk.', '.kkk....kkk.', '..kkk..kkk..', '...kkkkkk...', '....kkkk....', '....kkkk....', '...kkkkkk...', '..kkk..kkk..', '.kkk....kkk.', '.kk......kk.', '............'],
   };
   const CHECK = ['kkkkkkkk', 'kggggggk', 'kgggggkk', 'kggggkgk', 'kkggkggk', 'kgkkgggk', 'kggggggk', 'kkkkkkkk'];
@@ -40,6 +45,7 @@ MA.ui = (() => {
     };
     let css = ':root{' + Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
     for (const [name, rows] of Object.entries(ICONS)) css += '.ic-' + name + '{background-image:' + url(rows, icon) + '}';
+    css += '#hubExplore .ic-compass{background-image:' + url(ICONS.compass, PALETTE.day) + '}';
     css += '.px-btn.primary .ic{filter:invert(1)}';
     if (!styleEl) { styleEl = document.createElement('style'); document.head.append(styleEl) }
     styleEl.textContent = css;
@@ -79,11 +85,11 @@ MA.ui = (() => {
   const hideTip = () => { document.getElementById('tip').hidden = true };
   // In-page pixel dialog (the artifact host blocks confirm/alert). Resolves with the button value,
   // or null on Escape.
-  function dialog(title, body, buttons) {
+  function dialog(title, body, buttons, mounted) {
     return new Promise(resolve => {
       const prev = document.activeElement;
-      const close = value => { wrap.remove(); if (prev && prev.focus) prev.focus(); resolve(value) };
-      const quiz = body.classList.contains('quiz') || body.classList.contains('quiz-review');
+      const close = value => { if (!wrap.isConnected) return; wrap.remove(); if (prev && prev.focus) prev.focus(); resolve(value) };
+      const quiz = body.classList?.contains('quiz') || body.classList?.contains('quiz-review');
       const sizeControl = quiz ? h('select', {id:'quizSize', onchange: e => MA.settings.set('quizScale', e.target.value)},
         MA.settings.scales.map(size => h('option', {value:size}, size + '%'))) : null;
       if (sizeControl) sizeControl.value = MA.settings.prefs.quizScale;
@@ -91,53 +97,18 @@ MA.ui = (() => {
         h('h2', null, title), quiz ? h('label', {class:'quiz-size-control'}, tr('문제 크기', 'Question size'), sizeControl) : null, body,
         h('div', { class: 'row' }, buttons.map(b => h('button', { class: 'px-btn' + (b.primary ? ' primary' : ''), type: 'button', 'data-dialog': String(b.value), onclick: () => close(b.value) }, b.label))));
       const wrap = h('div', { id: 'dialogWrap', class: 'dialog-wrap', onkeydown: e => {
+        if (quiz && e.repeat && ['Enter', ' '].includes(e.key)) { e.preventDefault(); return }
         if (e.key === 'Escape') { e.stopPropagation(); close(null) }
         if (e.key === 'Tab') { const f = [...box.querySelectorAll('button:enabled,input:enabled,textarea:enabled,select:enabled')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus() } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus() } }
       } }, box);
       document.body.append(wrap);
       (box.querySelector('.px-btn.primary') || box.querySelector('button')).focus();
+      mounted?.(box, close);
     });
   }
   const confirmBox = (title, text, ok = tr('확인', 'Confirm')) => dialog(title, h('p', null, text), [{ label: tr('취소', 'Cancel'), value: false }, { label: ok, value: true, primary: true }]);
 
-  async function chapterChallenge(book, stage) {
-    const questions = MA.challenge.drawForPlayer(book.id, stage.n);
-    if (!questions.length) return false;
-    const title = stage.label + '. ' + stage.title;
-    // Freeze language for the attempt; choice values remain the original raw strings.
-    const english = MA.quizEnglish.mode();
-    const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
-    const groups = questions.map((q, i) => h('fieldset', { class: 'quiz-question' },
-      h('legend', { 'data-raw-prompt': q.prompt }, (i + 1) + '. ', MA.mathText.render(shown(q,'prompt',q.prompt)), english && !MA.quizEnglish.has(q) ? h('small', {class:'setting-help'}, ' (Original: Korean)') : null),
-      q.written ? h('label', {class:'quiz-written'},
-        h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
-        h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
-      q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), MA.mathText.render(shown(q,'choice',choice))))));
-    const body = h('div', { class: 'quiz' },
-      h('p', null, book.title + ' · ' + tr(`${questions.length}문제를 모두 맞히면 ${stage.xp} XP`, `Answer all ${questions.length} questions correctly to earn ${stage.xp} XP.`)), questions.some(MA.mathText.cyclicNotation) ? h('p', {class:'setting-help'}, MA.mathText.render(tr('표기: \\(C_n\\)은 order가 \\(n\\)인 cyclic group을 뜻합니다.', 'Notation: \\(C_n\\) denotes a cyclic group of order \\(n\\).'))) : null, groups);
-    const result = dialog(title, body, [{ label: tr('나가기', 'Leave'), value: false }, { label: tr('채점하기', 'Check answers'), value: true, primary: true }]);
-    const submit = document.querySelector('#dialogWrap [data-dialog=true]');
-    submit.disabled = true;
-    const valueAt=i=>groups[i].querySelector(questions[i].written?'input[type=text]':'input:checked')?.value??'';
-    const readiness=()=>{submit.disabled=questions.some((q,i)=>!valueAt(i).trim())};
-    body.addEventListener('change',readiness);
-    body.addEventListener('input',readiness);
-    groups[0].querySelector('input').focus();
-    if (!await result) return false;
-    const graded = questions.map((q, i) => ({ q, given: valueAt(i), correct: MA.challenge.grade(q, valueAt(i)) }));
-    const right = graded.filter(g => g.correct).length, passed = right === graded.length;
-    // After submitting, every question shows the answer given, the correct answer and why.
-    const review = h('div', { class: 'quiz-review' },
-      h('p', null, right + ' / ' + graded.length + (passed ? tr(' 정답 · 장을 클리어했어요!', ' correct · chapter cleared!') : tr(' 정답 · 모두 맞히면 클리어돼요. 다시 도전할 수 있어요.', ' correct · answer all correctly to clear. You can try again.'))),
-      graded.map((g, i) => h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
-        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
-        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.q.written ? g.given.trim() || '—' : MA.mathText.render(shown(g.q,'choice',g.given || '—')))),
-        h('p', null, tr('정답: ', 'Answer: '), h('strong', { 'data-raw-answer': g.q.answer }, g.q.written ? MA.mathText.renderAnswer(g.q) : MA.mathText.render(shown(g.q,'choice',g.q.answer)))),
-        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(shown(g.q,'why',g.q.why))))));
-    if (passed) { await dialog(tr('채점 결과 · 통과', 'Results · passed'), review, [{ label: tr('확인', 'OK'), value: true, primary: true }]); return true }
-    const retry = await dialog(tr('채점 결과 · 해설', 'Results and explanations'), review, [{ label: tr('책으로', 'Back to book'), value: false }, { label: tr('다시 도전', 'Try again'), value: true, primary: true }]);
-    return retry ? chapterChallenge(book, stage) : false;
-  }
+  const chapterChallenge = (...args) => MA.battleUI.chapter(...args);
 
   // ---- shared bits ----
   const KIND = {
@@ -186,20 +157,24 @@ MA.ui = (() => {
           h('div', { class: 'chips' }, b.categories.map(k => h('button', { class: 'chip', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) }, fieldName(A, k)))),
           h('p', null, h('strong', null, STATUS[b.status]), b.scored ? ' · ' + b.done + '/' + b.chapters + tr('장 · ', ' chapters · ') + b.earnedXP + '/' + b.totalXP + ' XP' : tr(' · 장 정보 없음', ' · No chapters listed')),
           cat.scope ? h('small', null, tr('범위: ', 'Scope: ') + cat.scope) : null)),
+      field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field)) : null,
       locked ? h('p', { class: 'notice' }, tr('잠긴 지역의 책입니다. 권장 선행: ', 'This book is in a locked region. Recommended prerequisite: ') + game.fields.get(field).requirement.text) : null,
       h('div', { class: 'row' },
         b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
-        b.next && MA.challenge.bank(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, tr('다음 장 도전 +', 'Next chapter challenge +') + b.next.xp + ' XP') : null,
+        b.next && MA.challenge.ready(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, tr('다음 던전 입장 +', 'Next dungeon +') + b.next.xp + ' XP') : null,
         h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToBook(id) }, tr('지도에서 보기', 'Show on map'))),
       b.scored ? [h('h3', null, tr('단계 · Stages', 'Stages')),
         cat.stages.map(s => h('div', { class: 'stage' + (s.n in got ? ' done' : '') },
           s.n in got
             ? h('button', { type: 'button', class: 'chip', 'aria-label': tr(s.title + ' 완료 취소', 'Undo completion of ' + s.title), onclick: () => A.toggleStage(id, s.n, false) }, tr('완료 ✓', 'Cleared ✓'))
-            : MA.challenge.bank(id, s.n)
-              ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 도전', 'Challenge: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('도전', 'Challenge'))
-              : h('small', { class: 'pending-bank' }, tr('출제 준비 중', 'Questions pending')),
+            : MA.challenge.ready(id, s.n)
+              ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
+              : h('small', { class: 'pending-bank' }, MA.challenge.bank(id, s.n) ? tr('5문제 전투 준비 중', '5-question battle pending') : tr('출제 준비 중', 'Questions pending')),
           h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
-          h('span', { class: 'name' }, (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
+          h('span', { class: 'name' },
+            s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
+              onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · 0 XP','Replay · 0 XP')) : null,
+            (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
       outs.length ? [h('h3', null, tr('나가는 길 · Roads out', 'Roads out')), outs.map(r => roadLine(r, r.to))] : null,
@@ -213,6 +188,8 @@ MA.ui = (() => {
     const others = r.members.filter(id => !r.settled.includes(id));
     return [
       heading(MA.lang.field(r), tr(r.en, null)),
+      h('p',{class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+key)),
+      MA.battleUI.panel(A, key),
       era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
       r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
       h('p', null, h('strong', { class: f.state === 'locked' ? 'ahead' : '' }, (f.state === 'locked' ? '🔒 ' : '') + STATE[f.state]), f.why ? ' — ' + f.why : ''),
@@ -303,15 +280,21 @@ MA.ui = (() => {
     ];
   }
   function list(A) {
-    const areas = A.world.conts.map(c => ({ ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
+    const areas = A.world.conts.map(c => ({ key:c.key, ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
+    const won = id => A.map.conquered.has(id);
+    const conquest = id => won(id) ? h('strong',{class:'conquest','data-won':id},tr(' · 정복',' · Conquered')) : null;
+    const fields = areas.flatMap(a=>a.fields);
     return [
       heading(tr('분야 목록 · Fields', 'Fields'), tr('지도 대신 목록으로 둘러보기', 'Browse the fields as a list')),
-      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en)),
+      h('p',{class:'conquest'},tr('왕관은 보스 정복 표시예요.','Crowns mark boss victories.')),
+      h('p',{id:'conquestTotals'},tr('분야 ','Fields ')+fields.filter(k=>won('field.'+k)).length+'/'+fields.length+
+        tr(' · 대륙과 섬 ',' · Continents and islands ')+areas.filter(a=>won('continent.'+a.key)).length+'/'+areas.length),
+      areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en), conquest('continent.'+a.key)),
         a.fields.filter(k => A.map.region(k)).map(k => {
           const r = A.map.region(k), st = A.map.game.state(k);
           return h('button', { class: 'line', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) },
-            h('div', null, h('span', null, (st === 'locked' ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r))),
-              h('small', null, STATE[st] + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
+            h('div', null, h('span', null, (A.map.unexploredLand(k) ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r)),conquest('field.'+k)),
+              h('small', null, (won('field.'+k) && st==='locked' ? tr('학습 선행 조건 미달','Study prerequisites pending') : STATE[st]) + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
         })]),
     ];
   }
@@ -475,5 +458,6 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  return { chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
+  const cloakIcon = tint => MA.art.spriteURL(ICONS.cloak,{...PALETTE.day,r:tint,b:tint},3);
+  return { cloakIcon, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
 })();

@@ -1,0 +1,108 @@
+// Exercise the normal title-to-lodge path with a temporary player and no personal data.
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const shot=async n=>{
+      if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,n+'.png')});
+    };
+    await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.getByRole('button',{name:/모험 시작|계정 없이 시작/}).click();
+    await page.waitForSelector('#hubExplore',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    await page.locator('#intro').waitFor({state:'detached'});
+    assert.ok(await page.isHidden('#map'));
+    const checkLayout=async()=> {
+      const boxes=await page.evaluate(()=>['#hubNews','#hubFriends','#hubSettings','.hero-meta',
+        '.hero-title','.hero-level','#hubGear','#hubExplore','#hubLibrary'].map(sel=>{
+          const r=document.querySelector(sel).getBoundingClientRect();
+          return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};
+        }));
+      const wraps=await page.locator('.hub-side span,.hub-nav span').evaluateAll(els=>
+        els.filter(el=>el.clientHeight>parseFloat(getComputedStyle(el).lineHeight)+1).map(el=>el.textContent));
+      assert.deepEqual(wraps,[]);
+      const {width,height}=page.viewportSize();
+      const [news,friends,settings,rack,title,level,gear,explore,library]=boxes;
+      assert.ok(news.bottom<=friends.y && friends.bottom<=settings.y && settings.bottom<height*.37);
+      assert.ok(friends.x>width*.75 && rack.x<width*.04 && title.right<friends.x);
+      assert.ok(gear.x<width*.04 && library.right>width*.96 && explore.y>=level.bottom);
+      assert.ok(Math.abs((explore.right+explore.x)/2-width/2)<1);
+      for(const r of boxes)assert.ok(r.bottom<=height && r.x>=0 && r.right<=width);
+    };
+    await checkLayout();
+    await shot('hub');
+    const news=page.locator('#hubNews');
+    assert.equal(await news.getAttribute('data-unread'),'true');
+    await news.tap();
+    await page.waitForSelector('.news-entry');
+    assert.equal(await page.locator('.news-entry').count(),2);
+    await shot('notes');
+    await page.click('.news-entry button');
+    await page.waitForSelector('#folioRegion');
+    await page.click('#panelBack');
+    await page.waitForSelector('.news-entry');
+    await page.click('#panelClose');
+    assert.equal(await news.getAttribute('data-unread'),null);
+    await page.tap('.hero-title');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'titleSelect');
+    await page.click('#panelClose');
+    await page.tap('.worn-weapon');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'gearGuide');
+    await page.click('#panelClose');
+    await page.click('#hubGear');
+    await page.click('[data-cloak=lake]');
+    await page.waitForTimeout(200);
+    await shot('gear');
+    await page.click('#panelClose');
+    assert.match(await page.textContent('.worn-cloak'),/호수/);
+    await page.click('#hubFriends');
+    await page.waitForSelector('#panel');
+    await page.keyboard.press('Escape');
+    await page.click('#hubLibrary');
+    await page.waitForSelector('#library');
+    await page.click('[data-lib=exit]');
+    await page.locator('#library').waitFor({state:'detached'});
+    await page.click('#hubSettings');
+    await page.selectOption('#atlasLanguage','en');
+    await page.selectOption('#atlasTheme','dark');
+    await page.click('#panelClose');
+    assert.equal(await page.textContent('#hubExplore'),'Explore');
+    await page.setViewportSize({width:320,height:640});
+    await page.waitForTimeout(400);
+    await checkLayout();
+    await shot('compact');
+    await page.setViewportSize({width:390,height:844});
+    await page.click('#hubExplore');
+    await page.waitForSelector('#map');
+    await page.evaluate(()=>MA.app.openBook('stewart'));
+    await page.click('[data-stage="1"]');
+    await page.waitForTimeout(600);
+    assert.equal(await page.evaluate(()=>MA.hub.cloakColor(MA.app.progress)),'#1b958f');
+    await shot('cloak-dungeon');
+    await page.keyboard.press('Escape');
+    await page.click('#panelClose');
+    await page.click('#btnHub');
+    await page.setViewportSize({width:1240,height:820});
+    await page.reload();
+    await page.waitForSelector('#hubGear',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.match(await page.textContent('.worn-cloak'),/Lake cloak/);
+    await checkLayout();
+    await shot('hub-dark');
+    assert.equal(await news.getAttribute('data-unread'),null);
+    await news.focus();
+    await page.keyboard.press('Enter');
+    await page.locator('.news-entry').first().waitFor();
+    assert.match(await page.innerText('#panel'),/Update notes/);
+    await shot('news-dark');
+    assert.deepEqual(errors,[]);
+    console.log('PASS hub, equipment, friends, library, settings, explore, dungeon, return and reload');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -12,7 +12,7 @@ const skipTitle=require('./skip-title.cjs');
     await skipTitle(ctx);
     const page=await ctx.newPage();
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
     await page.locator('body[data-ready]').waitFor({timeout:90000});
     // Real offline KaTeX, including accessible MathML, scripts, fonts and graceful fallback.
     const math=await page.evaluate(async()=>{
@@ -33,22 +33,24 @@ const skipTitle=require('./skip-title.cjs');
     assert.equal(math.fallback,'\\(\\frac{1}{\\)');
     assert.equal(math.forbidden,false);
 
-    await page.evaluate(()=>{
-      const book=MA.app.cat.byId.get('conway'),stage=book.stages.find(s=>s.n===4);
-      const bank=MA.challenge.bank(book.id,stage.n);
-      const questions=['cx.cauchy.derivative','cx.cauchy.theorem'].map(id=>bank.find(q=>q.id===id));
-      // Fix the draw in this UI test only; source rows and actual grading remain real.
-      MA.challenge.drawForPlayer=()=>questions;
-      window.quizResult=null;
-      window.startWrittenQuiz=()=>{window.quizResult=null;MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x)};
-      window.startWrittenQuiz();
-    });
+    const answerTurn = require('./answer-turn.cjs');
+    async function start(id,n,ids) {
+      await page.evaluate(({id,n,ids})=>{
+        const book=MA.app.cat.byId.get(id),stage=book.stages.find(s=>s.n===n);
+        const bank=MA.challenge.bank(id,n);
+        const questions=ids.map(key=>bank.find(q=>q.id===key)).concat(bank.filter(q=>!ids.includes(q.id))).slice(0,5);
+        MA.challenge.drawForPlayer=()=>questions;
+        window.quizResult=null;
+        MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x);
+      },{id,n,ids});
+    }
+    const mixed=()=>start('conway',4,['cx.cauchy.derivative','cx.cauchy.theorem']);
+    await mixed();
     const dialog=page.getByRole('dialog');
     const written=dialog.locator('input[type=text]');
-    const choice=dialog.locator('input[type=radio][value="0"]');
     const grade=dialog.locator('[data-dialog=true]');
     assert.equal(await written.count(),1);
-    assert.equal(await dialog.getByRole('radio').count(),3);
+    assert.equal(await dialog.getByRole('radio').count(),0);
     assert.ok(await grade.isDisabled());
     await written.fill('1/0');
     const size=dialog.locator('#quizSize');
@@ -62,11 +64,9 @@ const skipTitle=require('./skip-title.cjs');
     const rect=await dialog.boundingBox();
     assert.ok(rect.x>=0 && rect.x+rect.width<=391);
     assert.equal(await page.evaluate(()=>MA.settings.prefs.uiScale),'125');
-    assert.ok(await grade.isDisabled());
-    await choice.check();
     assert.ok(await grade.isEnabled());
-    await grade.click();
-    await dialog.getByRole('heading',{name:'채점 결과 · 해설'}).waitFor();
+    await written.press('Enter');
+    await dialog.locator('.quiz-review').waitFor();
     assert.equal(await dialog.locator('#quizSize').inputValue(),'200');
     const reviewFont=()=>dialog.locator('.quiz-why').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
     const large=await reviewFont();
@@ -76,65 +76,38 @@ const skipTitle=require('./skip-title.cjs');
     assert.equal(await dialog.locator('[data-raw-answer="1/6"]').count(),1);
     assert.ok(await dialog.locator('[data-raw-answer="1/6"] .katex-mathml mfrac').count()>0);
     assert.ok(reviewText.includes('내 답: 1/0')&&reviewText.includes('해설: '),'the review shows the answer given and the explanation');
-    assert.equal(await dialog.locator('.quiz-result').count(),2,'every question is reviewed, right or wrong');
-    await dialog.getByRole('button',{name:'다시 도전'}).click();
-    await written.fill('2/12');
-    await choice.check();
     await grade.click();
-    await dialog.getByRole('heading',{name:'채점 결과 · 통과'}).waitFor();
-    assert.equal(await dialog.locator('.quiz-result[data-correct=true]').count(),2,'a passed round still shows every explanation');
-    await dialog.getByRole('button',{name:'확인'}).click();
-    await page.waitForFunction(()=>window.quizResult===true);
-    await page.evaluate(()=>window.startWrittenQuiz());
+    assert.equal(await dialog.getByRole('radio').count(),3);
+    await answerTurn(page,false); await grade.click();
+    await answerTurn(page,false);
+    await dialog.getByRole('button',{name:'다시 도전'}).click();
+    async function finish(from) {
+      for(let i=from;i<5;i++){await answerTurn(page);await grade.click()}
+      await page.waitForFunction(()=>window.quizResult===true);
+    }
+    await answerTurn(page,true,'2/12');await grade.click();
+    await finish(1);
+    await mixed();
     await page.keyboard.press('Escape');
     await page.waitForFunction(()=>window.quizResult===false);
-    // Exercise the two new answer types in the real DOM, not only the pure grader.
-    await page.evaluate(()=>{
-      const book=MA.app.cat.byId.get('hatcher'),stage=book.stages.find(s=>s.n===3);
-      const bank=MA.challenge.bank(book.id,stage.n);
-      const questions=['at.cohomology.sphere','at.cohomology.torus'].map(id=>bank.find(q=>q.id===id));
-      MA.challenge.drawForPlayer=()=>questions;
-      window.quizResult=null;
-      MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x);
-    });
-    assert.equal(await written.count(),2);
-    await written.nth(0).fill('{4,0,4}');
-    assert.ok(await grade.isDisabled());
-    await written.nth(1).fill('[1,2,1]');
-    assert.ok(await grade.isEnabled());
-    await grade.click();
-    await dialog.getByRole('button',{name:'확인'}).click();
-    await page.waitForFunction(()=>window.quizResult===true);
-    // Exercise the reported Dummit & Foote chapter 14 cases, using real question IDs.
-    await page.evaluate(()=>{
-      const book=MA.app.cat.byId.get('df'),stage=book.stages.find(s=>s.n===14);
-      const bank=MA.challenge.bank(book.id,stage.n);
-      const questions=['field.galois.finite','field.galois.biquad','field.galois.degree'].map(id=>bank.find(q=>q.id===id));
-      if(questions.some(q=>!q))throw Error('Missing Galois fixture question');
-      MA.challenge.drawForPlayer=()=>questions;
-      window.quizResult=null;
-      MA.ui.chapterChallenge(book,stage).then(x=>window.quizResult=x);
-    });
+    await start('hatcher',3,['at.cohomology.sphere','at.cohomology.torus']);
+    await answerTurn(page,true,'{4,0,4}');await grade.click();
+    await answerTurn(page,true,'[1,2,1]');await grade.click();
+    await finish(2);
+    await start('df',14,['field.galois.finite','field.galois.biquad','field.galois.degree']);
     const gal=dialog.locator('fieldset.quiz-question');
-    assert.equal(await gal.count(),3);
-    assert.equal(await gal.nth(0).locator('legend .katex-mathml msub').first().locator('mn').textContent(),'81');
-    assert.equal(await gal.nth(0).locator('legend .katex-mathml msub').nth(1).locator('mn').textContent(),'3');
-    assert.ok(await gal.nth(1).locator('label .katex-mathml msub').count()>0);
-    assert.ok(await gal.nth(2).locator('legend .katex-mathml msup').count()>0);
-    const originals=await page.evaluate(()=>MA.challenge.bank('df',14).map(q=>[q.prompt,q.answer]));
-    for(const group of await gal.all()){
-      const raw=await group.locator('legend').getAttribute('data-raw-prompt');
-      const answer=originals.find(x=>x[0]===raw)[1];
-      const radio=group.locator('input[type=radio]');
-      const values=await radio.evaluateAll(els=>els.map(e=>e.value));
-      await radio.nth(values.indexOf(answer)).check();
-    }
-    await grade.click();
-    await dialog.getByRole('heading',{name:'채점 결과 · 통과'}).waitFor();
+    assert.equal(await gal.locator('legend .katex-mathml msub').first().locator('mn').textContent(),'81');
+    assert.equal(await gal.locator('legend .katex-mathml msub').nth(1).locator('mn').textContent(),'3');
+    await answerTurn(page);
     assert.ok(await dialog.locator('.quiz-result .katex-mathml msub').count()>0);
+    await grade.click();
+    assert.ok(await gal.locator('label .katex-mathml msub').count()>0);
+    await answerTurn(page);await grade.click();
+    assert.ok(await gal.locator('legend .katex-mathml msup').count()>0);
+    await answerTurn(page);
     assert.ok(await dialog.locator('.quiz-result .katex-mathml msup').count()>0);
-    await dialog.getByRole('button',{name:'확인'}).click();
-    await page.waitForFunction(()=>window.quizResult===true);
+    await grade.click();
+    await finish(3);
     assert.deepEqual(errors,[]);
     console.log('PASS mixed quiz: required input, zero denominator rejected, exact equivalent fraction, retry and cancellation');
   }finally{await browser.close()}

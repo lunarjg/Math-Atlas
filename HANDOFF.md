@@ -1,3 +1,178 @@
+## Chapter dungeons and boss encounters (2026-12-12)
+
+`feature/atlas-battles` starts at development `8e2489c`. It adapts only the rules and tests
+from `chatgpt/conquest-combat` at `08355f0`. This supersedes the earlier combat hold.
+The translation integration branch, question content and deployment configuration are unchanged.
+
+### Play and storage
+
+- After the title, the [full-screen lodge](docs/field-guide/desktop.png) shows the profile avatar,
+  level, XP, title, weapon and cloak. Explore returns to the mounted map. Home returns to
+  the lodge. The same tab remembers the current screen. Library, Friends and Settings use
+  the existing panels and session logic. Equipment supports title selection and three cosmetic
+  cloaks. The [phone layout](docs/field-guide/hub.png) puts navigation below the character.
+
+- [Title](docs/lobby/title.png) and [language](docs/lobby/language.png) menus use native
+  selects with pixel frames and gold checkmarks in browsers supporting `appearance: base-select`.
+  Other browsers and forced-colors mode keep the system picker. Escape dismisses the open
+  list before the surrounding panel. Checkboxes also use a pixel tick.
+- Open a book and select **던전 입장**. The profile avatar and a local pixel monster face
+  each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
+  and queues that question at the back. Five distinct correct answers win, three mistakes end
+  the attempt. No clock. Study remains available independently of question coverage.
+- [Map arrivals](docs/dungeon/arrival.png) sparkle at the camera destination.
+  [Dungeon entry](docs/dungeon/entry.png) opens the rune gate over 520 ms and
+  [return](docs/dungeon/return.png) closes it over 460 ms. These effects never block input.
+  The mobile dungeon test also checks that reduced motion skips the glints.
+- Open a field to see its boss, the local island/continent boss and the final boss. Expand a card
+  for requirements, missing assignments, book IDs and incomplete chapter numbers. Try **조합론**.
+  Defeating its field boss unlocks the island fight. Field prerequisites remain recommendations.
+- Every current encounter requires one seal per primary book. The classification v1 candidate
+  pools are author-screened shared and synthesis items, without independent mathematical review.
+  Reserve a distinct canonical prompt per book by maximum matching, then add unique spares.
+  No spare is guaranteed. Once HP reaches zero, only missing seals remain in play.
+  Exhausting the deck, leaving or reloading ends the attempt. No checkpoint or background
+  timeout cascade. Settings offer 60 or 120 seconds per boss question, with untimed feedback.
+- Progress v1 gains optional `bossWins`. Unique scoped IDs determine the first-win wallet and
+  level bonus. Chapter records, book completion, field XP and prerequisites stay independent.
+  Current field/continent/final bonuses are 100/1000/2000 XP. Gold and diamonds are displayed.
+  Shop purchases reduce the balance without spending XP. Saves remain local and exportable.
+- Each victory, including a replay, rolls once for a source-specific [weapon](docs/lobby/drop.png).
+  Chapter replays grant no XP. Equipment is opt-in. A weapon can be owned only once and a single
+  equipped weapon increases boss attack from 20. It cannot bypass seals or shorten a chapter.
+  Save fields `weapons`, `weapon` and `cloak` are optional. Unknown or unowned items give no bonus.
+- Initial tuning uses mean listed chapter XP of primary-field books. Thresholds 25/40/48/55
+  give five tiers, with tutorial fields at the first tier. Recommended levels 1/3/6/10/15 are
+  advisory. Chapter drop rates are 24/18/12/8/5 percent with attack bonuses 3/6/9/12/15.
+  Boss rates are double the corresponding chapter rates. Field, continent and final items
+  add 1/2/3 more attack respectively. Continent equipment uses the highest local tier.
+- [Dungeon](docs/dungeon/chapter.png) · [Counterattack](docs/dungeon/counter.png) ·
+  [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
+  [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
+
+### Lodge notices and review follow-up
+
+- [Equipped lobby](docs/field-guide/new-gear.png) has a left equipment rack, nickname
+  and title over the avatar, level below, and news, friends and settings at top right.
+  Use a slot to jump to the matching control or press the title to choose one. Gear,
+  Explore and Library sit along the bottom edge. The hub test checks control positions
+  and wrapping in Korean at 390px and English at [320px](docs/field-guide/compact.png)
+  and 1240px, plus keyboard and touch shortcuts.
+
+- The [envelope](docs/field-guide/hub.png) opens [Korean](docs/field-guide/notes.png)
+  or [English](docs/field-guide/news-dark.png) notes. Prepend a bilingual entry with a new
+  stable ID to `notices` in `site/js/hub.js`. The newest ID becomes the read marker in
+  `math-atlas-notice-read-v1` on this browser. No external feed or progress migration.
+- The battle explanation holds actions for 350 ms. Wrong chapter answers return at the
+  back of the queue with the same question ID and a new correct choice position.
+  Boss retreat requires confirmation and keeps the deadline. Completion removal warns
+  about XP and regional items. Combat buttons stay in view on short screens.
+- Cross-tab storage events refresh progress. A pre-write check refuses a stale change
+  when a storage event is still pending. This is localStorage, without a transactional
+  guarantee for simultaneous writes. Storage failures keep the session in memory and
+  prompt export. No automatic rewrite of existing saves on boot. Invalid purchases are
+  skipped individually. Cosmetic changes skip terrain painting.
+- Verified the new paths in Chromium with `hub`, `dungeon`, `loot`, `armory`, `pickers`,
+  `written-quiz`, `field-guide` and `progress-tabs` (two tabs, simulated quota failure,
+  undo cancellation and the 360×640 submit button). Reran `combat`, `questions`,
+  `battles` and `relics`. Browser profiles are synthetic. No physical device test.
+- Follow-up work includes checking imported victory claims against progress, stronger
+  distractors, chapter-specific coverage and synthesis review. Local backups and rankings
+  remain self-reported. No cooldown, XP penalty, extra question content or relaxed boss gate.
+
+### Regional equipment and enemies
+
+- **Equipment → Field guide** shows [regional rewards](docs/field-guide/guide.png)
+  and [drops](docs/field-guide/drops.png). Original canvas sprites use shared shapes and
+  regional palettes. The [equipment sheet](docs/field-guide/equipment.png) covers 156 weapons
+  and 40 armors. The [enemy sheet](docs/field-guide/enemies.png) covers four residents per region,
+  55 field guardians, nine regional bosses and the final boss.
+- Across each region, 1/3/6/10 distinct cleared stages grant 5/10/15/20% armor and 2/4/8/12
+  grant weapons with +2/4/6/8 boss attack. These unlocks are derived from current progress,
+  including existing saves. Undoing a stage can relock gear. They never spend currency or
+  reroll on replay. Existing drop chances and shop prices are unchanged.
+- All 72 milestone items are reachable. 125 of 156 weapons have an accessible source
+  (51 chapter fields, 36 field bosses, two regional bosses, 36 milestones).
+  Locked encounters still have designs. No question or book requirement was waived.
+- Ran `relics.test.cjs` over 5,451 stages including chapter zero, and `field-guide.test.cjs`
+  in Chromium. Played Stewart 1 and 2, equipped rewards, reloaded, then entered
+  [chapter 3](docs/field-guide/bat.png) and a [field encounter](docs/field-guide/spider.png).
+  Compared rendered pixels for duplicate icons within each collection.
+
+### Armor, mastery and conquest
+
+- Open **Equipment → Equipment shop** to [buy armor](docs/armory/shop.png) with first-win
+  currency. Confirming buys once. Equipping is a separate action in either panel. The
+  [lodge](docs/armory/armored-hub.png) and dungeon draw the equipped armor. Cloaks remain cosmetic.
+- Initial prices and damage reductions are provisional. One piece affects boss errors and
+  timeouts only. At the base penalty of 20 the [Induction vest](docs/armory/defense.png)
+  leaves 18 damage. Chapter battles keep three HP and one damage per miss.
+
+| Item | Gold | Diamonds | Reduction | Boss damage taken |
+| --- | ---: | ---: | ---: | ---: |
+| Induction vest | 300 | 0 | 10% | 18 |
+| Vector cuirass | 900 | 0 | 20% | 16 |
+| Topology mail | 1,500 | 3 | 30% | 14 |
+| Infinity plate | 3,000 | 10 | 40% | 12 |
+
+- Optional v1 fields `purchases` and `armor` hold purchase IDs and the active ID. The
+  balance is derived from distinct boss victories less distinct valid purchases. Keep old
+  prices tied to their IDs. Allocate a new ID for a changed price. Unsupported items and
+  unfunded purchases cannot provide armor. Imported balances are ignored. These local
+  saves are self-reported, with no server validation.
+- [Regional mastery](docs/armory/mastery.png) uses the existing combat rules once per
+  distinct field boss. The equipped chapter, field or continent weapon uses its home
+  region even when fighting elsewhere. A bare character and the final weapon have no
+  regional bonus. Base critical chance is 5% with a 1.5 multiplier. The first Combinatorics
+  victory lifts the chance to 8% with a Combinatorics weapon. Rematches grant no mastery.
+- A [field crown](docs/armory/field-crown.png) reveals the terrain even when the recommended
+  study prerequisites are pending. [Continent and island crowns](docs/armory/island-crown.png)
+  use their own victories. The [field list](docs/armory/conquest-list.png) reports both
+  counts. Map labels retain tap-to-zoom. Conquest changes no study requirement or book record.
+
+### Content handoff
+
+Run `node tools/audit-battles.cjs` for JSON with question IDs and every affected book/chapter,
+plus missing boss assignments by scope. The live loaders take precedence over earlier totals.
+
+- Of 5,451 chapters, 2,054 have banks. 1,952 support combat, 102 have four questions and 3,397
+  have no bank. The 25 short pools all start with `ap.` and need at least one distinct original
+  question each, with classification and kind metadata. No repeated questions were added.
+- 36/55 field bosses have full allocations. Locked field keys are `basic-analysis`, `finite-groups`,
+  `rings`, `homological`, `category`, `complex`, `diff-top`, `diff-geom`, `rep-finite`,
+  `rep-general`, `elem-nt`, `functional`, `calculus`, `proofs`, `discrete`, `ode`, `prob-intro`,
+  `classical-ode` and `geom-top`.
+- Combinatorics Island and Applied Mathematics have full decks after their field victories.
+  Missing allocations elsewhere are Foundations 2, Algebra 5, Representation Theory 3,
+  Analysis 6, Geometry & Topology 10, Number Theory 1 and Tutorial Island 25.
+- Final requires all 435 books cleared and a complete allocation. Currently 48 books lack
+  candidates, including the three unscored entries `silver`, `weil`, `cartan`. Four additional
+  books cannot receive distinct prompts in the current matching. No scope exceptions.
+
+### Local verification
+
+Bundled pinned KaTeX 0.19.1 with `node tools/vendor_katex.mjs`. Ran
+`node site/tests/<name>.test.cjs` for `combat`, `battles`, `questions`, `study`, `math-text`,
+`katex`, `written-quiz`, `question-banks` (10/10), `settings` (desktop and mobile),
+`site` (64/64), `title` (58/58), `hub`, `loot`, `pickers`, `armory` and `dungeon`. The picker test
+checks touch and keyboard selection, the checkmark sprite, Escape and [dark mode](docs/lobby/language-dark.png). Browser tests used Playwright with local Chromium and synthetic
+profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.html` served by
+`python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
+
+The mobile viewport test plays Stewart 1, checks a short pool, forces one boss timeout by
+advancing the browser clock, selects extended time, defeats the Combinatorics field twice and
+the island once, then reloads at 1,115 XP. All covered encounter decks run in pure tests.
+The final victory test uses a separate one-book fixture. The actual final remains locked.
+The loot browser test forces a drop, checks zero replay XP, equips the weapon and cloak, reloads,
+checks real boss damage and verifies the [tutorial notice](docs/lobby/equipped.png) at 390px.
+The armory browser test seeds synthetic victories and checks a cancelled purchase, a confirmed
+purchase, persistence, a real wrong answer at 82 HP, map crown navigation and unequipping in
+English dark mode at 320px and 200% UI scale. The dungeon test verifies the first mastery
+notice and its absence on rematch. Pure tests cover every armor tier, invalid imports, regional
+mastery, timeout mitigation, chance boundaries and progression for every source. The cloud browser
+blocked file URLs, so static checks used the loopback copy. No physical phone, Safari, live
+data or deployment was used.
+
 ## Startup
 
 The initial loading layer owns the screen until the game has rendered. Native progress follows

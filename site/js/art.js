@@ -257,7 +257,7 @@ MA.art = (() => {
     const P = isNight ? NIGHT : DAY, s = surface(base.w, base.h), { W, H, prov, cls, coast } = world;
     s.px.set(base.px);
     // Locked provinces: blank parchment (terra incognita), a dragon doodle and a wax seal.
-    const locked = new Set(world.provinces.map((p, i) => map.game.state(p.key) === 'locked' ? i + 1 : 0).filter(Boolean));
+    const locked = new Set(world.provinces.map((p, i) => map.unexploredLand(p.key) ? i + 1 : 0).filter(Boolean));
     if (locked.size) {
       const paper = paperMaker(W, H, P);
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
