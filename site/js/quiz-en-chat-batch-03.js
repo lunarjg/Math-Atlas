@@ -3762,5 +3762,465 @@ MA.quizEnglish.register({
       "Always a PID",
       "Always a field"
     ]
+  },
+  "ant.integer.rational": {
+    "source": [
+      "유리수 3/2가 algebraic integer인가?",
+      "ℚ의 algebraic integers는 ℤ이다.",
+      "아니다",
+      "그렇다",
+      "부호에 따라 달라진다"
+    ],
+    "en": [
+      "Is the rational number \\(3/2\\) an algebraic integer?",
+      "The algebraic integers in \\(\\mathbb Q\\) are precisely \\(\\mathbb Z\\).",
+      "No",
+      "Yes",
+      "It depends on its sign."
+    ]
+  },
+  "ant.norm.norm": {
+    "source": [
+      "ℚ(√2)에서 N(3+√2)는?",
+      "(3+√2)(3−√2)=7이다."
+    ],
+    "en": [
+      "In \\(\\mathbb Q(\\sqrt2)\\), what is \\(N(3+\\sqrt2)\\)?",
+      "\\((3+\\sqrt2)(3-\\sqrt2)=7\\)."
+    ]
+  },
+  "ant.norm.trace": {
+    "source": [
+      "ℚ(√3)에서 Tr(2−√3)는?",
+      "켤레 둘의 합이다."
+    ],
+    "en": [
+      "In \\(\\mathbb Q(\\sqrt3)\\), what is \\(\\operatorname{Tr}(2-\\sqrt3)\\)?",
+      "It is the sum of the two conjugates."
+    ]
+  },
+  "ant.norm.normi": {
+    "source": [
+      "ℚ(i)에서 N(2+3i)는?",
+      "2²+3²=13이다."
+    ],
+    "en": [
+      "In \\(\\mathbb Q(i)\\), what is \\(N(2+3i)\\)?",
+      "\\(2^2+3^2=13\\)."
+    ]
+  },
+  "ant.norm.tracei": {
+    "source": [
+      "ℚ(i)에서 Tr(−4+7i)는?",
+      "실수부의 두 배이다."
+    ],
+    "en": [
+      "In \\(\\mathbb Q(i)\\), what is \\(\\operatorname{Tr}(-4+7i)\\)?",
+      "It is twice the real part."
+    ]
+  },
+  "ant.norm.scalar": {
+    "source": [
+      "degree 3 number field에서 N(2)는?",
+      "scalar multiplication의 determinant는 2³이다."
+    ],
+    "en": [
+      "In a number field of degree 3, what is \\(N(2)\\)?",
+      "The determinant of scalar multiplication by 2 is \\(2^3\\)."
+    ]
+  },
+  "ant.norm.scalartrace": {
+    "source": [
+      "degree 4 number field에서 Tr(−3)는?",
+      "−3I의 trace이다."
+    ],
+    "en": [
+      "In a number field of degree 4, what is \\(\\operatorname{Tr}(-3)\\)?",
+      "It is the trace of \\(-3I\\)."
+    ]
+  },
+  "ant.norm.disc": {
+    "source": [
+      "ℚ(√5)의 field discriminant는?",
+      "squarefree d≡1 mod 4이면 discriminant=d이다."
+    ],
+    "en": [
+      "What is the field discriminant of \\(\\mathbb Q(\\sqrt5)\\)?",
+      "For squarefree \\(d\\equiv1\\pmod4\\), the discriminant is \\(d\\)."
+    ]
+  },
+  "ant.norm.disci": {
+    "source": [
+      "ℚ(i)의 field discriminant는?",
+      "d=−1은 1 mod 4가 아니므로 4d이다."
+    ],
+    "en": [
+      "What is the field discriminant of \\(\\mathbb Q(i)\\)?",
+      "Since \\(d=-1\\) is not congruent to 1 modulo 4, the discriminant is \\(4d\\)."
+    ]
+  },
+  "ant.norm.discbasis": {
+    "source": [
+      "ℚ(√2)의 basis {1,√2}의 discriminant는?",
+      "trace pairing matrix diag(2,4)의 determinant이다."
+    ],
+    "en": [
+      "What is the discriminant of the basis \\(\\{1,\\sqrt2\\}\\) of \\(\\mathbb Q(\\sqrt2)\\)?",
+      "It is the determinant of the trace-pairing matrix \\(\\operatorname{diag}(2,4)\\)."
+    ]
+  },
+  "ant.norm.mult": {
+    "source": [
+      "field norm의 성질은?",
+      "multiplication maps의 determinant이다.",
+      "N(ab)=N(a)N(b)",
+      "N(a+b)=N(a)+N(b) 항상",
+      "N(a)=Tr(a) 항상"
+    ],
+    "en": [
+      "Which property does the field norm satisfy?",
+      "The norm is the determinant of the multiplication map.",
+      "\\(N(ab)=N(a)N(b)\\)",
+      "Always \\(N(a+b)=N(a)+N(b)\\)",
+      "Always \\(N(a)=\\operatorname{Tr}(a)\\)"
+    ]
+  },
+  "ant.dedekind.factor": {
+    "source": [
+      "Dedekind domain의 모든 비영 proper ideal은?",
+      "ideal factorization theorem이다.",
+      "비영 prime ideals의 유일한 유한 곱",
+      "항상 principal",
+      "항상 prime"
+    ],
+    "en": [
+      "What is true of every nonzero proper ideal of a Dedekind domain?",
+      "This is the ideal factorization theorem.",
+      "It is uniquely a finite product of nonzero prime ideals, up to order.",
+      "It is always principal.",
+      "It is always prime."
+    ]
+  },
+  "ant.dedekind.invert": {
+    "source": [
+      "Dedekind domain의 비영 fractional ideal은?",
+      "fractional ideals가 군을 이룬다.",
+      "invertible",
+      "항상 integral ideal",
+      "항상 principal"
+    ],
+    "en": [
+      "What is true of a nonzero fractional ideal of a Dedekind domain?",
+      "The nonzero fractional ideals form a group.",
+      "It is invertible.",
+      "It is always an integral ideal.",
+      "It is always principal."
+    ]
+  },
+  "ant.dedekind.class": {
+    "source": [
+      "ideal class group이 trivial인 Dedekind domain은?",
+      "모든 비영 ideal이 principal이다.",
+      "PID",
+      "항상 field",
+      "항상 finite ring"
+    ],
+    "en": [
+      "What is a Dedekind domain with trivial ideal class group?",
+      "Every nonzero ideal is principal.",
+      "A PID",
+      "Always a field",
+      "Always a finite ring"
+    ]
+  },
+  "ant.dedekind.local": {
+    "source": [
+      "Dedekind domain을 비영 prime에서 localization하면?",
+      "국소적으로 discrete valuation ring이다.",
+      "DVR",
+      "항상 field",
+      "항상 영환"
+    ],
+    "en": [
+      "What is the localization of a Dedekind domain at a nonzero prime ideal?",
+      "Locally, it is a discrete valuation ring.",
+      "A discrete valuation ring",
+      "Always a field",
+      "Always the zero ring"
+    ]
+  },
+  "ant.dedekind.prime": {
+    "source": [
+      "maximal이 아닌 비영 prime이 Dedekind domain에 존재하는가?",
+      "Krull dimension 1이다.",
+      "존재하지 않는다",
+      "항상 존재한다",
+      "모든 prime이 그렇다"
+    ],
+    "en": [
+      "Does a Dedekind domain have a nonzero prime ideal that is not maximal?",
+      "Its Krull dimension is 1.",
+      "No",
+      "Yes, always",
+      "Every prime ideal has this property."
+    ]
+  },
+  "ant.dedekind.multiply": {
+    "source": [
+      "I=p²q, J=pq³ (p,q 서로 다른 prime ideals)일 때 IJ에서 p,q 지수는?",
+      "ideal 곱에서 지수를 더한다."
+    ],
+    "en": [
+      "Let \\(I=\\mathfrak p^2\\mathfrak q\\) and \\(J=\\mathfrak p\\mathfrak q^3\\), where \\(\\mathfrak p,\\mathfrak q\\) are distinct prime ideals. What are the exponents of \\(\\mathfrak p,\\mathfrak q\\) in \\(IJ\\)?",
+      "Add the exponents when multiplying ideals."
+    ]
+  },
+  "ant.dedekind.sum": {
+    "source": [
+      "서로 다른 prime ideals p,q에 대해 I=p²q, J=pq³일 때 I+J에서 p,q 지수는?",
+      "ideal 합은 각 valuation의 최소값이다."
+    ],
+    "en": [
+      "For distinct prime ideals \\(\\mathfrak p,\\mathfrak q\\), let \\(I=\\mathfrak p^2\\mathfrak q\\) and \\(J=\\mathfrak p\\mathfrak q^3\\). What are their respective exponents in \\(I+J\\)?",
+      "The sum of ideals takes the minimum of each valuation."
+    ]
+  },
+  "ant.dedekind.intersection": {
+    "source": [
+      "I=p²q, J=pq³의 I∩J에서 p,q 지수는?",
+      "ideal 교집합은 각 valuation의 최대값이다."
+    ],
+    "en": [
+      "For \\(I=\\mathfrak p^2\\mathfrak q\\) and \\(J=\\mathfrak p\\mathfrak q^3\\), what are the exponents of \\(\\mathfrak p,\\mathfrak q\\) in \\(I\\cap J\\)?",
+      "The intersection of ideals takes the maximum of each valuation."
+    ]
+  },
+  "ant.ramification.degree": {
+    "source": [
+      "number field extension L/K에서 prime p의 e_i,f_i에 대한 기본 등식은?",
+      "ideal norm 또는 residue degree를 이용한다.",
+      "Σ e_i f_i=[L:K]",
+      "Σ e_i+f_i=[L:K]",
+      "모든 e_i=f_i"
+    ],
+    "en": [
+      "For an extension \\(L/K\\) of number fields, what is the fundamental identity for the ramification indices \\(e_i\\) and residue degrees \\(f_i\\) over a prime \\(\\mathfrak p\\)?",
+      "Use ideal norms or residue degrees.",
+      "\\(\\sum_i e_i f_i=[L:K]\\)",
+      "\\(\\sum_i e_i+f_i=[L:K]\\)",
+      "All \\(e_i=f_i\\)."
+    ]
+  },
+  "ant.ramification.galois": {
+    "source": [
+      "finite Galois extension에서 p 위 prime들의 ramification indices와 residue degrees는?",
+      "Galois group의 transitive action 때문이다.",
+      "각각 서로 같다",
+      "모두 반드시 1",
+      "항상 서로 다르다"
+    ],
+    "en": [
+      "In a finite Galois extension, how do the ramification indices and residue degrees of primes above \\(\\mathfrak p\\) compare?",
+      "This follows from the transitive action of the Galois group.",
+      "The ramification indices are all equal, and the residue degrees are all equal.",
+      "They must all be 1.",
+      "They are always distinct."
+    ]
+  },
+  "ant.ramification.split": {
+    "source": [
+      "degree 4 extension에서 p가 완전히 split하면 p 위 prime 개수는?",
+      "모든 e=f=1이다."
+    ],
+    "en": [
+      "If \\(\\mathfrak p\\) splits completely in an extension of degree 4, how many primes lie above it?",
+      "All ramification indices and residue degrees are 1."
+    ]
+  },
+  "ant.ramification.inert": {
+    "source": [
+      "degree 3 extension에서 p가 inert라면 residue degree는?",
+      "유일한 prime이고 e=1이다."
+    ],
+    "en": [
+      "If \\(\\mathfrak p\\) is inert in an extension of degree 3, what is its residue degree?",
+      "There is a unique prime above it, and \\(e=1\\)."
+    ]
+  },
+  "ant.ramification.total": {
+    "source": [
+      "degree 5 extension에서 p가 totally ramified라면 ramification index는?",
+      "유일한 prime이며 f=1이다."
+    ],
+    "en": [
+      "If \\(\\mathfrak p\\) is totally ramified in an extension of degree 5, what is its ramification index?",
+      "There is a unique prime above it, and \\(f=1\\)."
+    ]
+  },
+  "ant.ramification.unram": {
+    "source": [
+      "prime p가 unramified라는 조건은?",
+      "ramification index가 1인 조건이다.",
+      "모든 e_i=1",
+      "모든 f_i=1",
+      "prime이 반드시 inert"
+    ],
+    "en": [
+      "What is the condition for a prime \\(\\mathfrak p\\) to be unramified?",
+      "Every ramification index must be 1.",
+      "All \\(e_i=1\\).",
+      "All \\(f_i=1\\).",
+      "The prime must be inert."
+    ]
+  },
+  "ant.ramification.quadratic": {
+    "source": [
+      "ℚ(i)에서 유리소수 5의 분해 유형은?",
+      "5≡1 mod 4이고 5=(2+i)(2−i)이다.",
+      "split",
+      "inert",
+      "ramified"
+    ],
+    "en": [
+      "How does the rational prime 5 factor in \\(\\mathbb Q(i)\\)?",
+      "\\(5\\equiv1\\pmod4\\) and \\(5=(2+i)(2-i)\\).",
+      "It splits.",
+      "It is inert.",
+      "It ramifies."
+    ]
+  },
+  "ant.ramification.two": {
+    "source": [
+      "ℚ(i)에서 유리소수 2의 분해 유형은?",
+      "2=−i(1+i)²이다.",
+      "ramified",
+      "split into distinct primes",
+      "inert"
+    ],
+    "en": [
+      "How does the rational prime 2 factor in \\(\\mathbb Q(i)\\)?",
+      "\\(2=-i(1+i)^2\\).",
+      "It ramifies.",
+      "It splits into distinct primes.",
+      "It is inert."
+    ]
+  },
+  "ant.padic.val": {
+    "source": [
+      "v₃(81/10)의 값은?",
+      "81=3⁴이고 10은 3과 서로소이다."
+    ],
+    "en": [
+      "What is \\(v_3(81/10)\\)?",
+      "\\(81=3^4\\), and 10 is relatively prime to 3."
+    ]
+  },
+  "ant.padic.valneg": {
+    "source": [
+      "v₂(3/32)의 값은?",
+      "분모가 2⁵이다."
+    ],
+    "en": [
+      "What is \\(v_2(3/32)\\)?",
+      "The denominator is \\(2^5\\)."
+    ]
+  },
+  "ant.padic.abs": {
+    "source": [
+      "5-adic absolute value ∣25∣₅는?",
+      "정의는 p^(−v_p(x))이다."
+    ],
+    "en": [
+      "What is the 5-adic absolute value \\(\\lvert25\\rvert_5\\)?",
+      "The definition is \\(p^{-v_p(x)}\\)."
+    ]
+  },
+  "ant.padic.ultra": {
+    "source": [
+      "p-adic norm의 ultrametric inequality는?",
+      "v_p(x+y)≥min(v_p(x),v_p(y))이다.",
+      "∣x+y∣ₚ≤max(∣x∣ₚ,∣y∣ₚ)",
+      "∣x+y∣ₚ≥∣x∣ₚ+∣y∣ₚ 항상",
+      "∣x+y∣ₚ=0 항상"
+    ],
+    "en": [
+      "What is the ultrametric inequality for the \\(p\\)-adic absolute value?",
+      "\\(v_p(x+y)\\ge\\min(v_p(x),v_p(y))\\).",
+      "\\(\\lvert x+y\\rvert_p\\le\\max(\\lvert x\\rvert_p,\\lvert y\\rvert_p)\\)",
+      "Always \\(\\lvert x+y\\rvert_p\\ge\\lvert x\\rvert_p+\\lvert y\\rvert_p\\)",
+      "Always \\(\\lvert x+y\\rvert_p=0\\)"
+    ]
+  },
+  "ant.padic.converge": {
+    "source": [
+      "ℚ₃에서 수열 3ⁿ의 극한은?",
+      "norm 3⁻ⁿ이 0으로 간다."
+    ],
+    "en": [
+      "What is the limit of the sequence \\(3^n\\) in \\(\\mathbb Q_3\\)?",
+      "Its norm \\(3^{-n}\\) tends to zero."
+    ]
+  },
+  "ant.padic.unit": {
+    "source": [
+      "ℤₚ에서 unit인 원소의 valuation은?",
+      "maximal ideal pℤₚ 밖의 원소이다."
+    ],
+    "en": [
+      "What is the valuation of a unit in \\(\\mathbb Z_p\\)?",
+      "It lies outside the maximal ideal \\(p\\mathbb Z_p\\)."
+    ]
+  },
+  "ant.padic.complete": {
+    "source": [
+      "ℚₚ는 어떤 norm에 대한 ℚ의 completion인가?",
+      "p-adic metric의 완비화이다.",
+      "p-adic absolute value",
+      "일반 절댓값",
+      "trivial norm"
+    ],
+    "en": [
+      "With respect to which norm is \\(\\mathbb Q_p\\) the completion of \\(\\mathbb Q\\)?",
+      "It is the completion with respect to the \\(p\\)-adic metric.",
+      "The \\(p\\)-adic absolute value",
+      "The usual absolute value",
+      "The trivial norm"
+    ]
+  },
+  "ant.padic.series": {
+    "source": [
+      "ℚ₅에서 Σ_(n≥0)5ⁿ의 합은?",
+      "5ⁿ→0이므로 기하급수 합 1/(1−5)이다."
+    ],
+    "en": [
+      "What is the sum of \\(\\sum_{n\\ge0}5^n\\) in \\(\\mathbb Q_5\\)?",
+      "Since \\(5^n\\to0\\), the geometric series has sum \\(1/(1-5)\\)."
+    ]
+  },
+  "ant.padic.residue": {
+    "source": [
+      "ℤ₇/7ℤ₇의 원소 수는?",
+      "residue field는 F₇이다."
+    ],
+    "en": [
+      "How many elements does \\(\\mathbb Z_7/7\\mathbb Z_7\\) have?",
+      "The residue field is \\(\\mathbb F_7\\)."
+    ]
+  },
+  "ant.padic.distance": {
+    "source": [
+      "v_p(x)≠v_p(y)인 비영 x,y에 대해 v_p(x+y)는?",
+      "서로 다른 valuation이면 낮은 차수 항이 상쇄되지 않는다.",
+      "min(v_p(x),v_p(y))",
+      "max(v_p(x),v_p(y)) 항상",
+      "두 값의 합"
+    ],
+    "en": [
+      "For nonzero \\(x,y\\) with \\(v_p(x)\\ne v_p(y)\\), what is \\(v_p(x+y)\\)?",
+      "When the valuations differ, the term of lower valuation cannot cancel.",
+      "\\(\\min(v_p(x),v_p(y))\\)",
+      "Always \\(\\max(v_p(x),v_p(y))\\)",
+      "The sum of the two valuations"
+    ]
   }
 });
