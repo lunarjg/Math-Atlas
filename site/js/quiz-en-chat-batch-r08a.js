@@ -380,5 +380,375 @@ MA.quizEnglish.register({
       "Always \\(R/(f)\\)",
       "\\(fR\\)"
     ]
+  },
+  "next.scheme.q05": {
+    "source": [
+      "Spec k (k field)의 points 수는?",
+      "유일한 prime ideal은 (0)이다."
+    ],
+    "en": [
+      "How many points does \\(\\operatorname{Spec}k\\) have when \\(k\\) is a field?",
+      "The unique prime ideal is \\((0)\\)."
+    ]
+  },
+  "next.scheme.q06": {
+    "source": [
+      "Spec Z에서 generic point는?",
+      "V(0)=Spec Z이다.",
+      "(0)",
+      "(2)",
+      "(1)"
+    ],
+    "en": [
+      "What is the generic point of \\(\\operatorname{Spec}\\mathbb Z\\)?",
+      "\\(V(0)=\\operatorname{Spec}\\mathbb Z\\).",
+      "\\((0)\\)",
+      "\\((2)\\)",
+      "\\((1)\\)"
+    ]
+  },
+  "next.scheme.q07": {
+    "source": [
+      "Spec(k×k)의 underlying topological space는?",
+      "두 factors의 spectra의 disjoint union이다.",
+      "두 점의 discrete space",
+      "한 점",
+      "connected infinite space"
+    ],
+    "en": [
+      "What is the underlying topological space of \\(\\operatorname{Spec}(k\\times k)\\)?",
+      "It is the disjoint union of the spectra of the two factors.",
+      "A discrete two-point space.",
+      "A single point.",
+      "An infinite connected space."
+    ]
+  },
+  "next.scheme.q08": {
+    "source": [
+      "R에서 f가 unit이면 D(f)는?",
+      "proper prime ideal은 unit을 포함하지 않는다.",
+      "Spec R 전체",
+      "공집합",
+      "maximal ideals만"
+    ],
+    "en": [
+      "If \\(f\\) is a unit in \\(R\\), what is \\(D(f)\\)?",
+      "A proper prime ideal contains no units.",
+      "All of \\(\\operatorname{Spec}R\\).",
+      "The empty set.",
+      "Only the maximal ideals."
+    ]
+  },
+  "next.math-concepts.q01": {
+    "source": [
+      "mathematical invariant의 뜻은?",
+      "어떤 동치에 대한 invariant인지 명시한다.",
+      "지정된 equivalence 또는 transformation 아래 보존되는 quantity",
+      "항상 정수인 quantity",
+      "모든 함수"
+    ],
+    "en": [
+      "What is a mathematical invariant?",
+      "One must specify the equivalence under which it is invariant.",
+      "A quantity preserved under a specified equivalence or transformation.",
+      "A quantity that is always an integer.",
+      "Every function."
+    ]
+  },
+  "next.math-concepts.q02": {
+    "source": [
+      "necessary condition P for Q의 논리식은?",
+      "Q가 성립하려면 P가 필요하다.",
+      "Q⇒P",
+      "P⇒Q",
+      "P와 Q는 항상 동치"
+    ],
+    "en": [
+      "What is the logical expression for the assertion that \\(P\\) is a necessary condition for \\(Q\\)?",
+      "For \\(Q\\) to hold, \\(P\\) must hold.",
+      "\\(Q\\Rightarrow P\\)",
+      "\\(P\\Rightarrow Q\\)",
+      "\\(P\\) and \\(Q\\) are always equivalent."
+    ]
+  },
+  "next.math-concepts.q03": {
+    "source": [
+      "sufficient condition P for Q의 논리식은?",
+      "P가 성립하면 Q가 보장된다.",
+      "P⇒Q",
+      "Q⇒P",
+      "¬P⇒Q 항상"
+    ],
+    "en": [
+      "What is the logical expression for the assertion that \\(P\\) is a sufficient condition for \\(Q\\)?",
+      "If \\(P\\) holds, then \\(Q\\) is guaranteed to hold.",
+      "\\(P\\Rightarrow Q\\)",
+      "\\(Q\\Rightarrow P\\)",
+      "Always \\(\\neg P\\Rightarrow Q\\)"
+    ]
+  },
+  "next.math-concepts.q04": {
+    "source": [
+      "P⇒Q의 contrapositive는?",
+      "원 명제와 논리적으로 동치이다.",
+      "¬Q⇒¬P",
+      "Q⇒P",
+      "¬P⇒¬Q"
+    ],
+    "en": [
+      "What is the contrapositive of \\(P\\Rightarrow Q\\)?",
+      "It is logically equivalent to the original statement.",
+      "\\(\\neg Q\\Rightarrow\\neg P\\)",
+      "\\(Q\\Rightarrow P\\)",
+      "\\(\\neg P\\Rightarrow\\neg Q\\)"
+    ]
+  },
+  "next.math-concepts.q05": {
+    "source": [
+      "정사각형이라는 조건은 직사각형이라는 조건에 대해?",
+      "모든 정사각형은 직사각형이지만 역은 아니다.",
+      "sufficient, not necessary",
+      "necessary, not sufficient",
+      "neither"
+    ],
+    "en": [
+      "How is being a square related to being a rectangle?",
+      "Every square is a rectangle, but the converse is false.",
+      "Sufficient but not necessary.",
+      "Necessary but not sufficient.",
+      "Neither."
+    ]
+  },
+  "next.math-concepts.q06": {
+    "source": [
+      "짝수라는 조건은 4의 배수라는 조건에 대해?",
+      "2는 4의 배수가 아니다.",
+      "necessary, not sufficient",
+      "sufficient, not necessary",
+      "neither"
+    ],
+    "en": [
+      "How is being even related to being a multiple of \\(4\\)?",
+      "\\(2\\) is not a multiple of \\(4\\).",
+      "Necessary but not sufficient.",
+      "Sufficient but not necessary.",
+      "Neither."
+    ]
+  },
+  "next.math-concepts.q07": {
+    "source": [
+      "P⇒Q와 Q⇒R로부터 반드시 성립하는 것은?",
+      "implication의 transitivity이다.",
+      "P⇒R",
+      "R⇒P",
+      "Q⇒¬R"
+    ],
+    "en": [
+      "What necessarily follows from \\(P\\Rightarrow Q\\) and \\(Q\\Rightarrow R\\)?",
+      "Implication is transitive.",
+      "\\(P\\Rightarrow R\\)",
+      "\\(R\\Rightarrow P\\)",
+      "\\(Q\\Rightarrow\\neg R\\)"
+    ]
+  },
+  "next.math-concepts.q08": {
+    "source": [
+      "universal statement ∀x P(x)를 반박하는 데 필요한 것은?",
+      "counterexample 하나면 충분하다.",
+      "P(x)가 거짓인 하나의 x",
+      "모든 x에서 거짓",
+      "P(x)가 참인 하나의 x"
+    ],
+    "en": [
+      "What is needed to refute a universal statement \\(\\forall x\\,P(x)\\)?",
+      "A single counterexample suffices.",
+      "One \\(x\\) for which \\(P(x)\\) is false.",
+      "\\(P(x)\\) is false for every \\(x\\).",
+      "One \\(x\\) for which \\(P(x)\\) is true."
+    ]
+  },
+  "next.qinteger.q01": {
+    "source": [
+      "q-integer [n]_q를 1+q+⋯+q^(n−1) convention으로 정의하면 q≠1에서?",
+      "finite geometric sum이다.",
+      "(1−qⁿ)/(1−q)",
+      "(1+qⁿ)/(1+q)",
+      "nq"
+    ],
+    "en": [
+      "If the \\(q\\)-integer \\([n]_q\\) is defined by \\(1+q+\\cdots+q^{n-1}\\), what is its formula for \\(q\\ne1\\)?",
+      "It is a finite geometric sum.",
+      "\\(\\frac{1-q^n}{1-q}\\)",
+      "\\(\\frac{1+q^n}{1+q}\\)",
+      "\\(nq\\)"
+    ]
+  },
+  "next.qinteger.q02": {
+    "source": [
+      "같은 convention의 q-factorial [n]_q!는?",
+      "q-integer들의 곱이다.",
+      "∏_{j=1}^n [j]_q",
+      "Σ_{j=1}^n [j]_q",
+      "[n!]_q 항상"
+    ],
+    "en": [
+      "Under the same convention, what is the \\(q\\)-factorial \\([n]_q!\\)?",
+      "It is the product of the \\(q\\)-integers.",
+      "\\(\\prod_{j=1}^n[j]_q\\)",
+      "\\(\\sum_{j=1}^n[j]_q\\)",
+      "Always \\([n!]_q\\)"
+    ]
+  },
+  "next.qinteger.q03": {
+    "source": [
+      "q를 indeterminate로 볼 때 0≤k≤n인 Gaussian binomial coefficient [n choose k]_q의 product formula는?",
+      "정수계수 polynomial로 확장된다.",
+      "∏_{j=0}^{k−1}(1−q^(n−j))/(1−q^(k−j))",
+      "n!/(k!(n−k)!) 항상",
+      "q^(nk)"
+    ],
+    "en": [
+      "Treating \\(q\\) as an indeterminate, what is the product formula for the Gaussian binomial coefficient \\(\\binom{n}{k}_q\\), where \\(0\\le k\\le n\\)?",
+      "It extends to a polynomial with integer coefficients.",
+      "\\(\\prod_{j=0}^{k-1}\\frac{1-q^{n-j}}{1-q^{k-j}}\\)",
+      "Always \\(\\frac{n!}{k!(n-k)!}\\)",
+      "\\(q^{nk}\\)"
+    ]
+  },
+  "next.qinteger.q04": {
+    "source": [
+      "prime power q에서 Gaussian binomial [n choose k]_q는 무엇을 세는가?",
+      "finite-field Grassmannian의 점이다.",
+      "F_q^n의 k-dimensional subspaces",
+      "ordered k-tuples 전체",
+      "F_q^n의 vectors 전체"
+    ],
+    "en": [
+      "For a prime power \\(q\\), what does the Gaussian binomial coefficient \\(\\binom{n}{k}_q\\) count?",
+      "It counts points of a Grassmannian over a finite field.",
+      "The \\(k\\)-dimensional subspaces of \\(\\mathbb F_q^n\\).",
+      "All ordered \\(k\\)-tuples.",
+      "All vectors of \\(\\mathbb F_q^n\\)."
+    ]
+  },
+  "next.qinteger.q05": {
+    "source": [
+      "위 geometric-sum convention에서 [4]_2는?",
+      "1+2+4+8이다."
+    ],
+    "en": [
+      "Under the geometric-sum convention above, what is \\([4]_2\\)?",
+      "It is \\(1+2+4+8\\)."
+    ]
+  },
+  "next.qinteger.q06": {
+    "source": [
+      "Gaussian binomial [3 choose 1]_3의 값은?",
+      "(27−1)/(3−1)이다."
+    ],
+    "en": [
+      "What is the value of the Gaussian binomial coefficient \\(\\binom{3}{1}_3\\)?",
+      "It is \\((27-1)/(3-1)\\)."
+    ]
+  },
+  "next.qinteger.q07": {
+    "source": [
+      "F₂⁴의 2-dimensional subspaces 수는?",
+      "(15·14)/(3·2)=35이다."
+    ],
+    "en": [
+      "How many \\(2\\)-dimensional subspaces does \\(\\mathbb F_2^4\\) have?",
+      "\\((15\\cdot14)/(3\\cdot2)=35\\)."
+    ]
+  },
+  "next.qinteger.q08": {
+    "source": [
+      "geometric-sum q-integer [n]_q의 q→1 극한은?",
+      "n개의 항이 모두 1로 수렴한다.",
+      "n",
+      "n²",
+      "0"
+    ],
+    "en": [
+      "What is the limit of the geometric-sum \\(q\\)-integer \\([n]_q\\) as \\(q\\to1\\)?",
+      "All \\(n\\) terms converge to \\(1\\).",
+      "\\(n\\)",
+      "\\(n^2\\)",
+      "\\(0\\)"
+    ]
+  },
+  "next.functional-dual.q01": {
+    "source": [
+      "normed space X의 continuous dual X*란?",
+      "bounded linear functionals이다.",
+      "continuous scalar-valued linear functionals의 vector space",
+      "모든 nonlinear maps",
+      "X의 algebraic basis"
+    ],
+    "en": [
+      "What is the continuous dual \\(X^*\\) of a normed space \\(X\\)?",
+      "It consists of bounded linear functionals.",
+      "The vector space of continuous scalar-valued linear functionals.",
+      "All nonlinear maps.",
+      "An algebraic basis of \\(X\\)."
+    ]
+  },
+  "next.functional-dual.q02": {
+    "source": [
+      "bounded linear functional ℓ의 norm은?",
+      "operator norm이다.",
+      "sup_{‖x‖≤1}|ℓ(x)|",
+      "ℓ(0)",
+      "항상 1"
+    ],
+    "en": [
+      "What is the norm of a bounded linear functional \\(\\ell\\)?",
+      "It is the operator norm.",
+      "\\(\\sup_{\\|x\\|\\le1}|\\ell(x)|\\)",
+      "\\(\\ell(0)\\)",
+      "Always \\(1\\)"
+    ]
+  },
+  "next.functional-dual.q03": {
+    "source": [
+      "weak topology σ(X,X*)의 defining convergence는?",
+      "continuous dual에 의한 initial topology이다.",
+      "모든 ℓ∈X*에 대해 ℓ(x_α)→ℓ(x)",
+      "norm convergence와 동일",
+      "한 functional에서만 수렴"
+    ],
+    "en": [
+      "What convergence condition characterizes the weak topology \\(\\sigma(X,X^*)\\)?",
+      "It is the initial topology induced by the continuous dual.",
+      "\\(\\ell(x_\\alpha)\\to\\ell(x)\\) for every \\(\\ell\\in X^*\\).",
+      "The same as norm convergence.",
+      "Convergence under just one functional."
+    ]
+  },
+  "next.functional-dual.q04": {
+    "source": [
+      "Hahn–Banach theorem이 normed space에서 보장하는 것은?",
+      "같은 norm으로 연장한다.",
+      "bounded linear functional의 norm-preserving extension",
+      "모든 nonlinear map의 unique extension",
+      "모든 subspace가 complemented"
+    ],
+    "en": [
+      "What does the Hahn–Banach theorem guarantee in a normed space?",
+      "The extension has the same norm.",
+      "A norm-preserving extension of a bounded linear functional.",
+      "A unique extension of every nonlinear map.",
+      "Every subspace is complemented."
+    ]
+  },
+  "next.functional-dual.q05": {
+    "source": [
+      "Euclidean R²에서 ℓ(x,y)=3x+4y의 norm은?",
+      "Cauchy–Schwarz 및 (3,4) 방향의 등호이다."
+    ],
+    "en": [
+      "What is the norm of \\(\\ell(x,y)=3x+4y\\) on Euclidean \\(\\mathbb R^2\\)?",
+      "Apply Cauchy–Schwarz, with equality in the direction of \\((3,4)\\)."
+    ]
   }
 });
