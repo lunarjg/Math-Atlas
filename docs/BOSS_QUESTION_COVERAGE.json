@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 5657,
-    "distinctPrompts": 5510,
+    "registeredIds": 5909,
+    "distinctPrompts": 5762,
     "rolesById": {
-      "chapter": 4053,
+      "chapter": 4305,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 3937,
+      "chapter": 4189,
       "shared": 1292,
       "synthesis": 281
     },
@@ -23,16 +23,16 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 5594,
-    "assignedDistinctPrompts": 5448,
+    "assignedIds": 5855,
+    "assignedDistinctPrompts": 5709,
     "assignedDistinctRole": {
-      "chapter": 3875,
+      "chapter": 4136,
       "shared": 1292,
       "synthesis": 281
     },
     "assignedBossWritten": 467,
-    "unassignedIds": 63,
-    "unassignedDistinctPrompts": 62,
+    "unassignedIds": 54,
+    "unassignedDistinctPrompts": 53,
     "fieldsWithFifteenCandidates": 51
   },
   "byBook": [
@@ -112,7 +112,7 @@
       "id": "fraleigh",
       "field": "general-algebra",
       "totalChapters": 57,
-      "coveredChapters": 30,
+      "coveredChapters": 56,
       "candidates": 56,
       "synthesis": 15
     },
@@ -800,9 +800,9 @@
       "id": "aluffi",
       "field": "general-algebra",
       "totalChapters": 9,
-      "coveredChapters": 7,
-      "candidates": 33,
-      "synthesis": 8
+      "coveredChapters": 9,
+      "candidates": 36,
+      "synthesis": 11
     },
     {
       "id": "apostol-ant",
