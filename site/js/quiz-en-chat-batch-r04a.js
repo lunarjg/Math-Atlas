@@ -1126,5 +1126,369 @@ MA.quizEnglish.register({
       "Always \\(H_n(X;k)\\oplus H_n(Y;k)\\)",
       "Always \\(H_n(X;k)\\otimes H_n(Y;k)\\)"
     ]
+  },
+  "at.product.torus3": {
+    "source": [
+      "T³의 rational Betti numbers를 0,1,2,3차 순으로 입력하라.",
+      "각 S¹ factor의 Poincaré polynomial 1+t를 곱한다."
+    ],
+    "en": [
+      "Enter the rational Betti numbers of \\(T^3\\) in degrees \\(0,1,2,3\\), in that order.",
+      "Multiply the Poincaré polynomials \\(1+t\\) of the \\(S^1\\) factors."
+    ]
+  },
+  "at.product.spheres": {
+    "source": [
+      "S²×S³의 rational homology가 nonzero인 degree 집합은?",
+      "Künneth theorem으로 0,2와 0,3을 더한다."
+    ],
+    "en": [
+      "In which degrees is the rational homology of \\(S^2\\times S^3\\) nonzero?",
+      "By the Künneth theorem, add degrees from \\(\\{0,2\\}\\) and \\(\\{0,3\\}\\)."
+    ]
+  },
+  "at.product.cupdegree": {
+    "source": [
+      "a∈H²(X),b∈H³(X)의 cup product degree는?",
+      "cup product가 graded multiplication이다."
+    ],
+    "en": [
+      "If \\(a\\in H^2(X)\\) and \\(b\\in H^3(X)\\), what is the degree of their cup product?",
+      "The cup product is a graded multiplication."
+    ]
+  },
+  "at.product.commute": {
+    "source": [
+      "a∈H^p(X;ℤ),b∈H^q(X;ℤ)의 graded commutativity는?",
+      "degree parity가 부호를 정한다.",
+      "a∪b=(−1)^(pq)b∪a",
+      "a∪b=b∪a 항상",
+      "a∪b=0 항상"
+    ],
+    "en": [
+      "What is graded commutativity for \\(a\\in H^p(X;\\mathbb Z)\\) and \\(b\\in H^q(X;\\mathbb Z)\\)?",
+      "The parities of the degrees determine the sign.",
+      "\\(a\\smile b=(-1)^{pq}b\\smile a\\)",
+      "Always \\(a\\smile b=b\\smile a\\)",
+      "Always \\(a\\smile b=0\\)"
+    ]
+  },
+  "at.product.naturality": {
+    "source": [
+      "continuous f:X→Y의 cohomology pullback은 cup product에 대해?",
+      "cohomology ring homomorphism이다.",
+      "f*(a∪b)=f*a∪f*b",
+      "f*(a∪b)=0 항상",
+      "f*가 degree를 항상 두 배로"
+    ],
+    "en": [
+      "How does the cohomology pullback of a continuous map \\(f:X\\to Y\\) interact with the cup product?",
+      "It is a cohomology ring homomorphism.",
+      "\\(f^*(a\\smile b)=f^*a\\smile f^*b\\)",
+      "Always \\(f^*(a\\smile b)=0\\)",
+      "\\(f^*\\) always doubles the degree."
+    ]
+  },
+  "at.product.unit": {
+    "source": [
+      "nonempty connected X의 H*(X;ℤ)에서 cup product unit은?",
+      "degree 0 unit이다.",
+      "H⁰의 constant class 1",
+      "H¹의 임의 원소",
+      "영원소"
+    ],
+    "en": [
+      "What is the multiplicative identity for the cup product in \\(H^*(X;\\mathbb Z)\\) for a nonempty connected space \\(X\\)?",
+      "It is the unit in degree zero.",
+      "The constant class \\(1\\) in \\(H^0\\)",
+      "An arbitrary element of \\(H^1\\)",
+      "The zero element"
+    ]
+  },
+  "at.product.sphere": {
+    "source": [
+      "S⁴에서 양의 차수 class a∈H⁴(S⁴;ℤ)의 a²는?",
+      "H⁸(S⁴)=0이다.",
+      "0",
+      "H⁴의 생성원",
+      "H⁸의 비영 생성원"
+    ],
+    "en": [
+      "For a positive-degree class \\(a\\in H^4(S^4;\\mathbb Z)\\), what is \\(a^2\\)?",
+      "\\(H^8(S^4)=0\\).",
+      "\\(0\\)",
+      "A generator of \\(H^4\\)",
+      "A nonzero generator of \\(H^8\\)"
+    ]
+  },
+  "at.product.cp": {
+    "source": [
+      "H*(ℂP²;ℤ)의 표준 ring presentation은?",
+      "projective space의 truncated polynomial ring이다.",
+      "ℤ[u]/(u³), deg u=2",
+      "ℤ[u]/(u²), deg u=1",
+      "ℤ[u], deg u=2"
+    ],
+    "en": [
+      "What is the standard ring presentation of \\(H^*(\\mathbb CP^2;\\mathbb Z)\\)?",
+      "It is the truncated polynomial ring associated with projective space.",
+      "\\(\\mathbb Z[u]/(u^3),\\ \\deg u=2\\)",
+      "\\(\\mathbb Z[u]/(u^2),\\ \\deg u=1\\)",
+      "\\(\\mathbb Z[u],\\ \\deg u=2\\)"
+    ]
+  },
+  "at.product.rp": {
+    "source": [
+      "H*(ℝP³;F₂)의 표준 presentation은?",
+      "mod 2 projective cohomology이다.",
+      "F₂[t]/(t⁴), deg t=1",
+      "F₂[t]/(t³), deg t=2",
+      "F₂[t], deg t=1"
+    ],
+    "en": [
+      "What is the standard presentation of \\(H^*(\\mathbb RP^3;\\mathbb F_2)\\)?",
+      "This is the mod-\\(2\\) cohomology of real projective space.",
+      "\\(\\mathbb F_2[t]/(t^4),\\ \\deg t=1\\)",
+      "\\(\\mathbb F_2[t]/(t^3),\\ \\deg t=2\\)",
+      "\\(\\mathbb F_2[t],\\ \\deg t=1\\)"
+    ]
+  },
+  "ha.tensor.universal": {
+    "source": [
+      "commutative ring R 위 tensor product M⊗N의 universal property는?",
+      "tensor product는 bilinear maps를 linearize한다.",
+      "balanced bilinear maps M×N→P가 유일한 linear map으로 factor",
+      "모든 set maps가 factor",
+      "항상 direct sum"
+    ],
+    "en": [
+      "What is the universal property of the tensor product \\(M\\otimes N\\) over a commutative ring \\(R\\)?",
+      "The tensor product turns bilinear maps into linear maps.",
+      "Every balanced bilinear map \\(M\\times N\\to P\\) factors through a unique linear map from the tensor product.",
+      "Every set map factors through the tensor product.",
+      "It is always a direct sum."
+    ]
+  },
+  "ha.tensor.z": {
+    "source": [
+      "ℤ/8⊗_ℤℤ/12의 underlying group order는?",
+      "ℤ/gcd(8,12)와 동형이다."
+    ],
+    "en": [
+      "What is the order of the underlying group of \\(\\mathbb Z/8\\otimes_{\\mathbb Z}\\mathbb Z/12\\)?",
+      "It is isomorphic to \\(\\mathbb Z/\\gcd(8,12)\\)."
+    ]
+  },
+  "ha.tensor.q": {
+    "source": [
+      "ℤ/7⊗_ℤℚ는?",
+      "7이 ℚ에서 가역이므로 torsion이 사라진다.",
+      "0",
+      "ℚ",
+      "ℤ/7"
+    ],
+    "en": [
+      "What is \\(\\mathbb Z/7\\otimes_{\\mathbb Z}\\mathbb Q\\)?",
+      "Since \\(7\\) is invertible in \\(\\mathbb Q\\), the torsion disappears.",
+      "\\(0\\)",
+      "\\(\\mathbb Q\\)",
+      "\\(\\mathbb Z/7\\)"
+    ]
+  },
+  "ha.tensor.free": {
+    "source": [
+      "ℤ³⊗_ℤℤ⁴의 free rank는?",
+      "basis pairs가 tensor basis를 이룬다."
+    ],
+    "en": [
+      "What is the free rank of \\(\\mathbb Z^3\\otimes_{\\mathbb Z}\\mathbb Z^4\\)?",
+      "Pairs of basis elements give a basis of the tensor product."
+    ]
+  },
+  "ha.tensor.unit": {
+    "source": [
+      "R⊗_R M은?",
+      "r⊗m↦rm이다.",
+      "M과 자연동형",
+      "항상 R",
+      "항상 영가군"
+    ],
+    "en": [
+      "What is \\(R\\otimes_R M\\)?",
+      "The isomorphism is given by \\(r\\otimes m\\mapsto rm\\).",
+      "Naturally isomorphic to \\(M\\)",
+      "Always \\(R\\)",
+      "Always the zero module"
+    ]
+  },
+  "ha.tensor.direct": {
+    "source": [
+      "tensor product는 direct sum에 대해?",
+      "tensor functor는 left adjoint이다.",
+      "분배된다",
+      "항상 곱을 0으로 보냄",
+      "finite direct sums도 보존하지 않음"
+    ],
+    "en": [
+      "How does the tensor product interact with direct sums?",
+      "The tensor functor is a left adjoint.",
+      "It distributes over direct sums.",
+      "It always sends products to zero.",
+      "It does not preserve even finite direct sums."
+    ]
+  },
+  "ha.tensor.right": {
+    "source": [
+      "M⊗_R−는 일반적으로 어떤 exactness를 가지는가?",
+      "flatness 없이는 kernel을 보존하지 않는다.",
+      "right exact",
+      "left exact 항상",
+      "exact 항상"
+    ],
+    "en": [
+      "What exactness property does \\(M\\otimes_R-\\) have in general?",
+      "Without flatness, it need not preserve kernels.",
+      "Right exact",
+      "Always left exact",
+      "Always exact"
+    ]
+  },
+  "ha.tensor.counter": {
+    "source": [
+      "ℤ→ℤ, x↦2x에 ℤ/2를 tensor하면 induced map은?",
+      "2=0 in ℤ/2이다.",
+      "zero map",
+      "injective identity",
+      "곱하기 3"
+    ],
+    "en": [
+      "If the map \\(\\mathbb Z\\to\\mathbb Z\\), \\(x\\mapsto2x\\), is tensored with \\(\\mathbb Z/2\\), what is the induced map?",
+      "\\(2=0\\) in \\(\\mathbb Z/2\\).",
+      "The zero map",
+      "The injective identity map",
+      "Multiplication by \\(3\\)"
+    ]
+  },
+  "ha.tensor.homadj": {
+    "source": [
+      "commutative R에서 Hom_R(M⊗N,P)는?",
+      "tensor-Hom adjunction이다.",
+      "Hom_R(M,Hom_R(N,P))와 자연동형",
+      "Hom_R(P,M⊗N) 항상",
+      "M⊕N⊕P"
+    ],
+    "en": [
+      "For a commutative ring \\(R\\), what is \\(\\operatorname{Hom}_R(M\\otimes N,P)\\)?",
+      "This is the tensor–Hom adjunction.",
+      "Naturally isomorphic to \\(\\operatorname{Hom}_R(M,\\operatorname{Hom}_R(N,P))\\)",
+      "Always \\(\\operatorname{Hom}_R(P,M\\otimes N)\\)",
+      "\\(M\\oplus N\\oplus P\\)"
+    ]
+  },
+  "ha.tensor.field": {
+    "source": [
+      "3차원,5차원 vector spaces over k의 tensor product 차원은?",
+      "basis 원소의 모든 쌍을 취한다."
+    ],
+    "en": [
+      "What is the dimension of the tensor product of a \\(3\\)-dimensional and a \\(5\\)-dimensional vector space over \\(k\\)?",
+      "Take all pairs of basis elements."
+    ]
+  },
+  "ha.flat.def": {
+    "source": [
+      "R-module M이 flat이라는 뜻은?",
+      "tensor가 monomorphism까지 보존한다.",
+      "M⊗_R−가 exact",
+      "M⊗_R−가 right exact만",
+      "M이 반드시 finite"
+    ],
+    "en": [
+      "What does it mean for an \\(R\\)-module \\(M\\) to be flat?",
+      "Tensoring also preserves monomorphisms.",
+      "\\(M\\otimes_R-\\) is exact.",
+      "\\(M\\otimes_R-\\) is merely right exact.",
+      "\\(M\\) must be finite."
+    ]
+  },
+  "ha.flat.free": {
+    "source": [
+      "free module은 flat인가?",
+      "tensor가 copies의 direct sum을 취한다.",
+      "그렇다",
+      "아니다",
+      "rank 1일 때만"
+    ],
+    "en": [
+      "Is every free module flat?",
+      "Tensoring with a free module gives a direct sum of copies of the other module.",
+      "Yes.",
+      "No.",
+      "Only if it has rank \\(1\\)."
+    ]
+  },
+  "ha.flat.proj": {
+    "source": [
+      "projective module은 flat인가?",
+      "free module의 direct summand이다.",
+      "그렇다",
+      "아니다",
+      "finite rank일 때만"
+    ],
+    "en": [
+      "Is every projective module flat?",
+      "A projective module is a direct summand of a free module.",
+      "Yes.",
+      "No.",
+      "Only if it has finite rank."
+    ]
+  },
+  "ha.flat.loc": {
+    "source": [
+      "localization S⁻¹R은 R-module로?",
+      "localization functor가 exact이다.",
+      "flat",
+      "항상 projective",
+      "항상 free"
+    ],
+    "en": [
+      "What property does the localization \\(S^{-1}R\\) have as an \\(R\\)-module?",
+      "The localization functor is exact.",
+      "Flat",
+      "Always projective",
+      "Always free"
+    ]
+  },
+  "ha.flat.z": {
+    "source": [
+      "ℤ-module ℤ/5는 flat인가?",
+      "multiplication by 5 injection이 tensor 후 zero가 된다.",
+      "아니다",
+      "그렇다",
+      "5가 prime일 때만 flat"
+    ],
+    "en": [
+      "Is \\(\\mathbb Z/5\\) flat as a \\(\\mathbb Z\\)-module?",
+      "The injective multiplication-by-\\(5\\) map becomes zero after tensoring.",
+      "No.",
+      "Yes.",
+      "It is flat only when \\(5\\) is prime."
+    ]
+  },
+  "ha.flat.torsion": {
+    "source": [
+      "integral domain 위 flat module은?",
+      "nonzero r에 의한 R→R injection을 tensor한다.",
+      "torsion-free",
+      "반드시 finite",
+      "반드시 free"
+    ],
+    "en": [
+      "What property must a flat module over an integral domain have?",
+      "Tensor the injective map \\(R\\to R\\) given by multiplication by a nonzero \\(r\\).",
+      "Torsion-free",
+      "Necessarily finite",
+      "Necessarily free"
+    ]
   }
 });
