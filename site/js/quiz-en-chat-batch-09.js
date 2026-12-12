@@ -1,4 +1,4 @@
-// Authored English translations: Math Atlas batch 09 (partial).
+// Authored English translations: Math Atlas batch 09 (300 questions).
 'use strict';
 MA.quizEnglish.register({
   "fill.hitting.q02": {
@@ -3823,6 +3823,742 @@ MA.quizEnglish.register({
       "A unital associative \\(k\\)-algebra",
       "Always a field",
       "Always a commutative algebra"
+    ]
+  },
+  "depth.factorization.q01": {
+    "source": [
+      "morphism i가 p에 대한 left lifting property를 갖는다는 뜻은?",
+      "두 triangles를 commute시키는 lift가 존재한다.",
+      "모든 commutative square with i left and p right에 diagonal filler 존재",
+      "모든 square가 pullback",
+      "i와 p가 항상 inverse"
+    ],
+    "en": [
+      "What does it mean for a morphism \\(i\\) to have the left lifting property with respect to \\(p\\)?",
+      "There exists a lift making both triangles commute.",
+      "Every commutative square with \\(i\\) on the left and \\(p\\) on the right has a diagonal filler.",
+      "Every square is a pullback.",
+      "The morphisms \\(i\\) and \\(p\\) are always inverses."
+    ]
+  },
+  "depth.factorization.q02": {
+    "source": [
+      "weak factorization system (L,R)의 orthogonality 조건은?",
+      "mutual lifting properties이다.",
+      "L=LLP(R), R=RLP(L)",
+      "L과 R이 항상 disjoint",
+      "L=R=all maps 반드시"
+    ],
+    "en": [
+      "What is the orthogonality condition for a weak factorization system \\((L,R)\\)?",
+      "It consists of mutual lifting properties.",
+      "\\(L=\\operatorname{LLP}(R),\\ R=\\operatorname{RLP}(L)\\)",
+      "\\(L\\) and \\(R\\) are always disjoint.",
+      "Necessarily \\(L=R=\\text{all maps}\\)."
+    ]
+  },
+  "depth.factorization.q03": {
+    "source": [
+      "weak factorization system의 factorization axiom은?",
+      "left class 다음 right class로 분해한다.",
+      "모든 f=p∘i with i∈L,p∈R",
+      "모든 f가 identity",
+      "모든 f가 monomorphism"
+    ],
+    "en": [
+      "What is the factorization axiom of a weak factorization system?",
+      "Factor a morphism as a map in the left class followed by one in the right class.",
+      "Every \\(f\\) factors as \\(f=p\\circ i\\) with \\(i\\in L,\\ p\\in R\\).",
+      "Every \\(f\\) is an identity.",
+      "Every \\(f\\) is a monomorphism."
+    ]
+  },
+  "depth.factorization.q04": {
+    "source": [
+      "model category의 세 distinguished morphism classes는?",
+      "homotopy theory를 위한 세 종류이다.",
+      "weak equivalences, cofibrations, fibrations",
+      "monos, epis, identities만",
+      "all maps, empty maps, constants"
+    ],
+    "en": [
+      "What are the three distinguished classes of morphisms in a model category?",
+      "These are the three kinds of morphisms used for homotopy theory.",
+      "Weak equivalences, cofibrations, and fibrations",
+      "Only monomorphisms, epimorphisms, and identities",
+      "All maps, empty maps, and constant maps"
+    ]
+  },
+  "depth.factorization.q05": {
+    "source": [
+      "weak equivalences의 two-out-of-three property는?",
+      "세 morphisms 사이의 closure property이다.",
+      "f,g,gf 중 두 개가 weak equivalence이면 나머지도",
+      "하나만 그러면 모두",
+      "합성은 항상 zero"
+    ],
+    "en": [
+      "What is the two-out-of-three property for weak equivalences?",
+      "It is a closure property relating three morphisms.",
+      "If two of \\(f,g,gf\\) are weak equivalences, then so is the third.",
+      "If just one is a weak equivalence, then all are.",
+      "The composite is always zero."
+    ]
+  },
+  "depth.factorization.q06": {
+    "source": [
+      "model category의 trivial cofibration은 어떤 morphism에 대해 LLP를 갖는가?",
+      "model lifting axiom이다.",
+      "모든 fibrations",
+      "모든 cofibrations",
+      "모든 maps 반드시"
+    ],
+    "en": [
+      "With respect to which morphisms does a trivial cofibration in a model category have the left lifting property?",
+      "This is the lifting axiom for model categories.",
+      "All fibrations",
+      "All cofibrations",
+      "Necessarily all maps"
+    ]
+  },
+  "depth.factorization.q07": {
+    "source": [
+      "isomorphism i는 임의 p에 대한 LLP를 갖는가?",
+      "i⁻¹을 이용해 filler를 만든다.",
+      "그렇다",
+      "아니다",
+      "p도 iso일 때만"
+    ],
+    "en": [
+      "Does an isomorphism \\(i\\) have the left lifting property with respect to an arbitrary \\(p\\)?",
+      "Use \\(i^{-1}\\) to construct a filler.",
+      "Yes",
+      "No",
+      "Only if \\(p\\) is also an isomorphism"
+    ]
+  },
+  "depth.factorization.q08": {
+    "source": [
+      "identity map은 weak equivalence인가?",
+      "isomorphisms는 weak equivalences이다.",
+      "그렇다",
+      "아니다",
+      "nonempty objects만"
+    ],
+    "en": [
+      "Is an identity map a weak equivalence?",
+      "Isomorphisms are weak equivalences.",
+      "Yes",
+      "No",
+      "Only for nonempty objects"
+    ]
+  },
+  "depth.factorization.q09": {
+    "source": [
+      "model category에서 f=p i이고 f,i가 weak equivalences라면 p는?",
+      "two-out-of-three이다.",
+      "weak equivalence",
+      "항상 non-weak-equivalence",
+      "판정 불가능"
+    ],
+    "en": [
+      "In a model category, if \\(f=pi\\) and \\(f,i\\) are weak equivalences, what is true of \\(p\\)?",
+      "Apply the two-out-of-three property.",
+      "It is a weak equivalence.",
+      "It is never a weak equivalence.",
+      "It cannot be determined."
+    ]
+  },
+  "depth.factorization.q10": {
+    "source": [
+      "trivial fibration의 두 defining class는?",
+      "두 class의 교집합이다.",
+      "fibration과 weak equivalence",
+      "cofibration과 fibration만",
+      "monomorphism과 epimorphism"
+    ],
+    "en": [
+      "Which two classes define a trivial fibration?",
+      "It is the intersection of two classes.",
+      "Fibrations and weak equivalences",
+      "Only cofibrations and fibrations",
+      "Monomorphisms and epimorphisms"
+    ]
+  },
+  "depth.reedy.q01": {
+    "source": [
+      "Reedy category의 degree function은 objects를 어디로 보내는가?",
+      "direct와 inverse maps의 방향을 제어한다.",
+      "nonnegative integers",
+      "arbitrary field",
+      "morphisms only"
+    ],
+    "en": [
+      "Where does the degree function of a Reedy category send objects?",
+      "It controls the directions of direct and inverse morphisms.",
+      "Nonnegative integers",
+      "An arbitrary field",
+      "Only morphisms"
+    ]
+  },
+  "depth.reedy.q02": {
+    "source": [
+      "nonidentity direct morphism의 degree 변화는?",
+      "Reedy direct subcategory의 정의이다.",
+      "strict increase",
+      "strict decrease",
+      "항상 동일"
+    ],
+    "en": [
+      "How does the degree change along a nonidentity direct morphism?",
+      "This is part of the definition of the Reedy direct subcategory.",
+      "It strictly increases.",
+      "It strictly decreases.",
+      "It always stays the same."
+    ]
+  },
+  "depth.reedy.q03": {
+    "source": [
+      "nonidentity inverse morphism의 degree 변화는?",
+      "inverse subcategory의 정의이다.",
+      "strict decrease",
+      "strict increase",
+      "항상 동일"
+    ],
+    "en": [
+      "How does the degree change along a nonidentity inverse morphism?",
+      "This is part of the definition of the inverse subcategory.",
+      "It strictly decreases.",
+      "It strictly increases.",
+      "It always stays the same."
+    ]
+  },
+  "depth.reedy.q04": {
+    "source": [
+      "Reedy factorization의 순서는?",
+      "각 morphism의 unique factorization이다.",
+      "inverse morphism 다음 direct morphism",
+      "두 arbitrary direct maps",
+      "항상 두 isomorphisms"
+    ],
+    "en": [
+      "What is the order of the factors in a Reedy factorization?",
+      "Each morphism has a unique factorization.",
+      "An inverse morphism followed by a direct morphism",
+      "Two arbitrary direct morphisms",
+      "Always two isomorphisms"
+    ]
+  },
+  "depth.reedy.q05": {
+    "source": [
+      "simplex category Δ에서 injective order-preserving maps는?",
+      "ordinal dimension을 증가시킨다.",
+      "direct morphisms",
+      "inverse morphisms",
+      "항상 isomorphisms"
+    ],
+    "en": [
+      "What are the injective order-preserving maps in the simplex category \\(\\Delta\\)?",
+      "They increase ordinal dimension.",
+      "Direct morphisms",
+      "Inverse morphisms",
+      "Always isomorphisms"
+    ]
+  },
+  "depth.reedy.q06": {
+    "source": [
+      "Δ에서 surjective order-preserving maps는?",
+      "ordinal dimension을 감소시킨다.",
+      "inverse morphisms",
+      "direct morphisms",
+      "항상 injective"
+    ],
+    "en": [
+      "What are the surjective order-preserving maps in \\(\\Delta\\)?",
+      "They decrease ordinal dimension.",
+      "Inverse morphisms",
+      "Direct morphisms",
+      "Always injective"
+    ]
+  },
+  "depth.reedy.q07": {
+    "source": [
+      "Δ의 [2]→[1], 0↦0,1↦0,2↦1은?",
+      "order-preserving surjection이다.",
+      "inverse morphism",
+      "direct nonidentity",
+      "identity"
+    ],
+    "en": [
+      "What kind of morphism in \\(\\Delta\\) is \\([2]\\to[1]\\), given by \\(0\\mapsto0,\\ 1\\mapsto0,\\ 2\\mapsto1\\)?",
+      "It is an order-preserving surjection.",
+      "An inverse morphism",
+      "A nonidentity direct morphism",
+      "An identity"
+    ]
+  },
+  "depth.reedy.q08": {
+    "source": [
+      "Δ의 [0]→[3]인 모든 maps는?",
+      "singleton에서 가는 map은 injective이다.",
+      "direct",
+      "inverse nonidentity",
+      "nonexistent"
+    ],
+    "en": [
+      "What kind of morphisms are all maps \\([0]\\to[3]\\) in \\(\\Delta\\)?",
+      "A map from a singleton is injective.",
+      "Direct",
+      "Nonidentity inverse",
+      "Nonexistent"
+    ]
+  },
+  "depth.reedy.q09": {
+    "source": [
+      "Δ의 [2]→[3]에서 images가 1,1,3이면 Reedy factorization의 intermediate ordinal은?",
+      "image에 두 점이 있어 surjection to [1] 뒤 injection이다.",
+      "[1]",
+      "[2]",
+      "[3]"
+    ],
+    "en": [
+      "For a map \\([2]\\to[3]\\) in \\(\\Delta\\) with images \\(1,1,3\\), what is the intermediate ordinal in its Reedy factorization?",
+      "The image has two elements, so a surjection onto \\([1]\\) is followed by an injection.",
+      "\\([1]\\)",
+      "\\([2]\\)",
+      "\\([3]\\)"
+    ]
+  },
+  "depth.reedy.q10": {
+    "source": [
+      "Reedy category의 degree-zero object에서 nonidentity inverse map이 출발할 수 있는가?",
+      "degree가 음수가 될 수 없다.",
+      "아니다",
+      "그렇다",
+      "항상 유일하게 존재"
+    ],
+    "en": [
+      "Can a nonidentity inverse morphism have a degree-zero object as its source in a Reedy category?",
+      "The degree cannot be negative.",
+      "No",
+      "Yes",
+      "There is always exactly one."
+    ]
+  },
+  "depth.mixing.q01": {
+    "source": [
+      "finite ergodic Markov chain의 mixing time t_mix(ε)는?",
+      "worst-case distance threshold이다.",
+      "max_x TV(P^t(x,·),π)≤ε인 최소 t",
+      "첫 return time",
+      "stationary probability의 역수"
+    ],
+    "en": [
+      "What is the mixing time \\(t_{\\mathrm{mix}}(\\varepsilon)\\) of a finite ergodic Markov chain?",
+      "It is defined using a worst-case distance threshold.",
+      "The smallest \\(t\\) such that \\(\\max_x\\operatorname{TV}(P^t(x,\\cdot),\\pi)\\le\\varepsilon\\).",
+      "The first return time",
+      "The reciprocal of the stationary probability"
+    ]
+  },
+  "depth.mixing.q02": {
+    "source": [
+      "reversible chain의 detailed balance 식은?",
+      "stationary probability flux의 대칭이다.",
+      "π(x)P(x,y)=π(y)P(y,x)",
+      "P(x,y)=π(x) 항상",
+      "P²=P"
+    ],
+    "en": [
+      "What is the detailed balance equation for a reversible chain?",
+      "The stationary probability flux is symmetric.",
+      "\\(\\pi(x)P(x,y)=\\pi(y)P(y,x)\\)",
+      "Always \\(P(x,y)=\\pi(x)\\)",
+      "\\(P^2=P\\)"
+    ]
+  },
+  "depth.mixing.q03": {
+    "source": [
+      "lazy chain의 표준 조건은?",
+      "self-loop 확률이 적어도 절반이다.",
+      "모든 state x에서 P(x,x)≥1/2",
+      "모든 transitions가 0",
+      "모든 state가 absorbing"
+    ],
+    "en": [
+      "What is the standard condition for a lazy chain?",
+      "The probability of a self-loop is at least one half.",
+      "\\(P(x,x)\\ge1/2\\) for every state \\(x\\).",
+      "All transitions have probability zero.",
+      "Every state is absorbing."
+    ]
+  },
+  "depth.mixing.q04": {
+    "source": [
+      "irreducible lazy reversible finite chain의 spectral gap은?",
+      "λ₁=1 아래 두 번째 eigenvalue와의 차이다.",
+      "1−λ₂ (eigenvalues decreasing)",
+      "λ₂−1",
+      "λ₁+λ₂"
+    ],
+    "en": [
+      "What is the spectral gap of a finite irreducible lazy reversible chain?",
+      "It is the difference between \\(\\lambda_1=1\\) and the second eigenvalue.",
+      "\\(1-\\lambda_2\\), with eigenvalues in decreasing order",
+      "\\(\\lambda_2-1\\)",
+      "\\(\\lambda_1+\\lambda_2\\)"
+    ]
+  },
+  "depth.mixing.q05": {
+    "source": [
+      "finite irreducible chain에서 detailed balance를 만족하는 probability π는?",
+      "x에 대해 balance를 합산한다.",
+      "stationary",
+      "항상 uniform",
+      "항상 point mass"
+    ],
+    "en": [
+      "For a finite irreducible chain, what is true of a probability distribution \\(\\pi\\) satisfying detailed balance?",
+      "Sum the detailed balance equation over \\(x\\).",
+      "It is stationary.",
+      "It is always uniform.",
+      "It is always a point mass."
+    ]
+  },
+  "depth.mixing.q06": {
+    "source": [
+      "finite reversible chain의 P는 L²(π)에서?",
+      "detailed balance를 내적에 적용한다.",
+      "self-adjoint",
+      "skew-adjoint always",
+      "항상 zero"
+    ],
+    "en": [
+      "What is true of the transition operator \\(P\\) of a finite reversible chain on \\(L^2(\\pi)\\)?",
+      "Apply detailed balance in the inner product.",
+      "It is self-adjoint.",
+      "It is always skew-adjoint.",
+      "It is always zero."
+    ]
+  },
+  "depth.mixing.q07": {
+    "source": [
+      "P=[[3/4,1/4],[1/4,3/4]]의 spectral gap은?",
+      "eigenvalues 1,1/2이다."
+    ],
+    "en": [
+      "What is the spectral gap of \\(P=\\begin{pmatrix}3/4&1/4\\\\1/4&3/4\\end{pmatrix}\\)?",
+      "Its eigenvalues are \\(1,1/2\\)."
+    ]
+  },
+  "depth.mixing.q08": {
+    "source": [
+      "P=[[1/2,1/2],[1/2,1/2]]에서 t_mix(1/4)는?",
+      "한 step 후 uniform이고 초기 TV=1/2이다."
+    ],
+    "en": [
+      "For \\(P=\\begin{pmatrix}1/2&1/2\\\\1/2&1/2\\end{pmatrix}\\), what is \\(t_{\\mathrm{mix}}(1/4)\\)?",
+      "The distribution is uniform after one step, and the initial TV distance is \\(1/2\\)."
+    ]
+  },
+  "depth.mixing.q09": {
+    "source": [
+      "P=[[1−a,a],[a,1−a]], 0<a<1/2에서 state 0으로 시작한 t-step TV distance는?",
+      "nontrivial eigenvalue가 1−2a이다.",
+      "(1−2a)^t/2",
+      "a^t",
+      "1/2 항상"
+    ],
+    "en": [
+      "For \\(P=\\begin{pmatrix}1-a&a\\\\a&1-a\\end{pmatrix}\\), \\(0<a<1/2\\), what is the TV distance after \\(t\\) steps starting from state 0?",
+      "The nontrivial eigenvalue is \\(1-2a\\).",
+      "\\((1-2a)^t/2\\)",
+      "\\(a^t\\)",
+      "Always \\(1/2\\)"
+    ]
+  },
+  "depth.mixing.q10": {
+    "source": [
+      "finite irreducible symmetric transition matrix의 stationary distribution은?",
+      "column sums도 1이다.",
+      "uniform",
+      "항상 degree-proportional nonuniform",
+      "없다"
+    ],
+    "en": [
+      "What is the stationary distribution of a finite irreducible symmetric transition matrix?",
+      "Its column sums are also 1.",
+      "Uniform",
+      "Always nonuniform and proportional to degree",
+      "No stationary distribution exists."
+    ]
+  },
+  "depth.networks.q01": {
+    "source": [
+      "finite undirected connected graph의 simple random walk에서 P(x,y)는 adjacent y에 대해?",
+      "neighbor를 uniform하게 고른다.",
+      "1/deg(x)",
+      "1/deg(y)",
+      "항상 1"
+    ],
+    "en": [
+      "For a simple random walk on a finite connected undirected graph, what is \\(P(x,y)\\) for a neighbor \\(y\\) of \\(x\\)?",
+      "A neighbor is chosen uniformly.",
+      "\\(1/\\deg(x)\\)",
+      "\\(1/\\deg(y)\\)",
+      "Always 1"
+    ]
+  },
+  "depth.networks.q02": {
+    "source": [
+      "electrical network의 positive conductance c와 resistance r의 관계는?",
+      "positive resistance의 reciprocal이다.",
+      "c=1/r",
+      "c=r²",
+      "c+r=0"
+    ],
+    "en": [
+      "What is the relation between positive conductance \\(c\\) and resistance \\(r\\) in an electrical network?",
+      "Conductance is the reciprocal of positive resistance.",
+      "\\(c=1/r\\)",
+      "\\(c=r^2\\)",
+      "\\(c+r=0\\)"
+    ]
+  },
+  "depth.networks.q03": {
+    "source": [
+      "cover time of a finite graph walk는?",
+      "모든 state 방문을 요구한다.",
+      "모든 vertices를 방문할 때까지의 시간",
+      "첫 return time",
+      "첫 edge crossing"
+    ],
+    "en": [
+      "What is the cover time of a random walk on a finite graph?",
+      "Every state must be visited.",
+      "The time until all vertices have been visited",
+      "The first return time",
+      "The first edge crossing"
+    ]
+  },
+  "depth.networks.q04": {
+    "source": [
+      "effective resistance between two terminals의 정의적 해석은?",
+      "Ohm law로 equivalent resistance를 정의한다.",
+      "unit current를 흘릴 때 voltage difference",
+      "모든 edge resistance의 단순 합 항상",
+      "두 vertices의 graph distance 항상"
+    ],
+    "en": [
+      "What is the defining interpretation of effective resistance between two terminals?",
+      "Equivalent resistance is defined using Ohm's law.",
+      "The voltage difference when a unit current flows between the terminals",
+      "Always the sum of all edge resistances",
+      "Always the graph distance between the vertices"
+    ]
+  },
+  "depth.networks.q05": {
+    "source": [
+      "finite connected undirected simple graph with at least one edge의 simple random walk stationary probability π(x)는?",
+      "detailed balance 및 degree sum formula이다.",
+      "deg(x)/(2|E|)",
+      "1/|E| 항상",
+      "uniform 항상"
+    ],
+    "en": [
+      "What is the stationary probability \\(\\pi(x)\\) for simple random walk on a finite connected undirected simple graph with at least one edge?",
+      "Use detailed balance and the degree sum formula.",
+      "\\(\\deg(x)/(2|E|)\\)",
+      "Always \\(1/|E|\\)",
+      "Always uniform"
+    ]
+  },
+  "depth.networks.q06": {
+    "source": [
+      "series resistances r₁,r₂의 equivalent resistance는?",
+      "같은 current에서 voltage drops가 더해진다.",
+      "r₁+r₂",
+      "r₁r₂",
+      "1/(r₁+r₂)"
+    ],
+    "en": [
+      "What is the equivalent resistance of two resistances \\(r_1,r_2\\) in series?",
+      "The voltage drops add for the same current.",
+      "\\(r_1+r_2\\)",
+      "\\(r_1r_2\\)",
+      "\\(1/(r_1+r_2)\\)"
+    ]
+  },
+  "depth.networks.q07": {
+    "source": [
+      "resistance 2와 3의 series equivalent는?",
+      "2+3이다."
+    ],
+    "en": [
+      "What is the equivalent resistance of resistances 2 and 3 in series?",
+      "It is \\(2+3\\)."
+    ]
+  },
+  "depth.networks.q08": {
+    "source": [
+      "resistance 4와 4의 parallel equivalent는?",
+      "1/r=1/4+1/4이다."
+    ],
+    "en": [
+      "What is the equivalent resistance of two resistances of 4 in parallel?",
+      "We have \\(1/r=1/4+1/4\\)."
+    ]
+  },
+  "depth.networks.q09": {
+    "source": [
+      "triangle with all edge resistance 1에서 두 vertices 사이 effective resistance는?",
+      "resistance 1 path와 resistance 2 path가 parallel이다."
+    ],
+    "en": [
+      "In a triangle with resistance 1 on every edge, what is the effective resistance between two vertices?",
+      "A path of resistance 1 and a path of resistance 2 are in parallel."
+    ]
+  },
+  "depth.networks.q10": {
+    "source": [
+      "path graph with three vertices의 middle vertex stationary probability는?",
+      "degree 2, total degree 4이다."
+    ],
+    "en": [
+      "What is the stationary probability of the middle vertex of a path graph with three vertices?",
+      "Its degree is 2, and the total degree is 4."
+    ]
+  },
+  "depth.girsanov.q01": {
+    "source": [
+      "probability measure Q가 P에 absolutely continuous라는 뜻은?",
+      "Q≪P이다.",
+      "P(A)=0이면 Q(A)=0",
+      "P와 Q가 반드시 동일",
+      "서로 disjoint supports"
+    ],
+    "en": [
+      "What does it mean for a probability measure \\(Q\\) to be absolutely continuous with respect to \\(P\\)?",
+      "This is denoted \\(Q\\ll P\\).",
+      "If \\(P(A)=0\\), then \\(Q(A)=0\\).",
+      "\\(P\\) and \\(Q\\) must be identical.",
+      "Their supports are disjoint."
+    ]
+  },
+  "depth.girsanov.q02": {
+    "source": [
+      "equivalent probability measures의 조건은?",
+      "null events가 일치한다.",
+      "Q≪P 및 P≪Q",
+      "Q(A)=1−P(A)",
+      "모든 events가 independent"
+    ],
+    "en": [
+      "What condition characterizes equivalent probability measures?",
+      "Their null events coincide.",
+      "\\(Q\\ll P\\) and \\(P\\ll Q\\)",
+      "\\(Q(A)=1-P(A)\\)",
+      "All events are independent."
+    ]
+  },
+  "depth.girsanov.q03": {
+    "source": [
+      "Radon–Nikodym derivative Z=dQ/dP의 integral property는?",
+      "measure change의 density이다.",
+      "Q(A)=∫_A Z dP",
+      "Q(A)=P(A)/Z(A) 항상",
+      "Z는 항상 constant"
+    ],
+    "en": [
+      "What integral property does the Radon–Nikodym derivative \\(Z=dQ/dP\\) satisfy?",
+      "It is the density for the change of measure.",
+      "\\(Q(A)=\\int_A Z\\,dP\\)",
+      "Always \\(Q(A)=P(A)/Z(A)\\)",
+      "\\(Z\\) is always constant."
+    ]
+  },
+  "depth.girsanov.q04": {
+    "source": [
+      "continuous local martingale M의 stochastic exponential은?",
+      "quadratic variation compensation을 포함한다.",
+      "exp(M_t−M₀−[M]_t/2)",
+      "exp([M]_t)",
+      "M_t²"
+    ],
+    "en": [
+      "What is the stochastic exponential of a continuous local martingale \\(M\\)?",
+      "It includes compensation by quadratic variation.",
+      "\\(\\exp(M_t-M_0-[M]_t/2)\\)",
+      "\\(\\exp([M]_t)\\)",
+      "\\(M_t^2\\)"
+    ]
+  },
+  "depth.girsanov.q05": {
+    "source": [
+      "constant θ, standard Brownian B에서 Z_t=exp(θB_t−θ²t/2)의 expectation은?",
+      "Gaussian moment generating formula이다.",
+      "1",
+      "0",
+      "exp(θ²t)"
+    ],
+    "en": [
+      "For constant \\(\\theta\\) and standard Brownian motion \\(B\\), what is the expectation of \\(Z_t=\\exp(\\theta B_t-\\theta^2t/2)\\)?",
+      "Use the Gaussian moment-generating function.",
+      "1",
+      "0",
+      "\\(\\exp(\\theta^2t)\\)"
+    ]
+  },
+  "depth.girsanov.q06": {
+    "source": [
+      "fixed horizon T에서 dQ=Z_T dP인 위 convention에서 Q-Brownian motion은?",
+      "constant-drift Girsanov theorem이다.",
+      "B_t−θt",
+      "B_t+θt",
+      "B_t²−t"
+    ],
+    "en": [
+      "On a fixed horizon \\(T\\), with \\(dQ=Z_T\\,dP\\) under the preceding convention, which process is a Brownian motion under \\(Q\\)?",
+      "Apply Girsanov's theorem with constant drift.",
+      "\\(B_t-\\theta t\\)",
+      "\\(B_t+\\theta t\\)",
+      "\\(B_t^2-t\\)"
+    ]
+  },
+  "depth.girsanov.q07": {
+    "source": [
+      "θ=2, t=3에서 exponential compensator θ²t/2는?",
+      "4·3/2이다."
+    ],
+    "en": [
+      "For \\(\\theta=2\\) and \\(t=3\\), what is the exponential compensator \\(\\theta^2t/2\\)?",
+      "It is \\(4\\cdot3/2\\)."
+    ]
+  },
+  "depth.girsanov.q08": {
+    "source": [
+      "nonnegative density Z with E_P Z=1이 정의하는 Q의 total mass는?",
+      "Q(Ω)=E_P Z이다."
+    ],
+    "en": [
+      "What is the total mass of the measure \\(Q\\) defined by a nonnegative density \\(Z\\) with \\(E_P Z=1\\)?",
+      "We have \\(Q(\\Omega)=E_P Z\\)."
+    ]
+  },
+  "depth.girsanov.q09": {
+    "source": [
+      "Z>0 P-a.s., E_P Z=1이면 Q(A)=E_P[Z1_A]가 P와 equivalent인가?",
+      "positive density이므로 양쪽 null sets가 같다.",
+      "그렇다",
+      "아니다",
+      "Z가 constant일 때만"
+    ],
+    "en": [
+      "If \\(Z>0\\) \\(P\\)-almost surely and \\(E_P Z=1\\), is the measure defined by \\(Q(A)=E_P[Z1_A]\\) equivalent to \\(P\\)?",
+      "Since the density is positive, the two measures have the same null sets.",
+      "Yes",
+      "No",
+      "Only if \\(Z\\) is constant"
     ]
   }
 });
