@@ -194,6 +194,25 @@ async function main() {
       await phone.locator('body[data-ready]').waitFor({timeout:90000});
       await phone.evaluate(()=>MA.saves.flush());
       assert.equal((await read(phone)).progress.cloak,'lake','offline changes survive reload and retry');
+      // Merging keeps a chapter cleared on the server and another cleared on this device.
+      await alice.evaluate(async()=>{
+        const r=await MA.accounts.api('progress');
+        const cleared={...r.progress.cleared,stewart:{...r.progress.cleared.stewart,'2':7}};
+        await MA.accounts.api('progress','PUT',{username:r.username,revision:r.revision,progress:{...r.progress,cleared}});
+      });
+      await phone.evaluate(async()=>{
+        const p=MA.app.progress;
+        MA.app.setProgress({...p,cleared:{...p.cleared,stewart:{...p.cleared.stewart,'3':9}}});
+        await MA.saves.flush();
+      });
+      await phone.click('#btnData');
+      await phone.locator('[data-save-state="conflict"]').waitFor();
+      await phone.getByRole('button',{name:'기록 선택'}).click();
+      await phone.getByRole('button',{name:/둘 다 합치기 ·/}).click();
+      await phone.waitForFunction(()=>MA.app.progress.cleared.stewart['2']===7 && MA.app.progress.cleared.stewart['3']===9);
+      await phone.evaluate(()=>MA.saves.flush());
+      const merged=(await read(phone)).progress;
+      assert.deepEqual([merged.cleared.stewart['2'],merged.cleared.stewart['3'],merged.cloak],[7,9,'lake'],'merge keeps both clears');
       await phone.close();
     }
     await alice.click('#panelClose');

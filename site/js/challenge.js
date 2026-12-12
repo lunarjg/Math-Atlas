@@ -262,18 +262,32 @@ MA.challenge = (() => {
     const pool=mapping('practice',topics);
     return withHistory(history=>drawPool(pool,Math.random,history,true));
   }
-  function withHistory(pick) {
+  function loadHistory() {
     let history=fallbackHistory;
     try {
       const raw=JSON.parse(window.localStorage.getItem(HISTORY_KEY)||'[]');
       if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
     } catch {}
-    const round=pick(history);
-    const seen=new Set(round.map(q=>exposureById.get(q.id)??q.id));
+    return history;
+  }
+  function remember(history,questionIds) {
+    const seen=new Set(questionIds.map(id=>exposureById.get(id)??id));
     fallbackHistory=[...new Set(history.map(x=>exposureById.get(x)??x).reverse())].reverse().filter(x=>!seen.has(x)).concat([...seen]).slice(-4000);
     try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
+  }
+  function withHistory(pick) {
+    const history=loadHistory();
+    const round=pick(history);
+    remember(history,round.map(q=>q.id));
     return round;
   }
+  // Boss decks are built from the reviewed candidate pools; they only use this to put
+  // the least recently seen questions first among otherwise equal choices.
+  function recency() {
+    const rank=new Map(loadHistory().map((id,i)=>[exposureById.get(id)??id,i]));
+    return q=>rank.get(exposureById.get(q.id)??q.id)??-1;
+  }
+  const markSeen=questionIds=>remember(loadHistory(),questionIds.filter(id=>ids.has(id)));
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
+  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,grade,allQuestions};
 })();

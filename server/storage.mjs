@@ -27,12 +27,20 @@ export function username(value) {
 
 // Account identity is independent of opt-in profile sharing and local save files.
 const NICK_PERIOD = 30 * DAY;
+// Cyrillic and Greek letters that read as Latin ones (after lowercasing). Two nicknames
+// with the same skeleton look alike, so only the first one can be reserved.
+const LOOKALIKE = new Map([...'аaвbеeкkмmнhоoрpсcтtуyхxіiјjѕsԁdһhӏlԛqԝwүyαaβbεeζzηhιiκkμmνvοoρpτtυyχx'.matchAll(/../gu)]
+  .map(([pair]) => [...pair]));
+const skeleton = key => [...key].map(c => LOOKALIKE.get(c) ?? c).join('');
 function nickname(value) {
   const bad = () => new HttpError(400, '닉네임은 보이는 글자 1~20자로 입력하세요.');
   if (typeof value !== 'string' || /[\p{C}\p{Default_Ignorable_Code_Point}\p{Zl}\p{Zp}]/u.test(value)) throw bad();
   const nick = value.normalize('NFKC').trim().replace(/ +/g, ' ');
   if (![...nick].length || [...nick].length > 20 || !/[\p{L}\p{N}\p{S}]/u.test(nick)) throw bad();
-  return {nick, key: nick.toLowerCase().normalize('NFKC')};
+  const key = nick.toLowerCase().normalize('NFKC');
+  if (/\p{Script=Latin}/u.test(nick) && [...key].some(c => LOOKALIKE.has(c)))
+    throw new HttpError(400, '라틴 문자와 비슷하게 생긴 키릴·그리스 문자는 함께 쓸 수 없어요.');
+  return {nick, key};
 }
 
 export function openStore(filename, registrationMode = 'public') {
@@ -163,7 +171,9 @@ export function openStore(filename, registrationMode = 'public') {
         return issueSession(row.id, remember);
       });
     }
-    limit('login-name:' + name, 40, 15 * 60000);
+    // Count guesses per name and address together. A per-name cap alone let anyone lock
+    // another player out; scrypt cost and the per-address cap above bound spread-out guessing.
+    limit('login:' + name + '|' + ip, 20, 15 * 60000);
     const row = stmt('SELECT id,salt,password_hash FROM users WHERE username=?').get(name);
     const supplied = await passwordKey(password, row?.salt || dummySalt);
     if (!timingSafeEqual(supplied, row?.password_hash || dummyKey) || !row) {
@@ -206,11 +216,18 @@ export function openStore(filename, registrationMode = 'public') {
   }
   function nicknameFree(value, ip) {
     limit('nickname-check-ip:' + ip, 120, 15 * 60000);
-    return !stmt('SELECT 1 FROM account_names WHERE name_key=?').get(nickname(value).key);
+    const {key} = nickname(value);
+    return !stmt('SELECT 1 FROM account_names WHERE name_key=?').get(key) && !lookalikeTaken(key);
+  }
+  function lookalikeTaken(key, id = null) {
+    const target = skeleton(key);
+    if (target === key && !/\p{Script=Latin}/u.test(key)) return false;
+    return stmt('SELECT user_id, name_key FROM account_names').all()
+      .some(row => row.user_id !== id && skeleton(row.name_key) === target);
   }
   // The cooldown check and the unique reservation run in one write transaction.
   function reserve(id, chosen, next) {
-    if (stmt('SELECT 1 FROM account_names WHERE name_key=? AND user_id<>?').get(chosen.key,id))
+    if (stmt('SELECT 1 FROM account_names WHERE name_key=? AND user_id<>?').get(chosen.key,id) || lookalikeTaken(chosen.key,id))
       throw new HttpError(409, '이 닉네임은 사용할 수 없습니다.');
     stmt(`INSERT INTO account_names(user_id,nick,name_key,next_change) VALUES(?,?,?,?)
       ON CONFLICT(user_id) DO UPDATE SET nick=excluded.nick,name_key=excluded.name_key,next_change=excluded.next_change`)

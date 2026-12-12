@@ -251,3 +251,21 @@ assert.equal(tutorial.requiredFields.length,6);
 assert.equal(tutorial.covered,true);
 assert.ok(tutorial.requiredFields.every(k=>report.fields.find(f=>f.id==='field.'+k).covered));
 console.log('PASS tutorial boss decks, independent prerequisites, distinct clears, replay and save restoration');
+
+// A field boss prefers questions the player has not seen yet among equally ranked choices,
+// without changing the deck size, the seal matching or the advanced-question target.
+{
+  const fixed=()=>0.5;
+  const first=B.encounter(cat,game.empty(),'field','alg-top',60,fixed);
+  assert.deepEqual(B.encounter(cat,game.empty(),'field','alg-top',60,fixed).questions.map(q=>q.id),first.questions.map(q=>q.id));
+  const unseen=first.questions[0];
+  C.markSeen(first.questions.map(q=>q.id));
+  assert.ok(C.recency()(unseen)>=0);
+  const second=B.encounter(cat,game.empty(),'field','alg-top',60,fixed);
+  assert.equal(second.questions.length,first.questions.length);
+  assert.equal(new Set(second.questions.map(q=>q.bookId)).size,new Set(first.questions.map(q=>q.bookId)).size);
+  assert.ok(second.questions.slice(0,15).filter(q=>q.difficulty===3).length>=Math.min(6,first.questions.slice(0,15).filter(q=>q.difficulty===3).length));
+  const repeated=second.questions.filter(q=>first.questions.some(p=>p.id===q.id)).length;
+  assert.ok(repeated<first.questions.length/2,'boss deck repeated '+repeated+' questions');
+  console.log('PASS boss decks rotate through unseen candidates',repeated+'/'+first.questions.length);
+}

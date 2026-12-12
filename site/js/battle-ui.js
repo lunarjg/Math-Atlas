@@ -187,7 +187,7 @@ MA.battleUI = (() => {
         const i = state.index ?? state.turn;
         const q = boss ? round.questions[i] : state.queue[0];
         // Feedback is untimed. Arm a single fresh deadline on the next explicit advance.
-        if (boss) state = {...state, deadline:now() + q.seconds * 1000};
+        if (boss) { state = {...state, deadline:now() + q.seconds * 1000}; MA.challenge.markSeen?.([q.id]); }
         const answer = await ask(title, state, q, i, english, shown, source(q), arena);
         if (!answer) return false;
         state = boss ? MA.combat.resolve(state, q.id, MA.challenge.grade(q, answer.given), answer.at)

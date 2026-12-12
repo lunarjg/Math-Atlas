@@ -13,8 +13,8 @@ const canonicalHost = new URL(origin).host;
 const password = '테스트 전용 합성 비밀번호 12';
 const profile = { nick:'합성 탐험가', title:'수학 입문', level:3, totalXP:250 };
 
-async function fixture(t, database=':memory:', registrationMode) {
-  const server = createAtlasServer({ database, origin, registrationMode });
+async function fixture(t, database=':memory:', registrationMode, options={}) {
+  const server = createAtlasServer({ database, origin, registrationMode, ...options });
   server.listen(0, '127.0.0.1');
   await once(server,'listening');
   const stop = () => new Promise(resolve => server.close(resolve));
@@ -391,4 +391,34 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   await f.stop();
   f=await fixture(t,database);
   assert.deepEqual((await read(a.cookie)).data,savedLarge);
+});
+
+test('failed sign-ins from one address cannot lock the owner out from another',async t=>{
+  const f=await fixture(t,':memory:',undefined,{trustedProxy:'127.0.0.1'});
+  await f.signup('victim_name');
+  const from=ip=>({'x-real-ip':ip});
+  let limited=0;
+  for (let i=0;i<25 && !limited;i++) {
+    const r=await f.send('POST','/api/login',{username:'victim_name',password:'wrong password '+i},'',from('203.0.113.5'));
+    if (r.status===429) limited=i; else assert.equal(r.status,401,r.raw);
+  }
+  assert.equal(limited,20,'guesses from one address are limited');
+  const owner=await f.send('POST','/api/login',{username:'victim_name',password},'',from('198.51.100.7'));
+  assert.ok(owner.status>=200 && owner.status<300 && owner.cookie,owner.raw);
+});
+
+test('nicknames that only look alike cannot be reserved twice',async t=>{
+  const {send,signup,invite}=await fixture(t);
+  await signup('look_a','ace');
+  const b=await send('POST','/api/signup',{username:'look_b',invite:invite(),password});
+  const claim=nick=>send('PUT','/api/nickname',{nick,previous:null},b.cookie);
+  // Latin mixed with a Cyrillic "а" is refused outright.
+  assert.equal((await send('POST','/api/nickname',{nick:'аdmin'})).status,400);
+  assert.equal((await claim('аdmin')).status,400);
+  // An all-Cyrillic "асе" reads as the Latin "ace" already taken.
+  assert.equal((await send('POST','/api/nickname',{nick:'асе'})).data.available,false);
+  assert.equal((await claim('асе')).status,409);
+  // Other Greek letters and Hangul mixes stay allowed.
+  assert.equal((await send('POST','/api/nickname',{nick:'πfan'})).data.available,true);
+  assert.equal((await claim('수학 ACE 2')).status,200);
 });
