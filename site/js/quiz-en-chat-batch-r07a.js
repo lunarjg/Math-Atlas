@@ -744,5 +744,387 @@ MA.quizEnglish.register({
       "It is always a homeomorphism",
       "It is always a covering map"
     ]
+  },
+  "next.homotopy.q08": {
+    "source": [
+      "π₃(S³)은?",
+      "degree가 π_n(Sⁿ)≅Z를 준다.",
+      "Z",
+      "0",
+      "Z/3"
+    ],
+    "en": [
+      "What is π₃(S³)?",
+      "The degree gives π_n(Sⁿ)≅Z.",
+      "Z",
+      "0",
+      "Z/3"
+    ]
+  },
+  "next.kzero.q01": {
+    "source": [
+      "unital ring R의 algebraic K₀(R)는?",
+      "direct sum을 연산으로 Grothendieck group을 만든다.",
+      "finitely generated projective modules의 isomorphism monoid의 group completion",
+      "모든 ring 원소의 additive group",
+      "unit group 자체"
+    ],
+    "en": [
+      "What is the algebraic K-group K₀(R) of a unital ring R?",
+      "The Grothendieck group is formed using direct sum as the operation.",
+      "The group completion of the monoid of isomorphism classes of finitely generated projective modules",
+      "The additive group of all elements of the ring",
+      "The group of units itself"
+    ]
+  },
+  "next.kzero.q02": {
+    "source": [
+      "K₀(R)에서 direct sum relation은?",
+      "Grothendieck group의 defining relation이다.",
+      "[P⊕Q]=[P]+[Q]",
+      "[P⊕Q]=[P][Q] 항상",
+      "[P⊕Q]=0 항상"
+    ],
+    "en": [
+      "What is the direct sum relation in K₀(R)?",
+      "It is the defining relation of the Grothendieck group.",
+      "[P⊕Q]=[P]+[Q]",
+      "Always [P⊕Q]=[P][Q]",
+      "Always [P⊕Q]=0"
+    ]
+  },
+  "next.kzero.q03": {
+    "source": [
+      "reduced topological K⁰(X)의 standard based 정의는?",
+      "basepoint restriction으로 rank 부분을 제거한다.",
+      "K⁰(X)→K⁰(pt)의 kernel",
+      "K⁰(X) 자체 항상",
+      "π₁(X)"
+    ],
+    "en": [
+      "What is the standard based definition of reduced topological K⁰(X)?",
+      "Restriction to the basepoint removes the rank part.",
+      "The kernel of K⁰(X)→K⁰(pt)",
+      "Always K⁰(X) itself",
+      "π₁(X)"
+    ]
+  },
+  "next.kzero.q04": {
+    "source": [
+      "field k의 K₀(k)는?",
+      "finitely generated projective modules는 finite-dimensional vector spaces이다.",
+      "Z",
+      "k×",
+      "0"
+    ],
+    "en": [
+      "What is K₀(k) for a field k?",
+      "Finitely generated projective modules are finite-dimensional vector spaces.",
+      "Z",
+      "k×",
+      "0"
+    ]
+  },
+  "next.kzero.q05": {
+    "source": [
+      "K₀(k)≅Z에서 [k³]−[k]가 나타내는 정수는?",
+      "dimension 차이 3−1이다."
+    ],
+    "en": [
+      "Under K₀(k)≅Z, which integer does [k³]−[k] represent?",
+      "It is the difference in dimensions, 3−1."
+    ]
+  },
+  "next.kzero.q06": {
+    "source": [
+      "K₀(k×k)의 구조는?",
+      "두 idempotent factor의 rank를 독립적으로 기록한다.",
+      "Z²",
+      "Z",
+      "Z/2"
+    ],
+    "en": [
+      "What is the structure of K₀(k×k)?",
+      "The ranks in the two idempotent factors are recorded independently.",
+      "Z²",
+      "Z",
+      "Z/2"
+    ]
+  },
+  "next.kzero.q07": {
+    "source": [
+      "P⊕R²≅R⁵이면 K₀(R)에서 [P]는?",
+      "Grothendieck relation에서 2[R]를 뺀다.",
+      "3[R]",
+      "5[R]",
+      "2[R]"
+    ],
+    "en": [
+      "If P⊕R²≅R⁵, what is [P] in K₀(R)?",
+      "Subtract 2[R] using the Grothendieck group relation.",
+      "3[R]",
+      "5[R]",
+      "2[R]"
+    ]
+  },
+  "next.kzero.q08": {
+    "source": [
+      "X가 한 점이면 reduced complex K⁰(X)는?",
+      "restriction map이 identity이다.",
+      "0",
+      "Z",
+      "Z²"
+    ],
+    "en": [
+      "If X consists of one point, what is its reduced complex K⁰(X)?",
+      "The restriction map is the identity.",
+      "0",
+      "Z",
+      "Z²"
+    ]
+  },
+  "next.vector-bundle.q01": {
+    "source": [
+      "rank n vector bundle의 local trivialization 조건은?",
+      "국소적으로 vector spaces의 family를 trivialize한다.",
+      "p⁻¹(U)≅U×Fⁿ이고 각 fiber에서 linear",
+      "global product이어야만 함",
+      "각 fiber가 임의 topological space"
+    ],
+    "en": [
+      "What is the local trivialization condition for a rank n vector bundle?",
+      "Locally, the family of vector spaces is trivialized.",
+      "p⁻¹(U)≅U×Fⁿ, with the isomorphism linear on each fiber",
+      "It must be a global product",
+      "Each fiber is an arbitrary topological space"
+    ]
+  },
+  "next.vector-bundle.q02": {
+    "source": [
+      "vector bundle morphism over identity의 fiber 조건은?",
+      "base point를 보존하고 linear이다.",
+      "각 fiber에서 linear",
+      "항상 invertible",
+      "항상 constant"
+    ],
+    "en": [
+      "What condition on fibers is required of a vector bundle morphism over the identity?",
+      "It preserves base points and is linear on fibers.",
+      "It is linear on each fiber",
+      "It is always invertible",
+      "It is always constant"
+    ]
+  },
+  "next.vector-bundle.q03": {
+    "source": [
+      "pullback bundle f*E의 fiber at x는?",
+      "f를 통해 원래 bundle의 fiber를 당겨온다.",
+      "E_{f(x)}",
+      "E_x 항상",
+      "base X 전체"
+    ],
+    "en": [
+      "What is the fiber of the pullback bundle f*E at x?",
+      "The fiber of the original bundle is pulled back along f.",
+      "E_{f(x)}",
+      "Always E_x",
+      "The entire base X"
+    ]
+  },
+  "next.vector-bundle.q04": {
+    "source": [
+      "rank r과 s인 vector bundles의 Whitney sum rank는?",
+      "fiberwise direct sum이다.",
+      "r+s",
+      "rs",
+      "max(r,s)"
+    ],
+    "en": [
+      "What is the rank of the Whitney sum of vector bundles of ranks r and s?",
+      "The sum is a fiberwise direct sum.",
+      "r+s",
+      "rs",
+      "max(r,s)"
+    ]
+  },
+  "next.vector-bundle.q05": {
+    "source": [
+      "rank 3과 rank 4 bundle의 tensor product rank는?",
+      "fiber dimension의 곱이다."
+    ],
+    "en": [
+      "What is the rank of the tensor product of bundles of ranks 3 and 4?",
+      "It is the product of the fiber dimensions."
+    ]
+  },
+  "next.vector-bundle.q06": {
+    "source": [
+      "real line bundle over S¹의 대표적인 nontrivial example은?",
+      "orientation reversing transition을 갖는다.",
+      "Möbius line bundle",
+      "S¹×R",
+      "S¹ 자체"
+    ],
+    "en": [
+      "What is a standard example of a nontrivial real line bundle over S¹?",
+      "It has an orientation-reversing transition.",
+      "The Möbius line bundle",
+      "S¹×R",
+      "S¹ itself"
+    ]
+  },
+  "next.vector-bundle.q07": {
+    "source": [
+      "rank r real bundle E가 r개의 everywhere linearly independent global sections를 가지면?",
+      "sections가 global frame을 이룬다.",
+      "trivial",
+      "항상 nonorientable",
+      "rank가 감소"
+    ],
+    "en": [
+      "If a rank r real vector bundle E has r global sections that are linearly independent everywhere, what can be said of E?",
+      "The sections form a global frame.",
+      "It is trivial",
+      "It is always nonorientable",
+      "Its rank decreases"
+    ]
+  },
+  "next.vector-bundle.q08": {
+    "source": [
+      "rank 4 bundle의 determinant line bundle Λ⁴E의 rank는?",
+      "top exterior power는 1차원이다."
+    ],
+    "en": [
+      "What is the rank of the determinant line bundle Λ⁴E of a rank 4 bundle?",
+      "The top exterior power is one-dimensional."
+    ]
+  },
+  "next.abelian-cat.q01": {
+    "source": [
+      "abelian category에서 모든 morphism에 요구되는 대표적 구조는?",
+      "additive category의 기본 exactness 구조이다.",
+      "kernel과 cokernel이 존재",
+      "모든 morphism이 invertible",
+      "모든 object가 동일"
+    ],
+    "en": [
+      "What basic structure is required for every morphism in an abelian category?",
+      "This is part of the basic exactness structure of an additive category.",
+      "Both a kernel and a cokernel exist",
+      "Every morphism is invertible",
+      "All objects are identical"
+    ]
+  },
+  "next.abelian-cat.q02": {
+    "source": [
+      "category의 zero object란?",
+      "두 universal properties를 동시에 만족한다.",
+      "initial이면서 terminal인 object",
+      "morphism이 없는 object",
+      "모든 object의 coproduct만"
+    ],
+    "en": [
+      "What is a zero object in a category?",
+      "It satisfies both universal properties.",
+      "An object that is both initial and terminal",
+      "An object with no morphisms",
+      "Only the coproduct of all objects"
+    ]
+  },
+  "next.abelian-cat.q03": {
+    "source": [
+      "biproduct A⊕B는 어떤 universal constructions를 결합하는가?",
+      "additive category에서 finite product와 coproduct가 일치한다.",
+      "product와 coproduct",
+      "kernel과 image만",
+      "equalizer와 coequalizer만"
+    ],
+    "en": [
+      "Which universal constructions are combined in the biproduct A⊕B?",
+      "In an additive category, finite products and coproducts coincide.",
+      "Product and coproduct",
+      "Only kernel and image",
+      "Only equalizer and coequalizer"
+    ]
+  },
+  "next.abelian-cat.q04": {
+    "source": [
+      "abelian category에서 monomorphism은 무엇의 kernel인가?",
+      "normality of monomorphisms이다.",
+      "자신의 cokernel",
+      "자신의 image 항상",
+      "identity of target 항상"
+    ],
+    "en": [
+      "In an abelian category, a monomorphism is the kernel of what?",
+      "This is the normality of monomorphisms.",
+      "Its own cokernel",
+      "Always its own image",
+      "Always the identity of its target"
+    ]
+  },
+  "next.abelian-cat.q05": {
+    "source": [
+      "Ab에서 Z→Z, n↦3n의 cokernel은?",
+      "image 3Z에 대한 quotient이다.",
+      "Z/3",
+      "Z",
+      "0"
+    ],
+    "en": [
+      "In Ab, what is the cokernel of Z→Z, n↦3n?",
+      "It is the quotient by the image 3Z.",
+      "Z/3",
+      "Z",
+      "0"
+    ]
+  },
+  "next.abelian-cat.q06": {
+    "source": [
+      "Ab에서 Z→Z/4 자연사상의 kernel은?",
+      "4의 배수들이 0으로 간다.",
+      "4Z",
+      "Z/4",
+      "0"
+    ],
+    "en": [
+      "In Ab, what is the kernel of the natural map Z→Z/4?",
+      "Multiples of 4 map to zero.",
+      "4Z",
+      "Z/4",
+      "0"
+    ]
+  },
+  "next.abelian-cat.q07": {
+    "source": [
+      "abelian category에서 morphism이 mono이면서 epi이면?",
+      "abelian categories는 balanced이다.",
+      "isomorphism",
+      "반드시 zero",
+      "항상 noninvertible"
+    ],
+    "en": [
+      "In an abelian category, what can be said of a morphism that is both monic and epic?",
+      "Abelian categories are balanced.",
+      "It is an isomorphism",
+      "It must be zero",
+      "It is always noninvertible"
+    ]
+  },
+  "next.abelian-cat.q08": {
+    "source": [
+      "short exact sequence 0→A→B→C→0에서 A의 image와 B→C의 kernel은?",
+      "중간 exactness이다.",
+      "일치",
+      "항상 disjoint",
+      "C 전체"
+    ],
+    "en": [
+      "In a short exact sequence 0→A→B→C→0, how are the image of A and the kernel of B→C related?",
+      "This is exactness at the middle term.",
+      "They coincide",
+      "They are always disjoint",
+      "They are the whole of C"
+    ]
   }
 });
