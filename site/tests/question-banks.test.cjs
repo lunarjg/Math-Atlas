@@ -23,6 +23,7 @@ const PICKS = [
   { kind: 'tutorial', why: 'tutorial calculus' },
   { kind: 'written', why: 'a chapter with a written answer' },
   { kind: 'definition', why: 'a standard-definition chapter' },
+  { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
   { kind: 'depth', why: 'a chapter-depth chapter' },
 ];
@@ -56,6 +57,7 @@ const PICKS = [
           written: (b, s) => bank(b, s).some(q => q.written),
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
           applied: b => (b.categories || []).includes('statistics'),
+          differentialGeometry: (b, s) => b.primary === 'diff-geom' && bank(b,s).some(q => /^dg01[ab]\./.test(q.id)),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
