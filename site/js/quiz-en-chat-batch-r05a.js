@@ -1132,5 +1132,399 @@ MA.quizEnglish.register({
       "Branching is always impossible.",
       "The eigenvalue necessarily becomes complex."
     ]
+  },
+  "ex.perturb.q09": {
+    "source": [
+      "self-adjoint A의 고유값이 0,2,5이고 B=3I를 더하면?",
+      "스칼라 shift는 spectrum을 이동한다.",
+      "3,5,8",
+      "0,6,15",
+      "−3,−1,2"
+    ],
+    "en": [
+      "If a self-adjoint operator \\(A\\) has eigenvalues \\(0,2,5\\), what are the corresponding eigenvalues after adding \\(B=3I\\)?",
+      "A scalar shift translates the spectrum.",
+      "\\(3,5,8\\)",
+      "\\(0,6,15\\)",
+      "\\(-3,-1,2\\)"
+    ]
+  },
+  "ex.perturb.q10": {
+    "source": [
+      "compact self-adjoint perturbation으로 보존되는 대표적 스펙트럼 부분은?",
+      "Weyl theorem이다.",
+      "essential spectrum",
+      "모든 discrete eigenvalue",
+      "모든 eigenvector"
+    ],
+    "en": [
+      "Which part of the spectrum is preserved under compact self-adjoint perturbations?",
+      "This is Weyl's theorem.",
+      "The essential spectrum",
+      "All discrete eigenvalues",
+      "All eigenvectors"
+    ]
+  },
+  "ex.scattering.q01": {
+    "source": [
+      "두 self-adjoint Hamiltonian H,H₀의 wave operator Ω₊의 전형적 정의는?",
+      "자유 및 상호작용 진화를 장시간 비교한다.",
+      "s-lim_{t→∞} e^(itH)e^(−itH₀)P_ac(H₀)",
+      "norm-lim H−H₀",
+      "e^(iH₀)"
+    ],
+    "en": [
+      "What is the standard definition of the wave operator \\(\\Omega_+\\) for two self-adjoint Hamiltonians \\(H,H_0\\)?",
+      "It compares free and interacting evolution over long times.",
+      "\\(\\operatorname{s-lim}_{t\\to\\infty}e^{itH}e^{-itH_0}P_{\\mathrm{ac}}(H_0)\\)",
+      "\\(\\operatorname{norm-lim}(H-H_0)\\)",
+      "\\(e^{iH_0}\\)"
+    ]
+  },
+  "ex.scattering.q02": {
+    "source": [
+      "H=H₀일 때 wave operator는?",
+      "두 unitary factor가 상쇄된다.",
+      "P_ac(H₀)",
+      "0",
+      "H₀"
+    ],
+    "en": [
+      "What is the wave operator when \\(H=H_0\\)?",
+      "The two unitary factors cancel.",
+      "\\(P_{\\mathrm{ac}}(H_0)\\)",
+      "\\(0\\)",
+      "\\(H_0\\)"
+    ]
+  },
+  "ex.scattering.q03": {
+    "source": [
+      "Ω±가 존재하면 초기 absolutely continuous subspace에서?",
+      "unitary의 strong limit이 norm을 보존한다.",
+      "isometry",
+      "항상 zero map",
+      "항상 compact"
+    ],
+    "en": [
+      "If \\(\\Omega_\\pm\\) exist, how do they act on the initial absolutely continuous subspace?",
+      "The strong limit of unitary operators preserves the norm.",
+      "As isometries",
+      "Always as the zero map",
+      "Always as compact operators"
+    ]
+  },
+  "ex.scattering.q04": {
+    "source": [
+      "scattering operator S의 전형적 정의는?",
+      "입사 자유상태에서 출사 자유상태로 대응한다.",
+      "Ω₊*Ω₋",
+      "Ω₊+Ω₋",
+      "H−H₀"
+    ],
+    "en": [
+      "What is the standard definition of the scattering operator \\(S\\)?",
+      "It maps incoming free states to outgoing free states.",
+      "\\(\\Omega_+^*\\Omega_-\\)",
+      "\\(\\Omega_++\\Omega_-\\)",
+      "\\(H-H_0\\)"
+    ]
+  },
+  "ex.scattering.q05": {
+    "source": [
+      "wave operator가 asymptotically complete이면 그 range는?",
+      "산란 상태를 모두 포착한다.",
+      "H의 absolutely continuous subspace",
+      "H의 모든 bound state",
+      "{0}"
+    ],
+    "en": [
+      "If a wave operator is asymptotically complete, what is its range?",
+      "It captures all scattering states.",
+      "The absolutely continuous subspace of \\(H\\)",
+      "All bound states of \\(H\\)",
+      "\\(\\{0\\}\\)"
+    ]
+  },
+  "ex.scattering.q06": {
+    "source": [
+      "wave operator의 intertwining 관계는?",
+      "시간 변수 shift로 얻는다.",
+      "e^(−isH)Ω=Ωe^(−isH₀)",
+      "HΩ=−ΩH₀ 항상",
+      "ΩH₀=0"
+    ],
+    "en": [
+      "What is the intertwining relation for a wave operator?",
+      "It follows by shifting the time variable.",
+      "\\(e^{-isH}\\Omega=\\Omega e^{-isH_0}\\)",
+      "Always \\(H\\Omega=-\\Omega H_0\\)",
+      "\\(\\Omega H_0=0\\)"
+    ]
+  },
+  "ex.scattering.q07": {
+    "source": [
+      "bound state는 일반적으로 어떤 spectrum에 대응하는가?",
+      "정규화 가능한 고유상태이다.",
+      "point spectrum",
+      "항상 absolutely continuous spectrum",
+      "resolvent set"
+    ],
+    "en": [
+      "To which part of the spectrum does a bound state generally correspond?",
+      "It is a normalizable eigenstate.",
+      "The point spectrum",
+      "Always the absolutely continuous spectrum",
+      "The resolvent set"
+    ]
+  },
+  "ex.scattering.q08": {
+    "source": [
+      "Ω±가 모두 완전하면 S는 자유 ac 공간에서?",
+      "두 isometry가 같은 range를 가지므로 합성은 unitary이다.",
+      "unitary",
+      "nilpotent",
+      "항상 identity"
+    ],
+    "en": [
+      "If both \\(\\Omega_\\pm\\) are complete, what is \\(S\\) on the free absolutely continuous subspace?",
+      "The two isometries have the same range, so the composition is unitary.",
+      "Unitary",
+      "Nilpotent",
+      "Always the identity"
+    ]
+  },
+  "ex.scattering.q09": {
+    "source": [
+      "short-range scattering에서 비교하는 두 진화의 시간변수는?",
+      "입사와 출사의 점근 거동이다.",
+      "t→±∞",
+      "t→0만",
+      "t=1만"
+    ],
+    "en": [
+      "What time limits are used to compare the two evolutions in short-range scattering?",
+      "They describe incoming and outgoing asymptotic behavior.",
+      "\\(t\\to\\pm\\infty\\)",
+      "Only \\(t\\to0\\)",
+      "Only \\(t=1\\)"
+    ]
+  },
+  "ex.scattering.q10": {
+    "source": [
+      "Ω₊와 Ω₋가 다를 수 있는 이유는?",
+      "산란의 비자명성이 두 점근 대응의 차이에 나타난다.",
+      "상호작용 전후 자유 점근상태가 다를 수 있음",
+      "unitary가 항상 norm을 바꿈",
+      "H₀가 반드시 0"
+    ],
+    "en": [
+      "Why can \\(\\Omega_+\\) and \\(\\Omega_-\\) differ?",
+      "Nontrivial scattering is reflected in the difference between the two asymptotic identifications.",
+      "The free asymptotic states before and after the interaction may differ.",
+      "Unitary operators always change the norm.",
+      "\\(H_0\\) must be zero."
+    ]
+  },
+  "ex.ode-existence.q01": {
+    "source": [
+      "Picard–Lindelöf 정리의 y 변수 조건은?",
+      "국소 유일성을 보장한다.",
+      "국소 Lipschitz",
+      "단순 가측성만",
+      "모든 y에서 0"
+    ],
+    "en": [
+      "What condition on the \\(y\\)-variable is required by the Picard–Lindelöf theorem?",
+      "It ensures local uniqueness.",
+      "Local Lipschitz continuity",
+      "Mere measurability",
+      "Vanishing for every \\(y\\)"
+    ]
+  },
+  "ex.ode-existence.q02": {
+    "source": [
+      "y'=√|y|, y(0)=0의 해가 유일하지 않은 이유는?",
+      "0 해와 지연 후 증가하는 해가 존재한다.",
+      "y=0 근처 Lipschitz 실패",
+      "우변이 불연속",
+      "초기조건이 없음"
+    ],
+    "en": [
+      "Why is the solution of \\(y'=\\sqrt{\\lvert y\\rvert}\\), \\(y(0)=0\\), not unique?",
+      "Both the zero solution and solutions that start increasing after a delay exist.",
+      "The Lipschitz condition fails near \\(y=0\\).",
+      "The right-hand side is discontinuous.",
+      "There is no initial condition."
+    ]
+  },
+  "ex.ode-existence.q03": {
+    "source": [
+      "y'=y²,y(0)=2의 최대 양의 존재시간은?",
+      "y=2/(1−2t)이다."
+    ],
+    "en": [
+      "What is the maximal positive existence time for \\(y'=y^2\\), \\(y(0)=2\\)?",
+      "The solution is \\(y=2/(1-2t)\\)."
+    ]
+  },
+  "ex.ode-existence.q04": {
+    "source": [
+      "y'=−y,y(0)=3의 해는?",
+      "변수분리이다.",
+      "3e⁻ᵗ",
+      "3eᵗ",
+      "3−t"
+    ],
+    "en": [
+      "What is the solution of \\(y'=-y\\), \\(y(0)=3\\)?",
+      "Use separation of variables.",
+      "\\(3e^{-t}\\)",
+      "\\(3e^t\\)",
+      "\\(3-t\\)"
+    ]
+  },
+  "ex.ode-existence.q05": {
+    "source": [
+      "비음수 u(t)≤2+∫₀ᵗ3u(s)ds이면 Grönwall 상계는?",
+      "적분형 Grönwall 부등식이다.",
+      "2e³ᵗ",
+      "2+3t",
+      "3e²ᵗ"
+    ],
+    "en": [
+      "If \\(u(t)\\) is nonnegative and \\(u(t)\\le2+\\int_0^t3u(s)\\,ds\\), what upper bound follows from Grönwall's inequality?",
+      "Apply the integral form of Grönwall's inequality.",
+      "\\(2e^{3t}\\)",
+      "\\(2+3t\\)",
+      "\\(3e^{2t}\\)"
+    ]
+  },
+  "ex.ode-existence.q06": {
+    "source": [
+      "연속 f(t,y)만 가정하는 Peano 정리의 결론은?",
+      "Lipschitz가 없으면 uniqueness는 실패할 수 있다.",
+      "국소 존재, 유일성은 보장하지 않음",
+      "전역 유일해",
+      "해가 반드시 없음"
+    ],
+    "en": [
+      "What does Peano's theorem guarantee when \\(f(t,y)\\) is merely continuous?",
+      "Without a Lipschitz condition, uniqueness may fail.",
+      "Local existence, but not necessarily uniqueness",
+      "A unique global solution",
+      "There is necessarily no solution."
+    ]
+  },
+  "ex.ode-existence.q07": {
+    "source": [
+      "y'=y,y(0)=a에서 초기값 a에 대한 해의 미분은?",
+      "y=aeᵗ이다.",
+      "eᵗ",
+      "a eᵗ",
+      "0"
+    ],
+    "en": [
+      "For \\(y'=y\\), \\(y(0)=a\\), what is the derivative of the solution with respect to the initial value \\(a\\)?",
+      "The solution is \\(y=ae^t\\).",
+      "\\(e^t\\)",
+      "\\(ae^t\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ex.ode-existence.q08": {
+    "source": [
+      "초기값 y(0)=y₀인 연립 ODE y′=f(t,y)의 적분방정식에서 y(t)는?",
+      "초기시점에서 적분한다.",
+      "y₀+∫₀ᵗ f(s,y(s)) ds",
+      "∫y(s)ds만",
+      "f(t,y(t))"
+    ],
+    "en": [
+      "What is \\(y(t)\\) in the integral equation for the ODE system \\(y'=f(t,y)\\) with initial value \\(y(0)=y_0\\)?",
+      "Integrate from the initial time.",
+      "\\(y_0+\\int_0^t f(s,y(s))\\,ds\\)",
+      "Only \\(\\int y(s)\\,ds\\)",
+      "\\(f(t,y(t))\\)"
+    ]
+  },
+  "ex.ode-existence.q09": {
+    "source": [
+      "y'=−y³,y(0)=1에서 양의 시간에 blow-up이 발생하는가?",
+      "y=(1+2t)^(-1/2)이다.",
+      "아니다",
+      "t=1/2에서 발생",
+      "t=1에서 발생"
+    ],
+    "en": [
+      "Does finite-time blow-up occur for positive time in the solution of \\(y'=-y^3\\), \\(y(0)=1\\)?",
+      "The solution is \\(y=(1+2t)^{-1/2}\\).",
+      "No",
+      "It occurs at \\(t=1/2\\).",
+      "It occurs at \\(t=1\\)."
+    ]
+  },
+  "ex.ode-existence.q10": {
+    "source": [
+      "유한 최대 존재구간의 끝에서 (t,y(t))가 ODE 정의영역 내부 compact subset에 머문다면 연장정리의 결론은?",
+      "연속 우변의 국소 존재정리와 compactness로 연장한다.",
+      "끝점 너머로 연장 가능",
+      "반드시 blow-up",
+      "유일성 소멸"
+    ],
+    "en": [
+      "If \\((t,y(t))\\) remains in a compact subset of the interior of the ODE domain near a finite endpoint of its maximal existence interval, what does the continuation theorem imply?",
+      "Use the local existence theorem for a continuous right-hand side together with compactness to extend the solution.",
+      "The solution can be extended beyond the endpoint.",
+      "Blow-up is inevitable.",
+      "Uniqueness is lost."
+    ]
+  },
+  "ex.linear-ode.q01": {
+    "source": [
+      "상수 행렬 A의 x'=Ax 기본해행렬은?",
+      "행렬지수의 미분 성질이다.",
+      "e^(tA)",
+      "tA",
+      "I+tA 항상"
+    ],
+    "en": [
+      "What is the fundamental solution matrix for \\(x'=Ax\\) with constant matrix \\(A\\)?",
+      "Use the differentiation property of the matrix exponential.",
+      "\\(e^{tA}\\)",
+      "\\(tA\\)",
+      "Always \\(I+tA\\)"
+    ]
+  },
+  "ex.linear-ode.q02": {
+    "source": [
+      "A=diag(2,−1), x(0)=(1,3)일 때 해는?",
+      "각 성분이 독립이다.",
+      "(e²ᵗ,3e⁻ᵗ)",
+      "(e⁻ᵗ,3e²ᵗ)",
+      "(2t,−3t)"
+    ],
+    "en": [
+      "For \\(A=\\operatorname{diag}(2,-1)\\) and \\(x(0)=(1,3)\\), what is the solution of \\(x'=Ax\\)?",
+      "The components evolve independently.",
+      "\\((e^{2t},3e^{-t})\\)",
+      "\\((e^{-t},3e^{2t})\\)",
+      "\\((2t,-3t)\\)"
+    ]
+  },
+  "ex.linear-ode.q03": {
+    "source": [
+      "y''−5y'+6y=0의 특성근 집합은?",
+      "r²−5r+6=(r−2)(r−3).",
+      "{2,3}",
+      "{−2,−3}",
+      "{1,6}"
+    ],
+    "en": [
+      "What is the set of characteristic roots of \\(y''-5y'+6y=0\\)?",
+      "We have \\(r^2-5r+6=(r-2)(r-3)\\).",
+      "\\(\\{2,3\\}\\)",
+      "\\(\\{-2,-3\\}\\)",
+      "\\(\\{1,6\\}\\)"
+    ]
   }
 });
