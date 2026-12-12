@@ -782,5 +782,405 @@ MA.quizEnglish.register({
       "It is negative definite.",
       "It is always zero."
     ]
+  },
+  "def.heegaard.q01": {
+    "source": [
+      "closed orientable 3-manifold의 Heegaard splitting이란?",
+      "공통 경계가 Heegaard surface이다.",
+      "두 handlebody를 공통 boundary를 따라 붙인 표현",
+      "두 4-ball의 disjoint union",
+      "임의 두 knot의 합"
+    ],
+    "en": [
+      "What is a Heegaard splitting of a closed orientable 3-manifold?",
+      "The common boundary is the Heegaard surface.",
+      "A decomposition into two handlebodies glued along their common boundary",
+      "The disjoint union of two 4-balls",
+      "The sum of any two knots"
+    ]
+  },
+  "def.heegaard.q02": {
+    "source": [
+      "genus g handlebody의 표준 정의는?",
+      "regular neighborhood of a connected graph with rank g이다.",
+      "3-ball에 g개의 1-handle을 붙인 3-manifold",
+      "g개의 3-sphere 합집합",
+      "closed genus g surface 자체"
+    ],
+    "en": [
+      "What is the standard definition of a genus g handlebody?",
+      "It is a regular neighborhood of a connected graph of rank g.",
+      "A 3-manifold obtained by attaching g 1-handles to a 3-ball",
+      "The union of g 3-spheres",
+      "The closed genus g surface itself"
+    ]
+  },
+  "def.heegaard.q03": {
+    "source": [
+      "compressing disk D for boundary surface의 조건은?",
+      "경계에서 essential인 loop를 내부 disk가 채운다.",
+      "properly embedded disk이고 ∂D가 surface에서 essential",
+      "∂D가 반드시 nullhomotopic in surface",
+      "D가 전체 surface와 같음"
+    ],
+    "en": [
+      "What conditions characterize a compressing disk D for a boundary surface?",
+      "A disk in the interior fills a loop that is essential in the boundary.",
+      "D is a properly embedded disk, and ∂D is essential in the surface.",
+      "∂D must be nullhomotopic in the surface.",
+      "D is the entire surface."
+    ]
+  },
+  "def.heegaard.q04": {
+    "source": [
+      "Heegaard genus의 정의는?",
+      "manifold invariant로 최소화한다.",
+      "모든 Heegaard splitting surface genus의 최솟값",
+      "모든 splitting genus의 합",
+      "특정 diagram의 crossing 수"
+    ],
+    "en": [
+      "What is the definition of Heegaard genus?",
+      "Minimizing the genus gives a manifold invariant.",
+      "The minimum genus among all Heegaard splitting surfaces",
+      "The sum of the genera of all splittings",
+      "The crossing number of a particular diagram"
+    ]
+  },
+  "def.heegaard.q05": {
+    "source": [
+      "genus g Heegaard diagram의 기본 데이터는?",
+      "양쪽 compressing disks의 경계를 기록한다.",
+      "공통 surface와 각 handlebody의 disk boundary curve systems",
+      "한 개의 knot만",
+      "manifold의 metric만"
+    ],
+    "en": [
+      "What are the basic data of a genus g Heegaard diagram?",
+      "It records the boundaries of the compressing disks on both sides.",
+      "The common surface and systems of disk boundary curves for each handlebody",
+      "Just a single knot",
+      "Only the metric on the manifold"
+    ]
+  },
+  "def.incompressible.q01": {
+    "source": [
+      "two-sided embedded surface의 compressibility를 나타내는 조건은?",
+      "disk interior는 surface와 만나지 않는다.",
+      "surface에서 essential인 경계를 가진 compressing disk가 존재",
+      "surface가 closed라는 사실만",
+      "surface가 orientable이라는 사실만"
+    ],
+    "en": [
+      "What condition characterizes compressibility of a two-sided embedded surface?",
+      "The interior of the disk is disjoint from the surface.",
+      "There exists a compressing disk whose boundary is essential in the surface.",
+      "Merely that the surface is closed",
+      "Merely that the surface is orientable"
+    ]
+  },
+  "def.incompressible.q02": {
+    "source": [
+      "π₁-injective surface의 정의는?",
+      "surface의 비자명 loop가 ambient에서 사라지지 않는다.",
+      "포함이 유도하는 fundamental group homomorphism이 injective",
+      "항상 surjective",
+      "항상 zero map"
+    ],
+    "en": [
+      "What is the definition of a π₁-injective surface?",
+      "Nontrivial loops in the surface remain nontrivial in the ambient manifold.",
+      "The inclusion-induced homomorphism on fundamental groups is injective.",
+      "It is always surjective.",
+      "It is always the zero map."
+    ]
+  },
+  "def.incompressible.q03": {
+    "source": [
+      "boundary-parallel properly embedded surface란?",
+      "surface×[0,1] 형태의 영역을 경계와 사이에 갖는다.",
+      "ambient boundary의 일부와 product region을 cobound함",
+      "경계와 항상 disjoint이므로 parallel",
+      "surface가 sphere인 경우만"
+    ],
+    "en": [
+      "What is a boundary-parallel properly embedded surface?",
+      "It cobounds a region of the form surface×[0,1] with the boundary.",
+      "It cobounds a product region with a portion of the ambient boundary.",
+      "It is parallel because it is always disjoint from the boundary.",
+      "Only a surface that is a sphere"
+    ]
+  },
+  "def.incompressible.q04": {
+    "source": [
+      "irreducible 3-manifold의 정의는?",
+      "sphere의 bounding 조건이다.",
+      "모든 embedded 2-sphere가 embedded 3-ball을 bound",
+      "모든 embedded torus가 solid torus를 bound",
+      "π₁이 반드시 자명"
+    ],
+    "en": [
+      "What is the definition of an irreducible 3-manifold?",
+      "The condition concerns what embedded spheres bound.",
+      "Every embedded 2-sphere bounds an embedded 3-ball.",
+      "Every embedded torus bounds a solid torus.",
+      "π₁ must be trivial."
+    ]
+  },
+  "def.incompressible.q05": {
+    "source": [
+      "essential simple closed curve on a closed surface란?",
+      "disk를 bound하는 loop를 제외한다.",
+      "surface에서 nullhomotopic이 아닌 embedded circle",
+      "아무 점에 있는 constant loop",
+      "항상 separating curve"
+    ],
+    "en": [
+      "What is an essential simple closed curve on a closed surface?",
+      "Loops that bound disks are excluded.",
+      "An embedded circle that is not nullhomotopic in the surface",
+      "A constant loop at any point",
+      "A curve that is always separating"
+    ]
+  },
+  "def.hyperbolic.q01": {
+    "source": [
+      "hyperbolic n-space Hⁿ의 intrinsic Riemannian 정의는?",
+      "표준 constant negative curvature model이다.",
+      "complete simply connected sectional curvature −1 manifold",
+      "모든 curvature 0 manifold",
+      "모든 compact manifold"
+    ],
+    "en": [
+      "What is the intrinsic Riemannian definition of hyperbolic n-space Hⁿ?",
+      "It is the standard model of constant negative curvature.",
+      "A complete simply connected manifold of sectional curvature −1",
+      "Any manifold of zero curvature",
+      "Every compact manifold"
+    ]
+  },
+  "def.hyperbolic.q02": {
+    "source": [
+      "hyperbolic manifold의 metric 구조는?",
+      "local hyperbolic geometry를 가진다.",
+      "국소적으로 Hⁿ과 isometric",
+      "모든 점이 Euclidean metric과 globally isometric",
+      "항상 compact"
+    ],
+    "en": [
+      "What metric structure does a hyperbolic manifold have?",
+      "It has local hyperbolic geometry.",
+      "It is locally isometric to Hⁿ.",
+      "It is globally isometric to the Euclidean metric at every point.",
+      "It is always compact."
+    ]
+  },
+  "def.hyperbolic.q03": {
+    "source": [
+      "complete hyperbolic manifold의 universal cover는?",
+      "complete simply connected constant curvature −1 공간이다.",
+      "Hⁿ",
+      "Sⁿ",
+      "항상 Rⁿ의 Euclidean metric"
+    ],
+    "en": [
+      "What is the universal cover of a complete hyperbolic manifold?",
+      "It is a complete simply connected space of constant curvature −1.",
+      "Hⁿ",
+      "Sⁿ",
+      "Always Rⁿ with the Euclidean metric"
+    ]
+  },
+  "def.hyperbolic.q04": {
+    "source": [
+      "discrete group action의 properly discontinuous 조건의 표준 형태는?",
+      "compact set에서 겹치는 translate가 유한하다.",
+      "각 compact K에서 gK∩K≠∅인 g가 유한",
+      "모든 g가 모든 점을 고정",
+      "모든 orbit가 dense"
+    ],
+    "en": [
+      "What is a standard condition for a discrete group action to be properly discontinuous?",
+      "Only finitely many translates of a compact set intersect that set.",
+      "For each compact K, there are finitely many g such that gK∩K≠∅.",
+      "Every g fixes every point.",
+      "Every orbit is dense."
+    ]
+  },
+  "def.hyperbolic.q05": {
+    "source": [
+      "closed hyperbolic manifold에서 closed geodesic의 정의는?",
+      "geodesic 방정식과 periodicity를 만족한다.",
+      "양의 주기를 가진 비상수 geodesic",
+      "모든 closed curve",
+      "항상 contractible curve"
+    ],
+    "en": [
+      "What is the definition of a closed geodesic in a closed hyperbolic manifold?",
+      "It satisfies the geodesic equation and periodicity.",
+      "A nonconstant geodesic with a positive period",
+      "Every closed curve",
+      "A curve that is always contractible"
+    ]
+  },
+  "def.pl.q01": {
+    "source": [
+      "abstract simplicial complex의 defining closure condition은?",
+      "face 아래 닫혀 있다.",
+      "simplex의 모든 nonempty face도 complex에 포함",
+      "모든 subset이 simplex",
+      "모든 simplex가 같은 dimension"
+    ],
+    "en": [
+      "What is the defining closure condition for an abstract simplicial complex?",
+      "It is closed under taking faces.",
+      "Every nonempty face of a simplex also belongs to the complex.",
+      "Every subset is a simplex.",
+      "All simplices have the same dimension."
+    ]
+  },
+  "def.pl.q02": {
+    "source": [
+      "simplicial map의 정의적 조건은?",
+      "vertex images가 simplex를 이루어야 한다.",
+      "vertex map이 각 simplex의 vertex set을 target simplex로 보냄",
+      "모든 simplex에서 반드시 injective",
+      "arbitrary continuous map만"
+    ],
+    "en": [
+      "What condition defines a simplicial map?",
+      "The images of the vertices of a simplex must form a simplex.",
+      "The vertex map sends the vertex set of each simplex to a simplex of the target.",
+      "It must be injective on every simplex.",
+      "Merely an arbitrary continuous map"
+    ]
+  },
+  "def.pl.q03": {
+    "source": [
+      "piecewise linear map의 표준 조건은?",
+      "subdivision을 허용한 simplex별 선형성이다.",
+      "적절한 triangulation에서 각 simplex 위 affine linear",
+      "전공간에서 반드시 한 linear map",
+      "모든 곳에서 differentiable"
+    ],
+    "en": [
+      "What is the standard condition for a piecewise linear map?",
+      "It is linear on each simplex after allowing subdivisions.",
+      "It is affine linear on each simplex of a suitable triangulation.",
+      "It must be a single linear map on the entire space.",
+      "It is differentiable everywhere."
+    ]
+  },
+  "def.pl.q04": {
+    "source": [
+      "PL homeomorphism의 조건은?",
+      "PL category의 isomorphism이다.",
+      "map과 inverse가 piecewise linear인 homeomorphism",
+      "모든 continuous bijection",
+      "항상 smooth diffeomorphism"
+    ],
+    "en": [
+      "What condition characterizes a PL homeomorphism?",
+      "It is an isomorphism in the PL category.",
+      "A homeomorphism for which both the map and its inverse are piecewise linear",
+      "Every continuous bijection",
+      "Always a smooth diffeomorphism"
+    ]
+  },
+  "def.pl.q05": {
+    "source": [
+      "triangulation of topological space X란?",
+      "simplicial structure를 공간에 부여한다.",
+      "어떤 simplicial complex의 realization에서 X로의 homeomorphism",
+      "X의 모든 점의 순서만",
+      "반드시 X를 한 simplex로 표현"
+    ],
+    "en": [
+      "What is a triangulation of a topological space X?",
+      "It equips the space with a simplicial structure.",
+      "A homeomorphism from the realization of a simplicial complex to X",
+      "Merely an ordering of all points of X",
+      "A representation of X that must use a single simplex"
+    ]
+  },
+  "def.handle.q01": {
+    "source": [
+      "n-manifold의 index k handle의 모델은?",
+      "두 disk의 곱이다.",
+      "D^k×D^(n−k)",
+      "S^k×S^(n−k)",
+      "D^n×D^k"
+    ],
+    "en": [
+      "What is the model for an index k handle of an n-manifold?",
+      "It is a product of two disks.",
+      "D^k×D^(n−k)",
+      "S^k×S^(n−k)",
+      "D^n×D^k"
+    ]
+  },
+  "def.handle.q02": {
+    "source": [
+      "index k handle의 attaching region은?",
+      "core disk의 boundary 방향으로 붙인다.",
+      "∂D^k×D^(n−k)",
+      "D^k×∂D^(n−k)만",
+      "전체 handle의 interior"
+    ],
+    "en": [
+      "What is the attaching region of an index k handle?",
+      "The handle is attached along the boundary direction of the core disk.",
+      "∂D^k×D^(n−k)",
+      "Only D^k×∂D^(n−k)",
+      "The interior of the entire handle"
+    ]
+  },
+  "def.handle.q03": {
+    "source": [
+      "index k handle의 core는?",
+      "handle index가 core 차원이다.",
+      "D^k×{0}",
+      "{0}×D^(n−k)",
+      "∂D^k×∂D^(n−k)"
+    ],
+    "en": [
+      "What is the core of an index k handle?",
+      "The handle index is the dimension of the core.",
+      "D^k×{0}",
+      "{0}×D^(n−k)",
+      "∂D^k×∂D^(n−k)"
+    ]
+  },
+  "def.handle.q04": {
+    "source": [
+      "index k handle의 cocore는?",
+      "core와 complementary dimension이다.",
+      "{0}×D^(n−k)",
+      "D^k×{0}",
+      "전체 boundary"
+    ],
+    "en": [
+      "What is the cocore of an index k handle?",
+      "Its dimension is complementary to that of the core.",
+      "{0}×D^(n−k)",
+      "D^k×{0}",
+      "The entire boundary"
+    ]
+  },
+  "def.handle.q05": {
+    "source": [
+      "Morse critical point의 index는?",
+      "nondegenerate critical point에서 음의 방향 차원이다.",
+      "Hessian의 negative eigenvalue 수",
+      "positive eigenvalue 수 항상",
+      "critical value 자체"
+    ],
+    "en": [
+      "What is the index of a Morse critical point?",
+      "It is the dimension of the negative directions at a nondegenerate critical point.",
+      "The number of negative eigenvalues of the Hessian",
+      "Always the number of positive eigenvalues",
+      "The critical value itself"
+    ]
   }
 });
