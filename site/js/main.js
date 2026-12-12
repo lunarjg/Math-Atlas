@@ -456,6 +456,10 @@
     if (!A.view) return;
     const r = id => $(id).hidden ? null : $(id).getBoundingClientRect(), hud = r('hud'), tools = r('tools'), phone = innerWidth <= 700;
     document.documentElement.style.setProperty('--hud-bottom', Math.ceil((hud?.bottom || 0) + 8) + 'px');
+    // Toasts drop in just below the controls they would otherwise cover: the HUD on a phone,
+    // the toolbar on a wide screen.
+    const above = phone ? hud : tools;
+    document.documentElement.style.setProperty('--toast-top', Math.ceil((above?.bottom || 0) + 8) + 'px');
     A.view.v.blocked = ['hud', 'tools', 'tutorialCard', 'zoom', 'miniWrap', 'panel'].map(r).filter(x => x && x.width).map(x => ({ x: x.left, y: x.top, w: x.width, h: x.height }));
     A.view.redraw();
     // On a wide screen an open route card turns the HUD into a full left column: keep the

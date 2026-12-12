@@ -520,7 +520,7 @@ MA.hub = (() => {
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
       h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 꾸미기','Customize')),
-      h('button',{id:'hubRanking',type:'button',class:'px-btn',
+      h('button',{id:'hubRanking',type:'button',class:'px-btn','data-short':t('랭킹','Rank'),
         'aria-label':t('레벨 랭킹','Level ranking'),title:t('레벨 랭킹','Level ranking'),
         onclick:()=>A.openPanel(()=>MA.accounts.panel(A,true))},
         h('i',{class:'ic ic-trophy','aria-hidden':'true'}),h('span',null,t('레벨 랭킹','Ranking'))),

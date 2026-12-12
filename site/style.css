@@ -165,7 +165,7 @@ body.panel-open #zoom { right: calc(var(--panel-width) + 20px) }
 select { border: 2px solid var(--ink); background: var(--paper); min-height: 36px; padding: 2px 6px }
 details summary { cursor: pointer; min-height: 32px; font-family: var(--bold) }
 
-#toasts { position: fixed; top: max(12px, env(safe-area-inset-top)); width:max-content; max-width:min(680px,calc(100vw - 20px)); left: 50%; translate: -50% 0; display: flex; flex-direction: column; gap: 6px; z-index: 30; pointer-events: none }
+#toasts { position: fixed; top: max(12px, env(safe-area-inset-top), var(--toast-top, 12px)); width:max-content; max-width:min(680px,calc(100vw - 20px)); left: 50%; translate: -50% 0; display: flex; flex-direction: column; gap: 6px; z-index: 30; pointer-events: none }
 .toast { word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; padding: 8px 16px; font: 2.00000rem/1.3 var(--bold); border: 8px solid transparent; border-image: var(--toast-img) 8 fill / 8px round; color: #f4e6c0; image-rendering: pixelated; animation: drop .25s steps(4) }
 @media (max-width:700px) {
   #toasts { width:calc(100vw - 20px) }
@@ -319,10 +319,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 }
 
 /* Combat uses the same scalable dialog and math controls as chapter questions. */
-.battle-stats { display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
-.battle-stats strong { flex:1 1 5em; align-self:center; text-align:center }
 .dungeon { display:block; width:100%; height:auto; image-rendering:pixelated; background:#151224 }
-.battle-stats .battle-guard { flex-basis:100%; color:var(--accent); text-wrap:balance }
 .battle-prize { font-family:var(--bold) }
 .drop-stage { position:relative; container-type:inline-size; isolation:isolate }
 .drop-light {
@@ -374,12 +371,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   .quiz-dialog:has(.dungeon) .quiz-size-control { flex-direction:column; gap:0 }
   .quiz-dialog:has(.dungeon) h2 { font-size:1.05em }
 }
-.battle-stats .seals { flex-basis:100%; text-align:center }
-.hp-track { display:block; height:10px; margin-top:3px; border:2px solid var(--ink); background:var(--paper2) }
-.hp-track span { display:block; height:100%; background:var(--ok) }
-[data-hp=enemy] .hp-track span { background:var(--accent) }
 .battle-source { margin:6px 0; overflow-wrap:anywhere }
-.battle-source [role=timer] { font-variant-numeric:tabular-nums }
 .quiz-dialog .px-btn, .boss-card .px-btn { min-height:44px; white-space:normal }
 .boss-panel { margin-block:10px; overflow-wrap:anywhere }
 .boss-card { border-bottom:1px solid var(--shade) }
@@ -531,7 +523,6 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .conquest { color:var(--accent); font-family:var(--bold) }
 
 /* Field guide and illustrated reward cards */
-.enemy-name { flex-basis:100%; color:var(--accent); font-family:var(--bold); text-align:center; overflow-wrap:anywhere }
 .enemy-trophy,.relic-detail,.relic-prize,.loot-drop,.folio-heading {
   display:flex; align-items:center; gap:9px; overflow-wrap:anywhere; line-height:1.4
 }
@@ -610,7 +601,6 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .route-line {border-bottom:1px dotted var(--shade);padding:5px 0}
 .route-line .px-link {padding:0 3px;font:inherit;text-decoration:underline}
 .route-line .px-link + .px-link::before {content:"+ "}
-.battle-stats .field-score {text-align:center;flex-basis:100%}
 .boss-target {font-family:var(--bold)}
 
 #tutorialCard { max-height: min(45vh, 420px); overflow-y:auto }
@@ -658,3 +648,52 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .shuffle-look { min-height:44px }
 .dialog:has(#characterEditor)>.row { display:grid; grid-template-columns:1fr 2fr; gap:6px }
 .dialog:has(#characterEditor)>.row button { min-height:46px }
+
+/* Battle HUD. The two gauges face each other like the duellists drawn below them; the
+   answer and seal goals sit between as tokens; the boss clock is an hourglass that drains. */
+.battle-stats { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px 18px; padding:8px 2px 10px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
+.battle-stats > * { grid-column:1/-1; min-width:0 }
+.battle-stats .gauge { grid-column:auto; display:flex; flex-wrap:wrap; align-items:baseline; gap:0 6px; font:1rem/1.2 var(--bold) }
+.gauge-value { font:1.4rem/1 var(--bold) }
+[data-hp=enemy].gauge { flex-direction:row-reverse }
+.hp-track { position:relative; display:flex; flex-basis:100%; height:14px; margin-top:4px; border:2px solid var(--ink); background:var(--paper2); box-shadow:inset 0 3px var(--shade) }
+.hp-track span { display:block; height:100%; background:var(--ok); box-shadow:inset 0 3px #ffffff40, inset 0 -3px #0000002e; transition:width .3s steps(6) }
+[data-hp=enemy] .hp-track { justify-content:flex-end }
+[data-hp=enemy] .hp-track span { background:var(--accent) }
+/* Tick marks every tenth of the gauge keep it reading as a pixel meter, not a progress bar. */
+.hp-track::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), #0000003d calc(10% - 2px) 10%); pointer-events:none }
+.hp-track[data-low] span { animation:hp-low 1s steps(2) infinite }
+@keyframes hp-low { 50% { filter:brightness(1.35) } }
+.enemy-name { color:var(--accent); font-family:var(--bold); text-align:center; overflow-wrap:anywhere }
+.battle-goals { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 10px }
+.goal { display:inline-flex; align-items:center; gap:7px; min-height:30px; padding:2px 10px 2px 8px; border:2px solid var(--ink); background:var(--paper2); box-shadow:inset 0 -3px var(--shade); font:1.05rem/1.2 var(--bold) }
+.goal::before { content:''; flex:none; width:12px; height:12px; background:var(--gold); border:2px solid var(--ink) }
+.goal.seals::before { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); border:0; width:14px; height:14px; box-shadow:inset 0 0 0 3px var(--ink) }
+.goal[data-done] { background:var(--ok); color:var(--paper); box-shadow:inset 0 -3px #00000040 }
+.battle-stats .battle-guard { justify-self:center; padding:3px 12px; background:var(--accent); color:var(--paper); border:2px solid var(--ink); text-align:center; text-wrap:balance }
+.battle-source .hourglass { --left:1; position:relative; display:inline-flex; align-items:center; gap:6px; margin-right:8px; padding:1px 8px 4px 6px; border:2px solid var(--ink); background:var(--paper2); font:1.05rem/1.3 var(--bold); font-variant-numeric:tabular-nums; vertical-align:middle }
+.hourglass::before { content:''; width:10px; height:14px; background:var(--ink); clip-path:polygon(0 0,100% 0,62% 50%,100% 100%,0 100%,38% 50%) }
+.hourglass::after { content:''; position:absolute; left:0; bottom:0; height:3px; width:calc(var(--left) * 100%); background:var(--gold) }
+.hourglass[data-urgent] { background:var(--accent); color:var(--paper); animation:hourglass 1s steps(2) infinite }
+.hourglass[data-urgent]::before { background:var(--paper) }
+.hourglass[data-urgent]::after { background:var(--paper) }
+@keyframes hourglass { 50% { box-shadow:0 0 0 2px var(--gold) } }
+@media (prefers-reduced-motion: reduce) { .hourglass[data-urgent], .hp-track[data-low] span { animation:none } .hp-track span { transition:none } }
+@media (max-width:540px) { .battle-stats { gap:5px 14px } .gauge-value { font-size:1.25rem } }
+/* The lobby hides the map controls, so its toasts go back to the top edge. */
+.at-hub #toasts { top: max(12px, env(safe-area-inset-top)) }
+/* Tabbed panels in the lobby keep one height, so switching tabs never moves the tabs. */
+.at-hub #panel:has(.friend-tabs) { height:min(680px,90dvh) }
+/* On narrow lobbies the ranking and news corners keep a one-word caption under the icon,
+   like Friends and Settings, instead of an unlabeled picture. */
+@media(max-width:960px) {
+  #hubRanking, .hub-inner #hubNews { flex-direction:column; gap:1px; height:56px; padding:0; font:11px/1.1 var(--bold) }
+  #hubRanking .ic, .hub-inner #hubNews .ic { width:22px; height:22px }
+  #hubRanking::after { content:attr(data-short) }
+  .hub-inner #hubNews span { display:block }
+  .hub-side { top:calc(var(--top) + 64px) }
+}
+
+/* Wide HUD: the XP line gets its own row, so growing numbers never push the Library button to a second line. */
+@media (min-width:701px) { #xptext { display:block; margin-bottom:2px } }
+#tutorialCard { word-break:keep-all; overflow-wrap:anywhere }
