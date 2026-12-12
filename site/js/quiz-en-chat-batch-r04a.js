@@ -1874,5 +1874,129 @@ MA.quizEnglish.register({
       "Always a constant sheaf",
       "Always the zero sheaf"
     ]
+  },
+  "ag.rr.rr": {
+    "source": [
+      "smooth projective connected curve over algebraically closed k의 divisor D에 대한 Riemann–Roch 식은?",
+      "canonical divisor K를 사용한다.",
+      "ℓ(D)−ℓ(K−D)=deg D+1−g",
+      "ℓ(D)=deg D 항상",
+      "ℓ(K)=0 항상"
+    ],
+    "en": [
+      "What is the Riemann–Roch formula for a divisor \\(D\\) on a smooth projective connected curve over an algebraically closed field \\(k\\)?",
+      "Use a canonical divisor \\(K\\).",
+      "\\(\\ell(D)-\\ell(K-D)=\\deg D+1-g\\)",
+      "Always \\(\\ell(D)=\\deg D\\)",
+      "Always \\(\\ell(K)=0\\)"
+    ]
+  },
+  "ag.rr.canonical": {
+    "source": [
+      "genus 4 smooth projective curve의 canonical divisor degree는?",
+      "deg K=2g−2이다."
+    ],
+    "en": [
+      "What is the degree of a canonical divisor on a smooth projective curve of genus \\(4\\)?",
+      "\\(\\deg K=2g-2\\)."
+    ]
+  },
+  "ag.rr.negative": {
+    "source": [
+      "divisor D의 degree가 음수이면 ℓ(D)는?",
+      "nonzero section은 effective divisor를 만들며 principal divisor degree는 0이다."
+    ],
+    "en": [
+      "If a divisor \\(D\\) has negative degree, what is \\(\\ell(D)\\)?",
+      "A nonzero section would give an effective divisor, and a principal divisor has degree zero."
+    ]
+  },
+  "ag.rr.large": {
+    "source": [
+      "genus 3 curve에서 deg D=8이면 ℓ(D)는?",
+      "deg D>2g−2이므로 ℓ(K−D)=0, 8+1−3=6이다."
+    ],
+    "en": [
+      "On a curve of genus \\(3\\), if \\(\\deg D=8\\), what is \\(\\ell(D)\\)?",
+      "Since \\(\\deg D>2g-2\\), we have \\(\\ell(K-D)=0\\), and \\(8+1-3=6\\)."
+    ]
+  },
+  "ag.rr.p1": {
+    "source": [
+      "ℙ¹ 위 degree 4 divisor의 ℓ(D)는?",
+      "genus 0, canonical degree −2를 RR에 대입한다."
+    ],
+    "en": [
+      "What is \\(\\ell(D)\\) for a divisor of degree \\(4\\) on \\(\\mathbb P^1\\)?",
+      "Substitute genus zero and canonical degree \\(-2\\) into the Riemann–Roch formula."
+    ]
+  },
+  "ag.rr.holomorphic": {
+    "source": [
+      "compact connected Riemann surface의 global holomorphic functions는?",
+      "maximum modulus principle이다.",
+      "constant",
+      "항상 nonconstant",
+      "모두 pole을 가짐"
+    ],
+    "en": [
+      "What can be said about global holomorphic functions on a compact connected Riemann surface?",
+      "This follows from the maximum modulus principle.",
+      "They are constant.",
+      "They are always nonconstant.",
+      "They all have poles."
+    ]
+  },
+  "ag.rr.genus": {
+    "source": [
+      "compact Riemann surface genus g에서 holomorphic 1-forms의 complex dimension은?",
+      "canonical divisor의 ℓ(K)=g이다.",
+      "g",
+      "2g 항상",
+      "1 항상"
+    ],
+    "en": [
+      "What is the complex dimension of the space of holomorphic \\(1\\)-forms on a compact Riemann surface of genus \\(g\\)?",
+      "For a canonical divisor \\(K\\), \\(\\ell(K)=g\\).",
+      "\\(g\\)",
+      "Always \\(2g\\)",
+      "Always \\(1\\)"
+    ]
+  },
+  "ag.rr.principal": {
+    "source": [
+      "compact Riemann surface의 nonzero meromorphic function의 principal divisor degree는?",
+      "zeros와 poles의 multiplicity 합이 같다."
+    ],
+    "en": [
+      "What is the degree of the principal divisor of a nonzero meromorphic function on a compact Riemann surface?",
+      "The total multiplicity of the zeros equals that of the poles."
+    ]
+  },
+  "ag.rr.line": {
+    "source": [
+      "divisor D와 대응하는 line bundle O(D)의 degree는?",
+      "divisor-line bundle correspondence이다.",
+      "deg D",
+      "항상 0",
+      "2 deg D 항상"
+    ],
+    "en": [
+      "What is the degree of the line bundle \\(\\mathcal O(D)\\) associated with a divisor \\(D\\)?",
+      "This follows from the divisor–line bundle correspondence.",
+      "\\(\\deg D\\)",
+      "Always \\(0\\)",
+      "Always \\(2\\deg D\\)"
+    ]
+  },
+  "ag.rr.elliptic": {
+    "source": [
+      "genus 1 curve에서 positive degree 5 divisor의 ℓ(D)는?",
+      "canonical degree 0이고 RR로 ℓ(D)=deg D이다."
+    ],
+    "en": [
+      "On a curve of genus \\(1\\), what is \\(\\ell(D)\\) for a divisor \\(D\\) of positive degree \\(5\\)?",
+      "The canonical divisor has degree zero, and Riemann–Roch gives \\(\\ell(D)=\\deg D\\)."
+    ]
   }
 });
