@@ -722,5 +722,461 @@ MA.quizEnglish.register({
       "Compactness",
       "Injectivity"
     ]
+  },
+  "depth4.uniform.q06": {
+    "source": [
+      "metric spaces 사이의 uniformly continuous map은 Cauchy sequence를 어떻게 보내는가?",
+      "입력의 tail pairwise distance를 균일하게 제어한다.",
+      "Cauchy sequence로 보낸다",
+      "항상 convergent sequence로 보낸다",
+      "eventually constant sequence로 보낸다"
+    ],
+    "en": [
+      "What happens to Cauchy sequences under a uniformly continuous map between metric spaces?",
+      "Uniform continuity controls the distances between all sufficiently late image terms.",
+      "They remain Cauchy.",
+      "They always converge.",
+      "They become eventually constant."
+    ]
+  },
+  "depth4.uniform.q07": {
+    "source": [
+      "usual metric의 ℝ에서 U={(x,y):거리(x,y)<2}라 할 때 U∘U는?",
+      "중점을 경유하면 역포함도 얻는다.",
+      "거리(x,z)<4인 쌍",
+      "거리(x,z)<2인 쌍",
+      "거리(x,z)<1인 쌍"
+    ],
+    "en": [
+      "In the usual metric on \\(\\mathbb R\\), let \\(U=\\{(x,y):d(x,y)<2\\}\\). What is \\(U\\circ U\\)?",
+      "Using the midpoint gives the reverse inclusion.",
+      "Pairs with \\(d(x,z)<4\\)",
+      "Pairs with \\(d(x,z)<2\\)",
+      "Pairs with \\(d(x,z)<1\\)"
+    ]
+  },
+  "depth4.uniform.q08": {
+    "source": [
+      "f(x)=x²:ℝ→ℝ이 usual metrics에 대해 uniformly continuous인가?",
+      "x_n=n, y_n=n+1/n이면 거리 차는 0으로 가지만 함숫값 차는 2로 간다.",
+      "아니다",
+      "그렇다",
+      "bounded domain에서만 연속이다"
+    ],
+    "en": [
+      "Is \\(f(x)=x^2\\) uniformly continuous on \\(\\mathbb R\\) with the usual metrics?",
+      "For \\(x_n=n\\) and \\(y_n=n+1/n\\), the input distance tends to zero but the output distance tends to \\(2\\).",
+      "No.",
+      "Yes.",
+      "It is continuous only on bounded domains."
+    ]
+  },
+  "depth4.uniform.q09": {
+    "source": [
+      "metric d와 min(d,1)이 만드는 uniformity의 관계는?",
+      "반지름 1보다 작은 entourage들이 동일하다.",
+      "동일하다",
+      "항상 서로 다르다",
+      "d가 compact일 때만 동일하다"
+    ],
+    "en": [
+      "How are the uniformities induced by \\(d\\) and \\(\\min(d,1)\\) related?",
+      "Their basic entourages of radius less than \\(1\\) agree.",
+      "They are identical.",
+      "They always differ.",
+      "They agree only when \\(d\\) makes the space compact."
+    ]
+  },
+  "depth4.uniform.q10": {
+    "source": [
+      "metric space의 Cauchy sequence가 completion에서 동일한 점을 나타내는 표준 조건은?",
+      "completion은 이 동치관계로 Cauchy sequences를 몫낸다.",
+      "대응하는 항 사이의 거리가 0으로 수렴한다",
+      "두 수열의 처음 항이 같다",
+      "두 수열의 항이 모두 정확히 같다"
+    ],
+    "en": [
+      "When do two Cauchy sequences represent the same point in a metric completion?",
+      "The completion is the quotient by this equivalence relation.",
+      "The distances between corresponding terms tend to zero.",
+      "The sequences start at the same point.",
+      "The sequences agree term by term."
+    ]
+  },
+  "depth4.jones.q01": {
+    "source": [
+      "Kauffman bracket을 oriented link invariant로 정규화할 때 추가로 쓰는 diagram 정보는?",
+      "Reidemeister I에 의한 bracket의 factor를 writhe로 보정한다.",
+      "writhe",
+      "Seifert circle 수만",
+      "bridge number만"
+    ],
+    "en": [
+      "What extra diagram data normalizes the Kauffman bracket to an invariant of oriented links?",
+      "The writhe correction cancels the factor introduced by Reidemeister I.",
+      "Writhe",
+      "Only the number of Seifert circles",
+      "Only bridge number"
+    ]
+  },
+  "depth4.jones.q02": {
+    "source": [
+      "oriented link diagram의 writhe는?",
+      "양의 crossing과 음의 crossing을 부호와 함께 센다.",
+      "crossing sign들의 합",
+      "crossing 수의 제곱",
+      "각 component의 genus 합"
+    ],
+    "en": [
+      "What is the writhe of an oriented link diagram?",
+      "Count positive and negative crossings with their signs.",
+      "The sum of crossing signs",
+      "The square of the crossing count",
+      "The sum of the genera of the components"
+    ]
+  },
+  "depth4.jones.q03": {
+    "source": [
+      "Jones polynomial의 unknot normalization으로 통상 사용하는 값은?",
+      "이 convention에서 skein relation과 함께 invariant를 정한다.",
+      "V_unknot(t)=1",
+      "V_unknot(t)=0",
+      "V_unknot(t)=t−1"
+    ],
+    "en": [
+      "What is the usual normalization of the Jones polynomial of the unknot?",
+      "Together with the skein relation, this convention specifies the invariant.",
+      "\\(V_{\\mathrm{unknot}}(t)=1\\)",
+      "\\(V_{\\mathrm{unknot}}(t)=0\\)",
+      "\\(V_{\\mathrm{unknot}}(t)=t-1\\)"
+    ]
+  },
+  "depth4.jones.q04": {
+    "source": [
+      "Kauffman bracket state sum에서 state란 무엇인가?",
+      "한 state는 모든 crossing의 smoothing을 선택한다.",
+      "각 crossing에서 두 smoothing 중 하나를 선택한 것",
+      "crossing들의 임의 순열",
+      "각 component에 실수 가중치를 부여한 것"
+    ],
+    "en": [
+      "What is a state in the Kauffman bracket state sum?",
+      "A state specifies a smoothing at every crossing.",
+      "A choice of one of two smoothings at every crossing",
+      "An arbitrary permutation of the crossings",
+      "An assignment of a real weight to each component"
+    ]
+  },
+  "depth4.jones.q05": {
+    "source": [
+      "정규화된 Jones polynomial에서 mirror image에 대한 관계는?",
+      "crossing change under reflection은 변수 역수를 유도한다.",
+      "V_mK(t)=V_K(t⁻¹)",
+      "V_mK(t)=−V_K(t)",
+      "V_mK(t)=tV_K(t)"
+    ],
+    "en": [
+      "How does the normalized Jones polynomial change under mirroring?",
+      "Reflection switches the crossings, which inverts the variable.",
+      "\\(V_{mK}(t)=V_K(t^{-1})\\)",
+      "\\(V_{mK}(t)=-V_K(t)\\)",
+      "\\(V_{mK}(t)=tV_K(t)\\)"
+    ]
+  },
+  "depth4.jones.q06": {
+    "source": [
+      "두 knots의 connected sum에 대한 Jones polynomial 관계는?",
+      "정규화된 Jones invariant는 connected sum에서 곱셈적이다.",
+      "V_(K#J)=V_K V_J",
+      "V_(K#J)=V_K+V_J",
+      "V_(K#J)=V_K−V_J"
+    ],
+    "en": [
+      "How does the Jones polynomial behave under connected sum of two knots?",
+      "The normalized invariant is multiplicative under connected sum.",
+      "\\(V_{K\\mathbin{\\#}J}=V_KV_J\\)",
+      "\\(V_{K\\mathbin{\\#}J}=V_K+V_J\\)",
+      "\\(V_{K\\mathbin{\\#}J}=V_K-V_J\\)"
+    ]
+  },
+  "depth4.jones.q07": {
+    "source": [
+      "양의 crossing 7개, 음의 crossing 3개인 diagram의 writhe는?",
+      "7−3=4이다."
+    ],
+    "en": [
+      "What is the writhe of a diagram with seven positive crossings and three negative crossings?",
+      "\\(7-3=4\\)."
+    ]
+  },
+  "depth4.jones.q08": {
+    "source": [
+      "V_K(t)=t²+t⁴−t⁵이면 mirror의 Jones polynomial에서 가장 낮은 exponent는?",
+      "모든 exponent의 부호를 바꾼다."
+    ],
+    "en": [
+      "If \\(V_K(t)=t^2+t^4-t^5\\), what is the smallest exponent in the Jones polynomial of its mirror?",
+      "Negate every exponent."
+    ]
+  },
+  "depth4.jones.q09": {
+    "source": [
+      "Kauffman bracket convention ⟨D⊔O⟩=(−A²−A⁻²)⟨D⟩, ⟨O⟩=1에서 3-component unlink의 bracket은?",
+      "기존 원 하나에 두 원을 더하므로 factor가 두 번 곱해진다.",
+      "(−A²−A⁻²)²",
+      "−A²−A⁻²",
+      "1"
+    ],
+    "en": [
+      "Under the convention \\(\\langle D\\sqcup O\\rangle=(-A^2-A^{-2})\\langle D\\rangle\\) and \\(\\langle O\\rangle=1\\), what is the bracket of the three-component unlink?",
+      "Add two circles to one circle, multiplying by the factor twice.",
+      "\\((-A^2-A^{-2})^2\\)",
+      "\\(-A^2-A^{-2}\\)",
+      "\\(1\\)"
+    ]
+  },
+  "depth4.jones.q10": {
+    "source": [
+      "어떤 knot의 Jones polynomial이 t↦t⁻¹에서 불변이 아니다. 무엇을 결론낼 수 있는가?",
+      "amphichiral knot의 Jones polynomial은 mirror relation을 만족해야 한다.",
+      "그 knot은 amphichiral이 아니다",
+      "그 knot은 prime이다",
+      "그 knot은 반드시 alternating이다"
+    ],
+    "en": [
+      "A knot's Jones polynomial is not invariant under \\(t\\mapsto t^{-1}\\). What follows?",
+      "An amphichiral knot must have the same Jones polynomial as its mirror.",
+      "The knot is not amphichiral.",
+      "The knot is prime.",
+      "The knot is necessarily alternating."
+    ]
+  },
+  "depth4.alexander.q01": {
+    "source": [
+      "S³ 안의 knot exterior X의 infinite cyclic cover를 정하는 표준 homomorphism은?",
+      "abelianization에서 meridian을 1로 보낸다.",
+      "π₁(X)→H₁(X;ℤ)≅ℤ",
+      "π₁(X)→ℤ/2ℤ만",
+      "π₁(X)→0"
+    ],
+    "en": [
+      "Which standard homomorphism determines the infinite cyclic cover of a knot exterior \\(X\\) in \\(S^3\\)?",
+      "Under the standard identification, abelianization sends a meridian to \\(1\\).",
+      "\\(\\pi_1(X)\\to H_1(X;\\mathbb Z)\\cong\\mathbb Z\\)",
+      "Only \\(\\pi_1(X)\\to\\mathbb Z/2\\mathbb Z\\)",
+      "\\(\\pi_1(X)\\to 0\\)"
+    ]
+  },
+  "depth4.alexander.q02": {
+    "source": [
+      "Alexander module에 ℤ[t,t⁻¹] 작용을 주는 t는?",
+      "deck group이 module action을 준다.",
+      "infinite cyclic cover의 deck transformation generator",
+      "knot diagram의 crossing 번호",
+      "Seifert surface의 boundary point"
+    ],
+    "en": [
+      "What represents \\(t\\) in the \\(\\mathbb Z[t,t^{-1}]\\)-action on the Alexander module?",
+      "The action comes from the deck group.",
+      "A generator of the deck group of the infinite cyclic cover",
+      "A crossing number in the diagram",
+      "A boundary point of a Seifert surface"
+    ]
+  },
+  "depth4.alexander.q03": {
+    "source": [
+      "Alexander polynomial의 Laurent polynomial unit ambiguity는?",
+      "ℤ[t,t⁻¹]의 unit은 ±t^k이다.",
+      "±t^k",
+      "임의의 nonzero integer 배",
+      "임의의 polynomial 더하기"
+    ],
+    "en": [
+      "What is the Laurent polynomial unit ambiguity of the Alexander polynomial?",
+      "The units of \\(\\mathbb Z[t,t^{-1}]\\) are precisely \\(\\pm t^k\\).",
+      "Multiplication by \\(\\pm t^k\\)",
+      "Multiplication by any nonzero integer",
+      "Addition of any polynomial"
+    ]
+  },
+  "depth4.alexander.q04": {
+    "source": [
+      "oriented Seifert surface의 Seifert matrix entry의 표준 표현은?",
+      "한 cycle을 양의 normal 방향으로 밀어 linking number를 계산한다.",
+      "lk(a_i⁺,a_j)",
+      "교점 수의 절댓값만",
+      "a_i와 a_j의 길이의 곱"
+    ],
+    "en": [
+      "What is the standard formula for an entry of the Seifert matrix of an oriented Seifert surface?",
+      "Push one cycle in the positive normal direction and take the linking number.",
+      "\\(\\operatorname{lk}(a_i^+,a_j)\\)",
+      "Only the absolute value of the intersection count",
+      "The product of the lengths of \\(a_i\\) and \\(a_j\\)"
+    ]
+  },
+  "depth4.alexander.q05": {
+    "source": [
+      "Seifert matrix V에서 Alexander polynomial을 계산하는 determinant는 unit을 무시하면?",
+      "Alexander module의 presentation으로 얻는다.",
+      "det(V−tVᵀ)",
+      "det(V+tI)",
+      "tr(V−tVᵀ)"
+    ],
+    "en": [
+      "Which expression gives the Alexander polynomial from a Seifert matrix \\(V\\), up to multiplication by a unit?",
+      "It comes from a presentation of the Alexander module.",
+      "\\(\\det(V-tV^{\\mathsf T})\\)",
+      "\\(\\det(V+tI)\\)",
+      "\\(\\operatorname{tr}(V-tV^{\\mathsf T})\\)"
+    ]
+  },
+  "depth4.alexander.q06": {
+    "source": [
+      "S³ 안의 knot의 Alexander polynomial breadth와 Seifert genus g의 표준 부등식은?",
+      "minimal genus Seifert surface의 matrix는 크기 2g이다.",
+      "breadth Δ_K≤2g",
+      "breadth Δ_K≥4g",
+      "breadth Δ_K=g 항상"
+    ],
+    "en": [
+      "What inequality relates the breadth of the Alexander polynomial of a knot in \\(S^3\\) to its Seifert genus \\(g\\)?",
+      "A minimal-genus Seifert surface gives a matrix of size \\(2g\\).",
+      "\\(\\operatorname{breadth}\\Delta_K\\le 2g\\)",
+      "\\(\\operatorname{breadth}\\Delta_K\\ge 4g\\)",
+      "\\(\\operatorname{breadth}\\Delta_K=g\\) always"
+    ]
+  },
+  "depth4.alexander.q07": {
+    "source": [
+      "Δ(t)=t²−3t+1의 breadth는?",
+      "최고 exponent 2에서 최저 exponent 0을 뺀다."
+    ],
+    "en": [
+      "What is the breadth of \\(\\Delta(t)=t^2-3t+1\\)?",
+      "Subtract the lowest exponent \\(0\\) from the highest exponent \\(2\\)."
+    ]
+  },
+  "depth4.alexander.q08": {
+    "source": [
+      "V=[[1,0],[−1,1]]일 때 det(V−tVᵀ)는?",
+      "matrix는 [[1−t,t],[−1,1−t]]이다.",
+      "t²−t+1",
+      "t²+t+1",
+      "1−t²"
+    ],
+    "en": [
+      "For \\(V=\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}\\), what is \\(\\det(V-tV^{\\mathsf T})\\)?",
+      "The matrix is \\(\\begin{pmatrix}1-t&t\\\\-1&1-t\\end{pmatrix}\\).",
+      "\\(t^2-t+1\\)",
+      "\\(t^2+t+1\\)",
+      "\\(1-t^2\\)"
+    ]
+  },
+  "depth4.alexander.q09": {
+    "source": [
+      "Δ_K(t)=2t−3+2t⁻¹이면 determinant of K, 즉 abs(Δ_K(−1))는?",
+      "−2−3−2=−7의 절댓값이다."
+    ],
+    "en": [
+      "If \\(\\Delta_K(t)=2t-3+2t^{-1}\\), what is the determinant \\(\\lvert\\Delta_K(-1)\\rvert\\) of \\(K\\)?",
+      "Take the absolute value of \\(-2-3-2=-7\\)."
+    ]
+  },
+  "depth4.alexander.q10": {
+    "source": [
+      "S³ 안의 어떤 knot의 Alexander polynomial breadth가 8이다. Seifert genus에 대한 결론은?",
+      "breadth bound는 하한만 주며 equality는 자동이 아니다.",
+      "g≥4",
+      "g≤4",
+      "g=4 반드시"
+    ],
+    "en": [
+      "The Alexander polynomial of a knot in \\(S^3\\) has breadth \\(8\\). What follows about its Seifert genus?",
+      "The breadth gives only a lower bound; equality need not hold.",
+      "\\(g\\ge 4\\)",
+      "\\(g\\le 4\\)",
+      "\\(g=4\\) necessarily"
+    ]
+  },
+  "depth4.branched.q01": {
+    "source": [
+      "S³의 knot K를 따라 잡은 2-fold branched cover의 branch locus는?",
+      "K 밖에서는 ordinary 2-sheeted covering이다.",
+      "K",
+      "S³ 전체",
+      "knot exterior의 torus boundary만"
+    ],
+    "en": [
+      "What is the branch locus of the double cover of \\(S^3\\) branched along a knot \\(K\\)?",
+      "Outside \\(K\\), the map is an ordinary two-sheeted cover.",
+      "\\(K\\)",
+      "All of \\(S^3\\)",
+      "Only the torus boundary of the knot exterior"
+    ]
+  },
+  "depth4.branched.q02": {
+    "source": [
+      "3-manifold에서 branch knot 근방의 2-fold branched covering local model은?",
+      "normal disk 방향에서 두 sheet가 합쳐진다.",
+      "(z,s)↦(z²,s) on disk×interval",
+      "(z,s)↦(z,s²)",
+      "(z,s)↦(z,s)"
+    ],
+    "en": [
+      "What is the local model of a double branched cover near the branch knot in a 3-manifold?",
+      "The sheets come together in the normal disk direction.",
+      "\\((z,s)\\mapsto(z^2,s)\\) on a disk times an interval",
+      "\\((z,s)\\mapsto(z,s^2)\\)",
+      "\\((z,s)\\mapsto(z,s)\\)"
+    ]
+  },
+  "depth4.branched.q03": {
+    "source": [
+      "checkerboard coloring에서 Goeritz matrix는 무엇에 기반하는가?",
+      "signed adjacency를 사용하여 reduced matrix를 만든다.",
+      "같은 색 region들 사이 crossing incidence와 signs",
+      "Seifert surface의 genus만",
+      "crossing들의 임의 numbering만"
+    ],
+    "en": [
+      "What determines the Goeritz matrix in a checkerboard coloring of a knot diagram?",
+      "The reduced matrix is built from signed adjacencies.",
+      "Crossing incidences and signs between regions of the same color",
+      "Only the genus of a Seifert surface",
+      "Only an arbitrary numbering of the crossings"
+    ]
+  },
+  "depth4.branched.q04": {
+    "source": [
+      "knot determinant의 Alexander polynomial 표현은?",
+      "unit ambiguity는 −1에서 절댓값으로 사라진다.",
+      "abs(Δ_K(−1))",
+      "abs(Δ_K(0))",
+      "Δ_K(1)²"
+    ],
+    "en": [
+      "How can the knot determinant be expressed using the Alexander polynomial?",
+      "Taking the absolute value at \\(-1\\) removes the unit ambiguity.",
+      "\\(\\lvert\\Delta_K(-1)\\rvert\\)",
+      "\\(\\lvert\\Delta_K(0)\\rvert\\)",
+      "\\(\\Delta_K(1)^2\\)"
+    ]
+  },
+  "depth4.branched.q05": {
+    "source": [
+      "Σ₂(K)의 first integral homology order는?",
+      "knot determinant는 double branched cover의 first homology order이다.",
+      "det(K)",
+      "2g(K)",
+      "crossing number 항상"
+    ],
+    "en": [
+      "What is the order of the first integral homology group of \\(\\Sigma_2(K)\\)?",
+      "The knot determinant is the order of the first homology of the double branched cover.",
+      "\\(\\det(K)\\)",
+      "\\(2g(K)\\)",
+      "Always the crossing number"
+    ]
   }
 });
