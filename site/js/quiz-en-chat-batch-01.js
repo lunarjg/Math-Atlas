@@ -1680,5 +1680,565 @@ MA.quizEnglish.register({
       "It always counts only pairs with \\(a-b=t\\).",
       "It is always zero."
     ]
+  },
+  "vw-symmetric.legacy-1": {
+    "source": [
+      "대칭 2-설계에서 '대칭'이 뜻하는 매개변수 등식은?",
+      "블록 수와 점 수가 같다.",
+      "b=v",
+      "k=λ",
+      "v=2k"
+    ],
+    "en": [
+      "In a symmetric \\(2\\)-design, what parameter equality does the term symmetric refer to?",
+      "The number of blocks equals the number of points.",
+      "\\(b=v\\)",
+      "\\(k=\\lambda\\)",
+      "\\(v=2k\\)"
+    ]
+  },
+  "vw-symmetric.legacy-2": {
+    "source": [
+      "대칭 2-(v,k,λ) 설계의 서로 다른 두 블록의 교집합 크기는?",
+      "대칭 설계의 쌍대 역시 같은 매개변수의 2-설계다.",
+      "λ",
+      "k",
+      "v−k"
+    ],
+    "en": [
+      "What is the intersection size of two distinct blocks in a symmetric \\(2\\)-\\((v,k,\\lambda)\\) design?",
+      "The dual of a symmetric design is also a \\(2\\)-design with the same parameters.",
+      "\\(\\lambda\\)",
+      "\\(k\\)",
+      "\\(v-k\\)"
+    ]
+  },
+  "vw-symmetric.legacy-3": {
+    "source": [
+      "대칭 2-(7,3,1) 설계의 서로 다른 블록 두 개를 이진어로 쓰면 해밍 거리는?",
+      "2(k−λ)=4이다.",
+      "4",
+      "2",
+      "6"
+    ],
+    "en": [
+      "What is the Hamming distance between the binary words representing two distinct blocks of a symmetric \\(2\\)-\\((7,3,1)\\) design?",
+      "The distance is \\(2(k-\\lambda)=4\\).",
+      "4",
+      "2",
+      "6"
+    ]
+  },
+  "vw-symmetric.legacy-4": {
+    "source": [
+      "블록 크기 k인 설계의 지시벡터에서 모든 비트를 뒤집으면 새 무게는?",
+      "v개의 위치 중 원래 0이었던 좌표가 새 1이다.",
+      "v−k",
+      "k−1",
+      "v+k"
+    ],
+    "en": [
+      "If every bit of the indicator vector of a block of size \\(k\\) is flipped, what is its new weight?",
+      "Among the \\(v\\) positions, the original zeros become the new ones.",
+      "\\(v-k\\)",
+      "\\(k-1\\)",
+      "\\(v+k\\)"
+    ]
+  },
+  "vw-symmetric.legacy-5": {
+    "source": [
+      "파노 평면에서 두 직선의 지시벡터의 𝔽₂ 내적은? (두 직선은 다르다)",
+      "공통점이 정확히 1개라서 내적이 1 mod 2이다.",
+      "1",
+      "0",
+      "3"
+    ],
+    "en": [
+      "What is the inner product over \\(\\mathbb F_2\\) of the indicator vectors of two distinct lines in the Fano plane?",
+      "They have exactly one point in common, so the inner product is \\(1\\bmod 2\\).",
+      "1",
+      "0",
+      "3"
+    ]
+  },
+  "vw-scheme.legacy-1": {
+    "source": [
+      "대칭 연관 구조에서 관계들이 X×X를 분할한다. 각 관계의 0–1 행렬을 더한 결과는?",
+      "각 순서쌍이 정확히 한 관계에 속한다.",
+      "모든 항이 1인 J",
+      "단위행렬 I",
+      "영행렬"
+    ],
+    "en": [
+      "In a symmetric association scheme, the relations partition \\(X\\times X\\). What is the sum of their \\(0\\)-\\(1\\) matrices?",
+      "Each ordered pair belongs to exactly one relation.",
+      "The all-ones matrix \\(J\\)",
+      "The identity matrix \\(I\\)",
+      "The zero matrix"
+    ]
+  },
+  "vw-scheme.legacy-2": {
+    "source": [
+      "대각 관계 R₀의 인접행렬은?",
+      "x=y일 때에만 1이다.",
+      "단위행렬",
+      "전부 1인 행렬",
+      "영행렬"
+    ],
+    "en": [
+      "What is the adjacency matrix of the diagonal relation \\(R_0\\)?",
+      "Its entry is one exactly when \\(x=y\\).",
+      "The identity matrix",
+      "The all-ones matrix",
+      "The zero matrix"
+    ]
+  },
+  "vw-scheme.legacy-3": {
+    "source": [
+      "관계행렬 AᵢAⱼ를 관계행렬들의 선형결합으로 나타낼 수 있는 이유는?",
+      "일정한 교차수들이 곱의 계수가 된다.",
+      "중간점 수가 양 끝이 속한 관계에만 의존한다",
+      "모든 관계가 완전그래프다",
+      "모든 행렬의 랭크가 1이다"
+    ],
+    "en": [
+      "Why can the product \\(A_iA_j\\) of relation matrices be expressed as a linear combination of the relation matrices?",
+      "The constant intersection numbers become the coefficients in the product.",
+      "The number of intermediate points depends only on the relation containing the endpoints.",
+      "Every relation is a complete graph.",
+      "Every matrix has rank one."
+    ]
+  },
+  "vw-scheme.legacy-4": {
+    "source": [
+      "이진 길이 3 해밍 스킴에서 고정된 단어와 거리가 2인 단어 수는?",
+      "세 위치 중 뒤집을 두 곳을 고른다.",
+      "3",
+      "6",
+      "4"
+    ],
+    "en": [
+      "In the binary Hamming scheme of length three, how many words are at distance two from a fixed word?",
+      "Choose two of the three positions to flip.",
+      "3",
+      "6",
+      "4"
+    ]
+  },
+  "vw-scheme.legacy-5": {
+    "source": [
+      "대칭 강정칙 그래프에서 대각, 인접, 비인접 관계의 행렬 셋은?",
+      "세 0–1 행렬이 대각 및 서로 다른 정점의 두 경우를 분할한다.",
+      "I, A, J−I−A",
+      "I, A, Aᵀ만",
+      "I, J, 2J"
+    ],
+    "en": [
+      "For a symmetric strongly regular graph, what are the three matrices for the diagonal, adjacency, and nonadjacency relations?",
+      "The three \\(0\\)-\\(1\\) matrices partition the diagonal and the two possibilities for distinct vertices.",
+      "\\(I,A,J-I-A\\)",
+      "Only \\(I,A,A^T\\)",
+      "\\(I,J,2J\\)"
+    ]
+  },
+  "vw-whitney.legacy-1": {
+    "source": [
+      "연결 평면 그래프에서 한 다리가 쌍대 그래프에서는 무엇이 되는가?",
+      "다리의 양쪽 면이 같아 쌍대변의 양 끝이 같다.",
+      "루프",
+      "항상 다리",
+      "고립 정점"
+    ],
+    "en": [
+      "What does a bridge of a connected plane graph become in its dual graph?",
+      "A bridge has the same face on both sides, so the endpoints of its dual edge coincide.",
+      "A loop",
+      "Always a bridge",
+      "An isolated vertex"
+    ]
+  },
+  "vw-whitney.legacy-2": {
+    "source": [
+      "평면 그래프의 단순 사이클에 쌍대적으로 대응하는 최소 절단을 무엇이라 하는가?",
+      "평면 쌍대성은 사이클과 포함관계상 최소인 비어 있지 않은 절단을 교환한다.",
+      "본드",
+      "생성트리",
+      "매칭"
+    ],
+    "en": [
+      "What is the minimal cut corresponding by duality to a simple cycle in a plane graph called?",
+      "Plane duality interchanges cycles and inclusion-minimal nonempty cuts.",
+      "A bond",
+      "A spanning tree",
+      "A matching"
+    ]
+  },
+  "vw-whitney.legacy-3": {
+    "source": [
+      "연결 평면 그래프에서 생성트리 T에 속하지 않는 변들의 쌍대변은?",
+      "생성트리의 여집합이 쌍대 매트로이드의 기저이다.",
+      "쌍대 그래프의 생성트리",
+      "항상 완전매칭",
+      "항상 모든 쌍대변"
+    ],
+    "en": [
+      "Let \\(T\\) be a spanning tree of a connected plane graph. What do the dual edges corresponding to edges outside \\(T\\) form?",
+      "The complement of a spanning tree is a basis of the dual matroid.",
+      "A spanning tree of the dual graph",
+      "Always a perfect matching",
+      "Always all dual edges"
+    ]
+  },
+  "vw-whitney.legacy-4": {
+    "source": [
+      "삼각형을 평면에 그렸을 때 그 쌍대의 정점 수와 변 수는?",
+      "안쪽과 바깥쪽 두 면이 세 변 각각을 사이에 두고 만난다.",
+      "2와 3",
+      "3과 2",
+      "1과 3"
+    ],
+    "en": [
+      "When a triangle is drawn in the plane, how many vertices and edges does its dual graph have?",
+      "The inner and outer faces meet across each of the three edges.",
+      "2 vertices and 3 edges",
+      "3 vertices and 2 edges",
+      "1 vertex and 3 edges"
+    ]
+  },
+  "vw-whitney.legacy-5": {
+    "source": [
+      "그래픽 매트로이드에서 독립적인 변 집합을 판정하는 조건은?",
+      "독립집합은 숲이며 기저는 연결 그래프에서 생성트리이다.",
+      "사이클이 없다",
+      "반드시 연결이다",
+      "항상 모든 정점을 잇는다"
+    ],
+    "en": [
+      "What condition determines whether an edge set is independent in a graphic matroid?",
+      "Independent sets are forests, and bases are spanning trees in a connected graph.",
+      "It contains no cycle.",
+      "It must be connected.",
+      "It always joins every vertex."
+    ]
+  },
+  "vw-surface.legacy-1": {
+    "source": [
+      "구면 위 연결 그래프의 세포적 매장에서 V−E+F는?",
+      "구면의 오일러 표수는 2이다.",
+      "2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "For a cellular embedding of a connected graph in the sphere, what is \\(V-E+F\\)?",
+      "The Euler characteristic of the sphere is two.",
+      "2",
+      "0",
+      "1"
+    ]
+  },
+  "vw-surface.legacy-2": {
+    "source": [
+      "토러스의 세포적 매장에서 V=7, E=21이면 F는?",
+      "토러스의 표수 0을 적용해 7−21+F=0이다.",
+      "14",
+      "16",
+      "12"
+    ],
+    "en": [
+      "In a cellular embedding in the torus, suppose \\(V=7\\) and \\(E=21\\). What is \\(F\\)?",
+      "The torus has Euler characteristic zero, so \\(7-21+F=0\\).",
+      "14",
+      "16",
+      "12"
+    ]
+  },
+  "vw-surface.legacy-3": {
+    "source": [
+      "닫힌 가향 곡면의 종수가 g일 때 오일러 표수는?",
+      "손잡이를 하나 추가할 때 표수가 2만큼 내려간다.",
+      "2−2g",
+      "2−g",
+      "2g"
+    ],
+    "en": [
+      "What is the Euler characteristic of a closed orientable surface of genus \\(g\\)?",
+      "Adding one handle decreases the Euler characteristic by two.",
+      "\\(2-2g\\)",
+      "\\(2-g\\)",
+      "\\(2g\\)"
+    ]
+  },
+  "vw-surface.legacy-4": {
+    "source": [
+      "닫힌 곡면의 삼각분할에서 3F와 같은 수는?",
+      "각 삼각형의 세 변을 세면 각 변이 양쪽 면에서 한 번씩 세어진다.",
+      "2E",
+      "E",
+      "V+E"
+    ],
+    "en": [
+      "In a triangulation of a closed surface, what is \\(3F\\) equal to?",
+      "Counting the three edges of each triangle counts each edge once from each of its two incident faces.",
+      "\\(2E\\)",
+      "\\(E\\)",
+      "\\(V+E\\)"
+    ]
+  },
+  "vw-surface.legacy-5": {
+    "source": [
+      "그래프의 세포적 매장에서 각 면에 요구하는 위상적 조건은?",
+      "면의 경계 길이보다 면 내부의 위상형이 중요하다.",
+      "열린 원판과 위상동형이다",
+      "삼각형이다",
+      "서로 넓이가 같다"
+    ],
+    "en": [
+      "What topological condition must each face satisfy in a cellular embedding of a graph?",
+      "The topological type of the face interior matters rather than the length of its boundary.",
+      "It is homeomorphic to an open disk.",
+      "It is a triangle.",
+      "All faces have equal area."
+    ]
+  },
+  "vw-square-net.legacy-1": {
+    "source": [
+      "저항 1Ω 두 개를 직렬로 연결한 등가저항은?",
+      "같은 전류에서 전압 강하가 더해진다.",
+      "2Ω",
+      "1/2Ω",
+      "1Ω"
+    ],
+    "en": [
+      "What is the equivalent resistance of two \\(1\\,\\Omega\\) resistors connected in series?",
+      "For the same current, the voltage drops add.",
+      "\\(2\\,\\Omega\\)",
+      "\\(\\frac12\\,\\Omega\\)",
+      "\\(1\\,\\Omega\\)"
+    ]
+  },
+  "vw-square-net.legacy-2": {
+    "source": [
+      "저항 1Ω 두 개를 병렬 연결한 등가저항은?",
+      "같은 전압에서 두 전류가 합쳐져 전도도가 두 배다.",
+      "1/2Ω",
+      "2Ω",
+      "0Ω"
+    ],
+    "en": [
+      "What is the equivalent resistance of two \\(1\\,\\Omega\\) resistors connected in parallel?",
+      "At the same voltage, the two currents add, doubling the conductance.",
+      "\\(\\frac12\\,\\Omega\\)",
+      "\\(2\\,\\Omega\\)",
+      "\\(0\\,\\Omega\\)"
+    ]
+  },
+  "vw-square-net.legacy-3": {
+    "source": [
+      "정사각형 타일을 전기망으로 해석한다. 위아래 높이 차를 전압, 타일 폭을 전류로 놓으면 타일 하나의 저항은?",
+      "정사각형의 높이와 폭이 같아 전압과 전류의 비가 1이다.",
+      "1",
+      "타일 넓이",
+      "전체 타일 수"
+    ],
+    "en": [
+      "Interpret a square tiling as an electrical network, taking the height difference between the top and bottom of a tile as voltage and the tile width as current. What is the resistance of a tile?",
+      "A square has equal height and width, so the ratio of voltage to current is one.",
+      "1",
+      "The area of the tile",
+      "The total number of tiles"
+    ]
+  },
+  "vw-square-net.legacy-4": {
+    "source": [
+      "직사각형 분할에서 내부 수평 경계에 유입되는 타일 폭 합과 유출 폭 합이 같다. 대응하는 회로 법칙은?",
+      "폭의 균형이 내부 정점의 전류 보존이 된다.",
+      "키르히호프 전류 법칙",
+      "옴의 법칙의 역만",
+      "쿨롱 법칙"
+    ],
+    "en": [
+      "In a dissection of a rectangle, the total width of tiles entering an internal horizontal boundary equals the total width of tiles leaving it. Which circuit law corresponds to this fact?",
+      "The balance of widths becomes conservation of current at an internal vertex.",
+      "Kirchhoff's current law",
+      "Only the converse of Ohm's law",
+      "Coulomb's law"
+    ]
+  },
+  "vw-square-net.legacy-5": {
+    "source": [
+      "위아래 전극을 둔 가로 W, 세로 H 직사각형의 분할에서 전체 전압 H, 총전류 W를 쓰면 등가저항은?",
+      "등가저항은 전체 전압을 총전류로 나눈 값이다.",
+      "H/W",
+      "W/H",
+      "HW"
+    ],
+    "en": [
+      "A rectangle has width \\(W\\), height \\(H\\), and electrodes at its top and bottom. In its dissection, taking the total voltage as \\(H\\) and total current as \\(W\\), what is the equivalent resistance?",
+      "Equivalent resistance is total voltage divided by total current.",
+      "\\(H/W\\)",
+      "\\(W/H\\)",
+      "\\(HW\\)"
+    ]
+  },
+  "vw-polya.legacy-1": {
+    "source": [
+      "색 2개로 정삼각형의 세 꼭짓점을 칠한다. 회전만 같게 보면 서로 다른 색칠 수는?",
+      "번사이드 평균은 (8+2+2)/3=4이다.",
+      "4",
+      "6",
+      "8"
+    ],
+    "en": [
+      "Color the three vertices of an equilateral triangle using two colors. How many distinct colorings are there up to rotation only?",
+      "Burnside's average is \\((8+2+2)/3=4\\).",
+      "4",
+      "6",
+      "8"
+    ]
+  },
+  "vw-polya.legacy-2": {
+    "source": [
+      "순열의 사이클 수가 c개일 때 k색 꼭짓점 색칠 중 그 순열에 고정되는 수는?",
+      "각 사이클은 한 색으로 칠해야 하고 사이클끼리는 독립이다.",
+      "kᶜ",
+      "cᵏ",
+      "kc이면 항상 같다"
+    ],
+    "en": [
+      "If a permutation has \\(c\\) cycles, how many vertex colorings using \\(k\\) colors are fixed by that permutation?",
+      "Each cycle must be assigned a single color, and the cycles can be colored independently.",
+      "\\(k^c\\)",
+      "\\(c^k\\)",
+      "Always \\(kc\\)"
+    ]
+  },
+  "vw-polya.legacy-3": {
+    "source": [
+      "네 꼭짓점을 90도 회전하는 순열의 사이클 형태는?",
+      "모든 꼭짓점이 하나의 궤도를 돈다.",
+      "길이 4인 사이클 하나",
+      "길이 2인 사이클 두 개",
+      "고정점 네 개"
+    ],
+    "en": [
+      "What is the cycle type of the permutation rotating four vertices by \\(90^\\circ\\)?",
+      "All the vertices lie in a single orbit.",
+      "One cycle of length four",
+      "Two cycles of length two",
+      "Four fixed points"
+    ]
+  },
+  "vw-polya.legacy-4": {
+    "source": [
+      "길이 2인 두 자리를 서로 바꾸어도 같다고 본다. 세 색으로 칠하는 가짓수는?",
+      "항등원 고정 색칠 9개, 교환 고정 색칠 3개의 평균이다.",
+      "6",
+      "9",
+      "3"
+    ],
+    "en": [
+      "Color two positions using three colors, identifying colorings that differ only by interchanging the positions. How many colorings are there?",
+      "Average the nine colorings fixed by the identity and the three fixed by the transposition.",
+      "6",
+      "9",
+      "3"
+    ]
+  },
+  "vw-polya.legacy-5": {
+    "source": [
+      "회전군에 반사를 더해 동치관계를 확장하면 색칠 궤도 수는?",
+      "기존 궤도들이 합쳐질 수 있지만 쪼개지지는 않는다.",
+      "같거나 줄어든다",
+      "반드시 두 배가 된다",
+      "반드시 같다"
+    ],
+    "en": [
+      "What happens to the number of coloring orbits if reflections are added to the rotation group, enlarging the equivalence relation?",
+      "Existing orbits may merge, but they cannot split.",
+      "It stays the same or decreases.",
+      "It must double.",
+      "It must stay the same."
+    ]
+  },
+  "vw-baranyai.legacy-1": {
+    "source": [
+      "n개 정점의 완전 k-균일 초그래프에서 한 1-인자가 모든 정점을 한 번씩 덮는다. 필요한 나눗셈 조건은?",
+      "1-인자의 서로소 k-집합들이 n개 정점을 분할한다.",
+      "k가 n을 나눈다",
+      "n이 k를 나눈다",
+      "k가 홀수다"
+    ],
+    "en": [
+      "In the complete \\(k\\)-uniform hypergraph on \\(n\\) vertices, a \\(1\\)-factor covers every vertex exactly once. What divisibility condition is necessary?",
+      "The disjoint \\(k\\)-element sets in a \\(1\\)-factor partition the \\(n\\) vertices.",
+      "\\(k\\) divides \\(n\\).",
+      "\\(n\\) divides \\(k\\).",
+      "\\(k\\) is odd."
+    ]
+  },
+  "vw-baranyai.legacy-2": {
+    "source": [
+      "n=6,k=3일 때 1-인자 하나의 초변 수는?",
+      "각 초변이 세 정점을 덮는다.",
+      "2",
+      "3",
+      "6"
+    ],
+    "en": [
+      "When \\(n=6\\) and \\(k=3\\), how many hyperedges are in a single \\(1\\)-factor?",
+      "Each hyperedge covers three vertices.",
+      "2",
+      "3",
+      "6"
+    ]
+  },
+  "vw-baranyai.legacy-3": {
+    "source": [
+      "n=6,k=3에서 모든 세 원소 부분집합을 1-인자로 분해하면 1-인자는 몇 개인가?",
+      "총 20개 초변을 각 인자당 2개씩 묶는다.",
+      "10",
+      "20",
+      "5"
+    ],
+    "en": [
+      "When \\(n=6\\) and \\(k=3\\), how many \\(1\\)-factors are needed to decompose all three-element subsets?",
+      "Group the 20 hyperedges into factors containing two each.",
+      "10",
+      "20",
+      "5"
+    ]
+  },
+  "vw-baranyai.legacy-4": {
+    "source": [
+      "바라냐이 정리에서 k가 n을 나눌 때 1-인자의 총 개수는?",
+      "고정 정점을 포함하는 초변 수가 C(n−1,k−1)이고 각 인자에 하나씩 있다.",
+      "C(n−1,k−1)",
+      "C(n,k)·k",
+      "n/k"
+    ],
+    "en": [
+      "In Baranyai's theorem, when \\(k\\) divides \\(n\\), how many \\(1\\)-factors are there in total?",
+      "There are \\(\\binom{n-1}{k-1}\\) hyperedges containing a fixed vertex, exactly one in each factor.",
+      "\\(\\binom{n-1}{k-1}\\)",
+      "\\(\\binom nk\\cdot k\\)",
+      "\\(n/k\\)"
+    ]
+  },
+  "vw-baranyai.legacy-5": {
+    "source": [
+      "k=2에서 바라냐이 정리의 한 예는?",
+      "완전그래프의 변을 완전매칭들로 분해하는 라운드 로빈 편성이다.",
+      "짝수 개 팀의 모든 경기를 매 라운드 전 팀이 한 경기씩 하게 편성",
+      "홀수 팀 모두가 매 라운드 한 경기씩 참여",
+      "경기마다 같은 두 팀이 재대결"
+    ],
+    "en": [
+      "What is an example of Baranyai's theorem when \\(k=2\\)?",
+      "This is a round-robin schedule decomposing the edges of a complete graph into perfect matchings.",
+      "Scheduling all games among an even number of teams so that every team plays one game per round",
+      "Having every team among an odd number of teams play one game per round",
+      "Having the same two teams play each other again in every game"
+    ]
   }
 });
