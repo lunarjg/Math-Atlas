@@ -3680,5 +3680,645 @@ MA.quizEnglish.register({
       "\\(f\\) is increasing throughout the interval.",
       "Every point is fixed."
     ]
+  },
+  "ode-homoclinic.legacy-1": {
+    "source": [
+      "동일한 안장 평형으로 t→±∞에서 접근하는 비상수 궤도를 무엇이라 하는가?",
+      "정방향과 역방향 극한이 같은 평형이다.",
+      "호모클리닉 궤도",
+      "헤테로클리닉 궤도",
+      "중심점"
+    ],
+    "en": [
+      "What is a nonconstant trajectory approaching the same saddle equilibrium as \\(t\\to\\pm\\infty\\) called?",
+      "Its forward and backward limits are the same equilibrium.",
+      "A homoclinic orbit",
+      "A heteroclinic orbit",
+      "A center"
+    ]
+  },
+  "ode-homoclinic.legacy-2": {
+    "source": [
+      "서로 다른 두 안장점 p와 q를 잇는 궤도가 t→−∞에서 p로, t→∞에서 q로 간다. 이 궤도는?",
+      "p에서 나와 q로 들어가므로 불안정과 안정 다양체의 교집합이다.",
+      "Wᵘ(p)∩Wˢ(q)에 속한다",
+      "Wˢ(p)∩Wᵘ(q)에 속한다",
+      "두 점의 안정집합에만 속한다"
+    ],
+    "en": [
+      "A trajectory connecting distinct saddles \\(p,q\\) tends to \\(p\\) as \\(t\\to-\\infty\\) and to \\(q\\) as \\(t\\to\\infty\\). Where does it lie?",
+      "It leaves \\(p\\) and enters \\(q\\), so it lies in the intersection of the unstable and stable manifolds.",
+      "In \\(W^u(p)\\cap W^s(q)\\)",
+      "In \\(W^s(p)\\cap W^u(q)\\)",
+      "Only in the stable sets of both points"
+    ]
+  },
+  "ode-homoclinic.legacy-3": {
+    "source": [
+      "평면 연속 자율계의 호모클리닉 루프가 주기궤도가 아닌 이유는?",
+      "유한 시간에 같은 비평형점으로 돌아오지 않는다.",
+      "안장점 접근에 무한 시간이 걸린다",
+      "두 평형점이 있어야 한다",
+      "스스로 직각 교차한다"
+    ],
+    "en": [
+      "Why is a homoclinic loop of a continuous planar autonomous system not a periodic orbit?",
+      "It does not return to the same nonequilibrium point in finite time.",
+      "Approaching the saddle takes infinite time.",
+      "Two equilibria are required.",
+      "It intersects itself at right angles."
+    ]
+  },
+  "ode-homoclinic.legacy-4": {
+    "source": [
+      "미분동형사상의 쌍곡 안장에 횡단 호모클리닉 점이 있다. 어떤 현상의 고전적 충분조건인가?",
+      "스메일–버코프 정리가 안장 근처의 상징동역학을 준다.",
+      "반복 사상의 말발굽 동역학",
+      "모든 주기점의 소멸",
+      "전체 공간의 강한 수축"
+    ],
+    "en": [
+      "A hyperbolic saddle of a diffeomorphism has a transverse homoclinic point. This is a classical sufficient condition for what phenomenon?",
+      "The Smale–Birkhoff theorem yields symbolic dynamics near the saddle.",
+      "Horseshoe dynamics of the iterated map",
+      "The disappearance of all periodic points",
+      "Strong contraction of the whole space"
+    ]
+  },
+  "ode-homoclinic.legacy-5": {
+    "source": [
+      "호모클리닉 궤도 위 평형이 아닌 한 점을 유한 시간 앞으로 이동하면?",
+      "시간 원점을 옮겨도 정·역방향 극한점은 바뀌지 않는다.",
+      "같은 호모클리닉 궤도 위에 있다",
+      "반드시 안장점에 닿는다",
+      "주기가 2가 된다"
+    ],
+    "en": [
+      "What happens if a nonequilibrium point on a homoclinic orbit is advanced by a finite time?",
+      "Shifting the time origin changes neither the forward nor the backward limit.",
+      "It remains on the same homoclinic orbit.",
+      "It must reach the saddle.",
+      "Its period becomes 2."
+    ]
+  },
+  "ode-exist.legacy-1": {
+    "source": [
+      "y′=f(t,y)에서 초기점 주위의 연속인 f에 어떤 성질을 더하면 국소해의 유일성이 보장되는가?",
+      "피카르–린델뢰프 정리는 상태변수의 차이를 제어한다.",
+      "y에 대한 국소 립시츠 조건(근방에서 t에 균일)",
+      "t에 대한 단조성",
+      "f의 양수성"
+    ],
+    "en": [
+      "For \\(y'=f(t,y)\\), what additional property of \\(f\\), continuous near the initial point, guarantees local uniqueness?",
+      "The Picard–Lindelöf theorem controls differences in the state variable.",
+      "A local Lipschitz condition in \\(y\\), uniformly in \\(t\\) near the initial point",
+      "Monotonicity in \\(t\\)",
+      "Positivity of \\(f\\)"
+    ]
+  },
+  "ode-exist.legacy-2": {
+    "source": [
+      "y′=1+y², y(0)=0은 매끄러운 우변을 가진다. 전역해가 보장되는가?",
+      "국소 존재와 전역 존재는 별개이다.",
+      "아니다. tan t가 유한 시간에 발산한다",
+      "항상 전역해이다",
+      "초기부터 해가 없다"
+    ],
+    "en": [
+      "The equation \\(y'=1+y^2,\\ y(0)=0\\) has a smooth right-hand side. Is a global solution guaranteed?",
+      "Local existence and global existence are distinct.",
+      "No. \\(\\tan t\\) blows up in finite time.",
+      "There is always a global solution.",
+      "No solution exists even initially."
+    ]
+  },
+  "ode-exist.legacy-3": {
+    "source": [
+      "y′=√(max(y,0)), y(0)=0에서 상수해 이외의 해를 만들 수 있는 이유는?",
+      "t≥a에서 포물선이 방정식을 만족하고 0해에 미분 가능하게 이어진다.",
+      "0에서 한동안 머문 뒤 y=(t−a)²/4로 출발할 수 있다",
+      "0에서 우변이 음수이다",
+      "모든 해가 처음부터 선형이다"
+    ],
+    "en": [
+      "For \\(y'=\\sqrt{\\max(y,0)},\\ y(0)=0\\), why can a solution other than the constant solution be constructed?",
+      "For \\(t\\ge a\\), the parabola satisfies the equation and joins the zero solution differentiably.",
+      "It can stay at zero for a while and then depart along \\(y=(t-a)^2/4\\).",
+      "The right-hand side is negative at zero.",
+      "All solutions are linear from the outset."
+    ]
+  },
+  "ode-exist.legacy-4": {
+    "source": [
+      "y(0)=a인 초기값 문제 y′=f(t,y)의 적분식은?",
+      "미분방정식을 적분하고 초기값을 넣는다.",
+      "y(t)=a+∫₀ᵗf(s,y(s))ds",
+      "y(t)=∫₀ᵗy(s)ds",
+      "y(t)=a+t f(t,a)"
+    ],
+    "en": [
+      "What is the integral equation for the initial value problem \\(y'=f(t,y),\\ y(0)=a\\)?",
+      "Integrate the differential equation and insert the initial value.",
+      "\\(y(t)=a+\\int_0^t f(s,y(s))\\,ds\\)",
+      "\\(y(t)=\\int_0^t y(s)\\,ds\\)",
+      "\\(y(t)=a+tf(t,a)\\)"
+    ]
+  },
+  "ode-exist.legacy-5": {
+    "source": [
+      "f가 모든 y에서 같은 립시츠 상수 L을 갖는다. 같은 t=0에서 두 해의 초기 차가 d이면 두 해가 모두 존재하는 t≥0에서 차의 상계는?",
+      "그뢴월 부등식으로 초기값 의존성을 제어한다.",
+      "d exp(Lt)",
+      "d−Lt",
+      "d/(1+Lt)"
+    ],
+    "en": [
+      "Suppose \\(f\\) has the same Lipschitz constant \\(L\\) for all \\(y\\). If two solutions have initial separation \\(d\\) at \\(t=0\\), what bounds their separation at \\(t\\ge0\\) where both exist?",
+      "Grönwall's inequality controls dependence on initial values.",
+      "\\(d\\exp(Lt)\\)",
+      "\\(d-Lt\\)",
+      "\\(d/(1+Lt)\\)"
+    ]
+  },
+  "ode-flowline.legacy-1": {
+    "source": [
+      "x′=x−x³에서 양의 평형점은?",
+      "x(1−x²)=0을 푼다.",
+      "1",
+      "2",
+      "1/2"
+    ],
+    "en": [
+      "What is the positive equilibrium of \\(x'=x-x^3\\)?",
+      "Solve \\(x(1-x^2)=0\\).",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ode-flowline.legacy-2": {
+    "source": [
+      "x′=x−x³에서 0<x<1인 해의 방향은?",
+      "우변의 두 인자가 모두 양수이다.",
+      "증가한다",
+      "감소한다",
+      "방향이 주기적으로 바뀐다"
+    ],
+    "en": [
+      "For \\(x'=x-x^3\\), how does a solution with \\(0<x<1\\) move?",
+      "Both factors on the right-hand side are positive.",
+      "It increases.",
+      "It decreases.",
+      "Its direction changes periodically."
+    ]
+  },
+  "ode-flowline.legacy-3": {
+    "source": [
+      "x′=−(x−2)에서 평형 2는?",
+      "2보다 작을 때 우변이 양수, 클 때 음수이다.",
+      "양쪽에서 끌어당긴다",
+      "양쪽으로 밀어낸다",
+      "왼쪽에서만 끌어당긴다"
+    ],
+    "en": [
+      "For \\(x'=-(x-2)\\), how does the equilibrium 2 behave?",
+      "The right-hand side is positive below 2 and negative above 2.",
+      "It attracts from both sides.",
+      "It repels from both sides.",
+      "It attracts only from the left."
+    ]
+  },
+  "ode-flowline.legacy-4": {
+    "source": [
+      "직선 위의 매끄러운 자율 미분방정식에서 비상수 주기해가 없는 이유는?",
+      "유일성 때문에 평형을 건널 수 없고 부호가 일정한 구간 안에서 움직인다.",
+      "평형 사이 해가 단조롭게 움직인다",
+      "기울기는 항상 1이다",
+      "모든 해가 유한 시간에 멈춘다"
+    ],
+    "en": [
+      "Why does a smooth autonomous differential equation on the real line have no nonconstant periodic solutions?",
+      "By uniqueness, solutions cannot cross equilibria and move within intervals where the sign of the vector field is constant.",
+      "Solutions between equilibria move monotonically.",
+      "The slope is always 1.",
+      "Every solution stops in finite time."
+    ]
+  },
+  "ode-flowline.legacy-5": {
+    "source": [
+      "x′=x²에서 원점의 성질은?",
+      "0 아닌 곳에서는 흐름이 모두 오른쪽이다.",
+      "왼쪽에서 끌고 오른쪽에서 민다",
+      "양쪽에서 끈다",
+      "양쪽에서 민다"
+    ],
+    "en": [
+      "For \\(x'=x^2\\), what is the behavior of the origin?",
+      "At every nonzero point the flow points to the right.",
+      "It attracts from the left and repels from the right.",
+      "It attracts from both sides.",
+      "It repels from both sides."
+    ]
+  },
+  "ode-bifurcate.legacy-1": {
+    "source": [
+      "x′=μ−x²에서 μ가 음수에서 양수로 바뀌면?",
+      "μ<0에서는 평형이 없고, μ=0에서는 하나, μ>0에서는 x=±√μ 두 개가 존재하는 saddle-node bifurcation이다.",
+      "평형 두 개가 생긴다",
+      "모든 해가 주기화된다",
+      "평형 두 개가 사라진다"
+    ],
+    "en": [
+      "For \\(x'=\\mu-x^2\\), what happens when \\(\\mu\\) changes from negative to positive?",
+      "There are no equilibria for \\(\\mu<0\\), one for \\(\\mu=0\\), and two, \\(x=\\pm\\sqrt\\mu\\), for \\(\\mu>0\\). This is a saddle-node bifurcation.",
+      "Two equilibria appear.",
+      "All solutions become periodic.",
+      "Two equilibria disappear."
+    ]
+  },
+  "ode-bifurcate.legacy-2": {
+    "source": [
+      "x′=μx−x²의 평형 가지는?",
+      "x(μ−x)=0이며 두 가지는 μ=0에서 안정성을 교환한다.",
+      "x=0과 x=μ",
+      "x=±√μ",
+      "x=μ² 하나"
+    ],
+    "en": [
+      "What are the equilibrium branches of \\(x'=\\mu x-x^2\\)?",
+      "We have \\(x(\\mu-x)=0\\), and the two branches exchange stability at \\(\\mu=0\\).",
+      "\\(x=0\\) and \\(x=\\mu\\)",
+      "\\(x=\\pm\\sqrt\\mu\\)",
+      "Only \\(x=\\mu^2\\)"
+    ]
+  },
+  "ode-bifurcate.legacy-3": {
+    "source": [
+      "x′=μx−x³에서 μ>0일 때 안정한 평형은?",
+      "비영 평형의 도함수는 μ−3μ=−2μ이다.",
+      "±√μ",
+      "0만",
+      "모든 실수"
+    ],
+    "en": [
+      "For \\(x'=\\mu x-x^3\\), which equilibria are stable when \\(\\mu>0\\)?",
+      "The derivative at each nonzero equilibrium is \\(\\mu-3\\mu=-2\\mu\\).",
+      "\\(\\pm\\sqrt\\mu\\)",
+      "Only 0",
+      "All real numbers"
+    ]
+  },
+  "ode-bifurcate.legacy-4": {
+    "source": [
+      "x′=μ+x²의 두 평형(μ<0) 중 안정한 것은?",
+      "도함수 2x가 음수인 쪽이 안정하다.",
+      "음의 평형",
+      "양의 평형",
+      "둘 다 안정"
+    ],
+    "en": [
+      "Of the two equilibria of \\(x'=\\mu+x^2\\) for \\(\\mu<0\\), which is stable?",
+      "The equilibrium at which the derivative \\(2x\\) is negative is stable.",
+      "The negative equilibrium",
+      "The positive equilibrium",
+      "Both are stable."
+    ]
+  },
+  "ode-bifurcate.legacy-5": {
+    "source": [
+      "분기값을 찾을 때 스칼라 평형 f(x,μ)=0과 함께 검사하는 퇴화 조건은?",
+      "평형해 가지가 갈라지거나 충돌할 때 선형화가 쌍곡성을 잃을 수 있다.",
+      "∂f/∂x=0",
+      "∂f/∂μ=1",
+      "항상 x=μ"
+    ],
+    "en": [
+      "When locating a bifurcation value, what degeneracy condition is checked alongside the scalar equilibrium equation \\(f(x,\\mu)=0\\)?",
+      "When equilibrium branches split or collide, the linearization may lose hyperbolicity.",
+      "\\(\\partial f/\\partial x=0\\)",
+      "\\(\\partial f/\\partial\\mu=1\\)",
+      "Always \\(x=\\mu\\)"
+    ]
+  },
+  "ode-circle.legacy-1": {
+    "source": [
+      "원 위에서 θ′=2일 때 한 바퀴 도는 데 걸리는 시간은? (라디안)",
+      "각도 2π를 각속도 2로 나눈다.",
+      "π",
+      "2π",
+      "4π"
+    ],
+    "en": [
+      "On a circle, how long does one revolution take when \\(\\theta'=2\\), with angles measured in radians?",
+      "Divide the angle \\(2\\pi\\) by the angular velocity 2.",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)",
+      "\\(4\\pi\\)"
+    ]
+  },
+  "ode-circle.legacy-2": {
+    "source": [
+      "θ′=1+0.5 sin θ에 평형점이 몇 개인가?",
+      "우변은 0.5 이상이어서 0이 되지 않는다.",
+      "0",
+      "1",
+      "2"
+    ],
+    "en": [
+      "How many equilibria does \\(\\theta'=1+0.5\\sin\\theta\\) have?",
+      "The right-hand side is at least 0.5 and therefore never vanishes.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(2\\)"
+    ]
+  },
+  "ode-circle.legacy-3": {
+    "source": [
+      "θ′=−sin θ에서 θ=0 (mod 2π)의 안정성은?",
+      "도함수 −cos(0)=−1이다.",
+      "점근안정",
+      "불안정",
+      "중립"
+    ],
+    "en": [
+      "For \\(\\theta'=-\\sin\\theta\\), what is the stability of \\(\\theta=0\\pmod{2\\pi}\\)?",
+      "The derivative is \\(-\\cos(0)=-1\\).",
+      "Asymptotically stable",
+      "Unstable",
+      "Neutral"
+    ]
+  },
+  "ode-circle.legacy-4": {
+    "source": [
+      "연속인 f가 원 전체에서 양수이면 θ′=f(θ)의 한 바퀴 시간은?",
+      "dt=dθ/f(θ)를 적분한다.",
+      "∫₀²π 1/f(θ) dθ",
+      "∫₀²π f(θ) dθ",
+      "2π f(0)"
+    ],
+    "en": [
+      "If a continuous function \\(f\\) is positive everywhere on the circle, what is the time for one revolution under \\(\\theta'=f(\\theta)\\)?",
+      "Integrate \\(dt=d\\theta/f(\\theta)\\).",
+      "\\(\\int_0^{2\\pi}1/f(\\theta)\\,d\\theta\\)",
+      "\\(\\int_0^{2\\pi}f(\\theta)\\,d\\theta\\)",
+      "\\(2\\pi f(0)\\)"
+    ]
+  },
+  "ode-circle.legacy-5": {
+    "source": [
+      "위상차 φ′=Δω−K sin φ에서 위상 고정을 위한 평형이 존재할 조건은? (K>0)",
+      "sin φ=Δω/K의 우변이 사인의 값 범위에 속해야 한다.",
+      "−K≤Δω≤K",
+      "Δω>K만",
+      "Δω<−K만"
+    ],
+    "en": [
+      "For the phase difference equation \\(\\phi'=\\Delta\\omega-K\\sin\\phi\\), what condition ensures an equilibrium for phase locking, given \\(K>0\\)?",
+      "The right-hand side of \\(\\sin\\phi=\\Delta\\omega/K\\) must lie in the range of sine.",
+      "\\(-K\\le\\Delta\\omega\\le K\\)",
+      "Only \\(\\Delta\\omega>K\\)",
+      "Only \\(\\Delta\\omega<-K\\)"
+    ]
+  },
+  "ode-hopf.legacy-1": {
+    "source": [
+      "r′=μr−r³, θ′=1에서 μ>0일 때 안정 주기의 반지름은?",
+      "양의 반지름 평형에서 r²=μ이고 반지름 변위는 감소한다.",
+      "√μ",
+      "μ²",
+      "1/μ"
+    ],
+    "en": [
+      "For \\(r'=\\mu r-r^3,\\ \\theta'=1\\) with \\(\\mu>0\\), what is the radius of the stable periodic orbit?",
+      "At the positive radial equilibrium, \\(r^2=\\mu\\), and radial perturbations decay.",
+      "\\(\\sqrt\\mu\\)",
+      "\\(\\mu^2\\)",
+      "\\(1/\\mu\\)"
+    ]
+  },
+  "ode-hopf.legacy-2": {
+    "source": [
+      "호프 분기에서 선형화의 어떤 고유값이 허수축을 통과하는가?",
+      "평형의 진동 모드가 안정성을 잃거나 얻는다.",
+      "비영 허수부를 갖는 켤레쌍",
+      "항상 하나의 0만",
+      "모든 고유값이 동시에 1"
+    ],
+    "en": [
+      "Which eigenvalues of the linearization cross the imaginary axis in a Hopf bifurcation?",
+      "An oscillatory mode of the equilibrium loses or gains stability.",
+      "A conjugate pair with nonzero imaginary parts",
+      "Always just one zero eigenvalue",
+      "All eigenvalues equal 1 simultaneously"
+    ]
+  },
+  "ode-hopf.legacy-3": {
+    "source": [
+      "r′=μr+r³, θ′=1에서 μ<0인 작은 주기의 반지름 방향 안정성은?",
+      "r²=−μ인 점의 반지름 도함수는 −2μ>0이다.",
+      "불안정",
+      "안정",
+      "모든 반지름에서 중립"
+    ],
+    "en": [
+      "For \\(r'=\\mu r+r^3,\\ \\theta'=1\\) with \\(\\mu<0\\), what is the radial stability of the small periodic orbit?",
+      "At \\(r^2=-\\mu\\), the radial derivative is \\(-2\\mu>0\\).",
+      "Unstable",
+      "Stable",
+      "Neutral at every radius"
+    ]
+  },
+  "ode-hopf.legacy-4": {
+    "source": [
+      "r′=r(μ−r²), θ′=3에서 μ>0인 주기해의 주기는?",
+      "각속도가 일정하므로 한 바퀴 시간을 계산한다.",
+      "2π/3",
+      "3π",
+      "2π√μ"
+    ],
+    "en": [
+      "For \\(r'=r(\\mu-r^2),\\ \\theta'=3\\) with \\(\\mu>0\\), what is the period of the periodic solution?",
+      "Since the angular velocity is constant, compute the time for one revolution.",
+      "\\(2\\pi/3\\)",
+      "\\(3\\pi\\)",
+      "\\(2\\pi\\sqrt\\mu\\)"
+    ]
+  },
+  "ode-hopf.legacy-5": {
+    "source": [
+      "평형 주위에서 탄생하지 않고, 주기궤도가 안장점의 분리곡선에 부딪혀 사라지는 경우는?",
+      "궤도 전체와 분리곡선의 위치 관계가 바뀐다.",
+      "전역 분기",
+      "항상 초임계 호프 분기",
+      "선형 좌표변환"
+    ],
+    "en": [
+      "What kind of bifurcation occurs when a periodic orbit disappears by colliding with a saddle separatrix rather than being born near an equilibrium?",
+      "The relative positions of the entire orbit and the separatrix change.",
+      "A global bifurcation",
+      "Always a supercritical Hopf bifurcation",
+      "A linear change of coordinates"
+    ]
+  },
+  "ode-fractal.legacy-1": {
+    "source": [
+      "가운데 1/3을 반복해서 제거한 칸토어 집합의 자기유사 차원은?",
+      "축척 1/3인 복사본 두 개여서 2(1/3)ᴰ=1이다.",
+      "log 2 / log 3",
+      "log 3 / log 2",
+      "1/3"
+    ],
+    "en": [
+      "What is the self-similarity dimension of the Cantor set formed by repeatedly removing the middle third?",
+      "There are two copies with scaling factor \\(1/3\\), so \\(2(1/3)^D=1\\).",
+      "\\(\\log 2/\\log 3\\)",
+      "\\(\\log 3/\\log 2\\)",
+      "\\(1/3\\)"
+    ]
+  },
+  "ode-fractal.legacy-2": {
+    "source": [
+      "코흐 곡선은 한 조각을 길이 1/3짜리 네 조각으로 바꾼다. 길이의 단계별 배수는?",
+      "길이 합은 새 조각 수와 축척의 곱이다.",
+      "4/3",
+      "3/4",
+      "4/9"
+    ],
+    "en": [
+      "The Koch curve replaces each segment with four segments of one-third the length. By what factor does the length change at each stage?",
+      "The total length is multiplied by the product of the number of new segments and the scaling factor.",
+      "\\(4/3\\)",
+      "\\(3/4\\)",
+      "\\(4/9\\)"
+    ]
+  },
+  "ode-fractal.legacy-3": {
+    "source": [
+      "시에르핀스키 삼각형의 자기유사 차원은?",
+      "절반 크기의 조각 세 개라 3(1/2)ᴰ=1이다.",
+      "log 3 / log 2",
+      "log 2 / log 3",
+      "3/2"
+    ],
+    "en": [
+      "What is the self-similarity dimension of the Sierpiński triangle?",
+      "There are three half-scale pieces, so \\(3(1/2)^D=1\\).",
+      "\\(\\log 3/\\log 2\\)",
+      "\\(\\log 2/\\log 3\\)",
+      "\\(3/2\\)"
+    ]
+  },
+  "ode-fractal.legacy-4": {
+    "source": [
+      "상자 크기를 절반으로 할 때 필요한 상자 수가 대략 네 배라면 상자차원 추정값은?",
+      "2ᴰ=4를 푼다.",
+      "2",
+      "4",
+      "1/2"
+    ],
+    "en": [
+      "If halving the box size approximately quadruples the number of boxes needed, what is the estimated box-counting dimension?",
+      "Solve \\(2^D=4\\).",
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ode-fractal.legacy-5": {
+    "source": [
+      "표준 삼등분 칸토어 구성에서 n단계에 남은 구간들의 전체 길이는? (초기 길이 1)",
+      "매 단계에서 직전 길이의 2/3만 남긴다.",
+      "(2/3)ⁿ",
+      "(1/3)ⁿ",
+      "2ⁿ"
+    ],
+    "en": [
+      "In the standard middle-third Cantor construction, what is the total length of the remaining intervals at stage \\(n\\), starting from length 1?",
+      "At each stage, only two-thirds of the preceding length remains.",
+      "\\((2/3)^n\\)",
+      "\\((1/3)^n\\)",
+      "\\(2^n\\)"
+    ]
+  },
+  "ode-strange.legacy-1": {
+    "source": [
+      "가까운 초기조건 간 거리가 작을 때 대략 d(t)≈d(0)e^(λt)로 자란다. 민감한 의존성에 해당하는 부호는?",
+      "양의 최대 리아푸노프 지수는 국소 오차의 평균 지수성장을 나타낸다.",
+      "λ>0",
+      "λ<0",
+      "λ=0만"
+    ],
+    "en": [
+      "For nearby initial conditions, suppose their small separation grows approximately as \\(d(t)\\approx d(0)e^{\\lambda t}\\). Which sign corresponds to sensitive dependence?",
+      "A positive maximal Lyapunov exponent represents average exponential growth of local errors.",
+      "\\(\\lambda>0\\)",
+      "\\(\\lambda<0\\)",
+      "Only \\(\\lambda=0\\)"
+    ]
+  },
+  "ode-strange.legacy-2": {
+    "source": [
+      "포앵카레 단면이 3차원 흐름의 정칙점에서 횡단이면 그 단면의 차원은?",
+      "흐름 방향에 횡단인 여차원 1의 단면이다.",
+      "2",
+      "1",
+      "3"
+    ],
+    "en": [
+      "If a Poincaré section is transverse at a regular point of a three-dimensional flow, what is the dimension of the section?",
+      "It has codimension one and is transverse to the flow direction.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(3\\)"
+    ]
+  },
+  "ode-strange.legacy-3": {
+    "source": [
+      "이상끌개에서 반복적인 늘임과 접힘 중 접힘이 하는 역할은?",
+      "국소적 분리와 전체적 유계성이 함께 나타날 수 있다.",
+      "늘어난 궤도들이 유계 영역 안에 머물도록 한다",
+      "모든 궤도가 한 고정점이 되게 한다",
+      "시간을 이산화해야만 하게 한다"
+    ],
+    "en": [
+      "In the repeated stretching and folding of a strange attractor, what role does folding play?",
+      "Local separation and global boundedness can coexist.",
+      "It keeps stretched trajectories within a bounded region.",
+      "It makes every trajectory a single fixed point.",
+      "It necessarily discretizes time."
+    ]
+  },
+  "ode-strange.legacy-4": {
+    "source": [
+      "끌개로 향하는 초기점들의 집합은?",
+      "장시간 후 해당 끌개에 접근하는 점을 모은 집합이다.",
+      "흡인 영역",
+      "고유공간",
+      "널클라인"
+    ],
+    "en": [
+      "What is the set of initial points whose trajectories tend to an attractor called?",
+      "It consists of points that approach the attractor after a long time.",
+      "The basin of attraction",
+      "An eigenspace",
+      "A nullcline"
+    ]
+  },
+  "ode-strange.legacy-5": {
+    "source": [
+      "연속시간 매끄러운 자율 흐름의 비평형 주기궤도에서 접선 방향의 한 주기 승수는?",
+      "시간을 조금 옮긴 해는 같은 궤도 위에서 한 바퀴 뒤 같은 위상 차를 갖는다.",
+      "1",
+      "0",
+      "−1"
+    ],
+    "en": [
+      "For a nonequilibrium periodic orbit of a smooth autonomous continuous-time flow, what is the one-period multiplier in the tangent direction?",
+      "A small time shift gives a solution on the same orbit with the same phase difference after one revolution.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-1\\)"
+    ]
   }
 });
