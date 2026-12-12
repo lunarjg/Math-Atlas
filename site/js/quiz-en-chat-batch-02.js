@@ -1,4 +1,4 @@
-// Authored English translations, batch 02/10 (partial until all 300 are present).
+// Authored English translations, batch 02/10: probability (110), equations (190).
 'use strict';
 MA.quizEnglish.register({
   "pr-decision.legacy-1": {
@@ -4319,6 +4319,486 @@ MA.quizEnglish.register({
       "\\(1\\)",
       "\\(0\\)",
       "\\(-1\\)"
+    ]
+  },
+  "ode-kuramoto.legacy-1": {
+    "source": [
+      "질서변수 z=(1/N)Σe^(iθⱼ)에서 모든 위상이 같으면 크기 r은?",
+      "같은 단위벡터의 평균은 길이 1이다.",
+      "1",
+      "0",
+      "N"
+    ],
+    "en": [
+      "For the order parameter \\(z=(1/N)\\sum_j e^{i\\theta_j}\\), what is its magnitude \\(r\\) when all phases are equal?",
+      "The average of identical unit vectors has length 1.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(N\\)"
+    ]
+  },
+  "ode-kuramoto.legacy-2": {
+    "source": [
+      "두 진동자의 위상이 정확히 π만큼 다르면 질서변수의 크기는?",
+      "서로 반대인 단위벡터가 상쇄된다.",
+      "0",
+      "1",
+      "1/2"
+    ],
+    "en": [
+      "If the phases of two oscillators differ by exactly \\(\\pi\\), what is the magnitude of the order parameter?",
+      "The two opposite unit vectors cancel.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ode-kuramoto.legacy-3": {
+    "source": [
+      "표준 식 θᵢ′=ωᵢ+(K/N)Σsin(θⱼ−θᵢ)에서 결합 K=0일 때는?",
+      "상호작용 항이 사라진다.",
+      "각 진동자가 고유 진동수로 움직인다",
+      "즉시 동기화된다",
+      "모두 정지한다"
+    ],
+    "en": [
+      "In the standard equation \\(\\theta_i'=\\omega_i+(K/N)\\sum_j\\sin(\\theta_j-\\theta_i)\\), what happens when the coupling \\(K=0\\)?",
+      "The interaction term vanishes.",
+      "Each oscillator moves at its natural frequency.",
+      "They synchronize immediately.",
+      "All oscillators stop."
+    ]
+  },
+  "ode-kuramoto.legacy-4": {
+    "source": [
+      "θ₁′=ω₁+(K/2)sin(θ₂−θ₁), θ₂′=ω₂+(K/2)sin(θ₁−θ₂)이다. φ=θ₂−θ₁이면 φ′는?",
+      "두 식을 빼고 사인의 홀함수 성질을 쓴다.",
+      "ω₂−ω₁−K sin φ",
+      "ω₂−ω₁+K cos φ",
+      "ω₁+ω₂"
+    ],
+    "en": [
+      "Suppose \\(\\theta_1'=\\omega_1+(K/2)\\sin(\\theta_2-\\theta_1)\\) and \\(\\theta_2'=\\omega_2+(K/2)\\sin(\\theta_1-\\theta_2)\\). If \\(\\phi=\\theta_2-\\theta_1\\), what is \\(\\phi'\\)?",
+      "Subtract the two equations and use the oddness of sine.",
+      "\\(\\omega_2-\\omega_1-K\\sin\\phi\\)",
+      "\\(\\omega_2-\\omega_1+K\\cos\\phi\\)",
+      "\\(\\omega_1+\\omega_2\\)"
+    ]
+  },
+  "ode-kuramoto.legacy-5": {
+    "source": [
+      "z=re^(iψ)인 평균장 표기에서 (1/N)Σsin(θⱼ−θᵢ)는?",
+      "e^(−iθᵢ)z의 허수부를 취한다.",
+      "r sin(ψ−θᵢ)",
+      "r cos(ψ+θᵢ)",
+      "sin(rθᵢ)"
+    ],
+    "en": [
+      "In the mean-field notation \\(z=re^{i\\psi}\\), what is \\((1/N)\\sum_j\\sin(\\theta_j-\\theta_i)\\)?",
+      "Take the imaginary part of \\(e^{-i\\theta_i}z\\).",
+      "\\(r\\sin(\\psi-\\theta_i)\\)",
+      "\\(r\\cos(\\psi+\\theta_i)\\)",
+      "\\(\\sin(r\\theta_i)\\)"
+    ]
+  },
+  "ode-reduce.legacy-1": {
+    "source": [
+      "y″=F(y,y′)에서 독립변수 t가 식에 직접 등장하지 않고 궤도에서 y′≠0일 때 v(y)=y′로 두면 y″는?",
+      "dv/dt=(dv/dy)(dy/dt)에 연쇄법칙을 적용한다.",
+      "v dv/dy",
+      "dv/dy",
+      "v²"
+    ],
+    "en": [
+      "In \\(y''=F(y,y')\\), the independent variable \\(t\\) does not appear explicitly. If \\(y'\\ne0\\) along a trajectory and \\(v(y)=y'\\), what is \\(y''\\)?",
+      "Apply the chain rule \\(dv/dt=(dv/dy)(dy/dt)\\).",
+      "\\(v\\,dv/dy\\)",
+      "\\(dv/dy\\)",
+      "\\(v^2\\)"
+    ]
+  },
+  "ode-reduce.legacy-2": {
+    "source": [
+      "y″=F(t,y′)에는 y가 직접 등장하지 않는다. 차수를 낮추는 치환은?",
+      "v′=F(t,v)가 1차 방정식이다.",
+      "v=y′",
+      "v=e^y",
+      "v=ty"
+    ],
+    "en": [
+      "The equation \\(y''=F(t,y')\\) does not explicitly contain \\(y\\). Which substitution reduces its order?",
+      "The equation \\(v'=F(t,v)\\) is first order.",
+      "\\(v=y'\\)",
+      "\\(v=e^y\\)",
+      "\\(v=ty\\)"
+    ]
+  },
+  "ode-reduce.legacy-3": {
+    "source": [
+      "y″=−y³에 y′를 곱해 얻는 보존량은?",
+      "이 양의 도함수는 y′(y″+y³)=0이다.",
+      "(y′)²/2+y⁴/4",
+      "(y′)²/2−y⁴/4",
+      "y′+y⁴"
+    ],
+    "en": [
+      "Which conserved quantity is obtained by multiplying \\(y''=-y^3\\) by \\(y'\\)?",
+      "The derivative of this quantity is \\(y'(y''+y^3)=0\\).",
+      "\\((y')^2/2+y^4/4\\)",
+      "\\((y')^2/2-y^4/4\\)",
+      "\\(y'+y^4\\)"
+    ]
+  },
+  "ode-reduce.legacy-4": {
+    "source": [
+      "두 탱크가 외부 유출입 없이 용질을 주고받는다. 용질량 x,y의 관계는?",
+      "탱크 사이 이동은 전체 질량을 바꾸지 않는다.",
+      "x′+y′=0",
+      "x′−y′=0이 항상 성립",
+      "x+y=0"
+    ],
+    "en": [
+      "Two tanks exchange solute without external inflow or outflow. What relation holds between the amounts \\(x,y\\) of solute?",
+      "Transfer between the tanks does not change the total mass.",
+      "\\(x'+y'=0\\)",
+      "\\(x'-y'=0\\) always holds.",
+      "\\(x+y=0\\)"
+    ]
+  },
+  "ode-reduce.legacy-5": {
+    "source": [
+      "2차 진동식 q″+q+q³=0에 p=q′를 쓰면 p′는?",
+      "원래 2차 도함수가 새 변수의 1차 도함수이다.",
+      "−q−q³",
+      "p+q³",
+      "−p−p³"
+    ],
+    "en": [
+      "For the second-order oscillator equation \\(q''+q+q^3=0\\), let \\(p=q'\\). What is \\(p'\\)?",
+      "The original second derivative is the first derivative of the new variable.",
+      "\\(-q-q^3\\)",
+      "\\(p+q^3\\)",
+      "\\(-p-p^3\\)"
+    ]
+  },
+  "ode-picard.legacy-1": {
+    "source": [
+      "y′=y, y(0)=1의 피카르 반복을 y₀(t)=1로 시작할 때 y₂(t)는?",
+      "y₁=1+t를 적분식에 다시 대입한다.",
+      "1+t+t²/2",
+      "1+t²",
+      "e^t"
+    ],
+    "en": [
+      "For \\(y'=y,\\ y(0)=1\\), start Picard iteration with \\(y_0(t)=1\\). What is \\(y_2(t)\\)?",
+      "Substitute \\(y_1=1+t\\) back into the integral equation.",
+      "\\(1+t+t^2/2\\)",
+      "\\(1+t^2\\)",
+      "\\(e^t\\)"
+    ]
+  },
+  "ode-picard.legacy-2": {
+    "source": [
+      "피카르 적분연산자의 균등노름 립시츠 상계를 Lh로 잡았다. 수축을 보장하는 조건은?",
+      "반복 사이의 거리가 매번 1보다 작은 인자로 줄어든다.",
+      "Lh<1",
+      "Lh>1",
+      "h=L"
+    ],
+    "en": [
+      "Suppose \\(Lh\\) is an upper bound for the Lipschitz constant of the Picard integral operator in the uniform norm. Which condition guarantees a contraction?",
+      "Distances between iterates shrink at each step by a factor smaller than 1.",
+      "\\(Lh<1\\)",
+      "\\(Lh>1\\)",
+      "\\(h=L\\)"
+    ]
+  },
+  "ode-picard.legacy-3": {
+    "source": [
+      "클레로 식 y=xy′+(y′)²에서 기울기 c인 직선해는?",
+      "y′=c를 대입한다.",
+      "y=cx+c²",
+      "y=cx²+c",
+      "y=c²x"
+    ],
+    "en": [
+      "In Clairaut's equation \\(y=xy'+(y')^2\\), what is the straight-line solution with slope \\(c\\)?",
+      "Substitute \\(y'=c\\).",
+      "\\(y=cx+c^2\\)",
+      "\\(y=cx^2+c\\)",
+      "\\(y=c^2x\\)"
+    ]
+  },
+  "ode-picard.legacy-4": {
+    "source": [
+      "직선족 y=cx+c²의 포락선을 매개변수 제거로 얻으면?",
+      "x+2c=0으로부터 c=−x/2를 대입한다.",
+      "y=−x²/4",
+      "y=x²/4",
+      "y=−x²"
+    ],
+    "en": [
+      "What is the envelope of the family of lines \\(y=cx+c^2\\), obtained by eliminating the parameter?",
+      "From \\(x+2c=0\\), substitute \\(c=-x/2\\).",
+      "\\(y=-x^2/4\\)",
+      "\\(y=x^2/4\\)",
+      "\\(y=-x^2\\)"
+    ]
+  },
+  "ode-picard.legacy-5": {
+    "source": [
+      "y′=f(t,y)에서 f와 ∂f/∂y가 초기점 주위에서 연속이면 어떤 결론이 따르는가?",
+      "작은 직사각형에서 ∂f/∂y가 유계이므로 상태변수에 립시츠이다.",
+      "그 초기값에서 국소해가 유일하다",
+      "반드시 주기해가 있다",
+      "항상 전역에서 유계다"
+    ],
+    "en": [
+      "For \\(y'=f(t,y)\\), what follows if \\(f\\) and \\(\\partial f/\\partial y\\) are continuous near the initial point?",
+      "On a small rectangle, \\(\\partial f/\\partial y\\) is bounded, so \\(f\\) is Lipschitz in the state variable.",
+      "The local solution for that initial value is unique.",
+      "A periodic solution must exist.",
+      "It is always globally bounded."
+    ]
+  },
+  "ode-wronsk.legacy-1": {
+    "source": [
+      "y″+p(t)y′+q(t)y=0의 두 해의 론스키안 W가 만족하는 식은?",
+      "W를 미분하고 각 y″를 원식으로 치환한다.",
+      "W′=−pW",
+      "W′=qW",
+      "W″=pW"
+    ],
+    "en": [
+      "Which equation does the Wronskian \\(W\\) of two solutions of \\(y''+p(t)y'+q(t)y=0\\) satisfy?",
+      "Differentiate \\(W\\) and substitute for each \\(y''\\) using the original equation.",
+      "\\(W'=-pW\\)",
+      "\\(W'=qW\\)",
+      "\\(W''=pW\\)"
+    ]
+  },
+  "ode-wronsk.legacy-2": {
+    "source": [
+      "연속계수 동차 선형계에서 기본해 후보들의 행렬식이 어떤 시점에 0이 아니면?",
+      "행렬식 진화식은 초기 행렬식에 지수 인자를 곱한다.",
+      "같은 정의구간에서 계속 0이 아니다",
+      "매 주기마다 0이 된다",
+      "항상 정확히 1이다"
+    ],
+    "en": [
+      "In a homogeneous linear system with continuous coefficients, what happens if the determinant of a matrix of candidate fundamental solutions is nonzero at some time?",
+      "The determinant evolution formula multiplies the initial determinant by an exponential factor.",
+      "It remains nonzero throughout the same interval of definition.",
+      "It becomes zero once every period.",
+      "It is always exactly 1."
+    ]
+  },
+  "ode-wronsk.legacy-3": {
+    "source": [
+      "n차 선형 방정식을 1차 벡터계로 바꿀 때 자연스러운 상태는?",
+      "n개의 초기조건을 담고 연속된 성분의 도함수를 다음 성분으로 쓴다.",
+      "(y,y′,…,y⁽ⁿ⁻¹⁾)",
+      "y만 사용",
+      "최고차 도함수 하나"
+    ],
+    "en": [
+      "When converting an \\(n\\)-th order linear equation into a first-order vector system, what is the natural state vector?",
+      "It encodes \\(n\\) initial conditions and uses the next component as the derivative of each preceding component.",
+      "\\((y,y',\\ldots,y^{(n-1)})\\)",
+      "Use only \\(y\\).",
+      "Only the highest-order derivative"
+    ]
+  },
+  "ode-wronsk.legacy-4": {
+    "source": [
+      "연속계수 x′=A(t)x+b(t)에서 한 점의 초기 벡터를 임의로 정하면?",
+      "선형 성장 상계로 구간 안의 유한 시간 발산을 배제한다.",
+      "계수가 연속인 전체 구간에 유일해가 있다",
+      "초기 벡터가 고유벡터일 때만 해가 있다",
+      "반드시 유계해만 있다"
+    ],
+    "en": [
+      "For \\(x'=A(t)x+b(t)\\) with continuous coefficients, what follows from prescribing an arbitrary initial vector at one point?",
+      "A linear growth bound rules out finite-time blow-up within the interval.",
+      "A unique solution exists on the entire interval where the coefficients are continuous.",
+      "A solution exists only when the initial vector is an eigenvector.",
+      "Only bounded solutions exist."
+    ]
+  },
+  "ode-wronsk.legacy-5": {
+    "source": [
+      "x′=A(t)x의 기본행렬 Φ에서 det Φ의 로그 절댓값의 도함수는?",
+      "리우빌 공식으로 (det Φ)′=(tr A)det Φ이다.",
+      "tr A(t)",
+      "det A(t)",
+      "tr Φ(t)"
+    ],
+    "en": [
+      "For a fundamental matrix \\(\\Phi\\) of \\(x'=A(t)x\\), what is the derivative of the logarithm of the absolute value of \\(\\det\\Phi\\)?",
+      "By Liouville's formula, \\((\\det\\Phi)'=(\\operatorname{tr}A)\\det\\Phi\\).",
+      "\\(\\operatorname{tr}A(t)\\)",
+      "\\(\\det A(t)\\)",
+      "\\(\\operatorname{tr}\\Phi(t)\\)"
+    ]
+  },
+  "ode-proof.legacy-1": {
+    "source": [
+      "완비 거리공간에서 수축사상의 반복열이 수렴한다는 것을 보일 때 주로 쓰는 것은?",
+      "수축률 q<1이므로 꼬리 거리의 합을 제어할 수 있다.",
+      "연속한 차이들을 기하급수로 합산하여 코시성을 보인다",
+      "반복열이 처음부터 상수임을 보인다",
+      "사상이 전단사임을 먼저 보인다"
+    ],
+    "en": [
+      "What is the main argument for convergence of the sequence of iterates of a contraction on a complete metric space?",
+      "Because the contraction factor satisfies \\(q<1\\), the sum of the tail distances can be controlled.",
+      "Sum consecutive differences using a geometric series to establish the Cauchy property.",
+      "Show that the sequence is constant from the outset.",
+      "First show that the map is bijective."
+    ]
+  },
+  "ode-proof.legacy-2": {
+    "source": [
+      "두 해의 차이 d(t)≥0이 t≥0에서 d(t)≤L∫₀ᵗd(s)ds이면 결론은? (d 연속, L≥0)",
+      "그뢴월 부등식에서 초기 오차 항이 0이다.",
+      "d(t)=0",
+      "d(t)≥1",
+      "d(t)=Lt"
+    ],
+    "en": [
+      "Suppose the difference between two solutions satisfies \\(d(t)\\ge0\\) and \\(d(t)\\le L\\int_0^t d(s)\\,ds\\) for \\(t\\ge0\\), where \\(d\\) is continuous and \\(L\\ge0\\). What follows?",
+      "In Grönwall's inequality, the initial error term is zero.",
+      "\\(d(t)=0\\)",
+      "\\(d(t)\\ge1\\)",
+      "\\(d(t)=Lt\\)"
+    ]
+  },
+  "ode-proof.legacy-3": {
+    "source": [
+      "피카르 반복의 극한을 적분식에 대입할 때 반복열의 균등수렴과 f의 연속성이 하는 역할은?",
+      "콤팩트 영역에서의 균등연속성과 균등수렴으로 적분 오차를 제어한다.",
+      "적절한 콤팩트 영역에서 피적분함수의 극한과 적분을 교환한다",
+      "적분구간을 무한대로 늘린다",
+      "극한함수가 상수임을 보인다"
+    ],
+    "en": [
+      "When substituting the limit of Picard iterates into the integral equation, what roles do uniform convergence of the iterates and continuity of \\(f\\) play?",
+      "Uniform continuity on a compact region and uniform convergence control the integration error.",
+      "They permit exchanging the limit of the integrands with integration on a suitable compact region.",
+      "They extend the integration interval to infinity.",
+      "They show that the limit function is constant."
+    ]
+  },
+  "ode-proof.legacy-4": {
+    "source": [
+      "국소 유일해들을 서로 겹치는 시간 구간에서 이어 붙일 수 있는 이유는?",
+      "초기점 위치를 겹치는 구간 안으로 바꾸어 유일성을 적용한다.",
+      "겹치는 구간 안 한 점에서 값이 같으면 유일성으로 일치한다",
+      "모든 국소해가 선형이기 때문이다",
+      "항상 초깃값이 0이기 때문이다"
+    ],
+    "en": [
+      "Why can locally unique solutions be joined on overlapping time intervals?",
+      "Move the initial point into the overlapping interval and apply uniqueness.",
+      "If their values agree at one point of the overlap, uniqueness makes them agree there throughout.",
+      "All local solutions are linear.",
+      "The initial value is always zero."
+    ]
+  },
+  "ode-proof.legacy-5": {
+    "source": [
+      "열린 상태공간 안의 콤팩트 집합에 해가 계속 머문다. 자율 C¹ 벡터장에서 유한한 최대 순방향 시간을 배제하는 논리는?",
+      "경계나 무한대로 탈출하지 않아 국소 존재 정리로 끝점 너머로 연장한다.",
+      "콤팩트성으로 국소 연장 시간을 균일하게 확보한다",
+      "그 집합 안의 벡터장이 항상 0이다",
+      "모든 해가 직선이기 때문이다"
+    ],
+    "en": [
+      "A solution remains in a compact subset of an open state space. For an autonomous \\(C^1\\) vector field, what argument rules out a finite maximal forward existence time?",
+      "Since the solution escapes neither to the boundary nor to infinity, the local existence theorem extends it beyond the endpoint.",
+      "Compactness provides a uniform local extension time.",
+      "The vector field is always zero on that set.",
+      "All solutions are straight lines."
+    ]
+  },
+  "ode-manifold.legacy-1": {
+    "source": [
+      "매끄러운 다양체 M의 벡터장 X에서 X(p)는 어디에 속하는가?",
+      "적분곡선이 p를 지날 때 가능한 속도 벡터이다.",
+      "접공간 TₚM",
+      "모든 p에 공통인 법선공간",
+      "실수 한 점에만 속한다"
+    ],
+    "en": [
+      "For a vector field \\(X\\) on a smooth manifold \\(M\\), where does \\(X(p)\\) belong?",
+      "It is a possible velocity vector of an integral curve passing through \\(p\\).",
+      "The tangent space \\(T_pM\\)",
+      "A normal space common to all \\(p\\)",
+      "Only a single real number"
+    ]
+  },
+  "ode-manifold.legacy-2": {
+    "source": [
+      "좌표변환 z=φ(x) 아래 x′=F(x)라면 z′는?",
+      "곡선 φ(x(t))를 연쇄법칙으로 미분한다.",
+      "Dφ(x)F(x)",
+      "φ(F(x))",
+      "Dφ(x)+F(x)"
+    ],
+    "en": [
+      "Under the coordinate change \\(z=\\phi(x)\\), if \\(x'=F(x)\\), what is \\(z'\\)?",
+      "Differentiate the curve \\(\\phi(x(t))\\) using the chain rule.",
+      "\\(D\\phi(x)F(x)\\)",
+      "\\(\\phi(F(x))\\)",
+      "\\(D\\phi(x)+F(x)\\)"
+    ]
+  },
+  "ode-manifold.legacy-3": {
+    "source": [
+      "자율계의 국소 흐름 Φ에서 정의되는 범위 안의 합성 법칙은?",
+      "해의 유일성으로 s 이후 다시 t만큼 흘리는 것은 총 t+s와 같다.",
+      "Φₜ∘Φₛ=Φₜ₊ₛ",
+      "Φₜ∘Φₛ=Φₜₛ",
+      "Φₜ∘Φₛ=Φₜ−ₛ"
+    ],
+    "en": [
+      "For the local flow \\(\\Phi\\) of an autonomous system, what composition law holds wherever defined?",
+      "By uniqueness, flowing for time \\(s\\) and then time \\(t\\) is equivalent to flowing for time \\(t+s\\).",
+      "\\(\\Phi_t\\circ\\Phi_s=\\Phi_{t+s}\\)",
+      "\\(\\Phi_t\\circ\\Phi_s=\\Phi_{ts}\\)",
+      "\\(\\Phi_t\\circ\\Phi_s=\\Phi_{t-s}\\)"
+    ]
+  },
+  "ode-manifold.legacy-4": {
+    "source": [
+      "경계 없는 콤팩트 다양체 위 매끄러운 벡터장의 적분곡선은?",
+      "콤팩트성으로 유한 시간 탈출을 배제해 완비성을 얻는다.",
+      "양방향으로 모든 실수 시간까지 연장된다",
+      "항상 닫힌 궤도이다",
+      "모두 고립 평형점이다"
+    ],
+    "en": [
+      "What is true of integral curves of a smooth vector field on a compact manifold without boundary?",
+      "Compactness rules out finite-time escape and gives completeness.",
+      "They extend in both directions for all real times.",
+      "They are always closed orbits.",
+      "They are all isolated equilibria."
+    ]
+  },
+  "ode-manifold.legacy-5": {
+    "source": [
+      "단위구면 위에 접하는 유클리드 공간의 매끄러운 벡터장 F라면 구면 위에서 만족하는 식은?",
+      "반지름 제곱의 시간도함수는 2x·F(x)이다.",
+      "x·F(x)=0",
+      "F(x)=x",
+      "x·F(x)=1"
+    ],
+    "en": [
+      "If a smooth vector field \\(F\\) in Euclidean space is tangent to the unit sphere, which equation holds on the sphere?",
+      "The time derivative of the squared radius is \\(2x\\cdot F(x)\\).",
+      "\\(x\\cdot F(x)=0\\)",
+      "\\(F(x)=x\\)",
+      "\\(x\\cdot F(x)=1\\)"
     ]
   }
 });
