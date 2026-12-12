@@ -1,3 +1,24 @@
+## Guest play and algebra / topology dungeons (2026-12-12)
+
+- Start as a guest from the title, including a remembered account's welcome screen.
+  A guest uses the existing browser save and never joins the shared library or uploads
+  progress. Refresh keeps this tab in guest mode. Signing in opens the account save.
+  A guest save on GitHub Pages is separate from an Oracle origin.
+- Each distinct cleared battle-ready chapter now contributes its catalog XP and
+  50 gold, including prior clears. Replays do not earn either reward. Undo reverses
+  both and requires enough unspent gold to preserve purchased equipment.
+- In the nine algebra fields and four topology fields, 461 of 1,166 chapters have
+  playable banks. All 1,329 distinct questions in them now have Korean and English
+  prompts, choices and explanations. Added 874 translations and reviewed 104
+  ambiguous or imprecise items in both languages. Existing IDs and answer positions
+  remain stable. The other 705 chapters still need content. No unlock gates changed.
+- Run `node site/tests/algebra-topology.test.cjs` for all 461 victories, replay
+  accounting and a save reload (21,325 book XP and 23,050 gold). Also ran
+  battles, relics, questions, question-banks and KaTeX tests and local Chromium
+  sessions for guest entry, Dummit & Foote chapter 1, replay in English, Munkres
+  chapter 2 and persistence. The title suite covers guest isolation with a signed-in
+  sibling tab. Physical phones and Oracle require independent verification.
+
 ## Account nicknames and private autosave (2026-12-12)
 
 - Registration still takes credentials only. Successful signup opens nickname setup.

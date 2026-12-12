@@ -46,6 +46,22 @@ MA.accounts = (() => {
   };
   // The latest account state any reply has shown: who is signed in and what they share.
   const known = { user: null, profile: null, checked: false };
+  // A guest is a tab-local choice. Never attach a late session response to that game.
+  const guestKey='math-atlas-guest-v1';
+  let guest=false;
+  try { guest=sessionStorage.getItem(guestKey)==='1' } catch {}
+  function setGuest(on) {
+    guest=on;
+    try {
+      if (on) sessionStorage.setItem(guestKey,'1');
+      else sessionStorage.removeItem(guestKey);
+    } catch {}
+    if (on) {
+      known.user=null; known.profile=null;
+      clearTimeout(syncTimer); syncNext=null;
+      MA.saves?.select(null);
+    }
+  }
   async function api(path, method = 'GET', data) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
@@ -60,6 +76,8 @@ MA.accounts = (() => {
         throw Error(t("계정 서버에 연결할 수 없어요. 인터넷 연결과 사이트 주소를 확인해 주세요.", "Could not reach the account server. Check your connection and the site address."));
       }
       const result = await res.json();
+      if (res.ok && (path==='login' || path==='signup')) setGuest(false);
+      if (guest && path==='session' && res.ok) return {...result,user:null,profile:null};
       if (res.ok && result && Object.hasOwn(result, 'user')) { const old = known.user;
         known.user = result.user; known.profile = result.profile ?? null;
         if (old?.username !== known.user?.username || old?.nick !== known.user?.nick) {
@@ -119,7 +137,7 @@ MA.accounts = (() => {
   }
   // After the map opens: learn the session if the title screen did not, then bring the summary up to date.
   async function start(snapshot) {
-    if (access().kind !== 'server') return;
+    if (guest || access().kind !== 'server') return;
     if (!known.checked) { try { await api('session') } catch { return } }
     known.checked = true;
     await MA.saves.select(known.user);
@@ -510,6 +528,6 @@ MA.accounts = (() => {
   }
   const currentUser = () => known.user;
   async function logout() { await MA.saves?.flush(); clearTimeout(syncTimer); syncNext = null; await api('logout', 'POST', {}) }
-  return { panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint, nicknameGuide, remembered, remember };
+  return { isGuest:()=>guest, setGuest, panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint, nicknameGuide, remembered, remember };
 
 })();

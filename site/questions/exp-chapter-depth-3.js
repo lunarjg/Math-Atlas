@@ -406,12 +406,12 @@ const banks={
       "id": "depth.hilbert.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "finite-dimensional graded components A_n의 Hilbert series는?",
-      "why": "dimension generating function이다.",
+      "prompt": "음이 아닌 정수로 등급이 매겨진 k-대수 A에서 각 등급 성분의 차원이 a_n=dim_k A_n<∞일 때 Hilbert 급수는?",
+      "why": "각 등급 성분의 차원을 해당 차수의 계수로 하는 보통생성함수이다.",
       "choices": [
         "Σ_{n≥0}(dim_k A_n)t^n",
-        "Σ a_n/n! 항상",
-        "det(tI−A)"
+        "Σ_{n≥0} a_n t^n/n!",
+        "Σ_{n≥0} a_n t^{2n}"
       ],
       "answerIndex": 0
     },
@@ -584,12 +584,12 @@ const banks={
       "id": "depth.stanley.q06",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "nonempty finite simplicial complex Δ의 face ring Krull dimension은?",
-      "why": "maximal face의 vertex 수이다.",
+      "prompt": "공집합이 아닌 유한 단체 복합체 Δ의 면환 k[Δ]의 Krull 차원은?",
+      "why": "Δ의 모든 면 중 꼭짓점 수의 최댓값이다.",
       "choices": [
         "dim Δ+1",
         "dim Δ−1",
-        "항상 vertex 수"
+        "항상 Δ의 전체 꼭짓점 수"
       ],
       "answerIndex": 0
     },
@@ -714,12 +714,12 @@ const banks={
       "id": "depth.determinantal.q06",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "rank one m×n matrix의 outer-product 표현은?",
-      "why": "columns가 하나의 vector를 span한다.",
+      "prompt": "체 위에서 랭크가 1인 m×n 행렬을 두 벡터의 외적(outer product)으로 나타내면?",
+      "why": "열공간이 1차원이므로 모든 열이 하나의 비영 열벡터 u의 스칼라배이다. 각 열의 계수를 순서대로 모아 열벡터 v를 만든다.",
       "choices": [
         "uvᵀ for nonzero u,v",
-        "identity matrix 항상",
-        "모든 rows independent"
+        "항상 단위행렬이다",
+        "모든 행이 항상 선형독립이다"
       ],
       "answerIndex": 0
     },
@@ -749,12 +749,12 @@ const banks={
       "id": "depth.determinantal.q09",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "matrix [[1,2,3],[2,4,6]]의 모든 2×2 minor가 0인 이유는?",
-      "why": "rows가 linearly dependent이다.",
+      "prompt": "실수 행렬 [[1,2,3],[2,4,6]]의 모든 2×2 소행렬식이 0인 이유는?",
+      "why": "어떤 두 열을 골라도 두 행이 선형종속이다.",
       "choices": [
         "둘째 row가 첫째 row의 두 배",
-        "모든 entries가 0",
-        "determinant가 1"
+        "모든 성분이 0이다",
+        "두 행이 서로 직교한다"
       ],
       "answerIndex": 0
     },
@@ -907,12 +907,12 @@ const banks={
       "id": "depth.gzero.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "Noetherian ring R의 G₀(R)는 어떤 classes로 생성되는가?",
-      "why": "short exact sequence relations를 부여한다.",
+      "prompt": "Noetherian 환 R의 G₀(R)를 정의할 때 어떤 대상을 생성원으로 사용하는가?",
+      "why": "유한 생성 R-가군의 동형류마다 생성원을 하나씩 두고 짧은 완전열에서 얻는 관계를 부과한다.",
       "choices": [
         "finitely generated modules의 isomorphism classes",
-        "units only",
-        "prime ideals only"
+        "R의 가역원만",
+        "R의 소아이디얼만"
       ],
       "answerIndex": 0
     },

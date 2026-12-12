@@ -20,16 +20,16 @@ MA.quizEnglish.register({
   "top.continuity.closed": {
     "source": [
       "연속함수 f:X→Y와 Y의 닫힌집합 F에 대해 항상 참인 것은?",
-      "여집합의 원상은 원상의 여집합이다.",
+      "Y에서 F의 여집합은 열린집합이다. 연속성에 의해 그 원상도 열린집합이고, 이 원상은 X에서 f⁻¹(F)의 여집합이다.",
       "f⁻¹(F)는 닫혀 있다",
-      "f(F)는 닫혀 있다",
+      "f⁻¹(F)는 항상 열려 있다",
       "f는 단사이다"
     ],
     "en": [
       "Let \\(f:X\\to Y\\) be continuous and \\(F\\) closed in \\(Y\\). What always holds?",
-      "Inverse images commute with complements.",
+      "The complement of \\(F\\) is open in \\(Y\\). Its inverse image is open by continuity and equals the complement of \\(f^{-1}(F)\\) in \\(X\\).",
       "\\(f^{-1}(F)\\) is closed.",
-      "\\(f(F)\\) is closed.",
+      "\\(f^{-1}(F)\\) is always open.",
       "\\(f\\) is injective."
     ]
   },
@@ -244,14 +244,14 @@ MA.quizEnglish.register({
   "top.compact.hausdorff": {
     "source": [
       "Hausdorff 공간에서 콤팩트 부분집합은?",
-      "외부 점과 각 내부 점을 분리한 뒤 콤팩트성으로 유한 개의 분리 근방을 선택한다.",
+      "콤팩트 부분집합에 속하지 않는 점 x를 이 집합의 각 점과 서로소 열린 근방으로 분리한다. 집합을 덮는 근방들에서 유한 부분덮개를 택하면, 이에 대응하는 x의 근방들의 교집합은 원래 집합과 만나지 않는 x의 열린 근방이다.",
       "닫혀 있다",
       "항상 열려 있다",
       "항상 연결되어 있다"
     ],
     "en": [
       "What is true of a compact subset of a Hausdorff space?",
-      "Separate an exterior point from each point in the subset, then use compactness to select finitely many separating neighborhoods.",
+      "Separate a point \\(x\\) outside the compact subset from each point of the subset by disjoint open neighborhoods. Choose a finite subcover of the subset. The intersection of the corresponding neighborhoods of \\(x\\) is an open neighborhood disjoint from the subset.",
       "It is closed.",
       "It is always open.",
       "It is always connected."
@@ -340,14 +340,14 @@ MA.quizEnglish.register({
   "top.compact.closed": {
     "source": [
       "콤팩트 공간의 닫힌 부분공간은?",
-      "부분공간 덮개에 닫힌 부분공간의 여집합을 추가하여 전체를 덮는다.",
+      "닫힌 부분공간의 열린 덮개에서 각 원소를 부분공간과 전체 공간의 열린집합의 교집합으로 쓴다. 이 열린집합들에 부분공간의 여집합을 추가하면 전체 공간을 덮는다. 콤팩트성으로 유한 부분덮개를 택하고, 이를 부분공간에 제한한다.",
       "콤팩트하다",
       "항상 열린집합이다",
       "항상 Hausdorff이다"
     ],
     "en": [
       "What is true of a closed subspace of a compact space?",
-      "Add the complement of the closed subspace to its open cover to obtain a cover of the entire space.",
+      "Write each member of the subspace cover as the intersection of the subspace with an ambient open set. Add the complement of the closed subspace to these ambient open sets, take a finite subcover, and restrict it to the subspace.",
       "It is compact.",
       "It is always open.",
       "It is always Hausdorff."
@@ -867,15 +867,15 @@ MA.quizEnglish.register({
   },
   "at.vankampen.simply": {
     "source": [
-      "경로 연결인 교집합을 가진 두 단일연결 열린집합의 합집합은?",
-      "van Kampen에 의해 자명군의 amalgamated product는 자명군이다.",
+      "두 단일연결 열린집합의 교집합이 비어 있지 않고 경로 연결이면 두 집합의 합집합은?",
+      "교집합이 비어 있지 않으므로 합집합은 경로 연결이다. van Kampen 정리에 의해 합집합의 기본군은 두 자명군의 자유곱의 몫군이므로 자명하다.",
       "단일연결",
       "항상 축약 가능",
       "항상 콤팩트"
     ],
     "en": [
       "What is the union of two simply connected open sets with a nonempty path-connected intersection?",
-      "By van Kampen's theorem, the amalgamated product of trivial groups is trivial.",
+      "The nonempty intersection makes the union path-connected. By van Kampen’s theorem, its fundamental group is a quotient of the free product of two trivial groups, hence trivial.",
       "It is simply connected.",
       "It is always contractible.",
       "It is always compact."
@@ -1188,14 +1188,14 @@ MA.quizEnglish.register({
   "at.covering.cover-not": {
     "source": [
       "다음 중 피복사상이 아닌 것은?",
-      "첫 사상은 원점 근방에서 국소 위상동형이 아니다.",
+      "ℂ→ℂ, z↦z²는 원점의 어떤 근방에서도 단사가 아니므로 원점에서 국소 위상동형이 아니다.",
       "ℂ→ℂ, z↦z²",
       "S¹→S¹, z↦z²",
       "ℝ→S¹, t↦e^(2πit)"
     ],
     "en": [
       "Which of the following is not a covering map?",
-      "The first map is not a local homeomorphism near the origin.",
+      "The squaring map on \\(\\mathbb C\\) is not injective on any neighborhood of zero, so it is not a local homeomorphism there.",
       "\\(\\mathbb C\\to\\mathbb C,\\ z\\mapsto z^2\\)",
       "\\(S^1\\to S^1,\\ z\\mapsto z^2\\)",
       "\\(\\mathbb R\\to S^1,\\ t\\mapsto e^{2\\pi it}\\)"
@@ -1220,14 +1220,14 @@ MA.quizEnglish.register({
   "at.covering.composition": {
     "source": [
       "3겹 피복과 4겹 피복의 합성이 피복사상이라면 그 겹수는?",
-      "아래쪽 각 fiber 점마다 위쪽 fiber가 3개 또는 4개씩 놓인다.",
+      "아래쪽 피복의 각 원상점 위에 위쪽 피복의 겹수만큼 원상점이 있으므로 합성의 겹수는 3×4=12이다.",
       "12",
       "7",
       "1"
     ],
     "en": [
       "If the composition of a three-sheeted and a four-sheeted covering is a covering map, how many sheets does it have?",
-      "Above each point in the fiber of the lower covering lie three or four points of the upper covering.",
+      "Each point in a fiber of the lower covering has as many preimages as the upper covering has sheets. The sheet counts multiply to give \\(3\\times4=12\\).",
       "12",
       "7",
       "1"

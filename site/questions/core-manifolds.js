@@ -61,7 +61,7 @@
     ["saddle",2,"f(x,y)=x²−y²의 원점 Morse index는?",["integer","1"],"Hessian diag(2,−2)이다."],
     ["degenerate",2,"f(x)=x⁴의 0은 nondegenerate critical point인가?",["아니다","그렇다","critical point가 아니다"],"f′(0)=f″(0)=0이다."],
     ["weakineq",3,"closed smooth manifold의 Morse 함수에서 index k 임계점 수 m_k와 rational Betti number b_k의 관계는?",["m_k≥b_k","m_k≤b_k 항상","m_k=b_k 항상"],"weak Morse inequalities이다."],
-    ["handle",3,"closed manifold의 Morse 함수에서 두 regular values 사이에 index λ인 critical point 하나만 있으면 sublevel의 homotopy type은 어떻게 변하는가?",["λ-cell attachment","항상 n-cell attachment","항상 변화 없음"],"Morse cell attachment theorem이다."]
+    ["handle",3,"닫힌 n차원 다양체 위의 모스 함수에서 두 정칙값 사이에 임계점이 단 하나 있고 그 지수가 λ이다. 낮은 정칙값에서 높은 정칙값으로 갈 때 하위수준집합의 호모토피 유형은 어떻게 변하는가?",["λ-cell attachment","항상 n-cell attachment","항상 변화 없음"],"모스 이론의 세포 부착 정리에 따라 임계점의 지수와 같은 차원의 세포 하나를 붙인 공간과 호모토피 동치가 된다."]
   ]);
   topic("dt.transverse",[
     ["definition",1,"smooth f:M→N이 embedded submanifold S⊆N에 transverse라는 조건은 f(p)∈S일 때?",["dfₚ(TₚM)+T_f(p)S=T_f(p)N","dfₚ=0","f(p)∉S 항상"],"두 접공간의 합이 ambient tangent space를 생성한다."],
@@ -86,7 +86,7 @@
     ["odd-form",3,"닫힌 oriented 6-manifold의 rational middle-dimensional intersection pairing은?",["skew-symmetric","항상 symmetric positive definite","항상 zero"],"degree 3 cup product의 부호는 −1이다."],
     ["cp2",2,"ℂP²의 complex orientation에서 intersection form의 signature는?",["integer","1"],"H² generator의 square pairing이 1이다."],
     ["euler4",3,"닫힌 연결 oriented 4-manifold에서 rational b₁=2,b₂=5이면 χ는?",["integer","3"],"1−2+5−2+1=3이다."],
-    ["noncompact",3,"연결 noncompact oriented n-manifold의 Poincaré duality에서 ordinary H_(n−k)와 대응하는 cohomology는?",["compactly supported H^k_c","ordinary H^k 항상","reduced H^k 항상"],"noncompact duality에는 compact supports가 필요하다."]
+    ["noncompact",3,"경계가 없는 연결된 비콤팩트 유향 n차원 다양체 M에서 푸앵카레 쌍대성에 의해 보통 호몰로지 H_(n−k)(M)에 대응하는 코호몰로지는?",["compactly supported H^k_c","항상 보통 코호몰로지 H^k","항상 축소 코호몰로지 H̃^k"],"콤팩트 지지 코호몰로지의 원소와 국소 유한 기본류의 캡곱을 취하면 보통 호몰로지의 원소를 얻는다."]
   ]);
   const maps=[
     ["pressley",2,["dg.curves"]],

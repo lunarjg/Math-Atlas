@@ -400,6 +400,15 @@ MA.hub = (() => {
 
   // Newest first. Each new entry needs a stable ID for the local unread marker.
   const notices = [
+    {id:'guest-dungeons', date:'2026-12-12', title:['대수와 위상수학 던전','Algebra and topology dungeons'],
+      lines:[
+        ['461개 챕터에서 한국어와 영어로 문제를 풀 수 있어요. 설정에서 문제 언어를 선택하세요.',
+         'Choose Korean or English in Settings for questions in 461 chapters.'],
+        ['던전을 처음 깨면 장별 XP와 50골드를 받아요. 이전에 깬 던전도 포함돼요. 재도전에는 XP나 골드가 추가되지 않아요.',
+         'Earn chapter XP and 50 gold per dungeon. Past clears count too. Replays give no extra XP or gold.'],
+        ['게스트로 바로 시작할 수 있어요. 게스트 진도는 이 브라우저에만 저장돼요.',
+         'Play as a guest without signing up. Guest progress stays in this browser.']
+      ]},
     {id:'field-guide', date:'2026-12-12', title:['아홉 지역의 탐험 도감','A field guide to nine regions'],
       lines:[
         ['장비에서 탐험 도감을 열어 지역별 몬스터와 보스가 떨어뜨리는 무기를 확인하세요.',
@@ -474,7 +483,7 @@ MA.hub = (() => {
     if(hub.hidden)return;
     const lv=A.map.level, profile=MA.friends.profileOf(A.progress), g=A.map.game;
     const title=g.titles.includes(A.progress.title)?A.progress.title:null;
-    const nick=MA.accounts.currentUser()?.nick||profile.nick||t('탐험가','Explorer');
+    const nick=MA.accounts.currentUser()?.nick||(MA.accounts.isGuest()?t('게스트','Guest'):profile.nick)||t('탐험가','Explorer');
     const badge=title?g.titleLabel(title):t('칭호 없음','No title');
     const go=(id,icon,label,click)=>h('button',{id,type:'button',class:'px-btn',onclick:click},
       h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),h('span',null,label));

@@ -314,27 +314,27 @@ const banks={
       "id": "def.noetherian.q04",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "simple module의 조건은?",
+      "prompt": "모듈 \\(M\\)이 단순 모듈이라는 것은 무슨 뜻인가?",
       "choices": [
-        "nonzero이고 submodule이 0과 자기 자신뿐",
-        "모든 원소가 0",
-        "모든 submodule이 direct sum"
+        "\\(M\\ne 0\\)이고 부분모듈은 \\(0\\)과 \\(M\\)뿐이다",
+        "모든 원소가 0이다",
+        "모든 부분모듈이 0이 아닌 두 부분모듈의 직합으로 분해된다"
       ],
       "answerIndex": 0,
-      "why": "비자명 proper submodule이 없다."
+      "why": "단순 모듈은 영모듈이 아니며, 영모듈을 제외한 진부분모듈이 없다."
     },
     {
       "id": "def.noetherian.q05",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "composition series의 조건은?",
+      "prompt": "모듈 \\(M\\)의 부분모듈 사슬이 조성열(composition series)이 되려면 어떤 조건을 만족해야 하는가?",
       "choices": [
-        "유한한 엄격한 submodule chain이며 연속 quotient가 simple",
-        "모든 quotient가 zero",
-        "무한 chain이면 충분"
+        "\\(0\\)에서 \\(M\\)까지의 유한한 사슬로, 각 포함 관계가 엄격하고 연속한 두 항의 몫이 모두 단순 모듈이다",
+        "연속한 두 항의 몫이 모두 영모듈이다",
+        "무한 사슬이면 충분하다"
       ],
       "answerIndex": 0,
-      "why": "successive composition factor가 단순하다."
+      "why": "각 단계에서 연속한 두 항의 몫이 단순 모듈이어야 한다. 따라서 두 항 사이에 다른 부분모듈을 끼워 넣을 수 없다."
     }
   ],
   "def.transcendence": [
@@ -1146,40 +1146,40 @@ const banks={
       "id": "def.hyperbolic.q01",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "hyperbolic n-space Hⁿ의 intrinsic Riemannian 정의는?",
+      "prompt": "n≥2일 때 쌍곡공간 Hⁿ을 리만 기하학적으로 특징짓는 조건은?",
       "choices": [
         "complete simply connected sectional curvature −1 manifold",
-        "모든 curvature 0 manifold",
-        "모든 compact manifold"
+        "곡률이 0인 모든 n차원 리만 다양체",
+        "모든 콤팩트 n차원 리만 다양체"
       ],
       "answerIndex": 0,
-      "why": "표준 constant negative curvature model이다."
+      "why": "단면 곡률이 항상 −1인 완비 단일연결 n차원 리만 다양체는 등거리 사상을 제외하면 유일하다."
     },
     {
       "id": "def.hyperbolic.q02",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "hyperbolic manifold의 metric 구조는?",
+      "prompt": "쌍곡 n차원 다양체를 정의하는 계량의 조건은?",
       "choices": [
         "국소적으로 Hⁿ과 isometric",
-        "모든 점이 Euclidean metric과 globally isometric",
-        "항상 compact"
+        "유클리드 공간과 전역적으로 등거리",
+        "항상 콤팩트"
       ],
       "answerIndex": 0,
-      "why": "local hyperbolic geometry를 가진다."
+      "why": "각 점은 Hⁿ의 열린 부분집합과 등거리인 근방을 갖는다."
     },
     {
       "id": "def.hyperbolic.q03",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "complete hyperbolic manifold의 universal cover는?",
+      "prompt": "n≥2일 때 연결된 완비 쌍곡 n차원 다양체의 보편 피복에 원래 계량을 끌어오면 어느 공간과 등거리인가?",
       "choices": [
         "Hⁿ",
-        "Sⁿ",
-        "항상 Rⁿ의 Euclidean metric"
+        "표준 구면 Sⁿ",
+        "유클리드 공간 ℝⁿ"
       ],
       "answerIndex": 0,
-      "why": "complete simply connected constant curvature −1 공간이다."
+      "why": "보편 피복은 완비이고 단일연결이며 단면 곡률이 항상 −1이므로 Hⁿ과 등거리이다."
     },
     {
       "id": "def.hyperbolic.q04",
@@ -1332,14 +1332,14 @@ const banks={
       "id": "def.handle.q05",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "Morse critical point의 index는?",
+      "prompt": "고윳값을 중복도만큼 셀 때 비퇴화 임계점의 모스 지수는 어떻게 정의하는가?",
       "choices": [
         "Hessian의 negative eigenvalue 수",
-        "positive eigenvalue 수 항상",
-        "critical value 자체"
+        "헤세 행렬의 양의 고윳값 개수",
+        "임계값 자체"
       ],
       "answerIndex": 0,
-      "why": "nondegenerate critical point에서 음의 방향 차원이다."
+      "why": "모스 지수는 헤세 행렬이 음의 정부호가 되는 부분공간의 최대 차원이다."
     }
   ],
   "def.hecke": [

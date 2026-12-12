@@ -120,14 +120,14 @@ MA.quizEnglish.register({
   "ga.priority.products.q03": {
     "source": [
       "G=N⋊H에서 H도 G의 normal subgroup이면?",
-      "[N,H]⊂N∩H={e}이므로 두 부분군이 서로 commute한다.",
+      "\\([N,H]\\subseteq N\\cap H=\\{e\\}\\)이므로 \\(N\\)의 모든 원소는 \\(H\\)의 모든 원소와 교환한다.",
       "G≅N×H",
       "G는 반드시 cyclic",
       "N이 trivial이다"
     ],
     "en": [
       "If \\(G=N\\rtimes H\\) and \\(H\\) is also normal in \\(G\\), what follows?",
-      "Since \\([N,H]\\subset N\\cap H=\\{e\\}\\), the two subgroups commute elementwise.",
+      "Since \\([N,H]\\subseteq N\\cap H=\\{e\\}\\), the two subgroups commute elementwise.",
       "\\(G\\cong N\\times H\\)",
       "\\(G\\) is necessarily cyclic.",
       "\\(N\\) is trivial."
@@ -255,14 +255,14 @@ MA.quizEnglish.register({
   },
   "ga.priority.commgeom.q01": {
     "source": [
-      "commutative ring with identity R에서 proper ideal p가 prime이라는 조건은?",
+      "단위원을 갖는 가환환 R의 진아이디얼 p가 소 아이디얼일 필요충분조건은?",
       "R/p가 integral domain이라는 조건과 동치이다.",
       "ab∈p이면 a∈p 또는 b∈p",
       "ab∈p이면 a,b 모두 p에 속한다",
       "p가 유일한 proper ideal이다"
     ],
     "en": [
-      "When is a proper ideal \\(\\mathfrak p\\) of a commutative ring \\(R\\) with identity prime?",
+      "Which condition is necessary and sufficient for a proper ideal \\(\\mathfrak p\\) of a commutative ring \\(R\\) with identity to be prime?",
       "This is equivalent to \\(R/\\mathfrak p\\) being an integral domain.",
       "If \\(ab\\in\\mathfrak p\\), then \\(a\\in\\mathfrak p\\) or \\(b\\in\\mathfrak p\\).",
       "If \\(ab\\in\\mathfrak p\\), then both \\(a,b\\in\\mathfrak p\\).",
@@ -333,14 +333,14 @@ MA.quizEnglish.register({
       "체에서는 xy=0 iff x=0 또는 y=0이다.",
       "두 coordinate axes의 합집합",
       "두 coordinate axes의 교집합",
-      "원점 한 점"
+      "직선 y=x"
     ],
     "en": [
       "Over a field \\(k\\), what is \\(V(xy)\\subseteq k^2\\) for \\(xy\\in k[x,y]\\)?",
       "In a field, \\(xy=0\\) if and only if \\(x=0\\) or \\(y=0\\).",
       "The union of the two coordinate axes",
       "The intersection of the two coordinate axes",
-      "The origin alone"
+      "The line \\(y=x\\)"
     ]
   },
   "ga.priority.dvr.q01": {
@@ -403,11 +403,11 @@ MA.quizEnglish.register({
   },
   "ga.priority.dvr.q05": {
     "source": [
-      "DVR에서 (π²)+(π⁵)=(πⁿ)이다. n은?",
+      "이산값매김환에서 π가 균등화원이고 (π²)+(π⁵)=(πⁿ)이면 n은?",
       "(π⁵)⊂(π²)이므로 합은 (π²)이다."
     ],
     "en": [
-      "In a DVR, \\((\\pi^2)+(\\pi^5)=(\\pi^n)\\). Find \\(n\\).",
+      "In a discrete valuation ring with uniformizer \\(\\pi\\), suppose \\((\\pi^2)+(\\pi^5)=(\\pi^n)\\). Find \\(n\\).",
       "Since \\((\\pi^5)\\subset(\\pi^2)\\), the sum is \\((\\pi^2)\\)."
     ]
   },
@@ -447,14 +447,14 @@ MA.quizEnglish.register({
     "source": [
       "ρ:G→GL(V)에서 invariant subspace W란?",
       "g의 inverse까지 고려하면 ρ(g)W=W이다.",
-      "모든 g∈G에 대해 ρ(g)W⊂W",
+      "모든 \\(g\\in G\\)에 대해 \\(\\rho(g)W\\subseteq W\\)",
       "모든 g∈G에 대해 ρ(g)W={0}",
       "W가 반드시 1차원"
     ],
     "en": [
       "What is an invariant subspace \\(W\\) of a representation \\(\\rho:G\\to\\operatorname{GL}(V)\\)?",
       "Considering inverses as well gives \\(\\rho(g)W=W\\).",
-      "\\(\\rho(g)W\\subset W\\) for every \\(g\\in G\\)",
+      "\\(\\rho(g)W\\subseteq W\\) for every \\(g\\in G\\)",
       "\\(\\rho(g)W=\\{0\\}\\) for every \\(g\\in G\\)",
       "\\(W\\) must be one-dimensional."
     ]
@@ -488,11 +488,11 @@ MA.quizEnglish.register({
   "ga.priority.rep.q05": {
     "source": [
       "같은 체 위 2차원 representation과 5차원 representation의 tensor product dimension은?",
-      "tensor product basis는 basis 원소들의 쌍으로 이루어진다."
+      "두 기저에서 원소를 하나씩 골라 만든 순수 텐서가 기저를 이루므로 차원은 2×5=10이다."
     ],
     "en": [
       "What is the dimension of the tensor product of a 2-dimensional and a 5-dimensional representation over the same field?",
-      "The tensor product basis consists of pairs of basis elements."
+      "The tensors \\(v_i\\otimes w_j\\) of basis vectors form a basis with \\(2\\cdot5=10\\) elements."
     ]
   },
   "ga.priority.rep.q06": {
@@ -565,14 +565,14 @@ MA.quizEnglish.register({
   },
   "ga.priority.chars.q05": {
     "source": [
-      "유한 집합 위 permutation representation의 character χ(g)는 무엇을 세는가?",
+      "유한 집합 위의 복소 순열표현에서 지표 χ(g)는 무엇을 세는가?",
       "permutation matrix의 diagonal 1의 개수를 세면 된다.",
       "g가 고정하는 집합의 원소 수",
       "g의 order",
       "g가 움직이는 모든 점의 수"
     ],
     "en": [
-      "What does the character \\(\\chi(g)\\) of a permutation representation on a finite set count?",
+      "What does the character \\(\\chi(g)\\) of a complex permutation representation on a finite set count?",
       "Count the diagonal entries equal to \\(1\\) in the permutation matrix.",
       "The number of elements fixed by \\(g\\)",
       "The order of \\(g\\)",
@@ -765,17 +765,17 @@ MA.quizEnglish.register({
   },
   "ga.priority.series.q01": {
     "source": [
-      "solvable group의 derived series가 만족하는 조건은?",
+      "가해군 G의 유도열이 만족하는 조건은?",
       "derived series는 반복적으로 commutator subgroup을 취한다.",
       "유한 단계에서 trivial subgroup에 도달한다",
-      "첫 단계에서 G와 같아야 한다",
+      "첫 번째 교환자 부분군 [G,G]가 반드시 G와 같다",
       "모든 subgroup이 normal이어야 한다"
     ],
     "en": [
-      "What condition does the derived series of a solvable group satisfy?",
+      "What condition does the derived series of a solvable group \\(G\\) satisfy?",
       "The derived series is obtained by repeatedly taking commutator subgroups.",
       "It reaches the trivial subgroup after finitely many steps.",
-      "It must equal \\(G\\) at the first step.",
+      "The first derived subgroup \\([G,G]\\) must equal \\(G\\).",
       "Every subgroup must be normal."
     ]
   },
@@ -1004,14 +1004,14 @@ MA.quizEnglish.register({
   "ga.priority.tensor.q05": {
     "source": [
       "ℤ 위 tensoring이 injection을 보존하지 않는 예는?",
-      "첫 map은 injective지만 tensor 후 zero endomorphism이다.",
+      "2를 곱하는 사상은 단사이지만 ℤ/2ℤ를 텐서하면 영사상이 된다.",
       "ℤ→ℤ, x↦2x에 ℤ/2ℤ를 tensor",
       "ℤ→ℤ identity에 ℤ/2ℤ를 tensor",
       "0→ℤ에 ℤ를 tensor"
     ],
     "en": [
       "Which example shows that tensoring over \\(\\mathbb Z\\) need not preserve injectivity?",
-      "The first map is injective, but becomes the zero endomorphism after tensoring.",
+      "Multiplication by \\(2\\) is injective on \\(\\mathbb Z\\), but tensoring with \\(\\mathbb Z/2\\mathbb Z\\) turns it into the zero endomorphism.",
       "Tensor \\(\\mathbb Z\\to\\mathbb Z,\\ x\\mapsto2x\\) with \\(\\mathbb Z/2\\mathbb Z\\).",
       "Tensor the identity \\(\\mathbb Z\\to\\mathbb Z\\) with \\(\\mathbb Z/2\\mathbb Z\\).",
       "Tensor \\(0\\to\\mathbb Z\\) with \\(\\mathbb Z\\)."

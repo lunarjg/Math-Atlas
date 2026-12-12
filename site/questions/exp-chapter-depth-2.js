@@ -551,8 +551,8 @@ const banks={
       "id": "depth.local-coeff.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "orientation local system의 fiber는 n-manifold의 p에서?",
-      "why": "local top homology를 사용한다.",
+      "prompt": "경계가 없는 n차원 다양체 M의 점 p에서 방향 국소계의 올은 무엇인가?",
+      "why": "점 p에서의 최고차 국소 호몰로지 군의 두 생성원이 두 국소 방향에 각각 대응한다.",
       "choices": [
         "H_n(M,M∖{p};Z)",
         "H₀(M;R) 항상",
@@ -616,12 +616,12 @@ const banks={
       "id": "depth.local-coeff.q08",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "같은 sign action의 invariant subgroup은?",
-      "why": "m=−m이면 m=0이다.",
+      "prompt": "C₂의 비항등원이 정수 m을 −m으로 보낼 때 ℤ의 불변 부분군은?",
+      "why": "불변인 정수 m은 m=−m을 만족하므로 m=0이다.",
       "choices": [
         "0",
-        "Z/2",
-        "Z"
+        "ℤ/2ℤ",
+        "ℤ"
       ],
       "answerIndex": 0
     },
@@ -629,8 +629,8 @@ const banks={
       "id": "depth.local-coeff.q09",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "S¹의 sign local system Z에서 cellular differential C₁→C₀의 곱셈 계수 절댓값은?",
-      "why": "monodromy−identity는 −2이고 orientation convention에 따라 부호가 바뀔 수 있다.",
+      "prompt": "꼭짓점과 변이 하나씩인 S¹의 표준 CW 구조에서 부호 국소계 ℤ를 계수로 쓴다. 세포 경계 사상 C₁→C₀가 정수 k를 곱하는 사상일 때 k의 절댓값은?",
+      "why": "모노드로미에서 항등사상을 빼면 −1−1=−2이다. 변의 방향을 바꾸면 부호만 바뀐다.",
       "choices": [
         "2",
         "0",
@@ -670,11 +670,11 @@ const banks={
       "id": "depth.bordism.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "oriented bordism에서 ∂W의 convention은?",
-      "why": "outward-normal-first boundary orientation을 사용한다.",
+      "prompt": "같은 차원의 닫힌 유향 다양체 M, N에 대해 유향 보디즘 군에서 [M]−[N]=0임을 보이려면 어떤 유향 다양체가 콤팩트 유향 다양체의 경계임을 보이면 되는가?",
+      "why": "경계에는 바깥쪽 법선 벡터를 먼저 놓아 방향을 정한다. −[N]은 N의 방향을 뒤집어 나타낸다.",
       "choices": [
         "M⊔(−N)",
-        "M⊔N with same orientation always",
+        "항상 두 방향을 그대로 둔 M⊔N",
         "M×N"
       ],
       "answerIndex": 0
@@ -722,11 +722,11 @@ const banks={
       "id": "depth.bordism.q06",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "M×[0,1]의 oriented boundary는?",
-      "why": "cylinder는 M과 자신 사이 bordism이다.",
+      "prompt": "닫힌 유향 다양체 M에 대해 M×[0,1]의 유향 경계는?",
+      "why": "원기둥의 두 끝에는 서로 반대인 방향이 유도되므로 M과 자기 자신 사이의 보디즘을 얻는다.",
       "choices": [
         "M⊔(−M)",
-        "M⊔M with same orientation always",
+        "항상 두 방향을 그대로 둔 M⊔M",
         "M×S¹"
       ],
       "answerIndex": 0
@@ -969,12 +969,12 @@ const banks={
       "id": "depth.bockstein.q05",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "위 integral Bockstein image의 원소는 어떤 조건을 만족하는가?",
-      "why": "long exactness에서 image는 ×m의 kernel이다.",
+      "prompt": "법 m으로의 환원에 대응하는 정수 계수 보크슈타인 준동형의 상에 속하는 모든 원소는 어떤 조건을 만족하는가?",
+      "why": "긴 완전열의 완전성에 의해 이 상은 정수 계수 코호몰로지에서 m을 곱하는 사상의 핵과 같다.",
       "choices": [
         "m배가 0",
-        "항상 infinite order",
-        "항상 0"
+        "항상 무한 위수를 갖는다.",
+        "항상 0이다."
       ],
       "answerIndex": 0
     },
@@ -982,12 +982,12 @@ const banks={
       "id": "depth.bockstein.q06",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "mod m cohomology class가 integral class에서 reduction되면 Bockstein은?",
-      "why": "exactness이다.",
+      "prompt": "정수 계수 코호몰로지류를 법 m으로 환원한 뒤 정수 계수 보크슈타인 준동형을 적용하면 어떤 값을 얻는가?",
+      "why": "긴 완전열에서 법 m으로 환원하는 사상의 상은 보크슈타인 준동형의 핵과 같다.",
       "choices": [
         "0",
-        "항상 nonzero",
-        "m times class"
+        "0이 아닌 유한 위수의 원소",
+        "무한 위수의 원소"
       ],
       "answerIndex": 0
     },
@@ -995,12 +995,12 @@ const banks={
       "id": "depth.bockstein.q07",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "H^{n+1}(X;Z)가 torsion-free이면 integral mod m Bockstein은?",
-      "why": "m-torsion이 없다.",
+      "prompt": "\\(H^{n+1}(X;\\mathbb Z)\\)에 0이 아닌 유한 위수의 원소가 없으면 \\(H^n(X;\\mathbb Z/m)\\)에서 이 군으로 가는 정수 계수 보크슈타인 준동형에 대해 무엇을 알 수 있는가?",
+      "why": "상의 모든 원소는 m배하면 0이 된다. 공역에서 이 조건을 만족하는 원소는 0뿐이다.",
       "choices": [
         "zero map",
-        "항상 injective",
-        "항상 surjective"
+        "항상 단사이다.",
+        "항상 전사이다."
       ],
       "answerIndex": 0
     },

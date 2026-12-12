@@ -58,7 +58,7 @@
     ["image",2,"exact sequence 0→ℤ→ℤ→ℤ/7→0에서 첫 비영 사상의 image index는?",["integer","7"],"quotient의 위수가 index이다."],
     ["complex",2,"chain complex C₁→C₀ over ℚ의 차원이 4,6이고 미분 rank가 3이면 (dim H₀,dim H₁)은? 다른 chain groups는 0이다.",["integer-vector","(3,1)"],"6−3=3,4−3=1이다."],
     ["acyclic",1,"exact chain complex의 각 homology group은?",["zero group","반드시 ℤ","반드시 chain group 자체"],"ker d_n=im d_(n+1)이다."],
-    ["split",2,"short exact sequence 0→A→B→C→0이 split이면 B는?",["A⊕C와 동형","반드시 A⊗C와 동형","항상 A와 동형"],"splitting map으로 직합을 얻는다."],
+    ["split",2,"가군의 짧은 완전열 0→A→B→C→0이 분할되면 B는?",["A⊕C와 동형","반드시 A⊗C와 동형","항상 A와 동형"],"splitting map으로 직합을 얻는다."],
     ["rank-contr",3,"dim C₂=4인 chain complex over F에서 rank d₃=3, rank d₂=2가 가능한가?",["불가능","항상 가능","F=ℝ일 때만 가능"],"im d₃⊆ker d₂이나 3>4−2이다."]
   ]);
   topic('ha.derived',[
@@ -150,7 +150,7 @@
   topic("at.cohomology",[
     ["direction",1,"연속함수 f:X→Y가 정수계수 코호몰로지에 유도하는 사상의 방향은?",["Hⁿ(Y)→Hⁿ(X)","Hⁿ(X)→Hⁿ(Y)","Hₙ(Y)→Hₙ(X)"],"코호몰로지는 반변함자이다."],
     ["sphere",2,"S⁴의 비영 정수계수 코호몰로지 차수들의 집합을 입력하라.",["integer-set","{0,4}"],"S⁴의 0차와 4차 호몰로지만 ℤ이고 torsion이 없어 UCT를 적용한다."],
-    ["torus",2,"T²의 0,1,2차 정수계수 코호몰로지의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,2,1)"],"T²의 cellular differential이 모두 0이다."],
+    ["torus",2,"T²의 0, 1, 2차 정수 계수 코호몰로지 군의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,2,1)"],"꼭짓점 하나, 변 두 개, 면 하나로 이루어진 표준 CW 구조에서는 세포 경계 사상이 모두 0이다."],
     ["uct",3,"ℝP²의 H²(ℝP²;ℤ)는?",["ℤ/2ℤ","0","ℤ"],"UCT에서 Hom(H₂,ℤ)=0, Ext¹(H₁,ℤ)=ℤ/2ℤ이다."],
     ["cup",2,"코호몰로지에서 차수 p,q인 클래스의 cup product의 차수는?",["p+q","pq","p−q"],"cup product는 차수를 더하는 곱이다."],
     ["graded",3,"정수계수 코호몰로지에서 차수 p,q의 클래스 a,b에 대한 graded commutativity는?",["a∪b=(−1)^(pq)b∪a","a∪b=b∪a 항상","a∪b=(−1)^(p+q)b∪a"],"cup product는 graded commutative이다."],
@@ -173,7 +173,7 @@
     ["rp-boundary",3,"표준 CW 구조 ℝP⁴에서 정수계수 cellular differential ∂₄의 절댓값은?",["integer","2"],"실사영공간의 cellular differential은 짝수 차수에서 2배, 홀수 차수에서 0이다."],
     ["pair",2,"H₂(D²,S¹;ℤ)는?",["ℤ","0","ℤ/2ℤ"],"pair의 long exact sequence에서 H₂(D²,S¹)≅H₁(S¹)이다."],
     ["torsion",3,"한 0-cell, 한 1-cell, 그리고 degree 6으로 부착한 한 2-cell을 가진 CW 복합체에서 H₀,H₁,H₂의 자유 랭크를 순서대로 입력하라.",["integer-vector","(1,0,0)"],"H₀=ℤ, H₁=ℤ/6ℤ, H₂=0이다."],
-    ["vanish",1,"차원 d인 CW 복합체의 n>d인 정수계수 호몰로지는?",["0","항상 ℤ","항상 무한 순환군"],"해당 차수의 cellular chain group이 0이다."],
+    ["vanish",1,"d차원 CW 복합체에서 n>d일 때 n차 정수 계수 호몰로지 군은?",["0","항상 ℤ","항상 ℤ/2ℤ"],"n차 셀이 없으므로 n차 세포 사슬군이 0이다."],
     ["cp",2,"ℂP²의 표준 CW 구조에서 cell이 있는 차수들의 집합은?",["integer-set","{0,2,4}"],"복소사영공간은 각 짝수 차수에 cell 하나씩을 가진다."],
     ["rp5",3,"표준 CW structure ℝP⁵의 정수계수 cellular differential ∂₅의 절댓값은?",["integer","0"],"홀수 차수 differential은 0이다."],
     ["cells3",2,"ℂP³의 표준 CW structure에서 cell 총 개수는?",["integer","4"],"차수 0,2,4,6에 하나씩이다."],

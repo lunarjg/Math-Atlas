@@ -110,7 +110,7 @@ const banks={
       "language": "ko",
       "difficulty": 2,
       "prompt": "G=N⋊H에서 H도 G의 normal subgroup이면?",
-      "why": "[N,H]⊂N∩H={e}이므로 두 부분군이 서로 commute한다.",
+      "why": "\\([N,H]\\subseteq N\\cap H=\\{e\\}\\)이므로 \\(N\\)의 모든 원소는 \\(H\\)의 모든 원소와 교환한다.",
       "choices": [
         "G≅N×H",
         "G는 반드시 cyclic",
@@ -235,7 +235,7 @@ const banks={
       "id": "ga.priority.commgeom.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "commutative ring with identity R에서 proper ideal p가 prime이라는 조건은?",
+      "prompt": "단위원을 갖는 가환환 R의 진아이디얼 p가 소 아이디얼일 필요충분조건은?",
       "why": "R/p가 integral domain이라는 조건과 동치이다.",
       "choices": [
         "ab∈p이면 a∈p 또는 b∈p",
@@ -303,7 +303,7 @@ const banks={
       "choices": [
         "두 coordinate axes의 합집합",
         "두 coordinate axes의 교집합",
-        "원점 한 점"
+        "직선 y=x"
       ],
       "answerIndex": 0
     }
@@ -363,7 +363,7 @@ const banks={
       "id": "ga.priority.dvr.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "DVR에서 (π²)+(π⁵)=(πⁿ)이다. n은?",
+      "prompt": "이산값매김환에서 π가 균등화원이고 (π²)+(π⁵)=(πⁿ)이면 n은?",
       "why": "(π⁵)⊂(π²)이므로 합은 (π²)이다.",
       "written": {
         "type": "integer",
@@ -405,7 +405,7 @@ const banks={
       "prompt": "ρ:G→GL(V)에서 invariant subspace W란?",
       "why": "g의 inverse까지 고려하면 ρ(g)W=W이다.",
       "choices": [
-        "모든 g∈G에 대해 ρ(g)W⊂W",
+        "모든 \\(g\\in G\\)에 대해 \\(\\rho(g)W\\subseteq W\\)",
         "모든 g∈G에 대해 ρ(g)W={0}",
         "W가 반드시 1차원"
       ],
@@ -440,7 +440,7 @@ const banks={
       "language": "ko",
       "difficulty": 2,
       "prompt": "같은 체 위 2차원 representation과 5차원 representation의 tensor product dimension은?",
-      "why": "tensor product basis는 basis 원소들의 쌍으로 이루어진다.",
+      "why": "두 기저에서 원소를 하나씩 골라 만든 순수 텐서가 기저를 이루므로 차원은 2×5=10이다.",
       "written": {
         "type": "integer",
         "expected": "10"
@@ -513,7 +513,7 @@ const banks={
       "id": "ga.priority.chars.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "유한 집합 위 permutation representation의 character χ(g)는 무엇을 세는가?",
+      "prompt": "유한 집합 위의 복소 순열표현에서 지표 χ(g)는 무엇을 세는가?",
       "why": "permutation matrix의 diagonal 1의 개수를 세면 된다.",
       "choices": [
         "g가 고정하는 집합의 원소 수",
@@ -693,11 +693,11 @@ const banks={
       "id": "ga.priority.series.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "solvable group의 derived series가 만족하는 조건은?",
+      "prompt": "가해군 G의 유도열이 만족하는 조건은?",
       "why": "derived series는 반복적으로 commutator subgroup을 취한다.",
       "choices": [
         "유한 단계에서 trivial subgroup에 도달한다",
-        "첫 단계에서 G와 같아야 한다",
+        "첫 번째 교환자 부분군 [G,G]가 반드시 G와 같다",
         "모든 subgroup이 normal이어야 한다"
       ],
       "answerIndex": 0
@@ -900,7 +900,7 @@ const banks={
       "language": "ko",
       "difficulty": 3,
       "prompt": "ℤ 위 tensoring이 injection을 보존하지 않는 예는?",
-      "why": "첫 map은 injective지만 tensor 후 zero endomorphism이다.",
+      "why": "2를 곱하는 사상은 단사이지만 ℤ/2ℤ를 텐서하면 영사상이 된다.",
       "choices": [
         "ℤ→ℤ, x↦2x에 ℤ/2ℤ를 tensor",
         "ℤ→ℤ identity에 ℤ/2ℤ를 tensor",

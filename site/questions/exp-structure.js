@@ -66,7 +66,7 @@ const banks={
       "id": "ex.action.q06",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "유한군 G의 X 위 작용에서 orbit 수는?",
+      "prompt": "유한군 G가 유한 집합 X에 작용할 때 궤도의 수는?",
       "why": "Burnside 보조정리이다.",
       "choices": [
         "(1/|G|)Σ_g |Fix(g)|",
@@ -231,8 +231,8 @@ const banks={
       "id": "ex.sylow.q09",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "Sylow 부분군이 normal일 필요충분조건은?",
-      "why": "모든 Sylow 부분군이 conjugate이기 때문이다.",
+      "prompt": "유한군의 Sylow p-부분군이 정규부분군일 필요충분조건은?",
+      "why": "같은 소수 p에 대한 Sylow p-부분군들은 모두 서로 켤레이므로 유일할 때, 그리고 그때에만 정규부분군이다.",
       "choices": [
         "그 소수의 Sylow 부분군 수가 1",
         "그 부분군이 cyclic",
@@ -526,8 +526,8 @@ const banks={
       "id": "ex.semisimple.q02",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "M₃(C)의 simple left module의 복소차원은?",
-      "why": "열벡터 표준 표현이 유일한 simple module이다.",
+      "prompt": "복소 행렬환 \\(M_3(\\mathbb C)\\)의 단순 왼쪽 모듈은 복소 벡터 공간으로서 차원이 얼마인가?",
+      "why": "동형을 제외하면 단순 왼쪽 모듈은 열벡터 공간 \\(\\mathbb C^3\\) 하나뿐이다. 행렬은 열벡터에 왼쪽에서 곱하는 방식으로 작용한다.",
       "written": {
         "type": "integer",
         "expected": "3"
@@ -676,10 +676,10 @@ const banks={
       "id": "ex.radical.q04",
       "difficulty": 3,
       "language": "ko",
-      "prompt": "상삼각 2×2 행렬대수의 Jacobson radical은?",
-      "why": "strictly upper triangular ideal은 nilpotent이고 몫이 F×F이다.",
+      "prompt": "체 \\(F\\) 위의 \\(2\\times 2\\) 상삼각행렬 대수의 Jacobson radical은 무엇인가?",
+      "why": "대각 성분이 모두 0인 상삼각행렬들은 제곱이 0인 아이디얼을 이룬다. 이 아이디얼로 나눈 몫대수 \\(F\\times F\\)가 반단순이므로 이 아이디얼이 바로 Jacobson radical이다.",
       "choices": [
-        "strictly upper triangular matrices",
+        "대각 성분이 모두 0인 상삼각행렬 전체",
         "모든 대각행렬",
         "스칼라 행렬"
       ],
@@ -715,12 +715,12 @@ const banks={
       "id": "ex.radical.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "F[x]/(x²)에서 1+x의 역원은?",
-      "why": "x²=0이다.",
+      "prompt": "표수가 2가 아닌 체 \\(F\\)에 대해 \\(F[x]/(x^2)\\)에서 \\(1+x\\)의 곱셈 역원은?",
+      "why": "몫환에서 \\(x^2=0\\)이므로 \\((1+x)(1-x)=1-x^2=1\\)이다.",
       "choices": [
-        "1−x",
-        "x−1",
-        "1+x²"
+        "\\(1-x\\)",
+        "\\(x-1\\)",
+        "\\(1+x^2\\)"
       ],
       "answerIndex": 0
     },
@@ -739,12 +739,12 @@ const banks={
       "id": "ex.radical.q09",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "Nakayama lemma의 한 형태에서 M finitely generated이고 JM=M이면?",
-      "why": "J는 Jacobson radical이다.",
+      "prompt": "체 위의 대수 \\(R\\)의 Jacobson radical을 \\(J\\)라 하자. 유한 생성 왼쪽 \\(R\\)-모듈 \\(M\\)이 \\(JM=M\\)을 만족할 때 나카야마 보조정리에 따르면 무엇을 알 수 있는가?",
+      "why": "\\(M/JM=0\\)이므로 공집합이 이 몫모듈을 생성한다. 나카야마 보조정리에 따라 공집합이 \\(M\\)도 생성하므로 \\(M=0\\)이다.",
       "choices": [
-        "M=0",
-        "M=J 항상",
-        "M이 무한차원"
+        "\\(M=0\\)이다",
+        "항상 \\(M=J\\)이다",
+        "\\(M\\)은 주어진 체 위에서 무한 차원이다"
       ],
       "answerIndex": 0
     },
@@ -2838,8 +2838,8 @@ const banks={
       "id": "ex.surgery.q04",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "unknot에 0-surgery를 하면 얻는 표준 manifold는?",
-      "why": "두 solid torus를 longitude 방식으로 붙인다.",
+      "prompt": "S³ 안의 자명한 매듭(unknot)에 0-수술을 하면 어떤 다양체를 얻는가?",
+      "why": "자명한 매듭의 표준 longitude는 매듭 외부를 이루는 solid torus에서 원판의 경계이다. 두 solid torus의 meridian끼리 붙이면 S¹×S²를 얻는다.",
       "choices": [
         "S¹×S²",
         "S³",
@@ -2851,12 +2851,12 @@ const banks={
       "id": "ex.surgery.q05",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "두 성분 link의 integral surgery matrix에서 off-diagonal entry는?",
-      "why": "linking matrix가 H₁ presentation을 준다.",
+      "prompt": "S³ 안에서 각 성분에 방향을 준 두 성분 링크의 정수 수술 행렬에서 비대각 성분은 무엇인가?",
+      "why": "1차 호몰로지군의 표시 행렬에서 대각 성분은 각 성분의 프레이밍이고 비대각 성분은 두 성분의 연결수이다.",
       "choices": [
         "linking number",
         "항상 0",
-        "두 framing의 곱"
+        "두 프레이밍의 곱"
       ],
       "answerIndex": 0
     },
@@ -2864,8 +2864,8 @@ const banks={
       "id": "ex.surgery.q06",
       "difficulty": 3,
       "language": "ko",
-      "prompt": "framed link의 linking matrix [[2,1],[1,2]]인 surgery manifold의 H₁ 위수는?",
-      "why": "det=4−1=3이며 matrix가 nonsingular이다.",
+      "prompt": "S³ 안의 프레임 링크를 따라 수술한다. 연결 행렬이 [[2,1],[1,2]]일 때 수술로 얻은 다양체의 1차 정수 호몰로지군의 위수는?",
+      "why": "연결 행렬은 1차 정수 호몰로지군의 표시 행렬이다. 행렬식이 2×2−1×1=3으로 0이 아니므로 그 절댓값인 3이 군의 위수이다.",
       "written": {
         "type": "integer",
         "expected": "3"
@@ -2875,8 +2875,8 @@ const banks={
       "id": "ex.surgery.q07",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "한 성분 framing +5 surgery의 H₁은?",
-      "why": "meridian에 5μ=0을 추가한다.",
+      "prompt": "S³ 안의 매듭에 프레이밍 +5로 수술했을 때 1차 정수 호몰로지군은?",
+      "why": "자오선이 나타내는 생성원 μ에 수술 관계식 5μ=0을 추가하므로 ℤ/5ℤ를 얻는다.",
       "choices": [
         "Z/5",
         "Z²",
@@ -2888,12 +2888,12 @@ const banks={
       "id": "ex.surgery.q08",
       "difficulty": 1,
       "language": "ko",
-      "prompt": "Kirby calculus의 두 기본 move는?",
-      "why": "surgery description의 동치 move이다.",
+      "prompt": "S³ 안의 프레임 링크를 이용한 Kirby 계산법의 두 가지 기본 변형은?",
+      "why": "핸들 슬라이드와 다른 성분에서 분리된 ±1 프레이밍의 자명한 매듭을 추가하거나 제거하는 변형은 수술로 얻는 유향 3차원 다양체를 미분동형까지 보존한다.",
       "choices": [
         "handle slide와 ±1 framed unknot stabilization",
-        "Reidemeister I과 II만",
-        "connected sum과 orientation reversal만"
+        "라이데마이스터 변형 I과 II만",
+        "연결합과 방향 뒤집기만"
       ],
       "answerIndex": 0
     },
@@ -2901,12 +2901,12 @@ const banks={
       "id": "ex.surgery.q09",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "linking matrix가 unimodular이면 closed oriented surgery manifold의 H₁은?",
-      "why": "cokernel이 자명하다.",
+      "prompt": "S³ 안의 프레임 링크의 연결 행렬이 유니모듈러일 때 수술로 얻은 다양체의 1차 정수 호몰로지군은?",
+      "why": "유니모듈러 행렬은 정수 위에서 가역이므로 그 여핵인 1차 정수 호몰로지군은 자명하다.",
       "choices": [
         "0",
-        "Z",
-        "무한 torsion group"
+        "ℤ",
+        "무한 꼬임군"
       ],
       "answerIndex": 0
     },
@@ -2914,12 +2914,12 @@ const banks={
       "id": "ex.surgery.q10",
       "difficulty": 2,
       "language": "ko",
-      "prompt": "integral framed link surgery에서 handle slide는 linking matrix에 어떤 변화를 주는가?",
-      "why": "handle basis를 바꾼다.",
+      "prompt": "S³ 안의 프레임 링크를 따라 정수 수술을 할 때 핸들 슬라이드는 연결 행렬 A를 어떻게 바꾸는가?",
+      "why": "핸들의 기저가 바뀌므로 어떤 정수 유니모듈러 행렬 P에 대해 연결 행렬이 PᵀAP로 바뀐다.",
       "choices": [
         "integral unimodular congruence",
-        "항상 determinant를 0으로",
-        "matrix entry마다 +1"
+        "행렬식을 항상 0으로 만든다.",
+        "모든 성분에 1을 더한다."
       ],
       "answerIndex": 0
     }

@@ -111,12 +111,12 @@ const banks={
       "id": "depth4.product.q09",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "각 X_n={0,1}인 countable product에서 서로 다른 두 점을 분리할 방법은?",
-      "why": "서로 다른 두 점은 적어도 한 좌표에서 다르다.",
+      "prompt": "각 X_n={0,1}에 이산위상을 주고 가산 곱 ∏_{n≥1} X_n에 곱위상을 줄 때, 서로 다른 두 점을 어떻게 분리할 수 있는가?",
+      "why": "두 점은 적어도 한 좌표에서 다르다. 그 좌표를 각 점의 값으로 고정하면 서로소인 두 열린 원통집합을 얻는다.",
       "choices": [
         "값이 다른 한 좌표의 cylinder를 택한다",
         "모든 좌표가 서로 달라야 한다",
-        "각 점을 singleton open으로 택한다"
+        "각 점만을 원소로 하는 한원소집합을 열린 근방으로 택한다"
       ],
       "answerIndex": 0
     },
@@ -165,12 +165,12 @@ const banks={
       "id": "depth4.paracompact.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "Hausdorff 공간의 paracompactness에 대한 표준 정의는?",
-      "why": "compactness와 달리 refinement를 허용한다.",
+      "prompt": "하우스도르프 공간이 파라콤팩트하다는 뜻은?",
+      "why": "주어진 열린 덮개를 세분하여 국소 유한인 새로운 열린 덮개를 얻을 수 있어야 한다.",
       "choices": [
         "모든 열린 덮개가 locally finite 열린 refinement를 갖는다",
         "모든 열린 덮개가 유한 부분덮개를 갖는다",
-        "모든 열린 덮개가 서로소인 refinement를 갖는다"
+        "모든 열린 덮개는 서로소인 열린집합들로 이루어진 세분을 갖는다"
       ],
       "answerIndex": 0
     },
@@ -416,12 +416,12 @@ const banks={
       "id": "depth4.uniform.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "uniformity의 각 entourage가 반드시 포함하는 집합은?",
-      "why": "각 점은 자기 자신과 균일하게 가깝다.",
+      "prompt": "균등공간 X에서 모든 entourage가 반드시 포함하는 집합은?",
+      "why": "각 점은 자기 자신과 가까우므로 모든 entourage는 모든 x∈X에 대해 (x,x)를 포함한다.",
       "choices": [
         "diagonal Δ_X",
         "X×X 전체",
-        "X×∅"
+        "X×X에서 Δ_X의 여집합"
       ],
       "answerIndex": 0
     },
@@ -429,8 +429,8 @@ const banks={
       "id": "depth4.uniform.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "entourage의 composition U∘V의 정의는?",
-      "why": "관계의 합성으로 정의한다.",
+      "prompt": "U를 먼저 따르고 그다음 V를 따르는 관례에서 두 entourage의 합성 U∘V의 정의는?",
+      "why": "중간점 y를 거쳐 x와 z가 이어지도록 두 관계를 합성한다.",
       "choices": [
         "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합",
         "U∩V",
@@ -494,12 +494,12 @@ const banks={
       "id": "depth4.uniform.q08",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "f(x)=x²:ℝ→ℝ이 usual metrics에 대해 uniformly continuous인가?",
-      "why": "x_n=n, y_n=n+1/n이면 거리 차는 0으로 가지만 함숫값 차는 2로 간다.",
+      "prompt": "표준 거리를 준 ℝ에서 함수 f:ℝ→ℝ, f(x)=x²은 균등연속인가?",
+      "why": "x_n=n, y_n=n+1/n이면 두 점 사이의 거리는 0으로 수렴하지만 두 함숫값 사이의 거리는 2+1/n²이므로 2로 수렴한다.",
       "choices": [
         "아니다",
         "그렇다",
-        "bounded domain에서만 연속이다"
+        "정의역이 유계일 때만 연속이다"
       ],
       "answerIndex": 0
     },
@@ -624,8 +624,8 @@ const banks={
       "id": "depth4.jones.q08",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "V_K(t)=t²+t⁴−t⁵이면 mirror의 Jones polynomial에서 가장 낮은 exponent는?",
-      "why": "모든 exponent의 부호를 바꾼다.",
+      "prompt": "형식적 다항식 t²+t⁴−t⁵에 존스 다항식의 거울상 치환 t↦t⁻¹을 적용하면 가장 낮은 지수는?",
+      "why": "각 지수의 부호가 바뀌어 t⁻²+t⁻⁴−t⁻⁵이 되므로 가장 낮은 지수는 −5이다.",
       "written": {
         "type": "integer",
         "expected": "-5"
@@ -635,8 +635,8 @@ const banks={
       "id": "depth4.jones.q09",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "Kauffman bracket convention ⟨D⊔O⟩=(−A²−A⁻²)⟨D⟩, ⟨O⟩=1에서 3-component unlink의 bracket은?",
-      "why": "기존 원 하나에 두 원을 더하므로 factor가 두 번 곱해진다.",
+      "prompt": "카우프만 괄호의 규약이 ⟨D⊔O⟩=(−A²−A⁻²)⟨D⟩, ⟨O⟩=1일 때, 교차점 없이 서로소인 세 원으로 그린 다이어그램의 괄호 값은?",
+      "why": "원 하나에서 시작해 두 원을 추가하므로 인수 (−A²−A⁻²)를 두 번 곱한다.",
       "choices": [
         "(−A²−A⁻²)²",
         "−A²−A⁻²",
@@ -917,12 +917,12 @@ const banks={
       "id": "depth4.groupcoh.q01",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "group G의 trivial ℤG-module ℤ에서 group cohomology Hⁿ(G;M)의 Ext 표현은?",
-      "why": "invariants functor Hom_{ℤG}(ℤ,−)의 right derived functor이다.",
+      "prompt": "\\(\\mathbb Z\\)에 군 \\(G\\)가 자명하게 작용한다고 하자. 왼쪽 \\(\\mathbb ZG\\)-모듈 \\(M\\)을 계수로 하는 군 코호몰로지 \\(H^n(G;M)\\)는 어느 것과 자연스럽게 동형인가?",
+      "why": "군 코호몰로지는 불변원 함자 \\(\\operatorname{Hom}_{\\mathbb ZG}(\\mathbb Z,-)\\)의 오른쪽 유도 함자이므로 \\(\\operatorname{Ext}\\)로 나타난다.",
       "choices": [
-        "Extⁿ_{ℤG}(ℤ,M)",
-        "Extⁿ_ℤ(M,ℤ)",
-        "Torⁿ_{ℤG}(ℤ,M)"
+        "\\(\\operatorname{Ext}^n_{\\mathbb ZG}(\\mathbb Z,M)\\)",
+        "\\(\\operatorname{Ext}^n_{\\mathbb Z}(M,\\mathbb Z)\\)",
+        "\\(\\operatorname{Tor}_n^{\\mathbb ZG}(\\mathbb Z,M)\\)"
       ],
       "answerIndex": 0
     },
@@ -930,12 +930,12 @@ const banks={
       "id": "depth4.groupcoh.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "group homology H_n(G;M)의 Tor 표현은?",
-      "why": "trivial right module ℤ로 tensor하는 coinvariants의 left derived functor이다.",
+      "prompt": "왼쪽 \\(\\mathbb ZG\\)-모듈 \\(M\\)을 계수로 하는 군 호몰로지 \\(H_n(G;M)\\)는 어느 것과 자연스럽게 동형인가?",
+      "why": "군 호몰로지는 자명한 오른쪽 \\(\\mathbb ZG\\)-모듈 \\(\\mathbb Z\\)와 텐서곱을 취하는 함자 \\(\\mathbb Z\\otimes_{\\mathbb ZG}-\\)의 왼쪽 유도 함자이다.",
       "choices": [
-        "Tor_n^{ℤG}(ℤ,M)",
-        "Extⁿ_{ℤG}(M,ℤ)",
-        "Hom_ℤ(G,M)"
+        "\\(\\operatorname{Tor}_n^{\\mathbb ZG}(\\mathbb Z,M)\\)",
+        "\\(\\operatorname{Ext}^n_{\\mathbb ZG}(M,\\mathbb Z)\\)",
+        "\\(\\operatorname{Hom}_{\\mathbb Z}(\\mathbb ZG,M)\\)"
       ],
       "answerIndex": 0
     },
@@ -956,12 +956,12 @@ const banks={
       "id": "depth4.groupcoh.q04",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "group 1-cocycle f:G→M의 표준 additive condition은?",
-      "why": "inhomogeneous group cochain differential의 kernel 조건이다.",
+      "prompt": "왼쪽 \\(G\\)-모듈 \\(M\\)의 연산을 덧셈으로 쓸 때, 함수 \\(f:G\\to M\\)이 \\(1\\)-코사이클이 되기 위한 조건은?",
+      "why": "모든 \\(g,h\\in G\\)에 대해 코체인 미분 \\((df)(g,h)=g\\cdot f(h)-f(gh)+f(g)\\)가 0이어야 한다.",
       "choices": [
-        "f(gh)=f(g)+g·f(h)",
-        "f(gh)=f(g)f(h)",
-        "f(gh)=f(g)−f(h)"
+        "\\(f(gh)=f(g)+g\\cdot f(h)\\)",
+        "\\(f(gh)=f(h)+h\\cdot f(g)\\)",
+        "\\(f(gh)=f(g)-f(h)\\)"
       ],
       "answerIndex": 0
     },

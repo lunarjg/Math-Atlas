@@ -59,12 +59,12 @@ const banks={
       "id": "next.kone.q05",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "field k의 K₁(k)는 determinant에 의해 무엇과 동형인가?",
-      "why": "field에서 determinant kernel은 elementary matrices로 생성된다.",
+      "prompt": "임의의 체 k에 대해 행렬식은 K₁(k)에서 어떤 군으로 가는 동형사상을 유도하는가?",
+      "why": "체 위에서 행렬식 사상은 전사이고 그 핵은 기본행렬들로 생성된다.",
       "choices": [
         "k×",
-        "Z 항상",
-        "0"
+        "항상 ℤ",
+        "항상 자명군"
       ],
       "answerIndex": 0
     },
@@ -135,12 +135,12 @@ const banks={
       "id": "next.serre-ss.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "spectral sequence가 page E_r에서 collapse한다는 의미는?",
-      "why": "더 이상 page가 변하지 않는다.",
+      "prompt": "스펙트럼 열이 \\(E_r\\) 페이지에서 붕괴한다는 것은 무슨 뜻인가?",
+      "why": "\\(d_r\\)부터 모든 미분이 0이므로 이후 페이지가 더 이상 변하지 않아 \\(E_r\\cong E_{r+1}\\cong\\cdots\\cong E_\\infty\\)이다.",
       "choices": [
-        "그 page 이후 모든 differential이 0",
-        "모든 E_r entries가 0",
-        "항상 filtration이 trivial"
+        "\\(s\\ge r\\)인 모든 \\(s\\)에 대해 \\(d_s=0\\)이다",
+        "\\(E_r\\)의 모든 항이 0이다",
+        "여과가 항상 자명하다"
       ],
       "answerIndex": 0
     },
@@ -187,12 +187,12 @@ const banks={
       "id": "next.serre-ss.q07",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "first quadrant E₂에서 (0,0) entry로 들어오는 d₂의 source는 존재하는가?",
-      "why": "source p=−2이므로 범위 밖이다.",
+      "prompt": "제1사분면 코호몰로지 스펙트럴 열에서 E₂의 (0,0) 항으로 들어오는 d₂의 정의역이 영군이 아닐 수 있는가?",
+      "why": "d₂의 이중 차수는 (2,−1)이므로 가능한 출발 위치는 (−2,1)뿐이다. 이 위치는 제1사분면 밖이므로 해당 항은 영군이다.",
       "choices": [
         "아니다",
-        "항상 존재",
-        "q=0이면 존재"
+        "항상 그렇다.",
+        "q=0인 행에 영군이 아닌 항이 있으면 그렇다."
       ],
       "answerIndex": 0
     },

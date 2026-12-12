@@ -141,6 +141,11 @@ async function main() {
       check(true, 'settings show the new sign-in');
       await page.click('#panelClose');
 
+      await require('./guest-dungeons.cjs')(ctx,open.origin,shot);
+      check(await page.evaluate(()=>MA.accounts.currentUser()?.username==='title_alice' &&
+        MA.saves.active() && MA.app.map.bookXP===0 && MA.app.map.wallet.gold===0),
+        'a guest can clear, replay and reload bilingual dungeons without changing a signed-in sibling tab');
+
       // A new tab with the account cookie greets the player.
       const tab = await ctx.newPage();
       await tab.goto(open.origin);
@@ -225,7 +230,7 @@ async function main() {
       await page.goto(open.origin);
       await page.getByRole('button', { name: '다시 연결' }).waitFor();
       check(true, 'an unreachable account server offers retry');
-      await page.getByRole('button', { name: '계정 없이 시작' }).click();
+      await page.getByRole('button', { name: '게스트 로그인' }).click();
       await gone(page); await ready(page);
       check(true, 'guest start works when the server is down');
       await ctx.close();
@@ -245,7 +250,7 @@ async function main() {
       await page.locator('.intro-world.shown').waitFor({ timeout: 90000 });
       await page.waitForTimeout(1900);
       await shot(page, 'title-desktop-dark-en');
-      await page.getByRole('button', { name: 'Start' }).click();
+      await page.getByRole('button', { name: 'Play as guest' }).click();
       await gone(page); await ready(page);
       check(await page.locator('#btnQuests span').textContent() === 'Quests', 'the map opens in the language chosen on the title');
       check(await page.evaluate(() => MA.app.night), 'the map opens in the theme chosen on the title');
@@ -257,7 +262,7 @@ async function main() {
       const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
       const page = await ctx.newPage();
       await page.goto(FILE, { waitUntil: 'commit' });
-      await page.getByRole('button', { name: '모험 시작' }).click();
+      await page.getByRole('button', { name: '게스트 로그인' }).click();
       const waiting = await page.locator('.intro-card[data-view="waiting"]').count();
       check(waiting === 1 || await page.evaluate(() => !!document.body.dataset.ready), 'an early start shows map progress on the title');
       await gone(page); await ready(page);
@@ -289,7 +294,7 @@ async function main() {
       await page.locator('.intro-world.shown').waitFor({ timeout: 90000 });
       await page.waitForTimeout(1900);
       await shot(page, 'title-phone');
-      await page.getByRole('button', { name: '계정 없이 시작' }).tap();
+      await page.getByRole('button', { name: '게스트 로그인' }).tap();
       await gone(page); await ready(page);
       check(true, 'guest start works on a phone');
       await ctx.close();

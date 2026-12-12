@@ -92,7 +92,11 @@ const restored = game.load({getItem:()=>JSON.stringify({...saved,bossWins:[...sa
 const map = game.summarize(cat,restored);
 assert.equal(map.level.total,115);
 assert.equal(map.bookXP,15);
-assert.equal(map.wallet.gold,300);
+assert.equal(map.wallet.gold,350);
+assert.equal(B.wallet(cat,p).gold,50);
+assert.equal(B.wallet(cat,game.clearStage(p,book,1)).gold,50);
+assert.equal(B.wallet(cat,game.clearStage(p,book,1,false)).gold,0);
+assert.equal(B.wallet(cat,{...p,cleared:{missing:{1:999},stewart:{999:200}}}).gold,0);
 assert.equal(map.wallet.diamonds,1);
 
 const final = B.inspect(cat,p,'final');
@@ -203,3 +207,4 @@ assert.ok(!after.unexploredLand('combinatorics'));
 assert.equal(before.game.state('combinatorics'),after.game.state('combinatorics'));
 assert.equal(before.bookXP,after.bookXP);
 console.log('PASS malformed import cannot spend future rewards, conquest reveals terrain without study credit');
+require('./algebra-topology.test.cjs');

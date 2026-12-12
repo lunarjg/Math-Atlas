@@ -168,3 +168,7 @@
   .intro-world { transition: none }
   #intro.leaving { animation: none; opacity: 0 }
 }
+
+.intro-links:has(.intro-guest) { align-items:center; gap:6px 14px; padding-top:8px }
+.intro-guest { min-height:46px; min-width:130px }
+.intro-links + .intro-hint { display:block; margin-top:6px; text-align:center }
