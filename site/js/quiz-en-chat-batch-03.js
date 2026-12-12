@@ -3200,5 +3200,567 @@ MA.quizEnglish.register({
       "Fix \\(y\\) before introducing \\(x\\).",
       "Omit its definition after the conclusion."
     ]
+  },
+  "lie.basic.sl": {
+    "source": [
+      "sl₄(ℂ)의 차원은?",
+      "trace-zero 조건 하나를 부과한다."
+    ],
+    "en": [
+      "What is the dimension of \\(\\mathfrak{sl}_4(\\mathbb C)\\)?",
+      "The trace-zero condition imposes one linear constraint."
+    ]
+  },
+  "lie.basic.center": {
+    "source": [
+      "glₙ(ℂ)의 중심은?",
+      "모든 elementary matrix와 commute해야 한다.",
+      "scalar matrices",
+      "trace-zero matrices 전체",
+      "strictly upper triangular matrices"
+    ],
+    "en": [
+      "What is the center of \\(\\mathfrak{gl}_n(\\mathbb C)\\)?",
+      "A central matrix must commute with every elementary matrix.",
+      "Scalar matrices",
+      "All trace-zero matrices",
+      "Strictly upper triangular matrices"
+    ]
+  },
+  "lie.basic.ideal": {
+    "source": [
+      "Lie ideal I⊆g의 조건은?",
+      "quotient bracket을 well-defined하게 한다.",
+      "[g,I]⊆I",
+      "[I,I]=g",
+      "I가 반드시 abelian"
+    ],
+    "en": [
+      "What condition defines a Lie ideal \\(I\\subseteq\\mathfrak g\\)?",
+      "It ensures that the quotient bracket is well-defined.",
+      "\\([\\mathfrak g,I]\\subseteq I\\)",
+      "\\([I,I]=\\mathfrak g\\)",
+      "\\(I\\) must be abelian."
+    ]
+  },
+  "lie.basic.adjoint": {
+    "source": [
+      "adjoint representation에서 ad_x(y)는?",
+      "Jacobi identity로 representation이 된다.",
+      "[x,y]",
+      "[y,y]",
+      "x+y"
+    ],
+    "en": [
+      "In the adjoint representation, what is \\(\\operatorname{ad}_x(y)\\)?",
+      "The Jacobi identity makes this a representation.",
+      "\\([x,y]\\)",
+      "\\([y,y]\\)",
+      "\\(x+y\\)"
+    ]
+  },
+  "lie.basic.trace": {
+    "source": [
+      "복소 행렬 A,B에 대해 tr([A,B])는?",
+      "trace의 순환성이다."
+    ],
+    "en": [
+      "For complex matrices \\(A,B\\), what is \\(\\operatorname{tr}([A,B])\\)?",
+      "Use cyclicity of the trace."
+    ]
+  },
+  "lie.basic.abelian": {
+    "source": [
+      "abelian Lie algebra의 bracket은?",
+      "모든 쌍의 bracket이 0이다.",
+      "항등적으로 0",
+      "항상 identity",
+      "항상 associative product"
+    ],
+    "en": [
+      "What is the bracket of an abelian Lie algebra?",
+      "The bracket of every pair is zero.",
+      "Identically zero",
+      "Always the identity",
+      "Always an associative product"
+    ]
+  },
+  "lie.basic.quot": {
+    "source": [
+      "Lie ideal I에 대한 g/I의 bracket은?",
+      "ideal 조건으로 대표원 선택과 무관하다.",
+      "[x+I,y+I]=[x,y]+I",
+      "항상 정의할 수 없음",
+      "항상 0"
+    ],
+    "en": [
+      "What is the bracket on \\(\\mathfrak g/I\\) for a Lie ideal \\(I\\)?",
+      "The ideal condition ensures independence of the choice of representatives.",
+      "\\([x+I,y+I]=[x,y]+I\\)",
+      "It is never well-defined.",
+      "It is always zero."
+    ]
+  },
+  "lie.solvable.derived": {
+    "source": [
+      "derived series의 다음 항은?",
+      "solvability는 derived series의 소멸이다.",
+      "g^(i+1)=[g^(i),g^(i)]",
+      "[g,g^(i)] 항상",
+      "g^(i)⊕g"
+    ],
+    "en": [
+      "What is the next term of the derived series?",
+      "Solvability means that the derived series eventually vanishes.",
+      "\\(\\mathfrak g^{(i+1)}=[\\mathfrak g^{(i)},\\mathfrak g^{(i)}]\\)",
+      "Always \\([\\mathfrak g,\\mathfrak g^{(i)}]\\)",
+      "\\(\\mathfrak g^{(i)}\\oplus\\mathfrak g\\)"
+    ]
+  },
+  "lie.solvable.lower": {
+    "source": [
+      "lower central series의 다음 항은?",
+      "nilpotence를 정의하는 series이다.",
+      "γ_(i+1)=[g,γ_i]",
+      "[γ_i,γ_i] 항상",
+      "γ_i+g"
+    ],
+    "en": [
+      "What is the next term of the lower central series?",
+      "This series defines nilpotence.",
+      "\\(\\gamma_{i+1}=[\\mathfrak g,\\gamma_i]\\)",
+      "Always \\([\\gamma_i,\\gamma_i]\\)",
+      "\\(\\gamma_i+\\mathfrak g\\)"
+    ]
+  },
+  "lie.solvable.nilsol": {
+    "source": [
+      "nilpotent Lie algebra는?",
+      "derived series가 lower central series에 포함된다.",
+      "solvable이다",
+      "반드시 semisimple",
+      "반드시 abelian"
+    ],
+    "en": [
+      "What is true of a nilpotent Lie algebra?",
+      "The derived series is contained in the lower central series.",
+      "It is solvable.",
+      "It must be semisimple.",
+      "It must be abelian."
+    ]
+  },
+  "lie.solvable.engel": {
+    "source": [
+      "유한 차원 Lie algebra의 모든 ad_x가 nilpotent이면 Engel 정리에 따라?",
+      "Engel theorem이다.",
+      "g는 nilpotent",
+      "g는 simple",
+      "g는 semisimple"
+    ],
+    "en": [
+      "If every \\(\\operatorname{ad}_x\\) of a finite-dimensional Lie algebra is nilpotent, what follows by Engel's theorem?",
+      "This is Engel's theorem.",
+      "\\(\\mathfrak g\\) is nilpotent.",
+      "\\(\\mathfrak g\\) is simple.",
+      "\\(\\mathfrak g\\) is semisimple."
+    ]
+  },
+  "lie.solvable.lie": {
+    "source": [
+      "복소 유한 차원 solvable Lie algebra의 비영 유한 차원 representation에 대한 Lie 정리는?",
+      "동시에 upper triangularize할 수 있다.",
+      "공통 고유벡터가 존재",
+      "모든 원소가 diagonalizable",
+      "representation이 항상 faithful"
+    ],
+    "en": [
+      "What does Lie's theorem assert about a nonzero finite-dimensional representation of a finite-dimensional solvable complex Lie algebra?",
+      "The operators can be simultaneously upper triangularized.",
+      "There exists a common eigenvector.",
+      "Every element acts diagonalizably.",
+      "The representation is always faithful."
+    ]
+  },
+  "lie.solvable.heis": {
+    "source": [
+      "[x,y]=z, [x,z]=[y,z]=0인 3차원 Heisenberg Lie algebra의 nilpotency class는?",
+      "[g,g]=span z이고 다음 bracket은 0이다."
+    ],
+    "en": [
+      "What is the nilpotency class of the three-dimensional Heisenberg Lie algebra with \\([x,y]=z,\\ [x,z]=[y,z]=0\\)?",
+      "\\([\\mathfrak g,\\mathfrak g]=\\operatorname{span}(z)\\), and the next bracket is zero."
+    ]
+  },
+  "lie.solvable.deriveddim": {
+    "source": [
+      "[x,y]=z, [x,z]=[y,z]=0인 3차원 Heisenberg Lie algebra의 derived algebra 차원은?",
+      "z만 생성된다."
+    ],
+    "en": [
+      "What is the dimension of the derived algebra of the three-dimensional Heisenberg Lie algebra with \\([x,y]=z,\\ [x,z]=[y,z]=0\\)?",
+      "It is generated by \\(z\\) alone."
+    ]
+  },
+  "lie.solvable.two": {
+    "source": [
+      "[x,y]=y인 2차원 복소 Lie algebra는?",
+      "derived series는 소멸하나 lower central series는 span y에서 멈춘다.",
+      "solvable이지만 nilpotent가 아님",
+      "nilpotent",
+      "simple"
+    ],
+    "en": [
+      "What is true of the two-dimensional complex Lie algebra with \\([x,y]=y\\)?",
+      "The derived series vanishes, but the lower central series stabilizes at \\(\\operatorname{span}(y)\\).",
+      "Solvable but not nilpotent",
+      "Nilpotent",
+      "Simple"
+    ]
+  },
+  "lie.root.reflect": {
+    "source": [
+      "root α에 대한 reflection s_α(β)는?",
+      "α에 수직인 hyperplane에 대한 reflection이다.",
+      "β−2(β,α)/(α,α)·α",
+      "β+α 항상",
+      "−β 항상"
+    ],
+    "en": [
+      "What is the reflection \\(s_\\alpha(\\beta)\\) associated to a root \\(\\alpha\\)?",
+      "It is the reflection across the hyperplane perpendicular to \\(\\alpha\\).",
+      "\\(\\beta-\\frac{2(\\beta,\\alpha)}{(\\alpha,\\alpha)}\\alpha\\)",
+      "Always \\(\\beta+\\alpha\\)",
+      "Always \\(-\\beta\\)"
+    ]
+  },
+  "lie.root.weyl": {
+    "source": [
+      "Weyl group은 무엇으로 생성되는가?",
+      "root system을 보존하는 reflection group이다.",
+      "root reflections",
+      "translations만",
+      "모든 scalar maps"
+    ],
+    "en": [
+      "What generates the Weyl group?",
+      "It is a reflection group preserving the root system.",
+      "Root reflections",
+      "Only translations",
+      "All scalar maps"
+    ]
+  },
+  "lie.root.a1": {
+    "source": [
+      "root system A₁의 root 개수는?",
+      "±α 두 개이다."
+    ],
+    "en": [
+      "How many roots does the root system \\(A_1\\) have?",
+      "There are two roots, \\(\\pm\\alpha\\)."
+    ]
+  },
+  "lie.root.a2": {
+    "source": [
+      "root system A₂의 root 개수는?",
+      "simple roots와 그 합 및 음수이다."
+    ],
+    "en": [
+      "How many roots does the root system \\(A_2\\) have?",
+      "The simple roots, their sum, and their negatives."
+    ]
+  },
+  "lie.root.a3": {
+    "source": [
+      "root system A₃의 root 개수는?",
+      "e_i−e_j (i≠j), 1≤i,j≤4이다."
+    ],
+    "en": [
+      "How many roots does the root system \\(A_3\\) have?",
+      "They are \\(e_i-e_j\\) for \\(i\\ne j\\), \\(1\\le i,j\\le4\\)."
+    ]
+  },
+  "lie.root.b2": {
+    "source": [
+      "root system B₂의 root 개수는?",
+      "±e_i 및 ±e₁±e₂이다."
+    ],
+    "en": [
+      "How many roots does the root system \\(B_2\\) have?",
+      "They are \\(\\pm e_i\\) and \\(\\pm e_1\\pm e_2\\)."
+    ]
+  },
+  "lie.root.simple": {
+    "source": [
+      "rank r의 root system에서 simple roots의 개수는?",
+      "simple roots는 root span의 기저이다.",
+      "r",
+      "2r 항상",
+      "r² 항상"
+    ],
+    "en": [
+      "How many simple roots are there in a root system of rank \\(r\\)?",
+      "The simple roots form a basis of the span of the roots.",
+      "\\(r\\)",
+      "Always \\(2r\\)",
+      "Always \\(r^2\\)"
+    ]
+  },
+  "lie.root.positive": {
+    "source": [
+      "reduced root system에서 positive root와 negative root의 수는?",
+      "α↦−α가 일대일 대응이다.",
+      "같다",
+      "positive가 항상 두 배",
+      "negative가 항상 0"
+    ],
+    "en": [
+      "How do the numbers of positive and negative roots compare in a reduced root system?",
+      "The map \\(\\alpha\\mapsto-\\alpha\\) is a bijection.",
+      "They are equal.",
+      "There are always twice as many positive roots.",
+      "There are always zero negative roots."
+    ]
+  },
+  "lie.root.cartan": {
+    "source": [
+      "crystallographic root system에서 2(β,α)/(α,α)의 값은?",
+      "crystallographic integrality 조건이다.",
+      "정수",
+      "항상 양수",
+      "항상 0"
+    ],
+    "en": [
+      "In a crystallographic root system, what kind of number is \\(2(\\beta,\\alpha)/(\\alpha,\\alpha)\\)?",
+      "This is the crystallographic integrality condition.",
+      "An integer",
+      "Always positive",
+      "Always zero"
+    ]
+  },
+  "lie.root.w_a2": {
+    "source": [
+      "A₂의 Weyl group의 위수는?",
+      "S₃와 동형이다."
+    ],
+    "en": [
+      "What is the order of the Weyl group of \\(A_2\\)?",
+      "It is isomorphic to \\(S_3\\)."
+    ]
+  },
+  "lie.sl2.bracket": {
+    "source": [
+      "표준 sl₂ triple (e,f,h)에서 [e,f]는?",
+      "표준 matrix units를 계산한다.",
+      "h",
+      "2h",
+      "0"
+    ],
+    "en": [
+      "For the standard \\(\\mathfrak{sl}_2\\)-triple \\((e,f,h)\\), what is \\([e,f]\\)?",
+      "Compute using the standard matrix units.",
+      "\\(h\\)",
+      "\\(2h\\)",
+      "0"
+    ]
+  },
+  "lie.sl2.he": {
+    "source": [
+      "표준 sl₂ triple에서 [h,e]는?",
+      "weight-raising operator의 관계이다.",
+      "2e",
+      "−2e",
+      "e"
+    ],
+    "en": [
+      "For the standard \\(\\mathfrak{sl}_2\\)-triple, what is \\([h,e]\\)?",
+      "This is the relation for the weight-raising operator.",
+      "\\(2e\\)",
+      "\\(-2e\\)",
+      "\\(e\\)"
+    ]
+  },
+  "lie.sl2.hf": {
+    "source": [
+      "표준 sl₂ triple에서 [h,f]는?",
+      "weight-lowering operator의 관계이다.",
+      "−2f",
+      "2f",
+      "h"
+    ],
+    "en": [
+      "For the standard \\(\\mathfrak{sl}_2\\)-triple, what is \\([h,f]\\)?",
+      "This is the relation for the weight-lowering operator.",
+      "\\(-2f\\)",
+      "\\(2f\\)",
+      "\\(h\\)"
+    ]
+  },
+  "lie.sl2.dim": {
+    "source": [
+      "highest weight 5인 복소 sl₂ 기약 유한 차원 module의 차원은?",
+      "highest weight n의 기약 차원은 n+1이다."
+    ],
+    "en": [
+      "What is the dimension of the finite-dimensional irreducible complex \\(\\mathfrak{sl}_2\\)-module of highest weight 5?",
+      "The irreducible module of highest weight \\(n\\) has dimension \\(n+1\\)."
+    ]
+  },
+  "lie.sl2.weights": {
+    "source": [
+      "highest weight 3인 sl₂ 기약 module의 h-weight 집합은?",
+      "2씩 감소한다."
+    ],
+    "en": [
+      "What is the set of \\(h\\)-weights of the irreducible \\(\\mathfrak{sl}_2\\)-module of highest weight 3?",
+      "The weights decrease in steps of 2."
+    ]
+  },
+  "lie.sl2.trivial": {
+    "source": [
+      "highest weight 0인 sl₂ 기약 module은?",
+      "e,f,h가 모두 0으로 작용한다.",
+      "1차원 trivial module",
+      "0차원 module",
+      "2차원 standard module"
+    ],
+    "en": [
+      "What is the irreducible \\(\\mathfrak{sl}_2\\)-module of highest weight 0?",
+      "All of \\(e,f,h\\) act by zero.",
+      "The one-dimensional trivial module",
+      "The zero-dimensional module",
+      "The two-dimensional standard module"
+    ]
+  },
+  "lie.sl2.adjoint": {
+    "source": [
+      "sl₂의 adjoint representation의 highest weight는?",
+      "e가 weight 2이고 highest weight vector이다."
+    ],
+    "en": [
+      "What is the highest weight of the adjoint representation of \\(\\mathfrak{sl}_2\\)?",
+      "\\(e\\) has weight 2 and is a highest-weight vector."
+    ]
+  },
+  "lie.sl2.tensor": {
+    "source": [
+      "2차원 standard sl₂ module V의 V⊗V는 복소수 위에서?",
+      "Sym²V⊕Λ²V이다.",
+      "3차원 기약과 1차원 trivial의 직합",
+      "4차원 기약",
+      "2차원 기약 두 개"
+    ],
+    "en": [
+      "For the two-dimensional standard \\(\\mathfrak{sl}_2\\)-module \\(V\\), how does \\(V\\otimes V\\) decompose over \\(\\mathbb C\\)?",
+      "It is \\(\\operatorname{Sym}^2V\\oplus\\bigwedge^2 V\\).",
+      "The direct sum of a three-dimensional irreducible and the one-dimensional trivial module",
+      "A four-dimensional irreducible module",
+      "Two two-dimensional irreducible modules"
+    ]
+  },
+  "ant.integer.definition": {
+    "source": [
+      "algebraic integer의 정의는?",
+      "integrality over ℤ이다.",
+      "ℤ 계수 monic polynomial의 근",
+      "ℚ 계수 polynomial의 근만",
+      "모든 유리수"
+    ],
+    "en": [
+      "What is the definition of an algebraic integer?",
+      "This is integrality over \\(\\mathbb Z\\).",
+      "A root of a monic polynomial with coefficients in \\(\\mathbb Z\\)",
+      "Merely a root of a polynomial with coefficients in \\(\\mathbb Q\\)",
+      "Every rational number"
+    ]
+  },
+  "ant.integer.closure": {
+    "source": [
+      "algebraic integers의 합과 곱은?",
+      "integral closure는 ring이다.",
+      "다시 algebraic integers",
+      "합만 항상 integral",
+      "곱만 항상 integral"
+    ],
+    "en": [
+      "What is true of sums and products of algebraic integers?",
+      "The integral closure is a ring.",
+      "They are again algebraic integers.",
+      "Only sums are always integral.",
+      "Only products are always integral."
+    ]
+  },
+  "ant.integer.ring": {
+    "source": [
+      "quadratic field ℚ(√5)의 ring of integers는?",
+      "squarefree d≡1 mod 4인 경우이다.",
+      "ℤ[(1+√5)/2]",
+      "ℤ[√5]",
+      "ℚ[√5]"
+    ],
+    "en": [
+      "What is the ring of integers of the quadratic field \\(\\mathbb Q(\\sqrt5)\\)?",
+      "This is the case of squarefree \\(d\\equiv1\\pmod4\\).",
+      "\\(\\mathbb Z[(1+\\sqrt5)/2]\\)",
+      "\\(\\mathbb Z[\\sqrt5]\\)",
+      "\\(\\mathbb Q[\\sqrt5]\\)"
+    ]
+  },
+  "ant.integer.gauss": {
+    "source": [
+      "ℚ(i)의 ring of integers는?",
+      "Gaussian integers이다.",
+      "ℤ[i]",
+      "ℤ[(1+i)/2]",
+      "ℚ[i]"
+    ],
+    "en": [
+      "What is the ring of integers of \\(\\mathbb Q(i)\\)?",
+      "These are the Gaussian integers.",
+      "\\(\\mathbb Z[i]\\)",
+      "\\(\\mathbb Z[(1+i)/2]\\)",
+      "\\(\\mathbb Q[i]\\)"
+    ]
+  },
+  "ant.integer.normunit": {
+    "source": [
+      "number field K의 algebraic integer α가 unit일 필요충분조건은?",
+      "monic minimal polynomial과 norm을 이용한다.",
+      "N_K/ℚ(α)=±1",
+      "N_K/ℚ(α)=0",
+      "α가 유리수"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition for an algebraic integer \\(\\alpha\\) of a number field \\(K\\) to be a unit?",
+      "Use the monic minimal polynomial and the norm.",
+      "\\(N_{K/\\mathbb Q}(\\alpha)=\\pm1\\)",
+      "\\(N_{K/\\mathbb Q}(\\alpha)=0\\)",
+      "\\(\\alpha\\) is rational."
+    ]
+  },
+  "ant.integer.rank": {
+    "source": [
+      "[K:ℚ]=5일 때 O_K의 ℤ-module rank는?",
+      "integral basis의 크기는 extension degree이다."
+    ],
+    "en": [
+      "If \\([K:\\mathbb Q]=5\\), what is the rank of \\(\\mathcal O_K\\) as a \\(\\mathbb Z\\)-module?",
+      "The size of an integral basis is the extension degree."
+    ]
+  },
+  "ant.integer.finite": {
+    "source": [
+      "number field의 ring of integers는?",
+      "Noetherian, integrally closed, dimension 1이다.",
+      "Dedekind domain",
+      "항상 PID",
+      "항상 field"
+    ],
+    "en": [
+      "What is the ring of integers of a number field?",
+      "It is Noetherian, integrally closed, and of dimension 1.",
+      "A Dedekind domain",
+      "Always a PID",
+      "Always a field"
+    ]
   }
 });
