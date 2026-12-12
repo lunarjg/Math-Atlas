@@ -18,6 +18,7 @@ MA.quizEnglish = (() => {
         choices:new Map(q.choices.map((s,i)=>[s,row.en[i+2]]))}));
     }
   }
+  if (MA.frontierEnglish) register(MA.frontierEnglish);
   const has = q => q.language==='en' || translations.has(q.id);
   const mode = () => MA.settings?.prefs?.quizLanguage==='en' ||
     (MA.settings?.prefs?.quizLanguage==='auto' && MA.settings?.prefs?.language==='en');

@@ -182,13 +182,13 @@ export function openStore(filename, registrationMode = 'public') {
     const record=o=>o && typeof o==='object' && !Array.isArray(o);
     const strings=a=>Array.isArray(a) && a.every(s=>typeof s==='string' && s.length<=200);
     const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
-      'bossWins','weapons','weapon','purchases','armor','cloak','avatar'];
+      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar'];
     if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
         Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
         !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
           Object.entries(chapters).every(([n,xp])=>/^\d+$/.test(n) && Number.isInteger(xp) && xp>=0 && xp<=100000)) ||
         !record(p.started) || !Object.values(p.started).every(v=>typeof v==='boolean') ||
-        ['announced','warned','bossWins','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
+        ['announced','warned','bossWins','relics','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
         ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
         (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255) {
       throw new HttpError(400,'진행 기록을 확인해 주세요.');

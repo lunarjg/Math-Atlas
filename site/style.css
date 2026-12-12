@@ -322,6 +322,48 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .battle-stats { display:flex; flex-wrap:wrap; gap:6px 16px; padding:8px; border-block:2px solid var(--shade); font-variant-numeric:tabular-nums }
 .battle-stats strong { flex:1 1 5em; align-self:center; text-align:center }
 .dungeon { display:block; width:100%; height:auto; image-rendering:pixelated; background:#151224 }
+.battle-prize { font-family:var(--bold) }
+.drop-stage { position:relative; container-type:inline-size; isolation:isolate }
+.drop-light {
+  position:absolute; inset:0; overflow:hidden; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 42%, #faffff 0%, #a3eeff99 17%, #43589b88 43%, #111329e0 83%);
+}
+.drop-beams {
+  position:absolute; inset:-120% -8%;
+  background:repeating-conic-gradient(#e9fcff40 0deg 4deg, transparent 4deg 14deg, #9ee7ff2e 14deg 16deg, transparent 16deg 30deg);
+  mask-image:radial-gradient(closest-side,#000,transparent 95%);
+}
+.drop-light::after {
+  content:""; position:absolute; inset:0; opacity:0;
+  background:radial-gradient(ellipse,white 15%,#eaffffbf 35%,transparent 75%);
+}
+.drop-items { position:absolute; inset:3% 0 26%; display:flex; justify-content:center; gap:4%; align-items:center }
+.drop-items .armor-icon {
+  width:auto; height:100%; background:none; border:0;
+  filter:drop-shadow(0 2px 0 #171431) drop-shadow(0 0 6px white);
+}
+.drop-light strong {
+  position:absolute; inset:auto 0 5%; text-align:center;
+  color:#fff3b8; font:clamp(15px,5.8cqw,32px)/1.2 var(--bold);
+  text-shadow:2px 0 #291839,-2px 0 #291839,0 -2px #291839,0 2px #291839,0 4px #702f44;
+}
+.drop-light i {
+  position:absolute; width:1cqw; height:1cqw; background:white;
+  box-shadow:0 1cqw #bffaff,0 -1cqw #bffaff,1cqw 0 #fff2b1,-1cqw 0 #fff2b1;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .drop-light { animation:prize-in .33s .42s both }
+  .drop-light::after { animation:prize-flare .68s .42s both }
+  .drop-beams { animation:prize-rays 3s .42s ease-out both }
+  .drop-items { animation:prize-rise .66s .52s steps(14) both }
+  .drop-light strong { animation:prize-rise .4s .75s steps(10) both }
+  .drop-light i { animation:prize-spark .96s calc(.55s + var(--delay)) ease-out 2 both }
+}
+@keyframes prize-in { from { opacity:0 } to { opacity:1 } }
+@keyframes prize-flare { 0% { opacity:0; transform:scale(.12) } 38% { opacity:1 } 100% { opacity:0; transform:scale(1.35) } }
+@keyframes prize-rays { from { transform:rotate(-52deg) } to { transform:rotate(15deg) } }
+@keyframes prize-rise { 0% { opacity:0; transform:translateY(28%) scale(.5) } 66% { opacity:1; transform:translateY(-4%) scale(1.08) } 100% { transform:none } }
+@keyframes prize-spark { 0% { opacity:0; transform:translateY(4cqw) scale(.3) } 48% { opacity:1; transform:scale(1.4) } 100% { opacity:.66; transform:translateY(-2cqw) scale(.65) } }
 .dialog-wrap:has(.dungeon) { background:#0d0b20e8 }
 .quiz-dialog:has(.dungeon) { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:8px }
 .quiz-dialog:has(.dungeon) .quiz-size-control { position:static; border:0; font-size:0.8em }

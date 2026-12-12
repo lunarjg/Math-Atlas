@@ -60,7 +60,7 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await page.locator('[data-stage="2"]').count(),0);
     await page.locator('[data-locked]').waitFor();
     await page.evaluate(() => MA.app.openBook('leon'));
-    assert.match(await page.locator('.stage:has([data-study="1"])').innerText(),/출제 준비 중/);
+    assert.match(await page.locator('.stage:has([data-study="1"])').innerText(),/Update Soon/);
     await page.evaluate(() => MA.app.openField('calculus'));
     const card = id => page.locator('[data-boss="'+id+'"]');
     const field = 'field.calculus', area = 'continent.tutorial';

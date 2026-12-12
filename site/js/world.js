@@ -202,27 +202,24 @@ MA.world = (() => {
   const chart = {
     tutorial: {calculus:[-230,510,370,320], proofs:[40,460,252,234], 'intro-linear':[255,535,220,198],
       discrete:[175,700,185,174], ode:[-215,761,224,210], 'prob-intro':[-25,655,245,225]},
-    analysis: {'basic-analysis':[-395,30,390,324], complex:[-636,-176,380,308], measure:[-340,-257,300,280],
+    analysis: {'basic-analysis':[-528,38,390,324], complex:[-722,-228,380,308], measure:[-438,-265,300,280],
       functional:[-579,-490,495,355]},
-    geometry: {'point-set':[0,0,258,220], 'alg-top':[30,-262,326,315], 'diff-geom':[-5,-557,465,338]},
-    algebra: {'general-algebra':[360,38,255,235], commutative:[394,-190,264,236],
-      'linear-algebra':[620,-46,325,265], 'group-theory':[554,-428,396,397]},
+    geometry: {'point-set':[-178,22,258,220], 'alg-top':[-164,-242,326,315],
+      'diff-geom':[166,-14,398,346], 'geom-top':[134,-350,324,264], 'diff-top':[-109,-538,334,292]},
+    algebra: {'general-algebra':[510,33,255,235], commutative:[485,-218,264,236],
+      'linear-algebra':[747,-53,300,262], 'group-theory':[554,-480,396,397]},
     foundations: {logic:[-812,620,546,612]},
     combinatorics: {combinatorics:[788,548,270,228], 'graph-theory':[625,423,190,176],
       'algebraic-comb':[956,411,205,192], 'probabilistic-comb':[979,643,188,192],
       'extremal-comb':[721,745,215,174]},
     numbers: {'elem-nt':[947,-461,352,420]},
-    applied: {numerical:[-990,-246,348,498]},
-    representations: {'rep-general':[1013,65,344,355]}
+    applied: {numerical:[-1070,-246,300,450]},
+    representations: {'rep-general':[1090,65,304,355]}
   };
   function* layoutProvinces(cat, map) {
     const areas = areasFor(cat);
     const ports=map && cat.frontier ? chart : null;
     const provinces = [], books = new Map(), weights = roadWeights(cat.roads);
-    if (ports) {
-      const geo=areas.find(a=>a.key==='geometry');
-      Object.assign(geo,{ko:'위상수학',en:'Topology'});
-    }
     for (const area of areas) {
       for (const key of ports ? Object.keys(ports[area.key]) : area.fields) {
         const port=ports?.[area.key][key];
@@ -314,7 +311,17 @@ MA.world = (() => {
 
     // Join neighbouring headlands so each continent has a continuous interior. The empty
     // diameter-circle rule retains a connected skeleton without filling every bay with land.
-    for (const [ci, c] of conts.entries()) {
+    // The four northern starters share a landmass but retain their own
+    // progression, fog ownership and encounter tables.
+    const chains=conts.slice();
+    if (provinces.some(p=>p.fog)) {
+      const coast=['basic-analysis','point-set','diff-geom','general-algebra'];
+      for (const [i,key] of coast.slice(1).entries()) {
+        const pair=[coast[i],key].map(k=>provinces.find(p=>p.key===k));
+        if (pair.every(Boolean)) chains.push({provinces:pair});
+      }
+    }
+    for (const [ci, c] of chains.entries()) {
       const centres = c.provinces.map(p => ({ x: p.x + p.w / 2, y: p.y + p.h / 2,
         radius: Math.min(p.w, p.h) / 2, owner: index.get(p.key) }));
       for (let i = 0; i < centres.length; i++) for (let j = i + 1; j < centres.length; j++) {
@@ -329,7 +336,7 @@ MA.world = (() => {
             breadth, breadth, t < a.radius / (a.radius + b.radius) ? a.owner : b.owner);
         }
       }
-      yield 0.05 + 0.01 * (ci + 1) / conts.length;
+      yield 0.05 + 0.01 * (ci + 1) / chains.length;
     }
     for (const [pi, p] of provinces.entries()) {
       const owner = index.get(p.key), cx = p.x + p.w / 2, cy = p.y + p.h / 2;

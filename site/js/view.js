@@ -220,6 +220,7 @@ MA.view = (() => {
         ctx.fillStyle = v.pattern; ctx.fillRect(Math.floor(-tx / s) - 2, Math.floor(-ty / s) - 2, Math.ceil(W / s) + 4, Math.ceil(H / s) + 4);
       }
       ctx.drawImage(v.image, 0, 0);
+      if (lifting) drawLift();
       if (v.selected && v.world.books.has(v.selected) && s / d >= LOD.far) {
         const t = selectedTerritory();
         ctx.drawImage(t.tile, t.left, t.top);
@@ -282,9 +283,10 @@ MA.view = (() => {
         for (const p of world.provinces) {
           const r = map.region(p.key), hidden = map.unexploredLand(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
           if (!inView(x, y, 300)) continue;
-          const label = fieldName(r);
+          const level=hidden ? null : MA.loot.catalog(MA.app.cat).get('chapter.'+p.key)?.level;
+          const label = (level ? 'Lv '+level+' · ' : '')+fieldName(r);
           const name = hidden ? [label, map.game.fields.get(p.key).soon?'Update Soon':t('항로 잠김','Route locked')]
-            : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
+            : z >= 1.6 && fieldName(r) !== r.en ? [label, spaced(r.en)] : [label];
           plaque(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } });
           if (!hidden && !p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
           if (hidden && z >= 1.4 && !map.game.fields.get(p.key).soon) {
@@ -522,7 +524,34 @@ MA.view = (() => {
     }
 
     // ---- content ----
-    function setWorld(world) { v.world = world; resize() }
+    let lifting=null;
+    function setWorld(world) {
+      lifting=null;
+      if (v.world && !v.reduce) {
+        const revealed=new Set(world.provinces.filter(p=>!p.fog).map(p=>p.key));
+        const banks=v.world.clouds?.filter(b=>revealed.has(b.key));
+        if (banks?.length) lifting={banks,sprite:MA.art.cloudSprite()};
+      }
+      v.world = world;
+      resize();
+    }
+    function drawLift() {
+      if (v.reduce) { lifting=null; return }
+      const now=performance.now();
+      lifting.start ??= now;
+      const elapsed=now-lifting.start;
+      ctx.save();
+      for (const {x,y,r} of lifting.banks) {
+        const t=clamp((elapsed-(x+y)%240)/950,0,1);
+        const size=(1-.38*t)*r/40;
+        ctx.globalAlpha=1-t*t;
+        const drift=Math.sin(x*.03)*28*t;
+        ctx.drawImage(lifting.sprite,x+drift-84*size,y-68*t*t-46*size,168*size,112*size);
+      }
+      ctx.restore();
+      if(elapsed>=1190) lifting=null;
+      v.dirty=true;
+    }
     function setImage(img, miniImg) {
       v.image = img; v.mini = miniImg;
       const k = Math.min(minimap.clientWidth / v.world.W, 1);

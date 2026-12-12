@@ -1,4 +1,4 @@
-// Stable regional rewards are separate from the random drops and the shop ledger.
+// Regional loot is rolled separately from the field weapon and shop purchases.
 'use strict';
 MA.relics = (() => {
   const themes = {
@@ -60,7 +60,8 @@ MA.relics = (() => {
       const seed=Object.keys(themes).indexOf(area.key);
       const rewards=[];
       for (let rank=0;rank<4;rank++) {
-        const make=(kind,shape,need)=>({kind,need,region:area,id:kind+'.'+area.key+'.'+rank,
+        const make=(kind,shape,need)=>({kind,need,
+          chance:(kind==='armor'?[12,6,3,1]:[9,4,2,0.5])[rank],region:area,id:kind+'.'+area.key+'.'+rank,
           ...style(area.key,shape,rank,seed)});
         rewards.push({...make('armor',theme(area.key)[6],[1,3,6,10][rank]),reduction:5*(rank+1)});
         rewards.push({...make('weapon',localWeapons[area.key][rank],[2,4,8,12][rank]),
@@ -76,22 +77,40 @@ MA.relics = (() => {
     let n=0;
     for (const b of set.books) {
       const cleared=p.cleared?.[b.id];
-      if (cleared) for (const s of b.stages) if (Object.hasOwn(cleared,s.n)) n++;
+      if (cleared) for (const s of b.stages || []) if (Object.hasOwn(cleared,s.n)) n++;
     }
     return n;
   }
   function owned(cat,p,kind) {
-    const out=[];
+    const ids=new Set(p.relics);
+    return sets(cat).flatMap(set=>set.rewards.filter(i=>i.kind===kind && ids.has(i.id)));
+  }
+  // Only pre-drop saves lack this list. Preserve earned gear using the original
+  // primary fields, before introductory linear algebra moved to Tutorial Island.
+  function migrate(cat,p) {
+    if (Array.isArray(p.relics)) return p;
+    const relics=[];
     for (const set of sets(cat)) {
-      const n=count(set,p);
-      for (const item of set.rewards) if (item.kind===kind && item.need<=n) out.push(item);
+      const books=cat.raw.books.filter(b=>set.area.fields.includes(b.categories[0]));
+      const previous=count({books},p);
+      for (const item of set.rewards) if (previous>=item.need) relics.push(item.id);
     }
-    return out;
+    return {...p,relics};
   }
-  function reward(cat,p,field) {
+  // Each eligible, unowned item has its own slice of a single 100% roll.
+  // Repeat victories remain eligible and never stack duplicate equipment.
+  function roll(cat,p,field,random=Math.random) {
+    p=migrate(cat,p);
     const set=sets(cat).find(s=>s.area.fields.includes(field));
-    const n=count(set,p);
-    return set.rewards.find(i=>i.need===n);
+    if (!set) return {progress:p};
+    const n=count(set,p), draw=random()*100;
+    let end=0;
+    for (const item of set.rewards) {
+      if (n<item.need || p.relics.includes(item.id)) continue;
+      end+=item.chance;
+      if (draw<end) return {item,progress:{...p,relics:[...p.relics,item.id]}};
+    }
+    return {progress:p};
   }
-  return {theme,keys,types,dropStyle,label,sets,count,owned,reward};
+  return {theme,keys,types,dropStyle,label,sets,count,owned,migrate,roll};
 })();

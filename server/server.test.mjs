@@ -363,8 +363,9 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   const read=c=>f.send('GET','/api/progress',undefined,c);
   const put=(data,c=a.cookie)=>f.send('PUT','/api/progress',data,c);
   const progress={format:'math-atlas-progress',version:1,started:{leon:true},cleared:{leon:{1:35}},
-    bossWins:['field.calc'],avatar:1,weapon:'chapter.calc',weapons:['chapter.calc']};
+    bossWins:['field.calc'],relics:['armor.tutorial.0'],avatar:1,weapon:'chapter.calc',weapons:['chapter.calc']};
   const data={username:'save_a',revision:0,progress};
+  assert.equal((await put({...data,progress:{...progress,relics:[42]}})).status,400);
   assert.equal((await read()).status,401);
   assert.equal((await put(data,b.cookie)).status,403);
   assert.equal((await put({...data,progress:{...progress,friends:[]}})).status,400);

@@ -317,7 +317,7 @@ MA.hub = (() => {
             const have=owned.has(item.id);
             const btn=h('button',{class:'relic-cell',type:'button','data-relic':item.id,
               'aria-label':MA.relics.label(item),'data-owned':String(have),onclick:()=>pick(item)},
-              MA.sprites.icon(item),h('small',null,(have?'✓ ':'')+item.need+t('장',' ch.')));
+              MA.sprites.icon(item),h('small',null,(have?'✓ ':'')+item.chance+'%'));
             return btn;
           });
           function pick(item) {
@@ -326,12 +326,13 @@ MA.hub = (() => {
               h('strong',null,MA.relics.label(item)),h('small',null,
                 item.kind==='armor'?mitigation(item):t('공격력 +','ATK +')+item.attack),
               h('small',null,owned.has(item.id)?t('보유 중 · 장비에서 장착','Owned · Equip in Equipment'):
-                t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters'))));
+                item.need>count ? t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters') :
+                t('챕터 승리마다 ','Each chapter win · ')+item.chance+'%')));
           }
-          pick(set.rewards.find(i=>i.need>count)||set.rewards.at(-1));
+          pick(set.rewards.find(i=>!owned.has(i.id))||set.rewards.at(-1));
           body.replaceChildren(residents,h('h3',null,t('지역 보상','Region rewards')+' · '+set.rewards.filter(i=>owned.has(i.id)).length+'/8'),
-            h('p',null,t('완료한 챕터 '+count+'개 · 다른 챕터를 깨면 장비를 얻어요.',
-              count+' chapters cleared · Complete distinct chapters to earn gear.')),
+            h('p',null,t('완료 '+count+'장 · 새 장을 깨면 드롭 후보가 늘어요. 재도전에서도 획득할 수 있어요.',
+              count+' cleared · New clears unlock more drops. Replays also roll for gear.')),
             h('div',{class:'relic-grid'},choices),detail);
         } else {
           const rows=[];

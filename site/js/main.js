@@ -247,7 +247,7 @@
       const s = c.starter && A.map.books.get(c.starter);
       const need = g.fields.get(c.field).requirement.groups.filter(x => !x.some(a => a.met)).map(x => x.map(a => a.label).join(t(' 또는 ', ' or '))).join(' · ');
       const route = g.routes.find(r=>!r.open && r.bosses.includes(c.field));
-      const studyRoute = g.routes.find(r=>r.open && r.intro===c.field && r.clears<3);
+      const studyRoute = g.routes.find(r=>r.open && r.next.length && r.intro===c.field && r.clears<3);
       btn.textContent = route ? field(A.map.region(c.field))+t(' 보스 → ',' boss → ')+field(A.map.region(route.intro))
         : studyRoute ? field(A.map.region(c.field))+' · '+studyRoute.clears+'/3'+t('장',' chapters')
         : t('다음: ', 'Next: ') + field(A.map.region(c.field)) + (c.reason === 'closest' ? ' · ' + need : s ? ' · 『' + s.title + '』' : '');
@@ -410,14 +410,12 @@
         if (!A.map.canRead(id)) return t('잠긴 지역','Region locked');
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
-        if (drop.progress !== A.progress && !setProgress(drop.progress))
+        const regional=MA.relics.roll(A.cat,drop.progress,b.primary);
+        if (regional.progress !== A.progress && !setProgress(regional.progress))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
-        const prize = first && MA.relics.reward(A.cat,earned,b.primary);
-        return [first ? prizeText : t('재도전 · ','Replay · ')+prizeText, MA.loot.announce(drop),
-          prize ? ui.h('p',{class:'relic-prize'},MA.sprites.icon(prize),
-            t('지역 보상 · ','Region reward · ')+MA.relics.label(prize)) : null];
+        return MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
       }, replay);
       return;
     }
@@ -428,7 +426,7 @@
       return;
     }
     if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
-      MA.challenge.ready(id,n) ? t('획득한 XP와 골드가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes XP and gold and may relock regional equipment.') :
+      MA.challenge.ready(id,n) ? t('획득한 XP와 골드가 차감돼요. 얻은 장비는 유지돼요.', 'XP and gold are removed. Collected gear stays yours.') :
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
     if (!funded() || !(n in (A.progress.cleared[id] || {}))) return;
     if (!A.map.canRead(id)) return;

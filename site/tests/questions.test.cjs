@@ -58,7 +58,7 @@ for (const key of MA.challenge.assignments()) {
 }
 assert.ok(covered >= 643 && prompts.size >= 1660);
 const df=MA.challenge.bank('df',3), fr=MA.challenge.bank('fraleigh',14);
-assert.equal(df.length,39);
+assert.equal(df.length,44);
 assert.equal(fr.length,26);
 assert.ok(fr.every(q=>df.some(d=>d.id===q.id)));
 for(let seed=1;seed<=40;seed++){
@@ -66,7 +66,7 @@ for(let seed=1;seed<=40;seed++){
   const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   const a=MA.challenge.draw('df',3,rng);
   assert.equal(a.length,5);
-  assert.equal(new Set(a.map(q=>q.topic)).size,3);
+  assert.equal(new Set(a.map(q=>q.topic)).size,4);
   assert.equal(new Set(MA.challenge.draw('fraleigh',14,rng).map(q=>q.topic)).size,2);
 }
 const api=MA.challenge;

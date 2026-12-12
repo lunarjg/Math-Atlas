@@ -9,24 +9,27 @@ Source of truth: `site/questions/boss-classification.js`. Parent snapshot `5ab82
 
 ## Current results
 
-Of **4,807 distinct assigned prompts**, 3,278 are chapter-only, 1,278 are shared
-and 251 are synthesis candidates. 410 books across 56 fields have candidates.
+Of **5,448 distinct assigned prompts**, 3,875 are chapter-only, 1,292 are shared
+and 281 are synthesis candidates. 413 books across 56 fields have candidates.
 A field encounter needs at least 15 distinct candidates and a distinct assignment
-for every book. 37 fields meet both conditions before map access is checked.
+for every book. 38 fields meet both conditions before map access is checked.
 
-The tutorial review moved 77 distinct existing prompts (106 IDs including aliases)
-into the shared pool. No questions or chapter mappings were added. All six starting
-fields can supply a field encounter. Run `node tools/audit-battles.cjs` to inspect
-the book assignments and gaps using the campaign's primary fields.
+The tutorial review moved 77 existing prompts (106 IDs including aliases)
+into the shared pool. All six starting fields can supply a field encounter.
+The five new coastal banks offer 624 bilingual questions including 30 multi-step
+synthesis candidates. A further 75 bilingual numerical exercises cover specific
+book chapters. Of the new 699 questions, 58 are only available through regional
+practice until their chapters have enough distinct families. Run
+`node tools/audit-battles.cjs` for assignment gaps.
 
 | Area | Books | Candidate books | Distinct candidates | Matched books | Missing |
 |---|---:|---:|---:|---:|---:|
 | 기초·논리 | 40 | 38 | 105 | 38 | 2 |
-| 조합론 섬 | 8 | 8 | 55 | 8 | 0 |
-| 대수학 | 59 | 54 | 272 | 54 | 5 |
+| 조합론 섬 | 8 | 8 | 61 | 8 | 0 |
+| 대수학 | 59 | 54 | 280 | 54 | 5 |
 | 표현론 | 34 | 31 | 66 | 31 | 3 |
-| 해석학 | 106 | 102 | 419 | 101 | 5 |
-| 기하·위상 | 82 | 72 | 449 | 72 | 10 |
+| 해석학 | 106 | 102 | 427 | 101 | 5 |
+| 기하·위상 | 82 | 75 | 471 | 75 | 7 |
 | 정수론 | 31 | 30 | 111 | 30 | 1 |
 | 응용수학 | 36 | 36 | 83 | 36 | 0 |
 | 튜토리얼 섬 | 39 | 39 | 133 | 39 | 0 |

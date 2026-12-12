@@ -31,8 +31,15 @@ for (const group of groups) {
   for (const [book,n] of available.slice(0,12)) {
     p=G.clearStage(p,book,n);
     assert.equal(R.count(group,G.clearStage(p,book,n)),R.count(group,p));
-    const reward=R.reward(cat,p,book.primary);
-    if (!reward)continue;
+    assert.equal(R.roll(cat,p,book.primary,()=>.99).progress,p);
+    const expected=group.rewards.find(i=>i.need===R.count(group,p));
+    if (!expected) continue;
+    assert(!R.owned(cat,p,expected.kind).includes(expected));
+    assert.equal(R.roll(cat,p,book.primary,()=>expected.chance/100).progress,p);
+    const {item:reward,progress}=R.roll(cat,p,book.primary,()=>0);
+    assert.equal(reward,expected);
+    assert.equal(R.roll(cat,progress,book.primary,()=>0).progress,progress);
+    p=progress;
     const field=group.area.fields[0];
     if (reward.kind==='armor') {
       p=B.equip(cat,p,reward.id);
@@ -59,6 +66,13 @@ for (const group of groups) {
   assert.equal(L.equipped(cat,drop).id,p.weapon);
   assert.equal(B.account(cat,drop).armor.id,p.armor);
 }
+const legacy=G.clearStage(G.empty(),cat.byId.get('leon'),2);
+delete legacy.relics;
+const migrated=B.restore(cat,G.normalize(legacy));
+assert.deepEqual(migrated.relics,['armor.algebra.0']);
+assert.deepEqual(B.restore(cat,G.normalize(migrated)).relics,migrated.relics);
+const miss=G.clearStage(G.empty(),cat.byId.get('leon'),2);
+assert.deepEqual(B.restore(cat,G.normalize(miss)).relics,[]);
 assert.equal(reached.size,36);
 const report=audit();
 for(const scope of [...report.fields,...report.continents,report.final]) {
@@ -66,6 +80,6 @@ for(const scope of [...report.fields,...report.continents,report.final]) {
   assert.ok(L.catalog(cat).has(scope.id));
 }
 const open=cat.categories.filter(f=>cat.books.some(b=>b.primary===f.key&&b.stages.some(s=>MA.challenge.ready(b.id,s.n))));
-console.log('PASS 5451 residents, 36 reachable monster variants, 65 bosses, 72 milestones and ledger isolation');
+console.log('PASS 5451 residents, 36 reachable monster variants, 65 bosses, 72 regional drops and ledger isolation');
 console.log('Currently accessible weapon sources:',open.length,'chapter fields,',report.fields.filter(f=>f.covered).length,
-  'field bosses,',report.continents.filter(a=>a.covered).length,'region bosses, 36 milestones');
+  'field bosses,',report.continents.filter(a=>a.covered).length,'region bosses, 36 regional weapons');

@@ -39,6 +39,8 @@ MA.game = (() => {
   const paths = [
     {intro:'basic-analysis', bosses:['calculus'], next:['complex','measure']},
     {intro:'point-set', bosses:['proofs'], next:['alg-top']},
+    {intro:'combinatorics', bosses:['discrete'], next:[]},
+    {intro:'diff-geom', bosses:['intro-linear'], next:[]},
     {intro:'general-algebra', bosses:['intro-linear','discrete'], next:['commutative']}
   ];
   const previews = [
@@ -68,7 +70,7 @@ MA.game = (() => {
   }
 
   // ---- progress ----
-  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {}, bossWins: [] });
+  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {}, bossWins: [], relics: [] });
   function validProgress(p) {
     if (!p || typeof p !== 'object' || p.format !== 'math-atlas-progress' || p.version !== 1) return false;
     if (!p.cleared || typeof p.cleared !== 'object' || Array.isArray(p.cleared)) return false;
@@ -90,6 +92,8 @@ MA.game = (() => {
   function normalize(p) {
     const validBoss = x => typeof x === 'string' && /^(final|(field|continent)\.[a-z0-9._-]{1,80})$/.test(x);
     return { ...empty(), ...p, started: p.started || {},
+      relics: p.relics===undefined ? undefined : Array.isArray(p.relics) ?
+        [...new Set(p.relics.filter(id=>typeof id==='string' && /^(armor|weapon)\.[a-z0-9-]+\.[0-3]$/.test(id)))] : [],
       bossWins: Array.isArray(p.bossWins) ? [...new Set(p.bossWins.filter(validBoss))] : [],
       warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [],
       tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) };
@@ -299,7 +303,7 @@ MA.game = (() => {
     const order = map.regions.map(r => r.key), challenges = [];
     // Prefer a reachable prerequisite. Never suggest travelling through fog.
     for (const route of routes) {
-      const k = route.open ? (route.clears<3 ? route.intro : null) : route.bosses.find(b=>!route.won.includes(b));
+      const k = route.open ? (route.next.length && route.clears<3 ? route.intro : null) : route.bosses.find(b=>!route.won.includes(b));
       if (k) challenges.push({field:k,reason:state(k),starter:starter(k,map)});
     }
     const lockedKeys = cat.frontier ? [] : order.filter(k => state(k) === 'locked');

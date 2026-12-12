@@ -115,14 +115,26 @@ for (const unlocked of [false,true]) {
     for (const id of ['df','pugh','munkres']) progress.cleared[id]={1:20,2:20,3:20};
   }
   const map=MA.game.summarize(catalog,progress), chart=MA.world.generate(catalog,map);
-  assert.equal(chart.books.size,unlocked?112:39);
+  assert.equal(chart.books.size,unlocked?136:39);
   assert.equal(chart.chartKey,map.chartKey);
   for (const b of catalog.books) assert.equal(chart.books.has(b.id),map.canRead(b.id),b.id);
   for (const p of chart.provinces) assert.equal(!!p.fog,map.unexploredLand(p.key));
   for (const r of chart.roads) assert(chart.books.has(r.from) && chart.books.has(r.to));
   for (const st of chart.books.values()) assert.equal(MA.world.hit(chart,st.x,st.y).province,st.province);
+  if (unlocked) {
+    const coast=['basic-analysis','point-set','diff-geom','general-algebra'];
+    const keys=chart.provinces.map(p=>p.key);
+    const borders=new Set();
+    for(let i=0;i<chart.prov.length;i++) {
+      const a=chart.prov[i], b=chart.prov[i+1];
+      if(a && b && a!==b && !chart.isWater(chart.cls[i]) && !chart.isWater(chart.cls[i+1]))
+        borders.add(keys[a-1]+' '+keys[b-1]);
+    }
+    for(let i=1;i<coast.length;i++)assert(borders.has(coast[i-1]+' '+coast[i]),coast[i]);
+  }
   const island=chart.conts.find(c=>c.key==='combinatorics');
   assert.equal(island.provinces.length,5);
-  assert(island.provinces.every(p=>p.fog && !p.books.length && map.game.fields.get(p.key).soon));
+  assert.equal(!!island.provinces.find(p=>p.key==='combinatorics').fog,!unlocked);
+  assert(island.provinces.filter(p=>p.key!=='combinatorics').every(p=>p.fog && !p.books.length && map.game.fields.get(p.key).soon));
 }
 console.log('PASS campaign omits locked settlements and roads, retains four sealed island previews');

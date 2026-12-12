@@ -257,16 +257,35 @@ MA.art = (() => {
 
   // Stack scalloped banks from back to front. Keep the same white highlights
   // at night. All offsets depend on the chart grid so neighbouring clouds stay put.
-  function paintClouds(s,{W,H,prov},locked) {
-    const tones=[0xb0c8da,0xc4dae9,0xd8e9f3,0xeaf4fa,0xf7fcff,0xffffff];
+  const tones=[0xb0c8da,0xc4dae9,0xd8e9f3,0xeaf4fa,0xf7fcff,0xffffff];
+  function cloudSprite() {
+    const tile=surface(168,112), c=document.createElement('canvas');
+    c.width=tile.w; c.height=tile.h;
+    drawBanks(tile,[[84,46,40]],tones);
+    const ctx=c.getContext('2d'), img=toImageData(tile,ctx);
+    for (let i=0;i<tile.px.length;i++) if (!tile.px[i]) img.data[i*4+3]=0;
+    ctx.putImageData(img,0,0);
+    return c;
+  }
+  function paintClouds(s,world,locked) {
+    const {W,H,prov}=world;
+
     const hidden = new Uint8Array(Math.max(...locked)+1);
     for (const index of locked) hidden[index]=1;
     const banks=[];
+    const open=(x,y)=>prov[y*W+x] && !hidden[prov[y*W+x]];
+    function nearLand(x,y,r) {
+      return open(x-r,y)||open(x+r,y)||open(x,y-r)||open(x,y+r)||
+        open(x-r,y-r)||open(x-r,y+r)||open(x+r,y-r)||open(x+r,y+r);
+    }
     for (let y=0;y<H;y+=56) for (let x=(y/56%2)*55;x<W;x+=110) {
       const cx=x+hash(x,y,31)%27-13,cy=y+hash(x,y,32)%23-11;
       if (cx<0 || cy<0 || cx>=W || cy>=H || !hidden[prov[cy*W+cx]]) continue;
       const a=33+hash(x,y,33)%24;
-      banks.push([cx,cy,a]);
+      // Keep the entire silhouette. Scale tufts near a frontier instead
+      // of clipping their pixels to the province ownership mask.
+      const r=nearLand(cx,cy,32) ? 14 : nearLand(cx,cy,66) ? 23 : a;
+      banks.push([cx,cy,r]);
     }
     // Stitch the gaps along narrow coastlines with smaller tufts.
     for (let y=0;y<H;y+=24) for (let x=0;x<W;x+=30) {
@@ -274,7 +293,16 @@ MA.art = (() => {
       if (hidden[prov[i]] && (!prov[i-22] || !prov[i+22] || !prov[i-W*22] || !prov[i+W*22]))
         banks.push([x,y,18+hash(x,y,41)%16]);
     }
+    for (let y=0;y<H;y+=22) for (let x=0;x<W;x+=26) {
+      if (hidden[prov[y*W+x]] && nearLand(x,y,16)) banks.push([x,y,14+hash(x,y,55)%12]);
+    }
     banks.sort((a,b)=>a[1]-b[1]);
+    for(let i=0;i<prov.length;i++) if(hidden[prov[i]]) s.px[i]=tones[2];
+    world.clouds=banks.map(([x,y,r])=>({x,y,r,key:world.provinces[prov[y*W+x]-1].key}));
+    drawBanks(s,banks,tones);
+  }
+  function drawBanks(s,banks,tones) {
+    const W=s.w,H=s.h;
     function puff(cx,cy,rx,ry,shade) {
       for (let dy=-ry;dy<=ry;dy+=2) {
         const span=2*Math.round(rx*.5*Math.sqrt(1-(dy/ry)**2));
@@ -285,14 +313,12 @@ MA.art = (() => {
           if (y<0 || y>=H) continue;
           for (let x=x0;x<=x1;x++) {
             const i=y*W+x;
-            if (prov[i] && !hidden[prov[i]]) continue;
             const u=(x-cx)/rx+.14, v=k+.86, d=u*u+.62*v*v;
             s.px[i]=tones[shade ? 0 : d<.33 ? 5 : d<.68 ? 4 : d<1.07 ? 3 : d<1.56 ? 2 : 1];
           }
         }
       }
     }
-    for (let i=0;i<prov.length;i++) if (hidden[prov[i]]) s.px[i]=tones[2];
     for (const shade of [true,false]) for (const [x,y,r] of banks) {
       const cy=y+(shade?7:0);
       puff(x,cy,r+6,r,shade);
@@ -308,7 +334,7 @@ MA.art = (() => {
     s.px.set(base.px);
     const locked = new Set(world.provinces.map((p,i) => p.fog || map.unexploredLand(p.key) ? i+1 : 0).filter(Boolean));
     if ([...locked].some(i=>!world.provinces[i-1].fog)) paintClouds(s,world,locked);
-    // Sea lanes connect the tutorial's harbours with the three northern gates.
+    // Sea lanes connect the tutorial's harbours with the northern gates.
     for (const route of map.game.routes) {
       const port=world.provinces.find(p=>p.key===route.intro);
       const source=world.provinces.find(p=>p.key===route.bosses[0]);
@@ -367,5 +393,5 @@ MA.art = (() => {
     rows.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const col = colors[row[i]]; if (col === undefined) continue; g.fillStyle = typeof col === 'string' ? col : MA.util.css(col); g.fillRect(i * scale, j * scale, scale, scale) } });
     return c.toDataURL();
   }
-  return { seaTile, DAY, NIGHT, ERAS, BUILDINGS, HUT, FLAG, PADLOCK, SIGNPOST, GLYPH, surface, paintBase, paintDynamic, toImageData, spriteURL, night };
+  return { cloudSprite, seaTile, DAY, NIGHT, ERAS, BUILDINGS, HUT, FLAG, PADLOCK, SIGNPOST, GLYPH, surface, paintBase, paintDynamic, toImageData, spriteURL, night };
 })();

@@ -172,7 +172,7 @@ MA.ui = (() => {
             ? h('button', { type: 'button', class: 'chip', 'aria-label': tr(s.title + ' 완료 취소', 'Undo completion of ' + s.title), onclick: () => A.toggleStage(id, s.n, false) }, tr('완료 ✓', 'Cleared ✓'))
             : MA.challenge.ready(id, s.n)
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
-              : h('small', { class: 'pending-bank' }, MA.challenge.bank(id, s.n) ? tr('5문제 전투 준비 중', '5-question battle pending') : tr('출제 준비 중', 'Questions pending')),
+              : h('small', { class: 'pending-bank' }, 'Update Soon'),
           h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
           h('span', { class: 'name' },
             s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
@@ -206,6 +206,8 @@ MA.ui = (() => {
     return [
       heading(MA.lang.field(r), tr(r.en, null)),
       h('p',{class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+key)),
+      MA.coast.fields.has(key) ? h('button',{type:'button',class:'px-btn primary','data-practice':key,
+        onclick:()=>MA.battleUI.practice(A,key)},tr('연습 전투 · 5문제 / ','Practice · 5 of ')+MA.coast.fields.get(key).size) : null,
       routeGuide(A,key),
       MA.battleUI.panel(A, key),
       era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
@@ -248,6 +250,9 @@ MA.ui = (() => {
     if (!routes.length) return null;
     return h('div',{class:'route-guide'},routes.map(route=>{
       const {intro,bosses,open,won,next,clears}=route;
+      if (open && !next.length) return h('div',{class:'route-line'},'✓ ',
+        h('button',{type:'button',class:'px-link',onclick:()=>A.openField(intro,{fly:true})},MA.lang.field(A.map.region(intro))),
+        tr(' 개방',' unlocked'));
       const goals=open ? next : [intro], steps=open ? [intro] : bosses;
       return h('div',{class:'route-line'},
         h('span',null,steps.map(k=>h('button',{type:'button',class:'px-link',onclick:()=>A.openField(k,{fly:true})},
@@ -261,7 +266,7 @@ MA.ui = (() => {
     const t = A.map.game.tutorial; if (!t.steps.length) return null;
     const skipped = A.progress.tutorial === 'skipped';
     if (compact) {
-      if (skipped || A.map.game.routes.every(r=>r.open && r.clears>=3)) return null;
+      if (skipped || A.map.game.routes.every(r=>r.open && (!r.next.length || r.clears>=3))) return null;
       return [routeGuide(A),h('button',{class:'px-link',type:'button',onclick:()=>A.skipTutorial(true)},tr('안내 숨기기','Hide guide'))];
     }
     const items = t.steps.map((q, i) => q.done ? h('li', { class: 'tut done' }, '✓ ' + q.name)
