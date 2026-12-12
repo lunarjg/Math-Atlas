@@ -379,7 +379,16 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   assert.equal(saved.revision,2);
   assert.equal((await put(data)).status,409);
   assert.equal((await put({...data,progress:{...progress,title:'x'.repeat(524288)}})).status,413);
+  // A long-running save (hundreds of cleared chapters) is far above the 4 KB limit of other requests.
+  const big={...progress,cleared:Object.fromEntries(Array.from({length:900},(_,i)=>['book'+i,{1:20,2:20}]))};
+  assert.ok(JSON.stringify(big).length>16384);
+  const large=await put({...data,revision:2,progress:big});
+  assert.equal(large.status,200);
+  assert.equal(large.data.revision,3);
+  const savedLarge=(await read(a.cookie)).data;
+  assert.deepEqual(savedLarge.progress.cleared,big.cleared);
+  assert.ok(saved.revision<savedLarge.revision);
   await f.stop();
   f=await fixture(t,database);
-  assert.deepEqual((await read(a.cookie)).data,saved);
+  assert.deepEqual((await read(a.cookie)).data,savedLarge);
 });

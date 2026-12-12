@@ -92,7 +92,12 @@ MA.combat = (() => {
     let index=s.index+1;
     // With only the seal reserve left, skip books already sealed.
     while (guarded && enough && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
-    const status=playerHP===0?'dead':bossHP===0?'victory':index>=s.questions.length?'retry':'active';
+    // Stop as soon as the questions left cannot supply the missing correct answers or seals,
+    // instead of asking questions that can no longer lead to a victory.
+    const left=s.questions.slice(index);
+    const reachable=remaining===0 || (left.length>=remaining &&
+      s.requiredBooks.every(id=>sealed.has(id)||left.some(q=>q.bookId===id)));
+    const status=playerHP===0?'dead':bossHP===0?'victory':!left.length||!reachable?'retry':'active';
     return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,guarded,sealedBooks:Object.freeze([...sealed]),
       deadline:status==='active'?now+s.questions[index].seconds*1000:null,lastAt:now,
       last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss})});

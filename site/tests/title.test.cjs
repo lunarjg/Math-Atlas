@@ -137,6 +137,9 @@ async function main() {
       check(await page.locator('#intro-remember').isChecked(), '"remember me" is on by default');
       check(await page.locator('#intro-username').inputValue() === 'title_alice', 'a remembered username is filled in after signing out');
       check(await page.evaluate(() => !localStorage.getItem('math-atlas-remember-v1').includes('PASSWORD') && !JSON.parse(localStorage.getItem('math-atlas-remember-v1')).password), 'the password is never stored by the page');
+      await page.reload();
+      await page.locator('#intro .intro-form').waitFor();
+      check(await page.locator('#intro-username').inputValue() === 'title_alice', 'a reload after signing out shows the title again, not a guest lobby');
       await page.fill('#intro-username', 'title_alice');
       await page.fill('#intro-password', PASSWORD);
       await page.click('.intro-go');

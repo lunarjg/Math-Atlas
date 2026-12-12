@@ -17,14 +17,21 @@ MA.battleUI = (() => {
       if (answers > 0) needed.push(tr('정답 '+answers+'개', answers+' correct'));
       if (seals > 0) needed.push(tr('인장 '+seals+'개', seals+' seal'+(seals===1?'':'s')));
     }
-    const hp = (side, name, value, max) => h('strong', {'data-hp':side}, name + ' HP ' + value,
-      h('span', {class:'hp-track', 'aria-hidden':'true'}, h('span', {style:'width:' + value / max * 100 + '%' + (value ? ';min-width:2px' : '')})));
+    // Two gauges face each other like the duellists on the canvas; goals sit between them as tokens.
+    const hp = (side, name, value, max) => h('strong', {'data-hp':side, class:'gauge'},
+      h('span', {class:'gauge-name'}, name + ' HP '), h('span', {class:'gauge-value'}, String(value)),
+      h('span', {class:'hp-track', 'aria-hidden':'true', 'data-low':value > 0 && value / max <= .25},
+        h('span', {style:'width:' + value / max * 100 + '%' + (value ? ';min-width:2px' : '')})));
+    const goal = (cls, text, done) => h('strong', {class:'goal ' + cls, 'data-done':done}, text);
+    const goals = [
+      state.minimum ? goal('field-score', tr('정답 ','Correct ')+state.correctCount+'/'+state.minimum, state.correctCount >= state.minimum) : null,
+      boss ? goal('seals', tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length, state.sealedBooks.length >= state.requiredBooks.length) : null
+    ].filter(Boolean);
     return h('div', {class:'battle-stats', 'aria-live':'polite'},
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
       h('small',{class:'enemy-name'},MA.bestiary.name(state.enemy)),
-      state.minimum ? h('strong',{class:'field-score'},tr('정답 ','Correct ')+state.correctCount+'/'+state.minimum) : null,
-      boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null,
+      goals.length ? h('div', {class:'battle-goals'}, goals) : null,
       needed.length ? h('strong',{class:'battle-guard'},tr('보호막 해제까지 ', 'Shield remaining · ')+needed.join(' · ')) : null);
   }
 
@@ -67,7 +74,7 @@ MA.battleUI = (() => {
         h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
         h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), MA.mathText.render(shown(q,'choice',choice)))));
-    const timer = state.bossId ? h('strong', {role:'timer'}) : null;
+    const timer = state.bossId ? h('strong', {role:'timer', class:'hourglass'}) : null;
     const body = h('div', {class:'quiz', 'data-question':q.id, 'data-book':q.bookId}, stats(state), arena.canvas,
       h('p', {class:'battle-source'}, timer,
         q.difficulty ? h('strong',null,[null,tr('기초','Easy'),tr('중급','Medium'),tr('심화','Hard')][q.difficulty]+' · ') : null, source),
@@ -87,10 +94,15 @@ MA.battleUI = (() => {
       box.scrollTop = 0;
       if (timer) {
         guardRetreat(box,close);
+        const total = Math.max(1, Math.round((state.deadline - now()) / 1000));
         const update = () => {
           const left = Math.ceil((state.deadline - now()) / 1000);
           if (left <= 0) close('timeout');
-          else timer.textContent = left + tr('초 · ', 's · ');
+          else {
+            timer.textContent = left + tr('초', 's');
+            timer.style.setProperty('--left', Math.min(1, left / total));
+            timer.toggleAttribute('data-urgent', left <= 10);
+          }
         };
         update();
         interval = setInterval(update, 200);
@@ -118,7 +130,8 @@ MA.battleUI = (() => {
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
-    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over') : tr('문항 소진', 'Deck exhausted');
+    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over')
+      : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);

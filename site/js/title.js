@@ -135,6 +135,8 @@
 
   // ---- the screen ----
   function open() {
+    // Back on the title (for example after signing out), a reload must show it again.
+    try { sessionStorage.removeItem(KEY) } catch { }
     const hooks = {};
     const state = { view: 'checking', user: null, publicSignup: false, error: '', entered: false, ready: false, percent: 0, values: {} };
     let enter;

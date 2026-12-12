@@ -52,6 +52,22 @@ let retry=C.start({...cfg,bossHP:1000},0);
 for(const item of q)retry=C.resolve(retry,item.id,true,retry.lastAt+1000,noCrit);
 assert.equal(retry.status,'retry');
 assert.equal(C.victoryReward(retry,[]),null);
+// A field deck with no spare question ends at the first miss instead of asking 14 hopeless questions.
+const tight=Array.from({length:15},(_,i)=>({id:'t.'+i,bookId:i%2?'a':'b',seconds:30}));
+let field=C.start({...cfg,kind:'field',questions:tight,bossHP:100},0);
+field=C.resolve(field,'t.0',false,1000,noCrit);
+assert.equal(field.status,'retry');
+assert.equal(field.deadline,null);
+// One spare question still allows one miss.
+let spareField=C.start({...cfg,kind:'field',questions:[...tight,{id:'t.15',bookId:'a',seconds:30}],bossHP:100},0);
+spareField=C.resolve(spareField,"t.0",false,1000,noCrit);
+assert.equal(spareField.status,"active");
+for(const item of spareField.questions.slice(1))spareField=C.resolve(spareField,item.id,true,spareField.lastAt+1000,noCrit);
+assert.equal(spareField.status,"victory");
+// The last question of a book that has no seal yet cannot be missed either.
+let seal=C.start({...cfg,questions:[{id:'s.b',bookId:'b',seconds:30},{id:'s.a1',bookId:'a',seconds:30},{id:'s.a2',bookId:'a',seconds:30}],bossHP:1000},0);
+seal=C.resolve(seal,'s.b',false,1000,noCrit);
+assert.equal(seal.status,'retry');
 assert.equal(C.continentReady(['x','y'],['x']),false);
 assert.equal(C.continentReady(['x','y'],['y','x']),true);
 assert.equal(C.continentReady([],[]),false);

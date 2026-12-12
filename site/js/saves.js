@@ -13,6 +13,8 @@ MA.saves = (() => {
     saved:t('계정에 자동 저장돼요.','Autosaved to your account.'),
     pending:t('계정에 저장 중…','Saving to your account…'),
     offline:t('기기에 저장했어요. 연결되면 다시 시도해요.','Saved on this device. Will retry when connected.'),
+    signin:t('기기에 저장했어요. 다시 로그인하면 계정에 이어서 저장돼요.','Saved on this device. Sign in again to keep saving to your account.'),
+    rejected:t('기기에 저장했어요. 계정 서버가 이 기록을 받지 않았어요.','Saved on this device. The account server did not accept this save.'),
     conflict:t('다른 기기의 기록과 달라요. 두 기록 중 하나를 선택해 주세요.','Progress differs between devices. Choose which save to keep.'),
     failed:t('기기에 저장할 수 없어요. 저장 공간을 확인해 주세요.','Device save failed. Check available storage.')
   })[s?.state || 'device'];
@@ -56,8 +58,10 @@ MA.saves = (() => {
       } catch (err) {
         if (slot!==s) return;
         if (err.status===409) return conflict(s);
-        if (s.state!=='failed') state(s,'offline');
-        if (!err.status || err.status>=500) schedule(s,15000);
+        // Only network and server errors retry on their own; a refused save says why and offers a retry.
+        const retry=!err.status || err.status>=500;
+        if (s.state!=='failed') state(s,retry?'offline':err.status===401?'signin':'rejected');
+        if (retry) schedule(s,15000);
       } finally { s.sending=null }
     })();
     return s.sending;
@@ -146,7 +150,7 @@ MA.saves = (() => {
       h('span',{role:'status'},status(s)));
     const action=(label,onclick)=>row.append(h('button',{class:'px-btn',type:'button',onclick},label));
     if (s?.state==='conflict') action(t('기록 선택','Choose save'),()=>download(s,true));
-    else if (s?.state==='offline') action(t('다시 시도','Retry'),()=>s.dirty?flush(s):download(s));
+    else if (['offline','signin','rejected'].includes(s?.state)) action(t('다시 시도','Retry'),()=>s.dirty?flush(s):download(s));
     if (s?.state==='saved' && !s.revision) {
       const guest=game.load();
       if (Object.keys(guest.started).length || Object.keys(guest.cleared).length || guest.bossWins.length) {

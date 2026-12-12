@@ -27,7 +27,7 @@ async function body(req, keys, optional = [], maxBytes = 4096) {
   const chunks=[];
   for await (const chunk of req.iterator({destroyOnReturn:false})) {
     size += chunk.length;
-    if (size>4096) { req.resume(); throw new HttpError(413, '요청 내용이 너무 커요.'); }
+    if (size>maxBytes) { req.resume(); throw new HttpError(413, '요청 내용이 너무 커요.'); }
     chunks.push(chunk);
   }
   let data;
