@@ -7040,5 +7040,1045 @@ MA.quizEnglish.register({
       "When every vertex is matched",
       "When there are no edges outside \\(M\\)"
     ]
+  },
+  "di-ordinary.legacy-1": {
+    "source": [
+      "크기가 양수인 구조 클래스 A의 보통생성함수가 A(z)다. A-구조의 유한 순서열(빈 열 포함)의 생성함수는?",
+      "길이 k에 대한 A(z)ᵏ을 모두 더한 기하급수다.",
+      "1/(1−A(z))",
+      "exp(A(z))",
+      "1+A(z)만"
+    ],
+    "en": [
+      "Let \\(A(z)\\) be the ordinary generating function of a class of positive-size structures. What is the generating function for finite sequences of these structures, including the empty sequence?",
+      "Sum the geometric series of contributions \\(A(z)^k\\) from sequences of length \\(k\\).",
+      "\\(1/(1-A(z))\\)",
+      "\\(\\exp(A(z))\\)",
+      "Only \\(1+A(z)\\)"
+    ]
+  },
+  "di-ordinary.legacy-2": {
+    "source": [
+      "순서 있는 두 구조 (a,b)의 크기를 두 크기의 합으로 정의하면 보통생성함수는?",
+      "합성곱 계수가 크기 분할에 따른 두 선택을 센다.",
+      "A(z)B(z)",
+      "A(z)+B(z)",
+      "A(z)∘B(z)"
+    ],
+    "en": [
+      "If the size of an ordered pair \\((a,b)\\) is the sum of its component sizes, what is its ordinary generating function?",
+      "The convolution counts pairs across all splits of the total size.",
+      "\\(A(z)B(z)\\)",
+      "\\(A(z)+B(z)\\)",
+      "\\(A(z)\\circ B(z)\\)"
+    ]
+  },
+  "di-ordinary.legacy-3": {
+    "source": [
+      "서로 겹치지 않는 두 클래스의 합집합의 보통생성함수는?",
+      "크기 n인 대상 수를 겹침 없이 더한다.",
+      "A(z)+B(z)",
+      "A(z)B(z)",
+      "A(z)/B(z)"
+    ],
+    "en": [
+      "What is the ordinary generating function of the disjoint union of two classes?",
+      "Add the object counts for each size \\(n\\) without double-counting.",
+      "\\(A(z)+B(z)\\)",
+      "\\(A(z)B(z)\\)",
+      "\\(A(z)/B(z)\\)"
+    ]
+  },
+  "di-ordinary.legacy-4": {
+    "source": [
+      "한 칸짜리 타일과 두 칸짜리 타일로 만든 유한 순서열의 생성함수는?",
+      "타일 하나의 생성함수 z+z²에 순서열 구성을 쓴다.",
+      "1/(1−z−z²)",
+      "1/((1−z)(1−z²))",
+      "1+z+z²"
+    ],
+    "en": [
+      "What is the generating function for finite sequences of tiles of lengths one and two?",
+      "Apply the sequence construction to the single-tile generating function \\(z+z^2\\).",
+      "\\(1/(1-z-z^2)\\)",
+      "\\(1/((1-z)(1-z^2))\\)",
+      "\\(1+z+z^2\\)"
+    ]
+  },
+  "di-ordinary.legacy-5": {
+    "source": [
+      "생성함수 A(z)=1/(1−z)²의 zⁿ 계수는?",
+      "두 기하급수의 곱에서 두 지수의 합이 n인 경우는 n+1개다.",
+      "n+1",
+      "n!",
+      "2ⁿ"
+    ],
+    "en": [
+      "What is the coefficient of \\(z^n\\) in \\(A(z)=1/(1-z)^2\\)?",
+      "The product of two geometric series has \\(n+1\\) pairs of exponents that sum to \\(n\\).",
+      "\\(n+1\\)",
+      "\\(n!\\)",
+      "\\(2^n\\)"
+    ]
+  },
+  "di-labelled.legacy-1": {
+    "source": [
+      "크기 n의 표지 구조 수가 aₙ일 때 지수생성함수의 zⁿ 계수는?",
+      "표지 선택의 이항계수를 곱에 반영하기 위해 팩토리얼로 정규화한다.",
+      "aₙ/n!",
+      "aₙ",
+      "n!aₙ"
+    ],
+    "en": [
+      "If there are \\(a_n\\) labeled structures of size \\(n\\), what is the coefficient of \\(z^n\\) in the exponential generating function?",
+      "Normalizing by factorials builds the binomial factors for distributing labels into products.",
+      "\\(a_n/n!\\)",
+      "\\(a_n\\)",
+      "\\(n!a_n\\)"
+    ]
+  },
+  "di-labelled.legacy-2": {
+    "source": [
+      "서로 구별되는 n개 라벨을 크기 k의 첫 요소와 나머지 둘째 요소에 배분하는 선택 수는?",
+      "첫 요소가 사용할 k개의 라벨을 고르면 둘째 라벨은 정해진다.",
+      "C(n,k)",
+      "k!",
+      "nᵏ"
+    ],
+    "en": [
+      "How many ways can you distribute \\(n\\) distinct labels between a first component of size \\(k\\) and a second component using the rest?",
+      "Choosing the \\(k\\) labels for the first component determines the remaining labels.",
+      "\\(\\binom nk\\)",
+      "\\(k!\\)",
+      "\\(n^k\\)"
+    ]
+  },
+  "di-labelled.legacy-3": {
+    "source": [
+      "양의 크기 표지 구조의 클래스 B로 만든 순서 없는 집합 SET(B)의 지수생성함수는?",
+      "k개 성분의 순서를 잊는 계수 1/k!로 B(z)ᵏ을 더한다.",
+      "exp(B(z))",
+      "1/(1−B(z))",
+      "log(1−B(z))"
+    ],
+    "en": [
+      "What is the exponential generating function for \\(\\mathrm{SET}(B)\\), the unordered sets of positive-size labeled \\(B\\)-structures?",
+      "Sum \\(B(z)^k/k!\\), dividing by \\(k!\\) to forget the order of the components.",
+      "\\(\\exp(B(z))\\)",
+      "\\(1/(1-B(z))\\)",
+      "\\(\\log(1-B(z))\\)"
+    ]
+  },
+  "di-labelled.legacy-4": {
+    "source": [
+      "n≥1개 라벨의 순환 순열은 (n−1)!개다. 비어 있지 않은 순환의 지수생성함수는?",
+      "계수 (n−1)!/n!=1/n을 모두 더한다.",
+      "log(1/(1−z))",
+      "1/(1−z)",
+      "exp(z)−1"
+    ],
+    "en": [
+      "There are \\((n-1)!\\) cyclic permutations of \\(n\\ge1\\) labels. What is the exponential generating function for nonempty cycles?",
+      "The normalized coefficient is \\((n-1)!/n!=1/n\\).",
+      "\\(\\log(1/(1-z))\\)",
+      "\\(1/(1-z)\\)",
+      "\\(\\exp(z)-1\\)"
+    ]
+  },
+  "di-labelled.legacy-5": {
+    "source": [
+      "모든 순열의 지수생성함수가 1/(1−z)인 이유는?",
+      "지수생성함수는 구조 수를 n!로 나눈 계수를 쓴다.",
+      "크기 n에 n!개 있어 정규화한 계수가 1이다",
+      "순열은 크기마다 하나다",
+      "순열은 항상 단일 사이클이다"
+    ],
+    "en": [
+      "Why is the exponential generating function for all permutations \\(1/(1-z)\\)?",
+      "Exponential generating functions divide the size-\\(n\\) count by \\(n!\\).",
+      "There are \\(n!\\) permutations of size \\(n\\), so the normalized coefficient is \\(1\\).",
+      "There is one permutation of each size.",
+      "Every permutation consists of a single cycle."
+    ]
+  },
+  "di-marking.legacy-1": {
+    "source": [
+      "A(z,u)=Σaₙ,ₖzⁿuᵏ에서 u=1을 대입하면 zⁿ 계수가 나타내는 것은?",
+      "모든 k의 개수를 합한다.",
+      "크기 n인 모든 구조 수",
+      "크기 n에서 매개변수 평균",
+      "매개변수가 0인 구조 수"
+    ],
+    "en": [
+      "In \\(A(z,u)=\\sum a_{n,k}z^nu^k\\), what does the coefficient of \\(z^n\\) count after setting \\(u=1\\)?",
+      "Setting \\(u=1\\) sums the counts over all \\(k\\).",
+      "All structures of size \\(n\\)",
+      "The mean parameter value at size \\(n\\)",
+      "Structures whose parameter is zero"
+    ]
+  },
+  "di-marking.legacy-2": {
+    "source": [
+      "크기 n에서 균등 선택한 구조의 매개변수 확률생성함수는?",
+      "크기 n인 항만 추출하고 전체 구조 수로 나눈다.",
+      "[zⁿ]A(z,u) / [zⁿ]A(z,1)",
+      "A(n,u)/A(n,1)",
+      "[uⁿ]A(1,z)"
+    ],
+    "en": [
+      "What is the probability generating function for the parameter of a uniformly chosen structure of size \\(n\\)?",
+      "Extract the size-\\(n\\) coefficient and divide by the total number of such structures.",
+      "\\(\\dfrac{[z^n]A(z,u)}{[z^n]A(z,1)}\\)",
+      "\\(A(n,u)/A(n,1)\\)",
+      "\\([u^n]A(1,z)\\)"
+    ]
+  },
+  "di-marking.legacy-3": {
+    "source": [
+      "확률생성함수 P(u)에 대해 E[K(K−1)]를 주는 값은?",
+      "두 번 미분하면 계수에 k(k−1)이 붙고 u=1에서 모두 합해진다.",
+      "P″(1)",
+      "P′(1)",
+      "P″(0)"
+    ],
+    "en": [
+      "For a probability generating function \\(P(u)\\), which expression gives \\(\\mathbb E[K(K-1)]\\)?",
+      "Differentiating twice contributes \\(k(k-1)\\) to the term of index \\(k\\); evaluating at \\(1\\) sums the terms.",
+      "\\(P''(1)\\)",
+      "\\(P'(1)\\)",
+      "\\(P''(0)\\)"
+    ]
+  },
+  "di-marking.legacy-4": {
+    "source": [
+      "이진 문자열에서 길이를 z, 1의 개수를 u로 표시한다. 문자열 전체의 생성함수는?",
+      "한 자리의 기여는 0이면 z, 1이면 zu이며 순서열을 취한다.",
+      "1/(1−z−zu)",
+      "1/(1−zu²)",
+      "1/(1−z)(1−u)"
+    ],
+    "en": [
+      "For binary strings, mark length by \\(z\\) and the number of ones by \\(u\\). What is the generating function for all strings?",
+      "One position contributes \\(z\\) for a zero or \\(zu\\) for a one. Then take all sequences.",
+      "\\(1/(1-z-zu)\\)",
+      "\\(1/(1-zu^2)\\)",
+      "\\(1/((1-z)(1-u))\\)"
+    ]
+  },
+  "di-marking.legacy-5": {
+    "source": [
+      "n자리 공정 이진 문자열의 1 개수 확률생성함수 P(u)=((1+u)/2)ⁿ에서 P′(1)은?",
+      "이는 매개변수의 평균이고 각 자리의 기여 평균은 1/2다.",
+      "n/2",
+      "n",
+      "2ⁿ"
+    ],
+    "en": [
+      "For a fair binary string of length \\(n\\), the generating function of the number of ones is \\(P(u)=((1+u)/2)^n\\). What is \\(P'(1)\\)?",
+      "The derivative at \\(1\\) gives the mean, and each position contributes \\(1/2\\) on average.",
+      "\\(n/2\\)",
+      "\\(n\\)",
+      "\\(2^n\\)"
+    ]
+  },
+  "di-poles.legacy-1": {
+    "source": [
+      "1/(1−3z)의 원점 테일러 계수 [zⁿ]은?",
+      "가장 가까운 단순극은 1/3이고 기하급수를 전개한다.",
+      "3ⁿ",
+      "3^(−n)",
+      "n3ⁿ"
+    ],
+    "en": [
+      "What is \\([z^n]\\,1/(1-3z)\\) in the Taylor expansion about zero?",
+      "The nearest pole is simple, at \\(1/3\\); expand the geometric series.",
+      "\\(3^n\\)",
+      "\\(3^{-n}\\)",
+      "\\(n3^n\\)"
+    ]
+  },
+  "di-poles.legacy-2": {
+    "source": [
+      "1/(1−z/ρ)²에서 [zⁿ]는? ρ>0이다.",
+      "이중극의 계수는 (n+1)에 기하 성장 인자를 곱한 값이다.",
+      "(n+1)ρ^(−n)",
+      "ρ^(−2n)",
+      "n²ρⁿ"
+    ],
+    "en": [
+      "For \\(\\rho>0\\), what is \\([z^n](1-z/\\rho)^{-2}\\)?",
+      "The double pole gives an \\(n+1\\) factor times the geometric growth factor.",
+      "\\((n+1)\\rho^{-n}\\)",
+      "\\(\\rho^{-2n}\\)",
+      "\\(n^2\\rho^n\\)"
+    ]
+  },
+  "di-poles.legacy-3": {
+    "source": [
+      "분자와 상쇄가 없는 유리함수의 원점 수렴반경은?",
+      "원점 테일러 급수는 첫 특이점까지 해석적이다.",
+      "원점에서 가장 가까운 극까지의 거리",
+      "모든 극 거리의 평균",
+      "가장 먼 극까지의 거리"
+    ],
+    "en": [
+      "For a rational function with no cancellation of its poles, what is the radius of convergence about zero?",
+      "The Taylor series extends analytically up to the first singularity.",
+      "The distance from zero to the nearest pole",
+      "The mean distance of the poles from zero",
+      "The distance to the farthest pole"
+    ]
+  },
+  "di-poles.legacy-4": {
+    "source": [
+      "1/(1−z²)의 1과 −1 두 지배적 극이 만드는 계수 패턴은?",
+      "동일한 절댓값의 특이점들이 기여해 주기성이 나타난다.",
+      "짝수 차수는 1, 홀수 차수는 0",
+      "모든 계수가 2",
+      "모든 홀수 차수가 −1"
+    ],
+    "en": [
+      "What coefficient pattern is produced by the two dominant poles \\(1,-1\\) of \\(1/(1-z^2)\\)?",
+      "The contributions of singularities at the same distance from zero produce a periodic pattern.",
+      "The even-degree coefficients are \\(1\\), and the odd-degree coefficients are \\(0\\).",
+      "All coefficients are \\(2\\).",
+      "All odd-degree coefficients are \\(-1\\)."
+    ]
+  },
+  "di-poles.legacy-5": {
+    "source": [
+      "ρ가 단순극이고 F(z)의 유수는 r이다. 극항 r/(z−ρ)의 zⁿ 계수는?",
+      "극항을 (−r/ρ)/(1−z/ρ)로 쓴다.",
+      "−rρ^(−n−1)",
+      "rρⁿ",
+      "r·nρ^(−n)"
+    ],
+    "en": [
+      "Suppose \\(F\\) has a simple pole \\(\\rho\\) with residue \\(r\\). What is the coefficient of \\(z^n\\) in the pole term \\(r/(z-\\rho)\\)?",
+      "Rewrite the term as \\((-r/\\rho)/(1-z/\\rho)\\).",
+      "\\(-r\\rho^{-n-1}\\)",
+      "\\(r\\rho^n\\)",
+      "\\(rn\\rho^{-n}\\)"
+    ]
+  },
+  "di-rational-apps.legacy-1": {
+    "source": [
+      "길이 1과 2 타일의 배열 생성함수 1/(1−z−z²)의 양의 지배적 극은?",
+      "분모의 양의 근을 택하면 다른 근보다 원점에 가깝다.",
+      "(√5−1)/2",
+      "(1+√5)/2",
+      "1/2"
+    ],
+    "en": [
+      "What is the positive dominant pole of \\(1/(1-z-z^2)\\), the generating function for sequences of tiles of lengths one and two?",
+      "The positive root of the denominator is closer to zero than the other root.",
+      "\\((\\sqrt5-1)/2\\)",
+      "\\((1+\\sqrt5)/2\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "di-rational-apps.legacy-2": {
+    "source": [
+      "빨간 글자 하나와 파란 글자 두 종류로 만드는 길이 n 문자열이 3ⁿ개다. 전체 OGF의 지배적 극은?",
+      "OGF는 1/(1−3z)다.",
+      "1/3",
+      "3",
+      "1/√3"
+    ],
+    "en": [
+      "There are \\(3^n\\) length-\\(n\\) strings made from one red letter and two types of blue letters. What is the dominant pole of their ordinary generating function?",
+      "The ordinary generating function is \\(1/(1-3z)\\).",
+      "\\(1/3\\)",
+      "\\(3\\)",
+      "\\(1/\\sqrt3\\)"
+    ]
+  },
+  "di-rational-apps.legacy-3": {
+    "source": [
+      "상태 전이행렬 M으로 센 길이 n 보행 수가 (Mⁿ)ᵢⱼ이다. 그 OGF는 어느 행렬의 (i,j) 성분인가?",
+      "행렬 기하급수 ΣzⁿMⁿ를 합한다.",
+      "(I−zM)⁻¹",
+      "I+Mⁿ",
+      "(M−zI)ⁿ"
+    ],
+    "en": [
+      "If the number of length-\\(n\\) walks from \\(i\\) to \\(j\\) is \\((M^n)_{ij}\\) for a transition matrix \\(M\\), the ordinary generating function is the \\((i,j)\\)-entry of which matrix?",
+      "Sum the matrix geometric series \\(\\sum z^n M^n\\).",
+      "\\((I-zM)^{-1}\\)",
+      "\\(I+M^n\\)",
+      "\\((M-zI)^n\\)"
+    ]
+  },
+  "di-rational-apps.legacy-4": {
+    "source": [
+      "1/(1−2z)와 1/(1−3z)를 더한 함수의 n번째 계수에서 n→∞에 지배적인 항은?",
+      "가까운 극 1/3이 만들어 내는 지수 성장이 빠르다.",
+      "3ⁿ",
+      "2ⁿ",
+      "6ⁿ"
+    ],
+    "en": [
+      "Which term dominates the \\(n\\)th coefficient of \\(1/(1-2z)+1/(1-3z)\\) as \\(n\\to\\infty\\)?",
+      "The pole at \\(1/3\\) is closer to zero and produces faster exponential growth.",
+      "\\(3^n\\)",
+      "\\(2^n\\)",
+      "\\(6^n\\)"
+    ]
+  },
+  "di-rational-apps.legacy-5": {
+    "source": [
+      "양의 부분 크기가 1 또는 3인 순서 있는 합성의 OGF는 1/(1−z−z³)이다. 지수 성장률은?",
+      "계수의 지수 성장은 수렴반경의 역수로 정해진다.",
+      "양의 지배적 극의 역수",
+      "양의 지배적 극 그 자체",
+      "항상 3"
+    ],
+    "en": [
+      "Compositions with parts of size one or three have ordinary generating function \\(1/(1-z-z^3)\\). What is the exponential growth rate?",
+      "The exponential growth rate is the reciprocal of the radius of convergence.",
+      "The reciprocal of the positive dominant pole",
+      "The positive dominant pole itself",
+      "Always \\(3\\)"
+    ]
+  },
+  "di-transfer.legacy-1": {
+    "source": [
+      "α가 양의 실수이고 ρ>0일 때 [zⁿ](1−z/ρ)^(−α)의 1차 점근식은?",
+      "일반화 이항계수와 감마 함수의 비에 대한 점근식을 쓴다.",
+      "ρ^(−n)n^(α−1)/Γ(α)",
+      "ρⁿn^(−α)",
+      "ρ^(−n)n^α"
+    ],
+    "en": [
+      "For real \\(\\alpha>0\\) and \\(\\rho>0\\), what is the leading asymptotic of \\([z^n](1-z/\\rho)^{-\\alpha}\\)?",
+      "Apply the generalized binomial expansion and the asymptotics of a ratio of gamma functions.",
+      "\\(\\rho^{-n}n^{\\alpha-1}/\\Gamma(\\alpha)\\)",
+      "\\(\\rho^nn^{-\\alpha}\\)",
+      "\\(\\rho^{-n}n^\\alpha\\)"
+    ]
+  },
+  "di-transfer.legacy-2": {
+    "source": [
+      "[zⁿ](1−z)^(−1/2)의 점근식은?",
+      "전이식에서 α=1/2이고 Γ(1/2)=√π다.",
+      "1/√(πn)",
+      "√(πn)",
+      "1/(πn²)"
+    ],
+    "en": [
+      "What is the leading asymptotic of \\([z^n](1-z)^{-1/2}\\)?",
+      "Use the transfer formula with \\(\\alpha=1/2\\) and \\(\\Gamma(1/2)=\\sqrt\\pi\\).",
+      "\\(1/\\sqrt{\\pi n}\\)",
+      "\\(\\sqrt{\\pi n}\\)",
+      "\\(1/(\\pi n^2)\\)"
+    ]
+  },
+  "di-transfer.legacy-3": {
+    "source": [
+      "[zⁿ]log(1/(1−z))는 n≥1에서 정확히 얼마인가?",
+      "기하급수 1/(1−z)를 0부터 z까지 적분한다.",
+      "1/n",
+      "1/n!",
+      "n"
+    ],
+    "en": [
+      "For \\(n\\ge1\\), what is the exact value of \\([z^n]\\log(1/(1-z))\\)?",
+      "Integrate the geometric series for \\(1/(1-z)\\) from \\(0\\) to \\(z\\).",
+      "\\(1/n\\)",
+      "\\(1/n!\\)",
+      "\\(n\\)"
+    ]
+  },
+  "di-transfer.legacy-4": {
+    "source": [
+      "유일한 지배적 특이점에서 F(z)=A−B√(1−z/ρ)+…이고 표준 전이 조건과 B>0를 만족한다. 계수의 n에 대한 거듭제곱 인자는?",
+      "제곱근의 지수 1/2는 계수에서 −3/2로 바뀐다.",
+      "n^(−3/2)",
+      "n^(−1/2)",
+      "n^(1/2)"
+    ],
+    "en": [
+      "At its unique dominant singularity, \\(F(z)=A-B\\sqrt{1-z/\\rho}+\\cdots\\) with \\(B>0\\) and the usual transfer hypotheses. Which power of \\(n\\) appears in the coefficient asymptotic?",
+      "The square-root exponent \\(1/2\\) transfers to the coefficient exponent \\(-3/2\\).",
+      "\\(n^{-3/2}\\)",
+      "\\(n^{-1/2}\\)",
+      "\\(n^{1/2}\\)"
+    ]
+  },
+  "di-transfer.legacy-5": {
+    "source": [
+      "여러 지배적 특이점이 같은 원 위에 있을 때 일반적으로 해야 할 일은?",
+      "동일한 지수 규모의 진동 항이나 주기적 소거가 생길 수 있다.",
+      "각 지배적 특이점의 기여를 합한다",
+      "양의 특이점 외에는 무조건 버린다",
+      "특이점 거리들을 모두 곱한다"
+    ],
+    "en": [
+      "When several dominant singularities lie on the same circle, what should one generally do?",
+      "Oscillating terms of the same exponential order can produce periodic cancellation.",
+      "Add their individual contributions.",
+      "Always drop all but the positive singularity.",
+      "Multiply their distances from zero."
+    ]
+  },
+  "di-catalan.legacy-1": {
+    "source": [
+      "카탈란 OGF C=1+zC²의 원점에서 유한한 해는?",
+      "마이너스 분기를 택해야 분자가 z=0에서 소거되고 C(0)=1이 된다.",
+      "(1−√(1−4z))/(2z)",
+      "(1+√(1−4z))/(2z)",
+      "1/(1−2z)"
+    ],
+    "en": [
+      "Which solution of the Catalan generating-function equation \\(C=1+zC^2\\) remains finite at zero?",
+      "Choose the minus branch so the numerator vanishes at \\(z=0\\) and the limiting value is \\(C(0)=1\\).",
+      "\\((1-\\sqrt{1-4z})/(2z)\\)",
+      "\\((1+\\sqrt{1-4z})/(2z)\\)",
+      "\\(1/(1-2z)\\)"
+    ]
+  },
+  "di-catalan.legacy-2": {
+    "source": [
+      "카탈란 수 Cₙ의 지수 성장 인자는?",
+      "생성함수의 지배적 특이점은 1/4다.",
+      "4ⁿ",
+      "2ⁿ",
+      "n!"
+    ],
+    "en": [
+      "What is the exponential growth factor of the Catalan numbers \\(C_n\\)?",
+      "The dominant singularity of the generating function is at \\(1/4\\).",
+      "\\(4^n\\)",
+      "\\(2^n\\)",
+      "\\(n!\\)"
+    ]
+  },
+  "di-catalan.legacy-3": {
+    "source": [
+      "Cₙ=C(2n,n)/(n+1)에서 Cₙ의 1차 점근식은?",
+      "중앙 이항계수의 점근식 4ⁿ/√(πn)을 n+1로 나눈다.",
+      "4ⁿ/(√π n^(3/2))",
+      "4ⁿ/(√π n^(1/2))",
+      "2ⁿ/n"
+    ],
+    "en": [
+      "Using \\(C_n=\\binom{2n}{n}/(n+1)\\), what is the leading asymptotic of \\(C_n\\)?",
+      "Divide the central binomial asymptotic \\(4^n/\\sqrt{\\pi n}\\) by \\(n+1\\).",
+      "\\(4^n/(\\sqrt\\pi\\, n^{3/2})\\)",
+      "\\(4^n/(\\sqrt\\pi\\,n^{1/2})\\)",
+      "\\(2^n/n\\)"
+    ]
+  },
+  "di-catalan.legacy-4": {
+    "source": [
+      "루트 평면 트리 T=z/(1−T)의 원점에서 0인 해는?",
+      "T−T²=z의 두 해 중 상수항 0인 분기를 고른다.",
+      "T=(1−√(1−4z))/2",
+      "T=z/(1−z)",
+      "T=1−z"
+    ],
+    "en": [
+      "Which solution of the rooted plane tree equation \\(T=z/(1-T)\\) vanishes at zero?",
+      "Choose the root of \\(T-T^2=z\\) whose constant term is zero.",
+      "\\(T=(1-\\sqrt{1-4z})/2\\)",
+      "\\(T=z/(1-z)\\)",
+      "\\(T=1-z\\)"
+    ]
+  },
+  "di-catalan.legacy-5": {
+    "source": [
+      "암시적 트리 방정식 T=zΦ(T)의 양의 특성점 (ρ,τ)에서 분기점을 찾는 추가 조건은?",
+      "T에 관한 방정식의 도함수가 0이 되어 단순한 암시함수 해석이 깨지는 지점이다.",
+      "1=ρΦ′(τ)",
+      "0=Φ(τ)가 항상 성립",
+      "ρ=τ=1이 필수"
+    ],
+    "en": [
+      "For the implicit tree equation \\(T=z\\Phi(T)\\), what extra condition picks out the positive characteristic point \\((\\rho,\\tau)\\)?",
+      "The derivative of \\(T-z\\Phi(T)\\) with respect to \\(T\\) vanishes, so the ordinary implicit-function argument no longer applies.",
+      "\\(1=\\rho\\Phi'(\\tau)\\)",
+      "Always \\(0=\\Phi(\\tau)\\)",
+      "Necessarily \\(\\rho=\\tau=1\\)"
+    ]
+  },
+  "di-saddle.legacy-1": {
+    "source": [
+      "비음수 Taylor 계수를 갖는 F가 수렴반경 안의 0<r에서 수렴할 때 어떤 상한을 얻는가?",
+      "F(r)의 모든 항이 비음수이고 n번째 항만 남겨도 상한을 준다.",
+      "[zⁿ]F(z)≤F(r)/rⁿ",
+      "[zⁿ]F(z)≤rⁿ/F(r)",
+      "[zⁿ]F(z)=F(r) 항상"
+    ],
+    "en": [
+      "Suppose \\(F\\) has nonnegative Taylor coefficients and \\(0<r\\) lies within its radius of convergence. What upper bound is available?",
+      "Since all terms of \\(F(r)\\) are nonnegative, its \\(n\\)th term is at most the entire sum.",
+      "\\([z^n]F(z)\\le F(r)/r^n\\)",
+      "\\([z^n]F(z)\\le r^n/F(r)\\)",
+      "Always \\([z^n]F(z)=F(r)\\)"
+    ]
+  },
+  "di-saddle.legacy-2": {
+    "source": [
+      "F(r)/rⁿ을 최소화할 양의 내부 안장점 r의 방정식은?",
+      "로그를 취한 함수의 미분을 0으로 둔다.",
+      "rF′(r)/F(r)=n",
+      "F′(r)=0",
+      "F(r)=rⁿ"
+    ],
+    "en": [
+      "What equation must a positive interior saddle point \\(r\\) minimizing \\(F(r)/r^n\\) satisfy?",
+      "Take the logarithm and set its derivative to zero.",
+      "\\(rF'(r)/F(r)=n\\)",
+      "\\(F'(r)=0\\)",
+      "\\(F(r)=r^n\\)"
+    ]
+  },
+  "di-saddle.legacy-3": {
+    "source": [
+      "F(z)=exp(z)에서 a(r)=rF′(r)/F(r)=n인 r은?",
+      "F′=F이므로 a(r)=r이다.",
+      "n",
+      "√n",
+      "log n"
+    ],
+    "en": [
+      "For \\(F(z)=\\exp(z)\\), which \\(r\\) satisfies \\(a(r)=rF'(r)/F(r)=n\\)?",
+      "Since \\(F'=F\\), we have \\(a(r)=r\\).",
+      "\\(n\\)",
+      "\\(\\sqrt n\\)",
+      "\\(\\log n\\)"
+    ]
+  },
+  "di-saddle.legacy-4": {
+    "source": [
+      "안장점 근방에서 위상의 음의 이차항이 적분의 주도항일 때 어떤 적분이 나타나는가?",
+      "선형항이 사라지고 국소 모양이 exp(−cθ²)로 근사된다.",
+      "가우스 적분",
+      "조화급수",
+      "주기가 고정된 유한합"
+    ],
+    "en": [
+      "What integral arises when a negative quadratic term in the phase controls the main contribution near a saddle point?",
+      "The linear term vanishes, and the local integrand is approximated by \\(\\exp(-c\\theta^2)\\).",
+      "A Gaussian integral",
+      "A harmonic series",
+      "A finite sum of fixed period"
+    ]
+  },
+  "di-saddle.legacy-5": {
+    "source": [
+      "표준 안장점 근사에서 원의 나머지 호에 대한 지배 조건이 필요한 이유는?",
+      "다른 호에서 같은 크기 기여가 있으면 단일 안장점 근사만으로 부족하다.",
+      "국소 가우스 근사 밖의 기여가 무시 가능함을 보이기 위해",
+      "함수의 모든 계수를 1로 만들기 위해",
+      "적분 경로가 닫히지 않도록 하려고"
+    ],
+    "en": [
+      "Why does the standard saddle-point approximation require a dominance condition on the rest of the circle?",
+      "A single saddle approximation is inadequate when other arcs contribute on the same scale.",
+      "To show the contribution outside the local Gaussian region is negligible",
+      "To make every coefficient of the function \\(1\\)",
+      "To prevent the integration contour from closing"
+    ]
+  },
+  "di-limit-laws.legacy-1": {
+    "source": [
+      "변수 Kₙ의 확률생성함수 Pₙ(u)에서 적률생성함수 Mₙ(t)는?",
+      "e^(tKₙ)=(eᵗ)^Kₙ을 평균한다.",
+      "Pₙ(eᵗ)",
+      "e^(Pₙ(t))",
+      "Pₙ(t²)"
+    ],
+    "en": [
+      "For a variable \\(K_n\\) with probability generating function \\(P_n(u)\\), what is its moment generating function \\(M_n(t)\\)?",
+      "Take expectations in \\(e^{tK_n}=(e^t)^{K_n}\\).",
+      "\\(P_n(e^t)\\)",
+      "\\(\\exp(P_n(t))\\)",
+      "\\(P_n(t^2)\\)"
+    ]
+  },
+  "di-limit-laws.legacy-2": {
+    "source": [
+      "log Mₙ(t)의 t=0에서 두 번째 도함수는?",
+      "로그 적률생성함수의 도함수들은 누적량이다.",
+      "분산",
+      "두 번째 원점 모멘트 그대로",
+      "평균의 역수"
+    ],
+    "en": [
+      "What is the second derivative of \\(\\log M_n(t)\\) at \\(t=0\\)?",
+      "Derivatives of the log moment generating function at zero give cumulants.",
+      "The variance",
+      "The second raw moment itself",
+      "The reciprocal of the mean"
+    ]
+  },
+  "di-limit-laws.legacy-3": {
+    "source": [
+      "준거듭제곱 근사 Mₙ(t)≈exp(nh(t)+g(t))가 도함수까지 유효하다. 평균의 선도항은?",
+      "로그 적률생성함수의 1차 도함수가 평균이다.",
+      "nh′(0)",
+      "nh″(0)",
+      "h(0)/n"
+    ],
+    "en": [
+      "If the quasi-powers approximation \\(M_n(t)\\approx\\exp(nh(t)+g(t))\\) holds also for derivatives, what is the leading term of the mean?",
+      "The first derivative of the log moment generating function at zero is the mean.",
+      "\\(nh'(0)\\)",
+      "\\(nh''(0)\\)",
+      "\\(h(0)/n\\)"
+    ]
+  },
+  "di-limit-laws.legacy-4": {
+    "source": [
+      "비퇴화 중심극한 정리에서 평균 μₙ, 표준편차 σₙ인 Kₙ을 어떻게 표준화하는가?",
+      "중심을 0으로 옮기고 표준편차를 1로 맞춘다.",
+      "(Kₙ−μₙ)/σₙ",
+      "(Kₙ−σₙ)/μₙ",
+      "Kₙσₙ+μₙ"
+    ],
+    "en": [
+      "How do you standardize \\(K_n\\), with mean \\(\\mu_n\\) and standard deviation \\(\\sigma_n\\), for a nondegenerate central limit theorem?",
+      "Center at zero and rescale to unit standard deviation.",
+      "\\((K_n-\\mu_n)/\\sigma_n\\)",
+      "\\((K_n-\\sigma_n)/\\mu_n\\)",
+      "\\(K_n\\sigma_n+\\mu_n\\)"
+    ]
+  },
+  "di-limit-laws.legacy-5": {
+    "source": [
+      "포아송(λ) 극한의 확률생성함수는?",
+      "확률 질량을 급수로 더하고 u=1에서 1이 되어야 한다.",
+      "exp(λ(u−1))",
+      "1/(1−λu)",
+      "exp(λu) 그 자체"
+    ],
+    "en": [
+      "What is the probability generating function of a \\(\\operatorname{Poisson}(\\lambda)\\) limit?",
+      "Sum the probability masses in a power series normalized to equal \\(1\\) at \\(u=1\\).",
+      "\\(\\exp(\\lambda(u-1))\\)",
+      "\\(1/(1-\\lambda u)\\)",
+      "\\(\\exp(\\lambda u)\\) itself"
+    ]
+  },
+  "di-enumeration.legacy-1": {
+    "source": [
+      "순열 3,1,4,2의 역전쌍은 몇 개인가?",
+      "값 쌍 (3,1),(3,2),(4,2)에서 앞의 값이 더 크다.",
+      "3",
+      "4",
+      "2"
+    ],
+    "en": [
+      "How many inversions does the permutation \\(3,1,4,2\\) have?",
+      "The value pairs \\((3,1),(3,2),(4,2)\\) have the larger value first.",
+      "\\(3\\)",
+      "\\(4\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-enumeration.legacy-2": {
+    "source": [
+      "균등 순열의 역전 수 기댓값은?",
+      "각 위치 쌍이 역전일 확률이 절반이다.",
+      "n(n−1)/4",
+      "n(n−1)/2",
+      "n/2"
+    ],
+    "en": [
+      "What is the expected number of inversions of a uniform random permutation of \\(n\\) elements?",
+      "Each pair of positions has probability \\(1/2\\) of forming an inversion.",
+      "\\(n(n-1)/4\\)",
+      "\\(n(n-1)/2\\)",
+      "\\(n/2\\)"
+    ]
+  },
+  "di-enumeration.legacy-3": {
+    "source": [
+      "두 유한 집합 사이 전단사를 구성하면 어떤 등식이 증명되는가?",
+      "일대일이며 빠짐없는 대응이 개수를 보존한다.",
+      "두 집합의 원소 수가 같다",
+      "두 집합이 같은 원소를 가진다",
+      "두 집합 모두 순서가 있다"
+    ],
+    "en": [
+      "What equality follows from constructing a bijection between two finite sets?",
+      "A one-to-one and onto correspondence preserves the count.",
+      "The sets have equal cardinality.",
+      "The sets have the same elements.",
+      "Both sets are ordered."
+    ]
+  },
+  "di-enumeration.legacy-4": {
+    "source": [
+      "서로 다른 n개 대상 중 순서를 고려해 k개를 중복 없이 고르는 방법은?",
+      "첫 선택부터 가능한 수를 n,n−1,…,n−k+1로 곱한다.",
+      "n!/(n−k)!",
+      "C(n,k)",
+      "kⁿ"
+    ],
+    "en": [
+      "How many ordered selections of \\(k\\) objects can be made from \\(n\\) distinct objects without repetition?",
+      "Multiply the successive numbers of choices \\(n,n-1,\\ldots,n-k+1\\).",
+      "\\(n!/(n-k)!\\)",
+      "\\(\\binom nk\\)",
+      "\\(k^n\\)"
+    ]
+  },
+  "di-enumeration.legacy-5": {
+    "source": [
+      "순열 통계량 stat을 변수 q로 표시한 다항식 Σπ q^stat(π)의 qᵏ 계수는?",
+      "동일한 차수의 항을 모으면 해당 통계값을 가진 객체들을 센다.",
+      "통계값 k인 순열 수",
+      "통계값의 평균",
+      "모든 순열 수에 k를 곱한 값"
+    ],
+    "en": [
+      "What is the coefficient of \\(q^k\\) in the polynomial \\(\\sum_\\pi q^{\\operatorname{stat}(\\pi)}\\) for a permutation statistic \\(\\operatorname{stat}\\)?",
+      "Collecting terms of degree \\(k\\) counts the objects with that statistic value.",
+      "The number of permutations whose statistic equals \\(k\\)",
+      "The mean of the statistic",
+      "\\(k\\) times the total number of permutations"
+    ]
+  },
+  "di-sieve.legacy-1": {
+    "source": [
+      "Ω에서 A₁∪A₂∪A₃ 바깥 원소를 셀 때 삼중교집합 항의 부호는?",
+      "포함배제에서 피하는 사건을 k개 지정하면 부호는 (−1)ᵏ다.",
+      "−",
+      "+",
+      "0"
+    ],
+    "en": [
+      "When counting elements of \\(\\Omega\\) outside \\(A_1\\cup A_2\\cup A_3\\), what is the sign of the triple-intersection term?",
+      "In inclusion-exclusion, an intersection of \\(k\\) forbidden events has sign \\((-1)^k\\).",
+      "\\(-\\)",
+      "\\(+\\)",
+      "\\(0\\)"
+    ]
+  },
+  "di-sieve.legacy-2": {
+    "source": [
+      "n개의 라벨을 놓는 순열 중 고정점이 없는 개수를 Dₙ이라 하면 Dₙ/n!는 어떤 유한합인가?",
+      "고정시킬 k개를 골라 (n−k)!개 순열을 교대 합산한다.",
+      "Σₖ₌₀ⁿ (−1)ᵏ/k!",
+      "Σₖ₌₀ⁿ 1/k!",
+      "1−1/n!"
+    ],
+    "en": [
+      "Let \\(D_n\\) be the number of permutations of \\(n\\) labels with no fixed points. Which finite sum equals \\(D_n/n!\\)?",
+      "Choose \\(k\\) labels to fix and count the \\((n-k)!\\) remaining permutations with alternating signs.",
+      "\\(\\sum_{k=0}^n(-1)^k/k!\\)",
+      "\\(\\sum_{k=0}^n 1/k!\\)",
+      "\\(1-1/n!\\)"
+    ]
+  },
+  "di-sieve.legacy-3": {
+    "source": [
+      "f(n)=Σ(d가 n의 약수)g(d)일 때 g(n)을 되찾는 계수 함수는?",
+      "g(n)=Σ(d가 n의 약수)μ(d)f(n/d)가 뫼비우스 반전이다.",
+      "뫼비우스 함수 μ",
+      "오일러 φ만",
+      "약수 개수 τ만"
+    ],
+    "en": [
+      "If \\(f(n)=\\sum_{d\\mid n}g(d)\\), which coefficient function recovers \\(g(n)\\)?",
+      "Möbius inversion gives \\(g(n)=\\sum_{d\\mid n}\\mu(d)f(n/d)\\).",
+      "The Möbius function \\(\\mu\\)",
+      "Only Euler's totient function \\(\\varphi\\)",
+      "Only the divisor-counting function \\(\\tau\\)"
+    ]
+  },
+  "di-sieve.legacy-4": {
+    "source": [
+      "세 집합 A,B,C 가운데 정확히 한 집합에 속하는 원소 수를 낱집합 크기 합으로 시작한다. 쌍교집합 크기의 계수는?",
+      "두 집합에만 속한 원소의 최초 기여 2를 0으로 만들어야 한다.",
+      "−2",
+      "−1",
+      "+2"
+    ],
+    "en": [
+      "To count elements in exactly one of \\(A,B,C\\), start with the sum of the three set sizes. What coefficient should multiply the sum of the pairwise intersection sizes?",
+      "An element in exactly two sets initially contributes \\(2\\), which must be reduced to zero.",
+      "\\(-2\\)",
+      "\\(-1\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-sieve.legacy-5": {
+    "source": [
+      "1부터 30까지 2,3,5와 모두 서로소인 정수 수는?",
+      "30−(15+10+6)+(5+3+2)−1=8이다.",
+      "8",
+      "10",
+      "7"
+    ],
+    "en": [
+      "How many integers from \\(1\\) through \\(30\\) are coprime to each of \\(2,3,5\\)?",
+      "Inclusion-exclusion gives \\(30-(15+10+6)+(5+3+2)-1=8\\).",
+      "\\(8\\)",
+      "\\(10\\)",
+      "\\(7\\)"
+    ]
+  },
+  "di-mobius.legacy-1": {
+    "source": [
+      "유한 부분순서에서 μ(x,x)는?",
+      "제타 함수의 합성곱 역원이므로 대각 성분이 1이다.",
+      "1",
+      "0",
+      "−1"
+    ],
+    "en": [
+      "In a finite poset, what is \\(\\mu(x,x)\\)?",
+      "The Möbius function is the convolution inverse of the zeta function, with diagonal entries equal to one.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "di-mobius.legacy-2": {
+    "source": [
+      "포함 순서의 부울 격자에서 A⊆B이고 B∖A의 크기가 3이면 μ(A,B)는?",
+      "부울 구간의 뫼비우스 값은 (−1)의 크기 차 승이다.",
+      "−1",
+      "3",
+      "−3"
+    ],
+    "en": [
+      "In a Boolean lattice ordered by inclusion, suppose \\(A\\subseteq B\\) and \\(\\lvert B\\setminus A\\rvert=3\\). What is \\(\\mu(A,B)\\)?",
+      "The Möbius function of a Boolean interval is \\((-1)\\) raised to the size difference.",
+      "\\(-1\\)",
+      "\\(3\\)",
+      "\\(-3\\)"
+    ]
+  },
+  "di-mobius.legacy-3": {
+    "source": [
+      "사슬 a<b<c에서 μ(a,c)는?",
+      "−(μ(a,a)+μ(a,b))=−(1−1)=0이다.",
+      "0",
+      "1",
+      "−1"
+    ],
+    "en": [
+      "On the chain \\(a<b<c\\), what is \\(\\mu(a,c)\\)?",
+      "The recurrence gives \\(-(\\mu(a,a)+\\mu(a,b))=-(1-1)=0\\).",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "di-mobius.legacy-4": {
+    "source": [
+      "f(x)=Σᵧ≤ₓg(y)인 유한 부분순서에서 g(x)는?",
+      "제타 함수로 누적한 값을 뫼비우스 역원으로 되돌린다.",
+      "Σᵧ≤ₓ μ(y,x)f(y)",
+      "Σᵧ≥ₓ f(y)",
+      "μ(x,x)f(x)만"
+    ],
+    "en": [
+      "In a finite poset, if \\(f(x)=\\sum_{y\\le x}g(y)\\), what is \\(g(x)\\)?",
+      "Applying the Möbius inverse undoes summation by the zeta function.",
+      "\\(\\sum_{y\\le x}\\mu(y,x)f(y)\\)",
+      "\\(\\sum_{y\\ge x}f(y)\\)",
+      "Only \\(\\mu(x,x)f(x)\\)"
+    ]
+  },
+  "di-mobius.legacy-5": {
+    "source": [
+      "서로 비교 불가능한 원소들의 집합은?",
+      "반사슬에서는 서로 다른 어느 쌍도 순서 관계가 없다.",
+      "반사슬",
+      "선형 확장",
+      "아이디얼 전체"
+    ],
+    "en": [
+      "What is a set of pairwise incomparable elements called?",
+      "No two distinct elements of an antichain are comparable.",
+      "An antichain",
+      "A linear extension",
+      "The collection of all order ideals"
+    ]
+  },
+  "di-rational-series.legacy-1": {
+    "source": [
+      "충분히 큰 n에서 상수 계수 선형 점화식을 만족하는 수열의 OGF는?",
+      "점화식 계수로 만든 다항식을 OGF에 곱하면 유한한 초기항만 남는다.",
+      "유리함수",
+      "반드시 다항식",
+      "항상 지수함수"
+    ],
+    "en": [
+      "What kind of ordinary generating function does a sequence have if it satisfies a constant-coefficient linear recurrence for all sufficiently large \\(n\\)?",
+      "Multiplying the generating function by the polynomial from the recurrence cancels all but finitely many initial terms.",
+      "A rational function",
+      "Necessarily a polynomial",
+      "Always an exponential function"
+    ]
+  },
+  "di-rational-series.legacy-2": {
+    "source": [
+      "a₀=1, a₁=3, aₙ=3aₙ₋₁−2aₙ₋₂의 OGF는?",
+      "분모를 곱하면 상수항 1이고 z항은 3−3=0이다.",
+      "1/(1−3z+2z²)",
+      "(1+3z)/(1−2z)",
+      "1/(1+3z+2z²)"
+    ],
+    "en": [
+      "What is the ordinary generating function for \\(a_0=1,\\ a_1=3,\\ a_n=3a_{n-1}-2a_{n-2}\\)?",
+      "After multiplying by the denominator, the constant term is \\(1\\) and the linear coefficient is \\(3-3=0\\).",
+      "\\(1/(1-3z+2z^2)\\)",
+      "\\((1+3z)/(1-2z)\\)",
+      "\\(1/(1+3z+2z^2)\\)"
+    ]
+  },
+  "di-rational-series.legacy-3": {
+    "source": [
+      "유한 유향 그래프의 인접행렬 M에서 길이 n인 i→j 보행 수는?",
+      "중간 정점을 합산하는 행렬곱이 보행 연결과 같다.",
+      "(Mⁿ)ᵢⱼ",
+      "(nM)ᵢⱼ",
+      "(Mᵢⱼ)ⁿ"
+    ],
+    "en": [
+      "For a finite directed graph with adjacency matrix \\(M\\), how many walks of length \\(n\\) go from \\(i\\) to \\(j\\)?",
+      "Matrix multiplication sums over the intermediate vertices connecting the walks.",
+      "\\((M^n)_{ij}\\)",
+      "\\((nM)_{ij}\\)",
+      "\\((M_{ij})^n\\)"
+    ]
+  },
+  "di-rational-series.legacy-4": {
+    "source": [
+      "1/(1−z³)의 계수열은?",
+      "전개는 1+z³+z⁶+…이다.",
+      "1,0,0,1,0,0,…",
+      "1,1,1,…",
+      "0,1,1,0,1,1,…"
+    ],
+    "en": [
+      "What is the coefficient sequence of \\(1/(1-z^3)\\)?",
+      "The expansion is \\(1+z^3+z^6+\\cdots\\).",
+      "\\(1,0,0,1,0,0,\\ldots\\)",
+      "\\(1,1,1,\\ldots\\)",
+      "\\(0,1,1,0,1,1,\\ldots\\)"
+    ]
+  },
+  "di-rational-series.legacy-5": {
+    "source": [
+      "유리 OGF에서 서로 다른 근에 대응하는 계수항의 전형적인 꼴은?",
+      "부분분수 분해에서 극의 차수가 다항식 차수를 정한다.",
+      "다항식 P(n)과 지수 λⁿ의 곱들의 유한합",
+      "모든 n에 대해 n!",
+      "반드시 단 하나의 상수"
+    ],
+    "en": [
+      "What form do coefficients of a rational ordinary generating function typically have from its distinct poles?",
+      "In the partial-fraction decomposition, the order of each pole determines the corresponding polynomial degree.",
+      "A finite sum of terms \\(P(n)\\lambda^n\\), with \\(P\\) a polynomial",
+      "\\(n!\\) for all \\(n\\)",
+      "Necessarily a single constant"
+    ]
   }
 });
