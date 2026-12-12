@@ -23,16 +23,16 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 5846,
-    "assignedDistinctPrompts": 5700,
+    "assignedIds": 5855,
+    "assignedDistinctPrompts": 5709,
     "assignedDistinctRole": {
-      "chapter": 4127,
+      "chapter": 4136,
       "shared": 1292,
       "synthesis": 281
     },
     "assignedBossWritten": 467,
-    "unassignedIds": 63,
-    "unassignedDistinctPrompts": 62,
+    "unassignedIds": 54,
+    "unassignedDistinctPrompts": 53,
     "fieldsWithFifteenCandidates": 51
   },
   "byBook": [
@@ -801,8 +801,8 @@
       "field": "general-algebra",
       "totalChapters": 9,
       "coveredChapters": 9,
-      "candidates": 33,
-      "synthesis": 8
+      "candidates": 36,
+      "synthesis": 11
     },
     {
       "id": "apostol-ant",

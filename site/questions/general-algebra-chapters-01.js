@@ -3707,4 +3707,17 @@ MA.challenge.registerKinds({
   "ga01b.fraleigh-s54-galois-correspondence.q02": "calculation",
   "ga01b.fraleigh-s54-galois-correspondence.q03": "theorem"
 });
+
+// The coastal pass ran while these stages were unassigned. Apply only its
+// existing anchors for the stages just created, without changing other banks.
+const coastal = MA.coast?.fields.get("general-algebra");
+if (coastal) {
+  for (const key of ["aluffi/2", "aluffi/4", "fraleigh/1", "fraleigh/2", "fraleigh/3", "fraleigh/7", "fraleigh/12", "fraleigh/15", "fraleigh/18", "fraleigh/19", "fraleigh/20", "fraleigh/21", "fraleigh/22", "fraleigh/24", "fraleigh/25", "fraleigh/26", "fraleigh/28", "fraleigh/32", "fraleigh/34", "fraleigh/41", "fraleigh/42", "fraleigh/43", "fraleigh/45", "fraleigh/46", "fraleigh/48", "fraleigh/49", "fraleigh/52", "fraleigh/54"]) {
+    const [book, stage] = key.split('/');
+    const n = Number(stage);
+    const current = new Set(MA.challenge.chapterTopics(book,n));
+    const topics = [...coastal.anchors].filter(([topic, stages]) => stages.includes(key) && !current.has(topic)).map(([topic]) => topic);
+    if (topics.length) MA.challenge.supplement(book,n,topics);
+  }
+}
 })();
