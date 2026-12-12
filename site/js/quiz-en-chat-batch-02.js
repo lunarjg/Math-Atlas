@@ -1280,5 +1280,485 @@ MA.quizEnglish.register({
       "\\(3\\)",
       "\\(1\\)"
     ]
+  },
+  "pr-stationary.legacy-1": {
+    "source": [
+      "약정상 과정의 평균함수는 시간에 따라 어떻게 되는가?",
+      "약정상성은 일정한 평균과 시차에만 의존하는 공분산을 요구한다.",
+      "상수다",
+      "반드시 증가한다",
+      "반드시 0이다"
+    ],
+    "en": [
+      "How does the mean function of a weakly stationary process vary with time?",
+      "Weak stationarity requires a constant mean and covariance depending only on the lag.",
+      "It is constant.",
+      "It must increase.",
+      "It must be zero."
+    ]
+  },
+  "pr-stationary.legacy-2": {
+    "source": [
+      "약정상 과정에서 자기공분산 γ(0)은 무엇인가?",
+      "시차 0에서는 같은 시점의 값끼리 공분산을 취한다.",
+      "한 시점 값의 분산",
+      "두 독립 시점 값의 곱",
+      "평균의 두 배"
+    ],
+    "en": [
+      "What is the autocovariance \\(\\gamma(0)\\) of a weakly stationary process?",
+      "At lag zero, the covariance is taken between the value at a time and itself.",
+      "The variance at a single time",
+      "The product of values at two independent times",
+      "Twice the mean"
+    ]
+  },
+  "pr-stationary.legacy-3": {
+    "source": [
+      "Xₜ=Z가 모든 t에서 같고 Var(Z)=2이다. 자기공분산 γ(h)는?",
+      "어느 두 시점의 변수도 같은 Z이므로 공분산이 2다.",
+      "모든 h에서 2",
+      "h≠0이면 0",
+      "항상 h²"
+    ],
+    "en": [
+      "Suppose \\(X_t=Z\\) for all \\(t\\) and \\(\\operatorname{Var}(Z)=2\\). What is the autocovariance \\(\\gamma(h)\\)?",
+      "The variables at any two times are the same \\(Z\\), so their covariance is 2.",
+      "2 for every \\(h\\)",
+      "0 if \\(h\\ne0\\)",
+      "Always \\(h^2\\)"
+    ]
+  },
+  "pr-stationary.legacy-4": {
+    "source": [
+      "분산 1인 평균 0의 독립 동일분포 과정에서 시차 1의 자기상관은?",
+      "서로 다른 시점은 독립이어서 공분산이 0이다.",
+      "0",
+      "1",
+      "−1"
+    ],
+    "en": [
+      "What is the lag-one autocorrelation of an i.i.d. process with mean 0 and variance 1?",
+      "Distinct times are independent, so the covariance is zero.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(-1\\)"
+    ]
+  },
+  "pr-stationary.legacy-5": {
+    "source": [
+      "엄격정상 과정에 대해 항상 성립하는 것은?",
+      "정상성은 표본경로 자체가 아니라 분포의 시간 이동 불변성이다.",
+      "모든 유한차원 분포가 공통 시간 이동에 불변이다",
+      "모든 경로가 상수다",
+      "모든 시점이 독립이다"
+    ],
+    "en": [
+      "Which statement always holds for a strictly stationary process?",
+      "Stationarity concerns time-shift invariance of distributions, not of sample paths themselves.",
+      "All finite-dimensional distributions are invariant under a common time shift.",
+      "All paths are constant.",
+      "All time points are independent."
+    ]
+  },
+  "pr-renewal.legacy-1": {
+    "source": [
+      "서로 독립이고 동일분포인 양의 도착간격 평균이 4분이다. 장기 평균 갱신률은?",
+      "각 갱신에 평균 4분이 걸리므로 단위시간 갱신 수는 평균 간격의 역수다.",
+      "분당 1/4",
+      "분당 4",
+      "분당 16"
+    ],
+    "en": [
+      "Independent, identically distributed positive interarrival times have mean 4 minutes. What is the long-run average renewal rate?",
+      "Each renewal takes 4 minutes on average, so the number of renewals per unit time is the reciprocal of the mean interarrival time.",
+      "1/4 per minute",
+      "4 per minute",
+      "16 per minute"
+    ]
+  },
+  "pr-renewal.legacy-2": {
+    "source": [
+      "갱신시각 Tₙ을 최초 n개 간격의 합으로 정의한다. N(t) ≥ n과 같은 사건은?",
+      "n번째 갱신시각이 이미 지나야 적어도 n번의 갱신이 있었다.",
+      "Tₙ ≤ t",
+      "Tₙ > t",
+      "Tₙ₊₁ ≤ 0"
+    ],
+    "en": [
+      "Define the renewal time \\(T_n\\) as the sum of the first \\(n\\) interarrival times. Which event is equivalent to \\(N(t)\\ge n\\)?",
+      "For at least \\(n\\) renewals to have occurred, the \\(n\\)-th renewal must already have taken place.",
+      "\\(T_n\\le t\\)",
+      "\\(T_n>t\\)",
+      "\\(T_{n+1}\\le0\\)"
+    ]
+  },
+  "pr-renewal.legacy-3": {
+    "source": [
+      "항상 3분 간격으로 갱신하고 첫 갱신은 3분이다. 10분까지의 갱신 횟수는?",
+      "시각 3,6,9분에 갱신한다.",
+      "3",
+      "4",
+      "2"
+    ],
+    "en": [
+      "Renewals occur at exactly 3-minute intervals, starting at minute 3. How many renewals occur by minute 10?",
+      "Renewals occur at minutes 3, 6, and 9.",
+      "\\(3\\)",
+      "\\(4\\)",
+      "\\(2\\)"
+    ]
+  },
+  "pr-renewal.legacy-4": {
+    "source": [
+      "한 주기의 평균 보상이 6이고 평균 길이가 2이다. 갱신보상정리에서 장기 단위시간 평균 보상은?",
+      "한 주기 평균 보상을 평균 주기 길이로 나눈다.",
+      "3",
+      "12",
+      "1/3"
+    ],
+    "en": [
+      "The mean reward per cycle is 6 and the mean cycle length is 2. According to the renewal reward theorem, what is the long-run mean reward per unit time?",
+      "Divide the mean reward per cycle by the mean cycle length.",
+      "\\(3\\)",
+      "\\(12\\)",
+      "\\(1/3\\)"
+    ]
+  },
+  "pr-renewal.legacy-5": {
+    "source": [
+      "도착간격이 독립인 비율 λ의 지수분포일 때 갱신계수 과정은?",
+      "지수 도착간격을 가진 갱신과정이 균질 포아송 과정이다.",
+      "비율 λ의 포아송 과정",
+      "시간불변 상수 과정",
+      "브라운 운동"
+    ],
+    "en": [
+      "If the interarrival times are independent exponential random variables of rate \\(\\lambda\\), what is the renewal counting process?",
+      "A renewal process with exponential interarrival times is a homogeneous Poisson process.",
+      "A Poisson process of rate \\(\\lambda\\)",
+      "A constant process invariant in time",
+      "Brownian motion"
+    ]
+  },
+  "pr-queues.legacy-1": {
+    "source": [
+      "M/M/1 대기행렬의 도착률 λ=2, 서비스율 μ=5이다. 이용률은?",
+      "단일 서버에서 제공 부하는 λ/μ이다.",
+      "0.4",
+      "2.5",
+      "0.6"
+    ],
+    "en": [
+      "An M/M/1 queue has arrival rate \\(\\lambda=2\\) and service rate \\(\\mu=5\\). What is its utilization?",
+      "For a single server, the offered load is \\(\\lambda/\\mu\\).",
+      "\\(0.4\\)",
+      "\\(2.5\\)",
+      "\\(0.6\\)"
+    ]
+  },
+  "pr-queues.legacy-2": {
+    "source": [
+      "정상상태 M/M/1 대기행렬의 이용률이 0.6이다. 시스템이 비어 있을 확률은?",
+      "정상 분포는 P(N=n)=(1−ρ)ρⁿ이며 n=0을 대입한다.",
+      "0.4",
+      "0.6",
+      "0.36"
+    ],
+    "en": [
+      "An M/M/1 queue in steady state has utilization 0.6. What is the probability that the system is empty?",
+      "The stationary distribution is \\(P(N=n)=(1-\\rho)\\rho^n\\); substitute \\(n=0\\).",
+      "\\(0.4\\)",
+      "\\(0.6\\)",
+      "\\(0.36\\)"
+    ]
+  },
+  "pr-queues.legacy-3": {
+    "source": [
+      "안정적인 시스템에서 단위시간당 평균 도착률이 3이고 평균 체류시간이 2이다. 리틀 법칙에 따른 시스템 내 평균 고객 수는?",
+      "L=λW로 대기와 서비스를 합친 전체 고객 수를 구한다.",
+      "6",
+      "1.5",
+      "5"
+    ],
+    "en": [
+      "A stable system has mean arrival rate 3 per unit time and mean sojourn time 2. What is the mean number of customers in the system according to Little's law?",
+      "Use \\(L=\\lambda W\\) to obtain the total number of customers waiting or in service.",
+      "\\(6\\)",
+      "\\(1.5\\)",
+      "\\(5\\)"
+    ]
+  },
+  "pr-queues.legacy-4": {
+    "source": [
+      "표준 무한용량 M/M/1에서 양의 재귀적 정상상태를 위한 조건은?",
+      "장기적인 서비스 능력이 도착 부하보다 커야 정상확률이 정규화된다.",
+      "λ < μ",
+      "λ > μ",
+      "λ = μ만"
+    ],
+    "en": [
+      "What condition ensures a positive recurrent steady state for a standard infinite-capacity M/M/1 queue?",
+      "Long-run service capacity must exceed the arrival load for the stationary probabilities to be normalizable.",
+      "\\(\\lambda<\\mu\\)",
+      "\\(\\lambda>\\mu\\)",
+      "Only \\(\\lambda=\\mu\\)"
+    ]
+  },
+  "pr-queues.legacy-5": {
+    "source": [
+      "M/M/1에서 현재 고객이 한 명 이상 있다. 다음 사건이 도착일 확률은? (λ=1, μ=3)",
+      "독립 지수 도착·서비스 시계가 경쟁하므로 도착률을 합한 비율로 나눈다.",
+      "1/4",
+      "3/4",
+      "1/3"
+    ],
+    "en": [
+      "There is at least one customer in an M/M/1 queue. What is the probability that the next event is an arrival, given \\(\\lambda=1,\\mu=3\\)?",
+      "Independent exponential arrival and service clocks compete, so divide the arrival rate by the sum of the rates.",
+      "\\(1/4\\)",
+      "\\(3/4\\)",
+      "\\(1/3\\)"
+    ]
+  },
+  "pr-martingale.legacy-1": {
+    "source": [
+      "과거 전체 정보가 주어졌을 때 다음 값의 조건부 기댓값이 현재 값과 같은 적분가능한 적응과정은?",
+      "마팅게일은 주어진 정보에 관해 예측 가능한 평균 변화가 없다.",
+      "마팅게일",
+      "갱신과정",
+      "단순히 독립인 모든 과정"
+    ],
+    "en": [
+      "What is an integrable adapted process whose conditional expectation at the next time, given all past information, equals its current value?",
+      "A martingale has no predictable mean change relative to the given information.",
+      "A martingale",
+      "A renewal process",
+      "Any process with independent values"
+    ]
+  },
+  "pr-martingale.legacy-2": {
+    "source": [
+      "공정한 ±1 독립 보행 Sₙ에 대해 과거가 주어졌을 때 Sₙ₊₁−Sₙ의 조건부 평균은?",
+      "독립인 다음 걸음이 +1,−1을 같은 확률로 취한다.",
+      "0",
+      "1",
+      "Sₙ"
+    ],
+    "en": [
+      "For a fair random walk \\(S_n\\) with independent steps of \\(\\pm1\\), what is the conditional mean of \\(S_{n+1}-S_n\\) given the past?",
+      "The independent next step takes values \\(+1\\) and \\(-1\\) with equal probability.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(S_n\\)"
+    ]
+  },
+  "pr-martingale.legacy-3": {
+    "source": [
+      "공정 보행에서 S₀=0이다. Sₙ²에서 어떤 결정론적 양을 빼면 마팅게일이 되는가?",
+      "한 걸음 후 제곱의 조건부 평균은 Sₙ²+1이다.",
+      "n",
+      "n²",
+      "√n"
+    ],
+    "en": [
+      "For a fair random walk with \\(S_0=0\\), what deterministic quantity must be subtracted from \\(S_n^2\\) to obtain a martingale?",
+      "The conditional mean of the square after one step is \\(S_n^2+1\\).",
+      "\\(n\\)",
+      "\\(n^2\\)",
+      "\\(\\sqrt n\\)"
+    ]
+  },
+  "pr-martingale.legacy-4": {
+    "source": [
+      "마팅게일 M에서 E[M₀]=4이고 각 Mₙ이 적분 가능하다. 고정 n에서 E[Mₙ]은?",
+      "조건부 기대 등식에 반복기댓값을 적용한다.",
+      "4",
+      "4n",
+      "0"
+    ],
+    "en": [
+      "For a martingale \\(M\\) with \\(E[M_0]=4\\) and each \\(M_n\\) integrable, what is \\(E[M_n]\\) for fixed \\(n\\)?",
+      "Apply iterated expectation to the conditional expectation identity.",
+      "\\(4\\)",
+      "\\(4n\\)",
+      "\\(0\\)"
+    ]
+  },
+  "pr-martingale.legacy-5": {
+    "source": [
+      "동전 던지기의 자연 여과에서 다음 중 정지시간은?",
+      "현재까지의 관측만으로 첫 앞면이 이미 나왔는지 결정할 수 있다.",
+      "처음 앞면이 나오는 시각",
+      "첫 10회 중 마지막 앞면 시각(없으면 0)",
+      "첫째와 둘째 결과가 같으면 1, 다르면 2"
+    ],
+    "en": [
+      "Which of the following is a stopping time for the natural filtration of coin tossing?",
+      "The observations so far determine whether the first head has already occurred.",
+      "The time of the first head",
+      "The time of the last head among the first ten tosses (0 if none)",
+      "1 if the first two outcomes match, and 2 otherwise"
+    ]
+  },
+  "pr-diffusion.legacy-1": {
+    "source": [
+      "표준 브라운 운동 B에서 B(t)−B(s)는 어떤 분포인가? (t>s)",
+      "브라운 운동의 증분은 시간차에 비례한 분산의 중심 정규분포다.",
+      "평균 0, 분산 t−s인 정규분포",
+      "평균 t−s인 포아송분포",
+      "[s,t] 균등분포"
+    ],
+    "en": [
+      "For standard Brownian motion \\(B\\), what is the distribution of \\(B(t)-B(s)\\) when \\(t>s\\)?",
+      "Brownian increments are centered normal random variables with variance proportional to the elapsed time.",
+      "Normal with mean 0 and variance \\(t-s\\)",
+      "Poisson with mean \\(t-s\\)",
+      "Uniform on \\([s,t]\\)"
+    ]
+  },
+  "pr-diffusion.legacy-2": {
+    "source": [
+      "X(t)=2t+3B(t)이고 B는 표준 브라운 운동이다. X(4)의 평균은?",
+      "브라운 항의 평균이 0이어서 드리프트 2×4만 남는다.",
+      "8",
+      "12",
+      "36"
+    ],
+    "en": [
+      "Let \\(X(t)=2t+3B(t)\\), where \\(B\\) is standard Brownian motion. What is the mean of \\(X(4)\\)?",
+      "The Brownian term has mean zero, leaving only the drift \\(2\\times4\\).",
+      "\\(8\\)",
+      "\\(12\\)",
+      "\\(36\\)"
+    ]
+  },
+  "pr-diffusion.legacy-3": {
+    "source": [
+      "X(t)=μt+σB(t)의 분산은?",
+      "결정론적 드리프트는 분산에 영향을 주지 않고 B(t)의 분산은 t이다.",
+      "σ²t",
+      "μ²t",
+      "σt²"
+    ],
+    "en": [
+      "What is the variance of \\(X(t)=\\mu t+\\sigma B(t)\\)?",
+      "The deterministic drift does not affect variance, and the variance of \\(B(t)\\) is \\(t\\).",
+      "\\(\\sigma^2t\\)",
+      "\\(\\mu^2t\\)",
+      "\\(\\sigma t^2\\)"
+    ]
+  },
+  "pr-diffusion.legacy-4": {
+    "source": [
+      "표준 브라운 운동에서 Cov(B(2),B(5))는?",
+      "B(5)를 B(2)와 독립인 이후 증분의 합으로 분해한다.",
+      "2",
+      "5",
+      "10"
+    ],
+    "en": [
+      "For standard Brownian motion, what is \\(\\operatorname{Cov}(B(2),B(5))\\)?",
+      "Decompose \\(B(5)\\) into \\(B(2)\\) and a subsequent increment independent of it.",
+      "\\(2\\)",
+      "\\(5\\)",
+      "\\(10\\)"
+    ]
+  },
+  "pr-diffusion.legacy-5": {
+    "source": [
+      "표준 브라운 운동의 시점 1에서 3까지의 증분과 4에서 5까지의 증분의 관계는?",
+      "겹치지 않는 시간 구간의 증분은 독립이다.",
+      "독립이다",
+      "항상 같다",
+      "항상 부호가 반대다"
+    ],
+    "en": [
+      "How are the increments of standard Brownian motion from time 1 to 3 and from time 4 to 5 related?",
+      "Increments over disjoint time intervals are independent.",
+      "They are independent.",
+      "They are always equal.",
+      "Their signs are always opposite."
+    ]
+  },
+  "pr-asymptotic.legacy-1": {
+    "source": [
+      "√n(Tₙ−θ)가 평균 0, 분산 v의 정규분포로 분포수렴하고 g′(θ)=3이다. 델타 방법에서 √n(g(Tₙ)−g(θ))의 극한분산은?",
+      "일차 테일러 전개에서 미분계수가 붙으므로 분산에는 그 제곱이 곱해진다.",
+      "9v",
+      "3v",
+      "v/3"
+    ],
+    "en": [
+      "Suppose \\(\\sqrt n(T_n-\\theta)\\) converges in distribution to a normal distribution of mean 0 and variance \\(v\\), and \\(g'(\\theta)=3\\). By the delta method, what is the limiting variance of \\(\\sqrt n(g(T_n)-g(\\theta))\\)?",
+      "The first-order Taylor expansion introduces the derivative, so the variance is multiplied by its square.",
+      "\\(9v\\)",
+      "\\(3v\\)",
+      "\\(v/3\\)"
+    ]
+  },
+  "pr-asymptotic.legacy-2": {
+    "source": [
+      "한 관측의 피셔 정보가 4인 정규성 조건하 모형에서 효율적인 최대우도추정량의 근사분산은?",
+      "표본 정보 nI의 역수가 정규근사 분산이다.",
+      "1/(4n)",
+      "4/n",
+      "1/4"
+    ],
+    "en": [
+      "In a model satisfying regularity conditions with Fisher information 4 per observation, what is the approximate variance of an efficient maximum likelihood estimator?",
+      "The reciprocal of the sample information \\(nI\\) is the variance of the normal approximation.",
+      "\\(1/(4n)\\)",
+      "\\(4/n\\)",
+      "\\(1/4\\)"
+    ]
+  },
+  "pr-asymptotic.legacy-3": {
+    "source": [
+      "추정량의 편향이 1/n이고 분산이 2/n이다. n×MSE의 극한은?",
+      "n을 곱한 평균제곱오차는 2+1/n이다.",
+      "2",
+      "3",
+      "0"
+    ],
+    "en": [
+      "An estimator has bias \\(1/n\\) and variance \\(2/n\\). What is the limit of \\(n\\times\\mathrm{MSE}\\)?",
+      "The mean squared error multiplied by \\(n\\) is \\(2+1/n\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(0\\)"
+    ]
+  },
+  "pr-asymptotic.legacy-4": {
+    "source": [
+      "Zₙ이 표준정규로 분포수렴하고 Sₙ이 2로 확률수렴한다. Zₙ/Sₙ의 극한분산은?",
+      "슬루츠키 정리로 극한은 표준정규 변수를 2로 나눈 분포다.",
+      "1/4",
+      "1/2",
+      "2"
+    ],
+    "en": [
+      "Suppose \\(Z_n\\) converges in distribution to a standard normal variable and \\(S_n\\) converges in probability to 2. What is the limiting variance of \\(Z_n/S_n\\)?",
+      "By Slutsky's theorem, the limiting distribution is that of a standard normal variable divided by 2.",
+      "\\(1/4\\)",
+      "\\(1/2\\)",
+      "\\(2\\)"
+    ]
+  },
+  "pr-asymptotic.legacy-5": {
+    "source": [
+      "검정의 수준을 고정했다. 고정한 대립모수에서 검정이 일치한다는 말은?",
+      "검정의 대립가설에 대한 일치성은 잘못된 귀무가설을 점근적으로 기각함을 뜻한다.",
+      "표본수가 커지면 그 대립모수에서 검정력이 1로 간다",
+      "귀무가설 아래 기각확률이 1로 간다",
+      "모든 표본크기에서 오류가 0이다"
+    ],
+    "en": [
+      "The level of a test is fixed. What does it mean for the test to be consistent at a fixed alternative parameter value?",
+      "Consistency against an alternative means asymptotically rejecting the false null hypothesis.",
+      "The power at that alternative tends to 1 as the sample size grows.",
+      "The rejection probability under the null tends to 1.",
+      "The error is zero at every sample size."
+    ]
   }
 });
