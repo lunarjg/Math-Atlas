@@ -6160,5 +6160,885 @@ MA.quizEnglish.register({
       "Two path components",
       "Another cycle"
     ]
+  },
+  "di-graphsearch.legacy-1": {
+    "source": [
+      "너비 우선 탐색 트리에서 루트로부터 v까지의 깊이는?",
+      "거리층 순서로 처음 발견하는 정점마다 부모를 정한다.",
+      "원 그래프에서 루트와 v 사이의 무가중 최단거리",
+      "원 그래프에서 최장 경로 길이",
+      "v의 차수"
+    ],
+    "en": [
+      "In a breadth-first search tree, what is the depth of \\(v\\) from the root?",
+      "BFS discovers vertices in order of distance from the root and assigns each newly discovered vertex a parent.",
+      "The unweighted shortest-path distance from the root to \\(v\\) in the original graph",
+      "The length of a longest path in the original graph",
+      "The degree of \\(v\\)"
+    ]
+  },
+  "di-graphsearch.legacy-2": {
+    "source": [
+      "깊이 우선 탐색의 재귀 호출이 돌아오는 시점은?",
+      "한 갈래를 끝까지 탐색한 뒤 되돌아간다.",
+      "현재 정점에서 더 방문할 미방문 이웃이 없을 때",
+      "첫 이웃을 발견할 때만",
+      "루트의 차수가 0일 때만"
+    ],
+    "en": [
+      "When does a recursive depth-first search call return?",
+      "DFS explores a branch as far as possible before backtracking.",
+      "When the current vertex has no unvisited neighbors left",
+      "Only when it discovers its first neighbor",
+      "Only when the root has degree zero"
+    ]
+  },
+  "di-graphsearch.legacy-3": {
+    "source": [
+      "인접 리스트를 쓰는 연결 그래프에서 BFS가 차지하는 전체 시간은?",
+      "각 정점은 한 번 큐에 들어가고 각 변은 유한한 횟수만 조사한다.",
+      "O(V+E)",
+      "항상 O(V²E)",
+      "O(log V)"
+    ],
+    "en": [
+      "What is the running time of BFS on a connected graph represented by adjacency lists?",
+      "Each vertex is enqueued once, and each edge is examined only a constant number of times.",
+      "\\(O(V+E)\\)",
+      "Always \\(O(V^2E)\\)",
+      "\\(O(\\log V)\\)"
+    ]
+  },
+  "di-graphsearch.legacy-4": {
+    "source": [
+      "연결된 n정점 그래프에서 처음 발견할 때 기록한 부모 변은 몇 개인가?",
+      "루트를 제외한 각 정점에 부모 하나가 생긴다.",
+      "n−1",
+      "n",
+      "E개 전부"
+    ],
+    "en": [
+      "In a connected graph on \\(n\\) vertices, how many parent edges are recorded at first discovery?",
+      "Each vertex except the root is assigned one parent.",
+      "\\(n-1\\)",
+      "\\(n\\)",
+      "All \\(E\\) edges"
+    ]
+  },
+  "di-graphsearch.legacy-5": {
+    "source": [
+      "무향 그래프의 DFS에서 트리 변이 아닌 변은 두 끝점 사이에 어떤 관계가 있는가?",
+      "먼저 방문한 정점의 탐색이 끝나기 전에 해당 이웃도 방문한다.",
+      "한 끝점이 DFS 트리에서 다른 쪽의 조상이다",
+      "서로 다른 DFS 트리에 있다",
+      "반드시 깊이가 같다"
+    ],
+    "en": [
+      "How are the endpoints of a non-tree edge related in an undirected DFS?",
+      "The other endpoint is discovered before the search finishes at the earlier endpoint.",
+      "One endpoint is an ancestor of the other in the DFS tree.",
+      "They lie in different DFS trees.",
+      "They must have the same depth."
+    ]
+  },
+  "di-mapcolor.legacy-1": {
+    "source": [
+      "연결 평면 그래프의 면 색칠을 정점 색칠 문제로 바꾸는 그래프는?",
+      "원래 면을 정점으로 바꾸고 경계 변을 공유하면 인접하게 한다.",
+      "평면 쌍대 그래프",
+      "선 그래프",
+      "여그래프"
+    ],
+    "en": [
+      "Which graph turns face coloring of a connected plane graph into a vertex coloring problem?",
+      "Replace each original face by a vertex and make vertices adjacent when their faces share a boundary edge.",
+      "The plane dual graph",
+      "The line graph",
+      "The complement graph"
+    ]
+  },
+  "di-mapcolor.legacy-2": {
+    "source": [
+      "꼭짓점 하나에서만 닿는 두 지도 지역은 일반적인 지도 색칠에서?",
+      "색 충돌은 길이를 가진 경계를 공유하는 경우에만 요구한다.",
+      "같은 색을 쓸 수 있다",
+      "반드시 다른 색이어야 한다",
+      "두 지역을 반드시 합친다"
+    ],
+    "en": [
+      "In ordinary map coloring, what if two regions meet only at one point?",
+      "Only regions sharing a boundary segment of positive length need distinct colors.",
+      "They may use the same color.",
+      "They must use different colors.",
+      "They must be merged."
+    ]
+  },
+  "di-mapcolor.legacy-3": {
+    "source": [
+      "사면체를 평면에 나타낸 K₄의 네 면을 제대로 칠하려면 몇 색이 필요한가?",
+      "쌍대도 K₄이므로 모든 면 쌍이 인접한다.",
+      "4",
+      "3",
+      "2"
+    ],
+    "en": [
+      "How many colors are needed to color the four faces of a plane drawing of the tetrahedral graph \\(K_4\\)?",
+      "The dual is also \\(K_4\\), so every pair of faces is adjacent.",
+      "\\(4\\)",
+      "\\(3\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-mapcolor.legacy-4": {
+    "source": [
+      "단순 평면 그래프에서 평균 차수는 V≥3일 때 왜 6 미만인가?",
+      "오일러 공식에서 나오는 변 상한과 악수 정리를 결합한다.",
+      "E≤3V−6이므로 2E/V<6이다",
+      "모든 정점 차수가 최대 5라서",
+      "모든 면 경계 길이가 정확히 3이라서"
+    ],
+    "en": [
+      "Why does a simple planar graph with \\(V\\ge 3\\) have average degree less than \\(6\\)?",
+      "Combine the edge bound from Euler's formula with the handshaking lemma.",
+      "Because \\(E\\le 3V-6\\), so \\(2E/V<6\\).",
+      "Because every vertex has degree at most \\(5\\).",
+      "Because every face boundary has length exactly \\(3\\)."
+    ]
+  },
+  "di-mapcolor.legacy-5": {
+    "source": [
+      "두 색 i,j만으로 이루어진 연결 성분에서 두 색을 맞바꾸면 기존의 적절한 정점 색칠은?",
+      "켐페 사슬의 경계에 있는 i,j 정점은 같은 두 색의 성분 밖으로 인접할 수 없다.",
+      "여전히 적절하다",
+      "항상 잘못된다",
+      "색 하나가 반드시 사라진다"
+    ],
+    "en": [
+      "What happens to a proper vertex coloring if you swap colors \\(i,j\\) in one connected component of the subgraph induced by those colors?",
+      "An edge from the component to another vertex colored \\(i\\) or \\(j\\) would place that vertex in the same component.",
+      "It remains proper.",
+      "It always becomes improper.",
+      "One color must disappear."
+    ]
+  },
+  "di-hamilton.legacy-1": {
+    "source": [
+      "n≥3 단순 그래프에서 디랙 정리가 해밀턴성을 보장하는 최소 차수 조건은?",
+      "모든 정점의 차수가 충분히 커야 한다는 충분조건이다.",
+      "δ≥n/2",
+      "δ≥2",
+      "δ≤n/2"
+    ],
+    "en": [
+      "What minimum-degree condition in Dirac's theorem guarantees a Hamiltonian cycle in an \\(n\\)-vertex simple graph with \\(n\\ge 3\\)?",
+      "This is a sufficient condition requiring each vertex to have sufficiently high degree.",
+      "\\(\\delta\\ge n/2\\)",
+      "\\(\\delta\\ge 2\\)",
+      "\\(\\delta\\le n/2\\)"
+    ]
+  },
+  "di-hamilton.legacy-2": {
+    "source": [
+      "해밀턴 사이클이 모든 정점에 대해 사용하는 접속 변 수는?",
+      "사이클이 그 정점에 한 번 들어가 한 번 나간다.",
+      "2",
+      "해당 정점의 원래 차수 전부",
+      "1"
+    ],
+    "en": [
+      "How many edges incident to each vertex does a Hamiltonian cycle use?",
+      "The cycle enters and leaves each vertex once.",
+      "\\(2\\)",
+      "All edges incident to that vertex",
+      "\\(1\\)"
+    ]
+  },
+  "di-hamilton.legacy-3": {
+    "source": [
+      "완전이분그래프 K₃,₄에 해밀턴 사이클이 없는 이유는?",
+      "이분 그래프의 사이클에서는 두 쪽의 정점 수가 같다.",
+      "두 부분의 크기가 다르다",
+      "모든 차수가 2보다 크다",
+      "삼각형이 없으면 항상 불가능하다"
+    ],
+    "en": [
+      "Why does \\(K_{3,4}\\) have no Hamiltonian cycle?",
+      "A cycle in a bipartite graph uses the same number of vertices from each part.",
+      "The two parts have different sizes.",
+      "All vertex degrees exceed \\(2\\).",
+      "A triangle-free graph can never have a Hamiltonian cycle."
+    ]
+  },
+  "di-hamilton.legacy-4": {
+    "source": [
+      "n≥3 단순 그래프에 대한 오레 정리가 요구하는 조건은?",
+      "비인접 쌍마다 큰 차수 합을 요구하는 해밀턴성 충분조건이다.",
+      "모든 비인접 쌍 u,v에 대해 deg(u)+deg(v)≥n",
+      "모든 인접 쌍의 차수 합이 2 이상",
+      "모든 정점 차수가 서로 다름"
+    ],
+    "en": [
+      "What condition does Ore's theorem impose on a simple graph with \\(n\\ge 3\\) vertices?",
+      "A sufficiently large degree sum for each nonadjacent pair guarantees a Hamiltonian cycle.",
+      "\\(\\deg(u)+\\deg(v)\\ge n\\) for every nonadjacent pair \\(u,v\\)",
+      "The degree sum of every adjacent pair is at least \\(2\\).",
+      "All vertices have different degrees."
+    ]
+  },
+  "di-hamilton.legacy-5": {
+    "source": [
+      "해밀턴 그래프에서 비어 있지 않은 k개 정점을 지우면 남은 연결 성분 수의 상한은?",
+      "신장 사이클에서 k점을 지우면 길이 0 이상의 조각이 최대 k개이고 추가 변은 성분을 합칠 수만 있다.",
+      "k",
+      "항상 1",
+      "2k+1만 가능"
+    ],
+    "en": [
+      "After deleting a nonempty set of \\(k\\) vertices from a Hamiltonian graph, what is the upper bound on the number of components?",
+      "Deleting \\(k\\) vertices from a spanning cycle leaves at most \\(k\\) path components; extra edges can only join them.",
+      "\\(k\\)",
+      "Always \\(1\\)",
+      "Only \\(2k+1\\) is possible."
+    ]
+  },
+  "di-arc-packing.legacy-1": {
+    "source": [
+      "한 뿌리 r에서 모든 정점으로 향하는 신장 유향트리에서 r 아닌 정점의 진입 차수는?",
+      "각 정점은 뿌리에서 오는 유일 경로의 부모 호 하나를 갖는다.",
+      "1",
+      "0",
+      "항상 2"
+    ],
+    "en": [
+      "In a spanning arborescence directed outward from \\(r\\), what is the indegree of a vertex other than \\(r\\)?",
+      "Each vertex has one parent arc on the unique path from the root.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "Always \\(2\\)"
+    ]
+  },
+  "di-arc-packing.legacy-2": {
+    "source": [
+      "r을 포함하지 않는 비지 않은 정점 집합 S에 들어오는 호가 2개뿐이다. 호가 겹치지 않는 r-뿌리 신장 유향트리는 최대 몇 개인가?",
+      "각 트리가 S에 진입하는 서로 다른 호를 써야 한다.",
+      "2",
+      "3",
+      "S의 크기만큼 무조건 가능"
+    ],
+    "en": [
+      "Only two arcs enter a nonempty set \\(S\\) not containing \\(r\\). What is the maximum possible number of arc-disjoint spanning arborescences rooted at \\(r\\)?",
+      "Each arborescence must use a different arc entering \\(S\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "Always \\(\\lvert S\\rvert\\)"
+    ]
+  },
+  "di-arc-packing.legacy-3": {
+    "source": [
+      "DAG의 정점들을 서로 정점이 겹치지 않는 유향 경로들로 분할한다. 경로 n개에서 한 끝과 다른 시작을 잇는 호 하나로 둘을 합치면 경로 수는?",
+      "서로 다른 두 경로가 하나가 된다.",
+      "n−1",
+      "n+1",
+      "2n"
+    ],
+    "en": [
+      "A DAG is partitioned into \\(n\\) vertex-disjoint directed paths. An arc from the end of one path to the start of another lets you join them. How many paths remain?",
+      "Two distinct paths become one.",
+      "\\(n-1\\)",
+      "\\(n+1\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "di-arc-packing.legacy-4": {
+    "source": [
+      "서로 호가 겹치지 않는 유향 s-t 경로 4개가 있다. 이를 전부 차단하려면 지워야 하는 호 수의 하한은?",
+      "어느 하나의 호도 경로 둘을 동시에 끊지 못한다.",
+      "4",
+      "2",
+      "1"
+    ],
+    "en": [
+      "There are four arc-disjoint directed \\(s\\)-\\(t\\) paths. How many arcs must be removed at a minimum to block all four?",
+      "No single arc can break two of these paths.",
+      "At least \\(4\\)",
+      "At least \\(2\\)",
+      "At least \\(1\\)"
+    ]
+  },
+  "di-arc-packing.legacy-5": {
+    "source": [
+      "유향 사이클들을 모두 만나는 호 집합의 크기는 무엇 이상의 하한 제약을 받는가?",
+      "패킹에 있는 서로 다른 사이클마다 적어도 한 호를 따로 없애야 한다.",
+      "호가 겹치지 않는 유향 사이클 패킹의 크기",
+      "그래프의 모든 정점 수",
+      "무조건 전체 호 수"
+    ],
+    "en": [
+      "What gives a lower bound on the size of an arc set that meets every directed cycle?",
+      "Each cycle in the packing requires at least one different arc to meet it.",
+      "The size of any packing of arc-disjoint directed cycles",
+      "The total number of vertices",
+      "Always the total number of arcs"
+    ]
+  },
+  "di-integerflow.legacy-1": {
+    "source": [
+      "정수 nowhere-zero k-flow에서 방향을 정한 각 변 값의 절댓값 조건은?",
+      "영이 아닌 정수이며 절댓값이 k보다 작아야 한다.",
+      "1 이상 k−1 이하",
+      "0 이상 k 이하",
+      "정확히 k"
+    ],
+    "en": [
+      "What are the allowed magnitudes of edge values in an integer nowhere-zero \\(k\\)-flow?",
+      "The values are nonzero integers with absolute value less than \\(k\\).",
+      "From \\(1\\) to \\(k-1\\)",
+      "From \\(0\\) to \\(k\\)",
+      "Exactly \\(k\\)"
+    ]
+  },
+  "di-integerflow.legacy-2": {
+    "source": [
+      "다리가 있는 무향 그래프에 nowhere-zero 순환 흐름이 불가능한 이유는?",
+      "한쪽 성분의 보존식을 합하면 다른 경계 변이 없어 다리의 순흐름이 0이다.",
+      "다리로 나뉜 절단에서 보존식이 그 변의 값을 0으로 강제한다",
+      "모든 정점의 차수가 1이기 때문",
+      "다리에는 방향을 정할 수 없기 때문"
+    ],
+    "en": [
+      "Why can an undirected graph with a bridge have no nowhere-zero flow?",
+      "Sum the conservation equations on one side of the bridge: there is no other edge carrying flow across the cut.",
+      "Flow conservation across the cut forces the bridge's value to be zero.",
+      "Every vertex has degree \\(1\\).",
+      "A bridge cannot be oriented."
+    ]
+  },
+  "di-integerflow.legacy-3": {
+    "source": [
+      "사이클 하나의 변을 일관되게 방향짓고 모두 1을 줄 때 성립하는 것은?",
+      "각 정점에서 들어오는 1과 나가는 1이 상쇄된다.",
+      "nowhere-zero 2-flow",
+      "위반 정점이 반드시 하나 생김",
+      "절단마다 값 1이 남음"
+    ],
+    "en": [
+      "What results if you orient a cycle consistently and assign the value \\(1\\) to every edge?",
+      "At each vertex, the incoming and outgoing unit flows cancel.",
+      "A nowhere-zero \\(2\\)-flow",
+      "Exactly one vertex must violate flow conservation.",
+      "The net flow across every cut is \\(1\\)."
+    ]
+  },
+  "di-integerflow.legacy-4": {
+    "source": [
+      "흐름에서 변 하나의 방향을 뒤집을 때 같은 부호 있는 흐름을 나타내려면?",
+      "방향과 부호를 함께 바꾸면 양 끝의 대수적 기여가 같다.",
+      "그 변 값의 부호도 뒤집는다",
+      "변 값을 제곱한다",
+      "모든 다른 변을 지운다"
+    ],
+    "en": [
+      "If you reverse one edge's orientation, how do you represent the same signed flow?",
+      "Reversing both orientation and sign leaves the algebraic contribution at each endpoint unchanged.",
+      "Reverse the sign of that edge's value too.",
+      "Square its value.",
+      "Delete all the other edges."
+    ]
+  },
+  "di-integerflow.legacy-5": {
+    "source": [
+      "모든 변을 정확히 두 번 덮는 사이클들의 모음을 무엇이라 부르는가?",
+      "사이클 이중 덮개의 정의가 변별 중복도 2를 요구한다.",
+      "사이클 이중 덮개",
+      "해밀턴 분해만 가능",
+      "완전 매칭"
+    ],
+    "en": [
+      "What is a collection of cycles that covers each edge exactly twice called?",
+      "A cycle double cover has edge multiplicity exactly two.",
+      "A cycle double cover",
+      "Only a Hamiltonian decomposition",
+      "A perfect matching"
+    ]
+  },
+  "di-infinite-graph.legacy-1": {
+    "source": [
+      "무한 그래프에서 ray는 무엇인가?",
+      "자연수 순서로 서로 다른 정점들이 연속해서 인접한다.",
+      "한쪽으로만 무한히 뻗는 단순 경로",
+      "양끝이 정해진 유한 경로",
+      "한 방향의 닫힌 사이클"
+    ],
+    "en": [
+      "What is a ray in an infinite graph?",
+      "It is a sequence of distinct vertices indexed by the natural numbers, with consecutive vertices adjacent.",
+      "A one-way infinite simple path",
+      "A finite path with two endpoints",
+      "A closed directed cycle"
+    ]
+  },
+  "di-infinite-graph.legacy-2": {
+    "source": [
+      "연결이고 국소 유한한 무한 그래프의 한 정점에서 거리 r 이하인 공은 고정된 유한 r에 대해?",
+      "유한 이웃 집합들의 유한 합집합이라는 귀납을 쓴다.",
+      "유한하다",
+      "항상 무한하다",
+      "항상 빈 집합이다"
+    ],
+    "en": [
+      "In a connected, locally finite infinite graph, what can be said of a ball of fixed finite radius \\(r\\)?",
+      "Induct on the radius, taking a finite union of finite neighbor sets at each step.",
+      "It is finite.",
+      "It is always infinite.",
+      "It is always empty."
+    ]
+  },
+  "di-infinite-graph.legacy-3": {
+    "source": [
+      "쾨니그의 무한 보조정리에서 각 층이 비지 않은 유한 집합이고 다음 층의 각 정점에 앞 층 이웃이 있다면?",
+      "유한 분기를 따라 임의로 먼 층까지 이어지는 선택을 반복한다.",
+      "모든 층을 순서대로 지나는 ray가 존재한다",
+      "그래프가 유한하다",
+      "모든 정점이 무한 차수다"
+    ],
+    "en": [
+      "Suppose each layer is finite and nonempty, and each vertex of the next layer has a neighbor in the previous layer. What does König's infinity lemma guarantee?",
+      "At each step choose a branch that extends to arbitrarily distant layers; finite branching makes such a choice possible.",
+      "A ray that meets every layer in order",
+      "The graph is finite.",
+      "All vertices have infinite degree."
+    ]
+  },
+  "di-infinite-graph.legacy-4": {
+    "source": [
+      "무한 그래프의 두 ray가 같은 끝(end)을 나타낸다는 뜻은?",
+      "유한 분리로 나눌 수 없는 무한 방향을 하나로 본다.",
+      "어떤 유한 정점 집합을 지워도 두 꼬리가 같은 성분에 있다",
+      "두 ray의 첫 정점이 같다",
+      "두 ray가 변을 하나 이상 공유한다"
+    ],
+    "en": [
+      "What does it mean that two rays represent the same end?",
+      "A finite vertex deletion cannot separate their infinite directions.",
+      "After deleting any finite vertex set, tails of both rays lie in the same component.",
+      "They have the same starting vertex.",
+      "They share at least one edge."
+    ]
+  },
+  "di-infinite-graph.legacy-5": {
+    "source": [
+      "정점이 모든 정수이고 연속 정수 사이에만 변이 있는 그래프의 끝은 몇 개인가?",
+      "유한 구간을 지우면 양과 음의 무한 방향을 분리할 수 있다.",
+      "2",
+      "1",
+      "무한히 많음"
+    ],
+    "en": [
+      "How many ends does the graph on the integers with edges between consecutive integers have?",
+      "Deleting a finite interval can separate the two infinite directions.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "Infinitely many"
+    ]
+  },
+  "di-minors.legacy-1": {
+    "source": [
+      "그래프 마이너를 얻을 때 허용되는 기본 연산은?",
+      "연결된 부분들을 축약하고 불필요한 부분을 제거한다.",
+      "변 삭제·정점 삭제·변 축약",
+      "임의의 두 비인접 정점 사이 변 추가",
+      "임의의 정점 복제"
+    ],
+    "en": [
+      "Which elementary operations are allowed when taking a graph minor?",
+      "Contract connected pieces and delete what is unnecessary.",
+      "Edge deletion, vertex deletion, and edge contraction",
+      "Adding an edge between arbitrary nonadjacent vertices",
+      "Duplicating arbitrary vertices"
+    ]
+  },
+  "di-minors.legacy-2": {
+    "source": [
+      "C₄에서 변 하나를 축약해 얻는 단순 그래프는?",
+      "사각형의 인접 두 정점이 합쳐져 삼각형이 남는다.",
+      "K₃",
+      "K₄",
+      "P₄"
+    ],
+    "en": [
+      "Which simple graph results when you contract one edge of \\(C_4\\)?",
+      "The two adjacent vertices fuse, leaving a triangle.",
+      "\\(K_3\\)",
+      "\\(K_4\\)",
+      "\\(P_4\\)"
+    ]
+  },
+  "di-minors.legacy-3": {
+    "source": [
+      "평면 그래프의 모든 마이너가 평면인 이유는?",
+      "해당 변을 그려진 곡선을 따라 한 점으로 줄일 수 있다.",
+      "평면 매장에서 삭제와 변 축약이 평면성을 유지한다",
+      "모든 마이너가 유도 부분그래프라서",
+      "축약을 하면 항상 트리가 돼서"
+    ],
+    "en": [
+      "Why is every minor of a planar graph planar?",
+      "Shrink the drawn edge to a point along its curve.",
+      "Deletion and edge contraction preserve planarity in a plane embedding.",
+      "Every minor is an induced subgraph.",
+      "Contraction always creates a tree."
+    ]
+  },
+  "di-minors.legacy-4": {
+    "source": [
+      "바그너 정리의 평면성 금지 마이너 쌍은?",
+      "두 그래프 중 하나가 마이너로 있으면 평면일 수 없고 역도 성립한다.",
+      "K₅와 K₃,₃",
+      "K₄와 C₅",
+      "K₃과 K₂,₂"
+    ],
+    "en": [
+      "What are the two forbidden minors for planarity in Wagner's theorem?",
+      "A graph is planar exactly when it contains neither of these as a minor.",
+      "\\(K_5\\) and \\(K_{3,3}\\)",
+      "\\(K_4\\) and \\(C_5\\)",
+      "\\(K_3\\) and \\(K_{2,2}\\)"
+    ]
+  },
+  "di-minors.legacy-5": {
+    "source": [
+      "유한 그래프의 마이너 닫힌 성질에 대해 그래프 마이너 정리로 얻는 것은?",
+      "마이너 순서의 좋은 준순서 성질이 무한 최소 장애물 반사슬을 배제한다.",
+      "유한 개의 금지 마이너로 특징지을 수 있다",
+      "항상 금지 마이너 하나면 된다",
+      "모든 그래프가 그 성질을 갖는다"
+    ],
+    "en": [
+      "What does the graph minor theorem imply for a minor-closed property of finite graphs?",
+      "The well-quasi-ordering under the minor relation rules out an infinite antichain of minimal obstructions.",
+      "It can be characterized by finitely many forbidden minors.",
+      "One forbidden minor always suffices.",
+      "All graphs have the property."
+    ]
+  },
+  "di-connected.legacy-1": {
+    "source": [
+      "정점 u와 v 사이에 보행이 있을 때 단순 경로도 찾을 수 있는 이유는?",
+      "유한 보행에서 반복을 없애도 양 끝은 유지된다.",
+      "반복된 정점 사이의 닫힌 부분을 차례로 지울 수 있다",
+      "모든 보행이 단순 경로다",
+      "변을 반드시 새로 추가해야 한다"
+    ],
+    "en": [
+      "If there is a walk from \\(u\\) to \\(v\\), why is there also a simple path?",
+      "Removing repetitions from a finite walk preserves its endpoints.",
+      "Delete closed sections of the walk between repeated vertices.",
+      "Every walk is a simple path.",
+      "New edges must be added."
+    ]
+  },
+  "di-connected.legacy-2": {
+    "source": [
+      "연결 성분 4개가 있는 무향 그래프에 변 하나를 추가했다. 가능한 최소 성분 수는?",
+      "서로 다른 두 성분을 잇는 변 한 개는 그 둘만 합친다.",
+      "3",
+      "2",
+      "1"
+    ],
+    "en": [
+      "What is the smallest possible number of components after adding one edge to an undirected graph with four components?",
+      "An edge joining different components merges only those two.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-connected.legacy-3": {
+    "source": [
+      "n개 정점의 서로 다른 모든 쌍 사이에 경로가 존재한다. 이 그래프가 가지는 신장 트리 수에 대한 결론은?",
+      "연결 그래프의 사이클에서 변을 하나씩 빼 연결인 채 트리에 도달한다.",
+      "적어도 하나다",
+      "정확히 하나다",
+      "항상 n개다"
+    ],
+    "en": [
+      "In an \\(n\\)-vertex graph there is a path between each distinct pair of vertices. What follows about its spanning trees?",
+      "Repeatedly deleting an edge from a cycle preserves connectivity and eventually leaves a tree.",
+      "It has at least one.",
+      "It has exactly one.",
+      "It always has \\(n\\)."
+    ]
+  },
+  "di-connected.legacy-4": {
+    "source": [
+      "모든 정점에서 v까지의 거리가 정의된 연결 무향 그래프에서 d(u,w)≤d(u,v)+d(v,w)가 성립하는 이유는?",
+      "가장 짧은 길이는 그 보행의 길이보다 클 수 없다.",
+      "두 최단 경로를 이어 u-w 보행을 만든다",
+      "모든 최단 경로가 v를 지난다",
+      "그래프는 항상 트리다"
+    ],
+    "en": [
+      "Why does \\(d(u,w)\\le d(u,v)+d(v,w)\\) hold in a connected undirected graph?",
+      "The shortest distance cannot exceed the length of that walk.",
+      "Concatenating two shortest paths gives a walk from \\(u\\) to \\(w\\).",
+      "All shortest paths pass through \\(v\\).",
+      "The graph is always a tree."
+    ]
+  },
+  "di-connected.legacy-5": {
+    "source": [
+      "한 정점에서 BFS로 도달한 집합이 전체가 아니다. 무향 그래프에서 이 집합은?",
+      "도달 가능한 정점끼리는 시작 정점을 경유해 연결되고 밖으로 나가는 변은 없다.",
+      "시작 정점의 연결 성분",
+      "반드시 클릭",
+      "모든 고립 정점의 집합"
+    ],
+    "en": [
+      "BFS from one vertex of an undirected graph does not reach the whole graph. What is the set it reaches?",
+      "Reached vertices are linked through the start, and no edge leads from the set to a vertex outside it.",
+      "The component of the starting vertex",
+      "Necessarily a clique",
+      "The set of all isolated vertices"
+    ]
+  },
+  "di-four-color.legacy-1": {
+    "source": [
+      "사색 정리가 보장하는 대상과 결론은?",
+      "정리는 평면성 아래의 상한을 준다.",
+      "모든 유한 단순 평면 그래프는 4색 이하로 정점 색칠 가능",
+      "모든 그래프는 4색 이하",
+      "모든 평면 그래프는 정확히 4색 필요"
+    ],
+    "en": [
+      "What does the four-color theorem guarantee?",
+      "The theorem is an upper bound under the assumption of planarity.",
+      "Every finite simple planar graph has a vertex coloring using at most four colors.",
+      "Every graph needs at most four colors.",
+      "Every planar graph needs exactly four colors."
+    ]
+  },
+  "di-four-color.legacy-2": {
+    "source": [
+      "사색 정리의 반례 중 정점 수가 최소인 단순 그래프에 차수 3 이하인 정점이 있을 수 없는 이유는?",
+      "이웃이 세 개 이하면 네 색 중 적어도 하나는 비어 있다.",
+      "그 정점을 삭제한 색칠을 남는 색으로 확장할 수 있다",
+      "평면 그래프에는 차수 3인 정점이 없다",
+      "차수 3이면 그래프가 이분이다"
+    ],
+    "en": [
+      "Why can a smallest simple counterexample to the four-color theorem have no vertex of degree at most three?",
+      "At most three neighbors occupy at most three of the four colors.",
+      "Color the graph after deleting the vertex, then extend using an unused color at that vertex.",
+      "Planar graphs have no vertices of degree three.",
+      "A graph is bipartite if it has a vertex of degree three."
+    ]
+  },
+  "di-four-color.legacy-3": {
+    "source": [
+      "평면 그래프의 방전 논증에서 정점·면 사이에만 전하를 옮긴다. 유지되는 양은?",
+      "한 곳에서 뺀 전하만큼 다른 곳에 더하며 전체는 보존된다.",
+      "전체 전하의 합",
+      "각 정점의 개별 전하",
+      "모든 차수의 최댓값"
+    ],
+    "en": [
+      "What quantity is preserved in a discharging argument when charge is transferred between vertices and faces?",
+      "Every amount removed at one location is added at another.",
+      "Total charge",
+      "Each vertex's individual charge",
+      "The maximum degree"
+    ]
+  },
+  "di-four-color.legacy-4": {
+    "source": [
+      "모든 최소 반례가 목록의 배치 중 하나를 포함해야 한다는 주장은 어떤 성질인가?",
+      "불가피한 집합은 모든 후보 그래프에서 적어도 한 배치가 나타나도록 한다.",
+      "불가피성",
+      "축소 가능성",
+      "쌍대성"
+    ],
+    "en": [
+      "What is the property that every minimal counterexample must contain a configuration from a given list?",
+      "An unavoidable set supplies at least one configuration in each candidate graph.",
+      "Unavoidability",
+      "Reducibility",
+      "Duality"
+    ]
+  },
+  "di-four-color.legacy-5": {
+    "source": [
+      "최소 반례에 나타날 수 없음을 증명한 배치들만으로 불가피 집합을 만들었다면 결론은?",
+      "반례는 어느 배치를 포함해야 하는 동시에 그 어떤 배치도 포함할 수 없다.",
+      "최소 반례가 존재하지 않는다",
+      "목록의 모든 배치가 모든 평면 그래프에 나타난다",
+      "그래프가 유일하게 색칠된다"
+    ],
+    "en": [
+      "What follows if an unavoidable set consists entirely of configurations that cannot occur in a minimal counterexample?",
+      "A counterexample would have to contain at least one configuration yet cannot contain any of them.",
+      "No minimal counterexample exists.",
+      "Every configuration listed occurs in every planar graph.",
+      "The graph has a unique coloring."
+    ]
+  },
+  "di-edge-color.legacy-1": {
+    "source": [
+      "비징 정리에 따르면 단순 그래프의 변 색칠수 χ′가 가질 수 있는 값은?",
+      "최대 차수 Δ는 하한이고 Δ+1이 상한이다.",
+      "Δ 또는 Δ+1",
+      "1 또는 2",
+      "Δ−1 또는 Δ"
+    ],
+    "en": [
+      "According to Vizing's theorem, what values can the edge chromatic number \\(\\chi'\\) of a simple graph take?",
+      "The maximum degree \\(\\Delta\\) is a lower bound and \\(\\Delta+1\\) is an upper bound.",
+      "\\(\\Delta\\) or \\(\\Delta+1\\)",
+      "\\(1\\) or \\(2\\)",
+      "\\(\\Delta-1\\) or \\(\\Delta\\)"
+    ]
+  },
+  "di-edge-color.legacy-2": {
+    "source": [
+      "완전이분그래프 K₃,₄의 변 색칠수는?",
+      "이분 그래프의 변 색칠수는 최대 차수와 같다.",
+      "4",
+      "3",
+      "7"
+    ],
+    "en": [
+      "What is the edge chromatic number of \\(K_{3,4}\\)?",
+      "The edge chromatic number of a bipartite graph equals its maximum degree.",
+      "\\(4\\)",
+      "\\(3\\)",
+      "\\(7\\)"
+    ]
+  },
+  "di-edge-color.legacy-3": {
+    "source": [
+      "홀수 사이클 C₅의 변을 제대로 칠하는 데 필요한 최소 색 수는?",
+      "두 색을 번갈아 쓰면 마지막 충돌이 생기며 세 번째 색 하나로 고친다.",
+      "3",
+      "2",
+      "5"
+    ],
+    "en": [
+      "What is the minimum number of colors in a proper edge coloring of \\(C_5\\)?",
+      "Alternating two colors leaves a conflict at the end, which a third color resolves.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-edge-color.legacy-4": {
+    "source": [
+      "한 변 색칠에서 색 하나에 속한 변들의 집합은?",
+      "끝점을 공유하는 변끼리는 같은 색을 쓸 수 없다.",
+      "매칭",
+      "클릭",
+      "항상 신장 트리"
+    ],
+    "en": [
+      "What is the set of edges with one fixed color in a proper edge coloring?",
+      "Edges sharing an endpoint cannot have the same color.",
+      "A matching",
+      "A clique",
+      "Always a spanning tree"
+    ]
+  },
+  "di-edge-color.legacy-5": {
+    "source": [
+      "완전그래프 K₅에 네 색만 써서 변을 칠할 수 없는 이유는?",
+      "매칭 하나는 정점 5개 중 최대 네 개를 두 쌍으로 덮는다.",
+      "색마다 최대 2변이어서 10변을 덮을 수 없다",
+      "K₅의 최대 차수가 5라서",
+      "모든 변 쌍이 한 정점에서 만나서"
+    ],
+    "en": [
+      "Why can't \\(K_5\\) be edge-colored with four colors?",
+      "A matching pairs at most four of the five vertices, making at most two pairs.",
+      "Each color covers at most two edges, so four colors cannot cover all ten edges.",
+      "The maximum degree of \\(K_5\\) is five.",
+      "Every pair of edges has a common endpoint."
+    ]
+  },
+  "di-tutte-matching.legacy-1": {
+    "source": [
+      "유한 무향 그래프의 완전 매칭 존재에 관한 투트 조건은?",
+      "홀수 성분마다 S와 짝을 이루는 꼭짓점이 적어도 하나 필요하며 이 조건이 충분하기도 하다.",
+      "모든 S에 대해 G−S의 홀수 크기 성분 수가 S의 크기 이하",
+      "홀수 차수 정점이 없어야 한다",
+      "모든 성분이 클릭이어야 한다"
+    ],
+    "en": [
+      "What is Tutte's condition for a perfect matching in a finite undirected graph?",
+      "Each odd component needs a vertex matched to \\(S\\); this condition is also sufficient.",
+      "For every \\(S\\), the number of odd-order components of \\(G-S\\) is at most \\(\\lvert S\\rvert\\).",
+      "Every vertex has even degree.",
+      "Every component is a clique."
+    ]
+  },
+  "di-tutte-matching.legacy-2": {
+    "source": [
+      "별 K₁,₃에서 중심을 지우면 남는 홀수 크기 성분 수는?",
+      "세 잎이 각각 크기 1의 성분이 되어 투트 조건을 위반한다.",
+      "3",
+      "1",
+      "0"
+    ],
+    "en": [
+      "How many odd-order components remain when you delete the center of \\(K_{1,3}\\)?",
+      "The three leaves become singleton components, violating Tutte's condition.",
+      "\\(3\\)",
+      "\\(1\\)",
+      "\\(0\\)"
+    ]
+  },
+  "di-tutte-matching.legacy-3": {
+    "source": [
+      "정점 덮개와 매칭 사이에 모든 유한 그래프에서 성립하는 것은?",
+      "덮개는 서로 끝점을 공유하지 않는 매칭의 각 변에서 다른 정점을 골라야 한다.",
+      "매칭 크기≤정점 덮개 크기",
+      "매칭 크기≥정점 덮개 크기",
+      "두 크기는 항상 같다"
+    ],
+    "en": [
+      "What holds for every matching and vertex cover in a finite graph?",
+      "The cover must choose a different vertex for each disjoint edge of the matching.",
+      "The matching size is at most the vertex cover size.",
+      "The matching size is at least the vertex cover size.",
+      "Their sizes are always equal."
+    ]
+  },
+  "di-tutte-matching.legacy-4": {
+    "source": [
+      "완전 매칭을 갖는 n정점 그래프에서 한 완전 매칭의 변 수는?",
+      "모든 정점을 겹치지 않는 쌍으로 나눈다.",
+      "n/2",
+      "n−1",
+      "n"
+    ],
+    "en": [
+      "What is the size of a perfect matching on \\(n\\) vertices?",
+      "It partitions all vertices into disjoint pairs.",
+      "\\(n/2\\)",
+      "\\(n-1\\)",
+      "\\(n\\)"
+    ]
+  },
+  "di-tutte-matching.legacy-5": {
+    "source": [
+      "베르주의 보조정리에서 매칭 M이 최대일 필요충분조건은?",
+      "더 큰 매칭과의 대칭차에서 확대 경로를 찾을 수 있고 확대 경로는 크기를 하나 늘린다.",
+      "M-확대 경로가 없다",
+      "모든 정점이 덮였다",
+      "M 밖의 변이 없다"
+    ],
+    "en": [
+      "According to Berge's lemma, when is a matching \\(M\\) maximum?",
+      "A larger matching would yield an augmenting path in the symmetric difference, and augmenting increases the size by one.",
+      "When there is no \\(M\\)-augmenting path",
+      "When every vertex is matched",
+      "When there are no edges outside \\(M\\)"
+    ]
   }
 });
