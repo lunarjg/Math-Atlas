@@ -1908,4 +1908,17 @@ MA.challenge.registerKinds({
   "dg01c.tu-s6-chern-weil.q02": "calculation",
   "dg01c.tu-s6-chern-weil.q03": "calculation"
 });
+
+// The coastal pass ran while these stages were unassigned. Apply only its
+// existing anchors for the stages just created, without changing other banks.
+const coastal = MA.coast?.fields.get("diff-geom");
+if (coastal) {
+  for (const key of ["petersen/10", "petersen/11", "petersen/12", "pressley/3", "pressley/9", "spivak/3", "spivak/4", "spivak/5", "spivak/6", "spivak/8", "spivak/10", "spivak/11", "tu/2", "tu/4", "tu/6"]) {
+    const [book, stage] = key.split('/');
+    const n = Number(stage);
+    const current = new Set(MA.challenge.chapterTopics(book,n));
+    const topics = [...coastal.anchors].filter(([topic, stages]) => stages.includes(key) && !current.has(topic)).map(([topic]) => topic);
+    if (topics.length) MA.challenge.supplement(book,n,topics);
+  }
+}
 })();
