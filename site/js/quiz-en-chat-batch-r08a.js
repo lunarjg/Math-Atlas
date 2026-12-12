@@ -750,5 +750,351 @@ MA.quizEnglish.register({
       "What is the norm of \\(\\ell(x,y)=3x+4y\\) on Euclidean \\(\\mathbb R^2\\)?",
       "Apply Cauchy–Schwarz, with equality in the direction of \\((3,4)\\)."
     ]
+  },
+  "next.functional-dual.q06": {
+    "source": [
+      "ℓ²의 표준 basis e_n은 weakly 0으로 수렴하지만 norm으로도 0에 수렴하는가?",
+      "모든 ℓ² vector의 좌표는 0으로 수렴하나 ‖e_n‖=1이다.",
+      "아니다",
+      "그렇다",
+      "norm이 0으로 감쇠"
+    ],
+    "en": [
+      "The standard basis vectors \\(e_n\\) of \\(\\ell^2\\) converge weakly to \\(0\\). Do they also converge to \\(0\\) in norm?",
+      "The coordinates of every \\(\\ell^2\\) vector converge to \\(0\\), but \\(\\|e_n\\|=1\\).",
+      "No",
+      "Yes",
+      "Their norms decay to \\(0\\)."
+    ]
+  },
+  "next.functional-dual.q07": {
+    "source": [
+      "nonzero bounded functional ℓ의 kernel codimension은?",
+      "range가 scalar field 전체이다."
+    ],
+    "en": [
+      "What is the codimension of the kernel of a nonzero bounded linear functional \\(\\ell\\)?",
+      "Its range is the entire scalar field."
+    ]
+  },
+  "next.morse.q01": {
+    "source": [
+      "smooth function의 critical point p의 조건은?",
+      "일차 differential이 사라진다.",
+      "df_p=0",
+      "f(p)=0만",
+      "Hessian이 반드시 positive"
+    ],
+    "en": [
+      "What condition characterizes a critical point \\(p\\) of a smooth function?",
+      "The first differential vanishes.",
+      "\\(df_p=0\\)",
+      "Only \\(f(p)=0\\)",
+      "The Hessian must be positive."
+    ]
+  },
+  "next.morse.q02": {
+    "source": [
+      "nondegenerate critical point의 조건은?",
+      "Hessian bilinear form이 nondegenerate이다.",
+      "critical point에서 Hessian이 nonsingular",
+      "Hessian이 0",
+      "gradient가 nonzero"
+    ],
+    "en": [
+      "What is the condition for a nondegenerate critical point?",
+      "The Hessian bilinear form is nondegenerate.",
+      "The Hessian at the critical point is nonsingular.",
+      "The Hessian is zero.",
+      "The gradient is nonzero."
+    ]
+  },
+  "next.morse.q03": {
+    "source": [
+      "Morse function의 정의는?",
+      "critical points의 비퇴화성이다.",
+      "모든 critical points가 nondegenerate",
+      "모든 points가 critical",
+      "critical values가 반드시 0"
+    ],
+    "en": [
+      "What is the definition of a Morse function?",
+      "It is defined by nondegeneracy of its critical points.",
+      "All critical points are nondegenerate.",
+      "All points are critical.",
+      "All critical values must be zero."
+    ]
+  },
+  "next.morse.q04": {
+    "source": [
+      "Morse lemma의 local normal form은?",
+      "λ는 negative directions 수이다.",
+      "f(p)−Σ_{i≤λ}x_i²+Σ_{i>λ}x_i²",
+      "항상 f(p)+x₁",
+      "항상 constant"
+    ],
+    "en": [
+      "What is the local normal form in the Morse lemma?",
+      "\\(\\lambda\\) is the number of negative directions.",
+      "\\(f(p)-\\sum_{i\\le\\lambda}x_i^2+\\sum_{i>\\lambda}x_i^2\\)",
+      "Always \\(f(p)+x_1\\)",
+      "Always constant."
+    ]
+  },
+  "next.morse.q05": {
+    "source": [
+      "f(x,y)=−x²+3y²의 원점 Morse index는?",
+      "negative eigenvalue 하나이다."
+    ],
+    "en": [
+      "What is the Morse index of \\(f(x,y)=-x^2+3y^2\\) at the origin?",
+      "There is one negative eigenvalue."
+    ]
+  },
+  "next.morse.q06": {
+    "source": [
+      "f(x,y)=x⁴+y²의 원점은 nondegenerate critical point인가?",
+      "Hessian의 x 방향 eigenvalue는 0이다.",
+      "아니다",
+      "그렇다",
+      "critical point가 아님"
+    ],
+    "en": [
+      "Is the origin a nondegenerate critical point of \\(f(x,y)=x^4+y^2\\)?",
+      "The Hessian eigenvalue in the \\(x\\)-direction is zero.",
+      "No",
+      "Yes",
+      "It is not a critical point."
+    ]
+  },
+  "next.morse.q07": {
+    "source": [
+      "closed connected n-manifold의 Morse function에서 global minimum의 index는?",
+      "Hessian이 nonnegative이며 nonsingular이다."
+    ],
+    "en": [
+      "What is the index of a global minimum of a Morse function on a closed connected \\(n\\)-manifold?",
+      "The Hessian is positive semidefinite and nonsingular."
+    ]
+  },
+  "next.morse.q08": {
+    "source": [
+      "f(x,y,z)=−x²−y²+z²의 원점 index는?",
+      "두 negative directions이다."
+    ],
+    "en": [
+      "What is the index of \\(f(x,y,z)=-x^2-y^2+z^2\\) at the origin?",
+      "There are two negative directions."
+    ]
+  },
+  "next.gauss-bonnet.q01": {
+    "source": [
+      "R³의 regular surface의 Gaussian curvature K의 extrinsic 표현은?",
+      "K=det shape operator이다.",
+      "principal curvatures의 곱",
+      "principal curvatures의 합",
+      "항상 mean curvature"
+    ],
+    "en": [
+      "What is the extrinsic expression for the Gaussian curvature \\(K\\) of a regular surface in \\(\\mathbb R^3\\)?",
+      "\\(K\\) is the determinant of the shape operator.",
+      "The product of the principal curvatures.",
+      "The sum of the principal curvatures.",
+      "Always the mean curvature."
+    ]
+  },
+  "next.gauss-bonnet.q02": {
+    "source": [
+      "surface의 geodesic curvature는 무엇을 측정하는가?",
+      "unit speed curve에서 surface에 접하는 covariant acceleration의 signed component를 측정한다.",
+      "surface 안에서 curve가 geodesic에서 벗어나는 정도",
+      "ambient dimension",
+      "surface의 Euler characteristic 자체"
+    ],
+    "en": [
+      "What does the geodesic curvature of a curve on a surface measure?",
+      "For a unit-speed curve, it measures the signed tangential component of the covariant acceleration.",
+      "How much the curve deviates from being a geodesic within the surface.",
+      "The ambient dimension.",
+      "The Euler characteristic of the surface itself."
+    ]
+  },
+  "next.gauss-bonnet.q03": {
+    "source": [
+      "closed surface의 total Gaussian curvature란?",
+      "area measure로 적분한다.",
+      "∫_M K dA",
+      "∫_M dA만",
+      "K의 maximum"
+    ],
+    "en": [
+      "What is the total Gaussian curvature of a closed surface?",
+      "Integrate with respect to the area measure.",
+      "\\(\\int_M K\\,dA\\)",
+      "Only \\(\\int_M dA\\)",
+      "The maximum of \\(K\\)."
+    ]
+  },
+  "next.gauss-bonnet.q04": {
+    "source": [
+      "closed oriented Riemannian surface의 Gauss–Bonnet theorem은?",
+      "metric과 topology를 연결한다.",
+      "∫K dA=2πχ(M)",
+      "∫K dA=area(M) 항상",
+      "∫K dA=0 항상"
+    ],
+    "en": [
+      "What is the Gauss–Bonnet theorem for a closed oriented Riemannian surface?",
+      "It relates the metric to the topology.",
+      "\\(\\int K\\,dA=2\\pi\\chi(M)\\)",
+      "Always \\(\\int K\\,dA=\\operatorname{area}(M)\\)",
+      "Always \\(\\int K\\,dA=0\\)"
+    ]
+  },
+  "next.gauss-bonnet.q05": {
+    "source": [
+      "genus 2 closed oriented surface의 total Gaussian curvature는?",
+      "χ=−2이다.",
+      "−4π",
+      "4π",
+      "0"
+    ],
+    "en": [
+      "What is the total Gaussian curvature of a closed oriented surface of genus \\(2\\)?",
+      "Its Euler characteristic is \\(\\chi=-2\\).",
+      "\\(-4\\pi\\)",
+      "\\(4\\pi\\)",
+      "\\(0\\)"
+    ]
+  },
+  "next.gauss-bonnet.q06": {
+    "source": [
+      "flat torus의 total Gaussian curvature는?",
+      "K=0이다."
+    ],
+    "en": [
+      "What is the total Gaussian curvature of a flat torus?",
+      "\\(K=0\\)."
+    ]
+  },
+  "next.gauss-bonnet.q07": {
+    "source": [
+      "closed connected oriented surface의 Gaussian curvature가 everywhere positive이면 genus는?",
+      "∫K>0이므로 χ=2−2g>0이다."
+    ],
+    "en": [
+      "What is the genus of a closed connected oriented surface with everywhere positive Gaussian curvature?",
+      "Since \\(\\int K>0\\), we have \\(\\chi=2-2g>0\\)."
+    ]
+  },
+  "next.gauss-bonnet.q08": {
+    "source": [
+      "radius r round sphere의 area 4πr²와 K=1/r²에서 total curvature는?",
+      "K를 면적에 곱한다.",
+      "4π",
+      "4πr²",
+      "π/r²"
+    ],
+    "en": [
+      "A round sphere of radius \\(r\\) has area \\(4\\pi r^2\\) and curvature \\(K=1/r^2\\). What is its total curvature?",
+      "Multiply \\(K\\) by the area.",
+      "\\(4\\pi\\)",
+      "\\(4\\pi r^2\\)",
+      "\\(\\pi/r^2\\)"
+    ]
+  },
+  "next.gaussian.q01": {
+    "source": [
+      "jointly Gaussian vector X의 표준 정의는?",
+      "joint law를 linear projections로 정한다.",
+      "모든 real linear combination of coordinates가 Gaussian (degenerate 허용)",
+      "각 marginal만 Gaussian이면 충분",
+      "모든 coordinates가 독립"
+    ],
+    "en": [
+      "What is the standard definition of a jointly Gaussian vector \\(X\\)?",
+      "The joint distribution is characterized by linear projections.",
+      "Every real linear combination of the coordinates is Gaussian (possibly degenerate).",
+      "It suffices that each marginal is Gaussian.",
+      "All coordinates are independent."
+    ]
+  },
+  "next.gaussian.q02": {
+    "source": [
+      "covariance matrix Σ의 entries는?",
+      "centering한 product expectation이다.",
+      "Cov(X_i,X_j)",
+      "E[X_iX_j] 항상",
+      "Var(X_i)+Var(X_j)"
+    ],
+    "en": [
+      "What are the entries of the covariance matrix \\(\\Sigma\\)?",
+      "They are expectations of products of centered variables.",
+      "\\(\\operatorname{Cov}(X_i,X_j)\\)",
+      "Always \\(\\mathbb E[X_iX_j]\\)",
+      "\\(\\operatorname{Var}(X_i)+\\operatorname{Var}(X_j)\\)"
+    ]
+  },
+  "next.gaussian.q03": {
+    "source": [
+      "centered Gaussian vector라는 뜻은?",
+      "mean을 중심화한다.",
+      "mean vector가 0",
+      "covariance가 0",
+      "각 realization이 0"
+    ],
+    "en": [
+      "What does it mean for a Gaussian vector to be centered?",
+      "Its mean is centered at zero.",
+      "The mean vector is zero.",
+      "The covariance is zero.",
+      "Every realization is zero."
+    ]
+  },
+  "next.gaussian.q04": {
+    "source": [
+      "jointly Gaussian variables의 covariance가 0이면?",
+      "Gaussian joint law의 성질이다.",
+      "독립",
+      "항상 동일",
+      "항상 dependent"
+    ],
+    "en": [
+      "What follows if two jointly Gaussian random variables have zero covariance?",
+      "This is a property of the joint Gaussian distribution.",
+      "They are independent.",
+      "They are always identical.",
+      "They are always dependent."
+    ]
+  },
+  "next.gaussian.q05": {
+    "source": [
+      "독립 X∼N(0,2), Y∼N(0,3)의 X+Y variance는?",
+      "독립 variance를 더한다."
+    ],
+    "en": [
+      "For independent \\(X\\sim N(0,2)\\) and \\(Y\\sim N(0,3)\\), what is the variance of \\(X+Y\\)?",
+      "Add the variances of the independent variables."
+    ]
+  },
+  "next.gaussian.q06": {
+    "source": [
+      "X∼N(1,4)에서 3X−2의 mean은?",
+      "3·1−2=1이다."
+    ],
+    "en": [
+      "If \\(X\\sim N(1,4)\\), what is the mean of \\(3X-2\\)?",
+      "\\(3\\cdot1-2=1\\)."
+    ]
+  },
+  "next.gaussian.q07": {
+    "source": [
+      "centered Gaussian (X,Y)에서 Var X=Var Y=1, Cov=1/2이면 Var(X−Y)는?",
+      "1+1−2·1/2=1이다."
+    ],
+    "en": [
+      "For a centered Gaussian vector \\((X,Y)\\) with \\(\\operatorname{Var}X=\\operatorname{Var}Y=1\\) and covariance \\(1/2\\), what is \\(\\operatorname{Var}(X-Y)\\)?",
+      "\\(1+1-2\\cdot1/2=1\\)."
+    ]
   }
 });
