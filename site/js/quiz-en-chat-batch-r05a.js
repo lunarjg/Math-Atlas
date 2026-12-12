@@ -356,5 +356,393 @@ MA.quizEnglish.register({
       "All constant functions",
       "All functions"
     ]
+  },
+  "ex.comm-cstar.q09": {
+    "source": [
+      "C([0,1])에서 t↦t−2는 가역인가?",
+      "구간에서 영점이 없으므로 역수가 연속이다.",
+      "그렇다",
+      "아니다",
+      "t=0에서만 가역"
+    ],
+    "en": [
+      "Is the function \\(t\\mapsto t-2\\) invertible in \\(C([0,1])\\)?",
+      "It has no zeros on the interval, so its reciprocal is continuous.",
+      "Yes",
+      "No",
+      "Only at \\(t=0\\)"
+    ]
+  },
+  "ex.comm-cstar.q10": {
+    "source": [
+      "unital commutative C*-대수는 Gelfand 표현으로?",
+      "Gelfand–Naimark 정리이다.",
+      "compact Hausdorff 공간의 C(X)와 *-동형",
+      "항상 M₂(C)와 동형",
+      "항상 C₀(R)와 동형"
+    ],
+    "en": [
+      "What does the Gelfand representation say about a unital commutative \\(C^*\\)-algebra?",
+      "This is the Gelfand–Naimark theorem.",
+      "It is *-isomorphic to \\(C(X)\\) for a compact Hausdorff space \\(X\\).",
+      "It is always isomorphic to \\(M_2(\\mathbb C)\\).",
+      "It is always isomorphic to \\(C_0(\\mathbb R)\\)."
+    ]
+  },
+  "ex.von-neumann.q01": {
+    "source": [
+      "S⊂B(H)의 commutant S'는?",
+      "TS=ST 조건이다.",
+      "모든 S 원소와 교환하는 연산자",
+      "S의 여집합",
+      "S의 norm 폐포"
+    ],
+    "en": [
+      "What is the commutant \\(S'\\) of \\(S\\subset B(H)\\)?",
+      "The defining condition is \\(Ts=sT\\) for every \\(s\\in S\\).",
+      "Operators commuting with every element of \\(S\\)",
+      "The complement of \\(S\\)",
+      "The norm closure of \\(S\\)"
+    ]
+  },
+  "ex.von-neumann.q02": {
+    "source": [
+      "B(Cⁿ)의 commutant는?",
+      "모든 matrix unit과 교환하면 스칼라이다.",
+      "스칼라 행렬",
+      "모든 대각행렬",
+      "모든 행렬"
+    ],
+    "en": [
+      "What is the commutant of \\(B(\\mathbb C^n)\\)?",
+      "An operator commuting with every matrix unit is scalar.",
+      "Scalar matrices",
+      "All diagonal matrices",
+      "All matrices"
+    ]
+  },
+  "ex.von-neumann.q03": {
+    "source": [
+      "Cⁿ 위 모든 대각행렬의 commutant는?",
+      "서로 다른 대각성분을 갖는 행렬과 교환해야 한다.",
+      "대각행렬 전체",
+      "스칼라만",
+      "B(Cⁿ)"
+    ],
+    "en": [
+      "What is the commutant of all diagonal matrices on \\(\\mathbb C^n\\)?",
+      "An operator must commute with a matrix whose diagonal entries are distinct.",
+      "All diagonal matrices",
+      "Only scalar matrices",
+      "\\(B(\\mathbb C^n)\\)"
+    ]
+  },
+  "ex.von-neumann.q04": {
+    "source": [
+      "unital *-subalgebra A⊂B(H)의 double commutant A''는?",
+      "von Neumann bicommutant 정리이다.",
+      "A의 strong operator closure",
+      "A의 대수적 dual",
+      "항상 B(H)"
+    ],
+    "en": [
+      "What is the double commutant \\(A''\\) of a unital *-subalgebra \\(A\\subset B(H)\\)?",
+      "This is the von Neumann bicommutant theorem.",
+      "The strong operator closure of \\(A\\)",
+      "The algebraic dual of \\(A\\)",
+      "Always \\(B(H)\\)"
+    ]
+  },
+  "ex.von-neumann.q05": {
+    "source": [
+      "von Neumann algebra가 factor라는 뜻은?",
+      "Z(M)=M∩M' 조건이다.",
+      "center가 C1",
+      "대수가 유한차원",
+      "대수가 가환"
+    ],
+    "en": [
+      "What does it mean for a von Neumann algebra to be a factor?",
+      "The condition concerns the center \\(Z(M)=M\\cap M'\\).",
+      "Its center is \\(\\mathbb C1\\).",
+      "The algebra is finite-dimensional.",
+      "The algebra is commutative."
+    ]
+  },
+  "ex.von-neumann.q06": {
+    "source": [
+      "M₂(C)의 중심의 복소차원은?",
+      "스칼라 행렬만 중심에 속한다."
+    ],
+    "en": [
+      "What is the complex dimension of the center of \\(M_2(\\mathbb C)\\)?",
+      "Only scalar matrices belong to the center."
+    ]
+  },
+  "ex.von-neumann.q07": {
+    "source": [
+      "가환 von Neumann algebra가 factor이면?",
+      "가환이면 중심이 전체이다.",
+      "C1",
+      "B(H) 항상",
+      "L∞([0,1]) 항상"
+    ],
+    "en": [
+      "What is a commutative von Neumann algebra if it is a factor?",
+      "For a commutative algebra, the center is the entire algebra.",
+      "\\(\\mathbb C1\\)",
+      "Always \\(B(H)\\)",
+      "Always \\(L^\\infty([0,1])\\)"
+    ]
+  },
+  "ex.von-neumann.q08": {
+    "source": [
+      "projection p,q가 orthogonal이면 pq는?",
+      "orthogonal projection의 range가 직교한다.",
+      "0",
+      "p+q",
+      "1"
+    ],
+    "en": [
+      "If projections \\(p,q\\) are orthogonal to each other, what is \\(pq\\)?",
+      "The ranges of the orthogonal projections are perpendicular.",
+      "\\(0\\)",
+      "\\(p+q\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ex.von-neumann.q09": {
+    "source": [
+      "p,q가 orthogonal projection일 때 p+q는?",
+      "(p+q)²=p+q이며 self-adjoint이다.",
+      "projection",
+      "unitary 항상",
+      "nilpotent"
+    ],
+    "en": [
+      "If \\(p,q\\) are mutually orthogonal projections, what is \\(p+q\\)?",
+      "It satisfies \\((p+q)^2=p+q\\) and is self-adjoint.",
+      "A projection",
+      "Always a unitary",
+      "A nilpotent element"
+    ]
+  },
+  "ex.von-neumann.q10": {
+    "source": [
+      "B(H)에서 SOT convergence가 norm convergence를 함의하는가?",
+      "ℓ²의 tail projection은 강수렴하지만 norm은 1이다.",
+      "일반적으로 아니다",
+      "항상 그렇다",
+      "유한차원에서도 아니다"
+    ],
+    "en": [
+      "In \\(B(H)\\), does strong operator convergence imply norm convergence?",
+      "The tail projections on \\(\\ell^2\\) converge strongly to zero but have norm \\(1\\).",
+      "Not in general",
+      "Always",
+      "Not even in finite dimensions"
+    ]
+  },
+  "ex.compact-op.q01": {
+    "source": [
+      "compact operator T의 정의는?",
+      "단위공 상의 폐포가 compact이다.",
+      "bounded set의 상이 상대 compact",
+      "T의 spectrum이 유한",
+      "T가 항상 유한 rank"
+    ],
+    "en": [
+      "What is the definition of a compact operator \\(T\\)?",
+      "The closure of the image of the unit ball is compact.",
+      "The image of every bounded set is relatively compact.",
+      "The spectrum of \\(T\\) is finite.",
+      "\\(T\\) always has finite rank."
+    ]
+  },
+  "ex.compact-op.q02": {
+    "source": [
+      "무한차원 Hilbert 공간의 identity는 compact인가?",
+      "직교정규수열에 수렴 부분수열이 없다.",
+      "아니다",
+      "그렇다",
+      "separable일 때만 그렇다"
+    ],
+    "en": [
+      "Is the identity operator on an infinite-dimensional Hilbert space compact?",
+      "An orthonormal sequence has no convergent subsequence.",
+      "No",
+      "Yes",
+      "Only if the space is separable"
+    ]
+  },
+  "ex.compact-op.q03": {
+    "source": [
+      "ℓ²에서 Teₙ=eₙ/n이고 T_N이 처음 N개 좌표만 남긴 절단이면 ‖T−T_N‖은? (N≥1)",
+      "대각 꼬리의 최대 절댓값은 n=N+1에서 1/(N+1)이다.",
+      "1/(N+1)",
+      "1/N",
+      "0"
+    ],
+    "en": [
+      "On \\(\\ell^2\\), suppose \\(Te_n=e_n/n\\) and \\(T_N\\) is the truncation to the first \\(N\\) coordinates. What is \\(\\|T-T_N\\|\\) for \\(N\\ge1\\)?",
+      "The maximum absolute diagonal entry in the tail is \\(1/(N+1)\\), attained at \\(n=N+1\\).",
+      "\\(1/(N+1)\\)",
+      "\\(1/N\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ex.compact-op.q04": {
+    "source": [
+      "ℓ²에서 T eₙ=eₙ/n은 compact인가?",
+      "유한 rank 절단이 norm으로 수렴한다.",
+      "그렇다",
+      "아니다",
+      "n=1에서만 정의됨"
+    ],
+    "en": [
+      "Is the operator \\(Te_n=e_n/n\\) on \\(\\ell^2\\) compact?",
+      "Its finite-rank truncations converge in norm.",
+      "Yes",
+      "No",
+      "It is defined only for \\(n=1\\)."
+    ]
+  },
+  "ex.compact-op.q05": {
+    "source": [
+      "무한차원 Banach 공간에서 compact invertible operator가 존재하는가?",
+      "T⁻¹T=I가 compact가 되어 모순이다.",
+      "아니다",
+      "항상 존재",
+      "Hilbert 공간에서만 존재"
+    ],
+    "en": [
+      "Can a compact invertible operator exist on an infinite-dimensional Banach space?",
+      "Otherwise \\(T^{-1}T=I\\) would be compact, a contradiction.",
+      "No",
+      "Such an operator always exists.",
+      "Only on a Hilbert space"
+    ]
+  },
+  "ex.compact-op.q06": {
+    "source": [
+      "복소 Banach 공간 위 compact operator T의 비영 spectrum은 일반적으로?",
+      "Riesz–Schauder 이론이다.",
+      "고유값들로 이루어짐",
+      "항상 연속구간",
+      "항상 공집합"
+    ],
+    "en": [
+      "What is the general nature of the nonzero spectrum of a compact operator \\(T\\) on a complex Banach space?",
+      "This follows from Riesz–Schauder theory.",
+      "It consists of eigenvalues.",
+      "It is always an interval.",
+      "It is always empty."
+    ]
+  },
+  "ex.compact-op.q07": {
+    "source": [
+      "compact self-adjoint T의 비영 고유값의 중복도는?",
+      "해당 고유공간의 단위공이 compact여야 한다.",
+      "유한",
+      "반드시 1",
+      "무한"
+    ],
+    "en": [
+      "What is the multiplicity of a nonzero eigenvalue of a compact self-adjoint operator \\(T\\)?",
+      "The unit ball of the corresponding eigenspace must be compact.",
+      "Finite",
+      "Necessarily \\(1\\)",
+      "Infinite"
+    ]
+  },
+  "ex.compact-op.q08": {
+    "source": [
+      "compact operator들의 norm 극한은?",
+      "compact operator ideal은 norm-closed이다.",
+      "compact",
+      "항상 finite rank",
+      "항상 identity"
+    ],
+    "en": [
+      "What is a norm limit of compact operators?",
+      "The ideal of compact operators is norm-closed.",
+      "Compact",
+      "Always finite-rank",
+      "Always the identity"
+    ]
+  },
+  "ex.compact-op.q09": {
+    "source": [
+      "bounded S와 compact T에 대해 ST는?",
+      "연속연산자가 상대 compact 집합을 보존한다.",
+      "compact",
+      "항상 invertible",
+      "항상 zero"
+    ],
+    "en": [
+      "If \\(S\\) is bounded and \\(T\\) is compact, what can be said about \\(ST\\)?",
+      "Continuous operators preserve relative compactness.",
+      "Compact",
+      "Always invertible",
+      "Always zero"
+    ]
+  },
+  "ex.compact-op.q10": {
+    "source": [
+      "복소 Banach 공간 위 compact operator T의 서로 다른 비영 고유값들의 유일한 가능한 집적점은?",
+      "Riesz–Schauder spectral theorem이다.",
+      "0",
+      "1",
+      "무한대"
+    ],
+    "en": [
+      "What is the only possible accumulation point of distinct nonzero eigenvalues of a compact operator \\(T\\) on a complex Banach space?",
+      "This is the Riesz–Schauder spectral theorem.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "Infinity"
+    ]
+  },
+  "ex.spectrum.q01": {
+    "source": [
+      "bounded operator T의 resolvent set 정의는?",
+      "spectrum의 여집합이다.",
+      "λI−T가 bounded inverse를 갖는 λ",
+      "모든 고유값",
+      "‖T‖보다 작은 모든 수"
+    ],
+    "en": [
+      "What is the definition of the resolvent set of a bounded operator \\(T\\)?",
+      "It is the complement of the spectrum.",
+      "All \\(\\lambda\\) for which \\(\\lambda I-T\\) has a bounded inverse",
+      "All eigenvalues",
+      "All numbers smaller than \\(\\|T\\|\\)"
+    ]
+  },
+  "ex.spectrum.q02": {
+    "source": [
+      "비영 복소 Banach 공간에서 bounded T의 spectrum은?",
+      "resolvent 이론의 기본 정리이다.",
+      "비어 있지 않은 compact 집합",
+      "항상 열린 집합",
+      "항상 유한 집합"
+    ],
+    "en": [
+      "What can be said about the spectrum of a bounded operator \\(T\\) on a nonzero complex Banach space?",
+      "This is a fundamental theorem of resolvent theory.",
+      "A nonempty compact set",
+      "Always an open set",
+      "Always a finite set"
+    ]
+  },
+  "ex.spectrum.q03": {
+    "source": [
+      "T=diag(−2,3,5)의 spectral radius는?",
+      "고유값 절댓값의 최대이다."
+    ],
+    "en": [
+      "What is the spectral radius of \\(T=\\operatorname{diag}(-2,3,5)\\)?",
+      "It is the maximum of the absolute values of the eigenvalues."
+    ]
   }
 });
