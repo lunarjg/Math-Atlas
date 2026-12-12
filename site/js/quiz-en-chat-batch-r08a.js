@@ -1836,5 +1836,387 @@ MA.quizEnglish.register({
       "\\(H^q(E;H^p(B;k))\\)",
       "Only \\(H^p(F)\\)"
     ]
+  },
+  "next.serre-ss.q02": {
+    "source": [
+      "fibration의 monodromy action은 무엇이 fiber cohomology에 작용하는가?",
+      "base loop를 따라 fiber를 transport한다.",
+      "base의 fundamental group",
+      "fiber의 fundamental group만",
+      "total space의 degree zero homology"
+    ],
+    "en": [
+      "In the monodromy action of a fibration, what acts on the cohomology of the fiber?",
+      "The fiber is transported along loops in the base.",
+      "The fundamental group of the base.",
+      "Only the fundamental group of the fiber.",
+      "The degree-zero homology of the total space."
+    ]
+  },
+  "next.serre-ss.q03": {
+    "source": [
+      "spectral sequence가 page E_r에서 collapse한다는 의미는?",
+      "더 이상 page가 변하지 않는다.",
+      "그 page 이후 모든 differential이 0",
+      "모든 E_r entries가 0",
+      "항상 filtration이 trivial"
+    ],
+    "en": [
+      "What does it mean for a spectral sequence to collapse at the \\(E_r\\)-page?",
+      "The pages no longer change.",
+      "All differentials from that page onward are zero.",
+      "All entries of \\(E_r\\) are zero.",
+      "The filtration is always trivial."
+    ]
+  },
+  "next.serre-ss.q04": {
+    "source": [
+      "first quadrant cohomological spectral sequence의 총 차수는?",
+      "두 grading의 합이다.",
+      "p+q",
+      "p−q",
+      "pq"
+    ],
+    "en": [
+      "What is the total degree in a first-quadrant cohomological spectral sequence?",
+      "It is the sum of the two gradings.",
+      "\\(p+q\\)",
+      "\\(p-q\\)",
+      "\\(pq\\)"
+    ]
+  },
+  "next.serre-ss.q05": {
+    "source": [
+      "contractible base 위 fibration의 Serre spectral sequence에서 E₂는 어느 column에 집중하는가?",
+      "positive-degree base cohomology가 사라진다.",
+      "p=0",
+      "p=1",
+      "모든 p"
+    ],
+    "en": [
+      "In the Serre spectral sequence of a fibration over a contractible base, in which column is \\(E_2\\) concentrated?",
+      "The positive-degree cohomology of the base vanishes.",
+      "\\(p=0\\)",
+      "\\(p=1\\)",
+      "All \\(p\\)."
+    ]
+  },
+  "next.serre-ss.q06": {
+    "source": [
+      "cohomological d₂의 source bidegree가 (1,3)이면 target은?",
+      "(2,−1)을 더한다.",
+      "(3,2)",
+      "(−1,4)",
+      "(2,4)"
+    ],
+    "en": [
+      "If the source bidegree of the cohomological differential \\(d_2\\) is \\((1,3)\\), what is its target bidegree?",
+      "Add \\((2,-1)\\).",
+      "\\((3,2)\\)",
+      "\\((-1,4)\\)",
+      "\\((2,4)\\)"
+    ]
+  },
+  "next.serre-ss.q07": {
+    "source": [
+      "first quadrant E₂에서 (0,0) entry로 들어오는 d₂의 source는 존재하는가?",
+      "source p=−2이므로 범위 밖이다.",
+      "아니다",
+      "항상 존재",
+      "q=0이면 존재"
+    ],
+    "en": [
+      "In a first-quadrant \\(E_2\\)-page, is there a source for a \\(d_2\\) differential entering the \\((0,0)\\) entry?",
+      "The source has \\(p=-2\\), which lies outside the first quadrant.",
+      "No",
+      "There is always such a source.",
+      "There is such a source if \\(q=0\\)."
+    ]
+  },
+  "next.serre-ss.q08": {
+    "source": [
+      "S²×S¹→S²의 product fibration에서 field coefficients의 H²(total)의 dimension은?",
+      "Künneth theorem으로 H²(S²)⊗H⁰(S¹)만 기여한다."
+    ],
+    "en": [
+      "For the product fibration \\(S^2\\times S^1\\to S^2\\), what is the dimension of \\(H^2\\) of the total space with field coefficients?",
+      "By the Künneth theorem, only \\(H^2(S^2)\\otimes H^0(S^1)\\) contributes."
+    ]
+  },
+  "next.coverings.q01": {
+    "source": [
+      "covering map p:E→B의 evenly covered neighborhood U의 정의는?",
+      "각 sheet에서 restriction이 homeomorphism이다.",
+      "p⁻¹(U)가 U와 각각 homeomorphic인 open sheets의 disjoint union",
+      "p⁻¹(U)가 항상 한 점",
+      "p⁻¹(U)=E 항상"
+    ],
+    "en": [
+      "What is the definition of an evenly covered neighborhood \\(U\\) for a covering map \\(p:E\\to B\\)?",
+      "The restriction of \\(p\\) to each sheet is a homeomorphism.",
+      "\\(p^{-1}(U)\\) is a disjoint union of open sheets, each homeomorphic to \\(U\\).",
+      "\\(p^{-1}(U)\\) is always a single point.",
+      "Always \\(p^{-1}(U)=E\\)."
+    ]
+  },
+  "next.coverings.q02": {
+    "source": [
+      "universal covering space의 표준 조건은?",
+      "simply connected covering이다.",
+      "covering space가 path-connected이고 simply connected",
+      "fiber가 반드시 한 점",
+      "base가 compact"
+    ],
+    "en": [
+      "What is the standard condition for a universal covering space?",
+      "It is a simply connected covering space.",
+      "The covering space is path-connected and simply connected.",
+      "The fiber must be a single point.",
+      "The base is compact."
+    ]
+  },
+  "next.coverings.q03": {
+    "source": [
+      "deck transformation of covering p의 정의는?",
+      "covering projection과 commute한다.",
+      "p∘h=p를 만족하는 E의 homeomorphism",
+      "base의 임의 homeomorphism",
+      "fiber의 단순 원소"
+    ],
+    "en": [
+      "What is the definition of a deck transformation of a covering map \\(p\\)?",
+      "It commutes with the covering projection.",
+      "A homeomorphism \\(h\\) of \\(E\\) satisfying \\(p\\circ h=p\\).",
+      "An arbitrary homeomorphism of the base.",
+      "Just an element of a fiber."
+    ]
+  },
+  "next.coverings.q04": {
+    "source": [
+      "covering의 degree (연결 base, finite-sheeted case)는?",
+      "fiber cardinality가 base에 따라 일정하다.",
+      "한 fiber의 cardinality",
+      "total space의 dimension",
+      "π₁(B)의 위수 항상"
+    ],
+    "en": [
+      "What is the degree of a finite-sheeted covering over a connected base?",
+      "The cardinality of the fiber is constant over the base.",
+      "The cardinality of a fiber.",
+      "The dimension of the total space.",
+      "Always the order of \\(\\pi_1(B)\\)."
+    ]
+  },
+  "next.coverings.q05": {
+    "source": [
+      "covering map은 π_n, n≥2에 대해 무엇을 유도하는가?",
+      "sphere와 homotopy의 lifting property이다.",
+      "isomorphism",
+      "항상 zero map",
+      "항상 surjective but noninjective"
+    ],
+    "en": [
+      "What does a covering map induce on \\(\\pi_n\\) for \\(n\\ge2\\)?",
+      "This follows from the lifting properties for spheres and homotopies.",
+      "An isomorphism.",
+      "Always the zero map.",
+      "Always a surjective but noninjective map."
+    ]
+  },
+  "next.coverings.q06": {
+    "source": [
+      "S¹→S¹, z↦z⁵의 covering degree는?",
+      "각 점에 다섯 개 preimages가 있다."
+    ],
+    "en": [
+      "What is the covering degree of \\(S^1\\to S^1\\), \\(z\\mapsto z^5\\)?",
+      "Every point has five preimages."
+    ]
+  },
+  "next.coverings.q07": {
+    "source": [
+      "R→S¹, t↦e^(2πit)의 deck transformations는?",
+      "정수 translation만 projection을 보존한다.",
+      "t↦t+n, n∈Z",
+      "t↦−t 항상",
+      "모든 real translations"
+    ],
+    "en": [
+      "What are the deck transformations of the covering \\(\\mathbb R\\to S^1\\), \\(t\\mapsto e^{2\\pi it}\\)?",
+      "Only integer translations preserve the projection.",
+      "\\(t\\mapsto t+n,\\ n\\in\\mathbb Z\\)",
+      "Always \\(t\\mapsto -t\\)",
+      "All real translations."
+    ]
+  },
+  "next.coverings.q08": {
+    "source": [
+      "path-connected covering E→B의 deck transformation이 한 점을 고정하면?",
+      "unique path lifting을 이용한다.",
+      "identity",
+      "항상 order 2",
+      "임의 transformation 가능"
+    ],
+    "en": [
+      "If a deck transformation of a covering \\(E\\to B\\) with path-connected total space fixes one point, what must it be?",
+      "Use uniqueness of path lifting.",
+      "The identity.",
+      "Always of order \\(2\\).",
+      "It can be an arbitrary transformation."
+    ]
+  },
+  "next.limit-laws.q01": {
+    "source": [
+      "random variables X_n의 probability convergence to X의 정의는?",
+      "오차가 threshold를 넘을 확률이 사라진다.",
+      "모든 ε>0에서 P(|X_n−X|>ε)→0",
+      "모든 outcome에서 pointwise convergence",
+      "E[X_n]=E[X] 항상"
+    ],
+    "en": [
+      "What is the definition of convergence in probability of random variables \\(X_n\\) to \\(X\\)?",
+      "The probability that the error exceeds a given threshold tends to zero.",
+      "For every \\(\\varepsilon>0\\), \\(\\mathbb P(|X_n-X|>\\varepsilon)\\to0\\).",
+      "Pointwise convergence for every outcome.",
+      "Always \\(\\mathbb E[X_n]=\\mathbb E[X]\\)."
+    ]
+  },
+  "next.limit-laws.q02": {
+    "source": [
+      "almost sure convergence의 표준 조건은?",
+      "measure-zero exceptional set을 허용한다.",
+      "P({ω:X_n(ω)→X(ω)})=1",
+      "모든 n에서 P(X_n=X)=1",
+      "expectation만 수렴"
+    ],
+    "en": [
+      "What is the standard condition for almost sure convergence?",
+      "An exceptional set of measure zero is allowed.",
+      "\\(\\mathbb P(\\{\\omega:X_n(\\omega)\\to X(\\omega)\\})=1\\)",
+      "\\(\\mathbb P(X_n=X)=1\\) for every \\(n\\).",
+      "Only the expectations converge."
+    ]
+  },
+  "next.limit-laws.q03": {
+    "source": [
+      "distributional convergence의 CDF 조건은?",
+      "law의 weak convergence이다.",
+      "limit CDF의 모든 continuity point에서 F_n(x)→F(x)",
+      "모든 x에서 반드시 F_n=F",
+      "random variables가 같은 probability space에 반드시 존재"
+    ],
+    "en": [
+      "What is the cumulative distribution function criterion for convergence in distribution?",
+      "It is weak convergence of the laws.",
+      "\\(F_n(x)\\to F(x)\\) at every continuity point of the limiting CDF.",
+      "\\(F_n=F\\) must hold at every \\(x\\).",
+      "The random variables must be defined on the same probability space."
+    ]
+  },
+  "next.limit-laws.q04": {
+    "source": [
+      "L² convergence의 조건은?",
+      "mean-square error가 소멸한다.",
+      "E|X_n−X|²→0",
+      "E[X_n−X]=0만",
+      "variance가 항상 일정"
+    ],
+    "en": [
+      "What is the condition for \\(L^2\\) convergence?",
+      "The mean-square error tends to zero.",
+      "\\(\\mathbb E|X_n-X|^2\\to0\\)",
+      "Only \\(\\mathbb E[X_n-X]=0\\).",
+      "The variance is always constant."
+    ]
+  },
+  "next.limit-laws.q05": {
+    "source": [
+      "i.i.d. integrable X_i의 strong law에서 sample mean의 a.s. limit는?",
+      "finite first absolute moment의 SLLN이다.",
+      "E[X₁]",
+      "Var(X₁)",
+      "항상 0"
+    ],
+    "en": [
+      "In the strong law of large numbers for i.i.d. integrable random variables \\(X_i\\), what is the almost sure limit of the sample mean?",
+      "This is the strong law under the finite first absolute moment assumption.",
+      "\\(\\mathbb E[X_1]\\)",
+      "\\(\\operatorname{Var}(X_1)\\)",
+      "Always \\(0\\)."
+    ]
+  },
+  "next.limit-laws.q06": {
+    "source": [
+      "independent X_i의 variance가 모두 9이면 n=9 sample mean의 variance는?",
+      "ΣVar/n²=9/9이다."
+    ],
+    "en": [
+      "If independent random variables \\(X_i\\) each have variance \\(9\\), what is the variance of the sample mean for \\(n=9\\)?",
+      "The sum of the variances divided by \\(n^2\\) is \\(9/9\\)."
+    ]
+  },
+  "next.limit-laws.q07": {
+    "source": [
+      "X_n→X in L²이면 probability convergence가 성립하는가?",
+      "Markov inequality를 squared difference에 적용한다.",
+      "그렇다",
+      "아니다",
+      "X가 constant일 때만"
+    ],
+    "en": [
+      "Does \\(X_n\\to X\\) in \\(L^2\\) imply convergence in probability?",
+      "Apply Markov's inequality to the squared difference.",
+      "Yes",
+      "No",
+      "Only if \\(X\\) is constant."
+    ]
+  },
+  "next.limit-laws.q08": {
+    "source": [
+      "X_n이 확률 1/n으로 n, 나머지 확률로 0인 경우 X_n→0 in probability인가?",
+      "큰 값의 확률은 1/n이지만 expectation은 유지된다.",
+      "그렇다. 하지만 E[X_n]=1이다",
+      "아니다. expectation이 1이므로",
+      "L¹ convergence도 성립"
+    ],
+    "en": [
+      "Suppose \\(X_n=n\\) with probability \\(1/n\\) and \\(X_n=0\\) otherwise. Does \\(X_n\\to0\\) in probability?",
+      "The probability of the large value is \\(1/n\\), but the expectation remains unchanged.",
+      "Yes, but \\(\\mathbb E[X_n]=1\\).",
+      "No, because the expectation is \\(1\\).",
+      "Convergence in \\(L^1\\) also holds."
+    ]
+  },
+  "next.regular-cat.q01": {
+    "source": [
+      "category에서 kernel pair of f:X→Y의 정의는?",
+      "f에 대한 pullback이다.",
+      "X×_Y X와 두 projection",
+      "kernel object 하나만",
+      "X⊔Y"
+    ],
+    "en": [
+      "What is the definition of the kernel pair of a morphism \\(f:X\\to Y\\) in a category?",
+      "It is a pullback of \\(f\\) along itself.",
+      "\\(X\\times_Y X\\) together with its two projections.",
+      "Only a kernel object.",
+      "\\(X\\sqcup Y\\)"
+    ]
+  },
+  "next.regular-cat.q02": {
+    "source": [
+      "regular epimorphism의 표준 정의는?",
+      "coequalizer라는 universal property이다.",
+      "어떤 parallel pair의 coequalizer인 morphism",
+      "모든 epimorphism의 다른 이름",
+      "모든 split monomorphism"
+    ],
+    "en": [
+      "What is the standard definition of a regular epimorphism?",
+      "It is characterized by the universal property of a coequalizer.",
+      "A morphism that is the coequalizer of some parallel pair.",
+      "Another name for every epimorphism.",
+      "Every split monomorphism."
+    ]
   }
 });
