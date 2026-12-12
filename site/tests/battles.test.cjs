@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {cat, audit} = require('../../tools/audit-battles.cjs');
 const {challenge:C, combat, bosses:B, game} = MA;
 const report = audit();
-assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2176,2074,102,25]);
+assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2206,2104,102,25]);
 assert.equal(new Set(report.shortPools.flatMap(p=>p.chapters)).size,102);
 for (const pool of report.shortPools) {
   assert.equal(pool.questions.length,4);
