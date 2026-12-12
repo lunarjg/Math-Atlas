@@ -24,6 +24,7 @@ const PICKS = [
   { kind: 'written', why: 'a chapter with a written answer' },
   { kind: 'definition', why: 'a standard-definition chapter' },
   { kind: 'generalAlgebraChapter', why: 'new general algebra chapter' },
+  { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
   { kind: 'depth', why: 'a chapter-depth chapter' },
 ];
@@ -58,6 +59,7 @@ const PICKS = [
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
           applied: b => (b.categories || []).includes('statistics'),
           generalAlgebraChapter: (b, s) => b.primary === 'general-algebra' && bank(b,s).some(q => /^ga01[abcd]\./.test(q.id)),
+          differentialGeometry: (b, s) => b.primary === 'diff-geom' && bank(b,s).some(q => /^dg01[ab]\./.test(q.id)),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
