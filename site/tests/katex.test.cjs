@@ -2437,6 +2437,7 @@ const translatedManifolds=MA.challenge.allQuestions().filter(q=>/^(?:dg\.(?:curv
 assert.equal(translatedManifolds.length,71);
 require('../js/quiz-en-core-analysis.js');
 require('../js/quiz-en-algebra-topology.js');
+require('../js/quiz-en-prob-intro.js');
 const translatedAnalysis=MA.challenge.allQuestions().filter(q=>/^(?:la\.(?:basis|maps|det|eigen|inner)|ra\.(?:sequence|continuity|uniform)|measure\.(?:basic|integration|lp)|fa\.banach)\./.test(q.id));
 assert.equal(translatedAnalysis.length,192);
 let englishFields=0,englishSpans=0;
