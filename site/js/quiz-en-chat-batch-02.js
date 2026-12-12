@@ -3040,5 +3040,645 @@ MA.quizEnglish.register({
       "All entries",
       "The length of each column"
     ]
+  },
+  "ode-nonlinear.legacy-1": {
+    "source": [
+      "x′=x²−y, y′=x+y에서 (0,1)의 속도는?",
+      "우변에 x=0, y=1을 대입한다.",
+      "(−1,1)",
+      "(1,−1)",
+      "(0,0)"
+    ],
+    "en": [
+      "For \\(x'=x^2-y,\\ y'=x+y\\), what is the velocity at \\((0,1)\\)?",
+      "Substitute \\(x=0,\\ y=1\\) into the right-hand sides.",
+      "\\((-1,1)\\)",
+      "\\((1,-1)\\)",
+      "\\((0,0)\\)"
+    ]
+  },
+  "ode-nonlinear.legacy-2": {
+    "source": [
+      "자율계 z′=F(z)의 평형점 p를 찾는 식은?",
+      "상수 궤도에서는 시간도함수가 0이다.",
+      "F(p)=0",
+      "DF(p)=0",
+      "F(p)=p"
+    ],
+    "en": [
+      "Which equation determines an equilibrium \\(p\\) of the autonomous system \\(z'=F(z)\\)?",
+      "The time derivative of a constant trajectory is zero.",
+      "\\(F(p)=0\\)",
+      "\\(DF(p)=0\\)",
+      "\\(F(p)=p\\)"
+    ]
+  },
+  "ode-nonlinear.legacy-3": {
+    "source": [
+      "x′=f(x,y), y′=g(x,y)에서 f≠0인 곳의 궤도 기울기는?",
+      "시간에 대한 두 도함수의 비 dy/dx를 구한다.",
+      "g/f",
+      "f/g",
+      "fg"
+    ],
+    "en": [
+      "For \\(x'=f(x,y),\\ y'=g(x,y)\\), what is the slope of a trajectory where \\(f\\ne0\\)?",
+      "Take the ratio of the time derivatives to obtain \\(dy/dx\\).",
+      "\\(g/f\\)",
+      "\\(f/g\\)",
+      "\\(fg\\)"
+    ]
+  },
+  "ode-nonlinear.legacy-4": {
+    "source": [
+      "x′=x(1−y), y′=y(x−1)에서 x=0으로 출발한 해는?",
+      "x=0 위에서 첫 성분은 0이고 해가 유일하다.",
+      "x=0을 유지한다",
+      "즉시 x=1이 된다",
+      "항상 원점에 멈춘다"
+    ],
+    "en": [
+      "For \\(x'=x(1-y),\\ y'=y(x-1)\\), what happens to a solution starting on \\(x=0\\)?",
+      "On \\(x=0\\), the first component is zero, and solutions are unique.",
+      "It remains on \\(x=0\\).",
+      "It immediately reaches \\(x=1\\).",
+      "It always stays at the origin."
+    ]
+  },
+  "ode-nonlinear.legacy-5": {
+    "source": [
+      "y′=y², y(0)=1의 해가 t=1에서 막히는 이유는?",
+      "해는 1/(1−t)이므로 매끄러운 벡터장도 유한 시간 발산이 가능하다.",
+      "크기가 무한대로 발산한다",
+      "우변이 불연속이다",
+      "매 시점에 해가 여러 개다"
+    ],
+    "en": [
+      "Why does the solution of \\(y'=y^2,\\ y(0)=1\\) fail to extend through \\(t=1\\)?",
+      "The solution is \\(1/(1-t)\\), so finite-time blow-up is possible even for a smooth vector field.",
+      "Its magnitude diverges to infinity.",
+      "The right-hand side is discontinuous.",
+      "There are multiple solutions at each time."
+    ]
+  },
+  "ode-global.legacy-1": {
+    "source": [
+      "V=x²+y²이고 x′=−x, y′=−2y이면 V′는?",
+      "연쇄법칙으로 2xx′+2yy′를 계산한다.",
+      "−2x²−4y²",
+      "−x²−2y²",
+      "−2x−4y"
+    ],
+    "en": [
+      "If \\(V=x^2+y^2\\) and \\(x'=-x,\\ y'=-2y\\), what is \\(V'\\)?",
+      "By the chain rule, compute \\(2xx'+2yy'\\).",
+      "\\(-2x^2-4y^2\\)",
+      "\\(-x^2-2y^2\\)",
+      "\\(-2x-4y\\)"
+    ]
+  },
+  "ode-global.legacy-2": {
+    "source": [
+      "원주 위 모든 점에서 벡터장이 엄격히 원판 안으로 향한다. 내부에서 출발한 해는?",
+      "최초의 바깥 통과는 경계의 안쪽 방향과 모순된다.",
+      "정방향으로 원판 밖에 나갈 수 없다",
+      "반드시 원주로 나간다",
+      "모두 주기해이다"
+    ],
+    "en": [
+      "A vector field points strictly into a disk at every point of its boundary circle. What happens to a solution starting in the interior?",
+      "A first outward crossing would contradict the inward direction of the field at the boundary.",
+      "It cannot leave the disk in forward time.",
+      "It must reach the boundary circle.",
+      "Every such solution is periodic."
+    ]
+  },
+  "ode-global.legacy-3": {
+    "source": [
+      "단순연결 평면 영역에서 발산이 항상 양이면 그 안에 완전히 포함된 주기궤도는?",
+      "닫힌 궤도의 바깥 플럭스는 0인데 면적분은 양수가 된다.",
+      "존재할 수 없다",
+      "하나만 있다",
+      "반드시 무한히 많다"
+    ],
+    "en": [
+      "If the divergence is everywhere positive in a simply connected planar region, what can be said about a periodic orbit lying entirely in that region?",
+      "The outward flux across a closed trajectory is zero, whereas the area integral is positive.",
+      "No such orbit can exist.",
+      "Exactly one exists.",
+      "There must be infinitely many."
+    ]
+  },
+  "ode-global.legacy-4": {
+    "source": [
+      "보존량 H가 있는 평면계에서 해는 어디를 따라가는가?",
+      "궤도에서 dH/dt=0이다.",
+      "초기점과 같은 H 등위집합",
+      "항상 H의 경사 방향",
+      "서로 다른 모든 등위선을 가로지름"
+    ],
+    "en": [
+      "In a planar system with a conserved quantity \\(H\\), what set does a solution follow?",
+      "Along a trajectory, \\(dH/dt=0\\).",
+      "The level set of \\(H\\) through the initial point",
+      "Always the gradient direction of \\(H\\)",
+      "It crosses all distinct level curves."
+    ]
+  },
+  "ode-global.legacy-5": {
+    "source": [
+      "콤팩트한 양의 불변집합에서 V′≤0일 때 라살 원리로 찾는 집합은?",
+      "극한 거동은 감소가 멈춘 곳 가운데 불변인 부분에 놓인다.",
+      "V′=0 안의 최대 불변집합",
+      "V의 모든 임계점의 합",
+      "V가 최대인 점 하나"
+    ],
+    "en": [
+      "On a compact positively invariant set with \\(V'\\le0\\), what set does LaSalle's invariance principle identify?",
+      "The limiting behavior lies in the invariant portion of the set where the decrease stops.",
+      "The largest invariant subset of \\(V'=0\\)",
+      "The union of all critical points of \\(V\\)",
+      "A single point maximizing \\(V\\)"
+    ]
+  },
+  "ode-cycles.legacy-1": {
+    "source": [
+      "한계주기(limit cycle)를 중심 주위의 주기곡선족과 구별하는 조건은?",
+      "한계주기는 고립된 주기궤도이다.",
+      "근처 다른 주기궤도에서 고립되어 있다",
+      "반드시 원이다",
+      "항상 안정적이다"
+    ],
+    "en": [
+      "What distinguishes a limit cycle from a family of periodic curves around a center?",
+      "A limit cycle is an isolated periodic orbit.",
+      "It is isolated from other nearby periodic orbits.",
+      "It must be a circle.",
+      "It is always stable."
+    ]
+  },
+  "ode-cycles.legacy-2": {
+    "source": [
+      "횡단면 귀환사상 P의 고정점에서 P′=0.4이면 대응하는 주기궤도는 국소적으로?",
+      "한 바퀴마다 횡방향 변위가 축소된다.",
+      "점근안정",
+      "반발",
+      "중립"
+    ],
+    "en": [
+      "If the derivative of a transverse return map \\(P\\) at a fixed point is \\(P'=0.4\\), what is the local stability of the corresponding periodic orbit?",
+      "The transverse displacement contracts with each circuit.",
+      "Asymptotically stable",
+      "Repelling",
+      "Neutral"
+    ]
+  },
+  "ode-cycles.legacy-3": {
+    "source": [
+      "r′=r(1−r²), θ′=1에서 원점 밖의 해가 접근하는 주기궤도는?",
+      "0<r<1에서는 증가하고 r>1에서는 감소한다.",
+      "r=1",
+      "r=2",
+      "r=0"
+    ],
+    "en": [
+      "For \\(r'=r(1-r^2),\\ \\theta'=1\\), which periodic orbit do solutions starting away from the origin approach?",
+      "For \\(0<r<1\\), the radius increases; for \\(r>1\\), it decreases.",
+      "\\(r=1\\)",
+      "\\(r=2\\)",
+      "\\(r=0\\)"
+    ]
+  },
+  "ode-cycles.legacy-4": {
+    "source": [
+      "ω-극한집합을 결정할 때 살피는 시간 방향은?",
+      "앞으로 무한히 긴 시간열을 따라 생기는 축적점들을 모은다.",
+      "t→+∞",
+      "t→−∞",
+      "t→0"
+    ],
+    "en": [
+      "Which time direction is considered when determining the \\(\\omega\\)-limit set?",
+      "Collect accumulation points arising along sequences of times tending to positive infinity.",
+      "\\(t\\to+\\infty\\)",
+      "\\(t\\to-\\infty\\)",
+      "\\(t\\to0\\)"
+    ]
+  },
+  "ode-cycles.legacy-5": {
+    "source": [
+      "평면 C¹ 자율계에서 비어 있지 않은 콤팩트 ω-극한집합에 평형점이 없다면?",
+      "푸앵카레–벤딕손 정리의 주기궤도 결론이다.",
+      "하나의 주기궤도이다",
+      "반드시 안장점이다",
+      "항상 이상끌개이다"
+    ],
+    "en": [
+      "In a planar \\(C^1\\) autonomous system, what is a nonempty compact \\(\\omega\\)-limit set containing no equilibria?",
+      "This is the periodic-orbit conclusion of the Poincaré–Bendixson theorem.",
+      "A single periodic orbit",
+      "Necessarily a saddle point",
+      "Always a strange attractor"
+    ]
+  },
+  "ode-bio.legacy-1": {
+    "source": [
+      "로트카–볼테라 식 x′=x(a−by), y′=y(−c+dx)에서 양의 공존 평형은? (계수는 양수)",
+      "각 괄호를 0으로 둔다.",
+      "(c/d,a/b)",
+      "(a/b,c/d)",
+      "(a/d,c/b)"
+    ],
+    "en": [
+      "For the Lotka–Volterra system \\(x'=x(a-by),\\ y'=y(-c+dx)\\), what is the positive coexistence equilibrium when all coefficients are positive?",
+      "Set each parenthesized factor equal to zero.",
+      "\\((c/d,a/b)\\)",
+      "\\((a/b,c/d)\\)",
+      "\\((a/d,c/b)\\)"
+    ]
+  },
+  "ode-bio.legacy-2": {
+    "source": [
+      "포식자가 없는 로트카–볼테라 계에서 먹이 x′=ax, a>0의 시간 거동은?",
+      "해는 x(0)e^(at)이다.",
+      "지수 성장",
+      "선형 성장",
+      "유한한 수용량 도달"
+    ],
+    "en": [
+      "In the absence of predators, how does the prey population governed by \\(x'=ax,\\ a>0\\) in a Lotka–Volterra system evolve?",
+      "The solution is \\(x(0)e^{at}\\).",
+      "Exponential growth",
+      "Linear growth",
+      "Convergence to a finite carrying capacity"
+    ]
+  },
+  "ode-bio.legacy-3": {
+    "source": [
+      "SIR 모형 I′=(βS−γ)I에서 I>0인 초기에 감염자 수가 늘 조건은?",
+      "감염 유입률이 회복률보다 커야 한다.",
+      "βS>γ",
+      "βS<γ",
+      "S=0"
+    ],
+    "en": [
+      "In the SIR model \\(I'=(\\beta S-\\gamma)I\\), what condition ensures that the infected population initially increases when \\(I>0\\)?",
+      "The infection inflow rate must exceed the recovery rate.",
+      "\\(\\beta S>\\gamma\\)",
+      "\\(\\beta S<\\gamma\\)",
+      "\\(S=0\\)"
+    ]
+  },
+  "ode-bio.legacy-4": {
+    "source": [
+      "경쟁모형 x′=x(1−x−αy)에서 x>0일 때 다른 종 y가 증가하면 x′는? (α>0)",
+      "편도함수는 −αx이다.",
+      "감소한다",
+      "증가한다",
+      "변하지 않는다"
+    ],
+    "en": [
+      "In the competition model \\(x'=x(1-x-\\alpha y)\\), how does \\(x'\\) change as the other species \\(y\\) increases, assuming \\(x>0,\\alpha>0\\)?",
+      "The partial derivative is \\(-\\alpha x\\).",
+      "It decreases.",
+      "It increases.",
+      "It remains unchanged."
+    ]
+  },
+  "ode-bio.legacy-5": {
+    "source": [
+      "로지스틱 식 P′=rP(1−P/K)에서 한 순간의 개체수 증가량이 최대가 되는 P는? (r,K>0)",
+      "아래로 열린 이차식의 꼭짓점을 찾는다.",
+      "K/2",
+      "K",
+      "K/4"
+    ],
+    "en": [
+      "For the logistic equation \\(P'=rP(1-P/K)\\), at what population \\(P\\) is the instantaneous growth rate maximized, assuming \\(r,K>0\\)?",
+      "Find the vertex of the downward-opening quadratic.",
+      "\\(K/2\\)",
+      "\\(K\\)",
+      "\\(K/4\\)"
+    ]
+  },
+  "ode-circuits.legacy-1": {
+    "source": [
+      "직렬 RLC 회로에서 전하 q와 전류 i의 관계는?",
+      "전류는 단위 시간당 전하 변화량이다.",
+      "i=q′",
+      "i=q″",
+      "q=i′"
+    ],
+    "en": [
+      "What is the relationship between charge \\(q\\) and current \\(i\\) in a series RLC circuit?",
+      "Current is the rate of change of charge per unit time.",
+      "\\(i=q'\\)",
+      "\\(i=q''\\)",
+      "\\(q=i'\\)"
+    ]
+  },
+  "ode-circuits.legacy-2": {
+    "source": [
+      "외부 전압이 없는 직렬 RLC 회로의 방정식은?",
+      "인덕터, 저항, 축전기의 전압강하를 더한다.",
+      "Lq″+Rq′+q/C=0",
+      "Rq″+Lq′+Cq=0",
+      "Lq′+Rq+q/C=0"
+    ],
+    "en": [
+      "What is the equation of a series RLC circuit with no external voltage?",
+      "Add the voltage drops across the inductor, resistor, and capacitor.",
+      "\\(Lq''+Rq'+q/C=0\\)",
+      "\\(Rq''+Lq'+Cq=0\\)",
+      "\\(Lq'+Rq+q/C=0\\)"
+    ]
+  },
+  "ode-circuits.legacy-3": {
+    "source": [
+      "R=0인 이상적 LC 회로의 고유 각진동수는?",
+      "q″+q/(LC)=0과 진동방정식을 비교한다.",
+      "1/√(LC)",
+      "√(LC)",
+      "1/(LC)"
+    ],
+    "en": [
+      "What is the natural angular frequency of an ideal LC circuit with \\(R=0\\)?",
+      "Compare \\(q''+q/(LC)=0\\) with the harmonic oscillator equation.",
+      "\\(1/\\sqrt{LC}\\)",
+      "\\(\\sqrt{LC}\\)",
+      "\\(1/(LC)\\)"
+    ]
+  },
+  "ode-circuits.legacy-4": {
+    "source": [
+      "E=Li²/2+q²/(2C)인 무전원 직렬 RLC 회로에서 E′는?",
+      "회로식을 i로 곱하면 저항에서 소산되는 전력이 남는다.",
+      "−Ri²",
+      "−Rq²",
+      "0 (R과 무관)"
+    ],
+    "en": [
+      "In an unforced series RLC circuit with \\(E=Li^2/2+q^2/(2C)\\), what is \\(E'\\)?",
+      "Multiplying the circuit equation by \\(i\\) leaves the power dissipated by the resistor.",
+      "\\(-Ri^2\\)",
+      "\\(-Rq^2\\)",
+      "0, regardless of \\(R\\)"
+    ]
+  },
+  "ode-circuits.legacy-5": {
+    "source": [
+      "RL 직렬회로에서 전압을 0으로 두면 전류의 감쇠 시간상수는?",
+      "Li′+Ri=0의 해는 i(0)e^(−Rt/L)이다.",
+      "L/R",
+      "R/L",
+      "LR"
+    ],
+    "en": [
+      "What is the decay time constant of the current in a series RL circuit with zero applied voltage?",
+      "The solution of \\(Li'+Ri=0\\) is \\(i(0)e^{-Rt/L}\\).",
+      "\\(L/R\\)",
+      "\\(R/L\\)",
+      "\\(LR\\)"
+    ]
+  },
+  "ode-mechanics.legacy-1": {
+    "source": [
+      "질량 2, 스프링 상수 18, 마찰이 없는 진동계의 고유 각진동수는?",
+      "각진동수는 √(k/m)이다.",
+      "3",
+      "9",
+      "6"
+    ],
+    "en": [
+      "What is the natural angular frequency of a frictionless oscillator with mass 2 and spring constant 18?",
+      "The angular frequency is \\(\\sqrt{k/m}\\).",
+      "\\(3\\)",
+      "\\(9\\)",
+      "\\(6\\)"
+    ]
+  },
+  "ode-mechanics.legacy-2": {
+    "source": [
+      "mx″+cx′+kx=0에서 임계감쇠 조건은?",
+      "특성방정식의 판별식이 0이다.",
+      "c²=4mk",
+      "c=mk",
+      "c²=mk"
+    ],
+    "en": [
+      "For \\(mx''+cx'+kx=0\\), what is the critical damping condition?",
+      "The discriminant of the characteristic equation is zero.",
+      "\\(c^2=4mk\\)",
+      "\\(c=mk\\)",
+      "\\(c^2=mk\\)"
+    ]
+  },
+  "ode-mechanics.legacy-3": {
+    "source": [
+      "작은 각도의 단진자 θ″+(g/ℓ)sin θ=0의 선형화 주기는?",
+      "sin θ를 θ로 근사한 단순 조화진동의 주기이다.",
+      "2π√(ℓ/g)",
+      "2π√(g/ℓ)",
+      "πℓ/g"
+    ],
+    "en": [
+      "What is the period of the small-angle linearization of the simple pendulum \\(\\theta''+(g/\\ell)\\sin\\theta=0\\)?",
+      "It is the period of simple harmonic motion obtained by approximating \\(\\sin\\theta\\) by \\(\\theta\\).",
+      "\\(2\\pi\\sqrt{\\ell/g}\\)",
+      "\\(2\\pi\\sqrt{g/\\ell}\\)",
+      "\\(\\pi\\ell/g\\)"
+    ]
+  },
+  "ode-mechanics.legacy-4": {
+    "source": [
+      "힘 −U′(x)만 작용하는 질량 m의 보존 에너지는?",
+      "시간 미분을 하면 x′(mx″+U′)=0이다.",
+      "m(x′)²/2+U(x)",
+      "m(x′)²+2U′(x)",
+      "mx′+U(x)"
+    ],
+    "en": [
+      "What is the conserved energy of a mass \\(m\\) subject only to the force \\(-U'(x)\\)?",
+      "Differentiating with respect to time gives \\(x'(mx''+U')=0\\).",
+      "\\(m(x')^2/2+U(x)\\)",
+      "\\(m(x')^2+2U'(x)\\)",
+      "\\(mx'+U(x)\\)"
+    ]
+  },
+  "ode-mechanics.legacy-5": {
+    "source": [
+      "무감쇠계 x″+4x=cos(ωt)에서 양의 공명 각진동수는?",
+      "외력 주파수가 고유 각진동수 √4와 일치해야 한다.",
+      "2",
+      "4",
+      "1/2"
+    ],
+    "en": [
+      "What is the positive resonant angular frequency of the undamped system \\(x''+4x=\\cos(\\omega t)\\)?",
+      "The forcing frequency must equal the natural angular frequency \\(\\sqrt4\\).",
+      "\\(2\\)",
+      "\\(4\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ode-lorenz.legacy-1": {
+    "source": [
+      "로렌츠 계 x′=σ(y−x), y′=ρx−y−xz, z′=xy−βz의 대칭은?",
+      "첫 두 식은 부호가 뒤집히고 마지막 식은 같다.",
+      "(x,y,z)→(−x,−y,z)",
+      "(x,y,z)→(x,−y,−z)",
+      "(x,y,z)→(−x,−y,−z)"
+    ],
+    "en": [
+      "What symmetry does the Lorenz system \\(x'=\\sigma(y-x),\\ y'=\\rho x-y-xz,\\ z'=xy-\\beta z\\) possess?",
+      "The first two right-hand sides change sign, while the last remains unchanged.",
+      "\\((x,y,z)\\mapsto(-x,-y,z)\\)",
+      "\\((x,y,z)\\mapsto(x,-y,-z)\\)",
+      "\\((x,y,z)\\mapsto(-x,-y,-z)\\)"
+    ]
+  },
+  "ode-lorenz.legacy-2": {
+    "source": [
+      "표준 로렌츠 계에서 σ,β>0일 때 모든 ρ에 대해 존재하는 평형은?",
+      "원점을 대입하면 세 도함수가 모두 0이다.",
+      "(0,0,0)",
+      "(1,1,1)",
+      "(ρ,ρ,ρ)"
+    ],
+    "en": [
+      "In the standard Lorenz system with \\(\\sigma,\\beta>0\\), which equilibrium exists for every \\(\\rho\\)?",
+      "Substituting the origin makes all three derivatives zero.",
+      "\\((0,0,0)\\)",
+      "\\((1,1,1)\\)",
+      "\\((\\rho,\\rho,\\rho)\\)"
+    ]
+  },
+  "ode-lorenz.legacy-3": {
+    "source": [
+      "표준 로렌츠 계의 두 비영 평형에서 z좌표는?",
+      "평형에서 y=x이고 x≠0이므로 ρ−1−z=0이다.",
+      "ρ−1",
+      "ρ+1",
+      "σβ"
+    ],
+    "en": [
+      "What is the \\(z\\)-coordinate of the two nonzero equilibria of the standard Lorenz system?",
+      "At equilibrium, \\(y=x\\) and \\(x\\ne0\\), so \\(\\rho-1-z=0\\).",
+      "\\(\\rho-1\\)",
+      "\\(\\rho+1\\)",
+      "\\(\\sigma\\beta\\)"
+    ]
+  },
+  "ode-lorenz.legacy-4": {
+    "source": [
+      "표준 로렌츠 계의 발산은?",
+      "각 성분을 대응 좌표로 미분하여 더한다.",
+      "−σ−1−β",
+      "σ+ρ+β",
+      "xy−βz"
+    ],
+    "en": [
+      "What is the divergence of the standard Lorenz system?",
+      "Differentiate each component with respect to its corresponding coordinate and add.",
+      "\\(-\\sigma-1-\\beta\\)",
+      "\\(\\sigma+\\rho+\\beta\\)",
+      "\\(xy-\\beta z\\)"
+    ]
+  },
+  "ode-lorenz.legacy-5": {
+    "source": [
+      "표준 로렌츠 계에서 원점의 xy-선형화 행렬식은?",
+      "2×2 블록의 행은 (−σ,σ)와 (ρ,−1)이다.",
+      "σ(1−ρ)",
+      "σ(1+ρ)",
+      "β(1−ρ)"
+    ],
+    "en": [
+      "What is the determinant of the \\(xy\\)-linearization at the origin of the standard Lorenz system?",
+      "The rows of the \\(2\\times2\\) block are \\((-\\sigma,\\sigma)\\) and \\((\\rho,-1)\\).",
+      "\\(\\sigma(1-\\rho)\\)",
+      "\\(\\sigma(1+\\rho)\\)",
+      "\\(\\beta(1-\\rho)\\)"
+    ]
+  },
+  "ode-maps.legacy-1": {
+    "source": [
+      "반복사상 f(x)=3x(1−x)의 영이 아닌 고정점은?",
+      "x≠0에서 고정점 식을 x로 나누면 1=3(1−x)이다.",
+      "2/3",
+      "1/3",
+      "1/2"
+    ],
+    "en": [
+      "What is the nonzero fixed point of the iterated map \\(f(x)=3x(1-x)\\)?",
+      "For \\(x\\ne0\\), divide the fixed-point equation by \\(x\\) to obtain \\(1=3(1-x)\\).",
+      "\\(2/3\\)",
+      "\\(1/3\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "ode-maps.legacy-2": {
+    "source": [
+      "1차원 사상의 고정점 p에서 f′(p)=−0.6이면 작은 변위는?",
+      "선형화에서 매 반복마다 −0.6을 곱한다.",
+      "부호를 바꾸며 감소",
+      "부호를 바꾸며 증가",
+      "항상 같은 부호로 증가"
+    ],
+    "en": [
+      "If a one-dimensional map has a fixed point \\(p\\) with \\(f'(p)=-0.6\\), how do small perturbations behave?",
+      "In the linearization, each iteration multiplies the perturbation by \\(-0.6\\).",
+      "They decrease in magnitude while alternating sign.",
+      "They increase in magnitude while alternating sign.",
+      "They always increase with the same sign."
+    ]
+  },
+  "ode-maps.legacy-3": {
+    "source": [
+      "점 x가 최소 주기 2가 되기 위한 조건은?",
+      "두 번 만에 돌아오고 한 번에서는 돌아오지 않아야 한다.",
+      "f(f(x))=x이고 f(x)≠x",
+      "f(x)=x",
+      "f(f(x))=f(x)"
+    ],
+    "en": [
+      "What condition makes a point \\(x\\) have least period 2?",
+      "It must return after two iterations but not after one.",
+      "\\(f(f(x))=x\\) and \\(f(x)\\ne x\\)",
+      "\\(f(x)=x\\)",
+      "\\(f(f(x))=f(x)\\)"
+    ]
+  },
+  "ode-maps.legacy-4": {
+    "source": [
+      "2주기 궤도 p→q→p의 승수는?",
+      "반복합성 f∘f의 도함수에 연쇄법칙을 쓴다.",
+      "f′(p)f′(q)",
+      "f′(p)+f′(q)",
+      "f′(p)/f′(q)"
+    ],
+    "en": [
+      "What is the multiplier of a period-two orbit \\(p\\to q\\to p\\)?",
+      "Apply the chain rule to the derivative of the second iterate \\(f\\circ f\\).",
+      "\\(f'(p)f'(q)\\)",
+      "\\(f'(p)+f'(q)\\)",
+      "\\(f'(p)/f'(q)\\)"
+    ]
+  },
+  "ode-maps.legacy-5": {
+    "source": [
+      "로지스틱 사상 f(x)=rx(1−x)에서 0≤r≤4일 때 [0,1]이 불변인 이유는?",
+      "포물선의 최댓값은 x=1/2에서 r/4이다.",
+      "그 구간에서 0≤f(x)≤r/4≤1",
+      "f가 그 구간에서 단조증가한다",
+      "모든 점이 고정점이다"
+    ],
+    "en": [
+      "Why is \\([0,1]\\) invariant under the logistic map \\(f(x)=rx(1-x)\\) when \\(0\\le r\\le4\\)?",
+      "The maximum of the parabola is \\(r/4\\) at \\(x=1/2\\).",
+      "On the interval, \\(0\\le f(x)\\le r/4\\le1\\).",
+      "\\(f\\) is increasing throughout the interval.",
+      "Every point is fixed."
+    ]
   }
 });
