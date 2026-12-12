@@ -181,7 +181,7 @@ MA.friends = (() => {
       return { id, kind: 'quest', social: true, name, title, why, requirement: { groups: [[atom]], met, remaining: atom.remaining, text: met ? '' : atom.text }, done: met, step: null, field: null, level: null };
     };
     return [
-      q('social-first-friend', t('첫 동료', 'First Companion'), '첫 동료', t('친구 카드를 하나 추가한다.', 'Add a friend card.'), fs.length, 1, t('친구 1명', '1 friend')),
+      q('social-first-friend', t('첫 동료', 'First Companion'), '첫 동료', t('친구를 한 명 추가한다.', 'Add a friend.'), fs.length, 1, t('친구 1명', '1 friend')),
       q('social-party', t('원정대', 'Expedition Party'), '원정대장', t('친구 셋과 함께 지도를 걷는다.', 'Explore the map with three friends.'), fs.length, 3, t('친구 3명', '3 friends')),
       q('social-same-road', t('같은 길을 걷는 자', 'Fellow Traveler'), '같은 길을 걷는 자', t('친구와 같은 책을 함께 읽는다.', 'Read the same book as a friend.'), shared, 1, t('같이 읽는 책 1권', '1 book in common')),
     ];

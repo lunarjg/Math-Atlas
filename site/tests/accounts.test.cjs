@@ -23,12 +23,12 @@ async function main() {
     const requests = [];
     alice.on('request', req => { if (req.url().includes('/api/')) requests.push(req) });
     const btn = (page, name) => page.getByRole('button', { name, exact: true });
-    const online = page => page.locator('section[aria-label="온라인 친구"]');
+    const online = page => page.locator('section.friend-panel,section.level-board');
     const expectText = (page, text) => online(page).getByText(text, { exact: true }).first().waitFor();
     async function open(page) {
       await page.goto(origin);
       await page.locator('body[data-ready]').waitFor();
-      await page.click('#btnFriends');
+      await page.click(await page.isVisible('#hubFriends')?'#hubFriends':'#btnFriends');
     }
     await Promise.all([open(alice), open(bob)]);
     await online(alice).locator('form').first().waitFor();
@@ -47,17 +47,32 @@ async function main() {
       }
       await page.getByLabel('계정 아이디').fill(user);
       await expectText(page, '사용할 수 있는 아이디예요.');
+      assert.equal(await page.locator('.online-form [name=nick]').count(),0);
       await page.getByLabel('비밀번호').fill(password);
       await btn(page, '가입하기').click();
       await expectText(page, '가입했어요.');
+      assert.match(await page.locator('#renameForm').innerText(),/나중에 변경할 수 있어요.*30일/);
+      await page.locator('#renameForm input').fill(user==='test_alice'?'수학앨리스':'수학밥');
+      await expectText(page,'사용할 수 있는 닉네임이에요.');
+      await page.click('#renameForm button');
+      await expectText(page,'닉네임을 저장했어요.');
       assert.equal(new URL(page.url()).hash, '');
     }
     await Promise.all([signup(alice, 'test_alice'), signup(bob, 'test_bob')]);
     // The username check sees the new accounts, whatever the letter case.
     const taken = await alice.evaluate(() => MA.accounts.checkName('TEST_BOB'));
     assert.equal(taken.available, false);
+    const tab=async (page,key)=>{
+      await page.locator('#tab-'+key).click();
+      await page.locator('#tab-'+key+'[aria-selected=true]').waitFor();
+    };
+    await alice.focus('#tab-friends');
+    await alice.keyboard.press('ArrowRight');
+    assert.equal(await alice.locator('#tab-outgoing').getAttribute('aria-selected'),'true');
     const send = async () => {
-      await alice.getByLabel('친구의 계정 아이디').fill('test_bob');
+      await tab(alice,'outgoing');
+      assert.equal(await alice.locator('.online-add select').count(),0);
+      await alice.getByLabel('친구의 닉네임').fill('수학밥');
       await btn(alice, '친구 요청 보내기').click();
       await expectText(alice, '보낸 요청 (1)');
     };
@@ -67,34 +82,68 @@ async function main() {
     await expectText(alice, '보낸 요청 (0)');
     await send();
     await refresh(bob);
+    await tab(bob,'incoming');
     await btn(bob, '거절').click();
-    await expectText(bob, '받은 요청 (0)');
+    await expectText(bob, '받은 신청 (0)');
     await refresh(alice);
     await expectText(alice, '보낸 요청 (0)');
     await send();
     await refresh(bob);
+    await tab(bob,'incoming');
     await btn(bob, '수락').click();
-    await expectText(bob, '온라인 친구 목록 (1)');
-    await expectText(bob, '공유한 학습 요약이 없어요.');
+    await expectText(bob, '친구 (1)');
+    await expectText(bob, '레벨 비공개');
     assert.equal(requests.filter(r => r.url().endsWith('/api/profile')).length, 0);
+    const ranks=async page=>{
+      assert.equal(await online(page).getByRole('button',{name:/레벨 랭킹|로그아웃/}).count(),0);
+      await page.click('#panelClose');
+      await page.evaluate(()=>MA.app.showHub(true));
+      await page.click('#hubRanking');
+      await page.locator('.level-board:not([aria-busy]) [data-board=all]').waitFor();
+      assert.equal(await page.locator('.online-add').count(),0);
+    };
+    const back=async page=>{
+      await page.click('#panelClose');
+      await page.click('#hubFriends');
+      await page.locator('.friend-panel .friends-heading').waitFor();
+    };
+    await ranks(bob);
+    await online(bob).getByRole('button',{name:'친구',exact:true}).click();
     await expectText(bob, '레벨을 공개하지 않은 친구 1명은 순위에 없어요.');
-    await refresh(alice);
+    await ranks(alice);
     await alice.locator('#shareLevel').check();
     await expectText(alice, '친구에게 내 레벨을 공개했어요.');
     const shared = requests.find(r => r.method() === 'PUT' && r.url().endsWith('/api/profile')).postDataJSON();
     assert.deepEqual(Object.keys(shared).sort(), ['level', 'nick', 'share', 'title', 'totalXP']);
     assert.equal(shared.share, true, 'only the explicit choice creates the shared profile');
     await refresh(bob);
-    await bob.locator('.online-person small', { hasText: '0 XP' }).waitFor();
+
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
-    // A shared summary follows the player: a new nickname reaches friends without sharing again.
-    await alice.evaluate(() => MA.app.setProfile({ nick: 'Synthetic Alice' }));
-    const auto = await alice.waitForResponse(r => r.url().endsWith('/api/profile') && r.request().method() === 'PUT' && r.request().postDataJSON().nick === 'Synthetic Alice');
-    assert.equal(auto.request().postDataJSON().share, undefined, 'automatic updates cannot create a profile');
+    assert.equal(await bob.locator('.rank-row + .rank-row').first().evaluate(row=>getComputedStyle(row,'::before').height),'2px');
+    await back(bob); await back(alice);
+    assert.equal(await bob.locator('.friend-portrait img').count(),1);
+    await bob.locator('.online-person small', { hasText: '0 XP' }).waitFor();
+    // The registered name is independent of the offline card and changes via a confirmed operation.
+    await alice.click('#renameDetails summary');
+    await alice.fill('#renameForm input','수학밥');
+    await expectText(alice,'이 닉네임은 사용할 수 없습니다.');
+    await alice.fill('#renameForm input','Synthetic Alice');
+    await expectText(alice,'사용할 수 있는 닉네임이에요.');
+    await alice.click('#renameForm button');
+    await alice.click('#dialogWrap [data-dialog=true]');
+    await alice.locator('#nextNickname').waitFor();
+    await alice.evaluate(()=>MA.app.setProfile({nick:'기기 전용'}));
+    await alice.locator('#nextNickname').waitFor();
+    assert.equal(await alice.evaluate(()=>MA.accounts.currentUser().nick),'Synthetic Alice');
+    const autoPromise=alice.waitForResponse(r=>r.url().endsWith('/api/profile') && r.request().method()==='PUT');
+    await alice.evaluate(()=>MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1)));
+    const auto=await autoPromise;
+    assert.equal(auto.request().postDataJSON().share,undefined);
+    assert.equal(auto.request().postDataJSON().nick,'Synthetic Alice');
     await refresh(bob);
-    await bob.locator('.online-person small', { hasText: 'Synthetic Alice' }).waitFor();
+    await bob.locator('.online-person strong',{hasText:'Synthetic Alice'}).waitFor();
     // The ranking for everyone lists only players who joined it.
-    await btn(bob, '전체').click();
+    await ranks(bob); await ranks(alice);
     await expectText(bob, '아직 전체 랭킹에 참여한 사람이 없어요.');
     await alice.locator('#joinRanking').check();
     await expectText(alice, '전체 랭킹에 참여했어요.');
@@ -108,38 +157,82 @@ async function main() {
     assert.ok(await alice.locator('#shareLevel').isChecked(), 'leaving the ranking keeps sharing with friends');
     await alice.locator('#shareLevel').uncheck();
     await expectText(alice, '레벨 공개를 중단했어요.');
-    await btn(bob, '친구').click();
+    await back(bob); await back(alice);
     await refresh(bob);
-    await expectText(bob, '공유한 학습 요약이 없어요.');
-    await btn(alice, '로그아웃').click();
-    await expectText(alice, '로그아웃했어요.');
+    await expectText(bob, '레벨 비공개');
+    if (registrationMode !== 'invite') {
+      // A second device starts with the same account but no browser storage.
+      await alice.evaluate(()=>MA.saves.flush());
+      const read=page=>page.evaluate(()=>MA.accounts.api('progress'));
+      const saved=await read(alice);
+      assert.ok(saved.progress.cleared.stewart['1']>0);
+      assert.ok(!('friends' in saved.progress || 'profile' in saved.progress || 'study' in saved.progress));
+      assert.equal((await read(bob)).progress,null);
+      const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+      await skipTitle(phone);
+      await phone.context().addCookies(await alice.context().cookies());
+      await phone.goto(origin);
+      await phone.locator('body[data-ready]').waitFor({timeout:90000});
+      assert.deepEqual(await phone.evaluate(()=>MA.app.progress.cleared),saved.progress.cleared);
+      const equip=async(page,cloak)=>page.evaluate(async cloak=>{
+        MA.app.setProgress({...MA.app.progress,cloak});
+        await MA.saves.flush();
+      },cloak);
+      await equip(alice,'iris');
+      await equip(phone,'ember');
+      await phone.click('#btnData');
+      await phone.locator('[data-save-state="conflict"]').waitFor();
+      assert.equal((await read(phone)).progress.cloak,'iris','stale phone did not overwrite the desktop');
+      await phone.getByRole('button',{name:'기록 선택'}).click();
+      await phone.getByRole('button',{name:/서버 ·/}).click();
+      await phone.waitForFunction(()=>MA.app.progress.cloak==='iris');
+      await phone.route('**/api/progress',r=>r.abort());
+      await equip(phone,'lake');
+      await phone.locator('[data-save-state="offline"]').waitFor();
+      await phone.unroute('**/api/progress');
+      await phone.reload();
+      await phone.locator('body[data-ready]').waitFor({timeout:90000});
+      await phone.evaluate(()=>MA.saves.flush());
+      assert.equal((await read(phone)).progress.cloak,'lake','offline changes survive reload and retry');
+      await phone.close();
+    }
+    await alice.click('#panelClose');
+    await alice.click('#hubSettings');
+    await alice.locator('#settingsSignOut.primary').click();
+    await alice.locator('#dialogWrap [data-dialog=true]').click();
+    await alice.locator('#intro-username').waitFor();
+    await btn(alice,'계정 없이 시작').click();
+    await alice.locator('#intro').waitFor({state:'detached'});
+    await alice.click('#hubFriends');
+    await alice.getByLabel('계정 아이디').waitFor();
+    assert.equal(await alice.evaluate(()=>MA.app.map.level.total),0,'logout restores the untouched guest save');
     // "Remember me" in the panel: on by default after signing up, so the username is filled in.
     assert.equal(await alice.getByLabel('계정 아이디').inputValue(), 'test_alice', 'the panel fills in a remembered username');
     assert.ok(await alice.locator('#onlineRemember').isChecked());
     await alice.locator('#onlineRemember').uncheck();
-    await alice.getByLabel('비밀번호').fill(password);
+    await online(alice).getByLabel('비밀번호').fill(password);
     const [loginRequest] = await Promise.all([
       alice.waitForRequest(r => r.url().endsWith('/api/login')),
       btn(alice, '로그인').click(),
     ]);
     assert.equal(loginRequest.postDataJSON().remember, false, 'the panel sends the choice');
-    await expectText(alice, '온라인 친구 목록 (1)');
+    await expectText(alice, '친구 (1)');
     const cookie = (await alice.context().cookies()).find(c => c.name.includes('atlas_session'));
+    assert.ok(await alice.evaluate(()=>MA.app.progress.cleared.stewart['1']>0));
     assert.equal(cookie.expires, -1, 'an unremembered panel sign-in ends with the browser');
     await open(alice);
-    await expectText(alice, '온라인 친구 목록 (1)');
+    await expectText(alice, '친구 (1)');
     const saved = await alice.evaluate(() => JSON.stringify(localStorage));
     assert.ok(!saved.includes(password) && !saved.includes('test_alice') && !saved.includes('test_bob'), 'no password, and no username once "remember me" is off');
     await btn(bob, '친구 삭제').click();
     await bob.locator('[role=dialog]').getByRole('button', { name: '삭제', exact: true }).click();
-    await expectText(bob, '온라인 친구 목록 (0)');
+    await expectText(bob, '친구 (0)');
     await refresh(alice);
-    await expectText(alice, '온라인 친구 목록 (0)');
+    await expectText(alice, '친구 (0)');
     await alice.route('**/api/session', route => route.abort());
     await refresh(alice);
     await expectText(alice, '계정 서버가 응답하지 않아요. 연결을 확인하고 다시 시도해 주세요.');
-    await alice.locator('.code-friends > summary').click();
-    assert.ok(await alice.locator('#friendCode').isVisible(), 'friend codes stay available behind their fold');
+    assert.equal(await alice.locator('#friendCode,#shareBtn,.code-friends').count(),0);
     console.log('PASS real signup/login, session reload, pending/rejected/accepted/removed friendships, username checks, opt-in level sharing that follows progress, friend and global rankings, and network failure in two Chromium sessions.');
   } finally {
     if (browser) await browser.close();

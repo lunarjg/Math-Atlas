@@ -36,9 +36,11 @@ async function fixture(t, database=':memory:', registrationMode) {
       cookie:result.headers['set-cookie']?.[0]?.split(';')[0]};
   }
   const invite = () => new URL(server.issueInvite()).hash.slice('#invite='.length);
-  async function signup(username) {
+  async function signup(username,nick=username) {
     const result=await send('POST','/api/signup',{username,password,invite:invite()});
     assert.equal(result.status,201,result.raw);
+    const claim=await send('PUT','/api/nickname',{nick,previous:null},result.cookie);
+    assert.equal(claim.status,200,claim.raw);
     return result;
   }
   return {send,signup,stop,invite};
@@ -51,7 +53,7 @@ test('accounts persist across restart; session rotation, logout and credential s
   let f=await fixture(t,database);
   assert.deepEqual((await f.send('GET','/api/session')).data,{user:null,profile:null,registrationMode:'public'});
   const s=await f.signup('Atlas_123');
-  assert.deepEqual(s.data,{user:{username:'atlas_123'},profile:null});
+  assert.deepEqual(s.data,{user:{username:'atlas_123',nick:null,nextChange:0},profile:null});
   const header=s.headers['set-cookie'][0];
   for(const attribute of ['__Host-atlas_session=','Secure','HttpOnly','SameSite=Lax','Path=/']) assert.ok(header.includes(attribute));
   assert.equal((await f.send('POST','/api/signup',{username:'ATLAS_123',password,invite:f.invite()})).status,409);
@@ -91,27 +93,29 @@ test('accounts persist across restart; session rotation, logout and credential s
 
 test('friend actions are scoped to sender/recipient and profile sharing needs consent',async t=>{
   const {send,signup}=await fixture(t);
-  const {cookie:a}=await signup('aaa'), {cookie:b}=await signup('bbb'), {cookie:c}=await signup('ccc');
+  const {cookie:a}=await signup('aaa',profile.nick), {cookie:b}=await signup('bbb'), {cookie:c}=await signup('ccc');
   const peers=async (cookie)=>(await send('GET','/api/friends',undefined,cookie)).data;
   const to=(verb,path,username,cookie)=>send(verb,'/api/friends'+path,{username},cookie);
+  const request=nick=>send('POST','/api/friends/by-nickname',{nick},a);
+  assert.equal((await to('POST','/requests','bbb',a)).status,404);
   assert.equal((await send('GET','/api/friends')).status,401);
-  assert.equal((await to('POST','/requests','aaa',a)).status,400);
-  assert.equal((await to('POST','/requests','unknownname',a)).status,404);
-  assert.equal((await to('POST','/requests','bbb',a)).status,200);
-  assert.equal((await to('POST','/requests','bbb',a)).data.outgoing.length,1);
-  assert.deepEqual((await peers(b)).incoming,[{username:'aaa'}]);
+  assert.equal((await request(profile.nick)).status,400);
+  assert.equal((await request('unknownname')).status,404);
+  assert.equal((await request('bbb')).status,200);
+  assert.equal((await request('bbb')).data.outgoing.length,1);
+  assert.deepEqual((await peers(b)).incoming,[{username:'aaa',nick:profile.nick}]);
   assert.equal((await to('POST','/accept','bbb',a)).status,409);
   assert.equal((await to('POST','/accept','aaa',c)).status,409);
   assert.deepEqual(await peers(c),{friends:[],incoming:[],outgoing:[]});
   assert.equal((await to('POST','/accept','aaa',b)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
   // Without `share: true` an update cannot create a profile.
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile:null}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
   assert.equal((await send('PUT','/api/profile',{...profile,share:true},a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',profile}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile}]);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   assert.equal((await send('DELETE','/api/profile',{},a)).status,200);
   assert.equal((await peers(b)).friends[0].profile,null);
@@ -122,10 +126,10 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.equal((await peers(b)).friends[0].profile,null);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
-  await to('POST','/requests','bbb',a);
+  await request('bbb');
   assert.equal((await to('POST','/reject','aaa',b)).status,200);
   assert.deepEqual((await peers(a)).outgoing,[]);
-  await to('POST','/requests','bbb',a);
+  await request('bbb');
   assert.equal((await to('DELETE','/requests','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).incoming,[]);
 });
@@ -135,9 +139,10 @@ test('two simultaneous signups or friend requests create at most one row',async 
   const signupBoth=await Promise.all([1,2].map(()=>send('POST','/api/signup',{username:'runner',password,invite:invite()})));
   assert.deepEqual(signupBoth.map(r=>r.status).sort(),[201,409]);
   const a=signupBoth.find(r=>r.status===201).cookie, b=(await signup('sender')).cookie;
+  assert.equal((await send('PUT','/api/nickname',{nick:'달리기'},a)).status,200);
   const requests=await Promise.all([
-    send('POST','/api/friends/requests',{username:'runner'},b),
-    send('POST','/api/friends/requests',{username:'sender'},a)
+    send('POST','/api/friends/by-nickname',{nick:'달리기'},b),
+    send('POST','/api/friends/by-nickname',{nick:'sender'},a)
   ]);
   assert.deepEqual(requests.map(r=>r.status).sort(),[200,409]);
 });
@@ -271,4 +276,109 @@ test('databases made before the ranking gain the opt-in column with nobody ranke
   const f=await fixture(t,database);
   const s=await f.signup('new_user');
   assert.deepEqual((await f.send('GET','/api/ranking',undefined,s.cookie)).data,{top:[],total:0,me:null});
+});
+
+test('unique nicknames, pending requests survive a rename, profile writes cannot bypass 30 days',async t=>{
+  const {send,signup,invite}=await fixture(t);
+  const a=await signup('red1','수학 Alpha');
+  assert.equal((await send('PUT','/api/nickname',{nick:'테스트'})).status,401);
+  for(const nick of ['  ','\u200b','가'.repeat(21)]) assert.equal((await send('POST','/api/nickname',{nick})).status,400);
+  const alias='  수학   ＡLPHA '.normalize('NFD');
+  assert.equal((await send('POST','/api/nickname',{nick:alias})).data.available,false);
+  const token=invite();
+  const b=await send('POST','/api/signup',{username:'blue1',invite:token,password});
+  assert.equal(b.status,201);
+  assert.equal(b.data.user.nick,null);
+  const claim=nick=>send('PUT','/api/nickname',{nick,previous:null},b.cookie);
+  const duplicate=await claim(alias);
+  assert.equal(duplicate.status,409);
+  assert.match(duplicate.data.error,/사용할 수 없습니다/);
+  assert.equal((await claim('파랑')).status,200);
+  assert.equal((await claim('중복 탭')).status,409);
+  const request=nick=>send('POST','/api/friends/by-nickname',{nick},b.cookie);
+  assert.equal((await request('파랑')).status,400);
+  assert.equal((await request('red1')).status,404);
+  assert.equal((await request(alias)).data.outgoing[0].username,'red1');
+  const change=nick=>send('PUT','/api/nickname',{nick},a.cookie);
+  assert.equal((await change('파랑')).status,409);
+  const start=Date.now();
+  const rename=await change('빨강');
+  assert.equal(rename.status,200);
+  assert.ok(rename.data.user.nextChange>=start+30*86400000);
+  assert.equal((await change('빨강')).data.user.nextChange,rename.data.user.nextChange);
+  assert.equal((await change('다른 이름')).status,409);
+  assert.equal((await send('POST','/api/friends/accept',{username:'blue1'},a.cookie)).status,200);
+  await send('PUT','/api/profile',{...profile,share:true,ranked:true},a.cookie);
+  assert.equal((await send('GET','/api/ranking',undefined,b.cookie)).data.top[0].nick,'빨강');
+  const game={format:'math-atlas-progress',version:1,started:{},cleared:{},avatar:7};
+  assert.equal((await send('PUT','/api/progress',{username:'red1',revision:0,progress:game},a.cookie)).status,200);
+  const friend=(await send('GET','/api/friends',undefined,b.cookie)).data.friends[0];
+  assert.equal(friend.avatar,7);
+  assert.deepEqual(Object.keys(friend).sort(),['avatar','nick','profile','username']);
+  assert.equal(friend.nick,'빨강');
+  assert.equal(friend.profile.nick,'빨강');
+  await send('DELETE','/api/profile',{},a.cookie);
+  assert.equal((await change('우회')).status,409);
+  const pair=await Promise.all(['race1','race2'].map(async username=>{
+    const {cookie}=await send('POST','/api/signup',{username,password});
+    return send('PUT','/api/nickname',{nick:'단 하나',previous:null},cookie);
+  }));
+  assert.deepEqual(pair.map(r=>r.status).sort(),[200,409]);
+});
+
+test('nickname cooldown persists after restart and ends exactly at the stored deadline',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'atlas-nickname-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const database=join(dir,'users.sqlite');
+  const first=await fixture(t,database);
+  const {cookie}=await first.signup('persistent','첫 이름');
+  const renamed=await first.send('PUT','/api/nickname',{nick:'두 번째'},cookie);
+  assert.equal(renamed.status,200);
+  await first.stop();
+
+  // Bring the deadline into the lifetime of this synthetic session.
+  const deadline=Date.now()+60000;
+  const db=new DatabaseSync(database);
+  try {
+    assert.equal(db.prepare('SELECT next_change FROM account_names').get().next_change,renamed.data.user.nextChange);
+    db.prepare('UPDATE account_names SET next_change=?').run(deadline);
+  } finally { db.close(); }
+  const second=await fixture(t,database);
+  let now=deadline-1;
+  t.mock.method(Date,'now',()=>now);
+  const change=()=>second.send('PUT','/api/nickname',{nick:'세 번째',previous:'두 번째'},cookie);
+  assert.equal((await change()).status,409);
+  now=deadline;
+  const result=await change();
+  assert.equal(result.status,200);
+  assert.equal(result.data.user.nextChange,deadline+30*86400000);
+});
+
+test('private saves survive restart, reject stale revisions, mixed accounts and invalid ledgers',async t=>{
+  const dir=await mkdtemp(join(tmpdir(),'atlas-save-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const database=join(dir,'users.sqlite');
+  let f=await fixture(t,database);
+  const a=await f.signup('save_a'), b=await f.signup('save_b');
+  const read=c=>f.send('GET','/api/progress',undefined,c);
+  const put=(data,c=a.cookie)=>f.send('PUT','/api/progress',data,c);
+  const progress={format:'math-atlas-progress',version:1,started:{leon:true},cleared:{leon:{1:35}},
+    bossWins:['field.calc'],avatar:1,weapon:'chapter.calc',weapons:['chapter.calc']};
+  const data={username:'save_a',revision:0,progress};
+  assert.equal((await read()).status,401);
+  assert.equal((await put(data,b.cookie)).status,403);
+  assert.equal((await put({...data,progress:{...progress,friends:[]}})).status,400);
+  assert.equal((await put({...data,progress:{...progress,cleared:{leon:{1:-1}}}})).status,400);
+  assert.equal((await put(data)).data.revision,1);
+  assert.equal((await put(data)).data.revision,1);
+  assert.equal((await read(b.cookie)).data.progress,null);
+  const update=avatar=>put({...data,revision:1,progress:{...progress,avatar}});
+  assert.deepEqual((await Promise.all([update(2),update(3)])).map(r=>r.status).sort(),[200,409]);
+  const saved=(await read(a.cookie)).data;
+  assert.equal(saved.revision,2);
+  assert.equal((await put(data)).status,409);
+  assert.equal((await put({...data,progress:{...progress,title:'x'.repeat(524288)}})).status,413);
+  await f.stop();
+  f=await fixture(t,database);
+  assert.deepEqual((await read(a.cookie)).data,saved);
 });

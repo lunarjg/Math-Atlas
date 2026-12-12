@@ -176,13 +176,16 @@ MA.battleUI = (() => {
 
   async function battle(A, info, title) {
     if (!info.ready || document.getElementById('dialogWrap')) return;
-    const seconds = Number(MA.settings.prefs.bossSeconds);
     const {attack,loss} = MA.bosses.loadout(A.cat,A.progress);
-    const ok = await MA.ui.confirmBox(title, tr(
-      '문제당 ' + seconds + '초 (설정에서 연장 가능). 오답·시간 초과 시 HP −' + loss + '. 공격력 ' + attack + '. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
-      seconds + 's per question (extend in Settings). Wrong answers and timeouts cost ' + loss + ' HP. Attack ' + attack + '. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.'),
-      tr('전투 시작', 'Start battle'));
+    const extra=h('input',{type:'checkbox',id:'bossExtraTime',autocomplete:'off'});
+    const rules=tr(
+      '문제당 60초. 오답·시간 초과 시 HP −' + loss + '. 공격력 ' + attack + '. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
+      '60s per question. Wrong answers and timeouts cost ' + loss + ' HP. Attack ' + attack + '. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.');
+    const details=h('div',null,h('p',null,rules),h('label',{class:'toggle'},extra,
+      tr('접근성 · 이번 전투만 문제당 120초','Accessibility · 120s per question for this battle only')));
+    const ok=await dialog(title,details,[{label:tr('취소','Cancel'),value:false},action(tr('전투 시작','Start battle'))]);
     if (!ok) return;
+    const seconds=extra.checked?120:60;
     return fight({
       title, enemy:MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),
       start: () => MA.bosses.encounter(A.cat, A.progress, info.kind, info.key, seconds),

@@ -174,28 +174,9 @@ async function lookAt(page, key, z) {
     check(await page.locator('#panelBody .line').count() >= 30, 'field list fallback lists the fields');
     await page.keyboard.press('Escape');
 
-    // Export, reset, import: the round trip restores the same progress.
-    await page.click('#btnData'); await wait(200);
-    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#exportBtn')]);
-    const file = path.join(OUT, 'exported-progress.json'); await download.saveAs(file);
-    const exported = JSON.parse(fs.readFileSync(file, 'utf8'));
-    const stored = await app(page, key => JSON.parse(localStorage.getItem(key)), KEY);
-    check(JSON.stringify(exported) === JSON.stringify(stored), 'export matches stored progress');
-    await page.click('#resetBtn'); await page.click('[data-dialog=true]'); await wait(300);
-    check(await total(page) === 0, 'reset clears progress');
-    await page.setInputFiles('#importFile', file); await page.click('[data-dialog=true]'); await wait(500);
-    check(await total(page) === xp1, 'import restores progress', String(await total(page)));
-    const again = await app(page, key => JSON.parse(localStorage.getItem(key)), KEY);
-    check(JSON.stringify(again.cleared) === JSON.stringify(exported.cleared), 'import round trip is exact');
-    // Clipboard copy, then import by pasting into the textarea.
-    await page.click('#btnData'); await wait(150);
-    await page.click('#copyBtn'); await wait(200);
-    const copied = await app(page, () => navigator.clipboard.readText()).catch(() => null);
-    check(copied && JSON.parse(copied).cleared && JSON.stringify(JSON.parse(copied).cleared) === JSON.stringify(exported.cleared), 'copy puts the progress JSON on the clipboard');
-    await page.click('#resetBtn'); await page.click('[data-dialog=true]'); await wait(300);
-    await page.click('#btnData'); await wait(150);
-    await page.fill('#importText', fs.readFileSync(file, 'utf8')); await page.click('#importTextBtn'); await page.click('[data-dialog=true]'); await wait(400);
-    check(await total(page) === xp1, 'import from pasted text restores progress');
+    await page.click('#btnData');
+    check(!await page.locator('#importFile,#importText,#exportBtn,#copyBtn').count(), 'no manual JSON transfer controls');
+    check(await page.locator('[data-save-state]').isVisible(), 'device autosave status is visible');
     await page.reload(); await page.waitForSelector('body[data-ready]');
     { const t = await total(page); const dbg = await app(page, k => [(localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
     await ctx.close();
@@ -280,19 +261,14 @@ async function lookAt(page, key, z) {
         badId: await D(plain({ v: 1, id: 'xyz', nick: 'n', updatedAt: '2026-12-01' })), noDate: await D(plain({ v: 1, id: 'a1b2c3d4e5f60718', nick: 'n' })), bomb: await D('MA1.z.' + 'A'.repeat(16000)) };
     }, rt.code);
     check(Object.values(bad).every(Boolean), 'tampered, oversized and garbage codes are rejected', JSON.stringify(bad));
-    // Add through the UI with HTML in the nickname: shown as text, never parsed.
+    // Preserve old local cards as text, but no UI or URL can add new ones.
     const evil = mk('0f0e0d0c0b0a0908', '<img src=x onerror="window.__xss=1">', T1, { reading: [['pugh', 1, 6]] });
-    const evilCode = await app(page, c => MA.friends.encode(c), evil);
+    await app(page, cards=>MA.app.setProgress(MA.friends.normalize({...MA.app.progress,friends:cards,
+      showFriends:Object.fromEntries(cards.map(c=>[c.id,true]))},MA.app.cat)),[evil,a]);
     await page.keyboard.press('f'); await wait(150);
-    await page.fill('#friendCode', evilCode); await page.click('#friendCheck'); await wait(300);
-    await page.click('#friendAdd'); await wait(300);
+    check(!await page.locator('#friendCode,#shareBtn,#friendAdd').count(), 'friend-code controls are gone');
     const shown = await app(page, () => ({ text: document.getElementById('panelBody').textContent, img: !!document.querySelector('#panel img[src="x"]'), xss: window.__xss === 1 }));
     check(shown.text.includes('<img src=x') && !shown.img && !shown.xss, 'HTML in a nickname is shown as text');
-    const codeA = rt.code;
-    await page.fill('#friendCode', codeA); await page.click('#friendCheck'); await wait(300); await page.click('#friendAdd'); await wait(300);
-    check(await app(page, () => MA.friends.list(MA.app.progress).length) === 2, 'two friends added');
-    const upd = await app(page, async ([c2, c0]) => [MA.app.addFriend(MA.friends.sanitize(c2, MA.app.cat)), MA.app.addFriend(MA.friends.sanitize(c0, MA.app.cat))], [{ ...a, totalXP: 1200, level: 6, updatedAt: T2 }, { ...a, updatedAt: T0 }]);
-    check(upd[0] === 'updated' && upd[1] === 'older' && await app(page, () => MA.friends.list(MA.app.progress).find(f => f.id === 'a1b2c3d4e5f60718').totalXP) === 1200, 'newer card replaces, older is ignored', JSON.stringify(upd));
     check(await app(page, () => ['social-first-friend', 'social-same-road'].every(id => MA.app.map.game.quests.find(q => q.id === id).done)), 'social quests: first friend and same road');
     await shot(page, 'desktop-light-friends.png');
     // Map marks and their toggle.
@@ -305,22 +281,13 @@ async function lookAt(page, key, z) {
     check((await page.textContent('#panelBody')).includes('같이 가는 길'), 'compare view');
     await shot(page, 'desktop-light-compare.png');
     await page.keyboard.press('f'); await wait(150);
-    await page.click('#shareBtn'); await wait(400);
-    const code = await page.inputValue('#shareCode');
-    check(code.startsWith('MA1.') && (await page.textContent('#panelBody')).includes('아래 내용만 공유됩니다'), 'share card shows what is shared and the code');
-    const mine = await app(page, async c => (await MA.friends.decode(c, MA.app.cat)).card, code);
-    check(mine && Object.keys(mine).sort().join() === 'avatar,books,cleared,fieldXP,id,level,nick,quests,reading,title,totalXP,updatedAt,v', 'shared card holds only the listed fields');
-    await shot(page, 'desktop-light-share.png');
-    await page.click('#copyCode'); await wait(150);
-    check(await app(page, () => navigator.clipboard.readText()) === code, 'copy friend code');
-    check(await app(page, async c => (await MA.friends.decode(c, MA.app.cat)).card && MA.app.addFriend((await MA.friends.decode(c, MA.app.cat)).card), code) === 'self', 'own card cannot be added as a friend');
     // Book panel lists friends; map shows pennants.
     await app(page, () => MA.app.openBook('leon')); await wait(150);
     check((await page.textContent('#panelBody')).includes('수학하는 고양이'), 'book panel lists friends who cleared it');
     await app(page, () => MA.app.closePanel());
     await lookAt(page, 'basic-analysis', 3);
     await shot(page, 'desktop-light-friend-pennants.png');
-    // Export carries friends; remove one.
+    // Device save carries legacy friends; remove one.
     check(await app(page, key => JSON.parse(localStorage.getItem(key)).friends.length, KEY) === 2, 'saved progress includes friends');
     await page.keyboard.press('f'); await wait(150);
     await page.click('[data-remove="0f0e0d0c0b0a0908"]'); await page.click('[data-dialog=true]'); await wait(200);

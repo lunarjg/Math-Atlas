@@ -17,7 +17,6 @@ export const ROOMS = Object.freeze({ main: Object.freeze({ capacity: 24 }) });
 const NICK_BAD = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u;
 const BOOK = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const CONN = /^[0-9a-f]{32}$/;
-const PID = /^[0-9a-f]{16}$/;
 const PROFILE_KEYS = ['nick', 'avatar', 'level', 'book', 'chapter', 'friendRequests', 'paused', 'title'];
 
 function check(ok, message = '도서관 요청 값을 확인하세요.') {
@@ -163,9 +162,15 @@ export function openLibrary(store, options = {}) {
     return { studied: 0, active: row.active_since };
   }
 
+  function rename(id, nick) {
+    const row = stmt('UPDATE library_seats SET nick=? WHERE user_id=? RETURNING room').get(nick,id);
+    if (row) changed(row.room);
+  }
   function join(user, data) {
     const room = roomOf(data.room);
     const c = card(data, false);
+    if (!user.nick) throw new HttpError(409, '닉네임을 설정해 주세요.');
+    c.nick = user.nick;
     limit('library-join:' + user.id, 120, 10 * 60000);
     expire();
     const now = Date.now(), conn = randomBytes(16).toString('hex');
@@ -212,6 +217,7 @@ export function openLibrary(store, options = {}) {
     // Every update is pushed to the whole room, so a client cannot make the room busy for others.
     limit('library-update:' + user.id, 120, 60000);
     const c = card(data, true);
+    if ('nick' in c) c.nick = user.nick;
     const now = Date.now();
     const sets = [], args = [];
     for (const [key, column] of [['nick', 'nick'], ['avatar', 'avatar'], ['level', 'level'], ['book', 'book'], ['chapter', 'chapter'], ['title', 'title']]) {
@@ -236,20 +242,6 @@ export function openLibrary(store, options = {}) {
     changed(gone.room);
     return { left: true, ms: gone.studied_ms + (gone.active_since === null ? 0 : Date.now() - gone.active_since) };
   }
-  // A friend request from inside the library. It only reaches players who allowed it, and the
-  // reply never carries the other player's account name.
-  function befriend(user, data) {
-    const row = mine(user.id, data.conn);
-    check(typeof data.pid === 'string' && PID.test(data.pid));
-    const target = stmt(`SELECT s.user_id, s.friend_requests, u.username FROM library_seats s JOIN users u ON u.id=s.user_id
-      WHERE s.pid=? AND s.room=? AND s.lease>?`).get(data.pid, row.room, Date.now());
-    if (!target) throw new HttpError(404, '그 자리에 아무도 없어요.');
-    if (target.user_id === user.id) throw new HttpError(400, '다른 사용자의 아이디를 입력하세요.');
-    if (!target.friend_requests) throw new HttpError(403, '이 사람은 도서관에서 친구 요청을 받지 않아요.');
-    store.changeTie(user.id, target.username, 'request');
-    return { sent: true };
-  }
-
   // GET /api/library/events?conn=…: the live room for the player holding that connection.
   function events(req, res, user, url, authorized) {
     const conn = url.searchParams.get('conn');
@@ -280,6 +272,6 @@ export function openLibrary(store, options = {}) {
     for (const id of [...streams.keys()]) endStream(id, 'closing');
   }
   store.onClose(() => { closed = true; clearInterval(sweeper); clearInterval(pinger); if (flushing) clearImmediate(flushing); closeAll(); });
-  return { join, heartbeat, update, leave, befriend, events, snapshot, expire, closeAll, revokeInvalidStreams,
+  return { rename, join, heartbeat, update, leave, events, snapshot, expire, closeAll, revokeInvalidStreams,
     streams: () => streams.size, rooms: Object.keys(rooms), KEYS: PROFILE_KEYS };
 }

@@ -52,107 +52,23 @@ async function check() {
     }, { fixture, key: progressKey, id, nick });
     const ready = page => page.locator('body[data-ready]').waitFor({ timeout: 90000 });
     const savedFriends = page => page.evaluate(key => JSON.parse(localStorage.getItem(key))?.friends || [], progressKey);
-    async function incoming(page, href) {
-      await page.goto(href);
-      await ready(page);
-      await page.locator('#friendDismiss').waitFor();
-    }
-    async function dismiss(page) {
-      await page.click('#friendDismiss');
-      await page.waitForFunction(() => !location.hash);
-    }
-    async function makeLink() {
-      await alice.click('#btnFriends');
-      await alice.click('#shareBtn');
-      const encoded = await alice.locator('#shareCode').inputValue();
-      const href = await alice.locator('#shareLink').inputValue();
-      assert.ok(encoded.startsWith('MA1.'));
-      const url = new URL(href);
-      assert.equal(url.href.split('#')[0], base, 'the link retains the Pages base and drops sender query parameters');
-      assert.equal(url.hash.slice(1), 'friend=' + encoded);
-      return href;
-    }
-
-    await Promise.all([alice.goto(base + '?private=fixture'), bob.goto(base)]);
+    await Promise.all([alice.goto(base), bob.goto(base)]);
     await Promise.all([ready(alice), ready(bob)]);
-    assert.equal(await alice.locator('html').getAttribute('lang'), 'ko');
-    await bob.click('#btnSettings');
-    await bob.selectOption('#atlasLanguage', 'en');
-    await bob.waitForFunction(() => document.documentElement.lang === 'en');
-    const link = await makeLink();
-    await alice.click('#copyFriendLink');
-    assert.equal(await alice.evaluate(() => navigator.clipboard.readText()), link);
-    const arrival = new URL(link);
-    arrival.searchParams.set('view', 'test');
-
-    // Opening and reloading a preview do not add anyone. A decline consumes the fragment.
-    await incoming(bob, arrival.href);
-    assert.ok((await bob.locator('#friendPreview').innerText()).includes(nick));
-    assert.match(await bob.locator('#friendAdd').innerText(), /accept/i);
-    assert.deepEqual(await savedFriends(bob), []);
-    await bob.reload();
-    await ready(bob);
-    await bob.locator('#friendAdd').waitFor();
-    assert.deepEqual(await savedFriends(bob), []);
-    await dismiss(bob);
-    assert.equal(new URL(bob.url()).search, '?view=test');
-    await bob.reload();
-    await ready(bob);
-    assert.equal(await bob.locator('#friendAdd').count(), 0);
-    assert.deepEqual(await savedFriends(bob), []);
-
-    // Accepting stores the card in just this receiver's browser. The accepted link is consumed.
-    await incoming(bob, arrival.href);
-    await bob.click('#friendAdd');
-    await bob.waitForFunction(() => !location.hash);
-    assert.equal(new URL(bob.url()).search, '?view=test');
-    await bob.reload(); await ready(bob);
-    const friends = await savedFriends(bob);
-    assert.equal(friends.length, 1);
-    assert.equal(friends[0].id, id);
-    assert.equal(friends[0].nick, nick);
-    assert.ok(friends[0].totalXP > 0);
-    await bob.click('#btnFriends');
-    await bob.locator('[data-compare="' + id + '"]').waitFor();
-    assert.deepEqual(await savedFriends(alice), [], 'accepting a link on the phone did not add a friend on the sender');
-    await incoming(bob, link);
-    assert.equal(await bob.locator('#friendAdd').count(), 0, 'same card needs no further acceptance');
-    await dismiss(bob);
-    assert.deepEqual(await savedFriends(bob), friends);
-
-    // A later link can update the same local card; an older link cannot replace it.
-    await alice.click('#btnFriends');
-    await alice.fill('#nickInput', '수정한 수학 친구');
-    await alice.locator('#nickInput').blur();
-    const newerLink = await makeLink();
-    await incoming(bob, newerLink);
-    assert.match(await bob.locator('#friendAdd').innerText(), /update/i);
-    assert.deepEqual(await savedFriends(bob), friends, 'previewing a new card does not overwrite the saved card');
-    await bob.click('#friendAdd');
-    await bob.waitForFunction(() => !location.hash);
-    const updated = await savedFriends(bob);
-    assert.equal(updated.length, 1);
-    assert.equal(updated[0].nick, '수정한 수학 친구');
-    await incoming(bob, link);
-    assert.equal(await bob.locator('#friendAdd').count(), 0);
-    await dismiss(bob);
-    assert.deepEqual(await savedFriends(bob), updated);
-
-    // Own card and malformed link show a localized explanation without an add action.
-    await incoming(alice, newerLink);
-    assert.match(await alice.locator('#friendPreview').innerText(), /내 카드|자신|본인/);
-    assert.equal(await alice.locator('#friendAdd').count(), 0);
-    await dismiss(alice);
-    assert.deepEqual(await savedFriends(alice), []);
-    await incoming(bob, base + '#friend=MA1.bad');
-    assert.equal(await bob.locator('#friendAdd').count(), 0);
-    assert.match(await bob.locator('#friendPreview').innerText(), /invalid|damaged|unrecognized|unable|read|code|link/i);
-    await dismiss(bob);
-    assert.deepEqual(await savedFriends(bob), updated);
-    assert.deepEqual(errors, []);
-    assert.ok(requests.every(url => !url.includes('MA1.') && !url.includes('/api/')),
-      'the static host gets neither card contents nor online-account calls');
-    console.log('PASS project Pages friend link: copy, Korean/English, preview/reload, explicit decline/accept, local persistence, newer/older/duplicate, self and malformed links.');
+    const oldCode=await alice.evaluate(()=>MA.friends.encode(MA.friends.card(MA.app.cat,MA.app.map,MA.app.progress)));
+    for (const fragment of [oldCode,'MA1.bad']) {
+      await bob.goto(base+'?view=test#friend='+fragment);
+      await ready(bob);
+      await bob.waitForFunction(()=>!location.hash);
+      assert.equal(new URL(bob.url()).search,'?view=test');
+      await bob.click('#btnFriends');
+      assert.equal(await bob.locator('#friendAdd,#friendCode,#shareBtn,#shareLink,#friendPreview').count(),0);
+      assert.deepEqual(await savedFriends(bob),[]);
+      await bob.reload(); await ready(bob);
+      assert.deepEqual(await savedFriends(bob),[]);
+    }
+    assert.deepEqual(errors,[]);
+    assert.ok(requests.every(url=>!url.includes('MA1.')&&!url.includes('/api/')));
+    console.log('PASS valid legacy and malformed links cannot add friends or send card data.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

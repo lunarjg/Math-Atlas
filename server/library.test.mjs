@@ -44,6 +44,7 @@ async function fixture(t, library = {}) {
     const r = await send('POST', '/api/signup', { username: name, password }, '', { 'x-real-ip': ip });
     assert.equal(r.status, 201, r.raw);
     const cookie = r.cookie;
+    assert.equal((await send('PUT','/api/nickname',{nick:'독자'+ip.split('.').at(-1)},cookie)).status,200);
     return {
       cookie,
       join: (over) => send('POST', '/api/library/join', card(over), cookie),
@@ -159,9 +160,11 @@ test('presence shows only shared fields and is pushed to everyone in the room', 
   assert.equal(bob.chapter, null, 'a chapter without its book is not shown');
   assert.equal(state.data.seats.find(s => s.pid === ja.you).level, null);
   assert.equal(state.data.you, ja.you);
-  // Changing the current book and nickname is pushed.
+  // A seat update cannot override the registered nickname.
   const upd = await b.post('update', { conn: jb.conn, book: 'kim-calc2', chapter: 2, nick: '밥2', avatar: 5, title: null });
   assert.equal(upd.status, 200, upd.raw);
+  assert.equal(upd.data.seats.find(s => s.pid === jb.you).nick, bob.nick);
+  assert.equal((await f.send('PUT','/api/nickname',{nick:'밥2'},b.cookie)).status,200);
   const changed = await sa.until(e => e.event === 'state' && e.data.seats.some(s => s.nick === '밥2'));
   const bob2 = changed.data.seats.find(s => s.pid === jb.you);
   assert.deepEqual([bob2.book, bob2.chapter, bob2.avatar], ['kim-calc2', 2, 5]);
@@ -265,30 +268,17 @@ test('malicious and malformed input is rejected or stored as plain text', async 
   const short = '<b onclick=x>';
   const ok = await a.join({ nick: short });
   assert.equal(ok.status, 200);
-  assert.equal(ok.data.seats[0].nick, short, 'stored verbatim; the client renders it as text');
+  assert.notEqual(ok.data.seats[0].nick, short, 'a seat cannot override the account identity');
   const r = await f.send('POST', '/api/library/update', { conn: ok.data.conn, pid: 'x' }, a.cookie);
   assert.equal(r.status, 400, 'unknown update fields are refused');
 });
 
-test('friend requests from the library reach only players who allow them', async t => {
-  const f = await fixture(t);
-  const [a, b, c] = await f.users(['lib_fa', 'lib_fb', 'lib_fc']);
-  const ja = (await a.join()).data;
-  const jb = (await b.join({ friendRequests: true })).data;
-  const jc = (await c.join({ friendRequests: false })).data;
-  const sent = await a.post('friend', { conn: ja.conn, pid: jb.you });
-  assert.deepEqual(sent.data, { sent: true });
-  assert.ok(!sent.raw.includes('lib_fb'));
-  const incoming = await f.send('GET', '/api/friends', undefined, b.cookie);
-  assert.deepEqual(incoming.data.incoming, [{ username: 'lib_fa' }]);
-  const refused = await a.post('friend', { conn: ja.conn, pid: jc.you });
-  assert.equal(refused.status, 403);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: ja.you })).status, 400);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: '0'.repeat(16) })).status, 404);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: jb.you })).status, 200, 'repeating a pending request is harmless');
-  await b.post('leave', { conn: jb.conn });
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: jb.you })).status, 404, 'a player who left cannot be reached');
-  void jc;
+test('library seat IDs can no longer create friendships, even with old preferences',async t=>{
+  const f=await fixture(t);
+  const [a,b]=await f.users(['lib_fa','lib_fb']);
+  const ja=(await a.join()).data, jb=(await b.join({friendRequests:true})).data;
+  assert.equal((await a.post('friend',{conn:ja.conn,pid:jb.you})).status,404);
+  assert.deepEqual((await f.send('GET','/api/friends',undefined,b.cookie)).data.incoming,[]);
 });
 
 test('updates are rate limited because each one is pushed to the whole room', async t => {

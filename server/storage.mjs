@@ -25,6 +25,16 @@ export function username(value) {
   return value.toLowerCase();
 }
 
+// Account identity is independent of opt-in profile sharing and local save files.
+const NICK_PERIOD = 30 * DAY;
+function nickname(value) {
+  const bad = () => new HttpError(400, '닉네임은 보이는 글자 1~20자로 입력하세요.');
+  if (typeof value !== 'string' || /[\p{C}\p{Default_Ignorable_Code_Point}\p{Zl}\p{Zp}]/u.test(value)) throw bad();
+  const nick = value.normalize('NFKC').trim().replace(/ +/g, ' ');
+  if (![...nick].length || [...nick].length > 20 || !/[\p{L}\p{N}\p{S}]/u.test(nick)) throw bad();
+  return {nick, key: nick.toLowerCase().normalize('NFKC')};
+}
+
 export function openStore(filename, registrationMode = 'public') {
   const db = new DatabaseSync(filename);
   db.exec(`
@@ -33,6 +43,14 @@ export function openStore(filename, registrationMode = 'public') {
     PRAGMA foreign_keys=ON;
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt BLOB NOT NULL, password_hash BLOB NOT NULL
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS game_saves (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      revision INTEGER NOT NULL, progress TEXT NOT NULL
+    ) STRICT;
+    CREATE TABLE IF NOT EXISTS account_names (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      nick TEXT NOT NULL, name_key TEXT NOT NULL UNIQUE, next_change INTEGER NOT NULL DEFAULT 0
     ) STRICT;
     CREATE TABLE IF NOT EXISTS signup_invites (
       digest TEXT PRIMARY KEY, expires INTEGER NOT NULL
@@ -105,7 +123,8 @@ export function openStore(filename, registrationMode = 'public') {
   }
   function getUser(token) {
     if (!token || !/^[0-9a-f]{64}$/.test(token)) return null;
-    return stmt(`SELECT users.id, users.username FROM sessions JOIN users ON users.id=sessions.user_id
+    return stmt(`SELECT users.id, users.username, n.nick FROM sessions JOIN users ON users.id=sessions.user_id
+      LEFT JOIN account_names n ON n.user_id=users.id
       WHERE sessions.digest=? AND expires>?`).get(hash(token), Date.now()) || null;
   }
   function logout(token) {
@@ -152,12 +171,73 @@ export function openStore(filename, registrationMode = 'public') {
     }
     return transaction(() => { logout(previous); return issueSession(row.id, remember); });
   }
+  function progress(user) {
+    const row=stmt('SELECT revision,progress FROM game_saves WHERE user_id=?').get(user.id);
+    return {username:user.username,revision:row?.revision ?? 0,progress:row ? JSON.parse(row.progress) : null};
+  }
+  function saveProgress(user,{username,revision,progress:p}) {
+    // Cookies can change in another tab while a request is waiting to be sent.
+    if (username!==user.username || !user.nick) throw new HttpError(403,'계정을 확인해 주세요.');
+    limit('save:'+user.id,240,60000);
+    const record=o=>o && typeof o==='object' && !Array.isArray(o);
+    const strings=a=>Array.isArray(a) && a.every(s=>typeof s==='string' && s.length<=200);
+    const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
+      'bossWins','weapons','weapon','purchases','armor','cloak','avatar'];
+    if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
+        Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
+        !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
+          Object.entries(chapters).every(([n,xp])=>/^\d+$/.test(n) && Number.isInteger(xp) && xp>=0 && xp<=100000)) ||
+        !record(p.started) || !Object.values(p.started).every(v=>typeof v==='boolean') ||
+        ['announced','warned','bossWins','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
+        ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
+        (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255) {
+      throw new HttpError(400,'진행 기록을 확인해 주세요.');
+    }
+    const encoded=JSON.stringify(p);
+    return transaction(()=>{
+      const current=stmt('SELECT revision,progress FROM game_saves WHERE user_id=?').get(user.id);
+      // A lost acknowledgement can be replayed without making another revision.
+      if (current?.progress===encoded) return {revision:current.revision};
+      if ((current?.revision ?? 0)!==revision) throw new HttpError(409,'다른 기기에서 진행 기록이 바뀌었어요.');
+      stmt(`INSERT INTO game_saves VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+        revision=excluded.revision,progress=excluded.progress`).run(user.id,revision+1,encoded);
+      return {revision:revision+1};
+    });
+  }
+  function nicknameFree(value, ip) {
+    limit('nickname-check-ip:' + ip, 120, 15 * 60000);
+    return !stmt('SELECT 1 FROM account_names WHERE name_key=?').get(nickname(value).key);
+  }
+  // The cooldown check and the unique reservation run in one write transaction.
+  function reserve(id, chosen, next) {
+    if (stmt('SELECT 1 FROM account_names WHERE name_key=? AND user_id<>?').get(chosen.key,id))
+      throw new HttpError(409, '이 닉네임은 사용할 수 없습니다.');
+    stmt(`INSERT INTO account_names(user_id,nick,name_key,next_change) VALUES(?,?,?,?)
+      ON CONFLICT(user_id) DO UPDATE SET nick=excluded.nick,name_key=excluded.name_key,next_change=excluded.next_change`)
+      .run(id,chosen.nick,chosen.key,next);
+  }
+  function changeNickname(id, value, previous) {
+    limit('rename:' + id, 30, 15 * 60000);
+    const chosen = nickname(value);
+    return transaction(() => {
+      const old = stmt('SELECT nick, next_change FROM account_names WHERE user_id=?').get(id);
+      if (old?.nick === chosen.nick) return;
+      if (previous !== undefined && previous !== (old?.nick ?? null))
+        throw new HttpError(409, '다른 창에서 닉네임을 변경했어요. 새로고침해 주세요.');
+      const now = Date.now();
+      if (old?.next_change > now) throw new HttpError(409, '닉네임은 변경 후 30일이 지나야 다시 바꿀 수 있어요.');
+      reserve(id,chosen,old ? now + NICK_PERIOD : 0);
+      stmt('UPDATE profiles SET nick=? WHERE user_id=?').run(chosen.nick,id);
+    });
+  }
   function profile(id) {
     const row = stmt('SELECT nick,title,level,total_xp AS totalXP,ranked FROM profiles WHERE user_id=?').get(id);
     return row ? { ...row, ranked: row.ranked === 1 } : null;
   }
   function session(user) {
-    return { user: user ? { username: user.username } : null, profile: user ? profile(user.id) : null };
+    if (!user) return {user:null,profile:null};
+    const row = stmt('SELECT nick, next_change AS nextChange FROM account_names WHERE user_id=?').get(user.id);
+    return {user:{username:user.username,nick:row?.nick ?? null,nextChange:row?.nextChange ?? 0},profile:profile(user.id)};
   }
   // `ranked` (optional) joins or leaves the level ranking; when it is left out the choice is kept.
   // Only `share: true` (an explicit "show my level" or "join the ranking") creates a profile.
@@ -172,16 +252,18 @@ export function openStore(filename, registrationMode = 'public') {
         (share !== undefined && share !== true)) {
       throw new HttpError(400, '공유할 프로필 값을 확인하세요.');
     }
+    const accountNick = stmt('SELECT nick FROM account_names WHERE user_id=?').get(id)?.nick;
+    if (!accountNick) throw new HttpError(409, '닉네임을 설정해 주세요.');
     limit('profile:' + id, 240, 60 * 60000);
     if (share !== true) {
       stmt(`UPDATE profiles SET nick=?,title=?,level=?,total_xp=?${ranked === undefined ? '' : ',ranked=?'} WHERE user_id=?`)
-        .run(...[nick.trim(),title.trim(),level,totalXP,...(ranked === undefined ? [] : [ranked ? 1 : 0]),id]);
+        .run(...[accountNick,title.trim(),level,totalXP,...(ranked === undefined ? [] : [ranked ? 1 : 0]),id]);
       return;
     }
     const keep = ranked === undefined ? 'profiles.ranked' : 'excluded.ranked';
     stmt(`INSERT INTO profiles VALUES (?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET
       nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp,ranked=${keep}`)
-      .run(id,nick.trim(),title.trim(),level,totalXP,ranked ? 1 : 0);
+      .run(id,accountNick,title.trim(),level,totalXP,ranked ? 1 : 0);
   }
   // Whether a username is free, for the sign-up form. Rate-limited per address, like sign-in.
   function usernameFree(name, ip) {
@@ -210,23 +292,30 @@ export function openStore(filename, registrationMode = 'public') {
   function unshare(id) { stmt('DELETE FROM profiles WHERE user_id=?').run(id); }
   function friends(id) {
     const out = { friends: [], incoming: [], outgoing: [] };
-    for (const row of stmt(`SELECT u.username, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
+    for (const row of stmt(`SELECT u.username, n.nick AS accountNick,
+      COALESCE(json_extract(g.progress,'$.avatar'),0) AS avatar, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
       FROM ties t JOIN users u ON u.id=CASE WHEN t.a=? THEN t.b ELSE t.a END
+      LEFT JOIN account_names n ON u.id=n.user_id
+      LEFT JOIN game_saves g ON t.accepted=1 AND g.user_id=u.id
       LEFT JOIN profiles p ON t.accepted=1 AND p.user_id=u.id
       WHERE t.a=? OR t.b=? ORDER BY u.username`).all(id,id,id)) {
       const {username,nick,title,level,totalXP} = row;
-      if (row.accepted) out.friends.push({ username, profile: nick===null ? null : {nick,title,level,totalXP} });
-      else out[row.sender===id?'outgoing':'incoming'].push({username});
+      const person = {username, nick:row.accountNick};
+      if (row.accepted) out.friends.push({ ...person, avatar:row.avatar, profile: nick===null ? null : {nick,title,level,totalXP} });
+      else out[row.sender===id?'outgoing':'incoming'].push(person);
     }
     return out;
   }
   function changeTie(id, targetName, action) {
-    const name = username(targetName);
+    const byNick = action === 'request';
+    const name = byNick ? nickname(targetName).key : username(targetName);
     if (action === 'request') limit('friend-request:' + id, 40, 60 * 60000);
     return transaction(() => {
-      const other = stmt('SELECT id FROM users WHERE username=?').get(name);
+      const other = byNick ? stmt('SELECT user_id AS id FROM account_names WHERE name_key=?').get(name)
+        : stmt('SELECT id FROM users WHERE username=?').get(name);
+      if (!other && byNick) throw new HttpError(404, '해당 닉네임을 찾을 수 없어요.');
       if (!other) throw new HttpError(404, '해당 아이디를 찾을 수 없어요.');
-      if (id === other.id) throw new HttpError(400, '다른 사용자의 아이디를 입력하세요.');
+      if (id === other.id) throw new HttpError(400, '다른 사용자의 닉네임을 입력하세요.');
       const a = Math.min(id,other.id), b = Math.max(id,other.id);
       const tie = stmt('SELECT accepted,sender FROM ties WHERE a=? AND b=?').get(a,b);
       switch (action) {
@@ -254,7 +343,7 @@ export function openStore(filename, registrationMode = 'public') {
     });
   }
   const closing = [];
-  return { issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, ranking,
+  return { progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
     // Shared with server/library.mjs, which keeps its seats in the same database.
     db, stmt, transaction, limit, onClose: fn => closing.push(fn),
     close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };

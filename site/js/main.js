@@ -12,7 +12,7 @@
   let intro = null;
 
   function shellLabels() {
-    document.title = t('Math Atlas · 수학 전공서 지도', 'Math Atlas · Mathematics book map');
+    document.title = 'Math Atlas';
     const tools = [
       ['btnQuests', '퀘스트', 'Quests', ' (Q)'], ['btnShelf', '책장', 'Bookshelf', ' (B)'],
       ['btnList', '목록', 'Fields', ' (L)'], ['btnFriends', '동료', 'Friends', ' (F)'],
@@ -31,7 +31,7 @@
     document.querySelector('label[for="search"]').textContent = t('책, 저자, 장 제목, 분야 검색', 'Search books, authors, chapters, or fields');
     $('map').setAttribute('aria-roledescription', t('지도', 'map'));
     const labels = [
-      ['map', '수학 전공서 지도. 분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다.', 'Mathematics atlas. Fields are regions and books are towns. Explore using the field list.'],
+      ['map', '분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다.', 'Fields are regions and books are towns. Explore using the field list.'],
       ['hud', '레벨', 'Level'], ['xpbar', '다음 레벨까지의 경험치', 'XP toward next level'],
       ['tutorialCard', '튜토리얼', 'Tutorial'], ['tools', '도구', 'Tools'],
       ['zoomIn', '확대 (+)', 'Zoom in (+)'], ['zoomOut', '축소 (−)', 'Zoom out (−)'],
@@ -98,8 +98,6 @@
           ui.hideTip();
           measureInsets();
         }),
-      choice('atlasBossSeconds', t('보스전 제한 시간', 'Boss timer'), prefs.bossSeconds,
-        [['60', t('기본 · 60초', 'Standard · 60s')], ['120', t('연장 · 120초', 'Extended · 120s')]], value => set('bossSeconds', value)),
       choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
         MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
       h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
@@ -117,15 +115,16 @@
     const user = MA.accounts.currentUser();
     return [
       h('h3', null, t('계정', 'Account')),
+      user ? MA.saves.panel() : null,
       user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
         : h('p', null, t('로그인하지 않았어요. 진행 상황은 이 기기에 저장돼요.', 'Not signed in. Progress is saved on this device.')),
       h('div', { class: 'row' }, user
-        ? h('button', { class: 'px-btn', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
+        ? h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
         : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
     ];
   }
   async function signOut() {
-    if (!await ui.confirmBox(t('로그아웃', 'Sign out'), t('로그아웃하고 시작 화면으로 돌아갈까요? 진행 상황은 이 기기에 그대로 남아요.', 'Sign out and return to the title screen? Your progress stays on this device.'), t('로그아웃', 'Sign out'))) return;
+    if (!await ui.confirmBox(t('로그아웃', 'Sign out'), t('로그아웃하고 시작 화면으로 돌아갈까요? 계정 기록은 다음 로그인 때 불러와요.', 'Sign out and return to the title screen? Account progress loads the next time you sign in.'), t('로그아웃', 'Sign out'))) return;
     try { await MA.accounts.logout() } catch (err) { ui.toast(err.message); return }
     ui.toast(t('로그아웃했어요.', 'Signed out.'));
     backToTitle();
@@ -314,18 +313,23 @@
   // A suspended tab may not have received its storage event when it resumes.
   // Never overwrite an intervening reset/import or resurrect a removed chapter.
   function refreshSave() {
+    if (MA.saves.active()) return MA.saves.refresh();
     const raw = currentSave();
     if (raw === undefined || raw === savedText) return false;
     if (unsaved) {
       ui.toast(t('다른 탭에서도 기록이 바뀌었어요.', 'Progress also changed in another tab.'),
-        t('이 탭의 기록을 내보낸 뒤 새로고침하세요.', 'Export this tab’s progress before reloading.'));
+        t('이 탭을 닫기 전에 저장 공간을 확인하세요.', 'Check device storage before closing this tab.'));
       return true;
     }
     savedText = raw;
     setProgress(tidy(game.load()), true);
     return true;
   }
-  function setProgress(next, external = false) {
+  function setProgress(next, external = false, switching = false) {
+    if (!external && MA.saves.busy()) {
+      ui.toast(t('기록을 불러온 후 다시 시도하세요.','Please retry after progress loads.'));
+      return false;
+    }
     if (!external && refreshSave()) {
       if (!unsaved) ui.toast(t('다른 탭의 변경을 불러왔어요. 다시 시도하세요.', 'Loaded changes from another tab. Please try again.'));
       return false;
@@ -336,13 +340,13 @@
     const a = game.announce(A.progress, A.map); A.progress = a.progress;
     if (!external) {
       try {
-        game.save(A.progress);
-        savedText = JSON.stringify(A.progress);
+        if (MA.saves.active()) MA.saves.put(A.progress);
+        else { game.save(A.progress); savedText = JSON.stringify(A.progress) }
         unsaved = false;
       } catch {
         unsaved = true;
         ui.toast(t('저장 실패 · 현재 탭에서만 유지돼요.', 'Save failed. Changes are only in this tab.'),
-          t('닫기 전에 기록을 내보내세요.', 'Export your progress before closing.'), 9000);
+          t('기기의 저장 공간을 확인해 주세요.', 'Check device storage before closing.'), 9000);
       }
       MA.accounts.sync(MA.accounts.snapshotOf(A));
     }
@@ -355,7 +359,7 @@
       A.view.redraw();
     }
     hud(); tutorialCard();
-    if (A.stack.length) renderPanel(false);
+    if (!switching && A.stack.length) renderPanel(false);
     if (external) return true;
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
     for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
@@ -435,55 +439,19 @@
     };
   }
 
-  function exportProgress() {
-    const blob = new Blob([JSON.stringify(A.progress, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: 'math-atlas-progress-' + new Date().toISOString().slice(0, 10) + '.json' });
-    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
-  }
   const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(MA.bosses.restore(A.cat,game.normalize(p)), A.cat));
-  async function importText(text) {
-    let p; try { p = JSON.parse(text) } catch { p = null }
-    if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
-    if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
-    if (!setProgress(tidy(p))) return false;
-    ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
-    return true;
-  }
-  const importProgress = async file => importText(await file.text());
   async function resetProgress() {
-    if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
+    if (!await ui.confirmBox(t('초기화', 'Reset'), t('현재 게임 진도와 장비를 모두 지울까요? 초기화하면 되돌릴 수 없어요.', 'Erase game progress and gear? This cannot be undone.'), t('모두 지우기', 'Erase all'))) return;
     try { localStorage.removeItem(visitKey); } catch {}
-    if (!setProgress(MA.friends.ensureProfile(game.empty()))) return;
+    const {friends,showFriends,profile}=A.progress;
+    if (!setProgress(MA.friends.ensureProfile({...game.empty(),friends,showFriends,profile}))) return;
     ui.toast(t('초기화했습니다', 'Progress reset'));
   }
-  // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
-  async function copyText(text, field) {
-    try { await navigator.clipboard.writeText(text); ui.toast(t('복사했습니다', 'Copied')); return true }
-    catch {
-      if (!field) { field = h('textarea', { rows: '6', readonly: true, class: 'copy-field' }, text); ui.dialog(t('직접 복사하기', 'Copy manually'), [h('p', null, t('자동 복사가 막혔습니다. 아래 내용을 선택해 복사하세요.', 'Select and copy the text below.')), field], [{ label: t('닫기', 'Close'), value: true, primary: true }]) }
-      field.focus(); field.select(); ui.toast(t('자동 복사가 막혔습니다', 'Clipboard unavailable'), t('선택된 내용을 Ctrl+C(⌘C)로 복사하세요', 'Copy the selection with Ctrl+C (⌘C).'));
-      return false;
-    }
-  }
-  const copyProgress = () => copyText(JSON.stringify(A.progress, null, 1));
-
   // ---- friends ----
   function setProfile(patch) {
     const pr = MA.friends.profileOf(A.progress), next = { ...pr, ...patch };
     next.nick = MA.friends.cleanText(next.nick, 20) || t('탐험가', 'Explorer');
     setProgress({ ...A.progress, profile: next });
-  }
-  async function openShare() {
-    const card = MA.friends.card(A.cat, A.map, A.progress), code = await MA.friends.encode(card);
-    openPanel(() => ui.panels.share(A, card, code), true);
-  }
-  const previewFriend = text => ui.previewFriend(A, text);
-  function addFriend(card) {
-    const r = MA.friends.add(A.progress, card);
-    const msg = { added: [t('친구 추가: ', 'Friend added: ') + card.nick], updated: [t('업데이트됨: ', 'Updated: ') + card.nick], older: [t('더 오래된 카드입니다', 'Older card'), t('갖고 있는 카드가 더 새롭습니다.', 'You already have a newer card.')], same: [t('이미 같은 카드가 있습니다', 'You already have this card.')], self: [t('내 카드입니다', 'This is your card.'), t('내 카드는 친구로 추가할 수 없습니다.', 'You cannot add yourself as a friend.')] }[r.result];
-    ui.toast(msg[0], msg[1]);
-    if (r.progress !== A.progress) setProgress(r.progress);
-    return r.result;
   }
   async function removeFriend(id) {
     const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return;
@@ -493,7 +461,7 @@
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
   // Study: record session time only; never write chapter progress or award study XP.
   const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
-  Object.assign(A, { study, showHub, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
+  Object.assign(A, { saveStatus: MA.saves.panel, study, showHub, openPanel, setProfile, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, resetProgress, setProgress });
 
   // ---- search ----
   function search() {
@@ -615,12 +583,9 @@
     paint(); hud(); tutorialCard(); home();
     if (intro) intro.world(A.canvas);
     wire();
-    function routeFriendLink(event) {
-      if (location.hash.startsWith('#friend=') || MA.accounts.inviteToken() || location.hash === '#account') {
-        $('btnFriends').click();
-      } else if (event && new URL(event.oldURL).hash.startsWith('#friend=')) {
-        closePanel();
-      }
+    function routeFriendLink() {
+      if (location.hash.startsWith('#friend=')) history.replaceState(history.state,'',location.pathname+location.search);
+      if (MA.accounts.inviteToken() || location.hash === '#account') $('btnFriends').click();
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
@@ -632,11 +597,16 @@
       intro.close();
       intro = null;
     }
+    MA.saves.init(p=>{
+      if (!p) savedText=currentSave();
+      unsaved=false;
+      setProgress(tidy(p || game.load()),true,true);
+    });
+    await MA.accounts.start(() => MA.accounts.snapshotOf(A));
     if (toHub) showHub(true);
     revealMap();
     if (toHub) $('hubExplore').focus({preventScroll:true});
     for (const x of first.fresh) ui.toast(x.text);
-    MA.accounts.start(() => MA.accounts.snapshotOf(A));
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
@@ -656,7 +626,6 @@
     $('btnFriends').onclick = () => openPanel(() => ui.panels.friends(A));
     $('panelClose').onclick = closePanel;
     $('panelBack').onclick = () => { A.stack.pop(); renderPanel(true) };
-    $('importFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) importProgress(f) };
     const s = $('search');
     s.addEventListener('input', search);
     s.addEventListener('keydown', e => {

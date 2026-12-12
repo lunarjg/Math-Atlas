@@ -549,3 +549,10 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .quiz-dialog .retreat strong { flex:1 1 8em }
 .quiz-dialog .row [hidden] { display:none }
 .quiz-dialog:has(.dungeon) { scroll-padding-bottom:76px }
+
+#hubRanking { position:absolute; top:var(--top); left:max(var(--edge),env(safe-area-inset-left)); width:min(16%,176px); height:46px; gap:6px; font:1.12rem var(--bold) }
+#hubRanking .ic { width:28px; height:28px; background-size:100% }
+@media(max-width:960px) {
+  #hubRanking { width:clamp(48px,14vw,66px); padding:2px }
+  #hubRanking span { display:none }
+}

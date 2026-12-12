@@ -474,7 +474,7 @@ MA.hub = (() => {
     if(hub.hidden)return;
     const lv=A.map.level, profile=MA.friends.profileOf(A.progress), g=A.map.game;
     const title=g.titles.includes(A.progress.title)?A.progress.title:null;
-    const nick=profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer');
+    const nick=MA.accounts.currentUser()?.nick||profile.nick||t('탐험가','Explorer');
     const badge=title?g.titleLabel(title):t('칭호 없음','No title');
     const go=(id,icon,label,click)=>h('button',{id,type:'button',class:'px-btn',onclick:click},
       h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),h('span',null,label));
@@ -493,6 +493,10 @@ MA.hub = (() => {
         h('strong',null,'Lv. '+lv.level),
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
+      h('button',{id:'hubRanking',type:'button',class:'px-btn',
+        'aria-label':t('레벨 랭킹','Level ranking'),title:t('레벨 랭킹','Level ranking'),
+        onclick:()=>A.openPanel(()=>MA.accounts.panel(A,true))},
+        h('i',{class:'ic ic-trophy','aria-hidden':'true'}),h('span',null,t('레벨 랭킹','Ranking'))),
       bulletin(A),
       h('nav',{class:'hub-side','aria-label':t('친구와 설정','Friends and settings')},
         go('hubFriends','friends',t('친구','Friends'),open('btnFriends')),
