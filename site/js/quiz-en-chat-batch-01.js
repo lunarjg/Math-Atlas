@@ -1120,5 +1120,565 @@ MA.quizEnglish.register({
       "\\(t(s+1)\\)",
       "\\(st\\)"
     ]
+  },
+  "vw-orthogonal.legacy-1": {
+    "source": [
+      "두 차수 n 라틴 방진이 직교한다는 뜻은?",
+      "겹쳐 놓은 표에서 순서쌍의 중복이 없어야 한다.",
+      "같은 칸의 두 기호를 짝지으면 n²개 순서쌍이 한 번씩 나온다",
+      "대응하는 행이 모두 동일하다",
+      "모든 칸에 서로 다른 기호가 온다"
+    ],
+    "en": [
+      "What does it mean for two Latin squares of order \\(n\\) to be orthogonal?",
+      "The ordered pairs in the superimposed squares must not repeat.",
+      "Pairing the symbols in corresponding cells produces each of the \\(n^2\\) ordered pairs exactly once.",
+      "All corresponding rows are identical.",
+      "Different symbols occur in every cell."
+    ]
+  },
+  "vw-orthogonal.legacy-2": {
+    "source": [
+      "ℤ/5에서 L=i+j, M=i+2j를 겹친다. (L,M)=(1,4)인 칸 (i,j)는?",
+      "M−L=j=3이고 i=1−3≡3이다.",
+      "(3,3)",
+      "(1,2)",
+      "(4,1)"
+    ],
+    "en": [
+      "Over \\(\\mathbb Z/5\\mathbb Z\\), superimpose \\(L=i+j\\) and \\(M=i+2j\\). Which cell \\((i,j)\\) has \\((L,M)=(1,4)\\)?",
+      "We have \\(M-L=j=3\\) and \\(i=1-3\\equiv3\\).",
+      "\\((3,3)\\)",
+      "\\((1,2)\\)",
+      "\\((4,1)\\)"
+    ]
+  },
+  "vw-orthogonal.legacy-3": {
+    "source": [
+      "유한체에서 Lₐ(i,j)=i+aj가 라틴 방진이 되려면 a는?",
+      "a≠0이면 각 행에서도 j에 대한 전단사가 된다.",
+      "0이 아니어야 한다",
+      "0이어야 한다",
+      "반드시 1이어야 한다"
+    ],
+    "en": [
+      "Over a finite field, what condition on \\(a\\) makes \\(L_a(i,j)=i+aj\\) a Latin square?",
+      "If \\(a\\ne0\\), the map in \\(j\\) is also a bijection in each row.",
+      "\\(a\\) must be nonzero.",
+      "\\(a\\) must be zero.",
+      "\\(a\\) must equal one."
+    ]
+  },
+  "vw-orthogonal.legacy-4": {
+    "source": [
+      "유한체에서 Lₐ=i+aj, Lᵦ=i+bj (a,b≠0)가 직교하려면?",
+      "두 식의 차에서 (b−a)j를 역산해 j와 i를 유일하게 복원한다.",
+      "a≠b",
+      "a=b",
+      "a와 b의 합이 항상 0이어야 한다"
+    ],
+    "en": [
+      "Over a finite field, when are \\(L_a=i+aj\\) and \\(L_b=i+bj\\), with \\(a,b\\ne0\\), orthogonal?",
+      "Subtract the two equations and invert the coefficient in \\((b-a)j\\) to recover \\(j\\) and \\(i\\) uniquely.",
+      "\\(a\\ne b\\)",
+      "\\(a=b\\)",
+      "The sum of \\(a\\) and \\(b\\) must always be zero."
+    ]
+  },
+  "vw-orthogonal.legacy-5": {
+    "source": [
+      "차수 3인 직교 라틴 방진 두 개에서 기호쌍 (1,2)는 몇 번 나오는가?",
+      "순서 있는 9개 기호쌍이 각각 한 칸에 대응한다.",
+      "1",
+      "3",
+      "9"
+    ],
+    "en": [
+      "How many times does the symbol pair \\((1,2)\\) occur in two orthogonal Latin squares of order three?",
+      "Each of the nine ordered symbol pairs corresponds to exactly one cell.",
+      "1",
+      "3",
+      "9"
+    ]
+  },
+  "vw-projective.legacy-1": {
+    "source": [
+      "차수 q인 유한 사영평면에서 한 직선 위의 점 수는?",
+      "차수의 정의에 따라 모든 직선에는 q+1개 점이 있다.",
+      "q+1",
+      "q",
+      "q²"
+    ],
+    "en": [
+      "How many points lie on a line in a finite projective plane of order \\(q\\)?",
+      "By the definition of order, every line contains \\(q+1\\) points.",
+      "\\(q+1\\)",
+      "\\(q\\)",
+      "\\(q^2\\)"
+    ]
+  },
+  "vw-projective.legacy-2": {
+    "source": [
+      "차수 3인 사영평면의 점 수는?",
+      "q²+q+1=13이다.",
+      "13",
+      "9",
+      "12"
+    ],
+    "en": [
+      "How many points are in a projective plane of order three?",
+      "We have \\(q^2+q+1=13\\).",
+      "13",
+      "9",
+      "12"
+    ]
+  },
+  "vw-projective.legacy-3": {
+    "source": [
+      "PG(2,q)의 점은 3차원 벡터공간의 무엇에 대응하는가?",
+      "동차좌표는 0이 아닌 스칼라배를 같은 점으로 본다.",
+      "1차원 부분공간",
+      "개별 영벡터",
+      "모든 기저"
+    ],
+    "en": [
+      "What do the points of \\(PG(2,q)\\) correspond to in a three-dimensional vector space?",
+      "Homogeneous coordinates identify nonzero scalar multiples as the same point.",
+      "One-dimensional subspaces",
+      "Individual zero vectors",
+      "All bases"
+    ]
+  },
+  "vw-projective.legacy-4": {
+    "source": [
+      "서로 다른 두 사영평면 직선의 교점 수는?",
+      "평행선도 사영완비화하면 한 점에서 만난다.",
+      "1",
+      "0",
+      "2"
+    ],
+    "en": [
+      "How many points of intersection do two distinct lines of a projective plane have?",
+      "Even parallel lines meet at one point upon projective completion.",
+      "1",
+      "0",
+      "2"
+    ]
+  },
+  "vw-projective.legacy-5": {
+    "source": [
+      "차수 q인 사영평면에서 직선 하나와 그 위 점들을 삭제한다. 남는 점 수는?",
+      "전체 q²+q+1에서 q+1을 뺀다.",
+      "q²",
+      "q²+1",
+      "q²−q"
+    ],
+    "en": [
+      "Delete one line and all its points from a projective plane of order \\(q\\). How many points remain?",
+      "Subtract \\(q+1\\) from the total \\(q^2+q+1\\).",
+      "\\(q^2\\)",
+      "\\(q^2+1\\)",
+      "\\(q^2-q\\)"
+    ]
+  },
+  "vw-gaussian.legacy-1": {
+    "source": [
+      "가우스 이항계수 [n k]q가 세는 것은? (q는 소수 거듭제곱)",
+      "같은 부분공간의 여러 기저를 동일시한 수다.",
+      "𝔽qⁿ 안의 k차원 부분공간",
+      "k개 벡터로 된 모든 순서 있는 목록",
+      "k개의 임의 부분집합"
+    ],
+    "en": [
+      "What does the Gaussian binomial coefficient \\({n\\brack k}_q\\) count, where \\(q\\) is a prime power?",
+      "It counts bases after identifying those that span the same subspace.",
+      "\\(k\\)-dimensional subspaces of \\(\\mathbb F_q^n\\)",
+      "All ordered lists of \\(k\\) vectors",
+      "Arbitrary \\(k\\)-element subsets"
+    ]
+  },
+  "vw-gaussian.legacy-2": {
+    "source": [
+      "𝔽₂³의 1차원 부분공간 수는?",
+      "0이 아닌 벡터 7개가 각각 다른 직선을 생성한다.",
+      "7",
+      "8",
+      "3"
+    ],
+    "en": [
+      "How many one-dimensional subspaces does \\(\\mathbb F_2^3\\) have?",
+      "Each of the seven nonzero vectors spans a different line.",
+      "7",
+      "8",
+      "3"
+    ]
+  },
+  "vw-gaussian.legacy-3": {
+    "source": [
+      "𝔽₃²의 1차원 부분공간 수는?",
+      "0이 아닌 8개 벡터를 각 직선의 2개 비영벡터로 나눈다.",
+      "4",
+      "8",
+      "3"
+    ],
+    "en": [
+      "How many one-dimensional subspaces does \\(\\mathbb F_3^2\\) have?",
+      "Divide the eight nonzero vectors by the two nonzero vectors on each line.",
+      "4",
+      "8",
+      "3"
+    ]
+  },
+  "vw-gaussian.legacy-4": {
+    "source": [
+      "𝔽₂³의 2차원 부분공간에서 순서 있는 기저를 택하는 방법 수는?",
+      "첫 비영벡터 3가지, 그 선형생성 밖 두 번째 벡터 2가지이다.",
+      "6",
+      "3",
+      "9"
+    ],
+    "en": [
+      "How many ordered bases can be chosen for a two-dimensional subspace of \\(\\mathbb F_2^3\\)?",
+      "There are three choices for the first nonzero vector and two for the second vector outside its span.",
+      "6",
+      "3",
+      "9"
+    ]
+  },
+  "vw-gaussian.legacy-5": {
+    "source": [
+      "[n k]q와 [n n−k]q가 같은 이유는?",
+      "차원 k는 여차원 k와 일대일로 대응한다.",
+      "비퇴화 쌍선형형식에 대해 직교여공간 대응이 전단사다",
+      "모든 부분공간 자체가 직교여공간과 같다",
+      "q가 반드시 2다"
+    ],
+    "en": [
+      "Why are \\({n\\brack k}_q\\) and \\({n\\brack n-k}_q\\) equal?",
+      "Subspaces of dimension \\(k\\) correspond bijectively to subspaces of codimension \\(k\\).",
+      "Taking orthogonal complements with respect to a nondegenerate bilinear form gives a bijection.",
+      "Every subspace equals its own orthogonal complement.",
+      "\\(q\\) must be two."
+    ]
+  },
+  "vw-mobius.legacy-1": {
+    "source": [
+      "유한 포셋의 뫼비우스 함수에서 μ(x,x)의 값은?",
+      "제타 함수의 합성곱 역원의 대각 성분이다.",
+      "1",
+      "0",
+      "−1"
+    ],
+    "en": [
+      "What is \\(\\mu(x,x)\\) for the Möbius function of a finite poset?",
+      "It is a diagonal entry of the convolution inverse of the zeta function.",
+      "1",
+      "0",
+      "\\(-1\\)"
+    ]
+  },
+  "vw-mobius.legacy-2": {
+    "source": [
+      "x<y 사이에 다른 원소가 없을 때 μ(x,y)는?",
+      "μ(x,x)+μ(x,y)=0이다.",
+      "−1",
+      "1",
+      "0"
+    ],
+    "en": [
+      "If \\(x<y\\) and there is no element strictly between them, what is \\(\\mu(x,y)\\)?",
+      "We have \\(\\mu(x,x)+\\mu(x,y)=0\\).",
+      "\\(-1\\)",
+      "1",
+      "0"
+    ]
+  },
+  "vw-mobius.legacy-3": {
+    "source": [
+      "불 대수에서 A⊆B이고 B∖A의 크기가 3이면 μ(A,B)는?",
+      "불 대수의 구간에서는 차이 원소 수 k에 대해 (−1)ᵏ이다.",
+      "−1",
+      "3",
+      "0"
+    ],
+    "en": [
+      "In a Boolean algebra, suppose \\(A\\subseteq B\\) and \\(B\\setminus A\\) has size three. What is \\(\\mu(A,B)\\)?",
+      "On an interval of a Boolean algebra, the value is \\((-1)^k\\) when the difference has \\(k\\) elements.",
+      "\\(-1\\)",
+      "3",
+      "0"
+    ]
+  },
+  "vw-mobius.legacy-4": {
+    "source": [
+      "유한 포셋에서 g(x)=Σ_{y≤x} f(y)이다. 역변환은?",
+      "제타 변환을 뫼비우스 함수로 반전한다.",
+      "f(x)=Σ_{y≤x} μ(y,x)g(y)",
+      "f(x)=Σ_{y≤x} g(y)",
+      "항상 f(x)=g(x)"
+    ],
+    "en": [
+      "In a finite poset, let \\(g(x)=\\sum_{y\\le x}f(y)\\). What is the inverse transform?",
+      "The zeta transform is inverted using the Möbius function.",
+      "\\(f(x)=\\sum_{y\\le x}\\mu(y,x)g(y)\\)",
+      "\\(f(x)=\\sum_{y\\le x}g(y)\\)",
+      "Always \\(f(x)=g(x)\\)"
+    ]
+  },
+  "vw-mobius.legacy-5": {
+    "source": [
+      "이산적인 두 원소 포셋에 서로 비교할 수 없는 점 a,b가 있다. 격자가 되기 위해 추가로 필요한 것은?",
+      "격자에서는 모든 쌍의 최대하계와 최소상계가 존재한다.",
+      "모든 원소쌍의 유일한 만남과 이음",
+      "최대 사슬 길이 2",
+      "순서쌍의 개수가 짝수"
+    ],
+    "en": [
+      "A discrete two-element poset has incomparable elements \\(a,b\\). What additional property is required for it to be a lattice?",
+      "In a lattice, every pair has a greatest lower bound and a least upper bound.",
+      "Every pair of elements has a unique meet and join.",
+      "The maximum chain length is two.",
+      "The number of ordered pairs is even."
+    ]
+  },
+  "vw-projective-design.legacy-1": {
+    "source": [
+      "차수 q 사영평면의 직선을 블록으로 보면 λ는?",
+      "서로 다른 두 점이 유일한 직선을 결정한다.",
+      "1",
+      "q",
+      "q+1"
+    ],
+    "en": [
+      "Regarding the lines of a projective plane of order \\(q\\) as blocks, what is \\(\\lambda\\)?",
+      "Two distinct points determine a unique line.",
+      "1",
+      "\\(q\\)",
+      "\\(q+1\\)"
+    ]
+  },
+  "vw-projective-design.legacy-2": {
+    "source": [
+      "파노 평면의 연결 설계 매개변수 (v,k,λ)는?",
+      "차수 2의 사영평면에는 점 7개, 한 직선에 점 3개가 있다.",
+      "(7,3,1)",
+      "(7,4,1)",
+      "(8,3,2)"
+    ],
+    "en": [
+      "What are the incidence design parameters \\((v,k,\\lambda)\\) of the Fano plane?",
+      "A projective plane of order two has seven points and three points on each line.",
+      "\\((7,3,1)\\)",
+      "\\((7,4,1)\\)",
+      "\\((8,3,2)\\)"
+    ]
+  },
+  "vw-projective-design.legacy-3": {
+    "source": [
+      "사영평면에서 점과 직선의 역할을 바꾸면?",
+      "두 점이 유일한 직선을 정하는 공리는 두 직선이 유일한 점에서 만나는 공리와 쌍대다.",
+      "쌍대 사영평면이 된다",
+      "항상 아핀평면이 된다",
+      "차수가 하나 감소한다"
+    ],
+    "en": [
+      "What happens when the roles of points and lines in a projective plane are interchanged?",
+      "The axiom that two points determine a unique line is dual to the axiom that two lines meet at a unique point.",
+      "The dual projective plane is obtained.",
+      "An affine plane is always obtained.",
+      "The order decreases by one."
+    ]
+  },
+  "vw-projective-design.legacy-4": {
+    "source": [
+      "연결행렬 N의 행을 점, 열을 직선으로 잡았다. 차수 q 사영평면에서 NNᵀ는? (J는 모두 1)",
+      "대각은 한 점을 지나는 q+1개 직선 수, 비대각은 두 점의 공통 직선 하나다.",
+      "qI+J",
+      "(q+1)I",
+      "J"
+    ],
+    "en": [
+      "Let \\(N\\) be the incidence matrix with rows indexed by points and columns by lines. What is \\(NN^T\\) for a projective plane of order \\(q\\), where \\(J\\) is all ones?",
+      "The diagonal entries count the \\(q+1\\) lines through a point, and the off-diagonal entries count the unique line through two points.",
+      "\\(qI+J\\)",
+      "\\((q+1)I\\)",
+      "\\(J\\)"
+    ]
+  },
+  "vw-projective-design.legacy-5": {
+    "source": [
+      "차수 3인 아핀평면에서 같은 평행류의 서로 다른 직선 두 개는?",
+      "같은 무한원점을 지나는 사영직선들에서 무한직선을 삭제한 결과다.",
+      "공통점이 없다",
+      "정확히 한 점에서 만난다",
+      "항상 같은 직선이다"
+    ],
+    "en": [
+      "What is true of two distinct lines in the same parallel class of an affine plane of order three?",
+      "They arise by deleting the line at infinity from projective lines through the same point at infinity.",
+      "They have no common point.",
+      "They meet at exactly one point.",
+      "They are always the same line."
+    ]
+  },
+  "vw-difference.legacy-1": {
+    "source": [
+      "(v,k,λ) 차집합 D의 서로 다른 순서 있는 두 원소의 차는 각 비영 군원에 몇 번 나오는가?",
+      "같은 차의 표현 수가 일정한 것이 정의다.",
+      "λ",
+      "k",
+      "v−1"
+    ],
+    "en": [
+      "In a \\((v,k,\\lambda)\\) difference set \\(D\\), how many times does each nonzero group element occur as the difference of an ordered pair of distinct elements of \\(D\\)?",
+      "The definition requires the number of representations of each such difference to be constant.",
+      "\\(\\lambda\\)",
+      "\\(k\\)",
+      "\\(v-1\\)"
+    ]
+  },
+  "vw-difference.legacy-2": {
+    "source": [
+      "차집합의 매개변수에서 k(k−1)과 같은 값은?",
+      "서로 다른 순서쌍을 직접 세거나 비항등 차에 따라 분류한다.",
+      "λ(v−1)",
+      "λv",
+      "kv"
+    ],
+    "en": [
+      "Which expression equals \\(k(k-1)\\) for the parameters of a difference set?",
+      "Count ordered pairs of distinct elements directly or classify them by their nonidentity difference.",
+      "\\(\\lambda(v-1)\\)",
+      "\\(\\lambda v\\)",
+      "\\(kv\\)"
+    ]
+  },
+  "vw-difference.legacy-3": {
+    "source": [
+      "ℤ/7에서 D={0,1,3}의 비영 차 여섯 개는?",
+      "차는 1,3,6,2,4,5로 모든 비영 잉여류를 덮는다.",
+      "1부터 6까지 각각 한 번",
+      "짝수만 두 번씩",
+      "1과 6만 세 번씩"
+    ],
+    "en": [
+      "In \\(\\mathbb Z/7\\mathbb Z\\), what are the six nonzero differences of \\(D=\\{0,1,3\\}\\)?",
+      "The differences are \\(1,3,6,2,4,5\\), covering all nonzero residue classes.",
+      "Each of \\(1\\) through \\(6\\) once",
+      "Only even residues, twice each",
+      "Only \\(1\\) and \\(6\\), three times each"
+    ]
+  },
+  "vw-difference.legacy-4": {
+    "source": [
+      "가법군에서 D를 D+t로 평행이동하면 차의 다중집합은?",
+      "(d+t)−(e+t)=d−e이다.",
+      "그대로다",
+      "모두 t만큼 증가한다",
+      "모두 2t 증가한다"
+    ],
+    "en": [
+      "In an additive group, what happens to the multiset of differences when \\(D\\) is translated to \\(D+t\\)?",
+      "We have \\((d+t)-(e+t)=d-e\\).",
+      "It remains unchanged.",
+      "Every difference increases by \\(t\\).",
+      "Every difference increases by \\(2t\\)."
+    ]
+  },
+  "vw-difference.legacy-5": {
+    "source": [
+      "군의 자기동형 φ가 차집합 D를 차집합으로 보내는 이유는?",
+      "군연산을 보존하며 비항등 원소들을 순열한다.",
+      "차의 표현에 전단사로 작용한다",
+      "모든 원소를 고정한다",
+      "반드시 D를 자기 자신으로 보낸다"
+    ],
+    "en": [
+      "Why does a group automorphism \\(\\phi\\) send a difference set \\(D\\) to a difference set?",
+      "It preserves the group operation and permutes the nonidentity elements.",
+      "It acts bijectively on representations of differences.",
+      "It fixes every element.",
+      "It must map \\(D\\) to itself."
+    ]
+  },
+  "vw-groupring.legacy-1": {
+    "source": [
+      "군환에서 D를 원소들의 형식적 합으로 놓고 D⁽⁻¹⁾를 역원들의 합으로 놓는다. DD⁽⁻¹⁾의 항등원 계수는?",
+      "de⁻¹=1이려면 d=e이다.",
+      "D의 크기 k",
+      "k²",
+      "0"
+    ],
+    "en": [
+      "In a group ring, write \\(D\\) as the formal sum of its elements and \\(D^{(-1)}\\) as the sum of their inverses. What is the coefficient of the identity in \\(DD^{(-1)}\\)?",
+      "The equation \\(de^{-1}=1\\) holds exactly when \\(d=e\\).",
+      "The size \\(k\\) of \\(D\\)",
+      "\\(k^2\\)",
+      "0"
+    ]
+  },
+  "vw-groupring.legacy-2": {
+    "source": [
+      "(v,k,λ) 차집합에 대해 G를 모든 군원의 합이라고 쓰면 DD⁽⁻¹⁾는? (1은 항등원)",
+      "비항등원의 계수는 λ, 항등원의 계수는 k이다.",
+      "(k−λ)·1+λG",
+      "kG",
+      "(k+λ)G"
+    ],
+    "en": [
+      "For a \\((v,k,\\lambda)\\) difference set, write \\(G\\) for the sum of all group elements. What is \\(DD^{(-1)}\\), where \\(1\\) denotes the identity?",
+      "Every nonidentity element has coefficient \\(\\lambda\\), and the identity has coefficient \\(k\\).",
+      "\\((k-\\lambda)\\cdot1+\\lambda G\\)",
+      "\\(kG\\)",
+      "\\((k+\\lambda)G\\)"
+    ]
+  },
+  "vw-groupring.legacy-3": {
+    "source": [
+      "유한 아벨군의 비자명한 복소 캐릭터 χ에서 Σ_{g∈G}χ(g)는?",
+      "χ(h)≠1인 h로 평행이동하면 합은 그대로이면서 χ(h)배가 된다.",
+      "0",
+      "1",
+      "군의 크기"
+    ],
+    "en": [
+      "For a nontrivial complex character \\(\\chi\\) of a finite abelian group, what is \\(\\sum_{g\\in G}\\chi(g)\\)?",
+      "Translation by an element \\(h\\) with \\(\\chi(h)\\ne1\\) leaves the sum unchanged while multiplying it by \\(\\chi(h)\\).",
+      "0",
+      "1",
+      "The order of the group"
+    ]
+  },
+  "vw-groupring.legacy-4": {
+    "source": [
+      "차집합 D와 비자명한 캐릭터 χ에 대해 χ(D)의 절댓값의 제곱은?",
+      "차집합의 군환 항등식에 χ를 적용하면 전체 군의 합이 사라진다.",
+      "k−λ",
+      "k+λ",
+      "v²"
+    ],
+    "en": [
+      "For a difference set \\(D\\) and a nontrivial character \\(\\chi\\), what is the squared absolute value of \\(\\chi(D)\\)?",
+      "Applying \\(\\chi\\) to the group-ring identity for the difference set makes the sum over the whole group vanish.",
+      "\\(k-\\lambda\\)",
+      "\\(k+\\lambda\\)",
+      "\\(v^2\\)"
+    ]
+  },
+  "vw-groupring.legacy-5": {
+    "source": [
+      "가법 순환군의 군환에서 형식적 곱의 t 계수가 세는 것은?",
+      "분배법칙으로 항을 곱한 뒤 같은 군원에 해당하는 계수를 더한다.",
+      "a+b=t인 항들의 가중 합",
+      "a−b=t인 쌍만 무조건 센다",
+      "항상 0이다"
+    ],
+    "en": [
+      "In the group ring of an additive cyclic group, what does the coefficient of \\(t\\) in a formal product count?",
+      "Use distributivity to multiply the terms, then add the coefficients corresponding to the same group element.",
+      "The weighted sum of terms with \\(a+b=t\\)",
+      "It always counts only pairs with \\(a-b=t\\).",
+      "It is always zero."
+    ]
   }
 });
