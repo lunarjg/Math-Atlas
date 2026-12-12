@@ -25,6 +25,8 @@ const PICKS = [
   { kind: 'definition', why: 'a standard-definition chapter' },
   { kind: 'generalAlgebraChapter', why: 'new general algebra chapter' },
   { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
+  { kind: 'pointSetA', why: 'new point-set topology A chapter' },
+  { kind: 'pointSetB', why: 'new point-set topology B chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
   { kind: 'depth', why: 'a chapter-depth chapter' },
 ];
@@ -60,6 +62,8 @@ const PICKS = [
           applied: b => (b.categories || []).includes('statistics'),
           generalAlgebraChapter: (b, s) => b.primary === 'general-algebra' && bank(b,s).some(q => /^ga01[abcd]\./.test(q.id)),
           differentialGeometry: (b, s) => b.primary === 'diff-geom' && bank(b,s).some(q => /^dg01[abc]\./.test(q.id)),
+          pointSetA: (b, s) => b.id === 'munkres' && s.n === 7 && bank(b,s).some(q => q.id.startsWith('ps01a.')),
+          pointSetB: (b, s) => b.id === 'engelking' && s.n === 0 && bank(b,s).some(q => q.id.startsWith('ps01b.')),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
