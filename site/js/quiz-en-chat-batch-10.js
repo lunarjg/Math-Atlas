@@ -242,5 +242,485 @@ MA.quizEnglish.register({
       "An arbitrary box product of compact spaces is compact.",
       "An infinite product of compact spaces is always metrizable."
     ]
+  },
+  "depth4.product.q06": {
+    "source": [
+      "compact 공간 X에서 닫힌집합족이 finite intersection property를 가지면?",
+      "여집합들의 열린 덮개에 compactness를 적용한다.",
+      "전체 교집합은 비어 있지 않다",
+      "전체 교집합은 반드시 열린집합이다",
+      "어떤 유한 부분족이 X를 덮는다"
+    ],
+    "en": [
+      "In a compact space \\(X\\), suppose a family of closed sets has the finite intersection property. What follows?",
+      "Apply compactness to the open cover by complements.",
+      "The whole family has nonempty intersection.",
+      "The intersection of the family must be open.",
+      "Some finite subfamily covers \\(X\\)."
+    ]
+  },
+  "depth4.product.q07": {
+    "source": [
+      "{0,1}^ℕ의 product topology에서 각 좌표가 discrete일 때 첫 세 좌표가 모두 0인 cylinder는?",
+      "유한 좌표에서 clopen 조건을 주었다.",
+      "clopen이다",
+      "열리지만 닫히지 않는다",
+      "닫히지만 열리지 않는다"
+    ],
+    "en": [
+      "In \\(\\{0,1\\}^{\\mathbb N}\\) with the product topology and discrete factors, what kind of set is the cylinder where the first three coordinates are all zero?",
+      "It imposes clopen conditions on finitely many coordinates.",
+      "It is clopen.",
+      "It is open but not closed.",
+      "It is closed but not open."
+    ]
+  },
+  "depth4.product.q08": {
+    "source": [
+      "ℝ^ℕ에서 모든 좌표가 (−1,1)에 속하는 집합은?",
+      "product neighborhood는 제한하지 않는 좌표를 남긴다.",
+      "box topology에서는 열리고 product topology에서는 열리지 않는다",
+      "두 위상에서 모두 열린다",
+      "두 위상에서 모두 닫힌다"
+    ],
+    "en": [
+      "In \\(\\mathbb R^{\\mathbb N}\\), consider the set where every coordinate belongs to \\((-1,1)\\). In which topology is it open?",
+      "Basic product neighborhoods leave some coordinates unrestricted.",
+      "It is open in the box topology but not in the product topology.",
+      "It is open in both topologies.",
+      "It is closed in both topologies."
+    ]
+  },
+  "depth4.product.q09": {
+    "source": [
+      "각 X_n={0,1}인 countable product에서 서로 다른 두 점을 분리할 방법은?",
+      "서로 다른 두 점은 적어도 한 좌표에서 다르다.",
+      "값이 다른 한 좌표의 cylinder를 택한다",
+      "모든 좌표가 서로 달라야 한다",
+      "각 점을 singleton open으로 택한다"
+    ],
+    "en": [
+      "How can two distinct points in a countable product of copies of \\(\\{0,1\\}\\) be separated?",
+      "Two distinct points differ in at least one coordinate.",
+      "Use disjoint cylinders defined by their values in a coordinate where they differ.",
+      "They must differ in every coordinate.",
+      "Use the two singleton sets as open neighborhoods."
+    ]
+  },
+  "depth4.product.q10": {
+    "source": [
+      "compact product ∏[0,1]에서 각 닫힌 조건의 유한 부분족이 해를 가진다. 전체 조건은?",
+      "Tychonoff와 closed-set finite intersection property를 결합한다.",
+      "공통 해가 존재한다",
+      "해가 유일해야 한다",
+      "조건이 가산일 때만 해가 존재한다"
+    ],
+    "en": [
+      "In a compact product of copies of \\([0,1]\\), every finite subfamily of a collection of closed constraints has a solution. What follows for the entire collection?",
+      "Use Tychonoff's theorem and the finite intersection property for closed sets.",
+      "The constraints have a common solution.",
+      "The solution must be unique.",
+      "A solution exists only if there are countably many constraints."
+    ]
+  },
+  "depth4.paracompact.q01": {
+    "source": [
+      "open cover가 locally finite라는 뜻은?",
+      "point-finite보다 강한 조건이다.",
+      "각 점이 유한 개의 cover member와 만나는 근방을 가진다",
+      "각 점이 정확히 한 cover member에 속한다",
+      "cover member가 모두 유한집합이다"
+    ],
+    "en": [
+      "What does it mean for an open cover to be locally finite?",
+      "Local finiteness is stronger than point-finiteness.",
+      "Each point has a neighborhood meeting only finitely many members of the cover.",
+      "Each point belongs to exactly one member of the cover.",
+      "Every member of the cover is a finite set."
+    ]
+  },
+  "depth4.paracompact.q02": {
+    "source": [
+      "open cover V가 open cover U의 refinement라는 뜻은?",
+      "refinement는 더 세밀한 cover를 뜻한다.",
+      "각 V의 원소가 U의 어떤 원소에 포함된다",
+      "각 U의 원소가 V의 모든 원소에 포함된다",
+      "U와 V는 동일한 집합족이다"
+    ],
+    "en": [
+      "When does an open cover \\(\\mathcal V\\) refine an open cover \\(\\mathcal U\\)?",
+      "A refinement consists of finer covering sets.",
+      "Every member of \\(\\mathcal V\\) is contained in some member of \\(\\mathcal U\\).",
+      "Every member of \\(\\mathcal U\\) is contained in every member of \\(\\mathcal V\\).",
+      "\\(\\mathcal U\\) and \\(\\mathcal V\\) are the same family."
+    ]
+  },
+  "depth4.paracompact.q03": {
+    "source": [
+      "Hausdorff 공간의 paracompactness에 대한 표준 정의는?",
+      "compactness와 달리 refinement를 허용한다.",
+      "모든 열린 덮개가 locally finite 열린 refinement를 갖는다",
+      "모든 열린 덮개가 유한 부분덮개를 갖는다",
+      "모든 열린 덮개가 서로소인 refinement를 갖는다"
+    ],
+    "en": [
+      "What is the standard definition of paracompactness for a Hausdorff space?",
+      "Unlike compactness, paracompactness allows one to refine the original open cover.",
+      "Every open cover has a locally finite open refinement.",
+      "Every open cover has a finite subcover.",
+      "Every open cover has a pairwise disjoint refinement."
+    ]
+  },
+  "depth4.paracompact.q04": {
+    "source": [
+      "subordinate partition of unity의 support 조건은?",
+      "국소적으로 합을 이루는 함수가 cover에 맞추어져 있다.",
+      "각 함수의 support가 대응하는 cover member에 포함된다",
+      "각 함수가 모든 cover member에서 1이다",
+      "함수들의 support가 반드시 서로소이다"
+    ],
+    "en": [
+      "What is the support condition for a subordinate partition of unity?",
+      "The family of functions is adapted to the given cover.",
+      "The support of each function is contained in its corresponding member of the cover.",
+      "Each function equals one on every member of the cover.",
+      "The supports must be pairwise disjoint."
+    ]
+  },
+  "depth4.paracompact.q05": {
+    "source": [
+      "모든 metric space에 대해 성립하는 정리는?",
+      "Stone의 paracompactness 정리이다.",
+      "paracompact이다",
+      "compact이다",
+      "locally compact이다"
+    ],
+    "en": [
+      "Which statement holds for every metric space?",
+      "This is Stone's paracompactness theorem.",
+      "It is paracompact.",
+      "It is compact.",
+      "It is locally compact."
+    ]
+  },
+  "depth4.paracompact.q06": {
+    "source": [
+      "regular T₁ space가 second countable이면?",
+      "Urysohn metrization theorem을 적용한다.",
+      "metrizable이다",
+      "반드시 compact이다",
+      "반드시 connected이다"
+    ],
+    "en": [
+      "What follows if a regular \\(T_1\\) space is second-countable?",
+      "Apply Urysohn's metrization theorem.",
+      "It is metrizable.",
+      "It must be compact.",
+      "It must be connected."
+    ]
+  },
+  "depth4.paracompact.q07": {
+    "source": [
+      "ℝ의 열린집합족 { (n−1,n+1):n∈ℤ }는?",
+      "모든 점 주변에서 유한 개 정수 중심의 구간만 만난다.",
+      "locally finite cover이다",
+      "point-finite이지만 locally finite가 아니다",
+      "cover가 아니다"
+    ],
+    "en": [
+      "How would you classify the family \\(\\{(n-1,n+1):n\\in\\mathbb Z\\}\\) in \\(\\mathbb R\\)?",
+      "A sufficiently small neighborhood of any point meets only finitely many of the intervals with integer centers.",
+      "It is a locally finite cover.",
+      "It is point-finite but not locally finite.",
+      "It is not a cover."
+    ]
+  },
+  "depth4.paracompact.q08": {
+    "source": [
+      "ℝ에서 { (−1/n,1/n):n≥1 }는 0에서 locally finite인가?",
+      "0의 모든 근방이 무한 개 집합과 만난다.",
+      "아니다",
+      "그렇다",
+      "0이 열린점일 때만 정의된다"
+    ],
+    "en": [
+      "Is the family \\(\\{(-1/n,1/n):n\\ge 1\\}\\) locally finite at \\(0\\) in \\(\\mathbb R\\)?",
+      "Every neighborhood of \\(0\\) meets infinitely many members of the family.",
+      "No.",
+      "Yes.",
+      "The notion is defined only if \\(\\{0\\}\\) is open."
+    ]
+  },
+  "depth4.paracompact.q09": {
+    "source": [
+      "compact Hausdorff space의 열린 덮개에서 유한 부분덮개를 골랐다. 그 부분덮개는?",
+      "유한 집합족은 locally finite이다.",
+      "locally finite refinement이다",
+      "반드시 서로소인 refinement이다",
+      "원래 덮개보다 더 큰 원소만 가진다"
+    ],
+    "en": [
+      "Choose a finite subcover of an open cover of a compact Hausdorff space. What property does it have?",
+      "Every finite family is locally finite.",
+      "It is a locally finite refinement.",
+      "It must be a pairwise disjoint refinement.",
+      "Its members are all larger than the sets in the original cover."
+    ]
+  },
+  "depth4.paracompact.q10": {
+    "source": [
+      "paracompact Hausdorff space의 열린 덮개 위에서 정의한 실수값 연속함수들을 전역 가중합으로 합칠 때 필요한 도구는?",
+      "국소유한성은 각 점 근방에서 가중합을 유한합으로 만든다.",
+      "subordinate locally finite partition of unity",
+      "모든 열린집합의 공통 원소",
+      "well-ordering of all points"
+    ],
+    "en": [
+      "What tool lets you combine real-valued continuous functions defined on an open cover of a paracompact Hausdorff space into a global weighted sum?",
+      "Local finiteness makes the weighted sum finite in a neighborhood of each point.",
+      "A subordinate locally finite partition of unity",
+      "A point common to all the open sets",
+      "A well-ordering of all the points"
+    ]
+  },
+  "depth4.baire.q01": {
+    "source": [
+      "topological space에서 nowhere dense subset A의 정의는?",
+      "A 자체의 interior만 비어 있는 것보다 강하다.",
+      "closure(A)의 interior가 공집합이다",
+      "A의 closure가 공집합이다",
+      "A의 complement가 유한집합이다"
+    ],
+    "en": [
+      "What does it mean for a subset \\(A\\) of a topological space to be nowhere dense?",
+      "It is stronger than requiring \\(A\\) itself to have empty interior.",
+      "The interior of \\(\\overline A\\) is empty.",
+      "The closure of \\(A\\) is empty.",
+      "The complement of \\(A\\) is finite."
+    ]
+  },
+  "depth4.baire.q02": {
+    "source": [
+      "meager set의 정의는?",
+      "first category set이라고도 한다.",
+      "가산 개 nowhere dense set의 합집합",
+      "유한 개 compact set의 합집합",
+      "모든 점이 isolated인 집합"
+    ],
+    "en": [
+      "What is a meager set?",
+      "It is also called a set of first category.",
+      "A countable union of nowhere dense sets",
+      "A finite union of compact sets",
+      "A set in which every point is isolated"
+    ]
+  },
+  "depth4.baire.q03": {
+    "source": [
+      "Baire space를 dense open sets로 특징짓는 조건은?",
+      "열린 조건과 가산성이 중요하다.",
+      "가산 개 dense open set의 교집합이 dense이다",
+      "임의 개 dense set의 교집합이 open이다",
+      "모든 dense subset이 closed이다"
+    ],
+    "en": [
+      "Which condition involving dense open sets characterizes a Baire space?",
+      "Both openness and countability are essential.",
+      "Every countable intersection of dense open sets is dense.",
+      "Every arbitrary intersection of dense sets is open.",
+      "Every dense subset is closed."
+    ]
+  },
+  "depth4.baire.q04": {
+    "source": [
+      "comeager subset A의 정의는?",
+      "residual set이라는 용어도 쓰인다.",
+      "공간에서 A의 여집합이 meager이다",
+      "A가 compact이다",
+      "A가 반드시 open이다"
+    ],
+    "en": [
+      "What does it mean for a subset \\(A\\) to be comeager?",
+      "Such a set is also called residual.",
+      "Its complement in the space is meager.",
+      "\\(A\\) is compact.",
+      "\\(A\\) must be open."
+    ]
+  },
+  "depth4.baire.q05": {
+    "source": [
+      "Baire category theorem에 의해 complete metric space는?",
+      "완비성으로 nested balls를 구성할 수 있다.",
+      "Baire space이다",
+      "항상 compact이다",
+      "항상 separable이다"
+    ],
+    "en": [
+      "By the Baire category theorem, what property does every complete metric space have?",
+      "Completeness allows a nested-ball argument.",
+      "It is a Baire space.",
+      "It is always compact.",
+      "It is always separable."
+    ]
+  },
+  "depth4.baire.q06": {
+    "source": [
+      "locally compact Hausdorff space에 대한 category 정리는?",
+      "local compactness와 Hausdorff 조건으로 Baire 성질을 얻는다.",
+      "Baire space이다",
+      "항상 complete metric space이다",
+      "항상 countable이다"
+    ],
+    "en": [
+      "What does the Baire category theorem imply for a locally compact Hausdorff space?",
+      "Local compactness and the Hausdorff property imply the Baire property.",
+      "It is a Baire space.",
+      "It is always a complete metric space.",
+      "It is always countable."
+    ]
+  },
+  "depth4.baire.q07": {
+    "source": [
+      "ℚ⊂ℝ의 closure와 nowhere dense 여부는?",
+      "ℚ는 dense이지만 interior는 비어 있다.",
+      "closure는 ℝ이고 nowhere dense가 아니다",
+      "closure는 ℚ이고 nowhere dense이다",
+      "closure는 공집합이다"
+    ],
+    "en": [
+      "What is the closure of \\(\\mathbb Q\\subseteq\\mathbb R\\), and is \\(\\mathbb Q\\) nowhere dense in \\(\\mathbb R\\)?",
+      "The rational numbers are dense even though their interior is empty.",
+      "The closure is \\(\\mathbb R\\), and \\(\\mathbb Q\\) is not nowhere dense.",
+      "The closure is \\(\\mathbb Q\\), and \\(\\mathbb Q\\) is nowhere dense.",
+      "The closure is empty."
+    ]
+  },
+  "depth4.baire.q08": {
+    "source": [
+      "ℚ 자체에 subspace topology를 주면 Baire space인가?",
+      "ℚ는 countable이고 singleton들이 nowhere dense이다.",
+      "아니다",
+      "그렇다",
+      "완비 metric이 항상 존재한다"
+    ],
+    "en": [
+      "Is \\(\\mathbb Q\\) a Baire space with its subspace topology from \\(\\mathbb R\\)?",
+      "The space \\(\\mathbb Q\\) is countable, and every singleton in it is nowhere dense.",
+      "No.",
+      "Yes.",
+      "It always has a compatible complete metric."
+    ]
+  },
+  "depth4.baire.q09": {
+    "source": [
+      "ℝ에서 irrational numbers의 집합은?",
+      "그 여집합 ℚ는 가산 singleton의 합집합이다.",
+      "comeager이다",
+      "nowhere dense이다",
+      "meager이면서 open이다"
+    ],
+    "en": [
+      "How is the set of irrational numbers classified in \\(\\mathbb R\\)?",
+      "Its complement \\(\\mathbb Q\\) is a countable union of singletons.",
+      "It is comeager.",
+      "It is nowhere dense.",
+      "It is meager and open."
+    ]
+  },
+  "depth4.baire.q10": {
+    "source": [
+      "비어 있지 않은 complete metric space를 가산 개 닫힌 nowhere dense set으로 덮을 수 있는가?",
+      "Baire theorem은 공간 자체가 meager일 수 없음을 말한다.",
+      "불가능하다",
+      "항상 가능하다",
+      "공간이 uncountable일 때만 가능하다"
+    ],
+    "en": [
+      "Can a nonempty complete metric space be covered by countably many closed nowhere dense sets?",
+      "The Baire theorem says that the space is not meager in itself.",
+      "No.",
+      "Yes, always.",
+      "Only if the space is uncountable."
+    ]
+  },
+  "depth4.uniform.q01": {
+    "source": [
+      "uniform space에서 entourage의 역할은?",
+      "entourage는 X×X의 부분집합이다.",
+      "두 점이 균일하게 가깝다는 관계를 나타낸다",
+      "한 점의 open neighborhood 하나를 지정한다",
+      "두 점 사이의 순서를 정의한다"
+    ],
+    "en": [
+      "What is the role of an entourage in a uniform space?",
+      "An entourage is a subset of \\(X\\times X\\).",
+      "It represents a relation of uniform closeness between two points.",
+      "It specifies one open neighborhood of a single point.",
+      "It defines an order on pairs of points."
+    ]
+  },
+  "depth4.uniform.q02": {
+    "source": [
+      "uniformity의 각 entourage가 반드시 포함하는 집합은?",
+      "각 점은 자기 자신과 균일하게 가깝다.",
+      "diagonal Δ_X",
+      "X×X 전체",
+      "X×∅"
+    ],
+    "en": [
+      "Which set must every entourage in a uniformity contain?",
+      "Every point is uniformly close to itself.",
+      "The diagonal \\(\\Delta_X\\)",
+      "All of \\(X\\times X\\)",
+      "\\(X\\times\\varnothing\\)"
+    ]
+  },
+  "depth4.uniform.q03": {
+    "source": [
+      "entourage의 composition U∘V의 정의는?",
+      "관계의 합성으로 정의한다.",
+      "어떤 y에 대해 (x,y)∈U, (y,z)∈V인 (x,z)의 집합",
+      "U∩V",
+      "U×V"
+    ],
+    "en": [
+      "How is the composition \\(U\\circ V\\) of two entourages defined?",
+      "Use composition of relations.",
+      "The set of \\((x,z)\\) for which some \\(y\\) satisfies \\((x,y)\\in U\\) and \\((y,z)\\in V\\)",
+      "\\(U\\cap V\\)",
+      "\\(U\\times V\\)"
+    ]
+  },
+  "depth4.uniform.q04": {
+    "source": [
+      "uniformly continuous map f:X→Y의 entourage 조건은?",
+      "가까움의 제어가 점에 의존하지 않는다.",
+      "모든 Y의 entourage V에 대해 (f×f)⁻¹(V)가 X의 entourage이다",
+      "각 V의 역상이 singleton이다",
+      "f가 bijective이다"
+    ],
+    "en": [
+      "What entourage condition characterizes uniform continuity of \\(f:X\\to Y\\)?",
+      "The control of closeness does not depend on the points.",
+      "For every entourage \\(V\\) of \\(Y\\), \\((f\\times f)^{-1}(V)\\) is an entourage of \\(X\\).",
+      "The preimage of every \\(V\\) is a singleton.",
+      "\\(f\\) is bijective."
+    ]
+  },
+  "depth4.uniform.q05": {
+    "source": [
+      "uniform continuity는 induced topologies에 관해 무엇을 함의하는가?",
+      "entourage 조건에서 각 점의 neighborhood 조건을 얻는다.",
+      "continuity",
+      "compactness",
+      "injectivity"
+    ],
+    "en": [
+      "What does uniform continuity imply for the induced topologies?",
+      "The entourage condition gives the neighborhood criterion at each point.",
+      "Continuity",
+      "Compactness",
+      "Injectivity"
+    ]
   }
 });
