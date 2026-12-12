@@ -744,5 +744,393 @@ MA.quizEnglish.register({
       "What is the spectral radius of \\(T=\\operatorname{diag}(-2,3,5)\\)?",
       "It is the maximum of the absolute values of the eigenvalues."
     ]
+  },
+  "ex.spectrum.q04": {
+    "source": [
+      "nilpotent bounded T의 spectrum은?",
+      "Tᵐ=0과 spectral mapping으로 따른다.",
+      "{0}",
+      "단위원",
+      "{1}"
+    ],
+    "en": [
+      "What is the spectrum of a nilpotent bounded operator \\(T\\)?",
+      "This follows from \\(T^m=0\\) and spectral mapping.",
+      "\\(\\{0\\}\\)",
+      "The unit circle",
+      "\\(\\{1\\}\\)"
+    ]
+  },
+  "ex.spectrum.q05": {
+    "source": [
+      "‖T‖<1이면 I−T의 역원은?",
+      "Neumann series이다.",
+      "Σₖ₌₀∞Tᵏ",
+      "I+T만",
+      "Σₖ₌₀∞(−T)ᵏ"
+    ],
+    "en": [
+      "If \\(\\|T\\|<1\\), what is the inverse of \\(I-T\\)?",
+      "This is the Neumann series.",
+      "\\(\\sum_{k=0}^\\infty T^k\\)",
+      "Only \\(I+T\\)",
+      "\\(\\sum_{k=0}^\\infty(-T)^k\\)"
+    ]
+  },
+  "ex.spectrum.q06": {
+    "source": [
+      "ℓ² unilateral shift S의 spectrum은?",
+      "|λ|>1은 resolvent이고 |λ|<1은 adjoint 고유값 때문에 spectrum이다.",
+      "닫힌 단위원판",
+      "단위원만",
+      "{0}"
+    ],
+    "en": [
+      "What is the spectrum of the unilateral shift \\(S\\) on \\(\\ell^2\\)?",
+      "Points with \\(\\lvert\\lambda\\rvert>1\\) are in the resolvent set, while those with \\(\\lvert\\lambda\\rvert<1\\) are in the spectrum because of eigenvalues of the adjoint.",
+      "The closed unit disk",
+      "Only the unit circle",
+      "\\(\\{0\\}\\)"
+    ]
+  },
+  "ex.spectrum.q07": {
+    "source": [
+      "복소 다항식 p에 대해 σ(p(T))는?",
+      "spectral mapping theorem이다.",
+      "p(σ(T))",
+      "p(‖T‖) 한 점",
+      "σ(T) 항상"
+    ],
+    "en": [
+      "For a complex polynomial \\(p\\), what is \\(\\sigma(p(T))\\)?",
+      "This is the spectral mapping theorem.",
+      "\\(p(\\sigma(T))\\)",
+      "The single point \\(p(\\|T\\|)\\)",
+      "Always \\(\\sigma(T)\\)"
+    ]
+  },
+  "ex.spectrum.q08": {
+    "source": [
+      "T의 spectrum이 {1,2}일 때 σ(T²−I)는?",
+      "다항식 λ²−1을 적용한다.",
+      "{0,3}",
+      "{1,4}",
+      "{−1,1}"
+    ],
+    "en": [
+      "If the spectrum of \\(T\\) is \\(\\{1,2\\}\\), what is \\(\\sigma(T^2-I)\\)?",
+      "Apply the polynomial \\(\\lambda^2-1\\).",
+      "\\(\\{0,3\\}\\)",
+      "\\(\\{1,4\\}\\)",
+      "\\(\\{-1,1\\}\\)"
+    ]
+  },
+  "ex.spectrum.q09": {
+    "source": [
+      "spectral radius 공식은?",
+      "Gelfand spectral radius formula이다.",
+      "limₙ ‖Tⁿ‖^(1/n)",
+      "‖T‖/n의 극한",
+      "trace T"
+    ],
+    "en": [
+      "What is the spectral radius formula?",
+      "This is Gelfand's spectral radius formula.",
+      "\\(\\lim_{n\\to\\infty}\\|T^n\\|^{1/n}\\)",
+      "The limit of \\(\\|T\\|/n\\)",
+      "\\(\\operatorname{tr}T\\)"
+    ]
+  },
+  "ex.spectrum.q10": {
+    "source": [
+      "bounded T에서 σ(T)⊂{0}이라고 T가 반드시 nilpotent인가?",
+      "무한차원의 Volterra operator가 반례이다.",
+      "아니다",
+      "그렇다",
+      "유한차원에서도 아니다"
+    ],
+    "en": [
+      "If a bounded operator \\(T\\) satisfies \\(\\sigma(T)\\subset\\{0\\}\\), must it be nilpotent?",
+      "The Volterra operator in infinite dimensions is a counterexample.",
+      "No",
+      "Yes",
+      "No, not even in finite dimensions"
+    ]
+  },
+  "ex.selfadjoint.q01": {
+    "source": [
+      "densely defined T의 self-adjoint 조건은?",
+      "unbounded 경우 domain equality가 핵심이다.",
+      "T=T* 및 정의역 일치",
+      "대칭성만",
+      "모든 x에서 Tx=x"
+    ],
+    "en": [
+      "What is the condition for a densely defined operator \\(T\\) to be self-adjoint?",
+      "For unbounded operators, equality of the domains is crucial.",
+      "\\(T=T^*\\), with equal domains",
+      "Symmetry alone",
+      "\\(Tx=x\\) for every \\(x\\)"
+    ]
+  },
+  "ex.selfadjoint.q02": {
+    "source": [
+      "ℓ²의 곱셈 T(xₙ)=(nxₙ)의 자연스러운 정의역은?",
+      "Tx가 ℓ²에 속하는 최대 정의역이다.",
+      "Σn²|xₙ|²<∞인 x",
+      "ℓ² 전체",
+      "유한지지수열만"
+    ],
+    "en": [
+      "What is the natural domain of the multiplication operator \\(T(x_n)=(nx_n)\\) on \\(\\ell^2\\)?",
+      "It is the maximal domain on which \\(Tx\\) belongs to \\(\\ell^2\\).",
+      "All \\(x\\) satisfying \\(\\sum_n n^2\\lvert x_n\\rvert^2<\\infty\\)",
+      "All of \\(\\ell^2\\)",
+      "Only finitely supported sequences"
+    ]
+  },
+  "ex.selfadjoint.q03": {
+    "source": [
+      "self-adjoint T의 spectrum은?",
+      "self-adjoint spectral theorem이다.",
+      "실수축에 포함",
+      "허수축에 포함",
+      "항상 양수"
+    ],
+    "en": [
+      "Where does the spectrum of a self-adjoint operator \\(T\\) lie?",
+      "This follows from the spectral theorem for self-adjoint operators.",
+      "It is contained in the real axis.",
+      "It is contained in the imaginary axis.",
+      "It is always positive."
+    ]
+  },
+  "ex.selfadjoint.q04": {
+    "source": [
+      "self-adjoint T와 z∉R에 대한 resolvent norm의 상계는?",
+      "스펙트럼에서 z까지의 거리로 제어한다.",
+      "1/|Im z|",
+      "|Im z|",
+      "0"
+    ],
+    "en": [
+      "For a self-adjoint operator \\(T\\) and \\(z\\notin\\mathbb R\\), what is an upper bound on the resolvent norm?",
+      "The norm is controlled by the distance from \\(z\\) to the spectrum.",
+      "\\(1/\\lvert\\operatorname{Im}z\\rvert\\)",
+      "\\(\\lvert\\operatorname{Im}z\\rvert\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ex.selfadjoint.q05": {
+    "source": [
+      "orthogonal projection P의 spectral measure는 어느 점에 집중하는가?",
+      "P²=P이다.",
+      "0과 1",
+      "−1과 1",
+      "모든 실수"
+    ],
+    "en": [
+      "At which points is the spectral measure of an orthogonal projection \\(P\\) concentrated?",
+      "We have \\(P^2=P\\).",
+      "\\(0\\) and \\(1\\)",
+      "\\(-1\\) and \\(1\\)",
+      "All real numbers"
+    ]
+  },
+  "ex.selfadjoint.q06": {
+    "source": [
+      "대칭 연산자가 꼭 self-adjoint인가?",
+      "unbounded 연산자는 정의역을 비교해야 한다.",
+      "아니다. adjoint 정의역이 더 클 수 있다",
+      "항상 그렇다",
+      "bounded일 때도 항상 다르다"
+    ],
+    "en": [
+      "Must a symmetric operator be self-adjoint?",
+      "For unbounded operators, the domains must be compared.",
+      "No. The domain of the adjoint may be larger.",
+      "Always",
+      "They are always different, even for bounded operators."
+    ]
+  },
+  "ex.selfadjoint.q07": {
+    "source": [
+      "self-adjoint T의 e^(itT)는?",
+      "스펙트럼 함수의 절댓값이 1이다.",
+      "unitary",
+      "projection",
+      "nilpotent"
+    ],
+    "en": [
+      "What kind of operator is \\(e^{itT}\\) for self-adjoint \\(T\\)?",
+      "The spectral function has absolute value \\(1\\).",
+      "Unitary",
+      "A projection",
+      "Nilpotent"
+    ]
+  },
+  "ex.selfadjoint.q08": {
+    "source": [
+      "bounded normal T는 spectral theorem에서 어떻게 표현되는가?",
+      "무한차원 spectral representation이다.",
+      "projection-valued measure에 대한 적분",
+      "항상 유한 대각행렬",
+      "미분연산자만"
+    ],
+    "en": [
+      "How is a bounded normal operator \\(T\\) represented by the spectral theorem?",
+      "This is the infinite-dimensional spectral representation.",
+      "An integral with respect to a projection-valued measure",
+      "Always a finite diagonal matrix",
+      "Only a differential operator"
+    ]
+  },
+  "ex.selfadjoint.q09": {
+    "source": [
+      "self-adjoint T가 T≥mI이면 spectrum의 하계는?",
+      "이차형식과 spectral measure를 이용한다.",
+      "m 이상",
+      "m 이하만",
+      "항상 0"
+    ],
+    "en": [
+      "If a self-adjoint operator \\(T\\) satisfies \\(T\\ge mI\\), what lower bound does its spectrum have?",
+      "Use the quadratic form and spectral measure.",
+      "At least \\(m\\)",
+      "Only at most \\(m\\)",
+      "Always \\(0\\)"
+    ]
+  },
+  "ex.selfadjoint.q10": {
+    "source": [
+      "self-adjoint T의 spectral projection E(B)가 T와 갖는 관계는?",
+      "같은 spectral measure의 함수계산이다.",
+      "T의 정의역을 보존하고 교환",
+      "항상 T와 반교환",
+      "T를 0으로 바꿈"
+    ],
+    "en": [
+      "How is a spectral projection \\(E(B)\\) of a self-adjoint operator \\(T\\) related to \\(T\\)?",
+      "Both arise from functional calculus with the same spectral measure.",
+      "It preserves the domain of \\(T\\) and commutes with \\(T\\).",
+      "It always anticommutes with \\(T\\).",
+      "It sends \\(T\\) to zero."
+    ]
+  },
+  "ex.perturb.q01": {
+    "source": [
+      "self-adjoint bounded A,B의 norm perturbation은 spectrum에 어떤 영향을 주는가?",
+      "resolvent의 Neumann series를 이용한다.",
+      "Hausdorff 거리가 ‖A−B‖ 이하",
+      "항상 spectrum 불변",
+      "임의로 멀어짐"
+    ],
+    "en": [
+      "How does a norm perturbation between bounded self-adjoint operators \\(A,B\\) affect their spectra?",
+      "Use the Neumann series for the resolvent.",
+      "The Hausdorff distance is at most \\(\\|A-B\\|\\).",
+      "The spectrum is always unchanged.",
+      "The spectra become arbitrarily far apart."
+    ]
+  },
+  "ex.perturb.q02": {
+    "source": [
+      "A=diag(1,3), B=diag(2,1)일 때 A+tB의 첫 대각 고유값의 t 미분은?",
+      "1+2t를 미분한다."
+    ],
+    "en": [
+      "For \\(A=\\operatorname{diag}(1,3)\\) and \\(B=\\operatorname{diag}(2,1)\\), what is the derivative with respect to \\(t\\) of the first diagonal eigenvalue of \\(A+tB\\)?",
+      "Differentiate \\(1+2t\\)."
+    ]
+  },
+  "ex.perturb.q03": {
+    "source": [
+      "Hermitian A의 simple eigenvalue λ(t)에 대한 Hellmann–Feynman 공식은?",
+      "정규화 고유벡터 식을 미분한다.",
+      "λ'=⟨ψ,A'ψ⟩",
+      "λ'=trace A' 항상",
+      "λ'=0"
+    ],
+    "en": [
+      "What is the Hellmann–Feynman formula for a simple eigenvalue \\(\\lambda(t)\\) of a Hermitian matrix \\(A\\)?",
+      "Differentiate the eigenvector equation with a normalized eigenvector.",
+      "\\(\\lambda'=\\langle\\psi,A'\\psi\\rangle\\)",
+      "Always \\(\\lambda'=\\operatorname{tr}A'\\)",
+      "\\(\\lambda'=0\\)"
+    ]
+  },
+  "ex.perturb.q04": {
+    "source": [
+      "A=diag(0,4), E=diag(1,−1)의 A+tE에서 t=1의 spectral gap은?",
+      "고유값 1,3의 차이다."
+    ],
+    "en": [
+      "For \\(A=\\operatorname{diag}(0,4)\\) and \\(E=\\operatorname{diag}(1,-1)\\), what is the spectral gap of \\(A+tE\\) at \\(t=1\\)?",
+      "It is the difference between the eigenvalues \\(1\\) and \\(3\\)."
+    ]
+  },
+  "ex.perturb.q05": {
+    "source": [
+      "A가 self-adjoint이고 bounded self-adjoint B를 더하면 A+B는 어느 정의역에서 self-adjoint인가?",
+      "bounded perturbation 정리이다.",
+      "D(A)",
+      "D(B) 전체만",
+      "정의역 없음"
+    ],
+    "en": [
+      "If \\(A\\) is self-adjoint and \\(B\\) is bounded self-adjoint, on which domain is \\(A+B\\) self-adjoint?",
+      "This is the bounded perturbation theorem.",
+      "\\(D(A)\\)",
+      "Only the entire domain \\(D(B)\\)",
+      "No domain"
+    ]
+  },
+  "ex.perturb.q06": {
+    "source": [
+      "고립 고유값을 둘러싼 contour Γ에서 Riesz projection은?",
+      "resolvent의 Laurent 계수를 추출한다.",
+      "(1/2πi)∮Γ(zI−A)⁻¹ dz",
+      "∮Γ A dz",
+      "(1/2πi)∮Γ zA dz"
+    ],
+    "en": [
+      "What is the Riesz projection for a contour \\(\\Gamma\\) enclosing an isolated eigenvalue?",
+      "It extracts a Laurent coefficient of the resolvent.",
+      "\\(\\frac{1}{2\\pi i}\\oint_\\Gamma(zI-A)^{-1}\\,dz\\)",
+      "\\(\\oint_\\Gamma A\\,dz\\)",
+      "\\(\\frac{1}{2\\pi i}\\oint_\\Gamma zA\\,dz\\)"
+    ]
+  },
+  "ex.perturb.q07": {
+    "source": [
+      "A=diag(1,4,9)에 norm 1/2 이하인 Hermitian perturbation을 주면 최소 고유값은?",
+      "min-max 또는 Weyl 부등식이다.",
+      "[1/2,3/2]에 존재",
+      "항상 1",
+      "[4,9]에만 존재"
+    ],
+    "en": [
+      "If a Hermitian perturbation of norm at most \\(1/2\\) is applied to \\(A=\\operatorname{diag}(1,4,9)\\), where does the smallest eigenvalue lie?",
+      "Use the min–max principle or Weyl's inequality.",
+      "In \\([1/2,3/2]\\)",
+      "Always at \\(1\\)",
+      "Only in \\([4,9]\\)"
+    ]
+  },
+  "ex.perturb.q08": {
+    "source": [
+      "고립 simple eigenvalue의 충분히 작은 analytic perturbation에서?",
+      "Riesz projection의 해석성을 활용한다.",
+      "국소 analytic eigenvalue branch가 존재",
+      "항상 분기 불가능",
+      "반드시 복소수가 됨"
+    ],
+    "en": [
+      "What happens under a sufficiently small analytic perturbation of an isolated simple eigenvalue?",
+      "Use the analyticity of the Riesz projection.",
+      "A local analytic eigenvalue branch exists.",
+      "Branching is always impossible.",
+      "The eigenvalue necessarily becomes complex."
+    ]
   }
 });
