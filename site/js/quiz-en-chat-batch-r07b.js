@@ -1442,5 +1442,381 @@ MA.quizEnglish.register({
       "\\(x^2+x+1\\)",
       "\\(x^2-1\\)"
     ]
+  },
+  "next.group-coh.q01": {
+    "source": [
+      "G-module M에 대해 H⁰(G,M)의 정의적 해석은?",
+      "invariants functor이다.",
+      "G-invariant elements M^G",
+      "coinvariants M_G 항상",
+      "모든 functions G→M"
+    ],
+    "en": [
+      "For a G-module M, how is \\(H^0(G,M)\\) interpreted by definition?",
+      "It is the invariants functor.",
+      "The G-invariant elements \\(M^G\\)",
+      "Always the coinvariants \\(M_G\\)",
+      "All functions \\(G\\to M\\)"
+    ]
+  },
+  "next.group-coh.q02": {
+    "source": [
+      "group cohomology H^n(G,M)는 어떤 derived functor인가?",
+      "Ext^n_{ZG}(Z,M)이다.",
+      "invariants functor의 right derived functor",
+      "coinvariants의 left derived functor",
+      "tensor over Z만"
+    ],
+    "en": [
+      "What derived functor is group cohomology \\(H^n(G,M)\\)?",
+      "It is \\(\\operatorname{Ext}^n_{\\mathbb ZG}(\\mathbb Z,M)\\).",
+      "The right derived functor of the invariants functor",
+      "The left derived functor of the coinvariants functor",
+      "Only tensoring over \\(\\mathbb Z\\)"
+    ]
+  },
+  "next.group-coh.q03": {
+    "source": [
+      "additive notation의 1-cocycle f:G→M의 조건은?",
+      "crossed homomorphism 조건이다.",
+      "f(gh)=f(g)+g·f(h)",
+      "f(gh)=f(g)+f(h) 항상",
+      "f가 constant"
+    ],
+    "en": [
+      "In additive notation, what condition must a 1-cocycle \\(f:G\\to M\\) satisfy?",
+      "This is the crossed homomorphism condition.",
+      "\\(f(gh)=f(g)+g\\cdot f(h)\\)",
+      "Always \\(f(gh)=f(g)+f(h)\\)",
+      "f is constant."
+    ]
+  },
+  "next.group-coh.q04": {
+    "source": [
+      "trivial G-action의 H¹(G,M)는?",
+      "1-cocycles는 homomorphisms이고 coboundaries는 0이다.",
+      "Hom(G,M)",
+      "M 항상",
+      "G 자체"
+    ],
+    "en": [
+      "What is \\(H^1(G,M)\\) when the G-action is trivial?",
+      "The 1-cocycles are homomorphisms, and the coboundaries are zero.",
+      "\\(\\operatorname{Hom}(G,M)\\)",
+      "Always M",
+      "G itself"
+    ]
+  },
+  "next.group-coh.q05": {
+    "source": [
+      "trivial action에서 H¹(C₂,Z)는?",
+      "Z에 order dividing 2인 nonzero element가 없다.",
+      "0",
+      "Z/2",
+      "Z"
+    ],
+    "en": [
+      "What is \\(H^1(C_2,\\mathbb Z)\\) with the trivial action?",
+      "There is no nonzero element of \\(\\mathbb Z\\) of order dividing 2.",
+      "\\(0\\)",
+      "\\(\\mathbb Z/2\\)",
+      "\\(\\mathbb Z\\)"
+    ]
+  },
+  "next.group-coh.q06": {
+    "source": [
+      "trivial action에서 H¹(C₃,Z/3)의 cardinality는?",
+      "generator의 image를 임의로 고른다."
+    ],
+    "en": [
+      "What is the cardinality of \\(H^1(C_3,\\mathbb Z/3)\\) with the trivial action?",
+      "The image of a generator can be chosen arbitrarily."
+    ]
+  },
+  "next.group-coh.q07": {
+    "source": [
+      "finite G의 Q-vector space representation M에 대해 H^n(G,M), n>0은?",
+      "averaging으로 invariants functor가 exact이다.",
+      "0",
+      "항상 M",
+      "항상 Q"
+    ],
+    "en": [
+      "For a finite group G and a representation M over \\(\\mathbb Q\\), what is \\(H^n(G,M)\\) for \\(n>0\\)?",
+      "Averaging shows that the invariants functor is exact.",
+      "\\(0\\)",
+      "Always M",
+      "Always \\(\\mathbb Q\\)"
+    ]
+  },
+  "next.group-coh.q08": {
+    "source": [
+      "trivial group {e}에 대해 H⁰({e},M)는?",
+      "모든 원소가 invariant이다.",
+      "M",
+      "0",
+      "Z 항상"
+    ],
+    "en": [
+      "For the trivial group \\(\\{e\\}\\), what is \\(H^0(\\{e\\},M)\\)?",
+      "Every element is invariant.",
+      "M",
+      "\\(0\\)",
+      "Always \\(\\mathbb Z\\)"
+    ]
+  },
+  "next.class-field.q01": {
+    "source": [
+      "number field K의 ideal class group의 표준 정의는?",
+      "fractional ideal group의 quotient이다.",
+      "nonzero fractional ideals modulo principal fractional ideals",
+      "모든 integral ideals의 additive quotient",
+      "K의 unit group"
+    ],
+    "en": [
+      "What is the standard definition of the ideal class group of a number field K?",
+      "It is a quotient of the group of fractional ideals.",
+      "Nonzero fractional ideals modulo principal fractional ideals",
+      "The additive quotient of all integral ideals",
+      "The unit group of K"
+    ]
+  },
+  "next.class-field.q02": {
+    "source": [
+      "number field extension이 abelian이라는 조건은?",
+      "Galois group의 commutativity이다.",
+      "Galois이고 Galois group이 abelian",
+      "finite extension이면 충분",
+      "field degree가 prime만"
+    ],
+    "en": [
+      "When is an extension of number fields abelian?",
+      "The Galois group must be commutative.",
+      "It is Galois and its Galois group is abelian.",
+      "It suffices that the extension be finite.",
+      "The field degree must be prime."
+    ]
+  },
+  "next.class-field.q03": {
+    "source": [
+      "ray class group modulo modulus m의 기본 구조는?",
+      "congruence 및 real sign 조건을 갖는 principal ideals로 나눈다.",
+      "m과 서로소인 fractional ideals modulo ray principal ideals",
+      "모든 prime ideals의 단순 집합",
+      "모든 algebraic integers의 additive group"
+    ],
+    "en": [
+      "What is the basic structure of the ray class group modulo a modulus \\(\\mathfrak m\\)?",
+      "Quotient by principal ideals satisfying the congruence and real sign conditions.",
+      "Fractional ideals coprime to \\(\\mathfrak m\\) modulo ray principal ideals",
+      "Simply the set of all prime ideals",
+      "The additive group of all algebraic integers"
+    ]
+  },
+  "next.class-field.q04": {
+    "source": [
+      "ordinary Hilbert class field의 Galois group과 ideal class group의 관계는?",
+      "ordinary ideal class group에는 finite places와 real places에서 비분기인 abelian class field가 대응한다.",
+      "Artin reciprocity에 의한 동형",
+      "항상 trivial",
+      "unit group과 항상 같음"
+    ],
+    "en": [
+      "What is the relationship between the Galois group of the ordinary Hilbert class field and the ideal class group?",
+      "The ordinary ideal class group corresponds to the abelian class field unramified at finite and real places.",
+      "An isomorphism given by Artin reciprocity",
+      "Always trivial",
+      "Always equal to the unit group"
+    ]
+  },
+  "next.class-field.q05": {
+    "source": [
+      "K=Q의 ordinary ideal class group은?",
+      "Z는 PID이다.",
+      "trivial",
+      "Z",
+      "C₂"
+    ],
+    "en": [
+      "What is the ordinary ideal class group of \\(K=\\mathbb Q\\)?",
+      "\\(\\mathbb Z\\) is a PID.",
+      "Trivial",
+      "\\(\\mathbb Z\\)",
+      "\\(C_2\\)"
+    ]
+  },
+  "next.class-field.q06": {
+    "source": [
+      "ordinary ideal class number 1인 number field의 Hilbert class field degree는?",
+      "class number와 degree가 같다."
+    ],
+    "en": [
+      "What is the degree of the Hilbert class field of a number field with ordinary ideal class number 1?",
+      "The degree equals the class number."
+    ]
+  },
+  "next.class-field.q07": {
+    "source": [
+      "finite Galois extension L/K가 abelian이면 모든 intermediate E/K는 Galois인가?",
+      "abelian group의 모든 subgroup은 normal이다.",
+      "그렇다",
+      "아니다",
+      "degree 2일 때만"
+    ],
+    "en": [
+      "If a finite Galois extension \\(L/K\\) is abelian, is every intermediate extension \\(E/K\\) Galois?",
+      "Every subgroup of an abelian group is normal.",
+      "Yes",
+      "No",
+      "Only when the degree is 2"
+    ]
+  },
+  "next.class-field.q08": {
+    "source": [
+      "principal fractional ideal (α)의 ideal class는?",
+      "principal ideals를 quotient에서 제거한다.",
+      "identity class",
+      "항상 nontrivial",
+      "α의 field trace"
+    ],
+    "en": [
+      "What is the ideal class of a principal fractional ideal \\((\\alpha)\\)?",
+      "Principal ideals are factored out in the quotient.",
+      "The identity class",
+      "Always nontrivial",
+      "The field trace of \\(\\alpha\\)"
+    ]
+  },
+  "next.flag.q01": {
+    "source": [
+      "n차원 vector space의 complete flag란?",
+      "차원이 한 단계씩 증가하는 chain이다.",
+      "0=V₀⊂V₁⊂…⊂V_n=V, dim V_i=i",
+      "임의의 subspace 하나",
+      "모든 V_i가 동일"
+    ],
+    "en": [
+      "What is a complete flag in an n-dimensional vector space?",
+      "It is a chain in which the dimension increases by one at each step.",
+      "\\(0=V_0\\subset V_1\\subset\\cdots\\subset V_n=V\\), \\(\\dim V_i=i\\)",
+      "A single arbitrary subspace",
+      "All \\(V_i\\) are identical."
+    ]
+  },
+  "next.flag.q02": {
+    "source": [
+      "Grassmannian Gr(k,n)의 points는?",
+      "subspaces 자체를 parametrizes한다.",
+      "n차원 공간의 k차원 linear subspaces",
+      "k개의 ordered vectors",
+      "모든 linear maps rank k"
+    ],
+    "en": [
+      "What are the points of the Grassmannian \\(\\operatorname{Gr}(k,n)\\)?",
+      "It parametrizes the subspaces themselves.",
+      "The k-dimensional linear subspaces of an n-dimensional space",
+      "k ordered vectors",
+      "All linear maps of rank k"
+    ]
+  },
+  "next.flag.q03": {
+    "source": [
+      "homogeneous space G/H의 표준 points는?",
+      "H가 normal일 필요는 없다.",
+      "left cosets gH",
+      "normal subgroup만",
+      "G의 모든 elements 항상"
+    ],
+    "en": [
+      "What are the standard points of a homogeneous space \\(G/H\\)?",
+      "H need not be normal.",
+      "Left cosets \\(gH\\)",
+      "Only normal subgroups",
+      "Always all elements of G"
+    ]
+  },
+  "next.flag.q04": {
+    "source": [
+      "GL_n(C)의 standard complete flag stabilizer는?",
+      "첫 i개의 basis span을 보존한다.",
+      "invertible upper triangular matrices",
+      "diagonal matrices만",
+      "permutation matrices만"
+    ],
+    "en": [
+      "What is the stabilizer of the standard complete flag in \\(\\operatorname{GL}_n(\\mathbb C)\\)?",
+      "It preserves the span of the first i basis vectors for each i.",
+      "Invertible upper triangular matrices",
+      "Only diagonal matrices",
+      "Only permutation matrices"
+    ]
+  },
+  "next.flag.q05": {
+    "source": [
+      "Gr(2,5)의 complex dimension은?",
+      "k(n−k)=2·3이다."
+    ],
+    "en": [
+      "What is the complex dimension of \\(\\operatorname{Gr}(2,5)\\)?",
+      "\\(k(n-k)=2\\cdot3\\)."
+    ]
+  },
+  "next.flag.q06": {
+    "source": [
+      "complete flag variety of C⁴의 complex dimension은?",
+      "n(n−1)/2이다."
+    ],
+    "en": [
+      "What is the complex dimension of the complete flag variety of \\(\\mathbb C^4\\)?",
+      "It is \\(n(n-1)/2\\)."
+    ]
+  },
+  "next.flag.q07": {
+    "source": [
+      "Gr(1,n)은 어떤 variety와 자연동형인가?",
+      "complex lines를 parametrizes한다.",
+      "CP^(n−1)",
+      "CP^n",
+      "C^n"
+    ],
+    "en": [
+      "To which variety is \\(\\operatorname{Gr}(1,n)\\) naturally isomorphic?",
+      "It parametrizes complex lines.",
+      "\\(\\mathbb{CP}^{n-1}\\)",
+      "\\(\\mathbb{CP}^n\\)",
+      "\\(\\mathbb C^n\\)"
+    ]
+  },
+  "next.flag.q08": {
+    "source": [
+      "C³에서 complete flag는 line과 무엇을 고르는가?",
+      "dim 1과 2의 nested subspaces이다.",
+      "그 line을 포함하는 plane",
+      "line과 disjoint인 plane",
+      "임의의 다른 line만"
+    ],
+    "en": [
+      "A complete flag in \\(\\mathbb C^3\\) consists of a choice of a line and what else?",
+      "It consists of nested subspaces of dimensions 1 and 2.",
+      "A plane containing that line",
+      "A plane disjoint from the line",
+      "Only an arbitrary other line"
+    ]
+  },
+  "next.matrix.q01": {
+    "source": [
+      "matrices A,B의 similarity 조건은?",
+      "한 linear operator의 다른 basis 표현이다.",
+      "invertible P에 대해 B=P⁻¹AP",
+      "B=A+P",
+      "B=P*A P만"
+    ],
+    "en": [
+      "When are matrices A and B similar?",
+      "They represent the same linear operator in different bases.",
+      "\\(B=P^{-1}AP\\) for an invertible P",
+      "\\(B=A+P\\)",
+      "Only \\(B=P^*AP\\)"
+    ]
   }
 });
