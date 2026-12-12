@@ -116,12 +116,12 @@ MA.battleUI = (() => {
       }
     }
   }
-  function chapter(book, stage, clear) {
+  function chapter(book, stage, clear, replay = false) {
     return fight({
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
-      source: () => book.title + ' · ' + stage.xp + ' XP',
-      victory: () => { clear?.(); return '+' + stage.xp + ' XP' }
+      source: () => book.title + ' · ' + (replay ? 0 : stage.xp) + ' XP',
+      victory: () => clear?.() ?? ('+' + stage.xp + ' XP')
     });
   }
 
@@ -139,9 +139,11 @@ MA.battleUI = (() => {
       source: q => A.cat.byId.get(q.bookId).title,
       victory: state => {
         const next = MA.bosses.claim(A.progress, state);
-        if (next === A.progress) return tr('이미 첫 승리 보상을 받았어요.', 'First victory already rewarded.');
-        A.setProgress(next);
-        return '+' + rewardText(MA.combat.reward(state.kind));
+        const first = next !== A.progress;
+        const drop = MA.loot.roll(A.cat, next, state.bossId);
+        if (drop.progress !== A.progress) A.setProgress(drop.progress);
+        return [first ? '+' + rewardText(MA.combat.reward(state.kind)) :
+          tr('이미 첫 승리 보상을 받았어요.', 'First victory already rewarded.'), MA.loot.announce(drop)];
       }
     });
   }
@@ -179,8 +181,9 @@ MA.battleUI = (() => {
       info.count < 5 ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/5') : null,
       empty.length ? h('p', null, tr('보스 문제 없음 ', 'No boss question for ') + names(empty)) : null,
       conflicts.length ? h('p', null, tr('중복 없는 배정 불가 ', 'No distinct allocation for ') + names(conflicts)) : null,
+      h('p',{class:'drop-hint'},MA.loot.hint(A.cat,info.bossId)),
       ready ? h('button', {class:'px-btn primary', type:'button', onclick:() => battle(A, info, title)},
-        won ? tr('재도전 · 보상 없음','Rematch · no reward') : tr('도전 · ','Challenge · ') + rewardText(MA.combat.reward(kind))) : null,
+        won ? tr('재도전 · 무기 드롭 가능','Rematch · weapon drop possible') : tr('도전 · ','Challenge · ') + rewardText(MA.combat.reward(kind))) : null,
       scopeList(A, info));
   }
 

@@ -4,6 +4,14 @@ A full-screen pixel-art world map of mathematics, drawn as an old ink-on-parchme
 settlements, roads join books (prerequisite / next / bridge). Clear chapters to earn XP, level up,
 open fogged fields, finish quests and collect titles.
 
+## Character lobby
+
+After the title, choose **Explore**, **Library**, **Friends**, **Equipment** or **Settings**.
+**Home** in the map HUD brings you back. The lobby shows your profile character, level, title,
+XP and equipped items. The Equipment panel lets you wear a cloak and one collected weapon.
+Weapons improve boss attack. Field and boss panels show the suggested level, chance and bonus
+for each drop. Replaying a cleared chapter rolls for a weapon again without changing XP.
+
 ## Run
 
 Open `index.html` in a browser. It works from `file://`: no server, no build step, no network.

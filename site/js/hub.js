@@ -14,7 +14,7 @@ MA.hub = (() => {
   const name = c => t(c[1],c[2]);
 
   // A hand-drawn, low-resolution study overlooking a moonlit mountain pass.
-  function room(A) {
+  function room(A, loaded) {
     const canvas = h('canvas',{width:240,height:92,class:'lodge', 'aria-hidden':'true'});
     const g = canvas.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -49,6 +49,28 @@ MA.hub = (() => {
     for (const x of [76,103,135,162]) { fill(x,0,3,66,ink);fill(x,0,1,66,trim) }
     for (const y of [31,63]) { fill(73,y,94,4,ink);fill(73,y,94,1,trim) }
     for (let i=0;i<8;i++) for (const x of [74+i*3,163-i*3]) fill(x,0,4,16-i*2,ink);
+    // Compass construction: a regular hexagon and two inscribed equilateral triangles.
+    const point = (a,r) => [120+Math.cos(a)*r,35+Math.sin(a)*r];
+    function path(points, color, width) {
+      g.beginPath();
+      for (const [x,y] of points) g.lineTo(x,y);
+      g.strokeStyle=color;g.lineWidth=width;g.stroke();
+    }
+    for (const radius of [30,32]) {
+      g.beginPath();g.arc(120,35,radius,0,Math.PI*2);
+      g.strokeStyle=radius===30?'#ffe8a9ba':'#ffdb8175';g.lineWidth=0.55;g.stroke();
+    }
+    for(let i=0;i<60;i++) {
+      const a=i*Math.PI/30;
+      path([point(a,32),point(a,i%5?31:29)],'#fff5bad9',.55);
+    }
+    const vertices=Array.from({length:6},(_,i)=>point(Math.PI*i/3,30));
+    for(let i=0;i<6;i++) {
+      path([vertices[i],vertices[(i+2)%6]],'#fff2c19c',.52);
+      const [x,y]=vertices[i];
+      fill(Math.round(x)-1,Math.round(y)-1,3,3,brass);
+      fill(Math.round(x),Math.round(y),1,1,glow);
+    }
     // Bookcases, suspended lamps and their pools of light.
     for (const x of [3,177]) {
       fill(x,0,60,73,ink);
@@ -96,13 +118,121 @@ MA.hub = (() => {
       g.drawImage(hero,0,0,12,13,102,24,36,39);
       fill(107,65,26,3,ink);fill(117,64,6,5,brass);
       if (shade) {fill(105,58,30,4,shade);fill(118,58,4,4,glow)}
+      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),133,49,2);
+      loaded?.();
     };
     hero.src=MA.friends.avatarURL(profile.avatar,1);
     return canvas;
   }
 
+  // Extend the room in world pixels, keeping the avatar undistorted on tall and wide screens.
+  function backdrop(A) {
+    const canvas=h('canvas',{class:'hub-world','aria-hidden':'true'});
+    const scene=room(A,paint);
+    function paint() {
+      if (!canvas.isConnected || !canvas.clientHeight) return;
+      const phone=matchMedia('(max-width:700px)').matches;
+      const H=canvas.height=phone?286:214;
+      const W=canvas.width=Math.ceil(H*canvas.clientWidth/canvas.clientHeight/2)*2;
+      const cx=W/2, y=phone?71:53, floor=y+70;
+      const g=canvas.getContext('2d');
+      g.imageSmoothingEnabled=false;
+      const fill=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+      const ink='#1c1424', deep='#321e2b', plank='#653437', edge='#a55c3b', gold='#eabb68';
+      fill(0,0,W,H,ink);
+      for(let x=0;x<W;x+=10) {
+        fill(x,0,9,floor,plank);
+        fill(x,0,1,floor,edge);
+      }
+      for(let shift=-1;shift<=1;shift+=2) {
+        for(let offset=0;offset<W/2;offset+=64) {
+          const x=shift<0?cx-180-offset:cx+120+offset;
+          g.drawImage(scene,2,0,62,70,x,y,64,70);
+        }
+      }
+      // Timbers and banners above the shelves.
+      for(let x=cx-24* Math.ceil(W/48);x<W;x+=24) {
+        fill(x,0,23,y,deep); fill(x+1,0,1,y,plank);
+      }
+      for(const x of [cx-103,cx+74]) {
+        for(let i=0;i<29;i++) {
+          const height=y-7-Math.abs(i-14);
+          fill(x+i,0,1,height,'#822e3e');
+          fill(x+i,height-3,1,2,gold);
+        }
+        const glyph=x<cx ?
+          ['.........','..#######','.########','..#..#...','..#..#...','..#..#...','..#..#..#','.##..####','.##...##.'] :
+          ['#########','##.....##','.##......','..##.....','...##....','..##.....','.##......','##.....##','#########'];
+        glyph.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='#')fill(x+5+i*2,8+j*2,2,2,gold)}));
+      }
+      for(const top of [0,y-6]) {
+        fill(0,top,W,6,ink);fill(0,top+1,W,3,plank);fill(0,top+1,W,1,edge);
+      }
+      for(let x=0;x<W;x+=13) fill(x,y-4,2,1,gold);
+      for(let row=0;row<H-floor;row+=6) {
+        for(let x=-20*(row%12?1:0);x<W;x+=40) {
+          fill(x,floor+row,39,5,plank);fill(x,floor+row,39,1,edge);
+          fill(x+5,floor+row+3,14,1,'#79413b');
+        }
+      }
+      for(let j=2;j<H-floor;j++) {
+        const w=Math.min(39+(j-2)*2,82+Math.floor(j/2));
+        fill(cx-w,floor+j,2*w,1,'#7d2b3f');
+        for(const d of [-1,1]) {
+          fill(cx+d*(w-4),floor+j,3,1,gold);
+          fill(cx+d*(w-11),floor+j,1,1,'#bf6845');
+          if(j%8===0) fill(cx+d*(w-17),floor+j,3,3,'#bf6845');
+        }
+      }
+      g.drawImage(scene,0,0,240,90,cx-120,y,240,90);
+      // Slates on both sides of the room, in the space beyond the banners.
+      if (W>324) for(const side of [-1,1]) {
+        const x=cx+side*133;
+        fill(x-24,9,48,31,ink);fill(x-23,10,46,29,edge);fill(x-22,11,44,27,'#193840');
+        fill(x-19,25,38,1,'#739087'); fill(x,13,1,23,'#739087');
+        for(let i=-18;i<=18;i++) {
+          const dy=side<0?Math.round(7*Math.sin(i*Math.PI/12)):Math.round(i*i/12-7);
+          if (Math.abs(dy)<12) fill(x+i,25-dy,1,side<0?1:2,'#fff1bd');
+        }
+        fill(x+10,37,6,1,'#fda796');
+      }
+      // In the foreground, piles of books, brass candle holders and a pair of reading desks.
+      for(const side of [-1,1]) {
+        g.save();
+        if(side===1) { g.translate(W,0); g.scale(-1,1) }
+        const top=H-33, width=Math.floor(W*.24);
+        fill(0,top,width,H-top,ink);fill(0,top+1,width-2,9,edge);
+        fill(0,top+3,width-2,6,plank);fill(0,top+11,width,2,gold);
+        fill(0,top+15,width-7,18,deep);fill(width-12,top+14,4,19,plank);
+        for(let j=0;j<4;j++) {
+          const x=width-45+j%2*4, yy=top-5*j;
+          fill(x,yy,22,6,ink);fill(x+1,yy+1,20,4,['#519394','#a9493a','#674680','#355583'][j]);
+          fill(x+3,yy+2,16,2,'#edd497');
+        }
+        const x=width-13;
+        fill(x-6,top+2,13,2,gold);fill(x-1,top-7,3,10,edge);
+        fill(x-5,top-9,11,3,gold);fill(x-2,top-19,5,10,'#ffe09b');
+        const light=g.createRadialGradient(x,top-24,0,x,top-24,27);
+        light.addColorStop(0,'#ffb342a6');light.addColorStop(1,'#ff8f1000');
+        fill(x-27,top-51,54,54,light);fill(x-1,top-25,3,5,'#fff7b6');
+        g.restore();
+      }
+    }
+    requestAnimationFrame(paint);
+    return canvas;
+  }
+
   function equipment(A) {
+    const weapons=MA.loot.inventory(A.cat,A.progress), active=MA.loot.equipped(A.cat,A.progress);
     return [h('h2',{tabindex:'-1'},t('장비','Equipment')),room(A),
+      h('h3',null,t('무기 · 보스 공격력 ','Weapons · Boss attack ')+(20+(active?.attack||0))),
+      weapons.length ? weapons.map(item=>h('button',{type:'button',class:'px-btn weapon-choice',
+        'data-weapon':item.id,'aria-pressed':String(item===active),onclick:()=>{
+          A.setProgress({...A.progress,weapon:item===active?null:item.id});
+          document.querySelector('[data-weapon="'+item.id+'"]')?.focus();
+        }},h('span',{class:'cloak-swatch',style:'background:'+item.color}),MA.loot.stats(item),
+        item===active?t(' · 해제',' · Remove'):t(' · 장착',' · Equip'))) :
+        h('p',null,t('던전과 보스전에서 승리하면 무기를 얻을 수 있어요.','Win dungeon or boss battles for a chance at a weapon.')),
       h('h3',null,t('망토','Cloak') + ' · ' + name(worn(A.progress))),
       h('p',null,t('망토는 외형만 바꿔요. 전투 능력치는 그대로예요.','Cloaks change appearance only. Combat stats stay the same.')),
       h('div',{class:'cloak-options'},cloaks.map(c=>h('button',{type:'button',class:'px-btn',
@@ -121,18 +251,21 @@ MA.hub = (() => {
     const go=(id,icon,label,click)=>h('button',{id,type:'button',class:id==='hubExplore'?'px-btn primary':'px-btn',onclick:click},
       h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),label);
     const open=id=>()=>document.getElementById(id).click();
-    hub.replaceChildren(h('div',{class:'hub-inner'},
-      h('h1',null,'Math Atlas'),
-      h('section',{class:'px-panel hero-card'},
-        h('div',{class:'hero-name'},h('strong',null,profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer')),
-          h('strong',null,'Lv '+lv.level)),
-        room(A),
-        h('div',{class:'hero-meta'},
-          h('span',{class:title?'atlas-medal':'','data-rarity':title?g.titleRarity(title):'common'},
-            title?g.titleLabel(title):t('칭호 없음','No title')),
-          h('span',{class:'worn-cloak'},t('망토 · ','Cloak · '),name(worn(A.progress)))),
-        h('div',{class:'xpbar'},h('span',{style:'display:block;height:100%;background:var(--accent);width:'+100*lv.within/lv.needed+'%'})),
-        h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
+    const weapon=MA.loot.equipped(A.cat,A.progress);
+    hub.replaceChildren(h('div',{class:'hub-inner'},backdrop(A),
+      h('header',{class:'hub-header'},
+        h('h1',null,'Math Atlas'),
+        h('section',{class:'px-panel hero-card'},
+          h('div',{class:'hero-name'},
+            h('strong',null,profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer')),
+            h('span',{class:title?'atlas-medal':'','data-rarity':title?g.titleRarity(title):'common'},
+              title?g.titleLabel(title):t('칭호 없음','No title')),
+            h('strong',null,'Lv '+lv.level)),
+          h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
+          h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP'))),
+      h('div',{class:'hero-meta px-panel'},
+        h('span',{class:'worn-weapon'},t('무기 · ','Weapon · '),weapon?MA.loot.stats(weapon):name(cloaks[0])),
+        h('span',{class:'worn-cloak'},t('망토 · ','Cloak · '),name(worn(A.progress)))),
       h('nav',{class:'hub-nav','aria-label':t('메인 메뉴','Main menu')},
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
         go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')),

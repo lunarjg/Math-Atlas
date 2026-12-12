@@ -109,3 +109,23 @@ for (const stage of one.stages) {
 assert.equal(B.inspect(sample,reading,'final').ready,true);
 play({id:'final',books:1,covered:true},reading,sample);
 console.log('PASS short pools, chapter HP, retries, duplicate inputs, all boss scopes, final gate, persisted first wins');
+
+const loot=MA.loot;
+const items=[...loot.catalog(cat).values()];
+for (const a of items) for (const b of items) {
+  if (a.level>=b.level || a.id.split('.')[0]!==b.id.split('.')[0]) continue;
+  assert.ok(a.chance>b.chance && a.attack<b.attack);
+}
+for (const item of items) {
+  const original=game.empty();
+  assert.equal(loot.roll(cat,original,item.id,()=>item.chance/100).progress,original);
+  const drop=loot.roll(cat,original,item.id,()=>0);
+  assert.equal(drop.item,item);
+  assert.deepEqual(drop.progress.weapons,[item.id]);
+  assert.equal(loot.roll(cat,drop.progress,item.id,()=>0).progress,drop.progress);
+  assert.equal(loot.equipped(cat,{...original,weapon:item.id}),undefined);
+  const equipped=game.normalize({...drop.progress,weapon:item.id});
+  assert.equal(loot.equipped(cat,equipped),item);
+  assert.equal(B.encounter(cat,equipped,'field','combinatorics',60).attack,20+item.attack);
+}
+console.log('PASS loot thresholds, level scaling, weapon ownership, duplicate drops and boss attack');

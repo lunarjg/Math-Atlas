@@ -6,6 +6,12 @@ The translation integration branch, question content and deployment configuratio
 
 ### Play and storage
 
+- After the title, the [full-screen lodge](docs/lobby/lobby.png) shows the profile avatar,
+  level, XP, title, weapon and cloak. Explore returns to the mounted map. Home returns to
+  the lodge. The same tab remembers the current screen. Library, Friends and Settings use
+  the existing panels and session logic. Equipment supports title selection and three cosmetic
+  cloaks. The [phone layout](docs/lobby/lobby-phone.png) puts navigation below the character.
+
 - Open a book and select **던전 입장**. The profile avatar and an original pixel slime face
   each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
   and queues that question at the back. Five distinct correct answers win, three mistakes end
@@ -26,7 +32,16 @@ The translation integration branch, question content and deployment configuratio
 - Progress v1 gains optional `bossWins`. Unique scoped IDs determine the first-win wallet and
   level bonus. Chapter records, book completion, field XP and prerequisites stay independent.
   Current field/continent/final bonuses are 100/1000/2000 XP. Gold and diamonds are displayed.
-  Balancing, purchases and equipment are deferred. Saves remain local and exportable.
+  The shop and detailed balancing remain deferred. Saves remain local and exportable.
+- Each victory, including a replay, rolls once for a source-specific [weapon](docs/lobby/drop.png).
+  Chapter replays grant no XP. Equipment is opt-in. A weapon can be owned only once and a single
+  equipped weapon increases boss attack from 20. It cannot bypass seals or shorten a chapter.
+  Save fields `weapons`, `weapon` and `cloak` are optional. Unknown or unowned items give no bonus.
+- Initial tuning uses mean listed chapter XP of primary-field books. Thresholds 25/40/48/55
+  give five tiers, with tutorial fields at the first tier. Recommended levels 1/3/6/10/15 are
+  advisory. Chapter drop rates are 24/18/12/8/5 percent with attack bonuses 3/6/9/12/15.
+  Boss rates are double the corresponding chapter rates. Field, continent and final items
+  add 1/2/3 more attack respectively. Continent equipment uses the highest local tier.
 - [Dungeon](docs/dungeon/chapter.png) · [Counterattack](docs/dungeon/counter.png) ·
   [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
   [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
@@ -55,7 +70,7 @@ plus missing boss assignments by scope. The live loaders take precedence over ea
 Bundled pinned KaTeX 0.19.1 with `node tools/vendor_katex.mjs`. Ran
 `node site/tests/<name>.test.cjs` for `combat`, `battles`, `questions`, `study`, `math-text`,
 `katex`, `written-quiz`, `question-banks` (10/10), `settings` (desktop and mobile),
-`site` (64/64) and `dungeon`. Browser tests used Playwright with local Chromium and synthetic
+`site` (64/64), `title` (58/58), `hub`, `loot` and `dungeon`. Browser tests used Playwright with local Chromium and synthetic
 profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.html` served by
 `python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
 
@@ -63,7 +78,11 @@ The mobile viewport test plays Stewart 1, checks a short pool, forces one boss t
 advancing the browser clock, selects extended time, defeats the Combinatorics field twice and
 the island once, then reloads at 1,115 XP. All covered encounter decks run in pure tests.
 The final victory test uses a separate one-book fixture. The actual final remains locked.
-No physical phone, Safari, live data or deployment was used.
+The loot browser test forces a drop, checks zero replay XP, equips the weapon and cloak, reloads,
+checks real boss damage and verifies the [tutorial notice](docs/lobby/equipped.png) at 390px.
+Pure tests cover the chance boundaries and progression for every source. The cloud browser
+blocked file URLs, so static checks used the loopback copy. No physical phone, Safari, live
+data or deployment was used.
 
 ## Startup
 

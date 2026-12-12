@@ -55,6 +55,7 @@ MA.dungeon = (() => {
     const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
+    const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
     const cloak=MA.hub.cloakColor(MA.app.progress);
     const hero = new Image();
     hero.src = MA.friends.avatarURL(MA.friends.profileOf(MA.app.progress).avatar, 1);
@@ -152,7 +153,9 @@ MA.dungeon = (() => {
         rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,cloak||'#48528d');
         rect(px-9,heroY-10,17,2,gold);
         if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
-        sprite(book,px+4,heroY-17-(hit?Math.round(cast*6):0),1,colors);
+        const lift=hit?Math.round(cast*6):0;
+        if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
+        else sprite(book,px+4,heroY-17-lift,1,colors);
       }
       if (!a?.won || elapsed<750) {
         const rows=boss ? warden : slime;

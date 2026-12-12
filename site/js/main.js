@@ -325,17 +325,21 @@
     ui.toast(t('권장 선행 미충족', 'Recommended prerequisites pending'), field(A.map.region(f)) + ': ' + A.map.game.fields.get(f).requirement.text, 5200);
     A.progress = { ...A.progress, warned: [...A.progress.warned, f] };
   }
-  async function toggleStage(id, n, on) {
+  async function toggleStage(id, n, on, replay = false) {
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
-    if (!stage || (n in (A.progress.cleared[id] || {})) === on || $('dialogWrap')) return;
+    const cleared = n in (A.progress.cleared[id] || {});
+    if (!stage || $('dialogWrap') || (replay ? !on || !cleared : cleared === on)) return;
     if (on) {
       await ui.chapterChallenge(b, stage, () => {
-        if (n in (A.progress.cleared[id] || {})) return;
-        warnLocked(id);
-        setProgress(game.clearStage(A.progress, b, n));
-        ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
-      });
+        const first = !(n in (A.progress.cleared[id] || {}));
+        if (first) warnLocked(id);
+        const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
+        const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
+        if (drop.progress !== A.progress) setProgress(drop.progress);
+        if (first) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+        return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop)];
+      }, replay);
       return;
     }
     if (!MA.challenge.ready(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
@@ -632,7 +636,7 @@
     MA.settings.media.addEventListener('change', updatePalette);
     updatePalette();
     still.addEventListener('change', () => { A.view.v.reduce = still.matches });
-    window.addEventListener('resize', () => { measureInsets(); scaleBar() });
+    window.addEventListener('resize', () => { measureInsets(); scaleBar(); MA.hub.render(A) });
   }
 
   boot().catch(err => { console.error(err); fail(t('지도를 그리지 못했습니다: ', 'Could not draw the map: ') + err.message) });

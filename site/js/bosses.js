@@ -73,7 +73,8 @@ MA.bosses = (() => {
       if (deck.length >= 8) break;
       add(item);
     }
-    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100};
+    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100,
+      attack:20+(MA.loot.equipped(cat,progress)?.attack || 0)};
   }
   return {inspect, encounter, wallet, claim};
 })();

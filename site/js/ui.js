@@ -153,6 +153,7 @@ MA.ui = (() => {
           h('div', { class: 'chips' }, b.categories.map(k => h('button', { class: 'chip', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) }, fieldName(A, k)))),
           h('p', null, h('strong', null, STATUS[b.status]), b.scored ? ' · ' + b.done + '/' + b.chapters + tr('장 · ', ' chapters · ') + b.earnedXP + '/' + b.totalXP + ' XP' : tr(' · 장 정보 없음', ' · No chapters listed')),
           cat.scope ? h('small', null, tr('범위: ', 'Scope: ') + cat.scope) : null)),
+      field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field)) : null,
       locked ? h('p', { class: 'notice' }, tr('잠긴 지역의 책입니다. 권장 선행: ', 'This book is in a locked region. Recommended prerequisite: ') + game.fields.get(field).requirement.text) : null,
       h('div', { class: 'row' },
         b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
@@ -166,7 +167,10 @@ MA.ui = (() => {
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
               : h('small', { class: 'pending-bank' }, MA.challenge.bank(id, s.n) ? tr('5문제 전투 준비 중', '5-question battle pending') : tr('출제 준비 중', 'Questions pending')),
           h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
-          h('span', { class: 'name' }, (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
+          h('span', { class: 'name' },
+            s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
+              onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · 0 XP','Replay · 0 XP')) : null,
+            (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
       outs.length ? [h('h3', null, tr('나가는 길 · Roads out', 'Roads out')), outs.map(r => roadLine(r, r.to))] : null,
@@ -180,6 +184,7 @@ MA.ui = (() => {
     const others = r.members.filter(id => !r.settled.includes(id));
     return [
       heading(MA.lang.field(r), tr(r.en, null)),
+      h('p',{class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+key)),
       MA.battleUI.panel(A, key),
       era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
       r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
