@@ -1280,5 +1280,645 @@ MA.quizEnglish.register({
       "\\(A=\\varnothing,B=\\{2\\}\\)",
       "\\(A=B=\\{1\\}\\)"
     ]
+  },
+  "pf-setproof.legacy-1": {
+    "source": [
+      "A=B를 원소 추적으로 보이는 표준 방법은?",
+      "두 포함 관계가 집합의 같은 원소들을 보장한다.",
+      "A⊆B와 B⊆A를 모두 보인다",
+      "원소 하나만 공유함을 보인다",
+      "두 집합이 모두 무한임을 보인다"
+    ],
+    "en": [
+      "What is the standard element-chasing method for proving \\(A=B\\)?",
+      "The two inclusions guarantee that the sets have the same elements.",
+      "Prove both \\(A\\subseteq B\\) and \\(B\\subseteq A\\).",
+      "Show they share just one element.",
+      "Show both sets are infinite."
+    ]
+  },
+  "pf-setproof.legacy-2": {
+    "source": [
+      "x∈A∖(B∪C)에서 얻는 사실은?",
+      "합집합에 속하지 않으려면 두 집합에 모두 속하지 않아야 한다.",
+      "x∈A이고 x∉B이며 x∉C이다",
+      "x∈A이고 x∈B이다",
+      "x∉A이거나 x∈C이다"
+    ],
+    "en": [
+      "What follows from \\(x\\in A\\setminus(B\\cup C)\\)?",
+      "Not belonging to the union means belonging to neither set.",
+      "\\(x\\in A,\\ x\\notin B,\\ x\\notin C\\)",
+      "\\(x\\in A\\) and \\(x\\in B\\)",
+      "\\(x\\notin A\\) or \\(x\\in C\\)"
+    ]
+  },
+  "pf-setproof.legacy-3": {
+    "source": [
+      "A⊆B를 보일 때 임의로 고른 원소의 출발점은?",
+      "A에 들어 있는 어떤 x도 B의 원소라는 것을 보인다.",
+      "x∈A",
+      "x∈B",
+      "x∉B이고 x∉A"
+    ],
+    "en": [
+      "Where should an arbitrary element \\(x\\) be chosen when proving \\(A\\subseteq B\\)?",
+      "Show that any element of \\(A\\) belongs to \\(B\\).",
+      "\\(x\\in A\\)",
+      "\\(x\\in B\\)",
+      "\\(x\\notin B\\) and \\(x\\notin A\\)"
+    ]
+  },
+  "pf-setproof.legacy-4": {
+    "source": [
+      "f(A∩B)⊆f(A)∩f(B)를 보일 때 y∈f(A∩B)의 증인은?",
+      "같은 x가 두 상에 대한 증인으로 쓰인다.",
+      "A와 B에 동시에 속하고 f(x)=y인 x",
+      "공역 밖의 y",
+      "A∖B의 임의의 x"
+    ],
+    "en": [
+      "To prove \\(f(A\\cap B)\\subseteq f(A)\\cap f(B)\\), what witnesses \\(y\\in f(A\\cap B)\\)?",
+      "The same \\(x\\) serves as a witness for both images.",
+      "An \\(x\\) belonging to both \\(A\\) and \\(B\\) with \\(f(x)=y\\)",
+      "A \\(y\\) outside the codomain",
+      "An arbitrary \\(x\\in A\\setminus B\\)"
+    ]
+  },
+  "pf-setproof.legacy-5": {
+    "source": [
+      "두 집합의 대칭차가 비어 있다. 결론은?",
+      "한쪽에만 속하는 원소가 없다.",
+      "두 집합은 같다",
+      "둘 다 공집합이다",
+      "두 집합은 서로소다"
+    ],
+    "en": [
+      "The symmetric difference of two sets is empty. What follows?",
+      "No element belongs to just one of the sets.",
+      "The sets are equal.",
+      "Both are empty.",
+      "The sets are disjoint."
+    ]
+  },
+  "pf-cases.legacy-1": {
+    "source": [
+      "정수 n의 홀짝으로 증명을 나눌 때 필요한 경우는?",
+      "모든 정수는 두 나머지류 중 하나에 속한다.",
+      "n=2k 또는 n=2k+1",
+      "n=2k 또는 n=4k",
+      "n>0 또는 n<0"
+    ],
+    "en": [
+      "Which cases are needed for a proof by parity of an integer \\(n\\)?",
+      "Every integer belongs to one of the two residue classes.",
+      "\\(n=2k\\) or \\(n=2k+1\\)",
+      "\\(n=2k\\) or \\(n=4k\\)",
+      "\\(n>0\\) or \\(n<0\\)"
+    ]
+  },
+  "pf-cases.legacy-2": {
+    "source": [
+      "abs(x)=x 또는 abs(x)=−x를 사용해 모든 실수를 다루는 분할은?",
+      "0을 포함해야 모든 실수가 덮인다.",
+      "x≥0와 x<0",
+      "x>0와 x<0",
+      "x≥1과 x<0"
+    ],
+    "en": [
+      "Which partition covers all real numbers when using \\(\\lvert x\\rvert=x\\) or \\(\\lvert x\\rvert=-x\\)?",
+      "Zero must be included to cover all real numbers.",
+      "\\(x\\ge0\\) and \\(x<0\\)",
+      "\\(x>0\\) and \\(x<0\\)",
+      "\\(x\\ge1\\) and \\(x<0\\)"
+    ]
+  },
+  "pf-cases.legacy-3": {
+    "source": [
+      "P∨Q로부터 R을 보이는 경우 나누기의 충분한 조건은?",
+      "어느 쪽이 참이든 R이 따라야 한다.",
+      "P⇒R와 Q⇒R",
+      "P⇒R 하나만",
+      "R⇒P와 R⇒Q"
+    ],
+    "en": [
+      "What is sufficient for a proof by cases deriving \\(R\\) from \\(P\\lor Q\\)?",
+      "Regardless of which proposition holds, \\(R\\) must follow.",
+      "\\(P\\Rightarrow R\\) and \\(Q\\Rightarrow R\\)",
+      "Only \\(P\\Rightarrow R\\)",
+      "\\(R\\Rightarrow P\\) and \\(R\\Rightarrow Q\\)"
+    ]
+  },
+  "pf-cases.legacy-4": {
+    "source": [
+      "명제 P를 증명할 때 P∨¬P를 경우로 나눈 다음 ¬P에서 모순을 얻었다. 이용한 원리는?",
+      "P가 거짓인 경우를 배제했다.",
+      "배중률과 귀류법",
+      "수학적 귀납법",
+      "곱셈 원리"
+    ],
+    "en": [
+      "To prove \\(P\\), we split into the cases \\(P\\lor\\neg P\\) and derive a contradiction from \\(\\neg P\\). Which principles are used?",
+      "The case in which \\(P\\) is false has been ruled out.",
+      "The law of excluded middle and proof by contradiction",
+      "Mathematical induction",
+      "The multiplication principle"
+    ]
+  },
+  "pf-cases.legacy-5": {
+    "source": [
+      "정수 n²을 3으로 나눈 나머지를 분류한다. 가능한 나머지의 집합은?",
+      "n≡0,1,2인 세 경우를 제곱하면 0,1,1이다.",
+      "{0,1}",
+      "{0,1,2}",
+      "{1,2}"
+    ],
+    "en": [
+      "What are the possible residues of an integer square \\(n^2\\) modulo 3?",
+      "Squaring the three cases \\(n\\equiv0,1,2\\pmod3\\) gives residues 0, 1, and 1.",
+      "\\(\\{0,1\\}\\)",
+      "\\(\\{0,1,2\\}\\)",
+      "\\(\\{1,2\\}\\)"
+    ]
+  },
+  "pf-unique.legacy-1": {
+    "source": [
+      "해가 유일함을 증명하는 전형적인 전략은?",
+      "유일성은 서로 다른 두 해가 존재하지 않음을 뜻한다.",
+      "임의의 두 해 u,v를 잡아 u=v를 보인다",
+      "예시 해 하나만 찾는다",
+      "해가 없다고 놓는다"
+    ],
+    "en": [
+      "What is a typical strategy for proving uniqueness of a solution?",
+      "Uniqueness means that two distinct solutions cannot exist.",
+      "Take arbitrary solutions \\(u,v\\) and show \\(u=v\\).",
+      "Find just one example of a solution.",
+      "Assume there is no solution."
+    ]
+  },
+  "pf-unique.legacy-2": {
+    "source": [
+      "실수에서 방정식 2x+3=9에 대한 존재 증인은?",
+      "대입하면 좌변이 9가 된다.",
+      "x=3",
+      "x=6",
+      "x=0"
+    ],
+    "en": [
+      "What witnesses existence of a real solution of \\(2x+3=9\\)?",
+      "Substitution makes the left-hand side equal to 9.",
+      "\\(x=3\\)",
+      "\\(x=6\\)",
+      "\\(x=0\\)"
+    ]
+  },
+  "pf-unique.legacy-3": {
+    "source": [
+      "집합 S⊆ℝ에 최댓값 a와 b가 모두 있다고 한다. a=b인 이유는?",
+      "각각이 최댓값이므로 서로를 위에서 누른다.",
+      "a≤b이고 b≤a이다",
+      "a와 b 모두 양수이다",
+      "S가 유한하다"
+    ],
+    "en": [
+      "Suppose \\(a,b\\) are both greatest elements of \\(S\\subseteq\\mathbb R\\). Why is \\(a=b\\)?",
+      "Each is a greatest element, so each bounds the other from above.",
+      "\\(a\\le b\\) and \\(b\\le a\\)",
+      "Both \\(a,b\\) are positive.",
+      "\\(S\\) is finite."
+    ]
+  },
+  "pf-unique.legacy-4": {
+    "source": [
+      "“해가 많아야 하나”에 추가해야 “정확히 하나”가 되는 조건은?",
+      "많아야 하나는 해가 0개일 가능성도 허용한다.",
+      "해의 존재",
+      "해의 부재",
+      "후보가 유한함"
+    ],
+    "en": [
+      "What condition must be added to “at most one solution” to obtain “exactly one solution”?",
+      "At most one allows the possibility of zero solutions.",
+      "Existence of a solution",
+      "Absence of a solution",
+      "Finiteness of the candidates"
+    ]
+  },
+  "pf-unique.legacy-5": {
+    "source": [
+      "아벨군일 필요 없이 항등원이 유일함을 증명한다. e,f가 항등원이면?",
+      "왼쪽과 오른쪽 항등 성질을 같은 곱에 적용한다.",
+      "ef=f이고 ef=e이다",
+      "ef가 항상 0이다",
+      "서로 통근하므로 반드시 같다"
+    ],
+    "en": [
+      "To prove uniqueness of the identity in a group, not necessarily abelian, what holds if \\(e,f\\) are identities?",
+      "Apply the left and right identity properties to the same product.",
+      "\\(ef=f\\) and \\(ef=e\\)",
+      "\\(ef\\) is always 0.",
+      "They must be equal because they commute."
+    ]
+  },
+  "pf-writing.legacy-1": {
+    "source": [
+      "“짝수의 합은 짝수”를 두 짝수에 대해 쓰려 한다. 올바른 시작은?",
+      "서로 다를 수 있는 임의의 두 입력을 표현해야 한다.",
+      "임의의 정수 a,b를 잡아 두 수를 2a,2b라 쓴다",
+      "두 수 모두를 같은 기호 2a로 쓴다",
+      "2와 4만 고른다"
+    ],
+    "en": [
+      "What is a correct way to begin a proof that the sum of two even integers is even?",
+      "Represent arbitrary inputs that may be distinct.",
+      "Choose arbitrary integers \\(a,b\\) and write the two numbers as \\(2a,2b\\).",
+      "Write both numbers using the same symbol \\(2a\\).",
+      "Choose only 2 and 4."
+    ]
+  },
+  "pf-writing.legacy-2": {
+    "source": [
+      "“그러므로 d가 m을 나눈다” 직전에 쓰기에 충분한 식은?",
+      "결론에 필요한 증인의 범위를 명시한다.",
+      "m=dk이고 k는 정수이다",
+      "m=dk이고 k는 실수이다",
+      "d와 m이 양수이다"
+    ],
+    "en": [
+      "Which statement suffices immediately before concluding that \\(d\\) divides \\(m\\)?",
+      "Specify the domain of the witness required for the conclusion.",
+      "\\(m=dk\\), where \\(k\\) is an integer.",
+      "\\(m=dk\\), where \\(k\\) is real.",
+      "\\(d,m\\) are positive."
+    ]
+  },
+  "pf-writing.legacy-3": {
+    "source": [
+      "새 기호 x의 의미를 가장 명확히 지정하는 문장은?",
+      "대상과 범위, 임의성 여부를 독자에게 알려준다.",
+      "임의의 실수 x>0을 잡자",
+      "x가 분명하다",
+      "x는 특별하다"
+    ],
+    "en": [
+      "Which sentence most clearly specifies the meaning of a new symbol \\(x\\)?",
+      "Tell the reader the object, its domain and whether it is arbitrary.",
+      "Let \\(x>0\\) be an arbitrary real number.",
+      "\\(x\\) is obvious.",
+      "\\(x\\) is special."
+    ]
+  },
+  "pf-writing.legacy-4": {
+    "source": [
+      "정리의 가정이 x≠0이다. 어느 계산에서 이 가정의 사용을 밝혀야 하는가?",
+      "0으로 나누는 연산을 피해야 한다.",
+      "양변을 x로 나눌 때",
+      "양변에 x를 더할 때",
+      "양변에서 1을 뺄 때"
+    ],
+    "en": [
+      "A theorem assumes \\(x\\ne0\\). In which calculation should the use of this assumption be made explicit?",
+      "Division by zero must be avoided.",
+      "When dividing both sides by \\(x\\)",
+      "When adding \\(x\\) to both sides",
+      "When subtracting 1 from both sides"
+    ]
+  },
+  "pf-writing.legacy-5": {
+    "source": [
+      "수식 줄마다 동치 기호를 쓰려면?",
+      "제곱 같은 변형은 추가 해를 도입할 수 있다.",
+      "각 변형이 양방향으로 성립해야 한다",
+      "최종 수치만 맞으면 된다",
+      "한 방향의 함의면 충분하다"
+    ],
+    "en": [
+      "What is required to use an equivalence symbol at every line of a calculation?",
+      "Transformations such as squaring may introduce extraneous solutions.",
+      "Each transformation must hold in both directions.",
+      "Only the final numerical value must be correct.",
+      "A one-way implication suffices."
+    ]
+  },
+  "pf-def.legacy-1": {
+    "source": [
+      "“λ가 고유값”의 정의에서 빠지면 안 되는 조건은?",
+      "영벡터를 허용하면 모든 λ가 조건을 만족한다.",
+      "Av=λv인 v가 영벡터가 아니다",
+      "A가 영행렬이 아니다",
+      "λ가 0이 아니다"
+    ],
+    "en": [
+      "Which condition must not be omitted from the definition of an eigenvalue \\(\\lambda\\)?",
+      "If the zero vector were allowed, every \\(\\lambda\\) would satisfy the condition.",
+      "The vector \\(v\\) satisfying \\(Av=\\lambda v\\) is nonzero.",
+      "\\(A\\) is not the zero matrix.",
+      "\\(\\lambda\\ne0\\)."
+    ]
+  },
+  "pf-def.legacy-2": {
+    "source": [
+      "“소수”의 정의에서 1을 제외하는 조건은?",
+      "1은 양의 약수가 하나뿐이다.",
+      "1보다 큰 자연수이며 양의 약수가 정확히 두 개다",
+      "자기 자신으로 나뉜다",
+      "양의 약수가 있다"
+    ],
+    "en": [
+      "Which condition in the definition of a prime excludes 1?",
+      "The number 1 has only one positive divisor.",
+      "It is a natural number greater than 1 with exactly two positive divisors.",
+      "It is divisible by itself.",
+      "It has a positive divisor."
+    ]
+  },
+  "pf-def.legacy-3": {
+    "source": [
+      "실수집합 S의 상한 u의 정의에서 u가 상계라는 조건 외에 필요한 것은?",
+      "상한은 상계 중 가장 작다.",
+      "모든 상계 v에 대해 u≤v",
+      "u가 S의 원소",
+      "S의 모든 원소가 u와 같다"
+    ],
+    "en": [
+      "In defining the supremum \\(u\\) of a real set \\(S\\), what is required besides \\(u\\) being an upper bound?",
+      "The supremum is the least upper bound.",
+      "For every upper bound \\(v\\), \\(u\\le v\\).",
+      "\\(u\\in S\\).",
+      "All elements of \\(S\\) equal \\(u\\)."
+    ]
+  },
+  "pf-def.legacy-4": {
+    "source": [
+      "함수 f의 정의역에서 '임의의 x'라고 할 때 허용 범위는?",
+      "전칭 명제의 의미는 대상의 범위에 의존한다.",
+      "지정한 정의역 전체",
+      "모든 수학적 대상",
+      "f의 공역만"
+    ],
+    "en": [
+      "When one says “arbitrary \\(x\\)” in the domain of a function \\(f\\), what is the permitted range?",
+      "The meaning of a universal statement depends on its domain.",
+      "The entire specified domain",
+      "All mathematical objects",
+      "Only the codomain of \\(f\\)"
+    ]
+  },
+  "pf-def.legacy-5": {
+    "source": [
+      "새 정의가 a와 b를 동치로 규정한다. 정의를 펼칠 때 가능한 추론은?",
+      "정의에 의한 동치는 양쪽 방향의 대체를 허용한다.",
+      "a에서 b, b에서 a 모두",
+      "a에서 b만",
+      "b에서 a만"
+    ],
+    "en": [
+      "A new definition declares \\(a\\) and \\(b\\) equivalent. Which deductions may be made by unpacking the definition?",
+      "Equivalence by definition permits substitution in both directions.",
+      "Both from \\(a\\) to \\(b\\) and from \\(b\\) to \\(a\\)",
+      "Only from \\(a\\) to \\(b\\)",
+      "Only from \\(b\\) to \\(a\\)"
+    ]
+  },
+  "pf-reading.legacy-1": {
+    "source": [
+      "롤의 정리에서 f(a)=f(b)인데도 바로 적용할 수 없는 예는?",
+      "첫 예는 열린 구간 내부의 0에서 미분 가능하지 않다.",
+      "[−1,1]에서 f(x)=abs(x)",
+      "[−1,1]에서 f(x)=x²",
+      "[−1,1]에서 상수함수"
+    ],
+    "en": [
+      "Which example satisfies \\(f(a)=f(b)\\) but does not permit direct application of Rolle's theorem?",
+      "The first function is not differentiable at 0 in the interior of the interval.",
+      "\\(f(x)=\\lvert x\\rvert\\) on \\([-1,1]\\)",
+      "\\(f(x)=x^2\\) on \\([-1,1]\\)",
+      "A constant function on \\([-1,1]\\)"
+    ]
+  },
+  "pf-reading.legacy-2": {
+    "source": [
+      "“P이면 Q”라는 정리를 읽었다. Q를 알고 P를 결론내리려면?",
+      "Q가 P의 필요조건이라고 해서 충분조건인 것은 아니다.",
+      "역방향 Q⇒P의 별도 근거",
+      "같은 정리를 한 번 더 적용",
+      "P를 새 기호로 바꾸기"
+    ],
+    "en": [
+      "Having read a theorem “If \\(P\\), then \\(Q\\),” what is needed to conclude \\(P\\) from \\(Q\\)?",
+      "Being necessary for \\(P\\) does not make \\(Q\\) sufficient for \\(P\\).",
+      "A separate justification of \\(Q\\Rightarrow P\\)",
+      "Apply the same theorem again.",
+      "Replace \\(P\\) with a new symbol."
+    ]
+  },
+  "pf-reading.legacy-3": {
+    "source": [
+      "본문이 “WLOG a≤b”라고 할 때 확인할 사항은?",
+      "대칭성이 있어야 반대 순서의 경우가 포함된다.",
+      "두 변수를 교환해도 문제의 가정과 결론이 보존된다",
+      "두 변수가 반드시 같다",
+      "두 변수가 양수다"
+    ],
+    "en": [
+      "What should be checked when a text says “WLOG \\(a\\le b\\)”?",
+      "Symmetry is needed to cover the opposite ordering.",
+      "Interchanging the two variables preserves the hypotheses and conclusion.",
+      "The two variables must be equal.",
+      "Both variables are positive."
+    ]
+  },
+  "pf-reading.legacy-4": {
+    "source": [
+      "“충분히 큰 n에 대해”라는 문장을 양화하면?",
+      "한 임계값 뒤의 전체 꼬리 구간을 뜻한다.",
+      "어떤 N이 있어 모든 n≥N에 성립",
+      "모든 n≥1에 성립",
+      "단 하나의 n에서 성립"
+    ],
+    "en": [
+      "How is “for sufficiently large \\(n\\)” expressed with quantifiers?",
+      "It refers to the entire tail beyond a threshold.",
+      "There exists \\(N\\) such that the statement holds for every \\(n\\ge N\\).",
+      "It holds for every \\(n\\ge1\\).",
+      "It holds for exactly one \\(n\\)."
+    ]
+  },
+  "pf-reading.legacy-5": {
+    "source": [
+      "앞 줄에서 x²=y²를 얻었다. 다음 줄 x=y를 정당화할 추가 조건은?",
+      "음이 아닌 반직선에서는 제곱 함수가 단사이다.",
+      "x와 y가 모두 음이 아닌 실수이다",
+      "x와 y가 실수이다",
+      "x와 y가 모두 0이 아니다"
+    ],
+    "en": [
+      "From \\(x^2=y^2\\), what additional condition justifies concluding \\(x=y\\)?",
+      "The square function is injective on the nonnegative half-line.",
+      "Both \\(x,y\\) are nonnegative real numbers.",
+      "\\(x,y\\) are real numbers.",
+      "Both \\(x,y\\) are nonzero."
+    ]
+  },
+  "pf-heuristic.legacy-1": {
+    "source": [
+      "1부터 n까지의 합을 추측할 때 처음과 끝을 짝지으면 각 쌍의 합은?",
+      "1+n, 2+(n−1) 등이 같은 값을 준다.",
+      "n+1",
+      "n",
+      "2n"
+    ],
+    "en": [
+      "When guessing the sum from 1 to \\(n\\) by pairing the first and last terms, what is each pair's sum?",
+      "The sums \\(1+n,\\ 2+(n-1)\\), and so on, have the same value.",
+      "\\(n+1\\)",
+      "\\(n\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "pf-heuristic.legacy-2": {
+    "source": [
+      "체스판에서 같은 색인 서로 다른 두 칸을 제거했다. 도미노 타일링의 불가능성을 시험할 유용한 불변량은?",
+      "도미노 하나는 색이 서로 다른 두 칸을 덮는다.",
+      "남은 두 색 칸 수의 차",
+      "칸의 번호 합",
+      "체스판의 대각선 길이"
+    ],
+    "en": [
+      "Two distinct squares of the same color are removed from a chessboard. Which invariant is useful for testing whether domino tiling is impossible?",
+      "Each domino covers two squares of different colors.",
+      "The difference between the remaining numbers of squares of the two colors",
+      "The sum of the square numbers",
+      "The length of a diagonal"
+    ]
+  },
+  "pf-heuristic.legacy-3": {
+    "source": [
+      "방정식을 제곱해 후보 해를 구한 뒤 '되돌아보기'에서 해야 할 일은?",
+      "제곱으로 부호 정보가 사라져 가짜 해가 생길 수 있다.",
+      "원래 방정식에 대입한다",
+      "항상 두 해를 모두 채택한다",
+      "한 해를 임의로 버린다"
+    ],
+    "en": [
+      "After obtaining candidate solutions by squaring an equation, what should one do when looking back?",
+      "Squaring loses sign information and can introduce extraneous solutions.",
+      "Substitute them into the original equation.",
+      "Always accept both solutions.",
+      "Arbitrarily discard one solution."
+    ]
+  },
+  "pf-heuristic.legacy-4": {
+    "source": [
+      "n개 직선이 평면을 몇 영역으로 나누는지 구한다. 이전 경우와 연결하는 접근은?",
+      "한 요소를 추가할 때의 변화로 점화식을 얻는다.",
+      "마지막 직선이 기존 영역 몇 개를 둘로 나누는지 센다",
+      "모든 그림의 겉넓이를 잰다",
+      "직선의 길이를 더한다"
+    ],
+    "en": [
+      "To determine the number of regions formed by \\(n\\) lines in the plane, how can one relate this to the preceding case?",
+      "A recurrence follows from the change when one object is added.",
+      "Count how many existing regions the last line divides into two.",
+      "Measure the area of every figure.",
+      "Add the lengths of the lines."
+    ]
+  },
+  "pf-heuristic.legacy-5": {
+    "source": [
+      "비둘기집을 찾으려 한다. 정수 다섯 개 중 둘의 차가 4의 배수임을 보일 분류 기준은?",
+      "네 나머지류에 다섯 정수를 넣으면 같은 류가 겹친다.",
+      "4로 나눈 나머지",
+      "양수와 음수의 개수만",
+      "정수의 절댓값"
+    ],
+    "en": [
+      "Which classification applies the pigeonhole principle to show that two of five integers differ by a multiple of 4?",
+      "Five integers placed into four residue classes must share a class.",
+      "Residue modulo 4",
+      "Only the numbers of positive and negative integers",
+      "Absolute value"
+    ]
+  },
+  "pf-pythagoras.legacy-1": {
+    "source": [
+      "직각삼각형 두 직각변이 5,12이면 빗변 길이는?",
+      "25+144=169이다.",
+      "13",
+      "17",
+      "√119"
+    ],
+    "en": [
+      "A right triangle has legs 5 and 12. What is the length of its hypotenuse?",
+      "\\(25+144=169\\).",
+      "13",
+      "17",
+      "\\(\\sqrt{119}\\)"
+    ]
+  },
+  "pf-pythagoras.legacy-2": {
+    "source": [
+      "세 변이 6,8,10인 삼각형이 직각임을 보일 때 쓰는 정리는?",
+      "6²+8²=10²에서 직각을 추론하는 방향은 역이다.",
+      "피타고라스 정리의 역",
+      "닮음의 정의만",
+      "삼각부등식만"
+    ],
+    "en": [
+      "Which theorem is used to show that a triangle with sides 6, 8 and 10 is right-angled?",
+      "Inferring a right angle from \\(6^2+8^2=10^2\\) is the converse direction.",
+      "The converse of the Pythagorean theorem",
+      "Only the definition of similarity",
+      "Only the triangle inequality"
+    ]
+  },
+  "pf-pythagoras.legacy-3": {
+    "source": [
+      "좌표점 (1,2)와 (4,6)의 유클리드 거리는?",
+      "가로와 세로 차가 3,4인 직각삼각형을 만든다.",
+      "5",
+      "7",
+      "25"
+    ],
+    "en": [
+      "What is the Euclidean distance between \\((1,2)\\) and \\((4,6)\\)?",
+      "The horizontal and vertical differences form the legs of lengths 3 and 4.",
+      "5",
+      "7",
+      "25"
+    ]
+  },
+  "pf-pythagoras.legacy-4": {
+    "source": [
+      "직각변 a,b, 빗변 c인 삼각형 네 개를 한 변 a+b인 정사각형에 배치한다. 중앙 정사각형 넓이는?",
+      "각 삼각형 넓이 ab/2를 네 번 뺀다.",
+      "(a+b)²−2ab",
+      "(a+b)²−4ab",
+      "(a+b)²−ab"
+    ],
+    "en": [
+      "Four right triangles with legs \\(a,b\\) and hypotenuse \\(c\\) are arranged in a square of side \\(a+b\\). What is the area of the central square?",
+      "Subtract the area \\(ab/2\\) of each of the four triangles.",
+      "\\((a+b)^2-2ab\\)",
+      "\\((a+b)^2-4ab\\)",
+      "\\((a+b)^2-ab\\)"
+    ]
+  },
+  "pf-pythagoras.legacy-5": {
+    "source": [
+      "삼각형의 가장 긴 변 c에 대해 c²>a²+b²일 때 그 맞은각은?",
+      "코사인 법칙에서 cos C가 음수이다.",
+      "둔각",
+      "직각",
+      "예각"
+    ],
+    "en": [
+      "If the longest side \\(c\\) of a triangle satisfies \\(c^2>a^2+b^2\\), what kind of angle is opposite it?",
+      "By the law of cosines, \\(\\cos C\\) is negative.",
+      "Obtuse",
+      "Right",
+      "Acute"
+    ]
   }
 });
