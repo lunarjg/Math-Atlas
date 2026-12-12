@@ -28,7 +28,7 @@ async function main() {
     async function open(page) {
       await page.goto(origin);
       await page.locator('body[data-ready]').waitFor();
-      await page.click('#btnFriends');
+      await page.click(await page.isVisible('#hubFriends')?'#hubFriends':'#btnFriends');
     }
     await Promise.all([open(alice), open(bob)]);
     await online(alice).locator('form').first().waitFor();
@@ -95,11 +95,18 @@ async function main() {
     await expectText(bob, '레벨 비공개');
     assert.equal(requests.filter(r => r.url().endsWith('/api/profile')).length, 0);
     const ranks=async page=>{
-      await btn(page,'레벨 랭킹').click();
+      assert.equal(await online(page).getByRole('button',{name:/레벨 랭킹|로그아웃/}).count(),0);
+      await page.click('#panelClose');
+      await page.evaluate(()=>MA.app.showHub(true));
+      await page.click('#hubRanking');
       await page.locator('.level-board:not([aria-busy]) [data-board=all]').waitFor();
       assert.equal(await page.locator('.online-add').count(),0);
     };
-    const back=async page=>{await page.click('#panelBack');await page.locator('.friend-panel .friends-heading').waitFor()};
+    const back=async page=>{
+      await page.click('#panelClose');
+      await page.click('#hubFriends');
+      await page.locator('.friend-panel .friends-heading').waitFor();
+    };
     await ranks(bob); await btn(bob,'친구').click();
     await expectText(bob, '레벨을 공개하지 않은 친구 1명은 순위에 없어요.');
     await ranks(alice);
@@ -111,6 +118,7 @@ async function main() {
     await refresh(bob);
 
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
+    assert.equal(await bob.locator('.rank-row + .rank-row').first().evaluate(row=>getComputedStyle(row,'::before').height),'2px');
     await back(bob); await back(alice);
     assert.equal(await bob.locator('.friend-portrait img').count(),1);
     await bob.locator('.online-person small', { hasText: '0 XP' }).waitFor();
@@ -187,14 +195,21 @@ async function main() {
       assert.equal((await read(phone)).progress.cloak,'lake','offline changes survive reload and retry');
       await phone.close();
     }
-    await btn(alice, '로그아웃').click();
-    await expectText(alice, '로그아웃했어요.');
+    await alice.click('#panelClose');
+    await alice.click('#hubSettings');
+    await alice.locator('#settingsSignOut.primary').click();
+    await alice.locator('#dialogWrap [data-dialog=true]').click();
+    await alice.locator('#intro-username').waitFor();
+    await btn(alice,'계정 없이 시작').click();
+    await alice.locator('#intro').waitFor({state:'detached'});
+    await alice.click('#hubFriends');
+    await alice.getByLabel('계정 아이디').waitFor();
     assert.equal(await alice.evaluate(()=>MA.app.map.level.total),0,'logout restores the untouched guest save');
     // "Remember me" in the panel: on by default after signing up, so the username is filled in.
     assert.equal(await alice.getByLabel('계정 아이디').inputValue(), 'test_alice', 'the panel fills in a remembered username');
     assert.ok(await alice.locator('#onlineRemember').isChecked());
     await alice.locator('#onlineRemember').uncheck();
-    await alice.getByLabel('비밀번호').fill(password);
+    await online(alice).getByLabel('비밀번호').fill(password);
     const [loginRequest] = await Promise.all([
       alice.waitForRequest(r => r.url().endsWith('/api/login')),
       btn(alice, '로그인').click(),

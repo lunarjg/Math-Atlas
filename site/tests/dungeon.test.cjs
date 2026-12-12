@@ -11,6 +11,7 @@ const skipTitle = require('./skip-title.cjs');
   try {
     const page = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
     await skipTitle(page);
+    await page.addInitScript(()=>localStorage.setItem('math-atlas-settings-v1',JSON.stringify({bossSeconds:'120'})));
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
@@ -63,10 +64,12 @@ const skipTitle = require('./skip-title.cjs');
     const field = 'field.combinatorics', area = 'continent.combinatorics';
     assert.equal(await card(area).locator('button').count(),0);
     assert.equal(await card('final').locator('button').count(),0);
-    async function enter(id) {
+    async function enter(id,extended=false) {
       const c = card(id);
       if (!await c.evaluate(d=>d.open)) await c.locator('summary').first().click();
       await c.locator('button').click();
+      assert.equal(await dialog.locator('#bossExtraTime').isChecked(),false);
+      if (extended) await dialog.locator('#bossExtraTime').check();
       await next();
     }
     await enter(field);
@@ -91,12 +94,16 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await total(),xp);
     await page.click('#panelClose');
     await page.click('#btnSettings');
-    await page.selectOption('#atlasBossSeconds','120');
+    assert.equal(await page.locator('#atlasBossSeconds').count(),0);
+    assert.equal(await page.evaluate(()=>{
+      MA.settings.set('bossSeconds','120');
+      return Object.hasOwn(MA.settings.prefs,'bossSeconds');
+    }),false);
     await page.evaluate(() => MA.app.openField('combinatorics'));
     let firstField=true;
     for (const [id, bonus] of [[field,100],[field,100],[area,1100]]) {
-      await enter(id);
-      assert.match(await dialog.locator('[role=timer]').textContent(),/^(119|120)초/);
+      await enter(id,firstField);
+      assert.match(await dialog.locator('[role=timer]').textContent(),firstField?/^(119|120)초/:/^(59|60)초/);
       const seen = new Set();
       for (let i=0; i<8; i++) {
         const q = await answer(page);

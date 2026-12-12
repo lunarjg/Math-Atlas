@@ -38,8 +38,8 @@
 
 .friend-panel > h3 { display:none }
 .friend-tabs { margin-top:16px }
-.friend-tabs, .friend-tools { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
-.friend-tabs button, .friend-actions button, .friend-tools button, .friends-heading button { min-height:44px; min-width:44px; padding:4px 6px; font-size:clamp(13px,3.6vw,16px) }
+.friend-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px }
+.friend-tabs button, .friend-actions button, .friends-heading button { min-height:44px; min-width:44px; padding:4px 6px; font-size:clamp(13px,3.6vw,16px) }
 .friend-tabs button { position:relative; padding:4px 1px }
 :lang(en) .friend-tabs button { font-size:clamp(11px,3.3vw,16px) }
 .friend-tabs [aria-selected=true] { background:var(--ink); color:var(--paper); border-image:none }
@@ -54,7 +54,13 @@
 .friend-actions { display:flex; gap:4px }
 .friend-actions button { max-width:110px }
 .friend-empty { padding:20px 10px; border:2px dashed var(--ink); text-align:center }
-.friend-tools { grid-template-columns:1fr 1fr; margin:12px 0 4px; padding-top:10px; border-top:2px solid var(--ink) }
+.friend-self { border-top:2px solid var(--ink); margin-top:12px; padding-top:6px }
+#settingsSignOut { min-height:46px; min-width:124px; margin-top:4px }
+.level-board .rank-row + .rank-row { position:relative }
+.level-board .rank-row + .rank-row::before {
+  content:''; position:absolute; left:-2px; right:-2px; top:-5px; height:2px;
+  background:var(--ink); opacity:.45; pointer-events:none;
+}
 @media(max-width:400px){
   [aria-labelledby=tab-incoming] .friend-actions { grid-column:1/-1 }
   [aria-labelledby=tab-incoming] .friend-actions button { flex:1; max-width:none }

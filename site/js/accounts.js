@@ -463,18 +463,11 @@ MA.accounts = (() => {
       if (!rankOnly) {
         const {nick,username}=session.user;
         const identity=h('strong',null,(nick||t('닉네임 미설정','No nickname'))+' · @'+username);
-        const signOut=button(t('로그아웃','Sign out'),()=>run(async()=>{
-          await logout();
-          session=null; lists=null; tab='friends'; auth(false);
-          return t('로그아웃했어요.','Signed out.');
-        }));
         if (!nick) {
-          body.replaceChildren(h('div',{class:'row'},identity,signOut),renameForm());
+          body.replaceChildren(identity,renameForm());
           return;
         }
         body.replaceChildren(...friendsView(friendSearch()),
-          h('div',{class:'friend-tools'},
-            button(t('레벨 랭킹','Level ranking'),()=>A.openPanel(()=>panel(A,true),true)),signOut),
           h('div',{class:'friend-self'},identity,renameForm()));
         return;
       }

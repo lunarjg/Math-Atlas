@@ -98,8 +98,6 @@
           ui.hideTip();
           measureInsets();
         }),
-      choice('atlasBossSeconds', t('보스전 제한 시간', 'Boss timer'), prefs.bossSeconds,
-        [['60', t('기본 · 60초', 'Standard · 60s')], ['120', t('연장 · 120초', 'Extended · 120s')]], value => set('bossSeconds', value)),
       choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
         MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
       h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
@@ -121,7 +119,7 @@
       user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
         : h('p', null, t('로그인하지 않았어요. 진행 상황은 이 기기에 저장돼요.', 'Not signed in. Progress is saved on this device.')),
       h('div', { class: 'row' }, user
-        ? h('button', { class: 'px-btn', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
+        ? h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
         : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
     ];
   }

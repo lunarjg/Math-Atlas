@@ -10,7 +10,8 @@
   renames. Sharing XP and joining the ranking remain separate choices.
 - The upper-left trophy opens the global and friends leaderboards. Friends now has
   separate list, add and inbox tabs. Accepted friends see an avatar and nickname.
-  Levels are opt-in. Requests are accepted, declined or cancelled by stable identity.
+  Levels are opt-in. Ranking rows have separators. Sign out under Settings → Account.
+  Requests are accepted, declined or cancelled by stable identity.
 - Private game progress is persisted in `game_saves`. Device-only saves remain in place.
   Use Settings to copy an existing local game into an empty account on the same origin.
   The Data panel no longer exports or imports JSON. A stale device cannot overwrite a
@@ -53,7 +54,9 @@ The translation integration branch, question content and deployment configuratio
   Reserve a distinct canonical prompt per book by maximum matching, then add unique spares.
   No spare is guaranteed. Once HP reaches zero, only missing seals remain in play.
   Exhausting the deck, leaving or reloading ends the attempt. No checkpoint or background
-  timeout cascade. Settings offer 60 or 120 seconds per boss question, with untimed feedback.
+  timeout cascade. The default is 60 seconds per boss question. The old Settings preference
+  is ignored. A one-encounter accessibility option on entry allows 120 seconds.
+  Feedback and chapter questions remain untimed.
 - Progress v1 gains optional `bossWins`. Unique scoped IDs determine the first-win wallet and
   level bonus. Chapter records, book completion, field XP and prerequisites stay independent.
   Current field/continent/final bonuses are 100/1000/2000 XP. Gold and diamonds are displayed.
@@ -181,7 +184,7 @@ profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.ht
 `python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
 
 The mobile viewport test plays Stewart 1, checks a short pool, forces one boss timeout by
-advancing the browser clock, selects extended time, defeats the Combinatorics field twice and
+advancing the browser clock, selects extra time for one encounter, defeats the Combinatorics field twice and
 the island once, then reloads at 1,115 XP. All covered encounter decks run in pure tests.
 The final victory test uses a separate one-book fixture. The actual final remains locked.
 The loot browser test forces a drop, checks zero replay XP, equips the weapon and cloak, reloads,
