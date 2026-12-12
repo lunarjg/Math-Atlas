@@ -23,16 +23,16 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 5864,
-    "assignedDistinctPrompts": 5718,
+    "assignedIds": 5869,
+    "assignedDistinctPrompts": 5723,
     "assignedDistinctRole": {
-      "chapter": 4145,
+      "chapter": 4150,
       "shared": 1292,
       "synthesis": 281
     },
     "assignedBossWritten": 467,
-    "unassignedIds": 63,
-    "unassignedDistinctPrompts": 62,
+    "unassignedIds": 58,
+    "unassignedDistinctPrompts": 57,
     "fieldsWithFifteenCandidates": 51
   },
   "byBook": [

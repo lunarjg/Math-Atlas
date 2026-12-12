@@ -3927,4 +3927,17 @@ MA.challenge.registerKinds({
   "dg01b.petersen-s9-parallel-forms.q02": "calculation",
   "dg01b.petersen-s9-parallel-forms.q03": "theorem"
 });
+
+// The coastal pass ran while these stages were unassigned. Apply only its
+// existing anchors for the stages just created, without changing other banks.
+const coastal = MA.coast?.fields.get("diff-geom");
+if (coastal) {
+  for (const key of ["carmo-rg/10", "carmo-rg/12", "carmo-rg/13", "chavel/6", "chavel/7", "chavel/8", "chavel/9", "cheeger-ebin/2", "cheeger-ebin/3", "cheeger-ebin/6", "cheeger-ebin/7", "cheeger-ebin/8", "cheeger-ebin/9", "jost/7", "jost/8", "jost/11", "kn1/2", "kn1/6", "kn2/8", "kn2/9", "kn2/10", "kn2/11", "lee-riem/10", "lee-riem/11", "oneill/2", "oneill/3", "oneill/4", "petersen/4", "petersen/6", "petersen/9"]) {
+    const [book, stage] = key.split('/');
+    const n = Number(stage);
+    const current = new Set(MA.challenge.chapterTopics(book,n));
+    const topics = [...coastal.anchors].filter(([topic, stages]) => stages.includes(key) && !current.has(topic)).map(([topic]) => topic);
+    if (topics.length) MA.challenge.supplement(book,n,topics);
+  }
+}
 })();
