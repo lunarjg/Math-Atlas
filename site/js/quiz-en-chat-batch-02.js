@@ -640,5 +640,645 @@ MA.quizEnglish.register({
       "Only the main effect of \\(A\\)",
       "No lower-order terms are required."
     ]
+  },
+  "pr-smooth.legacy-1": {
+    "source": [
+      "커널 밀도추정에서 대역폭 h를 크게 하면 일반적으로 곡선은 어떻게 되는가?",
+      "각 관측치의 질량을 넓은 구간에 퍼뜨린다.",
+      "더 매끄러워진다",
+      "관측점마다 더 뾰족해진다",
+      "항상 수평선이 된다"
+    ],
+    "en": [
+      "What generally happens to the curve in kernel density estimation as the bandwidth \\(h\\) increases?",
+      "The mass of each observation is spread over a wider interval.",
+      "It becomes smoother.",
+      "It becomes more peaked at each observation.",
+      "It always becomes horizontal."
+    ]
+  },
+  "pr-smooth.legacy-2": {
+    "source": [
+      "∫K=1인 커널로 f̂(x)=ΣK((x−Xᵢ)/h)/(nh)를 만든다. h>0일 때 f̂의 전체 적분은?",
+      "치환적분으로 각 항의 적분이 1/n이 된다.",
+      "1",
+      "h",
+      "n"
+    ],
+    "en": [
+      "For a kernel with \\(\\int K=1\\), define \\(\\hat f(x)=\\sum_i K((x-X_i)/h)/(nh)\\). What is the integral of \\(\\hat f\\) over its entire domain when \\(h>0\\)?",
+      "By substitution, the integral of each term is \\(1/n\\).",
+      "\\(1\\)",
+      "\\(h\\)",
+      "\\(n\\)"
+    ]
+  },
+  "pr-smooth.legacy-3": {
+    "source": [
+      "나타라야–왓슨 회귀 추정값은 무엇의 가중평균인가?",
+      "목표 x와 가까운 Xᵢ에 큰 커널 가중치를 주어 대응하는 Yᵢ를 평균한다.",
+      "반응변수 Yᵢ",
+      "설명변수의 순위만",
+      "반응변수의 분산만"
+    ],
+    "en": [
+      "The Nadaraya–Watson regression estimate is a weighted average of what?",
+      "Assign greater kernel weights to \\(X_i\\) near the target \\(x\\) and average the corresponding \\(Y_i\\).",
+      "The response variables \\(Y_i\\)",
+      "Only the ranks of the explanatory variables",
+      "Only the variance of the response"
+    ]
+  },
+  "pr-smooth.legacy-4": {
+    "source": [
+      "히스토그램에서 구간 폭이 0.5이고 해당 구간의 상대도수가 0.2이다. 밀도 높이는?",
+      "막대 넓이가 상대도수가 되어야 하므로 높이는 상대도수/폭이다.",
+      "0.4",
+      "0.1",
+      "0.7"
+    ],
+    "en": [
+      "A histogram bin has width 0.5 and relative frequency 0.2. What is its density height?",
+      "The area of the bar must equal its relative frequency, so its height is the relative frequency divided by the width.",
+      "\\(0.4\\)",
+      "\\(0.1\\)",
+      "\\(0.7\\)"
+    ]
+  },
+  "pr-smooth.legacy-5": {
+    "source": [
+      "대역폭 선택의 교차검증에서 관측치를 하나씩 제외하는 이유는?",
+      "같은 점으로 적합하고 평가할 때 생기는 지나친 낙관을 줄인다.",
+      "제외한 점에서 새 자료 예측오차를 가늠하기 위해",
+      "표본크기를 1로 만들기 위해",
+      "모든 대역폭을 같게 만들기 위해"
+    ],
+    "en": [
+      "Why are observations omitted one at a time in cross-validation for bandwidth selection?",
+      "This reduces the excessive optimism that arises when the same point is used for both fitting and evaluation.",
+      "To estimate prediction error on new data using the omitted point",
+      "To reduce the sample size to 1",
+      "To make all bandwidths equal"
+    ]
+  },
+  "pr-orthosmooth.legacy-1": {
+    "source": [
+      "정규직교계 φⱼ에서 함수 f의 j번째 푸리에 계수는?",
+      "직교 투영 계수는 해당 단위 기저함수와의 내적으로 계산한다.",
+      "f와 φⱼ의 내적",
+      "f의 최댓값",
+      "φⱼ의 분산"
+    ],
+    "en": [
+      "What is the \\(j\\)-th Fourier coefficient of a function \\(f\\) in an orthonormal system \\(\\phi_j\\)?",
+      "An orthogonal projection coefficient is computed as the inner product with the corresponding unit basis function.",
+      "The inner product of \\(f\\) and \\(\\phi_j\\)",
+      "The maximum of \\(f\\)",
+      "The variance of \\(\\phi_j\\)"
+    ]
+  },
+  "pr-orthosmooth.legacy-2": {
+    "source": [
+      "정규직교 기저에서 함수의 처음 m개 계수만 남긴 근사의 제곱 L² 절단오차는? (완비기저)",
+      "서로 직교하는 잔여 성분에 피타고라스 항등식을 적용한다.",
+      "버린 계수들의 제곱합",
+      "남긴 계수들의 합",
+      "버린 계수들의 단순 합"
+    ],
+    "en": [
+      "For a complete orthonormal basis, what is the squared \\(L^2\\) truncation error of the approximation retaining only the first \\(m\\) coefficients of a function?",
+      "Apply the Pythagorean identity to the mutually orthogonal residual components.",
+      "The sum of squares of the discarded coefficients",
+      "The sum of the retained coefficients",
+      "The simple sum of the discarded coefficients"
+    ]
+  },
+  "pr-orthosmooth.legacy-3": {
+    "source": [
+      "밀도 f에서 독립 표본 Xᵢ를 얻었다. 계수 ∫φⱼ(x)f(x)dx의 자연스러운 경험 추정량은?",
+      "이 계수는 f에 대한 기저함수 값의 기댓값이다.",
+      "φⱼ(Xᵢ)의 표본평균",
+      "φⱼ(Xᵢ)의 최솟값",
+      "Xᵢ의 표본분산"
+    ],
+    "en": [
+      "An independent sample \\(X_i\\) is drawn from a density \\(f\\). What is a natural empirical estimator of the coefficient \\(\\int\\phi_j(x)f(x)\\,dx\\)?",
+      "The coefficient is the expectation of the basis function under \\(f\\).",
+      "The sample mean of \\(\\phi_j(X_i)\\)",
+      "The minimum of \\(\\phi_j(X_i)\\)",
+      "The sample variance of \\(X_i\\)"
+    ]
+  },
+  "pr-orthosmooth.legacy-4": {
+    "source": [
+      "직교급수 평활화에서 고주파 항을 잘라 내면 어떤 효과가 있는가?",
+      "빠르게 진동하는 성분을 제거하면서 더 매끄러운 근사를 얻는다.",
+      "미세한 진동이 줄어든다",
+      "가장 낮은 주파수만 사라진다",
+      "표본수가 증가한다"
+    ],
+    "en": [
+      "What effect does truncating high-frequency terms have in orthogonal-series smoothing?",
+      "Removing rapidly oscillating components produces a smoother approximation.",
+      "Fine-scale oscillations are reduced.",
+      "Only the lowest frequency disappears.",
+      "The sample size increases."
+    ]
+  },
+  "pr-orthosmooth.legacy-5": {
+    "source": [
+      "계수 0.2에 절댓값 0.3의 하드 임계값을 적용한다. 결과는?",
+      "하드 임계처리는 크기가 문턱값에 미달하는 계수를 0으로 만든다.",
+      "0",
+      "0.2",
+      "−0.1"
+    ],
+    "en": [
+      "Apply a hard threshold of absolute magnitude 0.3 to a coefficient of 0.2. What is the result?",
+      "Hard thresholding sets coefficients with magnitude below the threshold to zero.",
+      "\\(0\\)",
+      "\\(0.2\\)",
+      "\\(-0.1\\)"
+    ]
+  },
+  "pr-classify.legacy-1": {
+    "source": [
+      "0–1 손실에서 클래스 1의 조건부 확률이 0.62이다. 베이즈 분류기의 예측은?",
+      "확률이 1/2을 넘으므로 1을 고르는 편의 오분류 확률이 작다.",
+      "1",
+      "0",
+      "0.62라는 새 클래스"
+    ],
+    "en": [
+      "Under 0–1 loss, the conditional probability of class 1 is 0.62. What does the Bayes classifier predict?",
+      "Since the probability exceeds \\(1/2\\), choosing class 1 has a smaller misclassification probability.",
+      "\\(1\\)",
+      "\\(0\\)",
+      "A new class labeled 0.62"
+    ]
+  },
+  "pr-classify.legacy-2": {
+    "source": [
+      "클래스 사후확률이 0.2, 0.5, 0.3이다. 이 지점의 최소 조건부 오분류 확률은?",
+      "가장 큰 사후확률 0.5의 클래스를 예측하면 나머지 확률이 오류가 된다.",
+      "0.5",
+      "0.2",
+      "0.3"
+    ],
+    "en": [
+      "The class posterior probabilities are 0.2, 0.5, and 0.3. What is the minimum conditional misclassification probability at this point?",
+      "Predicting the class with the largest posterior probability, 0.5, leaves the remaining probability as error.",
+      "\\(0.5\\)",
+      "\\(0.2\\)",
+      "\\(0.3\\)"
+    ]
+  },
+  "pr-classify.legacy-3": {
+    "source": [
+      "3-최근접 이웃의 라벨이 A,B,B이다. 동일 가중 다수결의 예측은?",
+      "이웃 세 개 중 두 개가 B에 표를 준다.",
+      "B",
+      "A",
+      "분류 불가"
+    ],
+    "en": [
+      "The three nearest neighbors have labels A, B, B. What is the prediction under equally weighted majority voting?",
+      "Two of the three neighbors vote for B.",
+      "B",
+      "A",
+      "Classification is impossible."
+    ]
+  },
+  "pr-classify.legacy-4": {
+    "source": [
+      "검증자료 100개 중 양성 20개, 그중 15개를 양성으로 분류했다. 민감도는?",
+      "민감도는 실제 양성 가운데 예측 양성의 비율로 15/20이다.",
+      "0.75",
+      "0.15",
+      "0.85"
+    ],
+    "en": [
+      "Of 100 validation observations, 20 are positive, and 15 of those are classified as positive. What is the sensitivity?",
+      "Sensitivity is the proportion of actual positives predicted positive, namely \\(15/20\\).",
+      "\\(0.75\\)",
+      "\\(0.15\\)",
+      "\\(0.85\\)"
+    ]
+  },
+  "pr-classify.legacy-5": {
+    "source": [
+      "거짓 음성 비용을 높이고 다른 조건을 고정한다. 양성 판정의 사후확률 문턱은 보통 어느 방향으로 이동하는가?",
+      "양성을 놓치는 손실이 커져 더 작은 양성 확률에서도 양성을 선택한다.",
+      "낮아진다",
+      "높아진다",
+      "반드시 1이 된다"
+    ],
+    "en": [
+      "Holding other conditions fixed, increase the cost of false negatives. In which direction does the posterior probability threshold for predicting positive usually move?",
+      "Missing a positive incurs greater loss, so a positive prediction is chosen even at lower positive probabilities.",
+      "It decreases.",
+      "It increases.",
+      "It must become 1."
+    ]
+  },
+  "pr-process.legacy-1": {
+    "source": [
+      "시점마다의 확률변수 Xₜ 전체를 무엇이라 하는가?",
+      "시간 등의 지표를 따라 정의된 확률변수들의 모음이다.",
+      "확률과정",
+      "우도비",
+      "분위수"
+    ],
+    "en": [
+      "What is the entire collection of random variables \\(X_t\\) indexed by time called?",
+      "It is a collection of random variables defined along an index such as time.",
+      "A stochastic process",
+      "A likelihood ratio",
+      "A quantile"
+    ]
+  },
+  "pr-process.legacy-2": {
+    "source": [
+      "비율 4의 포아송 과정에서 겹치지 않는 두 구간의 사건 수 사이의 관계는?",
+      "포아송 과정에는 독립 증분 성질이 있다.",
+      "독립이다",
+      "항상 같다",
+      "항상 합이 4다"
+    ],
+    "en": [
+      "In a Poisson process of rate 4, how are the event counts in two disjoint intervals related?",
+      "A Poisson process has independent increments.",
+      "They are independent.",
+      "They are always equal.",
+      "Their sum is always 4."
+    ]
+  },
+  "pr-process.legacy-3": {
+    "source": [
+      "독립 베르누이(1/2) 시행에서 시점 t까지의 성공 수를 Sₜ라 한다. Sₜ₊₁−Sₜ의 분포는?",
+      "증분은 바로 다음 한 시행의 지시값이다.",
+      "베르누이(1/2)",
+      "균등[0,1]",
+      "이항(t,1/2)"
+    ],
+    "en": [
+      "In independent Bernoulli(1/2) trials, let \\(S_t\\) be the number of successes through time \\(t\\). What is the distribution of \\(S_{t+1}-S_t\\)?",
+      "The increment is simply the indicator of the next trial.",
+      "Bernoulli(1/2)",
+      "Uniform on \\([0,1]\\)",
+      "Binomial\\((t,1/2)\\)"
+    ]
+  },
+  "pr-process.legacy-4": {
+    "source": [
+      "마르코프 과정에서 과거 전체를 알고 현재 상태도 알 때 다음 상태의 조건부 분포는 무엇으로 정해지는가?",
+      "마르코프 성질은 현재 상태에 조건화하면 추가 과거 정보가 필요 없다는 뜻이다.",
+      "현재 상태와 전이법칙",
+      "과거 최댓값만",
+      "무조건 정상분포"
+    ],
+    "en": [
+      "In a Markov process, if the entire past and current state are known, what determines the conditional distribution of the next state?",
+      "The Markov property means that no additional past information is needed after conditioning on the current state.",
+      "The current state and transition law",
+      "Only the past maximum",
+      "Always the stationary distribution"
+    ]
+  },
+  "pr-process.legacy-5": {
+    "source": [
+      "표준 브라운 운동 B에서 B(3)−B(1)의 분산은?",
+      "증분의 분산은 경과 시간 3−1이다.",
+      "2",
+      "3",
+      "4"
+    ],
+    "en": [
+      "For standard Brownian motion \\(B\\), what is the variance of \\(B(3)-B(1)\\)?",
+      "The variance of the increment is the elapsed time \\(3-1\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(4\\)"
+    ]
+  },
+  "pr-mixed.legacy-1": {
+    "source": [
+      "시간당 비율 2의 균질 포아송 과정에서 2시간 동안 도착 횟수가 정확히 1일 확률은?",
+      "평균 4의 포아송 변수가 1일 확률이다.",
+      "4exp(−4)",
+      "2exp(−2)",
+      "1−exp(−4)"
+    ],
+    "en": [
+      "For a homogeneous Poisson process with rate 2 per hour, what is the probability of exactly one arrival in two hours?",
+      "It is the probability that a Poisson random variable with mean 4 equals 1.",
+      "\\(4\\exp(-4)\\)",
+      "\\(2\\exp(-2)\\)",
+      "\\(1-\\exp(-4)\\)"
+    ]
+  },
+  "pr-mixed.legacy-2": {
+    "source": [
+      "어떤 상태에서 다음 단계에도 머물 확률이 0.7인 시간동질 마르코프 연쇄다. 그 상태에서 출발해 두 번 연속 머물 확률은?",
+      "각 단계에서 여전히 같은 상태에 있다는 조건 아래 전이확률 0.7을 곱한다.",
+      "0.49",
+      "0.7",
+      "0.91"
+    ],
+    "en": [
+      "A time-homogeneous Markov chain remains in a particular state at the next step with probability 0.7. Starting in that state, what is the probability of remaining there for two consecutive steps?",
+      "Multiply the transition probability 0.7 at each step conditional on still being in that state.",
+      "\\(0.49\\)",
+      "\\(0.7\\)",
+      "\\(0.91\\)"
+    ]
+  },
+  "pr-mixed.legacy-3": {
+    "source": [
+      "네 기호가 각각 확률 1/4로 나타난다. 밑이 2인 엔트로피는?",
+      "각 기호의 정보량 −log₂(1/4)=2비트를 평균한다.",
+      "2비트",
+      "4비트",
+      "1비트"
+    ],
+    "en": [
+      "Four symbols each occur with probability \\(1/4\\). What is the base-2 entropy?",
+      "Average the information content of each symbol, \\(-\\log_2(1/4)=2\\) bits.",
+      "2 bits",
+      "4 bits",
+      "1 bit"
+    ]
+  },
+  "pr-mixed.legacy-4": {
+    "source": [
+      "독립인 두 균질 포아송 과정의 시간당 비율은 1과 3이다. 먼저 도착하는 사건이 첫째 과정에서 나올 확률은?",
+      "독립 지수 대기시간의 경쟁에서 첫째가 앞설 확률은 자기 비율을 전체 비율로 나눈 값이다.",
+      "1/4",
+      "1/3",
+      "3/4"
+    ],
+    "en": [
+      "Two independent homogeneous Poisson processes have hourly rates 1 and 3. What is the probability that the first arrival comes from the first process?",
+      "In a race between independent exponential waiting times, the probability that the first wins is its own rate divided by the total rate.",
+      "\\(1/4\\)",
+      "\\(1/3\\)",
+      "\\(3/4\\)"
+    ]
+  },
+  "pr-mixed.legacy-5": {
+    "source": [
+      "이진 부호 중 어떤 집합에서 한 단어도 다른 단어의 접두어가 되지 않는가?",
+      "0으로 시작하는 긴 단어가 없고 10과 11은 길이가 같다. 접두어 부호는 분리 기호 없이 단어 경계를 읽을 수 있다.",
+      "0, 10, 11",
+      "0, 01, 10",
+      "1, 10, 00"
+    ],
+    "en": [
+      "Which set of binary codewords has no word that is a prefix of another?",
+      "No longer word begins with 0, and 10 and 11 have the same length. A prefix code permits word boundaries to be read without separators.",
+      "0, 10, 11",
+      "0, 01, 10",
+      "1, 10, 00"
+    ]
+  },
+  "pr-reduce.legacy-1": {
+    "source": [
+      "베르누이 독립표본에서 성공 수 K가 주어졌다. 0<p<1에서 성공이 k회인 구체적 배열들의 조건부 확률은?",
+      "각 배열의 우도가 pᵏ(1−p)ⁿ⁻ᵏ로 같아 조건화하면 p가 사라진다.",
+      "모든 배열에서 같다",
+      "p가 클수록 처음에 성공한 배열이 더 크다",
+      "마지막에 성공한 배열만 양수다"
+    ],
+    "en": [
+      "In an independent Bernoulli sample, the number of successes \\(K\\) is given. For \\(0<p<1\\), how do the conditional probabilities of specific arrangements with \\(k\\) successes compare?",
+      "Every arrangement has likelihood \\(p^k(1-p)^{n-k}\\), so conditioning eliminates \\(p\\).",
+      "They are equal for all arrangements.",
+      "As \\(p\\) increases, arrangements with early successes become more probable.",
+      "Only arrangements with a final success have positive probability."
+    ]
+  },
+  "pr-reduce.legacy-2": {
+    "source": [
+      "충분통계량 T의 정의에 해당하는 것은?",
+      "T가 관측 자료에 들어 있는 모수에 관한 정보를 모두 보존한다.",
+      "T가 주어졌을 때 전체 표본의 조건부분포가 모수에 의존하지 않는다",
+      "T의 기댓값이 항상 모수다",
+      "T가 절대 음수가 아니다"
+    ],
+    "en": [
+      "Which statement defines a sufficient statistic \\(T\\)?",
+      "\\(T\\) retains all the information about the parameter contained in the observed data.",
+      "Given \\(T\\), the conditional distribution of the full sample does not depend on the parameter.",
+      "The expectation of \\(T\\) is always the parameter.",
+      "\\(T\\) is never negative."
+    ]
+  },
+  "pr-reduce.legacy-3": {
+    "source": [
+      "우도 fθ(x)가 gθ(T(x))h(x)로 인수분해되고 h는 θ와 무관하다. 인수분해 정리에서 얻는 결론은?",
+      "모수에 의존하는 부분이 전부 T를 통해 자료를 본다.",
+      "T가 충분통계량이다",
+      "T가 반드시 정규분포다",
+      "h가 항상 1이다"
+    ],
+    "en": [
+      "Suppose the likelihood \\(f_\\theta(x)\\) factors as \\(g_\\theta(T(x))h(x)\\), where \\(h\\) does not depend on \\(\\theta\\). What does the factorization theorem imply?",
+      "All parameter-dependent parts depend on the data only through \\(T\\).",
+      "\\(T\\) is a sufficient statistic.",
+      "\\(T\\) must be normally distributed.",
+      "\\(h\\) is always 1."
+    ]
+  },
+  "pr-reduce.legacy-4": {
+    "source": [
+      "분산이 알려진 정규모형의 독립표본에서 미지 평균에 대한 충분통계량의 한 예는?",
+      "제곱합을 전개하면 평균 모수와 자료가 함께 나오는 항은 표본합을 통해서만 나타난다.",
+      "표본평균",
+      "표본범위만",
+      "첫 관측의 부호만"
+    ],
+    "en": [
+      "For an independent sample from a normal model with known variance, what is an example of a sufficient statistic for the unknown mean?",
+      "Expanding the sum of squares shows that the term involving both the mean parameter and the data depends on the sample only through its sum.",
+      "The sample mean",
+      "Only the sample range",
+      "Only the sign of the first observation"
+    ]
+  },
+  "pr-reduce.legacy-5": {
+    "source": [
+      "확률변수 U의 분포가 모든 모수값에서 같다. 이런 통계량은?",
+      "보조통계량의 정의는 통계량의 분포가 모수에 의존하지 않는다는 것이다.",
+      "보조통계량",
+      "항상 완비충분통계량",
+      "항상 최대우도추정량"
+    ],
+    "en": [
+      "The distribution of a statistic \\(U\\) is the same for every parameter value. What is such a statistic called?",
+      "An ancillary statistic has a distribution that does not depend on the parameter.",
+      "An ancillary statistic",
+      "Always a complete sufficient statistic",
+      "Always a maximum likelihood estimator"
+    ]
+  },
+  "pr-interval.legacy-1": {
+    "source": [
+      "같은 표본과 같은 정규 평균 문제에서 95% 구간 대신 99% 양측 신뢰구간을 쓰면 어떻게 되는가?",
+      "더 큰 신뢰수준은 더 큰 정규 임계값을 요구한다.",
+      "넓어진다",
+      "좁아진다",
+      "중심이 항상 0이 된다"
+    ],
+    "en": [
+      "For the same sample and normal-mean problem, what happens if a 99% two-sided confidence interval is used instead of a 95% interval?",
+      "A higher confidence level requires a larger normal critical value.",
+      "It becomes wider.",
+      "It becomes narrower.",
+      "Its center always becomes zero."
+    ]
+  },
+  "pr-interval.legacy-2": {
+    "source": [
+      "모표준편차 2를 아는 정규표본 100개의 평균은 3이다. 양측 95% 신뢰구간의 반폭은? (z=1.96)",
+      "평균의 표준오차 2/10에 1.96을 곱한다.",
+      "0.392",
+      "0.196",
+      "3.92"
+    ],
+    "en": [
+      "A normal sample of size 100 has mean 3 and known population standard deviation 2. What is the half-width of the two-sided 95% confidence interval (using \\(z=1.96\\))?",
+      "Multiply the standard error of the mean, \\(2/10\\), by 1.96.",
+      "\\(0.392\\)",
+      "\\(0.196\\)",
+      "\\(3.92\\)"
+    ]
+  },
+  "pr-interval.legacy-3": {
+    "source": [
+      "피벗이란 무엇인가?",
+      "알려진 피벗 분포의 분위수로부터 모수 구간을 역산할 수 있다.",
+      "자료와 모수로 만들지만 분포는 미지 모수에 의존하지 않는 양",
+      "자료를 사용하지 않는 사전평균",
+      "항상 0인 추정량만"
+    ],
+    "en": [
+      "What is a pivotal quantity?",
+      "Quantiles of a known pivot distribution can be inverted to obtain an interval for the parameter.",
+      "A quantity formed from the data and parameter whose distribution does not depend on unknown parameters",
+      "A prior mean that does not use the data",
+      "Only an estimator that is always zero"
+    ]
+  },
+  "pr-interval.legacy-4": {
+    "source": [
+      "양측 검정과 그 검정을 역전한 95% 신뢰구간의 관계는?",
+      "각 단순가설에 대한 검정의 채택 영역을 모수 관점에서 모은다.",
+      "유의수준 0.05에서 기각되지 않는 모수값의 집합이다",
+      "p값의 95% 분위수 하나다",
+      "관측값의 95%를 담는다"
+    ],
+    "en": [
+      "How is a two-sided test related to the 95% confidence interval obtained by inverting that test?",
+      "Collect the acceptance regions of the tests for each simple hypothesis from the parameter's perspective.",
+      "The interval is the set of parameter values not rejected at significance level 0.05.",
+      "It is a single 95th percentile of the p-value.",
+      "It contains 95% of the observations."
+    ]
+  },
+  "pr-interval.legacy-5": {
+    "source": [
+      "표준오차가 1/√n에 비례할 때 신뢰수준을 고정하고 반폭을 1/3로 줄이려면 표본수를 몇 배로 하는가?",
+      "반폭은 √n에 반비례하므로 제곱 배수만큼 표본을 늘려야 한다.",
+      "9배",
+      "3배",
+      "27배"
+    ],
+    "en": [
+      "If the standard error is proportional to \\(1/\\sqrt n\\), by what factor must the sample size increase to reduce the half-width to one-third while holding the confidence level fixed?",
+      "The half-width is inversely proportional to \\(\\sqrt n\\), so the sample size must increase by the square of the reduction factor.",
+      "A factor of 9",
+      "A factor of 3",
+      "A factor of 27"
+    ]
+  },
+  "pr-anova.legacy-1": {
+    "source": [
+      "일원 분산분석에서 독립적인 네 집단의 평균이 모두 같은지 검정한다. 집단 간 자유도는?",
+      "네 집단 평균과 전체평균 사이의 독립 대조가 세 개다.",
+      "3",
+      "4",
+      "5"
+    ],
+    "en": [
+      "One-way ANOVA tests whether four independent group means are equal. What are the between-group degrees of freedom?",
+      "There are three independent contrasts between the four group means and the grand mean.",
+      "\\(3\\)",
+      "\\(4\\)",
+      "\\(5\\)"
+    ]
+  },
+  "pr-anova.legacy-2": {
+    "source": [
+      "세 집단에 관측이 총 24개이다. 집단 내 잔차 자유도는?",
+      "집단별 평균을 하나씩 추정하므로 24−3이다.",
+      "21",
+      "23",
+      "22"
+    ],
+    "en": [
+      "There are 24 observations across three groups. What are the within-group residual degrees of freedom?",
+      "One mean is estimated for each group, giving \\(24-3\\).",
+      "\\(21\\)",
+      "\\(23\\)",
+      "\\(22\\)"
+    ]
+  },
+  "pr-anova.legacy-3": {
+    "source": [
+      "일원 분산분석에서 집단 간 평균제곱이 12, 집단 내 평균제곱이 3이다. F 통계량은?",
+      "집단 차이를 나타내는 평균제곱을 오차 평균제곱으로 나눈다.",
+      "4",
+      "9",
+      "0.25"
+    ],
+    "en": [
+      "In one-way ANOVA, the between-group mean square is 12 and the within-group mean square is 3. What is the \\(F\\) statistic?",
+      "Divide the mean square representing group differences by the error mean square.",
+      "\\(4\\)",
+      "\\(9\\)",
+      "\\(0.25\\)"
+    ]
+  },
+  "pr-anova.legacy-4": {
+    "source": [
+      "일원 분산분석에서 전체 중심화 제곱합은 무엇의 합인가?",
+      "각 관측의 전체평균 편차를 두 편차로 쪼개면 교차항의 합이 0이다.",
+      "집단 간 제곱합과 집단 내 제곱합",
+      "잔차 제곱합과 총 표본수",
+      "집단 간 평균제곱과 집단 내 평균제곱"
+    ],
+    "en": [
+      "In one-way ANOVA, the total centered sum of squares is the sum of what?",
+      "Decomposing each observation's deviation from the grand mean into two deviations makes the sum of the cross terms zero.",
+      "The between-group and within-group sums of squares",
+      "The residual sum of squares and total sample size",
+      "The between-group and within-group mean squares"
+    ]
+  },
+  "pr-anova.legacy-5": {
+    "source": [
+      "절편이 있는 선형회귀에서 범주가 세 개인 설명변수 하나를 완전히 표현하는 독립 지시변수 수는?",
+      "기준 범주 하나를 정하고 나머지 두 범주를 표시하면 완전한 공선성을 피한다.",
+      "2",
+      "3",
+      "1"
+    ],
+    "en": [
+      "In linear regression with an intercept, how many independent indicator variables are needed to fully represent a single explanatory variable with three categories?",
+      "Choose one reference category and indicate the remaining two to avoid perfect collinearity.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
   }
 });
