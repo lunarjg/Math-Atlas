@@ -1490,5 +1490,389 @@ MA.quizEnglish.register({
       "Necessarily finite",
       "Necessarily free"
     ]
+  },
+  "ha.flat.pid": {
+    "source": [
+      "PID 위 torsion-free module은?",
+      "finitely generated submodules가 free이고 directed colimit으로 표현한다.",
+      "flat",
+      "반드시 finitely generated",
+      "반드시 free"
+    ],
+    "en": [
+      "What can be said about a torsion-free module over a PID?",
+      "Its finitely generated submodules are free, and the module is expressed as their directed colimit.",
+      "It is flat.",
+      "It must be finitely generated.",
+      "It must be free."
+    ]
+  },
+  "ha.flat.tor": {
+    "source": [
+      "M flat이면 모든 N에 대해 Tor₁^R(M,N)는?",
+      "left derived tensor가 소멸한다.",
+      "0",
+      "항상 R",
+      "항상 M"
+    ],
+    "en": [
+      "If \\(M\\) is flat, what is \\(\\operatorname{Tor}_1^R(M,N)\\) for every \\(N\\)?",
+      "The left derived functors of the tensor product vanish.",
+      "\\(0\\)",
+      "Always \\(R\\)",
+      "Always \\(M\\)"
+    ]
+  },
+  "ha.flat.base": {
+    "source": [
+      "R→S에서 M이 R-flat이면 S⊗_R M은 S-module로?",
+      "base change와 tensor associativity이다.",
+      "flat",
+      "반드시 nonflat",
+      "반드시 rank 1"
+    ],
+    "en": [
+      "Given \\(R\\to S\\), if \\(M\\) is flat over \\(R\\), what can be said about \\(S\\otimes_R M\\) as an \\(S\\)-module?",
+      "Use base change and associativity of the tensor product.",
+      "It is flat.",
+      "It must be nonflat.",
+      "It must have rank \\(1\\)."
+    ]
+  },
+  "ha.flat.sum": {
+    "source": [
+      "flat modules의 direct sum은?",
+      "direct sum과 tensor의 exactness를 사용한다.",
+      "flat",
+      "항상 nonflat",
+      "유한 개여도 nonflat"
+    ],
+    "en": [
+      "What can be said about a direct sum of flat modules?",
+      "Use exactness of direct sums and of tensoring with flat modules.",
+      "It is flat.",
+      "It is always nonflat.",
+      "It is nonflat even for a finite direct sum."
+    ]
+  },
+  "cat.monad.def": {
+    "source": [
+      "category C 위 monad의 데이터는?",
+      "unit과 associative multiplication을 갖는다.",
+      "endofunctor T, unit Id⇒T, multiplication T²⇒T",
+      "functor C→Set 하나만",
+      "T²⇒Id와 counit만"
+    ],
+    "en": [
+      "What data specify a monad on a category \\(C\\)?",
+      "A monad has a unit and an associative multiplication.",
+      "An endofunctor \\(T\\), a unit \\(\\operatorname{Id}\\Rightarrow T\\), and a multiplication \\(T^2\\Rightarrow T\\)",
+      "Only a functor \\(C\\to\\mathbf{Set}\\)",
+      "Only \\(T^2\\Rightarrow\\operatorname{Id}\\) and a counit"
+    ]
+  },
+  "cat.monad.unit": {
+    "source": [
+      "monad multiplication μ와 unit η가 만족하는 것은?",
+      "두 unit laws이다.",
+      "μ∘Tη=id_T=μ∘ηT",
+      "μ∘η=0 항상",
+      "μ=id_C 항상"
+    ],
+    "en": [
+      "What identities do the monad multiplication \\(\\mu\\) and unit \\(\\eta\\) satisfy?",
+      "These are the two unit laws.",
+      "\\(\\mu\\circ T\\eta=\\operatorname{id}_T=\\mu\\circ\\eta T\\)",
+      "Always \\(\\mu\\circ\\eta=0\\)",
+      "Always \\(\\mu=\\operatorname{id}_C\\)"
+    ]
+  },
+  "cat.monad.assoc": {
+    "source": [
+      "monad associativity 법칙은?",
+      "T³에서 T로 가는 두 합성이 같다.",
+      "μ∘Tμ=μ∘μT",
+      "μ∘μ=η 항상",
+      "Tμ=0 항상"
+    ],
+    "en": [
+      "What is the associativity law for a monad?",
+      "The two composites from \\(T^3\\) to \\(T\\) agree.",
+      "\\(\\mu\\circ T\\mu=\\mu\\circ\\mu T\\)",
+      "Always \\(\\mu\\circ\\mu=\\eta\\)",
+      "Always \\(T\\mu=0\\)"
+    ]
+  },
+  "cat.monad.adj": {
+    "source": [
+      "F:C→D left adjoint G:D→C라면 C 위 유도 monad는?",
+      "unit은 adjunction unit, multiplication은 GεF이다.",
+      "GF",
+      "FG",
+      "F 단독"
+    ],
+    "en": [
+      "If \\(F:C\\to D\\) is left adjoint to \\(G:D\\to C\\), what is the induced monad on \\(C\\)?",
+      "Its unit is the adjunction unit, and its multiplication is \\(G\\varepsilon F\\).",
+      "\\(GF\\)",
+      "\\(FG\\)",
+      "\\(F\\) alone"
+    ]
+  },
+  "cat.monad.alg": {
+    "source": [
+      "T-algebra의 structure map은?",
+      "unit 및 associativity를 만족한다.",
+      "a:TX→X",
+      "X→TX만",
+      "X→X² 항상"
+    ],
+    "en": [
+      "What is the structure map of a \\(T\\)-algebra?",
+      "It satisfies the unit and associativity axioms.",
+      "\\(a:TX\\to X\\)",
+      "Only \\(X\\to TX\\)",
+      "Always \\(X\\to X^2\\)"
+    ]
+  },
+  "cat.monad.free": {
+    "source": [
+      "free T-algebra on X의 underlying object는?",
+      "structure map μ_X:TTX→TX이다.",
+      "TX",
+      "X 항상",
+      "T²X 항상"
+    ],
+    "en": [
+      "What is the underlying object of the free \\(T\\)-algebra on \\(X\\)?",
+      "Its structure map is \\(\\mu_X:TTX\\to TX\\).",
+      "\\(TX\\)",
+      "Always \\(X\\)",
+      "Always \\(T^2X\\)"
+    ]
+  },
+  "cat.monad.kleisli": {
+    "source": [
+      "Kleisli category에서 X→Y의 morphism은 C에서 무엇인가?",
+      "Kleisli composition에 μ를 사용한다.",
+      "X→TY",
+      "TX→Y 항상",
+      "TX→TY만"
+    ],
+    "en": [
+      "What does a morphism \\(X\\to Y\\) in the Kleisli category correspond to in \\(C\\)?",
+      "Kleisli composition uses \\(\\mu\\).",
+      "\\(X\\to TY\\)",
+      "Always \\(TX\\to Y\\)",
+      "Only \\(TX\\to TY\\)"
+    ]
+  },
+  "cat.monad.list": {
+    "source": [
+      "Set의 list monad에서 unit은 원소 x를 어디로 보내는가?",
+      "singleton list이다.",
+      "길이 1 list [x]",
+      "empty list",
+      "모든 가능한 list"
+    ],
+    "en": [
+      "In the list monad on \\(\\mathbf{Set}\\), where does the unit send an element \\(x\\)?",
+      "It sends it to a singleton list.",
+      "The list \\([x]\\) of length \\(1\\)",
+      "The empty list",
+      "All possible lists"
+    ]
+  },
+  "cat.monad.flatten": {
+    "source": [
+      "list monad의 multiplication은?",
+      "flattening이다.",
+      "list of lists를 이어 붙임",
+      "list를 항상 reverse",
+      "항상 empty list"
+    ],
+    "en": [
+      "What is the multiplication of the list monad?",
+      "It flattens lists of lists.",
+      "Concatenate the lists in a list of lists.",
+      "Always reverse the list.",
+      "Always return the empty list."
+    ]
+  },
+  "cat.monad.forget": {
+    "source": [
+      "Eilenberg–Moore category의 forgetful functor는 무엇을 잊는가?",
+      "underlying C-object를 취한다.",
+      "T-algebra structure map",
+      "underlying object 자체",
+      "모든 morphism"
+    ],
+    "en": [
+      "What does the forgetful functor from the Eilenberg–Moore category forget?",
+      "It retains the underlying object of \\(C\\).",
+      "The \\(T\\)-algebra structure map",
+      "The underlying object itself",
+      "All morphisms"
+    ]
+  },
+  "ag.sheaf.presheaf": {
+    "source": [
+      "topological space X 위 presheaf의 restriction map 방향은 U⊆V일 때?",
+      "open-set inclusion category의 contravariant functor이다.",
+      "F(V)→F(U)",
+      "F(U)→F(V) 항상",
+      "F(V)→X"
+    ],
+    "en": [
+      "For a presheaf \\(F\\) on a topological space \\(X\\), what is the direction of the restriction map when \\(U\\subseteq V\\)?",
+      "A presheaf is a contravariant functor on the category of open subsets and inclusions.",
+      "\\(F(V)\\to F(U)\\)",
+      "Always \\(F(U)\\to F(V)\\)",
+      "\\(F(V)\\to X\\)"
+    ]
+  },
+  "ag.sheaf.glue": {
+    "source": [
+      "sheaf axiom의 gluing 조건은?",
+      "local compatible data의 존재와 유일성이다.",
+      "overlaps에서 일치하는 sections가 유일하게 glue",
+      "모든 sections가 자동 일치",
+      "gluing이 항상 불가능"
+    ],
+    "en": [
+      "What is the gluing condition in the sheaf axiom?",
+      "Compatible local data have a unique gluing.",
+      "Sections that agree on overlaps glue uniquely.",
+      "All sections automatically agree.",
+      "Gluing is always impossible."
+    ]
+  },
+  "ag.sheaf.stalk": {
+    "source": [
+      "점 x의 stalk F_x는?",
+      "germs의 공간이다.",
+      "x의 open neighborhoods에 대한 sections의 filtered colimit",
+      "F(X) 항상",
+      "F({x}) 항상"
+    ],
+    "en": [
+      "What is the stalk \\(F_x\\) at a point \\(x\\)?",
+      "It consists of germs of sections.",
+      "The filtered colimit of sections over open neighborhoods of \\(x\\)",
+      "Always \\(F(X)\\)",
+      "Always \\(F(\\{x\\})\\)"
+    ]
+  },
+  "ag.sheaf.germ": {
+    "source": [
+      "두 local sections가 x에서 같은 germ을 가질 조건은?",
+      "stalk의 equivalence relation이다.",
+      "x의 어떤 공통 근방에서 일치",
+      "x에서 값만 같음 항상",
+      "전체 정의역 동일"
+    ],
+    "en": [
+      "When do two local sections have the same germ at \\(x\\)?",
+      "This is the equivalence relation defining the stalk.",
+      "They agree on some common neighborhood of \\(x\\).",
+      "It always suffices that their values at \\(x\\) agree.",
+      "Their entire domains are identical."
+    ]
+  },
+  "ag.sheaf.empty": {
+    "source": [
+      "sets-valued sheaf의 F(∅)는?",
+      "empty cover에 대한 gluing이다.",
+      "한 원소 집합",
+      "공집합",
+      "항상 F(X)"
+    ],
+    "en": [
+      "For a sheaf of sets \\(F\\), what is \\(F(\\varnothing)\\)?",
+      "Apply the gluing axiom to the empty cover.",
+      "A singleton set",
+      "The empty set",
+      "Always \\(F(X)\\)"
+    ]
+  },
+  "ag.sheaf.continuous": {
+    "source": [
+      "open U에 continuous real functions C(U)를 할당하면?",
+      "local continuity와 일치하는 functions의 glue를 사용한다.",
+      "sheaf",
+      "presheaf이지만 sheaf 아님",
+      "contravariance가 불가능"
+    ],
+    "en": [
+      "What results from assigning the set \\(C(U)\\) of continuous real-valued functions to each open set \\(U\\)?",
+      "Continuity is local, and functions that agree on overlaps can be glued.",
+      "A sheaf",
+      "A presheaf that is not a sheaf",
+      "Contravariance is impossible."
+    ]
+  },
+  "ag.sheaf.locconst": {
+    "source": [
+      "constant sheaf의 sections는 일반적인 topological space에서?",
+      "constant presheaf의 sheafification이다.",
+      "locally constant functions",
+      "항상 globally constant functions",
+      "모든 arbitrary functions"
+    ],
+    "en": [
+      "What are the sections of a constant sheaf on a general topological space?",
+      "The constant sheaf is the sheafification of the constant presheaf.",
+      "Locally constant functions",
+      "Always globally constant functions",
+      "All arbitrary functions"
+    ]
+  },
+  "ag.sheaf.iso": {
+    "source": [
+      "sheaves of sets의 morphism이 isomorphism인지 판정하는 방법은?",
+      "sheaf morphism의 local nature이다.",
+      "모든 stalk maps가 bijective",
+      "global sections map만 bijective이면 충분",
+      "한 점의 stalk만 판정"
+    ],
+    "en": [
+      "How can one determine whether a morphism of sheaves of sets is an isomorphism?",
+      "Use the local nature of sheaf morphisms.",
+      "Every induced map on stalks is bijective.",
+      "It suffices that the map on global sections is bijective.",
+      "It suffices to check the stalk at one point."
+    ]
+  },
+  "ag.sheaf.global": {
+    "source": [
+      "global sections의 표기는?",
+      "전체 open set X에서의 sections이다.",
+      "Γ(X,F)=F(X)",
+      "F(∅)",
+      "모든 stalk의 disjoint union"
+    ],
+    "en": [
+      "What is the notation for global sections?",
+      "They are sections over the entire open set \\(X\\).",
+      "\\(\\Gamma(X,F)=F(X)\\)",
+      "\\(F(\\varnothing)\\)",
+      "The disjoint union of all stalks"
+    ]
+  },
+  "ag.sheaf.restrict": {
+    "source": [
+      "sheaf를 open subset U에 restrict하면?",
+      "U의 open subsets에 원래 sheaf를 제한한다.",
+      "U 위 sheaf",
+      "항상 constant sheaf",
+      "항상 zero sheaf"
+    ],
+    "en": [
+      "What results from restricting a sheaf to an open subset \\(U\\)?",
+      "Restrict the original sheaf to the open subsets of \\(U\\).",
+      "A sheaf on \\(U\\)",
+      "Always a constant sheaf",
+      "Always the zero sheaf"
+    ]
   }
 });
