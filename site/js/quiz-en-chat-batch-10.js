@@ -1178,5 +1178,535 @@ MA.quizEnglish.register({
       "\\(2g(K)\\)",
       "Always the crossing number"
     ]
+  },
+  "depth4.branched.q06": {
+    "source": [
+      "unknot을 branch locus로 한 S³의 double branched cover는?",
+      "표준 unknot에 대한 branched covering construction이다.",
+      "S³",
+      "S²×S¹",
+      "ℝP³"
+    ],
+    "en": [
+      "What is the double cover of \\(S^3\\) branched along the unknot?",
+      "Use the standard branched covering construction for the unknot.",
+      "\\(S^3\\)",
+      "\\(S^2\\times S^1\\)",
+      "\\(\\mathbb{RP}^3\\)"
+    ]
+  },
+  "depth4.branched.q07": {
+    "source": [
+      "Δ_K(t)=t²−t+1이라면 H₁(Σ₂(K);ℤ)의 order는?",
+      "Δ_K(−1)=3이다."
+    ],
+    "en": [
+      "If \\(\\Delta_K(t)=t^2-t+1\\), what is the order of \\(H_1(\\Sigma_2(K);\\mathbb Z)\\)?",
+      "\\(\\Delta_K(-1)=3\\)."
+    ]
+  },
+  "depth4.branched.q08": {
+    "source": [
+      "reduced Goeritz matrix [[3,−1],[−1,2]]의 cokernel order는?",
+      "det=6−1=5이다."
+    ],
+    "en": [
+      "What is the order of the cokernel of the reduced Goeritz matrix \\(\\begin{pmatrix}3&-1\\\\-1&2\\end{pmatrix}\\)?",
+      "The determinant is \\(6-1=5\\)."
+    ]
+  },
+  "depth4.branched.q09": {
+    "source": [
+      "H₁(Σ₂(K);ℤ)≅ℤ/9⊕ℤ/3이면 dim_F3 H₁(Σ₂(K);F₃)는?",
+      "각 cyclic summand는 ℤ/3과 tensor하여 F₃ 한 개를 준다."
+    ],
+    "en": [
+      "If \\(H_1(\\Sigma_2(K);\\mathbb Z)\\cong\\mathbb Z/9\\oplus\\mathbb Z/3\\), what is \\(\\dim_{\\mathbb F_3}H_1(\\Sigma_2(K);\\mathbb F_3)\\)?",
+      "Each cyclic summand contributes one copy of \\(\\mathbb F_3\\) after tensoring with \\(\\mathbb Z/3\\)."
+    ]
+  },
+  "depth4.branched.q10": {
+    "source": [
+      "knot determinant가 1이면 Σ₂(K)에 대해 항상 성립하는 것은?",
+      "H₁=0이고 closed oriented 3-manifold duality로 나머지 homology를 얻는다.",
+      "integral homology 3-sphere이다",
+      "S³와 homeomorphic이다",
+      "fundamental group이 trivial이다"
+    ],
+    "en": [
+      "If the knot determinant is \\(1\\), what is always true of \\(\\Sigma_2(K)\\)?",
+      "We have \\(H_1=0\\), and duality for closed oriented 3-manifolds determines the remaining homology groups.",
+      "It is an integral homology 3-sphere.",
+      "It is homeomorphic to \\(S^3\\).",
+      "Its fundamental group is trivial."
+    ]
+  },
+  "depth4.groupcoh.q01": {
+    "source": [
+      "group G의 trivial ℤG-module ℤ에서 group cohomology Hⁿ(G;M)의 Ext 표현은?",
+      "invariants functor Hom_{ℤG}(ℤ,−)의 right derived functor이다.",
+      "Extⁿ_{ℤG}(ℤ,M)",
+      "Extⁿ_ℤ(M,ℤ)",
+      "Torⁿ_{ℤG}(ℤ,M)"
+    ],
+    "en": [
+      "How is \\(H^n(G;M)\\) expressed using Ext and the trivial \\(\\mathbb ZG\\)-module \\(\\mathbb Z\\)?",
+      "It is the \\(n\\)th right derived functor of the invariants functor \\(\\operatorname{Hom}_{\\mathbb ZG}(\\mathbb Z,-)\\).",
+      "\\(\\operatorname{Ext}^n_{\\mathbb ZG}(\\mathbb Z,M)\\)",
+      "\\(\\operatorname{Ext}^n_{\\mathbb Z}(M,\\mathbb Z)\\)",
+      "\\(\\operatorname{Tor}^{\\mathbb ZG}_n(\\mathbb Z,M)\\)"
+    ]
+  },
+  "depth4.groupcoh.q02": {
+    "source": [
+      "group homology H_n(G;M)의 Tor 표현은?",
+      "trivial right module ℤ로 tensor하는 coinvariants의 left derived functor이다.",
+      "Tor_n^{ℤG}(ℤ,M)",
+      "Extⁿ_{ℤG}(M,ℤ)",
+      "Hom_ℤ(G,M)"
+    ],
+    "en": [
+      "How is group homology \\(H_n(G;M)\\) expressed using Tor?",
+      "It is the \\(n\\)th left derived functor of coinvariants, given by tensoring with the trivial right module \\(\\mathbb Z\\).",
+      "\\(\\operatorname{Tor}^{\\mathbb ZG}_n(\\mathbb Z,M)\\)",
+      "\\(\\operatorname{Ext}^n_{\\mathbb ZG}(M,\\mathbb Z)\\)",
+      "\\(\\operatorname{Hom}_{\\mathbb Z}(G,M)\\)"
+    ]
+  },
+  "depth4.groupcoh.q03": {
+    "source": [
+      "left G-module M의 invariants M^G는?",
+      "G의 작용으로 고정된 원소들이다.",
+      "모든 g∈G에 대해 gm=m인 m들의 집합",
+      "모든 g에 대해 gm=0인 m들의 집합",
+      "M의 모든 orbit의 집합"
+    ],
+    "en": [
+      "What is the invariant submodule \\(M^G\\) of a left \\(G\\)-module \\(M\\)?",
+      "Its elements are fixed by the action of \\(G\\).",
+      "The elements \\(m\\) with \\(gm=m\\) for every \\(g\\in G\\)",
+      "The elements \\(m\\) with \\(gm=0\\) for every \\(g\\in G\\)",
+      "The set of all orbits in \\(M\\)"
+    ]
+  },
+  "depth4.groupcoh.q04": {
+    "source": [
+      "group 1-cocycle f:G→M의 표준 additive condition은?",
+      "inhomogeneous group cochain differential의 kernel 조건이다.",
+      "f(gh)=f(g)+g·f(h)",
+      "f(gh)=f(g)f(h)",
+      "f(gh)=f(g)−f(h)"
+    ],
+    "en": [
+      "What is the standard additive condition for a group 1-cocycle \\(f:G\\to M\\)?",
+      "It is the kernel condition for the inhomogeneous group cochain differential.",
+      "\\(f(gh)=f(g)+g\\cdot f(h)\\)",
+      "\\(f(gh)=f(g)f(h)\\)",
+      "\\(f(gh)=f(g)-f(h)\\)"
+    ]
+  },
+  "depth4.groupcoh.q05": {
+    "source": [
+      "trivial G-action on abelian group M에 대한 H¹(G;M)는?",
+      "1-cocycles는 homomorphisms이고 1-coboundaries는 0이다.",
+      "Hom(G,M)",
+      "M/G 항상",
+      "0 항상"
+    ],
+    "en": [
+      "What is \\(H^1(G;M)\\) for a trivial \\(G\\)-action on an abelian group \\(M\\)?",
+      "The 1-cocycles are homomorphisms, and all 1-coboundaries vanish.",
+      "\\(\\operatorname{Hom}(G,M)\\)",
+      "Always \\(M/G\\)",
+      "Always \\(0\\)"
+    ]
+  },
+  "depth4.groupcoh.q06": {
+    "source": [
+      "finite group G와 characteristic 0 field 위 G-module M에 대해 Hⁿ(G;M), n>0는?",
+      "averaging으로 invariants functor가 exact이다.",
+      "0",
+      "M^G 항상",
+      "항상 dimension n"
+    ],
+    "en": [
+      "Let \\(G\\) be finite and \\(M\\) a \\(G\\)-module over a field of characteristic zero. What is \\(H^n(G;M)\\) for \\(n>0\\)?",
+      "Averaging makes the invariants functor exact.",
+      "\\(0\\)",
+      "Always \\(M^G\\)",
+      "It always has dimension \\(n\\)."
+    ]
+  },
+  "depth4.groupcoh.q07": {
+    "source": [
+      "trivial action에서 H¹(ℤ/6;ℤ/4)의 order는?",
+      "Hom은 4로 나눈 residue 중 6배가 0인 두 원소에 대응한다."
+    ],
+    "en": [
+      "What is the order of \\(H^1(\\mathbb Z/6;\\mathbb Z/4)\\) for the trivial action?",
+      "Homomorphisms are determined by the two residues modulo \\(4\\) annihilated by multiplication by \\(6\\)."
+    ]
+  },
+  "depth4.groupcoh.q08": {
+    "source": [
+      "H¹(ℤ;ℤ) with trivial action은?",
+      "homomorphism은 generator의 image로 결정된다.",
+      "ℤ",
+      "ℤ/2",
+      "0"
+    ],
+    "en": [
+      "What is \\(H^1(\\mathbb Z;\\mathbb Z)\\) for the trivial action?",
+      "A homomorphism is determined by the image of a generator.",
+      "\\(\\mathbb Z\\)",
+      "\\(\\mathbb Z/2\\)",
+      "\\(0\\)"
+    ]
+  },
+  "depth4.groupcoh.q09": {
+    "source": [
+      "trivial cyclic action에서 H²(ℤ/5;ℤ)는?",
+      "cyclic group의 periodic resolution에서 norm은 5배이다.",
+      "ℤ/5",
+      "ℤ",
+      "0"
+    ],
+    "en": [
+      "What is \\(H^2(\\mathbb Z/5;\\mathbb Z)\\) for the trivial action?",
+      "In the periodic resolution of the cyclic group, the norm acts by multiplication by \\(5\\).",
+      "\\(\\mathbb Z/5\\)",
+      "\\(\\mathbb Z\\)",
+      "\\(0\\)"
+    ]
+  },
+  "depth4.groupcoh.q10": {
+    "source": [
+      "finite group order가 12이고 F₅[G]-module M이면 H²(G;M)는?",
+      "12가 F₅에서 invertible이므로 averaging이 가능하다.",
+      "0",
+      "M 항상",
+      "ℤ/12 항상"
+    ],
+    "en": [
+      "If \\(G\\) has order \\(12\\) and \\(M\\) is an \\(\\mathbb F_5[G]\\)-module, what is \\(H^2(G;M)\\)?",
+      "Since \\(12\\) is invertible in \\(\\mathbb F_5\\), averaging applies.",
+      "\\(0\\)",
+      "Always \\(M\\)",
+      "Always \\(\\mathbb Z/12\\)"
+    ]
+  },
+  "depth4.normal.q01": {
+    "source": [
+      "holomorphic functions의 family가 locally bounded라는 뜻은?",
+      "compact마다 bound가 달라도 된다.",
+      "각 compact subset에서 family 전체에 대한 공통 bound가 있다",
+      "각 함수가 전체 domain에서 bounded이다",
+      "각 점에서 모든 함수값이 같다"
+    ],
+    "en": [
+      "What does it mean for a family of holomorphic functions to be locally bounded?",
+      "The bound may depend on the compact subset.",
+      "On each compact subset there is a common bound for all functions in the family.",
+      "Each function is bounded on the entire domain.",
+      "All functions have the same value at each point."
+    ]
+  },
+  "depth4.normal.q02": {
+    "source": [
+      "locally uniform convergence의 뜻은?",
+      "compact-open 방식의 convergence이다.",
+      "모든 compact subset에서 uniform convergence",
+      "각 점에서만 convergence",
+      "domain 전체에서 uniform convergence 반드시"
+    ],
+    "en": [
+      "What does locally uniform convergence mean?",
+      "This is convergence in the compact-open topology.",
+      "Uniform convergence on every compact subset",
+      "Only pointwise convergence",
+      "Necessarily uniform convergence on the entire domain"
+    ]
+  },
+  "depth4.normal.q03": {
+    "source": [
+      "finite-valued holomorphic limits를 사용하는 normal family의 정의는?",
+      "이 문항은 spherical ∞ limit를 허용하지 않는 convention이다.",
+      "모든 수열이 locally uniformly convergent subsequence를 갖는다",
+      "모든 수열 전체가 같은 함수로 수렴한다",
+      "family가 finite set이다"
+    ],
+    "en": [
+      "How is a normal family defined when only finite-valued holomorphic limits are allowed?",
+      "This convention excludes the spherical limit \\(\\infty\\).",
+      "Every sequence has a locally uniformly convergent subsequence.",
+      "Every sequence converges in its entirety to the same function.",
+      "The family is a finite set."
+    ]
+  },
+  "depth4.normal.q04": {
+    "source": [
+      "holomorphic functions의 compact-open topology를 결정하는 seminorm은?",
+      "compact 집합 위 uniform norm으로 위상을 정한다.",
+      "p_K(f)=sup_{z∈K} abs(f(z)) for compact K",
+      "p_K(f)=inf_{z∈K} abs(f(z))",
+      "p_K(f)=f(0) 항상"
+    ],
+    "en": [
+      "Which seminorms define the compact-open topology on holomorphic functions?",
+      "Use the uniform norms on compact subsets.",
+      "\\(p_K(f)=\\sup_{z\\in K}\\lvert f(z)\\rvert\\) for compact \\(K\\)",
+      "\\(p_K(f)=\\inf_{z\\in K}\\lvert f(z)\\rvert\\)",
+      "Always \\(p_K(f)=f(0)\\)"
+    ]
+  },
+  "depth4.normal.q05": {
+    "source": [
+      "Montel theorem의 holomorphic locally bounded version은?",
+      "Cauchy estimates와 Arzelà–Ascoli를 적용한다.",
+      "locally bounded family는 normal이다",
+      "pointwise bounded family는 언제나 locally bounded이다",
+      "normal family의 모든 함수는 constant이다"
+    ],
+    "en": [
+      "What does Montel's theorem say about locally bounded families of holomorphic functions?",
+      "Apply Cauchy estimates and the Arzelà–Ascoli theorem.",
+      "A locally bounded family is normal.",
+      "A pointwise bounded family is always locally bounded.",
+      "Every function in a normal family is constant."
+    ]
+  },
+  "depth4.normal.q06": {
+    "source": [
+      "domain에서 nowhere-zero holomorphic functions가 locally uniformly f로 수렴하면 Hurwitz theorem의 결론은?",
+      "identically zero인 limit를 허용한다.",
+      "f≡0이거나 f는 nowhere zero이다",
+      "f는 반드시 nowhere zero이다",
+      "f의 zeros는 항상 단순하다"
+    ],
+    "en": [
+      "Suppose nowhere-zero holomorphic functions on a domain converge locally uniformly to \\(f\\). What does Hurwitz's theorem imply?",
+      "The limit is allowed to vanish identically.",
+      "\\(f\\equiv0\\) or \\(f\\) is nowhere zero.",
+      "\\(f\\) is necessarily nowhere zero.",
+      "All zeros of \\(f\\) are simple."
+    ]
+  },
+  "depth4.normal.q07": {
+    "source": [
+      "unit disk에서 f_n(z)=z^n의 locally uniform limit는?",
+      "각 compact에서 abs(z)≤r<1이다.",
+      "0",
+      "1",
+      "z"
+    ],
+    "en": [
+      "What is the locally uniform limit of \\(f_n(z)=z^n\\) on the unit disk?",
+      "Every compact subset lies in \\(\\lvert z\\rvert\\le r<1\\) for some \\(r\\).",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(z\\)"
+    ]
+  },
+  "depth4.normal.q08": {
+    "source": [
+      "unit disk에서 f_n(z)=nz인 family는 locally bounded인가?",
+      "z=1/2의 함수값이 무한히 커진다.",
+      "아니다",
+      "그렇다",
+      "n이 짝수일 때만 locally bounded이다"
+    ],
+    "en": [
+      "Is the family \\(f_n(z)=nz\\) locally bounded on the unit disk?",
+      "The values at \\(z=1/2\\) grow without bound.",
+      "No.",
+      "Yes.",
+      "It is locally bounded only for even \\(n\\)."
+    ]
+  },
+  "depth4.normal.q09": {
+    "source": [
+      "unit disk에서 f_n(z)=z^n의 도함수 f_n′의 locally uniform limit는?",
+      "nr^(n−1)→0 for 0<r<1이다.",
+      "0",
+      "1",
+      "무한대"
+    ],
+    "en": [
+      "What is the locally uniform limit of the derivatives of \\(f_n(z)=z^n\\) on the unit disk?",
+      "For \\(0<r<1\\), we have \\(nr^{n-1}\\to0\\).",
+      "\\(0\\)",
+      "\\(1\\)",
+      "Infinity"
+    ]
+  },
+  "depth4.normal.q10": {
+    "source": [
+      "unit disk의 holomorphic functions f_n이 모든 n에서 abs(f_n)≤1이고 disk 내부에 accumulation point가 있는 부분집합에서 pointwise converge한다면?",
+      "Montel로 subsequential limits를 얻고 identity theorem으로 유일성을 보인다.",
+      "전체 수열이 locally uniformly 한 holomorphic limit로 수렴한다",
+      "모든 f_n이 동일하다",
+      "uniform convergence가 닫힌 disk 전체에서 성립한다"
+    ],
+    "en": [
+      "Suppose \\(f_n\\) is holomorphic on the unit disk, \\(\\lvert f_n\\rvert\\le1\\) for all \\(n\\), and the sequence converges pointwise on a subset with an accumulation point inside the disk. What follows?",
+      "Montel's theorem gives subsequential limits, and the identity theorem gives their uniqueness.",
+      "The entire sequence converges locally uniformly to a holomorphic function.",
+      "All \\(f_n\\) are identical.",
+      "The convergence is uniform on the entire closed disk."
+    ]
+  },
+  "depth4.harmonic.q01": {
+    "source": [
+      "domain Ω⊂ℂ에서 real-valued C² function u가 harmonic이라는 뜻은?",
+      "Euclidean Laplacian이 0이다.",
+      "u_xx+u_yy=0",
+      "u_xx−u_yy=0",
+      "u_x=u_y 항상"
+    ],
+    "en": [
+      "What does it mean for a real-valued \\(C^2\\) function \\(u\\) on a domain \\(\\Omega\\subset\\mathbb C\\) to be harmonic?",
+      "Its Euclidean Laplacian vanishes.",
+      "\\(u_{xx}+u_{yy}=0\\)",
+      "\\(u_{xx}-u_{yy}=0\\)",
+      "Always \\(u_x=u_y\\)"
+    ]
+  },
+  "depth4.harmonic.q02": {
+    "source": [
+      "u의 harmonic conjugate v가 만족하는 Cauchy–Riemann 관계는?",
+      "u+iv가 holomorphic이라는 조건이다.",
+      "v_y=u_x, v_x=−u_y",
+      "v_x=u_x, v_y=u_y",
+      "v_x=v_y=0 항상"
+    ],
+    "en": [
+      "Which Cauchy–Riemann equations does a harmonic conjugate \\(v\\) of \\(u\\) satisfy?",
+      "These are the conditions for \\(u+iv\\) to be holomorphic.",
+      "\\(v_y=u_x,\\ v_x=-u_y\\)",
+      "\\(v_x=u_x,\\ v_y=u_y\\)",
+      "Always \\(v_x=v_y=0\\)"
+    ]
+  },
+  "depth4.harmonic.q03": {
+    "source": [
+      "unit disk에서 Poisson kernel P_r(θ)의 표준 표현은?",
+      "boundary data를 harmonic extension하는 kernel이다.",
+      "(1−r²)/(1−2r cos θ+r²)",
+      "(1+r²)/(1−2r cos θ+r²)",
+      "(1−r)/(1+2r cos θ+r²)"
+    ],
+    "en": [
+      "What is the standard formula for the Poisson kernel \\(P_r(\\theta)\\) on the unit disk?",
+      "The kernel gives the harmonic extension of boundary data.",
+      "\\(\\frac{1-r^2}{1-2r\\cos\\theta+r^2}\\)",
+      "\\(\\frac{1+r^2}{1-2r\\cos\\theta+r^2}\\)",
+      "\\(\\frac{1-r}{1+2r\\cos\\theta+r^2}\\)"
+    ]
+  },
+  "depth4.harmonic.q04": {
+    "source": [
+      "Dirichlet problem의 지정 데이터는?",
+      "normal derivative 데이터는 Neumann problem이다.",
+      "boundary에서의 function values",
+      "boundary에서의 normal derivative만",
+      "domain 내부의 Laplacian 값만"
+    ],
+    "en": [
+      "What data are prescribed in a Dirichlet problem?",
+      "Prescribing the normal derivative instead gives a Neumann problem.",
+      "Function values on the boundary",
+      "Only the normal derivative on the boundary",
+      "Only the Laplacian inside the domain"
+    ]
+  },
+  "depth4.harmonic.q05": {
+    "source": [
+      "simply connected plane domain의 real harmonic function은?",
+      "closed differential form의 exactness를 사용한다.",
+      "global harmonic conjugate를 갖는다",
+      "반드시 constant이다",
+      "반드시 bounded이다"
+    ],
+    "en": [
+      "What is true of a real harmonic function on a simply connected plane domain?",
+      "Use exactness of the corresponding closed differential form.",
+      "It has a global harmonic conjugate.",
+      "It is necessarily constant.",
+      "It is necessarily bounded."
+    ]
+  },
+  "depth4.harmonic.q06": {
+    "source": [
+      "connected domain의 harmonic function이 내부에서 global maximum을 얻으면?",
+      "strong maximum principle이다.",
+      "constant이다",
+      "항상 negative이다",
+      "항상 polynomial이다"
+    ],
+    "en": [
+      "What happens if a harmonic function on a connected domain attains a global maximum at an interior point?",
+      "This is the strong maximum principle.",
+      "It is constant.",
+      "It is always negative.",
+      "It is always a polynomial."
+    ]
+  },
+  "depth4.harmonic.q07": {
+    "source": [
+      "u(x,y)=x²−y²의 harmonic conjugate 중 v(0,0)=0인 것은?",
+      "u+iv=z²이다.",
+      "2xy",
+      "−2xy",
+      "x²+y²"
+    ],
+    "en": [
+      "Which harmonic conjugate \\(v\\) of \\(u(x,y)=x^2-y^2\\) satisfies \\(v(0,0)=0\\)?",
+      "Use \\(u+iv=z^2\\).",
+      "\\(2xy\\)",
+      "\\(-2xy\\)",
+      "\\(x^2+y^2\\)"
+    ]
+  },
+  "depth4.harmonic.q08": {
+    "source": [
+      "unit disk에서 boundary data cos(3θ)의 harmonic extension은?",
+      "Re(z³)의 boundary restriction을 이용한다.",
+      "r³ cos(3θ)",
+      "r cos(3θ)",
+      "cos(3θ) for all r"
+    ],
+    "en": [
+      "What is the harmonic extension of the boundary data \\(\\cos(3\\theta)\\) to the unit disk?",
+      "Use the boundary restriction of \\(\\operatorname{Re}(z^3)\\).",
+      "\\(r^3\\cos(3\\theta)\\)",
+      "\\(r\\cos(3\\theta)\\)",
+      "\\(\\cos(3\\theta)\\) for all \\(r\\)"
+    ]
+  },
+  "depth4.harmonic.q09": {
+    "source": [
+      "unit disk에서 boundary data 2+3cos θ의 harmonic extension의 원점 값은?",
+      "mean value property로 boundary 평균을 취한다."
+    ],
+    "en": [
+      "What is the value at the origin of the harmonic extension of \\(2+3\\cos\\theta\\) from the unit circle?",
+      "By the mean value property, take the average of the boundary values."
+    ]
+  },
+  "depth4.harmonic.q10": {
+    "source": [
+      "annulus 1<abs(z)<2에서 u(z)=log abs(z)의 global harmonic conjugate가 존재하는가?",
+      "conjugate differential이 d arg z이고 core circle 적분이 2π이다.",
+      "아니다",
+      "그렇다",
+      "u 자체가 constant이므로 존재한다"
+    ],
+    "en": [
+      "Does \\(u(z)=\\log\\lvert z\\rvert\\) have a global harmonic conjugate on the annulus \\(1<\\lvert z\\rvert<2\\)?",
+      "The conjugate differential is \\(d\\arg z\\), and its integral around a core circle is \\(2\\pi\\).",
+      "No.",
+      "Yes.",
+      "Yes, because \\(u\\) is constant."
+    ]
   }
 });
