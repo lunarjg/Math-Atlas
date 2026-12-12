@@ -2880,5 +2880,645 @@ MA.quizEnglish.register({
       "7",
       "13"
     ]
+  },
+  "pr-transform.legacy-1": {
+    "source": [
+      "X가 [0,1]에서 균등하다. Y=X²에 대해 P(Y ≤ 1/4)는?",
+      "X가 음이 아니므로 사건은 X ≤ 1/2와 같다.",
+      "1/2",
+      "1/4",
+      "1/16"
+    ],
+    "en": [
+      "Let \\(X\\) be uniform on \\([0,1]\\). For \\(Y=X^2\\), what is \\(P(Y\\le1/4)\\)?",
+      "Since \\(X\\) is nonnegative, the event is equivalent to \\(X\\le1/2\\).",
+      "\\(1/2\\)",
+      "\\(1/4\\)",
+      "\\(1/16\\)"
+    ]
+  },
+  "pr-transform.legacy-2": {
+    "source": [
+      "양의 확률변수 X의 밀도가 f이다. Y=2X의 y>0에서의 밀도는?",
+      "역변환 x=y/2의 미분계수 절댓값 1/2을 곱한다.",
+      "f(y/2)/2",
+      "2f(2y)",
+      "f(y)/2"
+    ],
+    "en": [
+      "A positive random variable \\(X\\) has density \\(f\\). What is the density of \\(Y=2X\\) for \\(y>0\\)?",
+      "Multiply by the absolute derivative \\(1/2\\) of the inverse transformation \\(x=y/2\\).",
+      "\\(f(y/2)/2\\)",
+      "\\(2f(2y)\\)",
+      "\\(f(y)/2\\)"
+    ]
+  },
+  "pr-transform.legacy-3": {
+    "source": [
+      "독립 균등분포 [0,1] 변수 X,Y의 최댓값이 1/2 이하일 확률은?",
+      "두 변수 모두 1/2 이하여야 하므로 확률은 (1/2)²이다.",
+      "1/4",
+      "3/4",
+      "1/2"
+    ],
+    "en": [
+      "Let \\(X,Y\\) be independent uniform random variables on \\([0,1]\\). What is the probability that their maximum is at most \\(1/2\\)?",
+      "Both variables must be at most \\(1/2\\), so the probability is \\((1/2)^2\\).",
+      "\\(1/4\\)",
+      "\\(3/4\\)",
+      "\\(1/2\\)"
+    ]
+  },
+  "pr-transform.legacy-4": {
+    "source": [
+      "X가 [−1,1]에서 균등하다. Y=X²에 대해 0<y<1에서 역상은 몇 개인가?",
+      "두 점 √y와 −√y 모두 기여한다.",
+      "2개",
+      "1개",
+      "4개"
+    ],
+    "en": [
+      "Let \\(X\\) be uniform on \\([-1,1]\\). For the transformation \\(Y=X^2\\), how many preimages does a value \\(0<y<1\\) have?",
+      "Both points \\(\\sqrt y\\) and \\(-\\sqrt y\\) contribute.",
+      "Two",
+      "One",
+      "Four"
+    ]
+  },
+  "pr-transform.legacy-5": {
+    "source": [
+      "좌표변환 u=x+y, v=x−y의 역변환 야코비 행렬식 절댓값은?",
+      "정변환 행렬식은 −2이고 역변환의 행렬식은 그 역수다.",
+      "1/2",
+      "2",
+      "1"
+    ],
+    "en": [
+      "What is the absolute Jacobian determinant of the inverse of the coordinate transformation \\(u=x+y,\\ v=x-y\\)?",
+      "The forward transformation has determinant \\(-2\\), and the inverse determinant is its reciprocal.",
+      "\\(1/2\\)",
+      "2",
+      "1"
+    ]
+  },
+  "pr-condmean.legacy-1": {
+    "source": [
+      "E[Y given X]=2X+1이고 E[X]=3이다. E[Y]는?",
+      "반복기댓값으로 조건부 평균의 기댓값을 취한다.",
+      "7",
+      "6",
+      "3"
+    ],
+    "en": [
+      "Suppose \\(E[Y\\mid X]=2X+1\\) and \\(E[X]=3\\). What is \\(E[Y]\\)?",
+      "By the law of iterated expectations, take the expectation of the conditional mean.",
+      "7",
+      "6",
+      "3"
+    ]
+  },
+  "pr-condmean.legacy-2": {
+    "source": [
+      "X,Y가 독립이고 Y가 적분 가능하다. X가 주어졌을 때 Y의 조건부 평균은?",
+      "X를 아는 것이 Y의 분포를 바꾸지 않는다.",
+      "E[Y]",
+      "E[X]",
+      "XY"
+    ],
+    "en": [
+      "Suppose \\(X,Y\\) are independent and \\(Y\\) is integrable. What is the conditional mean of \\(Y\\) given \\(X\\)?",
+      "Knowing \\(X\\) does not change the distribution of \\(Y\\).",
+      "\\(E[Y]\\)",
+      "\\(E[X]\\)",
+      "\\(XY\\)"
+    ]
+  },
+  "pr-condmean.legacy-3": {
+    "source": [
+      "X를 이미 관측했다면 X²의 조건부 기댓값은? (E[X²] 유한)",
+      "주어진 정보로 완전히 결정된 값은 그대로 남는다.",
+      "X²",
+      "E[X]²",
+      "0"
+    ],
+    "en": [
+      "If \\(X\\) has already been observed, what is the conditional expectation of \\(X^2\\), assuming \\(E[X^2]\\) is finite?",
+      "A quantity fully determined by the given information remains unchanged.",
+      "\\(X^2\\)",
+      "\\(E[X]^2\\)",
+      "0"
+    ]
+  },
+  "pr-condmean.legacy-4": {
+    "source": [
+      "두 집단의 평균이 0과 4이고 집단확률은 각각 1/2이다. 각 집단 내 분산이 1이면 전체 분산은?",
+      "전체 분산은 집단 내 분산의 평균 1과 집단 평균의 분산 4의 합이다.",
+      "5",
+      "1",
+      "4"
+    ],
+    "en": [
+      "Two groups have means zero and four and probabilities \\(1/2\\) each. If the variance within each group is one, what is the overall variance?",
+      "The total variance is the sum of the mean within-group variance, one, and the variance of the group means, four.",
+      "5",
+      "1",
+      "4"
+    ]
+  },
+  "pr-condmean.legacy-5": {
+    "source": [
+      "Y의 제곱평균이 유한하다. X만 사용해 Y를 예측할 때 평균제곱오차를 최소화하는 예측은?",
+      "조건부 제곱손실을 각 X에서 최소화하는 값은 해당 조건부 분포의 평균이다.",
+      "X가 주어졌을 때 Y의 조건부 평균",
+      "Y의 주변 중앙값",
+      "X의 분산"
+    ],
+    "en": [
+      "Suppose \\(Y\\) has a finite second moment. When predicting \\(Y\\) using only \\(X\\), which predictor minimizes mean squared error?",
+      "For each \\(X\\), the mean of the corresponding conditional distribution minimizes conditional squared loss.",
+      "The conditional mean of \\(Y\\) given \\(X\\)",
+      "The marginal median of \\(Y\\)",
+      "The variance of \\(X\\)"
+    ]
+  },
+  "pr-ineq.legacy-1": {
+    "source": [
+      "X ≥ 0이고 E[X]=3이다. 마르코프 부등식으로 P(X ≥ 12)의 상한은?",
+      "비음수 변수의 꼬리 확률은 평균을 문턱값으로 나눈 값 이하다.",
+      "1/4",
+      "1/16",
+      "3/4"
+    ],
+    "en": [
+      "Suppose \\(X\\ge0\\) and \\(E[X]=3\\). What upper bound does Markov's inequality give for \\(P(X\\ge12)\\)?",
+      "The tail probability of a nonnegative variable is at most its mean divided by the threshold.",
+      "\\(1/4\\)",
+      "\\(1/16\\)",
+      "\\(3/4\\)"
+    ]
+  },
+  "pr-ineq.legacy-2": {
+    "source": [
+      "평균이 μ, 분산이 4이다. μ에서 6 이상 떨어질 확률에 대한 체비쇼프 상한은?",
+      "분산 4를 문턱값의 제곱 36으로 나눈다.",
+      "1/9",
+      "1/3",
+      "2/3"
+    ],
+    "en": [
+      "A random variable has mean \\(\\mu\\) and variance four. What upper bound does Chebyshev's inequality give for the probability of a deviation of at least six from \\(\\mu\\)?",
+      "Divide the variance four by the squared threshold \\(36\\).",
+      "\\(1/9\\)",
+      "\\(1/3\\)",
+      "\\(2/3\\)"
+    ]
+  },
+  "pr-ineq.legacy-3": {
+    "source": [
+      "E[X]=2이고 E[X²]가 유한하다. 옌센 부등식으로 보장되는 것은?",
+      "제곱함수가 볼록하므로 제곱의 평균은 평균의 제곱 이상이다.",
+      "E[X²] ≥ 4",
+      "E[X²] ≤ 4",
+      "E[X²] = 2"
+    ],
+    "en": [
+      "Suppose \\(E[X]=2\\) and \\(E[X^2]\\) is finite. What does Jensen's inequality guarantee?",
+      "The square function is convex, so the expectation of the square is at least the square of the expectation.",
+      "\\(E[X^2]\\ge4\\)",
+      "\\(E[X^2]\\le4\\)",
+      "\\(E[X^2]=2\\)"
+    ]
+  },
+  "pr-ineq.legacy-4": {
+    "source": [
+      "세 사건 각각의 확률이 0.1이다. 독립 가정 없이 합사건 확률의 상한으로 쓸 수 있는 것은?",
+      "합집합 상계는 개별 확률의 합이다.",
+      "0.3",
+      "0.001",
+      "0.1"
+    ],
+    "en": [
+      "Three events each have probability \\(0.1\\). Without assuming independence, which value is an upper bound for the probability of their union?",
+      "The union bound is the sum of the individual probabilities.",
+      "0.3",
+      "0.001",
+      "0.1"
+    ]
+  },
+  "pr-ineq.legacy-5": {
+    "source": [
+      "독립이고 같은 분포인 100개 관측의 분산이 각각 9이다. 표본평균이 모평균과 1 이상 차이날 확률의 체비쇼프 상한은?",
+      "표본평균의 분산은 9/100이며 문턱값의 제곱은 1이다.",
+      "0.09",
+      "0.9",
+      "0.03"
+    ],
+    "en": [
+      "One hundred independent, identically distributed observations each have variance nine. What upper bound does Chebyshev's inequality give for the probability that the sample mean differs from the population mean by at least one?",
+      "The variance of the sample mean is \\(9/100\\), and the squared threshold is one.",
+      "0.09",
+      "0.9",
+      "0.03"
+    ]
+  },
+  "pr-lln.legacy-1": {
+    "source": [
+      "독립이고 같은 분포인 관측값의 공통 평균이 7이고 분산이 유한하다. 표본평균이 확률수렴하는 값은?",
+      "약한 대수의 법칙을 적용하면 표본평균이 모평균으로 확률수렴한다.",
+      "7",
+      "0",
+      "분산"
+    ],
+    "en": [
+      "Independent, identically distributed observations have common mean seven and finite variance. To what value does the sample mean converge in probability?",
+      "By the weak law of large numbers, the sample mean converges in probability to the population mean.",
+      "7",
+      "0",
+      "The variance"
+    ]
+  },
+  "pr-lln.legacy-2": {
+    "source": [
+      "독립 시행의 성공확률이 0.4이다. 대수의 법칙을 성공 지시변수에 적용하면 무엇이 0.4로 수렴하는가?",
+      "성공 비율은 지시변수의 표본평균이다.",
+      "성공 비율",
+      "성공 수",
+      "마지막 지시변수"
+    ],
+    "en": [
+      "Independent trials have success probability \\(0.4\\). Applying the law of large numbers to the success indicators, what converges to \\(0.4\\)?",
+      "The success proportion is the sample mean of the indicators.",
+      "The proportion of successes",
+      "The number of successes",
+      "The last indicator"
+    ]
+  },
+  "pr-lln.legacy-3": {
+    "source": [
+      "독립이고 분산이 모두 16인 표본 64개의 평균의 분산은?",
+      "합의 분산 64×16을 64²으로 나눈다.",
+      "1/4",
+      "2",
+      "16"
+    ],
+    "en": [
+      "What is the variance of the mean of 64 independent observations, each of variance 16?",
+      "Divide the variance \\(64\\times16\\) of the sum by \\(64^2\\).",
+      "\\(1/4\\)",
+      "2",
+      "16"
+    ]
+  },
+  "pr-lln.legacy-4": {
+    "source": [
+      "표본평균이 μ에 확률수렴한다. 고정 ε>0보다 오차가 클 확률의 극한은?",
+      "임의의 양의 허용 오차에서 벗어날 확률이 사라지는 것이 확률수렴이다.",
+      "0",
+      "ε",
+      "1"
+    ],
+    "en": [
+      "The sample mean converges in probability to \\(\\mu\\). For a fixed \\(\\varepsilon>0\\), what is the limiting probability that the error exceeds \\(\\varepsilon\\)?",
+      "Convergence in probability means that the probability of exceeding any positive error tolerance tends to zero.",
+      "0",
+      "\\(\\varepsilon\\)",
+      "1"
+    ]
+  },
+  "pr-lln.legacy-5": {
+    "source": [
+      "모든 Xᵢ가 똑같은 공정 동전 한 번의 지시값이다. 표본평균은 n이 커져도 어떤 분포인가?",
+      "완전히 종속된 복제들의 평균은 언제나 그 동전 지시값 하나다.",
+      "베르누이(1/2)",
+      "상수 1/2",
+      "표준정규"
+    ],
+    "en": [
+      "Every \\(X_i\\) is the same indicator of a single fair coin toss. What distribution does the sample mean retain as \\(n\\) increases?",
+      "The average of perfectly dependent copies is always that single coin-toss indicator.",
+      "Bernoulli\\((1/2)\\)",
+      "The constant \\(1/2\\)",
+      "Standard normal"
+    ]
+  },
+  "pr-clt.legacy-1": {
+    "source": [
+      "독립 동일분포 표본의 모평균 5, 모표준편차 3, n=100이다. 표본평균의 표준오차는?",
+      "모표준편차를 √100으로 나눈다.",
+      "0.3",
+      "0.03",
+      "30"
+    ],
+    "en": [
+      "An independent, identically distributed sample has population mean five, population standard deviation three, and \\(n=100\\). What is the standard error of the sample mean?",
+      "Divide the population standard deviation by \\(\\sqrt{100}\\).",
+      "0.3",
+      "0.03",
+      "30"
+    ]
+  },
+  "pr-clt.legacy-2": {
+    "source": [
+      "공정한 동전 400회의 앞면 수를 정규근사할 때 사용하는 표준편차는?",
+      "이항분산 np(1−p)=100의 제곱근이다.",
+      "10",
+      "20",
+      "100"
+    ],
+    "en": [
+      "What standard deviation is used when approximating the number of heads in 400 fair coin tosses by a normal distribution?",
+      "It is the square root of the binomial variance \\(np(1-p)=100\\).",
+      "10",
+      "20",
+      "100"
+    ]
+  },
+  "pr-clt.legacy-3": {
+    "source": [
+      "유한한 양의 분산을 가진 독립 동일분포 표본에서 표준화한 표본합의 극한분포는?",
+      "고전 중심극한정리에서 합의 평균을 빼고 표준편차로 나눈다.",
+      "표준정규분포",
+      "균등분포",
+      "포아송분포"
+    ],
+    "en": [
+      "For an independent, identically distributed sample with finite positive variance, what is the limiting distribution of the standardized sample sum?",
+      "In the classical central limit theorem, subtract the mean of the sum and divide by its standard deviation.",
+      "Standard normal distribution",
+      "Uniform distribution",
+      "Poisson distribution"
+    ]
+  },
+  "pr-clt.legacy-4": {
+    "source": [
+      "독립이고 각각 평균 2, 분산 9인 확률변수 100개의 합 S에 대한 표준화는?",
+      "합의 평균은 200이고 분산은 900이므로 표준편차는 30이다.",
+      "(S−200)/30",
+      "(S−2)/3",
+      "(S−200)/900"
+    ],
+    "en": [
+      "Let \\(S\\) be the sum of 100 independent random variables, each with mean two and variance nine. What is the standardized sum?",
+      "The sum has mean 200 and variance 900, so its standard deviation is 30.",
+      "\\((S-200)/30\\)",
+      "\\((S-2)/3\\)",
+      "\\((S-200)/900\\)"
+    ]
+  },
+  "pr-clt.legacy-5": {
+    "source": [
+      "이항변수 X에 정규 연속성 보정을 적용한다. P(X ≤ 18)의 경계로 쓸 값은?",
+      "18에 대응하는 폭 1의 구간은 18.5에서 끝난다.",
+      "18.5",
+      "17.5",
+      "19"
+    ],
+    "en": [
+      "Apply a normal approximation with continuity correction to a binomial variable \\(X\\). Which boundary should be used for \\(P(X\\le18)\\)?",
+      "The unit-width interval corresponding to 18 ends at 18.5.",
+      "18.5",
+      "17.5",
+      "19"
+    ]
+  },
+  "pr-convergence.legacy-1": {
+    "source": [
+      "거의 확실한 수렴이 항상 함의하는 수렴 방식은?",
+      "거의 모든 표본경로에서 편차가 사라지면 고정 오차를 넘을 확률도 사라진다.",
+      "확률수렴",
+      "기댓값의 수렴",
+      "분산의 수렴"
+    ],
+    "en": [
+      "Which mode of convergence is always implied by almost sure convergence?",
+      "If deviations vanish along almost every sample path, the probability of exceeding a fixed error also vanishes.",
+      "Convergence in probability",
+      "Convergence of expectations",
+      "Convergence of variances"
+    ]
+  },
+  "pr-convergence.legacy-2": {
+    "source": [
+      "Xₙ이 상수 c로 분포수렴한다. 이때 항상 성립하는 것은?",
+      "극한이 상수이면 분포수렴과 확률수렴이 동치다.",
+      "c로 확률수렴한다",
+      "Xₙ의 분산은 반드시 0이다",
+      "Xₙ=c가 결국 항상 성립한다"
+    ],
+    "en": [
+      "Suppose \\(X_n\\) converges in distribution to a constant \\(c\\). What always holds?",
+      "When the limit is constant, convergence in distribution and convergence in probability are equivalent.",
+      "\\(X_n\\) converges in probability to \\(c\\).",
+      "The variance of \\(X_n\\) must be zero.",
+      "\\(X_n=c\\) must eventually hold always."
+    ]
+  },
+  "pr-convergence.legacy-3": {
+    "source": [
+      "Xₙ이 확률 1/n으로 n, 나머지는 0이다. E[Xₙ]과 확률극한은 각각?",
+      "평균은 n×1/n이며 양의 문턱을 넘을 확률은 1/n으로 사라진다.",
+      "1과 0",
+      "0과 0",
+      "1과 1"
+    ],
+    "en": [
+      "Let \\(X_n=n\\) with probability \\(1/n\\) and zero otherwise. What are \\(E[X_n]\\) and its limit in probability, respectively?",
+      "The mean is \\(n\\times1/n\\), while the probability of exceeding a positive threshold tends to zero as \\(1/n\\).",
+      "1 and 0",
+      "0 and 0",
+      "1 and 1"
+    ]
+  },
+  "pr-convergence.legacy-4": {
+    "source": [
+      "Xₙ이 a, Yₙ이 b로 확률수렴한다. 곱의 확률극한은?",
+      "곱은 연속함수이고 두 변수가 상수로 확률수렴하면 쌍도 함께 수렴한다.",
+      "ab",
+      "a+b",
+      "항상 0"
+    ],
+    "en": [
+      "Suppose \\(X_n\\) and \\(Y_n\\) converge in probability to \\(a\\) and \\(b\\), respectively. What is the limit in probability of their product?",
+      "Multiplication is continuous, and when both variables converge in probability to constants, the pair also converges jointly.",
+      "\\(ab\\)",
+      "\\(a+b\\)",
+      "Always zero"
+    ]
+  },
+  "pr-convergence.legacy-5": {
+    "source": [
+      "E[(Xₙ−X)²]가 0으로 간다. 어떤 부등식으로 확률수렴을 보이는가?",
+      "오차가 ε 이상일 확률은 평균제곱오차를 ε²으로 나눈 값 이하다.",
+      "제곱오차에 적용한 마르코프 부등식",
+      "삼각형의 넓이 공식",
+      "이항계수 항등식"
+    ],
+    "en": [
+      "Suppose \\(E[(X_n-X)^2]\\) tends to zero. Which inequality establishes convergence in probability?",
+      "The probability of an error of at least \\(\\varepsilon\\) is at most the mean squared error divided by \\(\\varepsilon^2\\).",
+      "Markov's inequality applied to the squared error",
+      "The formula for the area of a triangle",
+      "A binomial coefficient identity"
+    ]
+  },
+  "pr-markov.legacy-1": {
+    "source": [
+      "상태 A에서 B로 갈 확률은 0.2, B에서 A로 갈 확률은 0.3이다. 정상분포의 A 확률은?",
+      "양방향 흐름 0.2π_A=0.3(1−π_A)를 푼다.",
+      "0.6",
+      "0.4",
+      "0.5"
+    ],
+    "en": [
+      "The transition probability from state \\(A\\) to \\(B\\) is \\(0.2\\), and from \\(B\\) to \\(A\\) is \\(0.3\\). What is the stationary probability of \\(A\\)?",
+      "Solve the flow-balance equation \\(0.2\\pi_A=0.3(1-\\pi_A)\\).",
+      "0.6",
+      "0.4",
+      "0.5"
+    ]
+  },
+  "pr-markov.legacy-2": {
+    "source": [
+      "전이행렬 P의 행이 출발 상태라면 두 단계 전이확률을 담는 행렬은?",
+      "중간 상태별 두 전이확률의 곱을 모두 더하면 행렬곱이 된다.",
+      "P²",
+      "2P",
+      "P의 각 원소를 제곱한 행렬"
+    ],
+    "en": [
+      "If the rows of a transition matrix \\(P\\) represent the starting states, which matrix contains the two-step transition probabilities?",
+      "Summing the products of the two transition probabilities over all intermediate states gives matrix multiplication.",
+      "\\(P^2\\)",
+      "\\(2P\\)",
+      "The entrywise square of \\(P\\)"
+    ]
+  },
+  "pr-markov.legacy-3": {
+    "source": [
+      "마르코프 성질을 나타내는 설명은?",
+      "다음 상태에 관한 과거 정보가 현재 상태로 요약된다.",
+      "현재 상태를 알면 과거 이력이 다음 상태의 조건부 분포를 바꾸지 않는다",
+      "모든 시점의 상태가 서로 독립이다",
+      "전이확률은 반드시 모두 같다"
+    ],
+    "en": [
+      "Which statement expresses the Markov property?",
+      "The current state summarizes the information from the past relevant to the next state.",
+      "Given the current state, the past history does not change the conditional distribution of the next state.",
+      "States at all times are mutually independent.",
+      "All transition probabilities must be equal."
+    ]
+  },
+  "pr-markov.legacy-4": {
+    "source": [
+      "한 상태에 들어간 뒤 계속 그 상태에 머무를 확률이 1이다. 이 상태는?",
+      "자기 자신으로의 전이확률이 1이면 떠날 수 없다.",
+      "흡수 상태",
+      "주기 2 상태",
+      "일시 상태"
+    ],
+    "en": [
+      "After entering a state, the probability of continuing to stay in it is one. What kind of state is this?",
+      "If the probability of transition to itself is one, the chain cannot leave the state.",
+      "An absorbing state",
+      "A state of period two",
+      "A transient state"
+    ]
+  },
+  "pr-markov.legacy-5": {
+    "source": [
+      "A,B 두 상태를 매 단계 반드시 번갈아 방문한다. A의 주기는?",
+      "A로 되돌아올 수 있는 양의 시간 2,4,…의 최대공약수가 2다.",
+      "2",
+      "1",
+      "무한대"
+    ],
+    "en": [
+      "A chain necessarily alternates between two states \\(A,B\\) at each step. What is the period of \\(A\\)?",
+      "The greatest common divisor of the positive possible return times \\(2,4,\\ldots\\) to \\(A\\) is two.",
+      "2",
+      "1",
+      "Infinity"
+    ]
+  },
+  "pr-mcmc.legacy-1": {
+    "source": [
+      "대칭 제안분포인 메트로폴리스 알고리즘에서 목표밀도가 현재 0.4, 제안점에서 0.1이다. 수락확률은?",
+      "수락확률은 1과 목표밀도 비 0.1/0.4 중 작은 값이다.",
+      "1/4",
+      "1",
+      "3/4"
+    ],
+    "en": [
+      "In the Metropolis algorithm with a symmetric proposal distribution, the target density is \\(0.4\\) at the current point and \\(0.1\\) at the proposed point. What is the acceptance probability?",
+      "The acceptance probability is the smaller of one and the target density ratio \\(0.1/0.4\\).",
+      "\\(1/4\\)",
+      "1",
+      "\\(3/4\\)"
+    ]
+  },
+  "pr-mcmc.legacy-2": {
+    "source": [
+      "메트로폴리스에서 제안을 거절한 뒤 다음 체인 상태는?",
+      "거절은 현재 상태에서 자기 자신으로 전이하는 경우다.",
+      "현재 상태",
+      "직전 제안점",
+      "항상 원점"
+    ],
+    "en": [
+      "After a proposal is rejected in the Metropolis algorithm, what is the next state of the chain?",
+      "Rejection corresponds to a transition from the current state to itself.",
+      "The current state",
+      "The previous proposed point",
+      "Always the origin"
+    ]
+  },
+  "pr-mcmc.legacy-3": {
+    "source": [
+      "기브스 샘플러에서 하나의 좌표를 갱신할 때 쓰는 분포는?",
+      "조건부 분포에서 다시 뽑는 좌표 갱신이 결합 목표분포를 보존한다.",
+      "나머지 좌표가 주어졌을 때 그 좌표의 조건부 분포",
+      "그 좌표의 주변분포",
+      "모든 좌표값의 경험분포"
+    ],
+    "en": [
+      "Which distribution is used when updating one coordinate in a Gibbs sampler?",
+      "Resampling a coordinate from its conditional distribution preserves the joint target distribution.",
+      "The conditional distribution of that coordinate given the remaining coordinates",
+      "The marginal distribution of that coordinate",
+      "The empirical distribution of all coordinate values"
+    ]
+  },
+  "pr-mcmc.legacy-4": {
+    "source": [
+      "같은 수의 표본에서 큰 양의 자기상관이 지속되면 표본평균의 유효표본크기는 보통 어떻게 되는가?",
+      "양의 시차 상관은 평균의 분산을 독립 표본일 때보다 키운다.",
+      "감소한다",
+      "반드시 두 배가 된다",
+      "항상 실제 표본수와 같다"
+    ],
+    "en": [
+      "For the same number of samples, how does persistent strong positive autocorrelation usually affect the effective sample size of the sample mean?",
+      "Positive lag correlations increase the variance of the mean relative to independent sampling.",
+      "It decreases.",
+      "It must double.",
+      "It always equals the actual sample size."
+    ]
+  },
+  "pr-mcmc.legacy-5": {
+    "source": [
+      "목표밀도를 정규화 상수 배까지 알 때 메트로폴리스 수락비를 계산할 수 있는 이유는?",
+      "같은 목표밀도를 두 점에서 평가한 비율만 필요하다.",
+      "동일한 정규화 상수가 비에서 약분된다",
+      "항상 정규분포로 바꿀 수 있다",
+      "제안이 무조건 수락된다"
+    ],
+    "en": [
+      "Why can the Metropolis acceptance ratio be calculated when the target density is known only up to a normalizing constant?",
+      "Only the ratio of the same target density evaluated at two points is needed.",
+      "The common normalizing constant cancels in the ratio.",
+      "The target can always be converted to a normal distribution.",
+      "The proposal is always accepted."
+    ]
   }
 });
