@@ -1466,5 +1466,375 @@ MA.quizEnglish.register({
       "What is the complex dimension of \\(\\mathcal O_{\\mathbb C,0}/(z)\\)?",
       "Evaluation at \\(0\\) gives the residue field \\(\\mathbb C\\)."
     ]
+  },
+  "next.cw.q01": {
+    "source": [
+      "CW complex의 cell attachment에서 n-cell (n≥1)을 붙이는 map의 domain은?",
+      "n-disk의 boundary를 이전 skeleton에 붙인다.",
+      "S^(n−1)",
+      "D^(n+1)",
+      "S^n 항상"
+    ],
+    "en": [
+      "In the attachment of an \\(n\\)-cell (\\(n\\ge1\\)) to a CW complex, what is the domain of the attaching map?",
+      "The boundary of the \\(n\\)-disk is attached to the previous skeleton.",
+      "\\(S^{n-1}\\)",
+      "\\(D^{n+1}\\)",
+      "Always \\(S^n\\)"
+    ]
+  },
+  "next.cw.q02": {
+    "source": [
+      "n-skeleton X^n의 정의는?",
+      "낮은 차수 cells를 포함한다.",
+      "dimension ≤n인 cells의 union",
+      "dimension n인 open cells만",
+      "dimension ≥n인 cells의 union"
+    ],
+    "en": [
+      "What is the definition of the \\(n\\)-skeleton \\(X^n\\)?",
+      "It includes cells of lower dimensions.",
+      "The union of cells of dimension at most \\(n\\).",
+      "Only the open cells of dimension \\(n\\).",
+      "The union of cells of dimension at least \\(n\\)."
+    ]
+  },
+  "next.cw.q03": {
+    "source": [
+      "subcomplex란?",
+      "attaching structure 아래 닫혀 있다.",
+      "cells의 union이며 포함된 cell의 closure도 포함하는 CW subspace",
+      "arbitrary subset",
+      "모든 open subset"
+    ],
+    "en": [
+      "What is a subcomplex?",
+      "It is closed under the attaching structure.",
+      "A CW subspace that is a union of cells and contains the closure of every cell it contains.",
+      "An arbitrary subset.",
+      "Every open subset."
+    ]
+  },
+  "next.cw.q04": {
+    "source": [
+      "finite CW complex에서 n-cell 하나를 붙일 때 Euler characteristic 변화는?",
+      "cell count의 alternating sign이다.",
+      "(−1)^n",
+      "항상 +1",
+      "항상 0"
+    ],
+    "en": [
+      "How does the Euler characteristic of a finite CW complex change when one \\(n\\)-cell is attached?",
+      "The cell count contributes with an alternating sign.",
+      "\\((-1)^n\\)",
+      "Always \\(+1\\)",
+      "Always \\(0\\)"
+    ]
+  },
+  "next.cw.q05": {
+    "source": [
+      "0-cell 하나와 1-cell 두 개를 각 endpoint에서 그 0-cell에 붙인 공간의 χ는?",
+      "1−2=−1이다."
+    ],
+    "en": [
+      "What is the Euler characteristic \\(\\chi\\) of a space with one \\(0\\)-cell and two \\(1\\)-cells, both endpoints of each \\(1\\)-cell attached to that \\(0\\)-cell?",
+      "\\(1-2=-1\\)."
+    ]
+  },
+  "next.cw.q06": {
+    "source": [
+      "0-cell 하나와 2-cell 하나를 constant attaching map으로 붙인 공간은?",
+      "disk boundary를 한 점으로 축약한다.",
+      "S²",
+      "T²",
+      "S¹"
+    ],
+    "en": [
+      "What space is obtained by attaching one \\(2\\)-cell to a single \\(0\\)-cell by a constant attaching map?",
+      "The boundary of the disk is collapsed to a point.",
+      "\\(S^2\\)",
+      "\\(T^2\\)",
+      "\\(S^1\\)"
+    ]
+  },
+  "next.cw.q07": {
+    "source": [
+      "connected CW complex에 dimension ≥3인 cell을 붙이면 π₁은?",
+      "van Kampen theorem이다.",
+      "변하지 않는다",
+      "항상 자명해진다",
+      "항상 Z가 추가된다"
+    ],
+    "en": [
+      "What happens to \\(\\pi_1\\) when a cell of dimension at least \\(3\\) is attached to a connected CW complex?",
+      "This follows from the van Kampen theorem.",
+      "It remains unchanged.",
+      "It always becomes trivial.",
+      "A copy of \\(\\mathbb Z\\) is always added."
+    ]
+  },
+  "next.cw.q08": {
+    "source": [
+      "S^n, n≥1의 standard two-cell CW structure에서 χ는?",
+      "0-cell 하나와 n-cell 하나이다.",
+      "1+(−1)^n",
+      "n+1",
+      "2n"
+    ],
+    "en": [
+      "What is the Euler characteristic \\(\\chi\\) of \\(S^n\\), \\(n\\ge1\\), with its standard two-cell CW structure?",
+      "There is one \\(0\\)-cell and one \\(n\\)-cell.",
+      "\\(1+(-1)^n\\)",
+      "\\(n+1\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "next.conditional.q01": {
+    "source": [
+      "integrable X의 conditional expectation E[X|G]의 defining property는?",
+      "G에 관한 적분을 보존한다.",
+      "G-measurable이고 모든 A∈G에서 ∫_A Y=∫_A X인 integrable Y",
+      "항상 X와 점별 동일",
+      "항상 constant"
+    ],
+    "en": [
+      "What is the defining property of the conditional expectation \\(\\mathbb E[X\\mid\\mathcal G]\\) of an integrable \\(X\\)?",
+      "It preserves integrals over events in \\(\\mathcal G\\).",
+      "An integrable \\(\\mathcal G\\)-measurable \\(Y\\) such that \\(\\int_A Y=\\int_A X\\) for every \\(A\\in\\mathcal G\\).",
+      "It is always pointwise equal to \\(X\\).",
+      "It is always constant."
+    ]
+  },
+  "next.conditional.q02": {
+    "source": [
+      "conditional probability P(A|G)의 정의는?",
+      "indicator의 conditional expectation이다.",
+      "E[1_A|G]",
+      "P(A) 항상",
+      "1_A·P(A)"
+    ],
+    "en": [
+      "What is the definition of conditional probability \\(\\mathbb P(A\\mid\\mathcal G)\\)?",
+      "It is the conditional expectation of the indicator function.",
+      "\\(\\mathbb E[1_A\\mid\\mathcal G]\\)",
+      "Always \\(\\mathbb P(A)\\)",
+      "\\(1_A\\cdot\\mathbb P(A)\\)"
+    ]
+  },
+  "next.conditional.q03": {
+    "source": [
+      "independent σ-algebras G,H의 조건은?",
+      "events의 probability가 factorizes한다.",
+      "모든 A∈G,B∈H에서 P(A∩B)=P(A)P(B)",
+      "G=H 항상",
+      "G∩H가 공집합이어야 함"
+    ],
+    "en": [
+      "What condition characterizes independence of two \\(\\sigma\\)-algebras \\(\\mathcal G,\\mathcal H\\)?",
+      "The probabilities of events factorize.",
+      "For every \\(A\\in\\mathcal G\\) and \\(B\\in\\mathcal H\\), \\(\\mathbb P(A\\cap B)=\\mathbb P(A)\\mathbb P(B)\\).",
+      "Always \\(\\mathcal G=\\mathcal H\\).",
+      "\\(\\mathcal G\\cap\\mathcal H\\) must be empty."
+    ]
+  },
+  "next.conditional.q04": {
+    "source": [
+      "G⊆H일 때 tower property는?",
+      "G에 대한 적분 조건이 일치한다.",
+      "E[E[X|H]|G]=E[X|G]",
+      "항상 E[X|H]",
+      "E[X] 항상"
+    ],
+    "en": [
+      "What is the tower property when \\(\\mathcal G\\subseteq\\mathcal H\\)?",
+      "The defining integral conditions over \\(\\mathcal G\\) agree.",
+      "\\(\\mathbb E[\\mathbb E[X\\mid\\mathcal H]\\mid\\mathcal G]=\\mathbb E[X\\mid\\mathcal G]\\)",
+      "Always \\(\\mathbb E[X\\mid\\mathcal H]\\)",
+      "Always \\(\\mathbb E[X]\\)"
+    ]
+  },
+  "next.conditional.q05": {
+    "source": [
+      "X가 G-measurable이고 integrable이면 E[X|G]는?",
+      "X가 defining property를 만족한다.",
+      "X a.s.",
+      "0",
+      "E[X] 항상"
+    ],
+    "en": [
+      "If \\(X\\) is integrable and \\(\\mathcal G\\)-measurable, what is \\(\\mathbb E[X\\mid\\mathcal G]\\)?",
+      "\\(X\\) itself satisfies the defining property.",
+      "\\(X\\) almost surely.",
+      "\\(0\\)",
+      "Always \\(\\mathbb E[X]\\)"
+    ]
+  },
+  "next.conditional.q06": {
+    "source": [
+      "X와 G가 독립이고 E[X]=4이면 E[X|G]는?",
+      "independence로 constant conditional mean이다."
+    ],
+    "en": [
+      "If \\(X\\) is independent of \\(\\mathcal G\\) and \\(\\mathbb E[X]=4\\), what is \\(\\mathbb E[X\\mid\\mathcal G]\\)?",
+      "Independence makes the conditional mean constant."
+    ]
+  },
+  "next.conditional.q07": {
+    "source": [
+      "fair die outcome X∈{1,…,6}, G가 parity만 알려주면 even event에서 E[X|G]는?",
+      "(2+4+6)/3이다."
+    ],
+    "en": [
+      "Let \\(X\\in\\{1,\\ldots,6\\}\\) be the outcome of a fair die roll, and suppose \\(\\mathcal G\\) reveals only its parity. What is \\(\\mathbb E[X\\mid\\mathcal G]\\) on the event that \\(X\\) is even?",
+      "It is \\((2+4+6)/3\\)."
+    ]
+  },
+  "next.conditional.q08": {
+    "source": [
+      "conditional expectation의 L¹ norm inequality는?",
+      "conditional Jensen inequality이다.",
+      "E|E[X|G]|≤E|X|",
+      "항상 반대",
+      "항상 equality"
+    ],
+    "en": [
+      "What is the \\(L^1\\)-norm inequality for conditional expectation?",
+      "It follows from conditional Jensen's inequality.",
+      "\\(\\mathbb E|\\mathbb E[X\\mid\\mathcal G]|\\le\\mathbb E|X|\\)",
+      "The reverse inequality always holds.",
+      "Equality always holds."
+    ]
+  },
+  "next.kone.q01": {
+    "source": [
+      "unital ring R의 stable general linear group GL(R)은?",
+      "identity block을 추가하며 안정화한다.",
+      "GL_n(R)을 A↦diag(A,1)로 연결한 direct limit",
+      "모든 n의 GL_n(R)의 intersection",
+      "R의 additive group"
+    ],
+    "en": [
+      "What is the stable general linear group \\(\\mathrm{GL}(R)\\) of a unital ring \\(R\\)?",
+      "Stabilization proceeds by adding an identity block.",
+      "The direct limit of \\(\\mathrm{GL}_n(R)\\) under \\(A\\mapsto\\operatorname{diag}(A,1)\\).",
+      "The intersection of \\(\\mathrm{GL}_n(R)\\) over all \\(n\\).",
+      "The additive group of \\(R\\)."
+    ]
+  },
+  "next.kone.q02": {
+    "source": [
+      "elementary matrix e_ij(a), i≠j의 형태는?",
+      "한 off-diagonal entry를 추가한 행렬이다.",
+      "I+aE_ij",
+      "aI",
+      "I−aI"
+    ],
+    "en": [
+      "What is the form of an elementary matrix \\(e_{ij}(a)\\), where \\(i\\ne j\\)?",
+      "It is obtained by adding a single off-diagonal entry to the identity matrix.",
+      "\\(I+aE_{ij}\\)",
+      "\\(aI\\)",
+      "\\(I-aI\\)"
+    ]
+  },
+  "next.kone.q03": {
+    "source": [
+      "ring의 classical algebraic K₁(R)의 표준 표현은?",
+      "stable elementary subgroup으로 나눈다.",
+      "GL(R)/E(R)",
+      "R의 additive quotient",
+      "모든 matrices의 ring"
+    ],
+    "en": [
+      "What is the standard expression for the classical algebraic \\(K_1(R)\\) of a ring?",
+      "Take the quotient by the stable elementary subgroup.",
+      "\\(\\mathrm{GL}(R)/E(R)\\)",
+      "An additive quotient of \\(R\\).",
+      "The ring of all matrices."
+    ]
+  },
+  "next.kone.q04": {
+    "source": [
+      "commutative ring의 determinant map on K₁의 codomain은?",
+      "elementary matrices의 determinant가 1이다.",
+      "R×",
+      "R의 additive group",
+      "Spec R"
+    ],
+    "en": [
+      "What is the codomain of the determinant map on \\(K_1\\) for a commutative ring \\(R\\)?",
+      "Elementary matrices have determinant \\(1\\).",
+      "\\(R^\\times\\)",
+      "The additive group of \\(R\\).",
+      "\\(\\operatorname{Spec}R\\)"
+    ]
+  },
+  "next.kone.q05": {
+    "source": [
+      "field k의 K₁(k)는 determinant에 의해 무엇과 동형인가?",
+      "field에서 determinant kernel은 elementary matrices로 생성된다.",
+      "k×",
+      "Z 항상",
+      "0"
+    ],
+    "en": [
+      "For a field \\(k\\), what does the determinant identify \\(K_1(k)\\) with?",
+      "Over a field, the kernel of the determinant is generated by elementary matrices.",
+      "\\(k^\\times\\)",
+      "Always \\(\\mathbb Z\\)",
+      "\\(0\\)"
+    ]
+  },
+  "next.kone.q06": {
+    "source": [
+      "field F₇의 K₁(F₇) 위수는?",
+      "F₇×의 원소 수이다."
+    ],
+    "en": [
+      "What is the order of \\(K_1(\\mathbb F_7)\\) for the field \\(\\mathbb F_7\\)?",
+      "It is the number of elements of \\(\\mathbb F_7^\\times\\)."
+    ]
+  },
+  "next.kone.q07": {
+    "source": [
+      "행렬 I+3E₁₂의 determinant는?",
+      "upper triangular이며 diagonal이 모두 1이다."
+    ],
+    "en": [
+      "What is the determinant of \\(I+3E_{12}\\)?",
+      "It is upper triangular with all diagonal entries equal to \\(1\\)."
+    ]
+  },
+  "next.kone.q08": {
+    "source": [
+      "commutative ring R의 unit u에 대해 diag(u,u⁻¹)의 K₁(R) class는?",
+      "diag(u,u⁻¹)는 elementary matrices의 곱으로 표현된다.",
+      "identity class",
+      "u의 class 항상",
+      "u²의 class"
+    ],
+    "en": [
+      "For a unit \\(u\\) in a commutative ring \\(R\\), what is the class of \\(\\operatorname{diag}(u,u^{-1})\\) in \\(K_1(R)\\)?",
+      "The matrix \\(\\operatorname{diag}(u,u^{-1})\\) can be written as a product of elementary matrices.",
+      "The identity class.",
+      "Always the class of \\(u\\).",
+      "The class of \\(u^2\\)."
+    ]
+  },
+  "next.serre-ss.q01": {
+    "source": [
+      "표준 Serre cohomology spectral sequence에서 path-connected base, trivial monodromy 및 field coefficients k의 E₂^{p,q}는?",
+      "fibration의 base cohomology와 fiber cohomology를 결합한다.",
+      "H^p(B;H^q(F;k))",
+      "H^q(E;H^p(B;k))",
+      "H^p(F)만"
+    ],
+    "en": [
+      "What is \\(E_2^{p,q}\\) in the standard Serre cohomology spectral sequence with a path-connected base, trivial monodromy, and field coefficients \\(k\\)?",
+      "It combines the cohomology of the base and the fiber of the fibration.",
+      "\\(H^p(B;H^q(F;k))\\)",
+      "\\(H^q(E;H^p(B;k))\\)",
+      "Only \\(H^p(F)\\)"
+    ]
   }
 });
