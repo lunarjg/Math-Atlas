@@ -4,17 +4,47 @@ const assert = require('node:assert/strict');
 const {cat, audit} = require('../../tools/audit-battles.cjs');
 const {challenge:C, combat, bosses:B, game} = MA;
 const report = audit();
-assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2054,1952,102,25]);
-assert.equal(new Set(report.shortPools.flatMap(p=>p.chapters)).size,102);
-for (const pool of report.shortPools) {
-  assert.equal(pool.questions.length,4);
-  for (const chapter of pool.chapters) {
-    const [id,n] = chapter.split('/');
-    assert.deepEqual(C.draw(id,+n),[]);
-    assert.equal(C.ready(id,+n),false);
-    assert.deepEqual(C.bank(id,+n).map(q=>q.id),pool.questions);
-  }
+assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2054,2054,0,0]);
+const fifthIds = new Set([
+  "ap.asympt.q05",
+  "ap.channel.q05",
+  "ap.control.q05",
+  "ap.convex.q05",
+  "ap.decision.q05",
+  "ap.descent.q05",
+  "ap.duality.q05",
+  "ap.eigen.q05",
+  "ap.entropy.q05",
+  "ap.estimation.q05",
+  "ap.fdm.q05",
+  "ap.forms.q05",
+  "ap.hamilton.q05",
+  "ap.interp.q05",
+  "ap.leastsq.q05",
+  "ap.lowerbound.q05",
+  "ap.lp.q05",
+  "ap.matrixsolve.q05",
+  "ap.ode.q05",
+  "ap.quad.q05",
+  "ap.quantum.q05",
+  "ap.roots.q05",
+  "ap.sourcecode.q05",
+  "ap.testing.q05",
+  "ap.variational.q05"
+]);
+let unlocked = 0;
+for (const book of cat.books) for (const stage of book.stages) {
+  const pool = C.bank(book.id,stage.n) ?? [];
+  if (!pool.some(q=>fifthIds.has(q.id))) continue;
+  unlocked++;
+  assert.equal(pool.length,5);
+  const round=C.draw(book.id,stage.n);
+  assert.equal(new Set(round.map(q=>q.id)).size,5);
+  let encounter=C.startChapter(round);
+  for (const q of round) encounter=C.submitChapter(encounter,encounter.turn,q.answer);
+  assert.equal(encounter.status,'victory');
 }
+assert.equal(unlocked,102);
 
 const questions = C.draw('stewart',1);
 assert.equal(questions.length,5);
