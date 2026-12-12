@@ -489,12 +489,12 @@ const banks={
       "id": "next.smooth.q07",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "injective immersion R→R²가 항상 embedding인가?",
-      "why": "image의 subspace topology에서 inverse가 불연속일 수 있다.",
+      "prompt": "매끄러운 단사 몰입 ℝ→ℝ²는 항상 매장인가?",
+      "why": "예를 들어 f(t)=(te^(−t),t²e^(−t))는 단사 몰입이지만 t→∞일 때 f(t)→f(0)이므로 상에 부분공간 위상을 주면 역함수가 f(0)에서 연속이 아니다.",
       "choices": [
         "아니다",
         "그렇다",
-        "미분이 존재하면 그렇다"
+        "그러한 단사 몰입은 존재하지 않는다"
       ],
       "answerIndex": 0
     },
@@ -567,8 +567,8 @@ const banks={
       "id": "next.transverse.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "R⁵에서 transverse한 dimension 3과 4인 submanifold의 교차 dimension은?",
-      "why": "3+4−5=2이다.",
+      "prompt": "ℝ⁵에서 차원이 각각 3과 4인 두 부분다양체가 횡단적으로 만나고 교집합이 비어 있지 않을 때, 교집합의 차원은?",
+      "why": "횡단 교차의 차원 공식에 따라 3+4−5=2이다.",
       "written": {
         "type": "integer",
         "expected": "2"
@@ -589,8 +589,8 @@ const banks={
       "id": "next.transverse.q07",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "F가 S에 transverse하고 S가 codimension 2이면 nonempty F⁻¹(S)의 codimension은?",
-      "why": "transverse preimage theorem으로 codimension이 보존된다.",
+      "prompt": "경계 없는 다양체 사이의 매끄러운 사상 F:M→N이 여차원 2인 매장 부분다양체 S⊆N에 횡단적이다. F⁻¹(S)가 비어 있지 않을 때 M에서 F⁻¹(S)의 여차원은?",
+      "why": "횡단 원상 정리에 따라 원상의 여차원은 S의 여차원과 같은 2이다.",
       "written": {
         "type": "integer",
         "expected": "2"
@@ -667,12 +667,12 @@ const banks={
       "id": "next.forms.q05",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "R³에서 dx∧dy∧dx는?",
-      "why": "반복된 1-form이 있는 wedge는 0이다.",
+      "prompt": "ℝ³에서 dx∧dy∧dx의 값은?",
+      "why": "1차 미분형식의 쐐기곱은 교대적이므로 같은 1차 미분형식이 두 번 나타나면 0이다.",
       "choices": [
         "0",
         "dx∧dy∧dz",
-        "2dx∧dy∧dx"
+        "2dx∧dy∧dz"
       ],
       "answerIndex": 0
     },
@@ -691,8 +691,8 @@ const banks={
       "id": "next.forms.q07",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "F:R²→R², F(u,v)=(2u,3v)의 F*(dx∧dy) coefficient는?",
-      "why": "(2du)∧(3dv)=6du∧dv이다.",
+      "prompt": "F:ℝ²→ℝ², F(u,v)=(2u,3v)일 때 F*(dx∧dy)에서 du∧dv의 계수는?",
+      "why": "F*(dx∧dy)=(2du)∧(3dv)=6du∧dv이다.",
       "written": {
         "type": "integer",
         "expected": "6"
@@ -1060,12 +1060,12 @@ const banks={
       "id": "next.spectral-sequence.q04",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "E∞ page가 filtered target에 대해 일반적으로 결정하는 것은?",
-      "why": "filtration quotient를 주며 extension 문제가 남을 수 있다.",
+      "prompt": "스펙트럼 열이 여과된 대상에 수렴할 때 E∞ 페이지가 일반적으로 결정하는 것은?",
+      "why": "여과의 연속된 두 단계 사이의 몫들을 알 수 있다. 원래 대상을 복원하려면 확장 문제를 더 풀어야 할 수 있다.",
       "choices": [
         "associated graded object",
-        "항상 target의 canonical direct sum decomposition",
-        "모든 extension data"
+        "항상 원래 대상의 표준적인 직합 분해",
+        "모든 확장 정보"
       ],
       "answerIndex": 0
     },

@@ -7,9 +7,22 @@ MA.bosses = (() => {
     ...MA.world.areasFor(cat).map(a => ['continent.' + a.key, 'continent']),
     ['final', 'final']
   ]);
-  // A single ledger is both the unlock record and the source of first-kill rewards.
+  // Five correct answers clear a dungeon. Derive gold from the unique book/chapter
+  // ledger, including existing clears. Replays and save reloads cannot mint gold.
+  const chapterGold=50;
+  function chapterPrize(xp,first=true) {
+    const sign=first?'+':'';
+    return sign+xp+' XP · '+sign+(first?chapterGold:0)+MA.lang.t(' 골드',' Gold');
+  }
   function earnings(cat, progress) {
     const totals = {gold: 0, bonusXP: 0, diamonds: 0};
+    for (const [id,clears] of Object.entries(progress.cleared || {})) {
+      const book=cat.byId.get(id);
+      if (!book) continue;
+      for (const stage of book.stages) {
+        if (Object.hasOwn(clears,stage.n) && MA.challenge.ready(id,stage.n)) totals.gold+=chapterGold;
+      }
+    }
     const kinds = names(cat);
     for (const id of new Set(progress.bossWins)) {
       if (!kinds.has(id)) continue;
@@ -135,5 +148,5 @@ MA.bosses = (() => {
     return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100,
       ...loadout(cat,progress)};
   }
-  return {inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};
+  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};
 })();

@@ -524,6 +524,7 @@ MA.library = (() => {
     async function goShared() {
       const why = serverAvailable();
       if (why) return solo(why);
+      if (MA.accounts.isGuest()) return solo('signed-out');
       setStatus('connecting', t('공동 열람실에 연결하는 중…', 'Connecting to the shared room…'));
       let me;
       try { me = await MA.accounts.api('session') } catch { return active && solo('unreachable') }

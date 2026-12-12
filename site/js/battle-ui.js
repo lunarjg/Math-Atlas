@@ -169,7 +169,7 @@ MA.battleUI = (() => {
       enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
-      source: () => book.title + ' · ' + (replay ? 0 : stage.xp) + ' XP',
+      source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
       victory: () => clear?.() ?? ('+' + stage.xp + ' XP')
     });
   }

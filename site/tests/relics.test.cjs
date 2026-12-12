@@ -51,7 +51,7 @@ for (const group of groups) {
   const restored=B.restore(cat,G.load({getItem:()=>JSON.stringify(bought)}));
   assert.deepEqual(restored.purchases,['induction']);
   assert.equal(B.account(cat,restored).owned.length,5);
-  assert.equal(B.wallet(cat,restored).gold,0);
+  assert.equal(B.wallet(cat,restored).gold,12*B.chapterGold);
   const source='chapter.'+group.area.fields[0];
   const drop=L.roll(cat,restored,source,()=>0).progress;
   assert.deepEqual(drop.weapons,[source]);

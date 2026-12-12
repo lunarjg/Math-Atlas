@@ -505,8 +505,8 @@ const banks={
       "id": "fill.cup.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "cohomology cross product의 target은?",
-      "why": "두 공간에서 pullback한 classes를 cup product한다.",
+      "prompt": "두 코호몰로지 클래스 a∈H^p(X), b∈H^q(Y)의 외적은 어느 군에 속하는가?",
+      "why": "두 사영을 따라 각 원소를 X×Y로 당겨온 뒤 컵곱을 취하므로 차수가 더해진다.",
       "choices": [
         "H^{p+q}(X×Y)",
         "H^p(X∩Y)",
@@ -1040,12 +1040,12 @@ const banks={
       "id": "fill.dedekind.q02",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "fractional ideal I of a domain R with fraction field K의 조건은?",
-      "why": "공통 분모를 제거할 수 있다.",
+      "prompt": "분수체가 \\(K\\)인 정역 \\(R\\)에서 \\(I\\)가 0이 아닌 분수 아이디얼이 되기 위한 필요충분조건은?",
+      "why": "\\(R\\)의 0이 아닌 원소 하나를 공통분모로 잡아 \\(I\\)의 모든 원소에 곱하면 그 결과가 모두 \\(R\\)에 속해야 한다.",
       "choices": [
-        "nonzero R-submodule of K이며 어떤 d≠0에 대해 dI⊂R",
-        "K의 arbitrary subset",
-        "반드시 principal ideal"
+        "\\(I\\)는 \\(K\\)의 0이 아닌 \\(R\\)-부분모듈이고, 어떤 \\(0\\ne d\\in R\\)에 대해 \\(dI\\subseteq R\\)이다",
+        "\\(I\\)는 \\(K\\)의 임의의 부분집합이면 된다",
+        "\\(I\\)는 반드시 주 아이디얼이다"
       ],
       "answerIndex": 0
     },
@@ -1053,12 +1053,12 @@ const banks={
       "id": "fill.dedekind.q03",
       "language": "ko",
       "difficulty": 1,
-      "prompt": "nonzero fractional ideal의 inverse I⁻¹의 표준 정의는?",
-      "why": "ideal multiplication의 inverse 후보이다.",
+      "prompt": "분수체가 \\(K\\)인 정역 \\(R\\)의 0이 아닌 분수 아이디얼 \\(I\\)에 대해 \\(I^{-1}\\)은 어떻게 정의하는가?",
+      "why": "\\(I\\)의 모든 원소에 곱했을 때 그 결과가 \\(R\\)에 속하는 \\(K\\)의 원소들을 모은 집합이다. \\(I\\)가 가역이면 이 집합이 아이디얼 곱셈에 대한 역원이다.",
       "choices": [
-        "{x∈K:xI⊂R}",
-        "{1/a:a∈I}만",
-        "K∖I"
+        "\\(\\{x\\in K\\mid xI\\subseteq R\\}\\)",
+        "\\(\\{1/a\\mid a\\in I,\\ a\\ne 0\\}\\)",
+        "\\(K\\setminus I\\)"
       ],
       "answerIndex": 0
     },

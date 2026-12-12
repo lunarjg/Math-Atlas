@@ -111,13 +111,14 @@
 
   // Account: who is signed in, with sign-out, on pages served by the account server.
   function accountSettings() {
-    if (MA.accounts.access().kind !== 'server') return null;
+    if (MA.accounts.access().kind !== 'server') return MA.accounts.isGuest()
+      ? [h('h3',null,t('게스트','Guest')),MA.saves.panel()] : null;
     const user = MA.accounts.currentUser();
     return [
       h('h3', null, t('계정', 'Account')),
       user ? MA.saves.panel() : null,
       user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
-        : h('p', null, t('로그인하지 않았어요. 진행 상황은 이 기기에 저장돼요.', 'Not signed in. Progress is saved on this device.')),
+        : h('p', null, t('게스트 · 진행 상황은 이 기기에 저장돼요.', 'Guest · Progress is saved on this device.')),
       h('div', { class: 'row' }, user
         ? h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
         : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
@@ -379,24 +380,31 @@
     if (!stage || $('dialogWrap') || (replay ? !on || !cleared : cleared === on)) return;
     if (on) {
       await ui.chapterChallenge(b, stage, () => {
-        const first = !(n in (A.progress.cleared[id] || {}));
+        const first = !replay && !(n in (A.progress.cleared[id] || {}));
         if (first) warnLocked(id);
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
         if (drop.progress !== A.progress && !setProgress(drop.progress))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
-        if (first) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
+        const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
+        if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
         const prize = first && MA.relics.reward(A.cat,earned,b.primary);
-        return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop),
+        return [first ? prizeText : t('재도전 · ','Replay · ')+prizeText, MA.loot.announce(drop),
           prize ? ui.h('p',{class:'relic-prize'},MA.sprites.icon(prize),
             t('지역 보상 · ','Region reward · ')+MA.relics.label(prize)) : null];
       }, replay);
       return;
     }
+    const funded=()=>!MA.challenge.ready(id,n) || A.map.wallet.gold>=MA.bosses.chapterGold;
+    if (!funded()) {
+      ui.toast(t('완료 취소에 필요한 골드가 부족해요.','Not enough gold to undo this clear.'),
+        t('구매한 장비를 유지하려면 ','Keep at least ')+MA.bosses.chapterGold+t(' 골드가 필요해요.',' gold to keep purchased gear.'));
+      return;
+    }
     if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
-      MA.challenge.ready(id,n) ? t('획득한 XP가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes the XP and may relock regional equipment.') :
+      MA.challenge.ready(id,n) ? t('획득한 XP와 골드가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes XP and gold and may relock regional equipment.') :
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
-    if (!(n in (A.progress.cleared[id] || {}))) return;
+    if (!funded() || !(n in (A.progress.cleared[id] || {}))) return;
     warnLocked(id);
     setProgress(game.clearStage(A.progress, b, n, false));
   }

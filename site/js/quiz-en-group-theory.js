@@ -164,14 +164,14 @@ MA.quizEnglish.register({
   "group.normal.s4": {
     "source": [
       "S₄의 정규부분군인 것은?",
-      "첫 집합은 Klein four group이고 세 double transposition은 켤레에 의해 서로 치환된다.",
+      "항등원과 세 이중 전치로 이루어진 클라인 4원군은 켤레작용에 불변이다.",
       "{e,(12)(34),(13)(24),(14)(23)}",
       "⟨(12)⟩",
       "⟨(123)⟩"
     ],
     "en": [
       "Which is a normal subgroup of \\(S_4\\)?",
-      "The first set is the Klein four group. Its three double transpositions are permuted by conjugation.",
+      "Conjugation permutes the three double transpositions, so together with the identity they form a normal Klein four group.",
       "\\(\\{e,(12)(34),(13)(24),(14)(23)\\}\\)",
       "\\(\\langle(12)\\rangle\\)",
       "\\(\\langle(123)\\rangle\\)"

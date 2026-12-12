@@ -202,7 +202,16 @@
     const link = (label, onclick) => el('button', { class: 'intro-link', type: 'button', onclick }, label);
     const note = text => el('p', { class: 'intro-note' }, text);
     const status = () => el('p', { class: 'intro-status', role: 'alert' });
-    const guest = () => link(t('계정 없이 시작', 'Play without an account'), () => proceed());
+    function playGuest() {
+      if (state.entered || card.getAttribute('aria-busy')==='true') return;
+      state.user = null;
+      MA.accounts.setGuest(true);
+      proceed();
+    }
+    const guest = (primary=false) => button(t('게스트 로그인','Play as guest'),playGuest,
+      'intro-guest'+(primary?' primary':''));
+    const guestHint = () => el('small',{class:'intro-hint'},t('게스트 진도는 이 기기에만 저장돼요.',
+      'Guest progress is saved only on this device.'));
 
     function input(name, label, attrs) {
       const id = 'intro-' + name;
@@ -268,7 +277,7 @@
         signup ? el('small', { class: 'intro-hint' }, t('아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요.', 'Usernames are 3–32 letters, digits or underscores; passwords are 10–128 characters.')) : null,
         message,
         !signup && !state.publicSignup && !invite ? el('small', { class: 'intro-hint' }, t('새 계정은 운영자에게 받은 초대 링크에서 만들 수 있어요.', 'To create an account, open an invitation link from the site operator.')) : null,
-        el('div', { class: 'intro-links' }, others),
+        el('div', { class: 'intro-links' }, others), guestHint(),
       ];
     }
 
@@ -322,21 +331,21 @@
           return [
             el('p', { class: 'intro-welcome' }, t('다시 오셨네요, ', 'Welcome back, '), el('strong', null, '@' + state.user.username)),
             el('div', { class: 'intro-actions' }, button(t('모험 계속하기', 'Continue'), () => proceed(), 'primary intro-wide')),
-            message,
-            el('div', { class: 'intro-links' }, link(t('다른 계정으로 로그인', 'Use another account'), async () => {
+            message, guestHint(),
+            el('div', { class: 'intro-links' }, guest(), link(t('다른 계정으로 로그인', 'Use another account'), async () => {
               try { await MA.accounts.api('logout', 'POST', {}); state.user = null; show('signin') } catch (err) { message.textContent = err.message }
             })),
           ];
         }
         case 'offline': return [
           note(state.error || t('계정 서버가 응답하지 않아요.', 'The account server did not respond.')),
-          el('div', { class: 'intro-actions' }, button(t('다시 연결', 'Retry'), check), button(t('계정 없이 시작', 'Play without an account'), () => proceed(), 'primary')),
+          el('div', { class: 'intro-actions' }, button(t('다시 연결', 'Retry'), check), guest(true)), guestHint(),
         ];
         case 'linked': return [
           note(t('로그인과 친구 기능은 게임 서버에서 쓸 수 있어요. 여기서 시작하면 진행 상황은 이 기기에만 저장돼요.', 'Sign-in and friends live on the game server. Progress made here stays on this device.')),
           el('div', { class: 'intro-actions' },
             el('a', { class: 'intro-btn primary', href: where.url || '#', rel: 'noreferrer' }, t('게임 서버에서 로그인', 'Sign in on the game server')),
-            button(t('이 기기에서 시작', 'Play on this device'), () => proceed())),
+            guest()),
         ];
         case 'waiting': return [
           el('div', { class: 'intro-wait', role: 'status' }, el('span', { class: 'intro-wait-label' }), el('progress', { max: '100', value: String(state.percent) })),
@@ -345,7 +354,7 @@
           note(where.kind === 'pages'
             ? t('이 사본에는 계정 서버가 없어요. 진행 상황은 이 기기에 저장돼요.', 'This copy has no account server. Progress is saved on this device.')
             : t('이 페이지에서는 계정 서버를 쓸 수 없어요. 진행 상황은 이 기기에 저장돼요.', 'Accounts are not available on this page. Progress is saved on this device.')),
-          el('div', { class: 'intro-actions' }, button(t('모험 시작', 'Start'), () => proceed(), 'primary intro-wide')),
+          el('div', { class: 'intro-actions' }, guest(true)),
         ];
       }
     }

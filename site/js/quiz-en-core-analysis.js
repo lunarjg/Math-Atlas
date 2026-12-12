@@ -199,21 +199,21 @@ MA.quizEnglish.register({
   },
   "la.maps.inject": {
     "source": [
-      "T:ℝ³→ℝ⁵가 단사라면 rank T는?",
+      "선형사상 T:ℝ³→ℝ⁵가 단사라면 rank T는?",
       "핵이 0이므로 rank는 정의역 차원과 같다."
     ],
     "en": [
-      "If \\(T:\\mathbb R^3\\to\\mathbb R^5\\) is injective, what is its rank?",
+      "If the linear map \\(T:\\mathbb R^3\\to\\mathbb R^5\\) is injective, what is its rank?",
       "Its kernel is zero, so its rank equals the dimension of its domain."
     ]
   },
   "la.maps.surj": {
     "source": [
-      "T:ℝ⁷→ℝ⁴가 전사라면 nullity T는?",
+      "선형사상 T:ℝ⁷→ℝ⁴가 전사라면 nullity T는?",
       "rank가 4이므로 7−4=3이다."
     ],
     "en": [
-      "If \\(T:\\mathbb R^7\\to\\mathbb R^4\\) is surjective, what is its nullity?",
+      "If the linear map \\(T:\\mathbb R^7\\to\\mathbb R^4\\) is surjective, what is its nullity?",
       "The rank is four, so the nullity is \\(7-4=3\\)."
     ]
   },
@@ -456,7 +456,7 @@ MA.quizEnglish.register({
       "trace가 0이다"
     ],
     "en": [
-      "When does a square matrix over a field have determinant zero?",
+      "Which condition is necessary and sufficient for a square matrix over a field to have determinant zero?",
       "Invertibility is equivalent to linear independence of the columns.",
       "Its columns are linearly dependent.",
       "All its rows are zero.",
@@ -981,15 +981,15 @@ MA.quizEnglish.register({
   },
   "la.inner.operators.positive": {
     "source": [
-      "복소 Hermitian 행렬이 positive definite일 필요충분조건은?",
-      "정규직교 고유기저에서 이차형식은 양의 고유값들로 가중된 제곱합이다.",
+      "복소 에르미트 행렬이 양의 정부호일 필요충분조건은?",
+      "정규직교 고유기저에서 이차형식은 ∑ᵢ λᵢ|zᵢ|²이므로 모든 고유값이 양수일 때, 그리고 그때에만 양의 정부호이다.",
       "모든 고유값이 양수이다",
       "행렬식이 양수이기만 하다",
       "trace가 양수이기만 하다"
     ],
     "en": [
-      "When is a complex Hermitian matrix positive definite?",
-      "In an orthonormal eigenbasis, the quadratic form is a sum of squares weighted by the eigenvalues.",
+      "Which condition is necessary and sufficient for a complex Hermitian matrix to be positive definite?",
+      "In an orthonormal eigenbasis the form is \\(\\sum_i\\lambda_i|z_i|^2\\), so it is positive definite exactly when every eigenvalue is positive.",
       "All its eigenvalues are positive.",
       "It suffices that its determinant is positive.",
       "It suffices that its trace is positive."

@@ -83,12 +83,12 @@ const banks={
       "id": "next.depth.q07",
       "language": "ko",
       "difficulty": 3,
-      "prompt": "k[[x,y]]/(xy)에서 x의 상은 nonzerodivisor인가?",
-      "why": "nonzero y의 상을 곱하면 0이다.",
+      "prompt": "체 k에 대해 k[[x,y]]/(xy)에서 x의 상은 영인자가 아닌 원소인가?",
+      "why": "y의 상은 0이 아니지만 x의 상과 곱하면 0이 된다.",
       "choices": [
         "아니다",
         "그렇다",
-        "y가 unit일 때만"
+        "그렇다. y의 상이 가역원이기 때문이다."
       ],
       "answerIndex": 0
     },
@@ -480,12 +480,12 @@ const banks={
       "id": "next.separation.q06",
       "language": "ko",
       "difficulty": 2,
-      "prompt": "같은 Sierpiński space는 T₁인가?",
-      "why": "{1}이 closed가 아니다.",
+      "prompt": "X={0,1}에 위상 {∅,{1},X}를 준 시에르핀스키 공간은 T₁ 공간인가?",
+      "why": "한원소집합 {1}의 여집합 {0}은 열린집합이 아니므로 {1}은 닫힌집합이 아니다.",
       "choices": [
         "아니다",
         "그렇다",
-        "Hausdorff이면서 T₁"
+        "하우스도르프 공간이면서 T₁ 공간이다"
       ],
       "answerIndex": 0
     },

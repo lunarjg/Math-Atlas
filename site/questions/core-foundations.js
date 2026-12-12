@@ -1261,24 +1261,24 @@ const data=[
    [
     "attach",
     1,
-    "CW complex에 n-cell을 붙일 때 attaching map의 정의역은?",
+    "n≥1일 때 CW 복합체에 n차원 셀을 붙이는 부착 사상의 정의역은?",
     [
      "S^(n−1)",
      "D^(n+1)",
      "S^n"
     ],
-    "D^n의 boundary에서 이전 skeleton으로 보낸다."
+    "부착 사상은 n차원 원판의 경계 S^(n−1)을 (n−1)차 골격으로 보낸다."
    ],
    [
     "skelet",
     1,
-    "X^n의 의미는?",
+    "CW 복합체 X에서 Xⁿ은 무엇을 나타내는가?",
     [
      "차수 ≤n인 cells의 union",
-     "n-cells만의 disjoint union",
-     "X의 homology group"
+     "n차원 셀들만의 분리합",
+     "X의 호몰로지 군"
     ],
-    "n-skeleton의 정의이다."
+    "n차 골격은 차원이 n 이하인 모든 셀의 합집합이다."
    ],
    [
     "sphere",
@@ -1303,12 +1303,12 @@ const data=[
    [
     "euler",
     2,
-    "finite CW complex의 cell counts c₀=3,c₁=5,c₂=4이면 χ는?",
+    "유한 CW 복합체에서 c₀=3, c₁=5, c₂=4이고 더 높은 차원의 셀이 없을 때 오일러 지표 χ는?",
     [
      "integer",
      "2"
     ],
-    "교대합 3−5+4이다."
+    "각 차원의 셀 개수를 교대로 더하고 빼면 3−5+4=2이다."
    ],
    [
     "graph",
@@ -1673,13 +1673,13 @@ const data=[
    [
     "counter",
     2,
-    "ℤ→ℤ, x↦2x에 ℤ/2를 tensor하면 induced map은?",
+    "ℤ에서 ℤ로 가는 사상 x↦2x에 ℤ/2ℤ를 텐서하면 어떤 사상이 유도되는가?",
     [
      "zero map",
-     "injective identity",
-     "곱하기 3"
+     "ℤ/2ℤ 위의 항등사상",
+     "ℤ 위에서 3을 곱하는 사상"
     ],
-    "2=0 in ℤ/2이다."
+    "ℤ/2ℤ에서 2=0이므로 2를 곱하는 사상은 영사상이다."
    ],
    [
     "homadj",
@@ -1754,13 +1754,13 @@ const data=[
    [
     "z",
     2,
-    "ℤ-module ℤ/5는 flat인가?",
+    "ℤ/5ℤ는 ℤ 위의 평탄 가군인가?",
     [
      "아니다",
      "그렇다",
-     "5가 prime일 때만 flat"
+     "5가 소수이므로 평탄하다"
     ],
-    "multiplication by 5 injection이 tensor 후 zero가 된다."
+    "ℤ에서 5를 곱하는 단사 사상에 ℤ/5ℤ를 텐서하면 비영 가군 위의 영사상이 되므로 단사성이 깨진다."
    ],
    [
     "torsion",
@@ -2164,13 +2164,13 @@ const data=[
    [
     "dcc",
     1,
-    "Artinian ring의 정의는?",
+    "가환환이 Artinian이라는 것은 어떤 조건을 만족한다는 뜻인가?",
     [
      "ideals의 descending chain condition",
-     "ascending chain condition만",
-     "모든 ideal이 prime"
+     "아이디얼의 오름 사슬 조건만",
+     "모든 아이디얼이 소아이디얼이다"
     ],
-    "엄밀히 감소하는 무한 ideal chain이 없다."
+    "아이디얼의 모든 감소열은 어느 단계부터 일정해진다."
    ],
    [
     "noeth",

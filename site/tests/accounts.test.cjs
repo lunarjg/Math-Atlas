@@ -201,7 +201,7 @@ async function main() {
     await alice.locator('#settingsSignOut.primary').click();
     await alice.locator('#dialogWrap [data-dialog=true]').click();
     await alice.locator('#intro-username').waitFor();
-    await btn(alice,'계정 없이 시작').click();
+    await btn(alice,'게스트 로그인').click();
     await alice.locator('#intro').waitFor({state:'detached'});
     await alice.click('#hubFriends');
     await alice.getByLabel('계정 아이디').waitFor();

@@ -643,15 +643,15 @@ MA.quizEnglish.register({
   },
   "dt.morse.handle": {
     "source": [
-      "closed manifold의 Morse 함수에서 두 regular values 사이에 index λ인 critical point 하나만 있으면 sublevel의 homotopy type은 어떻게 변하는가?",
-      "Morse cell attachment theorem이다.",
+      "닫힌 n차원 다양체 위의 모스 함수에서 두 정칙값 사이에 임계점이 단 하나 있고 그 지수가 λ이다. 낮은 정칙값에서 높은 정칙값으로 갈 때 하위수준집합의 호모토피 유형은 어떻게 변하는가?",
+      "모스 이론의 세포 부착 정리에 따라 임계점의 지수와 같은 차원의 세포 하나를 붙인 공간과 호모토피 동치가 된다.",
       "λ-cell attachment",
       "항상 n-cell attachment",
       "항상 변화 없음"
     ],
     "en": [
-      "If a Morse function on a closed manifold has exactly one critical point of index \\(\\lambda\\) between two regular values, how does the homotopy type of the sublevel set change?",
-      "This is the Morse cell attachment theorem.",
+      "A Morse function on a closed \\(n\\)-manifold has exactly one critical point between two regular values, and its index is \\(\\lambda\\). How does the homotopy type of the sublevel set change from the lower value to the higher one?",
+      "By the Morse cell attachment theorem, the higher sublevel set is homotopy equivalent to the lower one with a single cell attached in the dimension given by the critical point’s index.",
       "Attachment of a \\(\\lambda\\)-cell",
       "Always attachment of an \\(n\\)-cell",
       "Always unchanged"
@@ -937,15 +937,15 @@ MA.quizEnglish.register({
   },
   "at.duality.noncompact": {
     "source": [
-      "연결 noncompact oriented n-manifold의 Poincaré duality에서 ordinary H_(n−k)와 대응하는 cohomology는?",
-      "noncompact duality에는 compact supports가 필요하다.",
+      "경계가 없는 연결된 비콤팩트 유향 n차원 다양체 M에서 푸앵카레 쌍대성에 의해 보통 호몰로지 H_(n−k)(M)에 대응하는 코호몰로지는?",
+      "콤팩트 지지 코호몰로지의 원소와 국소 유한 기본류의 캡곱을 취하면 보통 호몰로지의 원소를 얻는다.",
       "compactly supported H^k_c",
-      "ordinary H^k 항상",
-      "reduced H^k 항상"
+      "항상 보통 코호몰로지 H^k",
+      "항상 축소 코호몰로지 H̃^k"
     ],
     "en": [
-      "In Poincaré duality for a connected noncompact oriented \\(n\\)-manifold, which cohomology corresponds to ordinary \\(H_{n-k}\\)?",
-      "Noncompact duality requires compact supports.",
+      "For a connected noncompact oriented \\(n\\)-manifold \\(M\\) without boundary, which cohomology corresponds to ordinary homology \\(H_{n-k}(M)\\) under Poincaré duality?",
+      "Taking the cap product of a compactly supported class with the locally finite fundamental class gives an ordinary homology class.",
       "Compactly supported cohomology \\(H_c^k\\)",
       "Always ordinary \\(H^k\\)",
       "Always reduced \\(H^k\\)"

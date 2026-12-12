@@ -266,7 +266,7 @@ MA.quizEnglish.register({
       "m+n이 소수"
     ],
     "en": [
-      "For positive integers \\(m,n\\), when is \\(C_m\\times C_n\\) cyclic?",
+      "For positive integers \\(m,n\\), which condition is necessary and sufficient for \\(C_m\\times C_n\\) to be cyclic?",
       "The maximum element order is \\(\\operatorname{lcm}(m,n)\\), which must equal \\(mn\\).",
       "\\(\\gcd(m,n)=1\\)",
       "\\(m=n\\)",
@@ -471,14 +471,14 @@ MA.quizEnglish.register({
       "충실한 작용은 서로 다른 군 원소가 서로 다른 순열을 유도한다는 뜻이다.",
       "G→Sym(X)의 핵이 자명하다",
       "모든 궤도가 한 점이다",
-      "모든 안정자가 G이다"
+      "모든 안정자가 자명하다"
     ],
     "en": [
       "What is equivalent to faithfulness of a group action?",
       "A faithful action means distinct group elements induce distinct permutations.",
       "The kernel of \\(G\\to\\operatorname{Sym}(X)\\) is trivial.",
       "Every orbit is a singleton.",
-      "Every stabilizer is \\(G\\)."
+      "Every stabilizer is trivial."
     ]
   },
   "group.action.transitive": {
@@ -874,7 +874,7 @@ MA.quizEnglish.register({
       "P가 유한 집합이다"
     ],
     "en": [
-      "When is a proper ideal \\(P\\) of a commutative ring \\(R\\) with identity prime?",
+      "Which condition is necessary and sufficient for a proper ideal \\(P\\) of a commutative ring \\(R\\) with identity to be prime?",
       "The absence of nonzero zero divisors in the quotient is equivalent to \\(ab\\in P\\) implying \\(a\\in P\\) or \\(b\\in P\\).",
       "\\(R/P\\) is an integral domain.",
       "\\(R/P\\) is always a field.",
@@ -1459,14 +1459,14 @@ MA.quizEnglish.register({
   },
   "field.galois.criterion": {
     "source": [
-      "유한 체 확장 L/F가 Galois일 필요충분조건은?",
+      "유한 차수의 체 확장 L/F가 갈루아 확장일 필요충분조건은?",
       "유한 Galois 확장의 표준 판정법이다.",
       "정규이고 분리적이다",
       "대수적이다",
       "차수가 소수이다"
     ],
     "en": [
-      "When is a finite field extension \\(L/F\\) Galois?",
+      "Which condition is necessary and sufficient for a finite-degree field extension \\(L/F\\) to be Galois?",
       "This is the standard criterion for a finite Galois extension.",
       "It is normal and separable.",
       "It is algebraic.",

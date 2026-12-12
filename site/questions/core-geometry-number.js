@@ -88,7 +88,7 @@
     ["zero",2,"공집합이 아닌 연결 smooth manifold M에서 dim H⁰_dR(M)은?",["integer","1"],"닫힌 0-form은 국소 상수이며 연결성으로 상수이다."],
     ["poincare",2,"별모양 열린집합 U⊆ℝⁿ에서 양의 차수 closed form은?",["exact이다","반드시 0이다","반드시 상수계수이다"],"Poincaré lemma이다."],
     ["circle",2,"S¹의 H¹_dR의 실수 차원은?",["integer","1"],"de Rham 정리에 의해 H¹(S¹;ℝ)≅ℝ이다."],
-    ["stokes",3,"compact oriented n-manifold M과 (n−1)-form α에 대한 Stokes 정리는?",["∫_M dα=∫_∂M α","∫_M dα=0 항상","∫_M α=∫_∂M dα"],"경계에는 유도된 orientation을 사용한다."],
+    ["stokes",3,"경계가 있을 수 있는 콤팩트 유향 n차원 다양체 M과 그 위의 (n−1)차 미분형식 α에 대해 스토크스 정리는 어떤 등식을 주는가?",["∫_M dα=∫_∂M α","∫_M dα=0 항상","∫_M α=∫_∂M dα"],"경계에는 바깥쪽 법선 벡터를 먼저 놓아 유도한 방향을 사용한다."],
     ["closed-manifold",3,"경계 없는 compact oriented n-manifold 위 exact n-form의 적분은?",["integer","0"],"Stokes 정리에서 경계가 비어 있다."],
     ["torus",2,"T²의 de Rham cohomology 차원을 0,1,2차 순으로 입력하라.",["integer-vector","(1,2,1)"],"실수계수 특이 코호몰로지와 일치한다."],
     ["homotopy",3,"smooth homotopic인 smooth maps가 de Rham cohomology에 유도하는 사상은?",["서로 같다","반드시 영사상이다","반드시 서로 역함수이다"],"homotopy invariance이다."]
@@ -97,7 +97,7 @@
     ["local",1,"랭크 r인 real vector bundle E→B의 local trivialization은?",["π⁻¹(U)≅U×ℝʳ이며 fiberwise linear이다","E가 반드시 B×ℝʳ이다","각 fiber가 원이다"],"국소 곱 구조와 fiber별 선형구조를 보존한다."],
     ["sum",2,"랭크 3과 4인 같은 기저 위 vector bundles의 Whitney sum 랭크는?",["integer","7"],"fiberwise direct sum의 차원은 합이다."],
     ["tensor",2,"랭크 2와 5인 같은 기저 위 vector bundles의 tensor product 랭크는?",["integer","10"],"fiberwise tensor product의 차원은 곱이다."],
-    ["section",1,"vector bundle π:E→B의 section s의 정의는?",["π∘s=id_B","s∘π=id_E 항상","s가 항상 zero section이다"],"각 기저점의 fiber에서 벡터를 지정한다."],
+    ["section",1,"연속사상 s:B→E가 벡터다발 π:E→B의 단면이 되기 위한 등식은?",["π∘s=id_B","항상 s∘π=id_E","s는 항상 영단면이다"],"각 b∈B에 대해 s(b)는 b 위의 올에 속하므로 π(s(b))=b이다."],
     ["line",3,"real 또는 complex line bundle에 nowhere-zero section이 존재하면?",["trivial bundle이다","반드시 nontrivial이다","base가 반드시 contractible이다"],"section이 모든 1차원 fiber의 기저를 준다."],
     ["pull",2,"랭크 6인 vector bundle을 연속함수로 pull back하면 랭크는?",["integer","6"],"각 pullback fiber는 원래 fiber와 동형이다."],
     ["mobius",2,"Möbius line bundle over S¹에 대해?",["nontrivial real line bundle이다","trivial real line bundle이다","복소 랭크 2 bundle이다"],"한 바퀴 돌면 fiber 방향이 뒤집힌다."],
@@ -106,8 +106,8 @@
   topic("dt.sw",[
     ["w0",1,"real vector bundle E의 w₀(E)는?",["코호몰로지 환의 단위원","항상 0","w₁(E)와 같다"],"total Stiefel–Whitney class의 상수항은 1이다."],
     ["degree",2,"랭크 3 실수 bundle E에서 반드시 0인 class는?",["w₄(E)","w₁(E)","w₂(E)"],"i>rank E이면 wᵢ(E)=0이다."],
-    ["whitney",2,"Whitney sum의 total Stiefel–Whitney class 공식은?",["w(E⊕F)=w(E)w(F)","w(E⊕F)=w(E)+w(F)","w(E⊕F)=w(E)−w(F)"],"Whitney product formula이다."],
-    ["orient",2,"paracompact Hausdorff 기저 위 실수 bundle이 orientable일 필요충분조건은?",["w₁(E)=0","w₂(E)=0 항상","w₀(E)=0"],"첫 Stiefel–Whitney class는 orientation obstruction이다."],
+    ["whitney",2,"같은 기저 위의 실수 벡터다발 E, F의 Whitney 합에 대한 전체 Stiefel–Whitney 특성류 공식은?",["w(E⊕F)=w(E)w(F)","w(E⊕F)=w(E)+w(F)","w(E⊕F)=w(E)w(F)+1"],"Whitney 곱 공식에 따라 직합의 전체 특성류는 각 다발의 전체 특성류의 컵곱이다."],
+    ["orient",2,"CW 복합체 위의 실수 벡터다발 E에 방향을 줄 수 있는 필요충분조건은?",["w₁(E)=0","w₂(E)=0","w₀(E)=0"],"첫 번째 Stiefel–Whitney 특성류는 다발의 방향을 일관되게 정하는 데 대한 장애를 나타낸다."],
     ["trivial",2,"trivial 실수 bundle의 양의 차수 Stiefel–Whitney class는?",["모두 0","모두 1","모두 비영"],"점 위 bundle의 pullback이다."],
     ["section",3,"paracompact Hausdorff 기저 위 랭크 r>0 실수 bundle이 nowhere-zero section을 가지면?",["wᵣ(E)=0","w₁(E)≠0 반드시","wᵣ(E)≠0 반드시"],"trivial line summand를 분리하고 Whitney 공식과 랭크 조건을 사용한다."],
     ["rp",3,"ℝP²의 tautological real line bundle γ의 w₁은?",["H¹(ℝP²;F₂)의 비영 생성원","0","H²(ℝP²;F₂)의 생성원"],"표준 차수 1 생성원이다."],
