@@ -1908,5 +1908,369 @@ MA.quizEnglish.register({
       "\\(n\\)",
       "\\(n!\\)"
     ]
+  },
+  "ex.gamma.q09": {
+    "source": [
+      "Γ(z)Γ(1−z)에 대한 반사공식은?",
+      "Euler reflection formula이다.",
+      "π/sin πz",
+      "πcos πz",
+      "Γ(2z)"
+    ],
+    "en": [
+      "What is the reflection formula for \\(\\Gamma(z)\\Gamma(1-z)\\)?",
+      "This is Euler's reflection formula.",
+      "\\(\\pi/\\sin\\pi z\\)",
+      "\\(\\pi\\cos\\pi z\\)",
+      "\\(\\Gamma(2z)\\)"
+    ]
+  },
+  "ex.gamma.q10": {
+    "source": [
+      "Γ(4)/Γ(2)의 값은?",
+      "3!/1!=6이다."
+    ],
+    "en": [
+      "What is the value of \\(\\Gamma(4)/\\Gamma(2)\\)?",
+      "We have \\(3!/1!=6\\)."
+    ]
+  },
+  "ex.ergodic.q01": {
+    "source": [
+      "measure-preserving T의 조건은?",
+      "역상으로 측도가 보존된다.",
+      "μ(T⁻¹A)=μ(A)",
+      "μ(T⁻¹A)=0 항상",
+      "μ(TA)=2μ(A)"
+    ],
+    "en": [
+      "What is the condition for a transformation \\(T\\) to be measure-preserving?",
+      "Measure is preserved under taking preimages.",
+      "\\(\\mu(T^{-1}A)=\\mu(A)\\)",
+      "Always \\(\\mu(T^{-1}A)=0\\)",
+      "\\(\\mu(TA)=2\\mu(A)\\)"
+    ]
+  },
+  "ex.ergodic.q02": {
+    "source": [
+      "ergodic probability system에서 불변집합의 측도는?",
+      "ergodicity 정의이다.",
+      "0 또는 1",
+      "항상 1/2",
+      "임의 실수"
+    ],
+    "en": [
+      "What is the measure of an invariant set in an ergodic probability system?",
+      "This is the definition of ergodicity.",
+      "\\(0\\) or \\(1\\)",
+      "Always \\(1/2\\)",
+      "An arbitrary real number"
+    ]
+  },
+  "ex.ergodic.q03": {
+    "source": [
+      "원 R/Z의 irrational rotation은 정규화 Lebesgue 측도에 대해 어떤 성질을 갖는가?",
+      "Fourier character를 통해 불변함수가 상수임을 보인다.",
+      "ergodic",
+      "항상 모든 점 periodic",
+      "mixing이면서 모든 궤도 유한"
+    ],
+    "en": [
+      "What property does an irrational rotation of the circle \\(\\mathbb R/\\mathbb Z\\) have with respect to normalized Lebesgue measure?",
+      "Fourier characters show that invariant functions are constant.",
+      "Ergodic",
+      "All points are always periodic.",
+      "Mixing, with every orbit finite"
+    ]
+  },
+  "ex.ergodic.q04": {
+    "source": [
+      "rational rotation이 ergodic하지 않은 이유는?",
+      "유한 주기 작용의 불변집합을 만들 수 있다.",
+      "비자명 불변집합이 존재",
+      "측도 보존 실패",
+      "원 위에 정의되지 않음"
+    ],
+    "en": [
+      "Why is a rational rotation not ergodic?",
+      "Invariant sets can be constructed for the finite periodic action.",
+      "Nontrivial invariant sets exist.",
+      "It fails to preserve measure.",
+      "It is not defined on the circle."
+    ]
+  },
+  "ex.ergodic.q05": {
+    "source": [
+      "ergodic 확률계에서 f∈L¹의 Birkhoff 시간평균은 a.e. 무엇에 수렴하는가?",
+      "불변 σ-algebra에 대한 조건부 기댓값은 상수이다.",
+      "∫f dμ",
+      "f(x) 항상",
+      "0 항상"
+    ],
+    "en": [
+      "In an ergodic probability system, to what does the Birkhoff time average of \\(f\\in L^1\\) converge almost everywhere?",
+      "The conditional expectation with respect to the invariant \\(\\sigma\\)-algebra is constant.",
+      "\\(\\int f\\,d\\mu\\)",
+      "Always \\(f(x)\\)",
+      "Always \\(0\\)"
+    ]
+  },
+  "ex.ergodic.q06": {
+    "source": [
+      "mixing이 성립하면?",
+      "불변 A에 적용하면 μ(A)=μ(A)²이다.",
+      "ergodicity도 성립",
+      "모든 궤도가 periodic",
+      "측도가 보존되지 않음"
+    ],
+    "en": [
+      "What follows if a system is mixing?",
+      "Applying mixing to an invariant set \\(A\\) yields \\(\\mu(A)=\\mu(A)^2\\).",
+      "It is also ergodic.",
+      "Every orbit is periodic.",
+      "Measure is not preserved."
+    ]
+  },
+  "ex.ergodic.q07": {
+    "source": [
+      "Poincaré recurrence의 기본 가정 중 하나는?",
+      "유한 측도가 반복적인 이탈을 제한한다.",
+      "유한 불변측도",
+      "공간이 반드시 유한집합",
+      "모든 점이 고정점"
+    ],
+    "en": [
+      "What is one of the basic assumptions of Poincaré recurrence?",
+      "Finiteness of the measure limits repeated departures.",
+      "A finite invariant measure",
+      "The space must be a finite set.",
+      "Every point is fixed."
+    ]
+  },
+  "ex.ergodic.q08": {
+    "source": [
+      "Bernoulli shift의 독립 좌표 cylinder들은 충분히 멀리 이동하면?",
+      "서로 다른 좌표 집합에 의존한다.",
+      "독립",
+      "항상 동일",
+      "항상 disjoint"
+    ],
+    "en": [
+      "What happens to cylinder events determined by independent coordinates of a Bernoulli shift when they are shifted sufficiently far apart?",
+      "They depend on disjoint sets of coordinates.",
+      "They are independent.",
+      "They are always identical.",
+      "They are always disjoint."
+    ]
+  },
+  "ex.ergodic.q09": {
+    "source": [
+      "irrational rotation은 mixing인가?",
+      "비자명 character의 상관 절댓값이 감쇠하지 않는다.",
+      "아니다",
+      "항상 그렇다",
+      "유리수 회전만 mixing"
+    ],
+    "en": [
+      "Is an irrational rotation mixing?",
+      "The absolute value of the correlation of a nontrivial character does not decay.",
+      "No",
+      "Always",
+      "Only rational rotations are mixing."
+    ]
+  },
+  "ex.ergodic.q10": {
+    "source": [
+      "ergodic 계에서 T-invariant L² 함수는 a.e.?",
+      "level set이 불변이다.",
+      "상수",
+      "임의함수",
+      "반드시 0"
+    ],
+    "en": [
+      "In an ergodic system, what can be said almost everywhere about a \\(T\\)-invariant \\(L^2\\) function?",
+      "Its level sets are invariant.",
+      "It is constant.",
+      "It is arbitrary.",
+      "It must be zero."
+    ]
+  },
+  "ex.symbolic.q01": {
+    "source": [
+      "두 기호 full shift에서 길이 n word의 수는?",
+      "각 자리에 독립적으로 두 선택이 있다.",
+      "2ⁿ",
+      "n²",
+      "2n"
+    ],
+    "en": [
+      "How many words of length \\(n\\) are there in the full shift on two symbols?",
+      "There are two independent choices at each position.",
+      "\\(2^n\\)",
+      "\\(n^2\\)",
+      "\\(2n\\)"
+    ]
+  },
+  "ex.symbolic.q02": {
+    "source": [
+      "세 기호 full shift의 shift^4 고정점 수는?",
+      "길이 4 word가 주기적으로 반복된다."
+    ],
+    "en": [
+      "How many fixed points does the fourth iterate of the shift on three symbols have?",
+      "A word of length \\(4\\) repeats periodically."
+    ]
+  },
+  "ex.symbolic.q03": {
+    "source": [
+      "두 기호 full shift에서 shift² 고정점 중 정확히 주기 2인 점 수는?",
+      "4개 중 주기 1인 2개를 뺀다."
+    ],
+    "en": [
+      "Among the fixed points of the second iterate of the full shift on two symbols, how many have least period \\(2\\)?",
+      "Subtract the two points of period \\(1\\) from the four fixed points."
+    ]
+  },
+  "ex.symbolic.q04": {
+    "source": [
+      "m 기호 full shift의 topological entropy는?",
+      "word 증가율의 로그이다.",
+      "log m",
+      "m²",
+      "1/m"
+    ],
+    "en": [
+      "What is the topological entropy of the full shift on \\(m\\) symbols?",
+      "It is the logarithm of the word growth rate.",
+      "\\(\\log m\\)",
+      "\\(m^2\\)",
+      "\\(1/m\\)"
+    ]
+  },
+  "ex.symbolic.q05": {
+    "source": [
+      "금지 word가 11인 binary shift에서 길이 3 허용 word 수는?",
+      "000,001,010,100,101이다."
+    ],
+    "en": [
+      "How many admissible words of length \\(3\\) are there in the binary shift with forbidden word \\(11\\)?",
+      "They are \\(000,001,010,100,101\\)."
+    ]
+  },
+  "ex.symbolic.q06": {
+    "source": [
+      "topological conjugacy는 주기점의 정확한 최소주기를?",
+      "conjugacy가 반복과 교환하고 가역이다.",
+      "보존한다",
+      "두 배로 만든다",
+      "항상 1로 바꿈"
+    ],
+    "en": [
+      "How does a topological conjugacy affect the least periods of periodic points?",
+      "A conjugacy commutes with iteration and is invertible.",
+      "It preserves them.",
+      "It doubles them.",
+      "It always changes them to \\(1\\)."
+    ]
+  },
+  "ex.symbolic.q07": {
+    "source": [
+      "shift of finite type에서 허용 word는 무엇으로 표현할 수 있는가?",
+      "유한 금지조건을 상태 전이로 표현한다.",
+      "유한 directed graph의 경로",
+      "항상 모든 word",
+      "무한 차원 벡터만"
+    ],
+    "en": [
+      "How can admissible words in a shift of finite type be represented?",
+      "Finite forbidden-word conditions are encoded by state transitions.",
+      "Paths in a finite directed graph",
+      "Always all words",
+      "Only infinite-dimensional vectors"
+    ]
+  },
+  "ex.symbolic.q08": {
+    "source": [
+      "adjacency matrix A의 directed graph에서 길이 n 닫힌 walk의 수는?",
+      "대각항은 시작점과 끝점이 같은 walk 수이다.",
+      "tr(Aⁿ)",
+      "det A",
+      "tr(A)ⁿ 항상"
+    ],
+    "en": [
+      "How many closed walks of length \\(n\\) are there in a directed graph with adjacency matrix \\(A\\)?",
+      "The diagonal entries count walks with the same starting and ending vertex.",
+      "\\(\\operatorname{tr}(A^n)\\)",
+      "\\(\\det A\\)",
+      "Always \\((\\operatorname{tr}A)^n\\)"
+    ]
+  },
+  "ex.symbolic.q09": {
+    "source": [
+      "binary full shift에서 길이 3 주기 word의 총수는?",
+      "세 위치마다 두 선택이다."
+    ],
+    "en": [
+      "What is the total number of periodic words of length \\(3\\) in the binary full shift?",
+      "There are two choices at each of the three positions."
+    ]
+  },
+  "ex.symbolic.q10": {
+    "source": [
+      "topological entropy가 0인 compact 유한 상태 주기계에서 이유는?",
+      "entropy는 orbit 복잡도의 지수 증가율이다.",
+      "구별 가능한 orbit segment 수가 지수적으로 증가하지 않음",
+      "모든 궤도가 무한",
+      "측도가 0이라서"
+    ],
+    "en": [
+      "Why does a periodic dynamical system on a compact finite state space have topological entropy zero?",
+      "Entropy measures the exponential growth rate of orbit complexity.",
+      "The number of distinguishable orbit segments does not grow exponentially.",
+      "All orbits are infinite.",
+      "The measure is zero."
+    ]
+  },
+  "ex.complex-dyn.q01": {
+    "source": [
+      "rational map의 Fatou 집합은?",
+      "normality에 의해 정의된다.",
+      "iterates가 국소 normal family인 점",
+      "모든 고정점",
+      "모든 극점"
+    ],
+    "en": [
+      "What is the Fatou set of a rational map?",
+      "It is defined by normality.",
+      "The set of points near which the iterates form a normal family",
+      "All fixed points",
+      "All poles"
+    ]
+  },
+  "ex.complex-dyn.q02": {
+    "source": [
+      "z↦z²의 Julia 집합은?",
+      "안쪽은 0, 바깥은 ∞로 수렴한다.",
+      "단위원",
+      "열린 단위원판",
+      "실수축"
+    ],
+    "en": [
+      "What is the Julia set of \\(z\\mapsto z^2\\)?",
+      "Points inside the unit circle converge to \\(0\\), while points outside it converge to \\(\\infty\\).",
+      "The unit circle",
+      "The open unit disk",
+      "The real axis"
+    ]
+  },
+  "ex.complex-dyn.q03": {
+    "source": [
+      "f(z)=z²에서 z=1의 multiplier는?",
+      "f'(1)=2이다."
+    ],
+    "en": [
+      "What is the multiplier at \\(z=1\\) for \\(f(z)=z^2\\)?",
+      "We have \\(f'(1)=2\\)."
+    ]
   }
 });
