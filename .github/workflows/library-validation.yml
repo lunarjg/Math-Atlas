@@ -34,6 +34,7 @@ jobs:
           node site/tests/coast.test.cjs
           node site/tests/relics.test.cjs
           node site/tests/math-text.test.cjs
+          node site/tests/english.test.cjs
           ATLAS_MATH_AUDIT_PATH="$RUNNER_TEMP/atlas-math-audit.json" node site/tests/katex.test.cjs
       - name: Upload math migration audit
         if: always()

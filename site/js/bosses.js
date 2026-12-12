@@ -120,10 +120,14 @@ MA.bosses = (() => {
     const info = inspect(cat, progress, kind, key);
     if (!info.ready) return null;
     const shuffle = list => MA.challenge.shuffled(list, random);
+    // Least recently seen first; ties stay random. Sorting is stable, so the
+    // difficulty ordering below keeps this order within each difficulty rank.
+    const seen = MA.challenge.recency?.() ?? (() => -1);
+    const fresh = list => shuffle(list).sort((a, b) => seen(a.q ?? a) - seen(b.q ?? b));
     // Rank inside each book before matching. A difficult item may never evict
     // another book's only possible seal or bypass the reviewed candidate list.
     const rank=q=>q.difficulty===3 ? 3 : MA.bossQuestions.eligibility(q.id).role==='synthesis' ? 2 : 1;
-    const order=list=>kind==='field' ? shuffle(list).sort((a,b)=>rank(b)-rank(a)) : shuffle(list);
+    const order=list=>kind==='field' ? fresh(list).sort((a,b)=>rank(b)-rank(a)) : fresh(list);
     const {allocated, missing} = MA.bossQuestions.allocate(info.books, order);
     if (missing.length) return null;
     const used = new Set(), deck = [], extras = [];
@@ -139,7 +143,7 @@ MA.bosses = (() => {
       add({bookId, q: pool.find(q => q.id === questionId)});
       for (const q of pool) if (q.id !== questionId) extras.push({bookId, q});
     }
-    const spare = shuffle(extras);
+    const spare = fresh(extras);
     if (kind==='field') {
       // Interleave six advanced problems in the first fifteen where possible.
       // Sparse legacy pools use their strongest available synthesis items.

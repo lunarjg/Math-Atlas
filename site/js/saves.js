@@ -7,6 +7,26 @@ MA.saves = (() => {
   const snapshot=p=>({...Object.fromEntries(keys.filter(k=>k in p).map(k=>[k,p[k]])),avatar:MA.friends.profileOf(p).avatar});
   const restore=p=>({...p,profile:{avatar:p.avatar}});
   let slot=null, apply, timer, generation=0;
+  // Combine two saves without losing a clear: chapters keep the higher XP, lists are joined,
+  // and equipped or last-used choices come from this device. Purchases are replayed against
+  // earnings when the merged save is applied, so the wallet cannot go negative.
+  function merge(device,server) {
+    if (!server) return device;
+    const out={...server,...device};
+    out.cleared={};
+    for (const p of [server,device]) for (const [id,stages] of Object.entries(p.cleared||{}))
+      for (const [n,xp] of Object.entries(stages)) {
+        const book=out.cleared[id]||(out.cleared[id]={});
+        book[n]=Math.max(book[n]??0,xp);
+      }
+    out.started={...(server.started||{})};
+    for (const [id,v] of Object.entries(device.started||{})) out.started[id]=out.started[id]||v;
+    for (const k of ['announced','warned','bossWins','relics','weapons','purchases']) {
+      if (server[k]==null && device[k]==null) continue;
+      out[k]=[...new Set([...(device[k]||[]),...(server[k]||[])])];
+    }
+    return out;
+  }
   const status=s=>({
     device:t('이 기기에 자동 저장돼요.','Autosaved on this device.'),
     loading:t('계정 기록을 불러오는 중…','Loading account progress…'),
@@ -94,12 +114,17 @@ MA.saves = (() => {
         if (!choose) return conflict(s);
         const xp=p=>game.summarize(MA.app.cat,game.normalize(p)).level.total;
         const answer=await ui.dialog(t('사용할 기록 선택','Choose a save'),
-          h('p',null,t('선택한 기록으로 두 곳에 저장합니다. 다른 기록은 덮어씁니다.',
-            'The selected save will replace the other one on both devices.')),[
+          h('p',null,t('선택한 기록으로 두 곳에 저장합니다. 합치면 두 기록에서 깬 챕터를 모두 남기고, 장착 상태는 이 기기를 따릅니다.',
+            'The selected save is stored on both devices. Merging keeps every chapter cleared on either one and uses this device’s equipment.')),[
           {label:t('나중에','Later'),value:false},
           {label:t('이 기기','This device')+' · '+xp(s.progress)+' XP',value:'device'},
-          {label:t('서버','Server')+' · '+xp(remote.progress)+' XP',value:'server'}]);
+          {label:t('서버','Server')+' · '+xp(remote.progress)+' XP',value:'server'},
+          {label:t('둘 다 합치기','Merge both')+' · '+xp(merge(s.progress,remote.progress))+' XP',value:'merge'}]);
         if (!answer || slot!==s || changed(s)) return;
+        if (answer==='merge') {
+          s.revision=remote.revision; state(s,'pending');
+          apply(restore(merge(s.progress,remote.progress))); put(MA.app.progress); return;
+        }
         if (answer==='device') {
           s.revision=remote.revision; cache(s); state(s,'pending'); schedule(s,0); return;
         }
@@ -174,5 +199,5 @@ MA.saves = (() => {
     window.addEventListener('pagehide',()=>flush());
     document.addEventListener('visibilitychange',()=>{if (document.hidden) flush()});
   }
-  return {init,select,put,refresh,panel,flush,active:()=>!!slot,busy:()=>!!slot?.loading};
+  return {init,select,put,refresh,panel,flush,merge,active:()=>!!slot,busy:()=>!!slot?.loading};
 })();

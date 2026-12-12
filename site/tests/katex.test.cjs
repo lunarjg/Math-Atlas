@@ -2437,6 +2437,9 @@ const translatedManifolds=MA.challenge.allQuestions().filter(q=>/^(?:dg\.(?:curv
 assert.equal(translatedManifolds.length,71);
 require('../js/quiz-en-core-analysis.js');
 require('../js/quiz-en-algebra-topology.js');
+// Later translation files are picked up from the page, so each new batch is TeX-checked too.
+for (const m of require('node:fs').readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8').matchAll(/<script src="js\/(quiz-en-[\w-]+\.js)"><\/script>/g)) require('../js/'+m[1]);
+assert.deepEqual(MA.quizEnglish.problems(),[]);
 const translatedAnalysis=MA.challenge.allQuestions().filter(q=>/^(?:la\.(?:basis|maps|det|eigen|inner)|ra\.(?:sequence|continuity|uniform)|measure\.(?:basic|integration|lp)|fa\.banach)\./.test(q.id));
 assert.equal(translatedAnalysis.length,192);
 let englishFields=0,englishSpans=0;
