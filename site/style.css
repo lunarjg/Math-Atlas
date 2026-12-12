@@ -21,7 +21,7 @@ button, input, select { font: inherit; color: inherit }
 
 /* 9-slice pixel panels and buttons: images are drawn at start-up by ui.js. */
 .px-panel { border: 8px solid transparent; border-image: var(--panel-img) 8 fill / 8px round; image-rendering: pixelated; color: var(--ink) }
-.px-btn { min-width: 44px; min-height: 44px; padding: 2px 10px; border: 8px solid transparent; border-image: var(--btn-img) 8 fill / 8px round; background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1; image-rendering: pixelated }
+.px-btn { min-width: 44px; min-height: 44px; padding: 2px 10px; border: 8px solid transparent; border-image: var(--btn-img) 8 fill / 8px round; background: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; line-height: 1; image-rendering: pixelated; -webkit-user-select: none; user-select: none }
 .px-btn:active, .px-btn[aria-pressed=true] { border-image-source: var(--btn-down-img); transform: translateY(1px) }
 .px-btn.primary { border-image-source: var(--btn-primary-img); color: #f8ecd0 }
 .px-btn:disabled { opacity: .55; cursor: default }
