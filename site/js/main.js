@@ -338,7 +338,10 @@
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
         if (drop.progress !== A.progress) setProgress(drop.progress);
         if (first) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
-        return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop)];
+        const prize = first && MA.relics.reward(A.cat,earned,b.primary);
+        return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop),
+          prize ? ui.h('p',{class:'relic-prize'},MA.sprites.icon(prize),
+            t('지역 보상 · ','Region reward · ')+MA.relics.label(prize)) : null];
       }, replay);
       return;
     }

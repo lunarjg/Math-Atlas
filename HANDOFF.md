@@ -16,7 +16,7 @@ The translation integration branch, question content and deployment configuratio
   selects with pixel frames and gold checkmarks in browsers supporting `appearance: base-select`.
   Other browsers and forced-colors mode keep the system picker. Escape dismisses the open
   list before the surrounding panel. Checkboxes also use a pixel tick.
-- Open a book and select **던전 입장**. The profile avatar and an original pixel slime face
+- Open a book and select **던전 입장**. The profile avatar and a local pixel monster face
   each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
   and queues that question at the back. Five distinct correct answers win, three mistakes end
   the attempt. No clock. Study remains available independently of question coverage.
@@ -50,12 +50,30 @@ The translation integration branch, question content and deployment configuratio
   [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
   [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
 
+### Regional equipment and enemies
+
+- **Equipment → Field guide** shows [regional rewards](docs/field-guide/guide.png)
+  and [drops](docs/field-guide/drops.png). Original canvas sprites use shared shapes and
+  regional palettes. The [equipment sheet](docs/field-guide/equipment.png) covers 156 weapons
+  and 40 armors. The [enemy sheet](docs/field-guide/enemies.png) covers four residents per region,
+  55 field guardians, nine regional bosses and the final boss.
+- Across each region, 1/3/6/10 distinct cleared stages grant 5/10/15/20% armor and 2/4/8/12
+  grant weapons with +2/4/6/8 boss attack. These unlocks are derived from current progress,
+  including existing saves. Undoing a stage can relock gear. They never spend currency or
+  reroll on replay. Existing drop chances and shop prices are unchanged.
+- All 72 milestone items are reachable. 125 of 156 weapons have an accessible source
+  (51 chapter fields, 36 field bosses, two regional bosses, 36 milestones).
+  Locked encounters still have designs. No question or book requirement was waived.
+- Ran `relics.test.cjs` over 5,451 stages including chapter zero, and `field-guide.test.cjs`
+  in Chromium. Played Stewart 1 and 2, equipped rewards, reloaded, then entered
+  [chapter 3](docs/field-guide/bat.png) and a [field encounter](docs/field-guide/spider.png).
+  Compared rendered pixels for duplicate icons within each collection.
+
 ### Armor, mastery and conquest
 
 - Open **Equipment → Equipment shop** to [buy armor](docs/armory/shop.png) with first-win
   currency. Confirming buys once. Equipping is a separate action in either panel. The
-  [lodge](docs/armory/armored-hub.png) and dungeon draw the equipped armor. Weapon drops
-  remain the only source of weapons. Cloaks remain cosmetic.
+  [lodge](docs/armory/armored-hub.png) and dungeon draw the equipped armor. Cloaks remain cosmetic.
 - Initial prices and damage reductions are provisional. One piece affects boss errors and
   timeouts only. At the base penalty of 20 the [Induction vest](docs/armory/defense.png)
   leaves 18 damage. Chapter battles keep three HP and one damage per miss.

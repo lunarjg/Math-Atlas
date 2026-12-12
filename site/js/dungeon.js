@@ -3,21 +3,6 @@
 'use strict';
 MA.dungeon = (() => {
   const ink = '#151224', gold = '#ffc864', ice = '#75eeff';
-  const slime = [
-    '..........kk....','.........kbk....','.....kkkkbbkk...','...kkwwhhbbcck..',
-    '..kwwhhbbbbbbck.','.kwhhbbbbbbbbck.','.khbbbbbbbbbbbck',
-    'kbbkkbbbbkkbbbck','kbkggkbbkggkbbck','kbkwwkbbkwwkbbck',
-    'kbbkkbbbbkkbbcck','kccbbkkkkbbcccdk','.kccckwwkcccddk.','.kddcckkccddddk.',
-    'kccddddddddddcck','kkkkkkkkkkkkkkkk'
-  ];
-  const warden = [
-    'k........kk........k','kgk.....kggk.....kgk','kwgk...kgwwgk...kgwk','kgwgkkkgwrrwgkkkgwgk',
-    '.kggggggwrrwggggggk.','.kddddgggwwgggddddk.','..kggggggggggggggk..','..kbbbbkkkkbbbbbbk..',
-    '.kbbkkbbkkkkbbkkbbk.','.kbkrgkkkkkkkkgrkbk.','kcbkrwwgkkkkgwwrkbbk','kcbckrrkkkkkkrrkcbbk',
-    'kcbbckkkkggkkkkcbbck','.kcbcckkkggkkkccbcck','..kcbbckkkkkkcbbcck.','.kgkccbgwwwwgbcckgk.',
-    'kggrkkbgkwwkgbkkrggk','kgrrgkkbkkkkbkkgrrgk','kgggkcbkgrrgkcbkgggk','.kkkccbbkggkbbcckkk.',
-    '..kdccbbckkcbbccdk..','.kdckdccckkcccdkcdk.','.kk..kcdk..kcdk..kk.','......kk....kk......'
-  ];
   const book = ['gg......gg','kwwg..gwwk','kwbwggwbwk','kwwwggwwwk','krrrkkrrrk','..kkggkk..'];
   // A destination marker after camera arrival, or the closing rune on return.
   // Pointer and keyboard focus remain with the game during the entire effect.
@@ -50,9 +35,12 @@ MA.dungeon = (() => {
     run.onfinish = () => layer.remove();
   }
 
-  function create(boss) {
+  function create(enemy) {
+    const boss=enemy.kind!=='monster';
+    const sovereign=enemy.kind==='continent'||enemy.kind==='final';
     document.getElementById('travel-glint')?.remove();
     const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
+    canvas.dataset.enemy=enemy.id;
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
@@ -74,7 +62,7 @@ MA.dungeon = (() => {
     }
     const colors = {k:ink, w:'#fff9cd', g:gold, r:'#fd573c', d:'#492c5b',
       b:boss ? '#9c4468' : '#24bfae', c:boss ? '#742849' : '#24658a', h:'#88ffdc'};
-    const magic = boss ? '#f79bca' : ice;
+    const magic = enemy.light;
     function hall() {
       rect(0,0,240,80,ink);
       for (let y=0;y<56;y+=8) for (let x=-(y%16);x<240;x+=16) {
@@ -90,7 +78,7 @@ MA.dungeon = (() => {
           rect(120-edge,y,edge*2,1,['#474465','#26243f','#495074','#101329'][j]);
         }
       }
-      glow(120,40,38,boss?'#ae336d':'#165e94');
+      glow(120,40,38,enemy.mid+'bf');
       for (let i=0;i<4;i++) {
         rect(97-3*i,45+3*i,46+6*i,3,'#20213c');
         rect(97-3*i,45+3*i,46+6*i,1,'#656a8a');
@@ -110,6 +98,9 @@ MA.dungeon = (() => {
       }
       glow(119,58,30,'#5298d238');
       for (const x of [17,83,157,223]) {
+        rect(x-3,3,7,11,enemy.dark);
+        rect(x-3,3,7,1,enemy.light);
+        rect(x,6,1,6,enemy.accent);rect(x-2,8,5,1,enemy.accent);
         rect(x-1,25,3,11,ink);rect(x-4,25,9,3,'#a75139');rect(x-3,28,7,1,gold);
         glow(x,21,23,'#fb713698');
       }
@@ -160,8 +151,16 @@ MA.dungeon = (() => {
         else sprite(book,px+4,heroY-17-lift,1,colors);
       }
       if (!a?.won || elapsed<750) {
-        const rows=boss ? warden : slime;
-        sprite(rows,ex-rows[0].length,enemyY-rows.length*2,2,colors);
+        const phase=still?0:Math.floor(t*1.8)%2;
+        const img=MA.bestiary.art(enemy,phase);
+        const h=sovereign?60:boss?53:42, w=Math.round(h*img.width/img.height);
+        const y=Math.max(0,enemyY-h+3);
+        glow(ex,y+h/2,boss?36:23,enemy.mid+'66');
+        if (sovereign) for(let i=0;i<6;i++) {
+          const angle=t/4+i*Math.PI/3;
+          star(Math.round(ex+38*Math.cos(angle)),Math.round(35+28*Math.sin(angle)),1,enemy.accent);
+        }
+        MA.sprites.blit(ctx,img,ex-Math.floor(w/2),y,w,h);
       }
       if (opening) {
         // Arch lights up as the hero steps out. The curtain opens in pixel-wide strips.
@@ -175,7 +174,7 @@ MA.dungeon = (() => {
         star(120,35,Math.ceil(13*opening),magic);
       }
       if (!a || elapsed>1050) return;
-      const target=hit?191:49, color=hit?ice:'#ff8464';
+      const target=hit?191:49, color=hit?(weapon?.light||ice):enemy.accent;
       if (wind<1) {
         for (let j=6;j>=0;j--) {
           const d=Math.max(0,wind-j*0.035), x=hit ? 63+128*d : 171-122*d, y=48-19*Math.sin(Math.PI*d);

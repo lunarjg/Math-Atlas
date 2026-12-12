@@ -1,0 +1,93 @@
+// Actual game, isolated user. Clear two chapters, then inspect all sprites and all drop tables.
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {chromium}=require('playwright');
+const answer=require('./answer-turn.cjs');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+    await require('./skip-title.cjs')(page);
+    const errors=[];
+    page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+    const shot=async name=>{
+      if(!process.env.SHOTS)return;
+      await page.waitForTimeout(600);
+      await page.screenshot({path:path.join(process.env.SHOTS,name+'.png')});
+    };
+    await page.goto(process.env.ATLAS_TEST_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.waitForSelector('body[data-ready]',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    const unique=await page.evaluate(()=>{
+      const {cat}=MA.app;
+      const enemies=MA.bestiary.list(cat),items=[...MA.loot.catalog(cat).values(),...MA.relics.sets(cat).flatMap(s=>s.rewards),...MA.bosses.offers];
+      const seen=new Map(), repeats=[];
+      for(const i of items) {
+        const img=i.kind==='armor'?MA.sprites.armor(i):MA.sprites.weapon(i);
+        const id=img.toDataURL();
+        if(seen.has(id)) repeats.push([i.id,seen.get(id)]);
+        seen.set(id,i.id);
+      }
+      return {equipment:seen.size,repeats,foes:new Set(enemies.map(e=>MA.bestiary.art(e).toDataURL())).size};
+    });
+    console.log('Image audit',unique);
+    const next=()=>page.click('#dialogWrap [data-dialog=true]');
+    await page.evaluate(()=>MA.app.openBook('stewart'));
+    for (const n of [1,2]) {
+      await page.click('[data-stage="'+n+'"]');
+      assert.equal(await page.getAttribute('.dungeon','data-enemy'),'monster.tutorial.'+(n-1));
+      for(let i=0;i<5;i++) {
+        await answer(page);
+        if(i<4)await next();
+      }
+      assert.match(await page.innerText('.relic-prize'),/지역 보상/);
+      await next();
+    }
+    await page.click('#panelClose');
+    await page.tap('#btnHub');
+    await page.tap('#hubGear');
+    await page.tap('[data-armor="armor.tutorial.0"]');
+    await page.tap('[data-weapon="weapon.tutorial.0"]');
+    await page.locator('#toasts .toast').last().waitFor({state:'hidden'});
+    await page.tap('#gearGuide');
+    await page.tap('[data-relic="weapon.tutorial.3"]');
+    assert.match(await page.innerText('.relic-detail'),/10장/);
+    await shot('guide');
+    for (const key of await page.locator('#folioRegion option').evaluateAll(l=>l.map(o=>o.value))) {
+      await page.selectOption('#folioRegion',key);
+      await page.tap('#folioRewards');
+      assert.equal(await page.locator('[data-relic]').count(),8);
+      await page.tap('#folioDrops');
+      assert.ok(await page.isVisible('[data-foe="continent.'+key+'"]'));
+      assert.ok(await page.isVisible('[data-foe=final]'));
+      if(key==='combinatorics')await shot('drops');
+    }
+    await page.selectOption('#folioRegion','analysis');
+    await page.tap('#folioRewards');
+    await shot('analysis');
+    await page.tap('#panelClose');
+    await page.reload();
+    await page.waitForSelector('#hubGear',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.match(await page.innerText('.worn-weapon'),/새벽/);
+    assert.match(await page.innerText('.worn-armor'),/새벽/);
+    await shot('new-gear');
+    await page.evaluate(()=>MA.app.openBook('stewart'));
+    await page.click('[data-stage="3"]');
+    await shot('bat');
+    await page.keyboard.press('Escape');
+    await page.evaluate(()=>MA.app.openField('combinatorics'));
+    await page.click('[data-boss="field.combinatorics"] > summary');
+    await page.click('[data-boss="field.combinatorics"] > button');
+    await next();
+    await shot('spider');
+    assert.equal(await page.getAttribute('.dungeon','data-enemy'),'field.combinatorics');
+    assert.deepEqual(errors,[]);
+    assert.equal(unique.foes,101);
+    assert.deepEqual(unique.repeats,[]);
+    assert.equal(unique.equipment,196);
+    console.log('PASS two real chapter milestones, gear persistence, all regions, monster and guardian battles');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

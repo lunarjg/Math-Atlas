@@ -15,6 +15,7 @@ MA.battleUI = (() => {
     return h('div', {class:'battle-stats', 'aria-live':'polite'},
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
+      h('small',{class:'enemy-name'},MA.bestiary.name(state.enemy)),
       boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null);
   }
 
@@ -83,22 +84,22 @@ MA.battleUI = (() => {
       box => { box.scrollTop = 0 });
   }
 
-  async function fight({title, start, source, victory}) {
+  async function fight({title, start, source, victory, enemy}) {
     if (document.getElementById('dialogWrap')) return false;
-    const result = await runRounds({title, start, source, victory});
+    const result = await runRounds({title, start, source, victory, enemy});
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
   }
-  async function runRounds({title, start, source, victory}) {
+  async function runRounds({title, start, source, victory, enemy}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
     for (;;) {
       const round = start();
       if (!round) return null;
       const boss = !!round.bossId;
-      const arena = MA.dungeon.create(boss);
+      const arena = MA.dungeon.create(enemy);
       let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round);
-      state = {...state, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
+      state = {...state, enemy, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
       while (state.status === 'active') {
         const i = state.index ?? state.turn;
         const q = boss ? round.questions[i] : state.queue[0];
@@ -118,6 +119,7 @@ MA.battleUI = (() => {
   }
   function chapter(book, stage, clear, replay = false) {
     return fight({
+      enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
       source: () => book.title + ' · ' + (replay ? 0 : stage.xp) + ' XP',
@@ -135,7 +137,7 @@ MA.battleUI = (() => {
       tr('전투 시작', 'Start battle'));
     if (!ok) return;
     return fight({
-      title,
+      title, enemy:MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),
       start: () => MA.bosses.encounter(A.cat, A.progress, info.kind, info.key, seconds),
       source: q => A.cat.byId.get(q.bookId).title,
       victory: state => {
@@ -179,6 +181,7 @@ MA.battleUI = (() => {
     const conflicts = missing.filter(id => !empty.includes(id));
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
+      MA.hub.trophy(A,MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),MA.loot.catalog(A.cat).get(info.bossId)),
       h('p', null, tr('필수 인장 ', 'Required seals ') + books.length + tr('개 · 책마다 지정 문제 1개 정답', ' · Answer a distinct assigned question per book')),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
@@ -186,7 +189,7 @@ MA.battleUI = (() => {
       info.count < 5 ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/5') : null,
       empty.length ? h('p', null, tr('보스 문제 없음 ', 'No boss question for ') + names(empty)) : null,
       conflicts.length ? h('p', null, tr('중복 없는 배정 불가 ', 'No distinct allocation for ') + names(conflicts)) : null,
-      h('p',{class:'drop-hint'},MA.loot.hint(A.cat,info.bossId)),
+
       ready ? h('button', {class:'px-btn primary', type:'button', onclick:() => battle(A, info, title)},
         won ? tr('재도전 · 무기 드롭 가능','Rematch · weapon drop possible') : tr('도전 · ','Challenge · ') + rewardText(MA.combat.reward(kind))) : null,
       scopeList(A, info));

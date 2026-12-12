@@ -458,3 +458,40 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .mastery-list summary { cursor:pointer; padding:8px 0; color:var(--accent); font-family:var(--bold) }
 .mastery-list div { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; border-top:1px dashed var(--shade); padding:5px 0 }
 .conquest { color:var(--accent); font-family:var(--bold) }
+
+/* Field guide and illustrated reward cards */
+.enemy-name { flex-basis:100%; color:var(--accent); font-family:var(--bold); text-align:center; overflow-wrap:anywhere }
+.enemy-trophy,.relic-detail,.relic-prize,.loot-drop,.folio-heading {
+  display:flex; align-items:center; gap:9px; overflow-wrap:anywhere; line-height:1.4
+}
+.enemy-trophy,.relic-detail { padding:7px; background:var(--paper2); border:2px solid var(--shade) }
+.enemy-trophy div,.relic-detail div { flex:1; min-width:0 }
+.enemy-trophy small,.relic-detail small { display:block }
+.beast-icon { width:72px; max-width:100%; image-rendering:pixelated }
+.armor-icon { flex:none }
+.weapon-choice { justify-content:flex-start; text-align:left; margin:2px 0 }
+.folio-heading { justify-content:space-between; flex-wrap:wrap }
+.folio-tabs { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin:8px 0 }
+.folio-tabs button { line-height:1.3; padding:5px; overflow-wrap:anywhere }
+.folio-tabs [aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent); font-family:var(--bold) }
+.residents,.relic-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px }
+.residents { padding:8px 2px; text-align:center; color:#ffe7b0; background:#221b36; border:3px double #dea44a }
+.residents small { display:block; overflow-wrap:anywhere }
+.relic-grid { margin:9px 0 }
+.relic-cell { background:#221b36; border:2px solid #574969; min-height:60px; color:#fff3d1; padding:3px 0; line-height:1.3; cursor:pointer; overflow-wrap:anywhere }
+.relic-cell[data-owned=true] { color:#afffca; border-color:#427962 }
+.relic-cell[aria-pressed=true] { border-color:#ffcb58; background:#433151; box-shadow:inset 0 0 0 1px #ffcb58 }
+.relic-cell .armor-icon { display:block; margin:auto; border:0; background:transparent; max-width:100%; height:auto }
+.relic-detail .armor-icon { width:68px; height:68px }
+.folio-boss { margin-top:12px }
+.folio-boss>small { display:block; padding:4px 8px; background:#38253e; color:#ffe6aa }
+@media(max-width:370px) {
+  .enemy-trophy .beast-icon { width:56px }
+  .relic-detail .armor-icon { width:48px; height:48px }
+}
+.gear-links { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+.gear-links button { flex-direction:column; justify-content:center; gap:2px; padding:2px }
+.gear-links :is(small,strong) { font: .9rem/1.35 var(--font) }
+.gear-list { max-height:clamp(150px,32dvh,300px); overflow:auto; padding:4px }
+.gear-list button { margin-bottom:3px; overflow-wrap:anywhere }
+.gear-list .weapon-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }

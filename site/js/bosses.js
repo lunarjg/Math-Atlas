@@ -24,20 +24,23 @@ MA.bosses = (() => {
     {id:'vector', ko:'벡터 흉갑', en:'Vector cuirass', gold:900, diamonds:0, reduction:20, tint:'#6fcbfe', shadow:'#354981'},
     {id:'topology', ko:'위상의 갑주', en:'Topology mail', gold:1500, diamonds:3, reduction:30, tint:'#da95ff', shadow:'#723894'},
     {id:'infinity', ko:'무한의 갑주', en:'Infinity plate', gold:3000, diamonds:10, reduction:40, tint:'#ffd975', shadow:'#b85335'}
-  ];
+  ].map((item,rank)=>({...item,kind:'armor',rank,shape:['sprout','mech','phantom','royal'][rank],
+    mid:item.tint,dark:item.shadow,light:'#fffce2',accent:'#fd9c37'}));
   const affordable = (funds, item) => funds.gold >= item.gold && funds.diamonds >= item.diamonds;
   // Replay distinct purchases against first victories. A forged balance or armor slot
   // never grants a free item. Reject an invalid ledger as a whole, not just its tail.
   function account(cat, p) {
+    const unlocked=MA.relics.owned(cat,p,'armor');
     const wallet = earnings(cat,p), owned = [];
     for (const id of new Set(Array.isArray(p.purchases) ? p.purchases : [])) {
       const item = offers.find(o => o.id === id);
       if (!item) continue;
-      if (!affordable(wallet,item)) return {wallet:earnings(cat,p),owned:[]};
+      if (!affordable(wallet,item)) return {wallet:earnings(cat,p),owned:unlocked,armor:unlocked.find(o=>o.id===p.armor)};
       owned.push(item);
       wallet.gold -= item.gold;
       wallet.diamonds -= item.diamonds;
     }
+    owned.push(...unlocked);
     return {wallet,owned,armor:owned.find(o => o.id === p.armor)};
   }
   const wallet = (cat,p) => account(cat,p).wallet;
@@ -45,7 +48,7 @@ MA.bosses = (() => {
   function restore(cat,p) {
     if (!('purchases' in p || 'armor' in p)) return p;
     const {owned,armor} = account(cat,p);
-    const clean = {...p,purchases:owned.map(item=>item.id)};
+    const clean = {...p,purchases:owned.filter(item=>offers.includes(item)).map(item=>item.id)};
     if (!armor && p.armor !== null) delete clean.armor;
     return clean;
   }
@@ -53,7 +56,7 @@ MA.bosses = (() => {
     const item = offers.find(o => o.id === id);
     const {wallet,owned} = account(cat,p);
     if (!item || owned.includes(item) || !affordable(wallet,item)) return p;
-    return {...p,purchases:[...owned.map(o => o.id),id]};
+    return {...p,purchases:[...owned.filter(o=>offers.includes(o)).map(o => o.id),id]};
   }
   function equip(cat,p,id) {
     if (id !== null && !account(cat,p).owned.some(o => o.id === id)) return p;
@@ -66,7 +69,7 @@ MA.bosses = (() => {
   function loadout(cat,p) {
     const {armor} = account(cat,p);
     const item = MA.loot.equipped(cat,p);
-    const area = item?.region && MA.world.areasFor(cat).find(a => item.id.startsWith('continent.')
+    const area = item?.region && MA.world.areasFor(cat).find(a => (item.kind==='weapon'||item.id.startsWith('continent.'))
       ? a.key === item.region.key : a.fields.includes(item.region.key));
     const base = area ? mastery(area,p) : {attack:20,critChance:0.05,critMultiplier:1.5,mastery:0};
     const reduction = (armor?.reduction || 0)/100;

@@ -8,8 +8,11 @@ MA.loot = (() => {
   function catalog(cat) {
     if (cache.has(cat)) return cache.get(cat);
     const items = new Map();
+    const areas=MA.world.areasFor(cat);
     function add(id, region, tier, bonus) {
-      items.set(id, {id, region, tier, level:levels[tier], color:colors[tier],
+      const area=bonus===3?'final':bonus===2?region.key:areas.find(a=>a.fields.includes(region.key)).key;
+      const style=MA.relics.dropStyle(area,region?.key,bonus);
+      items.set(id, {...style,id, region, tier, level:levels[tier], color:colors[tier],
         chance:chances[tier]*(bonus ? 2 : 1), attack:3*(tier+1)+bonus});
     }
     for (const field of cat.categories) {
@@ -29,7 +32,8 @@ MA.loot = (() => {
   }
   function inventory(cat,p) {
     const list = Array.isArray(p.weapons) ? p.weapons : [];
-    return [...new Set(list)].map(id=>catalog(cat).get(id)).filter(Boolean).sort((a,b)=>b.attack-a.attack);
+    return [...new Set(list)].map(id=>catalog(cat).get(id)).filter(Boolean)
+      .concat(MA.relics.owned(cat,p,'weapon')).sort((a,b)=>b.attack-a.attack);
   }
   const equipped = (cat,p) => inventory(cat,p).find(item=>item.id===p.weapon);
   function roll(cat,p,source,random=Math.random) {
@@ -37,16 +41,9 @@ MA.loot = (() => {
     if (!item || !(random() < item.chance/100)) return {progress:p};
     const owned = inventory(cat,p);
     if (owned.includes(item)) return {progress:p,item,duplicate:true};
-    return {progress:{...p,weapons:[...owned.map(w=>w.id),item.id]},item};
+    return {progress:{...p,weapons:[...owned.filter(w=>!w.kind).map(w=>w.id),item.id]},item};
   }
-  function label(item) {
-    const t=MA.lang.t;
-    if (!item.region) return t('무한의 홀','Scepter of Infinity');
-    const region=t(item.region.ko,item.region.en);
-    if (item.id.startsWith('continent.')) return t(region+'의 홀',region+' Scepter');
-    if (item.id.startsWith('field.')) return t(region+'의 지팡이',region+' Staff');
-    return t(region+'의 마도서',region+' Grimoire');
-  }
+  const label = MA.relics.label;
   const stats = item => label(item)+' · '+MA.lang.t('공격력 +','ATK +')+item.attack;
   function hint(cat,source) {
     const item = catalog(cat).get(source);
@@ -54,30 +51,15 @@ MA.loot = (() => {
   }
   function announce(drop) {
     if (!drop.item) return null;
-    return MA.ui.h('p',{class:'loot-drop'},drop.duplicate ? MA.lang.t('이미 보유 중 · ','Already owned · ') :
+    return MA.ui.h('p',{class:'loot-drop'},MA.sprites.icon(drop.item),drop.duplicate ? MA.lang.t('이미 보유 중 · ','Already owned · ') :
       MA.lang.t('무기 획득! 장비에서 착용 · ','Weapon found! Equip at home · '),stats(drop.item));
   }
 
-  // The same spell focus is visible in the lodge and in combat.
   function draw(g,item,x,y,scale) {
-    if (!item) return;
-    const palette={k:'#1b1327',c:item.color,g:'#ffa83e',w:'#fff9de'};
-    const rows = item.id.startsWith('chapter.') ?
-      ['.kkkkkkk.','.kgcccck.','.kckkkck.','.kckwkck.','.kckkkck.','.kgcccck.','.kwwwwwk.','.kkkkkkk.'] :
-      ['....k....','...kck...','..kcwck..','k.kccck.k','kg.kck.gk','.kgggggk.','...kgk...','...kck...','...kgk...','...kgk...','...kgk...','...kck...','...kgk...','...kgk...','...kgk...','...kgk...','....k....'];
-    rows.forEach((row,j)=>[...row].forEach((c,i)=>{
-      if (c!=='.') {g.fillStyle=palette[c];g.fillRect(x+i*scale,y+j*scale,scale,scale)}
-    }));
+    if(item) MA.sprites.blit(g,MA.sprites.weapon(item),x-2*scale,y-5*scale,21*scale,21*scale);
   }
   function drawArmor(g,item,x,y,scale) {
-    if (!item) return;
-    const palette={k:'#251832',s:item.shadow,c:item.tint,w:'#fff5cd',g:'#eea53f'};
-    const rows=['..kkk....kkk..','.kwcck..kccck.','kwccsckkcsccck','kccksccccskcck',
-      'kskkwcggcckksk','kk.kwgcwgsk.kk','...kscggcck...','...kssccssk...',
-      '...kggkkggk...','...kssggssk...','....kssssk....','.....kkkk.....'];
-    rows.forEach((row,j)=>[...row].forEach((c,i)=>{
-      if (c!=='.') { g.fillStyle=palette[c]; g.fillRect(x+i*scale,y+j*scale,scale,scale) }
-    }));
+    if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
   return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, announce, draw};
 })();

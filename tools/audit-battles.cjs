@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 global.window = global;
 global.MA = {};
-for (const name of ['util','challenge','world','game','combat','loot','bosses']) require('../site/js/' + name + '.js');
+for (const name of ['util','challenge','world','game','combat','relics','sprites','loot','bosses']) require('../site/js/' + name + '.js');
 const html = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8');
 for (const match of html.matchAll(/<script src="(questions\/[\w-]+\.js)"><\/script>/g)) require('../site/' + match[1]);
 const cat = MA.game.prepare(require('../catalog.json'));
