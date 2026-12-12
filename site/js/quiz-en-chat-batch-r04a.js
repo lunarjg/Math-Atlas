@@ -374,5 +374,387 @@ MA.quizEnglish.register({
       "The domain of \\(T\\) must be compact.",
       "\\(T\\) must be invertible."
     ]
+  },
+  "fa.compact.finite": {
+    "source": [
+      "finite-rank bounded operator는?",
+      "finite-dimensional bounded sets는 relatively compact이다.",
+      "compact",
+      "반드시 injective",
+      "반드시 surjective"
+    ],
+    "en": [
+      "What can be said about a bounded finite-rank operator?",
+      "Bounded sets in finite-dimensional spaces are relatively compact.",
+      "It is compact.",
+      "It must be injective.",
+      "It must be surjective."
+    ]
+  },
+  "fa.compact.identity": {
+    "source": [
+      "무한 차원 Banach space의 identity operator는 compact인가?",
+      "Riesz lemma로 unit ball이 compact가 아님을 보인다.",
+      "아니다",
+      "그렇다",
+      "separable일 때만 그렇다"
+    ],
+    "en": [
+      "Is the identity operator on an infinite-dimensional Banach space compact?",
+      "Riesz's lemma shows that the closed unit ball is not compact.",
+      "No.",
+      "Yes.",
+      "Only if the space is separable."
+    ]
+  },
+  "fa.compact.normlimit": {
+    "source": [
+      "Banach codomain을 갖는 compact operators의 operator-norm limit은?",
+      "totally bounded image 근사와 완비성을 이용한다.",
+      "compact",
+      "항상 finite-rank",
+      "항상 invertible"
+    ],
+    "en": [
+      "What can be said about an operator-norm limit of compact operators with a Banach space as codomain?",
+      "Use approximation by totally bounded images and completeness.",
+      "It is compact.",
+      "It always has finite rank.",
+      "It is always invertible."
+    ]
+  },
+  "fa.compact.compose": {
+    "source": [
+      "compact T와 bounded S의 합성 ST 또는 TS가 정의되면?",
+      "bounded sets와 relatively compact sets의 보존성을 사용한다.",
+      "compact",
+      "항상 identity",
+      "항상 noncompact"
+    ],
+    "en": [
+      "If \\(T\\) is compact and \\(S\\) is bounded, what can be said about the composition \\(ST\\) or \\(TS\\), whenever defined?",
+      "Use preservation of bounded sets and relatively compact sets.",
+      "It is compact.",
+      "It is always the identity.",
+      "It is always noncompact."
+    ]
+  },
+  "fa.compact.diag": {
+    "source": [
+      "ℓ²에서 T(x_n)=(x_n/n)의 성질은?",
+      "finite-rank truncations가 norm으로 수렴한다.",
+      "compact",
+      "invertible bounded operator",
+      "identity"
+    ],
+    "en": [
+      "What property does the operator \\(T(x_n)=(x_n/n)\\) on \\(\\ell^2\\) have?",
+      "Its finite-rank truncations converge in operator norm.",
+      "Compact",
+      "An invertible bounded operator",
+      "The identity"
+    ]
+  },
+  "fa.compact.spectrum": {
+    "source": [
+      "복소 무한 차원 Banach space의 compact operator spectrum에 반드시 속하는 값은?",
+      "가역이면 identity도 compact가 되어 모순이다."
+    ],
+    "en": [
+      "Which value must belong to the spectrum of a compact operator on an infinite-dimensional complex Banach space?",
+      "If it were invertible, the identity would also be compact, a contradiction."
+    ]
+  },
+  "fa.compact.eigen": {
+    "source": [
+      "compact operator의 nonzero eigenvalue의 eigenspace는?",
+      "해당 eigenspace에서 T가 λI이므로 compact identity 논리를 적용한다.",
+      "finite-dimensional",
+      "반드시 무한 차원",
+      "반드시 dimension 1"
+    ],
+    "en": [
+      "What can be said about the eigenspace of a nonzero eigenvalue of a compact operator?",
+      "On that eigenspace, \\(T=\\lambda I\\), so apply the argument for a compact identity operator.",
+      "It is finite-dimensional.",
+      "It must be infinite-dimensional.",
+      "It must have dimension \\(1\\)."
+    ]
+  },
+  "fa.compact.accum": {
+    "source": [
+      "복소 Banach space의 compact operator에서 nonzero spectral values의 가능한 유일한 축적점은?",
+      "Riesz–Schauder theory이다."
+    ],
+    "en": [
+      "What is the only possible accumulation point of the nonzero spectral values of a compact operator on a complex Banach space?",
+      "This follows from Riesz–Schauder theory."
+    ]
+  },
+  "fa.compact.selfadj": {
+    "source": [
+      "compact self-adjoint Hilbert operator의 nonzero eigenvalues는?",
+      "self-adjointness로 고유값이 실수이다.",
+      "실수",
+      "항상 양수",
+      "항상 복소 비실수"
+    ],
+    "en": [
+      "What can be said about the nonzero eigenvalues of a compact self-adjoint operator on a Hilbert space?",
+      "Self-adjointness implies that the eigenvalues are real.",
+      "They are real.",
+      "They are always positive.",
+      "They are always nonreal complex numbers."
+    ]
+  },
+  "fa.weak.weak": {
+    "source": [
+      "normed space에서 x_n→x weakly라는 뜻은?",
+      "continuous dual로 정의한다.",
+      "모든 f∈X*에 대해 f(x_n)→f(x)",
+      "∥x_n−x∥→0이 정의",
+      "모든 좌표가 동일"
+    ],
+    "en": [
+      "What does it mean for \\(x_n\\to x\\) weakly in a normed space?",
+      "Weak convergence is defined using the continuous dual.",
+      "\\(f(x_n)\\to f(x)\\) for every \\(f\\in X^*\\).",
+      "It is defined by \\(\\|x_n-x\\|\\to0\\).",
+      "All coordinates are identical."
+    ]
+  },
+  "fa.weak.strong": {
+    "source": [
+      "norm convergence는 weak convergence를 함의하는가?",
+      "∣f(x_n−x)∣≤∥f∥∥x_n−x∥이다.",
+      "그렇다",
+      "아니다",
+      "finite dimensional일 때만"
+    ],
+    "en": [
+      "Does norm convergence imply weak convergence?",
+      "\\(|f(x_n-x)|\\le\\|f\\|\\|x_n-x\\|\\).",
+      "Yes.",
+      "No.",
+      "Only in finite dimensions."
+    ]
+  },
+  "fa.weak.bounded": {
+    "source": [
+      "weakly convergent sequence in Banach space는?",
+      "uniform boundedness를 X*에 적용한다.",
+      "norm bounded",
+      "항상 norm convergent",
+      "항상 constant"
+    ],
+    "en": [
+      "What can be said about a weakly convergent sequence in a Banach space?",
+      "Apply the uniform boundedness principle to \\(X^*\\).",
+      "It is norm bounded.",
+      "It always converges in norm.",
+      "It is always constant."
+    ]
+  },
+  "fa.weak.weakstar": {
+    "source": [
+      "X*의 weak-* convergence 정의는?",
+      "σ(X*,X) topology이다.",
+      "각 x∈X에서 점별 수렴",
+      "dual norm convergence",
+      "X**의 모든 functional에서 수렴하는 것만"
+    ],
+    "en": [
+      "How is weak-* convergence in \\(X^*\\) defined?",
+      "It is convergence in the \\(\\sigma(X^*,X)\\) topology.",
+      "Pointwise convergence at each \\(x\\in X\\)",
+      "Convergence in the dual norm",
+      "Only convergence at every functional in \\(X^{**}\\)"
+    ]
+  },
+  "fa.weak.banachalaoglu": {
+    "source": [
+      "Banach–Alaoglu theorem은 무엇의 compactness를 보장하는가?",
+      "evaluation 좌표의 product compactness이다.",
+      "dual closed unit ball의 weak-* compactness",
+      "X의 norm unit ball compactness 항상",
+      "모든 bounded subset의 norm compactness"
+    ],
+    "en": [
+      "What compactness property does the Banach–Alaoglu theorem guarantee?",
+      "Use compactness of the product of evaluation-coordinate spaces.",
+      "Weak-* compactness of the closed unit ball of the dual",
+      "Always, norm compactness of the unit ball of \\(X\\)",
+      "Norm compactness of every bounded subset"
+    ]
+  },
+  "fa.weak.reflex": {
+    "source": [
+      "reflexive Banach space의 closed unit ball은?",
+      "canonical map과 Banach–Alaoglu를 이용한다.",
+      "weakly compact",
+      "반드시 norm compact",
+      "항상 discrete"
+    ],
+    "en": [
+      "What can be said about the closed unit ball of a reflexive Banach space?",
+      "Use the canonical map and the Banach–Alaoglu theorem.",
+      "It is weakly compact.",
+      "It must be norm compact.",
+      "It is always discrete."
+    ]
+  },
+  "fa.weak.finite": {
+    "source": [
+      "finite-dimensional normed space에서 weak convergence와 norm convergence는?",
+      "basis coordinate functionals로 모든 좌표 수렴을 얻는다.",
+      "동치",
+      "서로 무관",
+      "weak convergence가 항상 불가능"
+    ],
+    "en": [
+      "How are weak convergence and norm convergence related in a finite-dimensional normed space?",
+      "The coordinate functionals associated with a basis give convergence of every coordinate.",
+      "They are equivalent.",
+      "They are unrelated.",
+      "Weak convergence is always impossible."
+    ]
+  },
+  "fa.weak.normlsc": {
+    "source": [
+      "x_n→x weakly이면 norm의 부등식은?",
+      "norm을 dual functionals의 supremum으로 표현한다.",
+      "∥x∥≤liminf ∥x_n∥",
+      "∥x∥≥limsup ∥x_n∥ 항상",
+      "∥x∥=0 항상"
+    ],
+    "en": [
+      "If \\(x_n\\to x\\) weakly, what norm inequality holds?",
+      "Express the norm as a supremum over dual functionals of norm at most one.",
+      "\\(\\|x\\|\\le\\liminf_n\\|x_n\\|\\)",
+      "Always \\(\\|x\\|\\ge\\limsup_n\\|x_n\\|\\)",
+      "Always \\(\\|x\\|=0\\)"
+    ]
+  },
+  "fa.weak.weakclosed": {
+    "source": [
+      "norm-closed convex subset of Banach space는?",
+      "Hahn–Banach separation theorem이다.",
+      "weakly closed",
+      "항상 weakly open",
+      "항상 norm compact"
+    ],
+    "en": [
+      "What can be said about a norm-closed convex subset of a Banach space?",
+      "This follows from the Hahn–Banach separation theorem.",
+      "It is weakly closed.",
+      "It is always weakly open.",
+      "It is always norm compact."
+    ]
+  },
+  "fa.weak.seq": {
+    "source": [
+      "ℓ²에서 e_n의 weak limit은?",
+      "모든 y∈ℓ²에 대해 ⟨e_n,y⟩→0이다."
+    ],
+    "en": [
+      "What is the weak limit of \\(e_n\\) in \\(\\ell^2\\)?",
+      "For every \\(y\\in\\ell^2\\), \\(\\langle e_n,y\\rangle\\to0\\)."
+    ]
+  },
+  "at.higher.def": {
+    "source": [
+      "based space (X,x₀)의 π_n(X,x₀)는 무엇의 homotopy classes인가?",
+      "based homotopy modulo이다.",
+      "based maps Sⁿ→X",
+      "모든 maps X→Sⁿ",
+      "singular n-chains"
+    ],
+    "en": [
+      "For a based space \\((X,x_0)\\), what maps represent the homotopy classes in \\(\\pi_n(X,x_0)\\)?",
+      "Take equivalence classes modulo based homotopy.",
+      "Based maps \\(S^n\\to X\\)",
+      "All maps \\(X\\to S^n\\)",
+      "Singular \\(n\\)-chains"
+    ]
+  },
+  "at.higher.abelian": {
+    "source": [
+      "π_n(X) (n≥2)의 군 성질은?",
+      "Eckmann–Hilton argument이다.",
+      "abelian",
+      "항상 nonabelian",
+      "항상 trivial"
+    ],
+    "en": [
+      "What group-theoretic property does \\(\\pi_n(X)\\) have for \\(n\\ge2\\)?",
+      "This follows from the Eckmann–Hilton argument.",
+      "It is abelian.",
+      "It is always nonabelian.",
+      "It is always trivial."
+    ]
+  },
+  "at.higher.contract": {
+    "source": [
+      "contractible based space의 양의 차수 homotopy groups는?",
+      "identity가 constant에 homotopic이다.",
+      "trivial",
+      "ℤ 항상",
+      "ℤ/2 항상"
+    ],
+    "en": [
+      "What are the positive-degree homotopy groups of a contractible based space?",
+      "The identity map is homotopic to a constant map.",
+      "Trivial",
+      "Always \\(\\mathbb Z\\)",
+      "Always \\(\\mathbb Z/2\\)"
+    ]
+  },
+  "at.higher.sphere": {
+    "source": [
+      "n≥2에서 π_n(Sⁿ)는?",
+      "degree 또는 Hurewicz theorem으로 계산한다.",
+      "ℤ",
+      "0",
+      "ℤ/2"
+    ],
+    "en": [
+      "For \\(n\\ge2\\), what is \\(\\pi_n(S^n)\\)?",
+      "Compute it using degree or the Hurewicz theorem.",
+      "\\(\\mathbb Z\\)",
+      "\\(0\\)",
+      "\\(\\mathbb Z/2\\)"
+    ]
+  },
+  "at.higher.low": {
+    "source": [
+      "0<k<n이면 π_k(Sⁿ)는?",
+      "cellular approximation으로 얻는다.",
+      "trivial",
+      "ℤ",
+      "항상 π_n(Sⁿ)와 같음"
+    ],
+    "en": [
+      "What is \\(\\pi_k(S^n)\\) when \\(0<k<n\\)?",
+      "This follows from cellular approximation.",
+      "Trivial",
+      "\\(\\mathbb Z\\)",
+      "Always equal to \\(\\pi_n(S^n)\\)"
+    ]
+  },
+  "at.higher.circle": {
+    "source": [
+      "π₂(S¹)는?",
+      "universal cover ℝ의 higher homotopy와 같다.",
+      "trivial",
+      "ℤ",
+      "ℤ/2"
+    ],
+    "en": [
+      "What is \\(\\pi_2(S^1)\\)?",
+      "It agrees with the higher homotopy group of the universal cover \\(\\mathbb R\\).",
+      "Trivial",
+      "\\(\\mathbb Z\\)",
+      "\\(\\mathbb Z/2\\)"
+    ]
   }
 });
