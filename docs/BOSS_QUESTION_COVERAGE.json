@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 6566,
-    "distinctPrompts": 6419,
+    "registeredIds": 6782,
+    "distinctPrompts": 6635,
     "rolesById": {
-      "chapter": 4962,
+      "chapter": 5178,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 4846,
+      "chapter": 5062,
       "shared": 1292,
       "synthesis": 281
     },
@@ -23,16 +23,16 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 6517,
-    "assignedDistinctPrompts": 6371,
+    "assignedIds": 6742,
+    "assignedDistinctPrompts": 6596,
     "assignedDistinctRole": {
-      "chapter": 4798,
+      "chapter": 5023,
       "shared": 1292,
       "synthesis": 281
     },
     "assignedBossWritten": 467,
-    "unassignedIds": 49,
-    "unassignedDistinctPrompts": 49,
+    "unassignedIds": 40,
+    "unassignedDistinctPrompts": 40,
     "fieldsWithFifteenCandidates": 51
   },
   "byBook": [
@@ -144,7 +144,7 @@
       "id": "munkres",
       "field": "point-set",
       "totalChapters": 14,
-      "coveredChapters": 12,
+      "coveredChapters": 14,
       "candidates": 43,
       "synthesis": 11
     },
@@ -232,7 +232,7 @@
       "id": "hy",
       "field": "point-set",
       "totalChapters": 8,
-      "coveredChapters": 4,
+      "coveredChapters": 8,
       "candidates": 9,
       "synthesis": 1
     },
@@ -1104,7 +1104,7 @@
       "id": "kelley",
       "field": "point-set",
       "totalChapters": 8,
-      "coveredChapters": 5,
+      "coveredChapters": 8,
       "candidates": 11,
       "synthesis": 0
     },
@@ -1416,7 +1416,7 @@
       "id": "steen",
       "field": "point-set",
       "totalChapters": 7,
-      "coveredChapters": 4,
+      "coveredChapters": 7,
       "candidates": 15,
       "synthesis": 1
     },
@@ -1512,7 +1512,7 @@
       "id": "armstrong",
       "field": "point-set",
       "totalChapters": 10,
-      "coveredChapters": 6,
+      "coveredChapters": 10,
       "candidates": 30,
       "synthesis": 10
     },
@@ -1864,7 +1864,7 @@
       "id": "crossley",
       "field": "point-set",
       "totalChapters": 10,
-      "coveredChapters": 8,
+      "coveredChapters": 10,
       "candidates": 16,
       "synthesis": 3
     },
@@ -1968,7 +1968,7 @@
       "id": "engelking",
       "field": "point-set",
       "totalChapters": 9,
-      "coveredChapters": 4,
+      "coveredChapters": 9,
       "candidates": 10,
       "synthesis": 0
     },
@@ -2544,7 +2544,7 @@
       "id": "mendelson",
       "field": "point-set",
       "totalChapters": 5,
-      "coveredChapters": 4,
+      "coveredChapters": 5,
       "candidates": 10,
       "synthesis": 0
     },
