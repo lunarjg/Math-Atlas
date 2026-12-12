@@ -4160,5 +4160,885 @@ MA.quizEnglish.register({
       "\\(\\mathtt{baba}\\)",
       "\\(\\mathtt{abaa}\\)"
     ]
+  },
+  "di-first-moment.legacy-1": {
+    "source": [
+      "공정한 독립 두 색으로 K₅의 변을 칠할 때, 특정 삼각형이 단색일 확률은?",
+      "세 변의 8개 색 배열 중 전부 빨강 또는 전부 파랑인 두 개다.",
+      "1/4",
+      "1/8",
+      "1/2"
+    ],
+    "en": [
+      "Color each edge of \\(K_5\\) independently, using either color with equal probability. What is the probability that a given triangle is monochromatic?",
+      "Exactly two of the eight colorings of the triangle work: all red or all blue.",
+      "\\(\\frac14\\)",
+      "\\(\\frac18\\)",
+      "\\(\\frac12\\)"
+    ]
+  },
+  "di-first-moment.legacy-2": {
+    "source": [
+      "Kₙ의 변을 독립적인 두 색으로 칠한다. 단색 Kₖ의 기댓값은?",
+      "고정한 k개 정점 안의 모든 변이 같은 색일 확률에 정점 집합 수를 곱한다.",
+      "C(n,k)·2^(1−C(k,2))",
+      "C(n,k)·2^(−k)",
+      "C(k,2)·2^(1−n)"
+    ],
+    "en": [
+      "Color the edges of \\(K_n\\) independently and uniformly with two colors. What is the expected number of monochromatic copies of \\(K_k\\)?",
+      "Multiply the number of \\(k\\)-vertex sets by the probability that all edges within a fixed set have the same color.",
+      "\\(\\binom nk\\,2^{1-\\binom k2}\\)",
+      "\\(\\binom nk\\,2^{-k}\\)",
+      "\\(\\binom k2\\,2^{1-n}\\)"
+    ]
+  },
+  "di-first-moment.legacy-3": {
+    "source": [
+      "나쁜 구조 개수 X가 음이 아닌 정수다. E[X]=0.9에서 보장되는 것은?",
+      "모든 결과에 하나 이상 있다면 평균도 1 이상이다.",
+      "나쁜 구조가 없는 결과가 존재한다",
+      "모든 결과에 나쁜 구조가 정확히 1개다",
+      "나쁜 구조가 없는 결과가 존재하지 않는다"
+    ],
+    "en": [
+      "Suppose \\(X\\) counts bad configurations and \\(\\mathbb E[X]=0.9\\). What must be true?",
+      "If every outcome had at least one, the expectation would be at least \\(1\\).",
+      "Some outcome contains no bad configurations.",
+      "Every outcome contains exactly one bad configuration.",
+      "No outcome is free of bad configurations."
+    ]
+  },
+  "di-first-moment.legacy-4": {
+    "source": [
+      "실패 사건 Aᵢ가 서로 독립인지 모른다. 실패 없는 결과의 존재를 보이는 충분조건은?",
+      "합집합 확률의 상한이 1보다 작으면 여사건 확률이 양수다.",
+      "ΣP(Aᵢ)<1",
+      "ΣP(Aᵢ)>1",
+      "두 사건의 확률이 같다"
+    ],
+    "en": [
+      "Independence of the failure events \\(A_i\\) is unknown. Which condition suffices to guarantee a failure-free outcome?",
+      "If the union has probability bounded above by a number less than \\(1\\), its complement has positive probability.",
+      "\\(\\sum_i\\Pr(A_i)<1\\)",
+      "\\(\\sum_i\\Pr(A_i)>1\\)",
+      "Two of the events have equal probability."
+    ]
+  },
+  "di-first-moment.legacy-5": {
+    "source": [
+      "n개 정점의 임의 토너먼트 방향에서 한 고정된 정점 순서가 정방향 해밀턴 경로일 확률은?",
+      "그 순서에서 필요한 서로 다른 n−1개 변의 방향을 각각 맞혀야 한다.",
+      "2^(1−n)",
+      "2^(−n)",
+      "1/n!"
+    ],
+    "en": [
+      "In a uniformly random tournament on \\(n\\) vertices, what is the probability that a fixed ordering forms a forward Hamiltonian path?",
+      "Each of the \\(n-1\\) distinct edges required by the order must point forward.",
+      "\\(2^{1-n}\\)",
+      "\\(2^{-n}\\)",
+      "\\(1/n!\\)"
+    ]
+  },
+  "di-linearity.legacy-1": {
+    "source": [
+      "균등 무작위 순열에서 고정점 수의 기댓값은? n≥1이다.",
+      "n개 위치마다 자기 값이 올 확률은 1/n이고 지시변수의 기댓값을 합한다.",
+      "1",
+      "n/2",
+      "1/n"
+    ],
+    "en": [
+      "What is the expected number of fixed points of a uniformly random permutation on \\(n\\ge1\\) elements?",
+      "Each of the \\(n\\) positions is fixed with probability \\(1/n\\). Sum their indicator expectations.",
+      "\\(1\\)",
+      "\\(n/2\\)",
+      "\\(1/n\\)"
+    ]
+  },
+  "di-linearity.legacy-2": {
+    "source": [
+      "Kₙ의 각 변을 확률 p로 독립 선택한다. 삼각형 수의 기댓값은?",
+      "세 정점의 세 변을 모두 뽑아야 한다.",
+      "C(n,3)p³",
+      "C(n,3)p",
+      "C(n,2)p³"
+    ],
+    "en": [
+      "Keep each edge of \\(K_n\\) independently with probability \\(p\\). What is the expected number of triangles?",
+      "On any three vertices, all three edges must be kept.",
+      "\\(\\binom n3p^3\\)",
+      "\\(\\binom n3p\\)",
+      "\\(\\binom n2p^3\\)"
+    ]
+  },
+  "di-linearity.legacy-3": {
+    "source": [
+      "n명의 학생을 독립적으로 4개 반에 균등 배정할 때 같은 반에 든 학생 쌍의 기댓값은?",
+      "쌍의 첫 학생이 어디 있든 둘째가 그 반에 갈 확률은 1/4이다.",
+      "C(n,2)/4",
+      "n/4",
+      "C(n,2)/16"
+    ],
+    "en": [
+      "Assign \\(n\\) students independently and uniformly to four classes. What is the expected number of pairs in the same class?",
+      "Wherever the first student is assigned, the second has probability \\(1/4\\) of joining the same class.",
+      "\\(\\binom n2/4\\)",
+      "\\(n/4\\)",
+      "\\(\\binom n2/16\\)"
+    ]
+  },
+  "di-linearity.legacy-4": {
+    "source": [
+      "세 사건의 지시변수 합의 기댓값을 구하는 데 필요한 정보는?",
+      "일차 모멘트는 확률의 합이라 결합 분포를 몰라도 된다.",
+      "각 사건의 확률",
+      "모든 세 사건의 교집합 확률",
+      "사건들이 서로 배타적인지"
+    ],
+    "en": [
+      "What information is enough to find the expected sum of the indicators of three events?",
+      "The first moment is the sum of the individual probabilities, regardless of their joint distribution.",
+      "The probability of each event",
+      "The probability of their three-way intersection",
+      "Whether the events are mutually exclusive"
+    ]
+  },
+  "di-linearity.legacy-5": {
+    "source": [
+      "전체 꼭짓점 차수 합이 40인 그래프에서 각 꼭짓점을 확률 1/4로 골랐다. 고른 꼭짓점들의 원래 차수 합의 평균은?",
+      "각 차수는 확률 1/4로 합에 기여한다.",
+      "10",
+      "20",
+      "5"
+    ],
+    "en": [
+      "The sum of all degrees of a graph is \\(40\\). Select each vertex with probability \\(1/4\\). What is the expected sum of the original degrees of the selected vertices?",
+      "Each degree contributes to the sum with probability \\(1/4\\).",
+      "\\(10\\)",
+      "\\(20\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-alteration.legacy-1": {
+    "source": [
+      "삼각형 없는 정점 부분집합을 만들기 위해 우선 무작위로 뽑은 뒤 무엇을 해도 충분한가?",
+      "처음에 존재한 모든 삼각형을 깨면 삭제로 새 삼각형이 생기지 않는다.",
+      "남아 있는 각 삼각형에서 꼭짓점 하나씩 제거",
+      "고른 모든 변을 하나씩 추가",
+      "삼각형마다 꼭짓점을 하나씩 추가"
+    ],
+    "en": [
+      "After randomly choosing a subset of vertices, what suffices to make its induced subgraph triangle-free?",
+      "Destroying all initial triangles suffices because deleting vertices cannot create a new triangle.",
+      "Remove a vertex from each triangle that remains.",
+      "Add every selected edge, one at a time.",
+      "Add one vertex for each triangle."
+    ]
+  },
+  "di-alteration.legacy-2": {
+    "source": [
+      "n정점 m변인 단순 그래프에서 정점을 확률 p로 독립 추출한 후 남은 각 변에서 끝점 하나를 지운다. 독립집합 크기 기댓값의 하한은?",
+      "추출한 정점 수의 평균은 np이고 두 끝이 모두 뽑힌 변 수의 평균은 mp²다.",
+      "np−mp²",
+      "np−mp",
+      "n−mp²"
+    ],
+    "en": [
+      "In a simple graph with \\(n\\) vertices and \\(m\\) edges, sample vertices independently with probability \\(p\\), then remove one endpoint of each surviving edge. What is a lower bound on the expected size of the remaining independent set?",
+      "The expected number of sampled vertices is \\(np\\), and the expected number of edges with both endpoints sampled is \\(mp^2\\).",
+      "\\(np-mp^2\\)",
+      "\\(np-mp\\)",
+      "\\(n-mp^2\\)"
+    ]
+  },
+  "di-alteration.legacy-3": {
+    "source": [
+      "추출된 정점이 17개이고 그 안에 금지 부분집합이 4개 있다. 금지 집합마다 한 정점을 지우면 남는 정점 수의 하한은?",
+      "같은 정점을 여러 금지 집합이 공유할 수 있어 서로 다른 삭제 수는 최대 4다.",
+      "13",
+      "4",
+      "12"
+    ],
+    "en": [
+      "A sample has \\(17\\) vertices and contains four forbidden subsets. If you delete one vertex from each forbidden subset, what lower bound does this give on the number of surviving vertices?",
+      "Forbidden subsets may share vertices, so at most four distinct vertices are deleted.",
+      "\\(13\\)",
+      "\\(4\\)",
+      "\\(12\\)"
+    ]
+  },
+  "di-alteration.legacy-4": {
+    "source": [
+      "독립 추출한 정점에서 특정 k원소 초변이 완전히 남을 확률은?",
+      "k개 정점 모두 추출되어야 한다.",
+      "pᵏ",
+      "kp",
+      "1−pᵏ"
+    ],
+    "en": [
+      "Sample vertices independently with probability \\(p\\). What is the probability that a given \\(k\\)-vertex hyperedge survives in full?",
+      "All \\(k\\) of its vertices must be selected.",
+      "\\(p^k\\)",
+      "\\(kp\\)",
+      "\\(1-p^k\\)"
+    ]
+  },
+  "di-alteration.legacy-5": {
+    "source": [
+      "양수 n,m에서 np−mp²를 0≤p≤1에서 최대화한다. n≤2m이면 최적 p는?",
+      "이차식의 미분 n−2mp를 0으로 둔다.",
+      "n/(2m)",
+      "m/(2n)",
+      "n/m"
+    ],
+    "en": [
+      "For positive \\(n,m\\) with \\(n\\le2m\\), which \\(p\\) maximizes \\(np-mp^2\\) over \\(0\\le p\\le1\\)?",
+      "Set the derivative \\(n-2mp\\) equal to zero.",
+      "\\(\\frac{n}{2m}\\)",
+      "\\(\\frac{m}{2n}\\)",
+      "\\(\\frac nm\\)"
+    ]
+  },
+  "di-second-moment.legacy-1": {
+    "source": [
+      "X≥0이고 0<E[X²]<∞이다. 코시–슈바르츠로 얻는 P(X>0)의 하한은?",
+      "X=X·1_{X>0}에 부등식을 적용한다.",
+      "E[X]²/E[X²]",
+      "E[X²]/E[X]²",
+      "Var(X)/E[X²]"
+    ],
+    "en": [
+      "Suppose \\(X\\ge0\\) and \\(0<\\mathbb E[X^2]<\\infty\\). What lower bound on \\(\\Pr(X>0)\\) follows from Cauchy–Schwarz?",
+      "Apply the inequality to \\(X\\) and \\(\\mathbf 1_{\\{X>0\\}}\\), using \\(X=X\\mathbf 1_{\\{X>0\\}}\\).",
+      "\\(\\frac{\\mathbb E[X]^2}{\\mathbb E[X^2]}\\)",
+      "\\(\\frac{\\mathbb E[X^2]}{\\mathbb E[X]^2}\\)",
+      "\\(\\frac{\\operatorname{Var}(X)}{\\mathbb E[X^2]}\\)"
+    ]
+  },
+  "di-second-moment.legacy-2": {
+    "source": [
+      "E[X]>0인 개수 변수에서 Var(X)/E[X]²→0이다. 체비쇼프로 알 수 있는 것은?",
+      "X=0이면 평균에서 적어도 평균만큼 벗어난다.",
+      "P(X=0)→0",
+      "P(X=0)→1",
+      "X가 항상 상수다"
+    ],
+    "en": [
+      "For a count \\(X\\) with positive mean, suppose \\(\\operatorname{Var}(X)/\\mathbb E[X]^2\\to0\\). What follows from Chebyshev's inequality?",
+      "On \\(X=0\\), the deviation from the mean is at least the mean itself.",
+      "\\(\\Pr(X=0)\\to0\\)",
+      "\\(\\Pr(X=0)\\to1\\)",
+      "\\(X\\) is always constant."
+    ]
+  },
+  "di-second-moment.legacy-3": {
+    "source": [
+      "베르누이 지시변수 I가 1일 확률이 p이면 E[I²]은?",
+      "I²=I다.",
+      "p",
+      "p²",
+      "p(1−p)"
+    ],
+    "en": [
+      "If a Bernoulli indicator \\(I\\) equals \\(1\\) with probability \\(p\\), what is \\(\\mathbb E[I^2]\\)?",
+      "An indicator satisfies \\(I^2=I\\).",
+      "\\(p\\)",
+      "\\(p^2\\)",
+      "\\(p(1-p)\\)"
+    ]
+  },
+  "di-second-moment.legacy-4": {
+    "source": [
+      "쌍별 독립인 지시변수 n개의 성공 확률이 모두 p다. 합의 분산은?",
+      "쌍별 공분산이 0이므로 개별 분산을 더한다.",
+      "np(1−p)",
+      "n²p(1−p)",
+      "np²"
+    ],
+    "en": [
+      "There are \\(n\\) pairwise independent indicators with success probability \\(p\\). What is the variance of their sum?",
+      "All pairwise covariances are zero, so add the individual variances.",
+      "\\(np(1-p)\\)",
+      "\\(n^2p(1-p)\\)",
+      "\\(np^2\\)"
+    ]
+  },
+  "di-second-moment.legacy-5": {
+    "source": [
+      "G(n,p)의 서로 다른 두 삼각형이 한 꼭짓점만 공유한다. 두 출현 지시변수의 공분산은?",
+      "필요한 변 집합이 겹치지 않아 두 사건이 독립이다.",
+      "0",
+      "p⁵−p⁶",
+      "p³"
+    ],
+    "en": [
+      "Two distinct triangles in \\(G(n,p)\\) share just one vertex. What is the covariance of their occurrence indicators?",
+      "The triangles require disjoint sets of edges, so their occurrences are independent.",
+      "\\(0\\)",
+      "\\(p^5-p^6\\)",
+      "\\(p^3\\)"
+    ]
+  },
+  "di-lll.legacy-1": {
+    "source": [
+      "대칭 로바스 국소 보조정리에서 각 나쁜 사건 확률이 p 이하이고 의존 그래프 최대 차수가 d다. 표준 충분조건은?",
+      "희소한 의존성을 쓰면 사건 총수 대신 한 사건의 이웃 수로 조건을 세운다.",
+      "ep(d+1)≤1",
+      "ep(d+1)>1",
+      "p(d+1)≥e"
+    ],
+    "en": [
+      "In the symmetric Lovász local lemma, each bad event has probability at most \\(p\\), and the dependency graph has maximum degree \\(d\\). What is the standard sufficient condition?",
+      "When dependencies are sparse, the criterion depends on the number of neighbors of an event rather than the total number of events.",
+      "\\(ep(d+1)\\le1\\)",
+      "\\(ep(d+1)>1\\)",
+      "\\(p(d+1)\\ge e\\)"
+    ]
+  },
+  "di-lll.legacy-2": {
+    "source": [
+      "독립 변수들의 색을 읽는 나쁜 사건에서 변수 집합이 서로 겹치지 않으면 어떤가?",
+      "독립 변수의 서로소 부분집합에 의존하는 사건들은 독립이다.",
+      "그 사건들은 독립이다",
+      "반드시 배타적이다",
+      "반드시 같은 사건이다"
+    ],
+    "en": [
+      "Two bad events depend on disjoint sets of independent color variables. How are the events related?",
+      "Events defined by disjoint subfamilies of independent variables are independent.",
+      "They are independent.",
+      "They must be mutually exclusive.",
+      "They must be the same event."
+    ]
+  },
+  "di-lll.legacy-3": {
+    "source": [
+      "대칭 국소 보조정리의 결론은?",
+      "전체 실패 회피 사건의 확률이 양수임을 보장한다.",
+      "모든 나쁜 사건을 동시에 피할 확률이 양수다",
+      "각 나쁜 사건의 확률이 0이다",
+      "나쁜 사건 개수의 평균이 1 미만이다"
+    ],
+    "en": [
+      "What does the symmetric local lemma conclude?",
+      "It guarantees that simultaneous avoidance has positive probability.",
+      "There is a positive probability of avoiding all bad events.",
+      "Each bad event has probability zero.",
+      "The expected number of bad events is less than one."
+    ]
+  },
+  "di-lll.legacy-4": {
+    "source": [
+      "k-균일 초그래프 정점을 독립적으로 공평하게 두 색칠할 때 고정 초변이 단색일 확률은?",
+      "모두 첫 색 또는 모두 둘째 색인 두 경우다.",
+      "2^(1−k)",
+      "2^(−2k)",
+      "k/2"
+    ],
+    "en": [
+      "Color each vertex of a \\(k\\)-uniform hypergraph independently, choosing either color with equal probability. What is the probability that a fixed hyperedge is monochromatic?",
+      "The vertices may all receive either the first or the second color.",
+      "\\(2^{1-k}\\)",
+      "\\(2^{-2k}\\)",
+      "\\(k/2\\)"
+    ]
+  },
+  "di-lll.legacy-5": {
+    "source": [
+      "비대칭 국소 보조정리에서 쓰는 사건별 충분조건은?",
+      "주변 사건을 피하도록 조건을 주었을 때의 증가를 곱으로 흡수한다.",
+      "P(Aᵢ)≤xᵢ∏ⱼ∼ᵢ(1−xⱼ), 0≤xᵢ<1",
+      "P(Aᵢ)≥Σⱼxⱼ",
+      "P(Aᵢ)=1−xᵢ만 확인"
+    ],
+    "en": [
+      "What eventwise sufficient condition is used in the asymmetric local lemma?",
+      "The product accounts for the possible increase in a probability when conditioning on avoiding neighboring events.",
+      "\\(\\Pr(A_i)\\le x_i\\prod_{j\\sim i}(1-x_j),\\quad 0\\le x_i<1\\)",
+      "\\(\\Pr(A_i)\\ge\\sum_j x_j\\)",
+      "It is enough to check \\(\\Pr(A_i)=1-x_i\\)."
+    ]
+  },
+  "di-correlation.legacy-1": {
+    "source": [
+      "독립 베르누이 곱공간의 두 증가 사건 A,B에 대해 해리스 부등식은?",
+      "좌표를 올리면 둘 다 더 잘 성립해 양의 상관 부등식이 성립한다.",
+      "P(A∩B)≥P(A)P(B)",
+      "P(A∩B)≤P(A)P(B)만 성립",
+      "항상 등호"
+    ],
+    "en": [
+      "What does Harris's inequality say for two increasing events \\(A,B\\) in an independent Bernoulli product space?",
+      "Increasing a coordinate preserves either event once it holds; Harris's inequality gives nonnegative correlation.",
+      "\\(\\Pr(A\\cap B)\\ge\\Pr(A)\\Pr(B)\\)",
+      "Only \\(\\Pr(A\\cap B)\\le\\Pr(A)\\Pr(B)\\) holds.",
+      "Equality always holds."
+    ]
+  },
+  "di-correlation.legacy-2": {
+    "source": [
+      "변의 포함을 0에서 1로 바꾸는 그래프 공간에서 증가 사건은?",
+      "변을 추가해도 기존 경로가 사라지지 않는다.",
+      "두 지정 정점이 연결되어 있다",
+      "고립 정점이 적어도 하나 있다",
+      "정확히 변이 두 개다"
+    ],
+    "en": [
+      "Which graph event is increasing under edge addition?",
+      "Adding edges cannot destroy a path that already exists.",
+      "Two specified vertices are connected.",
+      "There is at least one isolated vertex.",
+      "There are exactly two edges."
+    ]
+  },
+  "di-correlation.legacy-3": {
+    "source": [
+      "독립 Bernoulli 곱공간에서 증가 사건 A와 감소 사건 D에 대해 어느 부등식이 성립하는가?",
+      "D의 여사건은 증가 사건이므로 양의 상관 부등식에서 뺀다.",
+      "P(A∩D)≤P(A)P(D)",
+      "P(A∩D)≥max(P(A),P(D))",
+      "P(A∩D)=1"
+    ],
+    "en": [
+      "In an independent Bernoulli product space, \\(A\\) is increasing and \\(D\\) is decreasing. Which inequality holds?",
+      "The complement of \\(D\\) is increasing, so apply positive correlation to \\(A\\) and that complement, then subtract.",
+      "\\(\\Pr(A\\cap D)\\le\\Pr(A)\\Pr(D)\\)",
+      "\\(\\Pr(A\\cap D)\\ge\\max(\\Pr(A),\\Pr(D))\\)",
+      "\\(\\Pr(A\\cap D)=1\\)"
+    ]
+  },
+  "di-correlation.legacy-4": {
+    "source": [
+      "공정한 독립 두 비트에서 A는 첫 비트가 1, B는 적어도 하나가 1이다. P(A∩B)는?",
+      "A⊆B라서 교집합은 A이며 독립을 가정한 곱 3/8보다 크다.",
+      "1/2",
+      "3/8",
+      "1/4"
+    ],
+    "en": [
+      "For two independent fair bits, let \\(A\\) be the event that the first bit is \\(1\\) and \\(B\\) the event that at least one bit is \\(1\\). What is \\(\\Pr(A\\cap B)\\)?",
+      "Since \\(A\\subseteq B\\), the intersection is \\(A\\); its probability exceeds the product \\(3/8\\).",
+      "\\(\\frac12\\)",
+      "\\(\\frac38\\)",
+      "\\(\\frac14\\)"
+    ]
+  },
+  "di-correlation.legacy-5": {
+    "source": [
+      "분배 격자에서 FKG의 격자 조건에 해당하는 것은?",
+      "무게의 로그 초모듈러성이 증가 함수의 양의 상관을 보장한다.",
+      "μ(x∨y)μ(x∧y)≥μ(x)μ(y)",
+      "μ(x∨y)=0",
+      "μ(x∧y)≥1"
+    ],
+    "en": [
+      "What is the FKG lattice condition for a weight \\(\\mu\\) on a distributive lattice?",
+      "This log-supermodularity condition gives nonnegative correlation for increasing functions.",
+      "\\(\\mu(x\\vee y)\\mu(x\\wedge y)\\ge\\mu(x)\\mu(y)\\)",
+      "\\(\\mu(x\\vee y)=0\\)",
+      "\\(\\mu(x\\wedge y)\\ge1\\)"
+    ]
+  },
+  "di-concentration.legacy-1": {
+    "source": [
+      "마팅게일 Mₖ의 과거 정보 Fₖ에 대한 조건은?",
+      "현재까지 알 때 다음 값의 조건부 평균이 현재 값이다.",
+      "E[Mₖ₊₁ ∣ Fₖ]=Mₖ",
+      "Mₖ₊₁=Mₖ가 항상 성립",
+      "Mₖ₊₁≥Mₖ가 항상 성립"
+    ],
+    "en": [
+      "What condition does a martingale \\(M_k\\) satisfy with respect to its past information \\(\\mathcal F_k\\)?",
+      "Given the information so far, the conditional mean of the next value is the current value.",
+      "\\(\\mathbb E[M_{k+1}\\mid\\mathcal F_k]=M_k\\)",
+      "\\(M_{k+1}=M_k\\) always.",
+      "\\(M_{k+1}\\ge M_k\\) always."
+    ]
+  },
+  "di-concentration.legacy-2": {
+    "source": [
+      "독립 입력 변수를 하나씩 공개하는 Doob 마팅게일에서 k번째 값은?",
+      "예측값을 갱신하면 탑 성질 때문에 마팅게일이 된다.",
+      "최종 변수의 첫 k개 입력에 대한 조건부 기댓값",
+      "첫 k개 입력의 최댓값",
+      "미공개 변수 수"
+    ],
+    "en": [
+      "In a Doob martingale formed by revealing independent inputs one at a time, what is the value at step \\(k\\)?",
+      "Updating the prediction produces a martingale by the tower property.",
+      "The conditional expectation of the final random variable given the first \\(k\\) inputs",
+      "The maximum of the first \\(k\\) inputs",
+      "The number of unrevealed inputs"
+    ]
+  },
+  "di-concentration.legacy-3": {
+    "source": [
+      "아주마 부등식에서 증분 절댓값 상한이 cᵢ일 때 한쪽 꼬리의 지수 분모는?",
+      "표준 상한은 exp(−t²/(2Σcᵢ²))이다.",
+      "2Σcᵢ²",
+      "2(Σcᵢ)²",
+      "Σ1/cᵢ"
+    ],
+    "en": [
+      "In Azuma's inequality, the absolute increments are bounded by \\(c_i\\). What is the denominator in the exponent of the one-sided tail bound?",
+      "The standard bound is \\(\\exp(-t^2/(2\\sum_i c_i^2))\\).",
+      "\\(2\\sum_i c_i^2\\)",
+      "\\(2(\\sum_i c_i)^2\\)",
+      "\\(\\sum_i 1/c_i\\)"
+    ]
+  },
+  "di-concentration.legacy-4": {
+    "source": [
+      "독립 n비트의 합에서 비트 한 개만 바꿨을 때 합 변화의 최대 절댓값은?",
+      "한 좌표의 0과 1 사이 차이는 1이다.",
+      "1",
+      "n",
+      "2"
+    ],
+    "en": [
+      "How much can the sum of \\(n\\) independent bits change in absolute value if you change just one bit?",
+      "On one coordinate, the difference between \\(0\\) and \\(1\\) is \\(1\\).",
+      "\\(1\\)",
+      "\\(n\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-concentration.legacy-5": {
+    "source": [
+      "독립 변수를 하나씩 드러내며 모든 증분 절댓값이 1 이하이다. 길이 n에서 아주마의 자연스러운 변동 척도는?",
+      "제곱 상한의 합이 n이어서 꼬리 지수는 t²/n에 비례한다.",
+      "√n",
+      "n²",
+      "1/n"
+    ],
+    "en": [
+      "Reveal independent variables one at a time, with martingale increments bounded by \\(1\\) in absolute value. What is the natural fluctuation scale in Azuma's inequality after \\(n\\) steps?",
+      "The squared bounds sum to \\(n\\), so the magnitude of the tail exponent scales as \\(t^2/n\\).",
+      "\\(\\sqrt n\\)",
+      "\\(n^2\\)",
+      "\\(1/n\\)"
+    ]
+  },
+  "di-poisson.legacy-1": {
+    "source": [
+      "독립적인 희귀 사건 n개의 각 확률이 λ/n이다. n→∞일 때 하나도 안 일어날 확률의 극한은?",
+      "확률 (1−λ/n)ⁿ은 exp(−λ)로 간다.",
+      "exp(−λ)",
+      "1−λ가 항상 성립",
+      "λ"
+    ],
+    "en": [
+      "There are \\(n\\) independent rare events, each of probability \\(\\lambda/n\\). What is the limiting probability that none occurs as \\(n\\to\\infty\\)?",
+      "The probability \\((1-\\lambda/n)^n\\) tends to \\(e^{-\\lambda}\\).",
+      "\\(e^{-\\lambda}\\)",
+      "It is always \\(1-\\lambda\\).",
+      "\\(\\lambda\\)"
+    ]
+  },
+  "di-poisson.legacy-2": {
+    "source": [
+      "평균 λ인 포아송 변수 X에서 P(X=1)은?",
+      "확률 질량 e^(−λ)λᵏ/k!에 k=1을 대입한다.",
+      "λe^(−λ)",
+      "e^(−λ)",
+      "λ²e^(−λ)/2"
+    ],
+    "en": [
+      "If \\(X\\) is Poisson with mean \\(\\lambda\\), what is \\(\\Pr(X=1)\\)?",
+      "Substitute \\(k=1\\) into the mass function \\(e^{-\\lambda}\\lambda^k/k!\\).",
+      "\\(\\lambda e^{-\\lambda}\\)",
+      "\\(e^{-\\lambda}\\)",
+      "\\(\\lambda^2e^{-\\lambda}/2\\)"
+    ]
+  },
+  "di-poisson.legacy-3": {
+    "source": [
+      "얀손 부등식에서 겹침 항 Δ가 기록하는 것은?",
+      "독립 희귀 사건에서 벗어나는 국소 중첩을 추적한다.",
+      "기초 변수 집합이 겹치는 패턴 쌍의 동시 출현 확률 합",
+      "모든 정점의 차수 합",
+      "기댓값의 역수"
+    ],
+    "en": [
+      "What does the overlap term \\(\\Delta\\) in Janson's inequality measure?",
+      "It tracks the local overlaps that keep the rare events from being independent.",
+      "The sum of joint occurrence probabilities for pairs of patterns that share underlying variables",
+      "The sum of the vertex degrees",
+      "The reciprocal of the expectation"
+    ]
+  },
+  "di-poisson.legacy-4": {
+    "source": [
+      "G(n,c/n)에서 삼각형 수의 기댓값은 어떤 값으로 가는가?",
+      "C(n,3)(c/n)³의 극한이다.",
+      "c³/6",
+      "c³n/6",
+      "0인 경우뿐"
+    ],
+    "en": [
+      "What does the expected number of triangles in \\(G(n,c/n)\\) tend to?",
+      "Take the limit of \\(\\binom n3(c/n)^3\\).",
+      "\\(c^3/6\\)",
+      "\\(c^3n/6\\)",
+      "Only \\(0\\)"
+    ]
+  },
+  "di-poisson.legacy-5": {
+    "source": [
+      "포아송(λ) 변수의 두 번째 계승 모멘트 E[X(X−1)]는?",
+      "보통의 2차 모멘트에서 평균을 빼면 λ²가 남는다.",
+      "λ²",
+      "λ²+λ",
+      "λ"
+    ],
+    "en": [
+      "What is the second factorial moment \\(\\mathbb E[X(X-1)]\\) for \\(X\\) with a Poisson distribution of mean \\(\\lambda\\)?",
+      "Subtract the mean from the ordinary second moment to get \\(\\lambda^2\\).",
+      "\\(\\lambda^2\\)",
+      "\\(\\lambda^2+\\lambda\\)",
+      "\\(\\lambda\\)"
+    ]
+  },
+  "di-quasirandom.legacy-1": {
+    "source": [
+      "고밀도 G(n,p)에서 크기 u인 정점 부분집합 내부의 기준 변 개수는?",
+      "가능한 쌍마다 변이 있을 확률이 p다.",
+      "p·C(u,2)",
+      "p·u²",
+      "p²·C(u,2)"
+    ],
+    "en": [
+      "In a dense \\(G(n,p)\\), what is the expected edge count within a fixed subset of \\(u\\) vertices?",
+      "Each possible pair gives an edge with probability \\(p\\).",
+      "\\(p\\binom u2\\)",
+      "\\(pu^2\\)",
+      "\\(p^2\\binom u2\\)"
+    ]
+  },
+  "di-quasirandom.legacy-2": {
+    "source": [
+      "변 밀도만 맞추어도 준무작위성이 보장되지 않는 예는?",
+      "전체 밀도는 약 1/2이지만 두 블록 사이에는 변이 하나도 없다.",
+      "두 개의 같은 크기 완전그래프의 서로소 합",
+      "각 쌍을 독립 추출한 모형만",
+      "모든 정점에 같은 이름을 준 그래프"
+    ],
+    "en": [
+      "Which example shows that matching the overall edge density does not guarantee quasirandomness?",
+      "Its overall density is about \\(1/2\\), but no edges cross between the two blocks.",
+      "The disjoint union of two equal-sized cliques",
+      "Only a model selecting pairs independently",
+      "A graph with every vertex given the same label"
+    ]
+  },
+  "di-quasirandom.legacy-3": {
+    "source": [
+      "G(n,p)의 서로 다른 두 고정 정점의 공통 이웃 수 기댓값은?",
+      "다른 정점이 공통 이웃이 되려면 두 변이 존재해야 한다.",
+      "(n−2)p²",
+      "(n−2)p",
+      "2np"
+    ],
+    "en": [
+      "What is the expected number of common neighbors of two fixed distinct vertices in \\(G(n,p)\\)?",
+      "Every other vertex is a common neighbor only if both corresponding edges occur.",
+      "\\((n-2)p^2\\)",
+      "\\((n-2)p\\)",
+      "\\(2np\\)"
+    ]
+  },
+  "di-quasirandom.legacy-4": {
+    "source": [
+      "상수 p의 G(n,p)에서 네 개의 서로 다른 고정 정점을 순서대로 이은 4-사이클의 네 변이 모두 있을 확률은?",
+      "사이클의 네 변만 요구하므로 대각선의 유무는 자유다.",
+      "p⁴",
+      "p⁶",
+      "4p"
+    ],
+    "en": [
+      "For four fixed distinct vertices in a specified cyclic order in \\(G(n,p)\\), what is the probability that all four cycle edges are present?",
+      "Only the four cycle edges are required; either diagonal may be present or absent.",
+      "\\(p^4\\)",
+      "\\(p^6\\)",
+      "\\(4p\\)"
+    ]
+  },
+  "di-quasirandom.legacy-5": {
+    "source": [
+      "정규 그래프의 expander mixing 부등식에서 부분집합 사이 변 개수 오차를 제어하는 것은?",
+      "상수 벡터에 수직인 공간의 스펙트럼이 균일 밀도에서의 편차를 제어한다.",
+      "비자명 인접 고유값의 최대 절댓값",
+      "정점 번호의 최댓값",
+      "평균 경로 길이만"
+    ],
+    "en": [
+      "What controls the edge-count error between subsets in the expander mixing inequality for a regular graph?",
+      "The spectrum on the subspace orthogonal to the constant vector controls the deviation from uniform density.",
+      "The largest absolute value of a nontrivial adjacency eigenvalue",
+      "The largest vertex label",
+      "Only the average path length"
+    ]
+  },
+  "di-randomgraph.legacy-1": {
+    "source": [
+      "G(n,p)에서 한 고정 정점 차수의 분포는?",
+      "다른 n−1개 정점으로 가는 변을 독립 추출한다.",
+      "Bin(n−1,p)",
+      "Bin(n,p²)",
+      "Poisson(n)가 항상 정확하다"
+    ],
+    "en": [
+      "What is the degree distribution of a fixed vertex in \\(G(n,p)\\)?",
+      "The edges to the other \\(n-1\\) vertices are selected independently.",
+      "\\(\\operatorname{Bin}(n-1,p)\\)",
+      "\\(\\operatorname{Bin}(n,p^2)\\)",
+      "\\(\\operatorname{Poisson}(n)\\) exactly, for every \\(n,p\\)"
+    ]
+  },
+  "di-randomgraph.legacy-2": {
+    "source": [
+      "G(n,p)의 고립 정점 수 기댓값은?",
+      "정점 하나의 모든 접속 변이 없어야 한다.",
+      "n(1−p)^(n−1)",
+      "np^(n−1)",
+      "n(1−p)"
+    ],
+    "en": [
+      "What is the expected number of isolated vertices in \\(G(n,p)\\)?",
+      "For a vertex to be isolated, all its incident edges must be absent.",
+      "\\(n(1-p)^{n-1}\\)",
+      "\\(np^{n-1}\\)",
+      "\\(n(1-p)\\)"
+    ]
+  },
+  "di-randomgraph.legacy-3": {
+    "source": [
+      "G(n,m)에서 무엇이 고정되는가?",
+      "가능한 변 중 정확히 m개를 균등하게 골라 의존성이 생긴다.",
+      "전체 변 수 m",
+      "모든 정점 차수 m",
+      "각 변의 독립성"
+    ],
+    "en": [
+      "What is fixed in \\(G(n,m)\\)?",
+      "Choosing exactly \\(m\\) possible edges uniformly makes the edge indicators dependent.",
+      "The total number \\(m\\) of edges",
+      "Every vertex has degree \\(m\\).",
+      "Independence of the edge indicators"
+    ]
+  },
+  "di-randomgraph.legacy-4": {
+    "source": [
+      "G(n,p)에서 정점 4개로 지정한 집합이 K₄를 이룰 확률은?",
+      "정점 쌍 6개의 변이 모두 있어야 한다.",
+      "p⁶",
+      "p⁴",
+      "6p"
+    ],
+    "en": [
+      "What is the probability that a fixed set of four vertices spans \\(K_4\\) in \\(G(n,p)\\)?",
+      "All six edges between the four vertices must be present.",
+      "\\(p^6\\)",
+      "\\(p^4\\)",
+      "\\(6p\\)"
+    ]
+  },
+  "di-randomgraph.legacy-5": {
+    "source": [
+      "같은 균등 난수 Uₑ로 Uₑ≤p일 때 변을 넣는다. p₁≤p₂이면 어떻게 되는가?",
+      "문턱을 높이면 이미 선택된 변은 유지된다.",
+      "p₁ 그래프가 p₂ 그래프의 부분그래프다",
+      "두 그래프가 항상 독립이다",
+      "p₁ 그래프의 변이 더 많다"
+    ],
+    "en": [
+      "Use the same uniform random variables \\(U_e\\) to include each edge when \\(U_e\\le p\\). If \\(p_1\\le p_2\\), what happens?",
+      "Increasing the threshold preserves each edge that was already selected.",
+      "The graph at \\(p_1\\) is a subgraph of the graph at \\(p_2\\).",
+      "The two graphs are always independent.",
+      "The graph at \\(p_1\\) has more edges."
+    ]
+  },
+  "di-phase.legacy-1": {
+    "source": [
+      "G(n,c/n)의 평균 차수는 n→∞에서 어디로 가는가?",
+      "정점의 평균 차수는 (n−1)c/n이다.",
+      "c",
+      "c/n",
+      "c²"
+    ],
+    "en": [
+      "What does the expected average degree of \\(G(n,c/n)\\) tend to as \\(n\\to\\infty\\)?",
+      "The expected degree of a vertex is \\((n-1)c/n\\).",
+      "\\(c\\)",
+      "\\(c/n\\)",
+      "\\(c^2\\)"
+    ]
+  },
+  "di-phase.legacy-2": {
+    "source": [
+      "G(n,c/n)에서 고정 상수 c가 1을 아래에서 위로 넘을 때 나타나는 것은?",
+      "분지 과정의 평균 자손 수가 1을 넘는 문턱이다.",
+      "선형 크기의 거대 연결 성분",
+      "즉각적인 완전그래프",
+      "항상 연결된 그래프"
+    ],
+    "en": [
+      "What emerges in \\(G(n,c/n)\\) as the fixed parameter \\(c\\) crosses \\(1\\) from below?",
+      "This is where the branching process's mean number of offspring exceeds \\(1\\).",
+      "A giant connected component of linear size",
+      "An immediate complete graph",
+      "A graph that is always connected"
+    ]
+  },
+  "di-phase.legacy-3": {
+    "source": [
+      "고정 c<1일 때 G(n,c/n)의 최대 성분 크기는 높은 확률로 어떤 크기 이하인가?",
+      "아임계 분지 과정의 성분 크기는 지수 꼬리를 가진다.",
+      "상수배 log n",
+      "정확히 1",
+      "항상 2"
+    ],
+    "en": [
+      "For fixed \\(c<1\\), what upper bound holds with high probability for the largest component size of \\(G(n,c/n)\\)?",
+      "Component sizes are controlled by the exponential tail of a subcritical branching process.",
+      "A constant multiple of \\(\\log n\\)",
+      "Exactly \\(1\\)",
+      "Always \\(2\\)"
+    ]
+  },
+  "di-phase.legacy-4": {
+    "source": [
+      "c>1의 포아송(c) 분지 과정의 생존 확률 ρ가 만족하는 식은?",
+      "소멸 확률 1−ρ를 자손 생성함수의 고정점으로 놓는다.",
+      "ρ=1−exp(−cρ)",
+      "ρ=exp(cρ)",
+      "ρ=1/c"
+    ],
+    "en": [
+      "For \\(c>1\\), what equation is satisfied by the survival probability \\(\\rho\\) of a Poisson-\\(c\\) branching process?",
+      "The extinction probability \\(1-\\rho\\) is a fixed point of the offspring generating function.",
+      "\\(\\rho=1-e^{-c\\rho}\\)",
+      "\\(\\rho=e^{c\\rho}\\)",
+      "\\(\\rho=1/c\\)"
+    ]
+  },
+  "di-phase.legacy-5": {
+    "source": [
+      "G(n,p) 임계창 p=1/n+λn^(−4/3)에서 가장 큰 성분 크기의 전형적 척도는?",
+      "임계창에서는 아임계의 로그 규모와 초임계의 선형 규모 사이인 n의 2/3승 척도가 나온다.",
+      "n^(2/3)",
+      "log n",
+      "n²"
+    ],
+    "en": [
+      "In the critical window \\(p=1/n+\\lambda n^{-4/3}\\) for \\(G(n,p)\\), what is the typical scale of the largest component?",
+      "The critical scale \\(n^{2/3}\\) lies between the logarithmic subcritical scale and the linear supercritical scale.",
+      "\\(n^{2/3}\\)",
+      "\\(\\log n\\)",
+      "\\(n^2\\)"
+    ]
   }
 });
