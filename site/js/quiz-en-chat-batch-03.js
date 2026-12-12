@@ -2560,5 +2560,645 @@ MA.quizEnglish.register({
       "It always becomes smaller.",
       "It necessarily becomes larger."
     ]
+  },
+  "pf-extrema.legacy-1": {
+    "source": [
+      "비어 있지 않은 유한 실수집합 S에 m∈S가 있다. m이 최댓값이려면?",
+      "m 자신은 m과 같으므로 엄격 부등식을 요구할 수 없다.",
+      "모든 x∈S에 대해 x≤m",
+      "모든 x∈S에 대해 x<m",
+      "일부 x∈S에 대해 x≤m"
+    ],
+    "en": [
+      "Let \\(S\\) be a nonempty finite set of real numbers and \\(m\\in S\\). What condition makes \\(m\\) its greatest element?",
+      "Since \\(m\\) itself equals \\(m\\), a strict inequality cannot be required.",
+      "For every \\(x\\in S\\), \\(x\\le m\\).",
+      "For every \\(x\\in S\\), \\(x<m\\).",
+      "For some \\(x\\in S\\), \\(x\\le m\\)."
+    ]
+  },
+  "pf-extrema.legacy-2": {
+    "source": [
+      "열린구간 (0,1)에서 최댓값 후보 x를 반박하는 더 큰 점은?",
+      "x와 1 사이의 점은 여전히 구간 안에 있다.",
+      "(x+1)/2",
+      "x/2",
+      "1"
+    ],
+    "en": [
+      "Which larger point disproves a candidate \\(x\\) for the maximum of \\((0,1)\\)?",
+      "A point between \\(x\\) and 1 is still in the interval.",
+      "\\((x+1)/2\\)",
+      "\\(x/2\\)",
+      "1"
+    ]
+  },
+  "pf-extrema.legacy-3": {
+    "source": [
+      "최댓값 존재를 직접 보이려면 상계를 찾는 것 외에 무엇을 보여야 하는가?",
+      "최댓값은 집합의 원소인 상계다.",
+      "그 상계가 집합에 속한다",
+      "모든 상계가 집합에 속한다",
+      "상계가 양수이다"
+    ],
+    "en": [
+      "To prove directly that a greatest element exists, what must be shown besides finding an upper bound?",
+      "A greatest element is an upper bound that is itself in the set.",
+      "The upper bound belongs to the set.",
+      "Every upper bound belongs to the set.",
+      "The upper bound is positive."
+    ]
+  },
+  "pf-extrema.legacy-4": {
+    "source": [
+      "실수 x,y에 대해 max(x,y)+min(x,y)의 값은?",
+      "x≥y와 x<y 양쪽에서 같은 합을 얻는다.",
+      "x+y",
+      "2x",
+      "2y"
+    ],
+    "en": [
+      "For real \\(x,y\\), what is \\(\\max(x,y)+\\min(x,y)\\)?",
+      "Both cases, \\(x\\ge y\\) and \\(x<y\\), give the same sum.",
+      "\\(x+y\\)",
+      "\\(2x\\)",
+      "\\(2y\\)"
+    ]
+  },
+  "pf-extrema.legacy-5": {
+    "source": [
+      "유한 그래프에서 최장 단순경로를 택하는 논리적 근거는 (정점이 하나 이상)?",
+      "유한집합에는 최댓값이 존재한다.",
+      "가능한 단순경로 길이가 비어 있지 않은 유한집합이다",
+      "모든 그래프가 연결이다",
+      "모든 경로가 같은 길이다"
+    ],
+    "en": [
+      "What justifies choosing a longest simple path in a finite graph with at least one vertex?",
+      "A nonempty finite set of numbers has a greatest element.",
+      "The possible simple path lengths form a nonempty finite set.",
+      "Every graph is connected.",
+      "All paths have the same length."
+    ]
+  },
+  "pf-construction.legacy-1": {
+    "source": [
+      "실수 a<b 사이에 유리수가 있다는 증명에서 n(b−a)>1로 잡는 이유는?",
+      "길이가 1보다 큰 열린구간에는 정수가 하나 이상 있다.",
+      "na와 nb 사이에 정수 k를 넣어 k/n을 얻기 위해",
+      "a와 b 모두를 정수로 만들기 위해",
+      "항상 n=1을 쓰기 위해"
+    ],
+    "en": [
+      "In proving there is a rational number between real \\(a<b\\), why choose \\(n\\) so that \\(n(b-a)>1\\)?",
+      "An open interval of length greater than 1 contains at least one integer.",
+      "To find an integer \\(k\\) between \\(na\\) and \\(nb\\) and obtain \\(k/n\\)",
+      "To make both \\(a,b\\) integers",
+      "To always use \\(n=1\\)"
+    ]
+  },
+  "pf-construction.legacy-2": {
+    "source": [
+      "서로 다른 두 무리수의 합이 유리수가 되는 예는?",
+      "둘 다 무리수이며 합은 0이다.",
+      "√2와 −√2",
+      "1과 −1",
+      "√2와 0"
+    ],
+    "en": [
+      "Which two distinct irrational numbers have a rational sum?",
+      "Both are irrational and their sum is 0.",
+      "\\(\\sqrt2\\) and \\(-\\sqrt2\\)",
+      "1 and −1",
+      "\\(\\sqrt2\\) and 0"
+    ]
+  },
+  "pf-construction.legacy-3": {
+    "source": [
+      "정수 a,b에 대해 ax+by=1인 증인을 만들었다. 즉시 따르는 것은?",
+      "공약수는 1을 나누어야 한다.",
+      "gcd(a,b)=1",
+      "a=b",
+      "a,b 중 하나는 1이다"
+    ],
+    "en": [
+      "For integers \\(a,b\\), witnesses to \\(ax+by=1\\) have been constructed. What follows immediately?",
+      "Every common divisor must divide 1.",
+      "\\(\\gcd(a,b)=1\\)",
+      "\\(a=b\\)",
+      "One of \\(a,b\\) is 1."
+    ]
+  },
+  "pf-construction.legacy-4": {
+    "source": [
+      "무한집합이면서 그 여집합도 무한인 자연수 부분집합의 예는?",
+      "짝수와 홀수 양쪽에 무한히 많은 원소가 있다.",
+      "짝수 자연수 전체",
+      "자연수 전체",
+      "공집합"
+    ],
+    "en": [
+      "Which subset of the natural numbers is infinite and has an infinite complement?",
+      "Both the even and odd natural numbers contain infinitely many elements.",
+      "The set of all even natural numbers",
+      "All natural numbers",
+      "The empty set"
+    ]
+  },
+  "pf-construction.legacy-5": {
+    "source": [
+      "실수의 두 비어 있지 않은 집합 A,B가 있다. A×B가 비어 있지 않음의 증인은?",
+      "곱집합에는 각 집합에서 하나씩 고른 순서쌍이 속한다.",
+      "a∈A와 b∈B를 골라 만든 (a,b)",
+      "A와 B의 공통원소 하나",
+      "항상 (0,0)"
+    ],
+    "en": [
+      "Let \\(A,B\\) be nonempty sets of real numbers. What witnesses that \\(A\\times B\\) is nonempty?",
+      "An ordered pair formed by choosing one element from each set belongs to the Cartesian product.",
+      "Choose \\(a\\in A,\\ b\\in B\\) and form \\((a,b)\\).",
+      "One common element of \\(A,B\\)",
+      "Always \\((0,0)\\)"
+    ]
+  },
+  "pf-forward.legacy-1": {
+    "source": [
+      "직접 증명에서 가정 a가 b를 나눈다는 사실로부터 앞으로 전개할 내용은?",
+      "가정을 정의에 따라 쓸 수 있는 형태로 바꾼다.",
+      "어떤 정수 k에 대해 b=ak",
+      "항상 a=b",
+      "a와 b가 소수다"
+    ],
+    "en": [
+      "In a direct proof, what can be deduced from the hypothesis that \\(a\\) divides \\(b\\)?",
+      "Rewrite the hypothesis in a usable form according to the definition.",
+      "For some integer \\(k\\), \\(b=ak\\).",
+      "Always \\(a=b\\).",
+      "\\(a,b\\) are prime."
+    ]
+  },
+  "pf-forward.legacy-2": {
+    "source": [
+      "목표가 S⊆T일 때 뒤로 분석해 얻는 소목표는?",
+      "포함의 정의를 목표에 대입한다.",
+      "임의의 x∈S에서 x∈T를 보인다",
+      "임의의 x∈T에서 x∈S를 보인다",
+      "S가 비어 있지 않음을 보인다"
+    ],
+    "en": [
+      "When the goal is \\(S\\subseteq T\\), what subgoal is obtained by working backward?",
+      "Apply the definition of inclusion to the goal.",
+      "For arbitrary \\(x\\in S\\), show \\(x\\in T\\).",
+      "For arbitrary \\(x\\in T\\), show \\(x\\in S\\).",
+      "Show \\(S\\) is nonempty."
+    ]
+  },
+  "pf-forward.legacy-3": {
+    "source": [
+      "실수의 등식 A=B를 증명하며 양쪽을 제곱해 A²=B²를 얻었다. 원래 목표로 돌아가려면?",
+      "제곱은 부호를 잃는다.",
+      "A,B의 부호가 같다는 등의 추가 근거",
+      "한쪽이 실수라는 사실만",
+      "두 식이 모두 0이 아니라는 사실만"
+    ],
+    "en": [
+      "While trying to prove \\(A=B\\) for real quantities, we square both sides and obtain \\(A^2=B^2\\). What is needed to recover the original goal?",
+      "Squaring loses sign information.",
+      "An additional justification, such as \\(A,B\\) having the same sign",
+      "Only the fact that one side is real",
+      "Only the fact that both expressions are nonzero"
+    ]
+  },
+  "pf-forward.legacy-4": {
+    "source": [
+      "목표 “n은 홀수”의 정의를 거꾸로 읽으면 어떤 증인을 찾으면 되는가?",
+      "결론과 동치인 조건을 찾으면 뒤로 가는 추론이 정당하다.",
+      "n=2k+1을 만족하는 정수 k",
+      "n=2k를 만족하는 정수 k",
+      "n보다 큰 정수 k"
+    ],
+    "en": [
+      "Working backward from the definition of “\\(n\\) is odd,” what witness should be sought?",
+      "Backward reasoning is justified when the condition found is equivalent to the conclusion.",
+      "An integer \\(k\\) satisfying \\(n=2k+1\\)",
+      "An integer \\(k\\) satisfying \\(n=2k\\)",
+      "An integer \\(k>n\\)"
+    ]
+  },
+  "pf-forward.legacy-5": {
+    "source": [
+      "A⇒B와 B⇒C를 이미 안다. C를 목표로 할 때 가정 A에서 쓸 수 있는 중간 명제는?",
+      "두 함의를 같은 방향으로 이어 붙인다.",
+      "B",
+      "¬B",
+      "C⇒A"
+    ],
+    "en": [
+      "Suppose \\(A\\Rightarrow B\\) and \\(B\\Rightarrow C\\) are known. With \\(C\\) as the goal, what intermediate statement can be used starting from \\(A\\)?",
+      "Chain the two implications in the same direction.",
+      "\\(B\\)",
+      "\\(\\neg B\\)",
+      "\\(C\\Rightarrow A\\)"
+    ]
+  },
+  "pf-specialize.legacy-1": {
+    "source": [
+      "모든 실수 x에 대해 f(x+1)=f(x)+1이다. x=0을 대입해 얻는 것은?",
+      "특수화는 함수의 초깃값을 새로 가정하지 않는다.",
+      "f(1)=f(0)+1",
+      "f(0)=0",
+      "f(1)=1"
+    ],
+    "en": [
+      "Suppose \\(f(x+1)=f(x)+1\\) for every real \\(x\\). What follows by substituting \\(x=0\\)?",
+      "Specialization does not introduce a new assumption about the initial value of the function.",
+      "\\(f(1)=f(0)+1\\)",
+      "\\(f(0)=0\\)",
+      "\\(f(1)=1\\)"
+    ]
+  },
+  "pf-specialize.legacy-2": {
+    "source": [
+      "임의의 x∈A에 대한 정리를 특정 t에 적용하기 전에 필요한 것은?",
+      "정리에서 정한 대상의 범위를 확인한다.",
+      "t∈A",
+      "t가 A의 유일한 원소",
+      "A가 유한"
+    ],
+    "en": [
+      "Before applying a theorem for arbitrary \\(x\\in A\\) to a particular \\(t\\), what is needed?",
+      "Check the domain specified in the theorem.",
+      "\\(t\\in A\\)",
+      "\\(t\\) is the unique element of \\(A\\).",
+      "\\(A\\) is finite."
+    ]
+  },
+  "pf-specialize.legacy-3": {
+    "source": [
+      "f(x+y)=f(x)+f(y)가 모든 실수 x,y에 성립한다. x=y=0에서 얻는 것은?",
+      "f(0)=2f(0)에서 한 항을 소거한다.",
+      "f(0)=0",
+      "f(1)=1",
+      "f(x)=x"
+    ],
+    "en": [
+      "Suppose \\(f(x+y)=f(x)+f(y)\\) for all real \\(x,y\\). What follows from \\(x=y=0\\)?",
+      "Cancel one term from \\(f(0)=2f(0)\\).",
+      "\\(f(0)=0\\)",
+      "\\(f(1)=1\\)",
+      "\\(f(x)=x\\)"
+    ]
+  },
+  "pf-specialize.legacy-4": {
+    "source": [
+      "모든 양의 실수 r에 대한 부등식에 r=1/n을 대입하려 한다. 어떤 n에서 바로 허용되는가?",
+      "정리의 가정 r>0을 만족해야 한다.",
+      "모든 양의 정수 n",
+      "모든 정수 n",
+      "n=0"
+    ],
+    "en": [
+      "We want to substitute \\(r=1/n\\) into an inequality valid for every positive real \\(r\\). For which \\(n\\) is this immediately valid?",
+      "The hypothesis \\(r>0\\) must hold.",
+      "All positive integers \\(n\\)",
+      "All integers \\(n\\)",
+      "\\(n=0\\)"
+    ]
+  },
+  "pf-specialize.legacy-5": {
+    "source": [
+      "모든 n≥1에 대해 P(n)을 알 때 하나의 사례를 얻는 올바른 특수화는?",
+      "가정의 범위 밖으로 나가면 결론을 보장할 수 없다.",
+      "P(2)",
+      "P(0)",
+      "모든 실수 x의 P(x)"
+    ],
+    "en": [
+      "If \\(P(n)\\) is known for all \\(n\\ge1\\), which is a valid specialization?",
+      "The conclusion is not guaranteed outside the domain of the hypothesis.",
+      "\\(P(2)\\)",
+      "\\(P(0)\\)",
+      "\\(P(x)\\) for all real \\(x\\)"
+    ]
+  },
+  "pf-choice.legacy-1": {
+    "source": [
+      "임의의 ε>0에 대응하는 양의 δ가 존재함을 보일 때 δ가 의존해도 되는 것은?",
+      "양화 순서에 맞춰 증인을 선택한다.",
+      "앞서 주어진 ε",
+      "나중에 모든 경우를 다뤄야 하는 입력 x에 무조건 의존",
+      "아직 정의하지 않은 정답"
+    ],
+    "en": [
+      "When proving that a positive \\(\\delta\\) exists for every \\(\\varepsilon>0\\), on what may \\(\\delta\\) depend?",
+      "Choose the witness according to the order of the quantifiers.",
+      "The previously given \\(\\varepsilon\\)",
+      "Without restriction, the later input \\(x\\) for which all cases must be covered",
+      "An answer that has not yet been defined"
+    ]
+  },
+  "pf-choice.legacy-2": {
+    "source": [
+      "모든 실수 x에서 성립함을 보이고자 한다. “임의의 x”를 고른 뒤 정당한 가정은?",
+      "별도로 경우를 나누지 않는 한 x의 임의성을 유지한다.",
+      "x가 실수라는 사실",
+      "x=0",
+      "x가 양수"
+    ],
+    "en": [
+      "We want to prove a statement for every real \\(x\\). After choosing an arbitrary \\(x\\), what may legitimately be assumed?",
+      "Unless cases are treated separately, preserve the arbitrariness of \\(x\\).",
+      "\\(x\\) is real.",
+      "\\(x=0\\).",
+      "\\(x\\) is positive."
+    ]
+  },
+  "pf-choice.legacy-3": {
+    "source": [
+      "모든 정수 n에 대해 n+m이 짝수인 정수 m을 선택하는 방법은?",
+      "n+n=2n은 모든 정수 n에서 짝수다.",
+      "m=n",
+      "m=n+1",
+      "m=2n+1이면 항상 된다"
+    ],
+    "en": [
+      "For every integer \\(n\\), how can an integer \\(m\\) be chosen so that \\(n+m\\) is even?",
+      "\\(n+n=2n\\) is even for every integer \\(n\\).",
+      "\\(m=n\\)",
+      "\\(m=n+1\\)",
+      "\\(m=2n+1\\) always works."
+    ]
+  },
+  "pf-choice.legacy-4": {
+    "source": [
+      "모든 실수 x에 대해 x보다 큰 정수 N을 고를 수 있게 해 주는 성질은?",
+      "정수는 실수 안에서 위로 유계가 아니다.",
+      "아르키메데스 성질",
+      "유한집합의 최대 원리",
+      "덧셈의 교환법칙만"
+    ],
+    "en": [
+      "Which property allows us to choose an integer \\(N>x\\) for every real \\(x\\)?",
+      "The integers are not bounded above in the real numbers.",
+      "The Archimedean property",
+      "The maximum principle for finite sets",
+      "Only commutativity of addition"
+    ]
+  },
+  "pf-choice.legacy-5": {
+    "source": [
+      "“모든 a∈A와 모든 b∈B에 대해 R(a,b)”를 직접 증명하려면?",
+      "선택한 원소의 특수한 성질을 쓰지 않아야 전체에 적용된다.",
+      "a,b를 각 집합에서 임의로 고른다",
+      "유리하게 맞는 한 쌍만 고른다",
+      "a=b로 고정한다"
+    ],
+    "en": [
+      "How should one directly prove “For all \\(a\\in A\\) and all \\(b\\in B\\), \\(R(a,b)\\)”?",
+      "The proof must not use special properties of the chosen elements if it is to apply to all of them.",
+      "Choose arbitrary \\(a,b\\) from their respective sets.",
+      "Choose only one pair that works favorably.",
+      "Fix \\(a=b\\)."
+    ]
+  },
+  "pf-review.legacy-1": {
+    "source": [
+      "결론까지 유도한 증명에 결론 자체가 가정으로 이미 쓰였다. 오류의 이름은?",
+      "보이려던 내용을 근거로 써서 독립적인 정당화가 없다.",
+      "순환논증",
+      "대우 증명",
+      "강한 귀납법"
+    ],
+    "en": [
+      "A proof derives its conclusion but has already used that very conclusion as a hypothesis. What is the error called?",
+      "It uses the claim to be proved as a premise, providing no independent justification.",
+      "Circular reasoning",
+      "Proof by contraposition",
+      "Strong induction"
+    ]
+  },
+  "pf-review.legacy-2": {
+    "source": [
+      "“모든 x에 대해 P(x)”를 점검할 때 예 100개가 모두 참이다. 일반적으로 얻은 것은?",
+      "유한한 사례가 전체 범위를 모두 덮었는지 별도 확인해야 한다.",
+      "사례 100개의 확인",
+      "모든 x에 대한 증명",
+      "정리의 부정"
+    ],
+    "en": [
+      "While checking “For every \\(x\\), \\(P(x)\\),” we find 100 examples in which it holds. What has generally been established?",
+      "One must separately check whether the finite collection of cases covers the entire domain.",
+      "Verification of 100 cases",
+      "A proof for all \\(x\\)",
+      "The negation of the theorem"
+    ]
+  },
+  "pf-review.legacy-3": {
+    "source": [
+      "P⇒Q에서 P가 거짓이라고 알았다. Q에 대해 결론 내릴 수 있는 것은?",
+      "P가 거짓이면 Q의 두 진릿값 모두 함의와 양립한다.",
+      "이 정보만으로 정할 수 없다",
+      "반드시 거짓이다",
+      "반드시 참이다"
+    ],
+    "en": [
+      "Given \\(P\\Rightarrow Q\\) and that \\(P\\) is false, what can be concluded about \\(Q\\)?",
+      "If \\(P\\) is false, both truth values of \\(Q\\) are compatible with the implication.",
+      "Its truth value cannot be determined from this information alone.",
+      "It must be false.",
+      "It must be true."
+    ]
+  },
+  "pf-review.legacy-4": {
+    "source": [
+      "문제에서 x+y와 xy만 주어졌다. x²+y²를 구할 때 유용한 중간 식은?",
+      "구하고 싶은 식을 주어진 두 양으로 다시 쓴다.",
+      "(x+y)²−2xy",
+      "x+y−xy",
+      "(xy)²−x−y"
+    ],
+    "en": [
+      "Only \\(x+y\\) and \\(xy\\) are given. What intermediate expression is useful for finding \\(x^2+y^2\\)?",
+      "Rewrite the desired expression in terms of the two given quantities.",
+      "\\((x+y)^2-2xy\\)",
+      "\\(x+y-xy\\)",
+      "\\((xy)^2-x-y\\)"
+    ]
+  },
+  "pf-review.legacy-5": {
+    "source": [
+      "정리의 가정 하나가 필요한지 시험하는 가장 직접적인 방법은?",
+      "해당 조건을 빼면 정리가 실패하는지 분리해서 본다.",
+      "나머지 가정은 모두 만족하나 결론이 깨지는 예를 찾는다",
+      "모든 가정을 동시에 삭제한다",
+      "결론을 가정한다"
+    ],
+    "en": [
+      "What is the most direct way to test whether a hypothesis of a theorem is necessary?",
+      "Isolate the condition to see whether the theorem fails when it is removed.",
+      "Find an example satisfying all the other hypotheses but violating the conclusion.",
+      "Remove all hypotheses at once.",
+      "Assume the conclusion."
+    ]
+  },
+  "pf-negate.legacy-1": {
+    "source": [
+      "“어떤 실수 x에 대해 모든 자연수 n이 n<x이다”의 부정은?",
+      "각 양화사를 뒤집은 뒤 부등식을 부정한다.",
+      "모든 실수 x에 대해 n≥x인 자연수 n이 있다",
+      "어떤 실수 x에 대해 n≥x인 자연수 n이 있다",
+      "모든 x,n에서 n≥x이다"
+    ],
+    "en": [
+      "What is the negation of “There exists a real \\(x\\) such that every natural number \\(n\\) satisfies \\(n<x\\)”?",
+      "Reverse each quantifier and negate the inequality.",
+      "For every real \\(x\\), there exists a natural number \\(n\\ge x\\).",
+      "For some real \\(x\\), there exists a natural number \\(n\\ge x\\).",
+      "For all \\(x,n\\), \\(n\\ge x\\)."
+    ]
+  },
+  "pf-negate.legacy-2": {
+    "source": [
+      "수열 aₙ이 L에 수렴한다는 정의를 부정할 때 가장 먼저 고르는 것은?",
+      "수렴을 깨뜨리는 고정 오차 ε가 있고 꼬리마다 그 이상 벗어나는 항이 있어야 한다.",
+      "양수 ε 하나",
+      "모든 양수 ε",
+      "정수 n 하나만"
+    ],
+    "en": [
+      "When negating the definition that a sequence \\(a_n\\) converges to \\(L\\), what is chosen first?",
+      "There must be a fixed positive error tolerance \\(\\varepsilon\\) and a term in every tail that deviates by at least that much.",
+      "A single positive \\(\\varepsilon\\)",
+      "Every positive \\(\\varepsilon\\)",
+      "Only a single integer \\(n\\)"
+    ]
+  },
+  "pf-negate.legacy-3": {
+    "source": [
+      "“정확히 하나의 x가 P(x)를 만족한다”의 부정은?",
+      "존재 실패와 유일성 실패 두 가능성을 합쳐야 한다.",
+      "만족하는 x가 없거나 둘 이상이다",
+      "만족하는 x가 없다",
+      "만족하는 x가 두 개뿐이다"
+    ],
+    "en": [
+      "What is the negation of “Exactly one \\(x\\) satisfies \\(P(x)\\)”?",
+      "Combine the two possibilities: failure of existence and failure of uniqueness.",
+      "No \\(x\\) satisfies it, or at least two do.",
+      "No \\(x\\) satisfies it.",
+      "Exactly two \\(x\\) satisfy it."
+    ]
+  },
+  "pf-negate.legacy-4": {
+    "source": [
+      "“모든 x에 대해 P(x)이면 Q(x)”의 부정에서 필요한 증인은?",
+      "함의를 거짓으로 만드는 사례가 하나 필요하다.",
+      "P가 참이고 Q가 거짓인 x",
+      "P와 Q가 모두 참인 x",
+      "P가 거짓인 x"
+    ],
+    "en": [
+      "What witness is needed to negate “For every \\(x\\), if \\(P(x)\\), then \\(Q(x)\\)”?",
+      "One case making the implication false is needed.",
+      "An \\(x\\) for which \\(P\\) is true and \\(Q\\) is false",
+      "An \\(x\\) for which both \\(P,Q\\) are true",
+      "An \\(x\\) for which \\(P\\) is false"
+    ]
+  },
+  "pf-negate.legacy-5": {
+    "source": [
+      "“각 y마다 x를 택할 수 있다”와 “모든 y에 통하는 x 하나가 있다” 중 더 강한 조건은?",
+      "고정된 증인은 개별 선택으로도 쓸 수 있지만 역방향은 일반적으로 실패한다.",
+      "모든 y에 통하는 x 하나가 있다",
+      "각 y마다 선택할 수 있다",
+      "언제나 동치이다"
+    ],
+    "en": [
+      "Which is the stronger condition: “For each \\(y\\), one can choose an \\(x\\)” or “There is a single \\(x\\) that works for every \\(y\\)”?",
+      "A fixed witness can be used for each individual choice, but the converse generally fails.",
+      "There is a single \\(x\\) that works for every \\(y\\).",
+      "One can choose an \\(x\\) for each \\(y\\).",
+      "They are always equivalent."
+    ]
+  },
+  "pf-edit.legacy-1": {
+    "source": [
+      "“임의의 a,b는 a<b 또는 b<a이다”라는 실수에 대한 문장을 고치는 방법은?",
+      "양수에서도 두 입력이 같은 경우가 있다.",
+      "a=b인 경우를 추가한다",
+      "둘 다 양수라고만 제한한다",
+      "부등호 방향만 교환한다"
+    ],
+    "en": [
+      "How should the statement “For arbitrary real \\(a,b\\), either \\(a<b\\) or \\(b<a\\)” be corrected?",
+      "Two positive inputs may also be equal.",
+      "Include the case \\(a=b\\).",
+      "Restrict both to be positive.",
+      "Only reverse the inequalities."
+    ]
+  },
+  "pf-edit.legacy-2": {
+    "source": [
+      "“함수 f는 전사이다”라는 주장에 명시해야 할 자료는?",
+      "같은 대응식이라도 공역이 달라지면 전사 여부가 바뀐다.",
+      "정의역과 공역",
+      "기호 f의 글꼴",
+      "그래프의 색"
+    ],
+    "en": [
+      "What information must be specified when claiming that a function \\(f\\) is surjective?",
+      "Even with the same assignment rule, surjectivity can change when the codomain changes.",
+      "Its domain and codomain",
+      "The font used for \\(f\\)",
+      "The color of its graph"
+    ]
+  },
+  "pf-edit.legacy-3": {
+    "source": [
+      "“나누면 x=1이다”라는 문장에서 x(x−1)=0의 두 해를 보존하는 수정은?",
+      "0인 인수로 나누면 유효한 해가 사라진다.",
+      "x=0인 경우를 먼저 분리한 뒤 x≠0에서 나눈다",
+      "항상 양변을 x로 나눈다",
+      "x=1만 최종 답으로 쓴다"
+    ],
+    "en": [
+      "In solving \\(x(x-1)=0\\), which revision of “Dividing gives \\(x=1\\)” preserves both solutions?",
+      "Dividing by a zero factor eliminates a valid solution.",
+      "First separate the case \\(x=0\\), then divide in the case \\(x\\ne0\\).",
+      "Always divide both sides by \\(x\\).",
+      "Give only \\(x=1\\) as the final answer."
+    ]
+  },
+  "pf-edit.legacy-4": {
+    "source": [
+      "“여기서 이것이 크므로 참이다”를 증명에 쓸 때 가장 중요한 개선은?",
+      "어떤 근거가 어떤 결론을 보장하는지 독자가 확인할 수 있어야 한다.",
+      "비교할 두 양과 필요한 부등식을 명시한다",
+      "문장을 길게 늘인다",
+      "결론을 한 번 더 쓴다"
+    ],
+    "en": [
+      "What is the most important improvement to the phrase “This is true because this is larger here” in a proof?",
+      "The reader must be able to verify which justification establishes which conclusion.",
+      "Specify the two quantities being compared and the required inequality.",
+      "Make the sentence longer.",
+      "Repeat the conclusion."
+    ]
+  },
+  "pf-edit.legacy-5": {
+    "source": [
+      "“모든 x에 대해 y가 존재한다”의 증명을 쓸 때 y=x+1이라는 선택은 어디에 두는가?",
+      "증인이 x에 의존한다는 순서를 글에도 보존한다.",
+      "임의의 x를 정한 다음",
+      "x를 도입하기 전 y를 고정하며",
+      "결론 뒤에 정의 없이 생략하며"
+    ],
+    "en": [
+      "In proving “For every \\(x\\), there exists \\(y\\),” where should the choice \\(y=x+1\\) be made?",
+      "Preserve in the writing the order that shows the witness depends on \\(x\\).",
+      "After choosing an arbitrary \\(x\\)",
+      "Fix \\(y\\) before introducing \\(x\\).",
+      "Omit its definition after the conclusion."
+    ]
   }
 });
