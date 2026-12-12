@@ -1920,5 +1920,645 @@ MA.quizEnglish.register({
       "Right",
       "Acute"
     ]
+  },
+  "pf-analysis.legacy-1": {
+    "source": [
+      "f(x)=3x가 연속임을 ε–δ로 증명할 때 어떤 ε>0에도 통하는 δ는?",
+      "함숫값 차가 입력 차의 세 배다.",
+      "ε/3",
+      "3ε",
+      "ε+1"
+    ],
+    "en": [
+      "When proving continuity of \\(f(x)=3x\\) using the epsilon-delta definition, which \\(\\delta\\) works for every \\(\\varepsilon>0\\)?",
+      "The difference in function values is three times the difference in inputs.",
+      "\\(\\varepsilon/3\\)",
+      "\\(3\\varepsilon\\)",
+      "\\(\\varepsilon+1\\)"
+    ]
+  },
+  "pf-analysis.legacy-2": {
+    "source": [
+      "연속함수 f가 [0,1]에서 f(0)<0<f(1)을 만족한다. 영점 존재의 근거는?",
+      "0은 양 끝 함숫값 사이에 있다.",
+      "중간값 정리",
+      "곱의 미분법",
+      "비교판정법"
+    ],
+    "en": [
+      "A continuous function \\(f\\) on \\([0,1]\\) satisfies \\(f(0)<0<f(1)\\). What guarantees the existence of a zero?",
+      "Zero lies between the function values at the endpoints.",
+      "The intermediate value theorem",
+      "The product rule for differentiation",
+      "The comparison test"
+    ]
+  },
+  "pf-analysis.legacy-3": {
+    "source": [
+      "정의로부터 f(x)=x²의 x=a에서 미분계수를 구할 때 h≠0에서 차분몫은?",
+      "분자를 전개한 뒤 h로 나눈다.",
+      "2a+h",
+      "a+h",
+      "2ah"
+    ],
+    "en": [
+      "When computing the derivative of \\(f(x)=x^2\\) at \\(x=a\\) from the definition, what is the difference quotient for \\(h\\ne0\\)?",
+      "Expand the numerator and divide by \\(h\\).",
+      "\\(2a+h\\)",
+      "\\(a+h\\)",
+      "\\(2ah\\)"
+    ]
+  },
+  "pf-analysis.legacy-4": {
+    "source": [
+      "ε>0, n≥1인 정수에 대해 1/n<ε가 보장되는 조건은?",
+      "양수의 역수를 취할 때 부등호가 뒤집힌다.",
+      "n>1/ε",
+      "n<1/ε",
+      "n>ε이면 언제나 충분하다"
+    ],
+    "en": [
+      "For \\(\\varepsilon>0\\) and an integer \\(n\\ge1\\), which condition guarantees \\(1/n<\\varepsilon\\)?",
+      "Taking reciprocals of positive numbers reverses the inequality.",
+      "\\(n>1/\\varepsilon\\)",
+      "\\(n<1/\\varepsilon\\)",
+      "\\(n>\\varepsilon\\) always suffices."
+    ]
+  },
+  "pf-analysis.legacy-5": {
+    "source": [
+      "수렴하는 실수 수열의 극한 L,M이 서로 다르다고 가정한다. 모순에 쓸 양의 ε는?",
+      "충분히 뒤의 한 항은 서로 겹치지 않는 두 ε 근방에 동시에 있을 수 없다.",
+      "두 극한 거리의 1/3",
+      "두 극한 거리의 2배",
+      "0"
+    ],
+    "en": [
+      "Suppose a convergent real sequence has distinct limits \\(L,M\\). Which positive \\(\\varepsilon\\) should be used to derive a contradiction?",
+      "A sufficiently late term cannot belong simultaneously to two disjoint epsilon-neighborhoods.",
+      "One third of the distance between the two limits",
+      "Twice the distance between the two limits",
+      "0"
+    ]
+  },
+  "pf-algebra.legacy-1": {
+    "source": [
+      "군에서 ax=ay이면 x=y임을 보이기 위해 할 연산은?",
+      "결합법칙과 왼쪽 역원으로 a를 소거한다.",
+      "양변 왼쪽에 a⁻¹을 곱한다",
+      "양변 오른쪽에 a를 곱한다",
+      "양변에 a를 더한다"
+    ],
+    "en": [
+      "In a group, what operation proves \\(x=y\\) from \\(ax=ay\\)?",
+      "Cancel \\(a\\) using associativity and its left inverse.",
+      "Multiply both sides on the left by \\(a^{-1}\\).",
+      "Multiply both sides on the right by \\(a\\).",
+      "Add \\(a\\) to both sides."
+    ]
+  },
+  "pf-algebra.legacy-2": {
+    "source": [
+      "군에서 (ab)⁻¹은?",
+      "ab와 양쪽으로 곱해 항등원이 되는지 확인한다.",
+      "b⁻¹a⁻¹",
+      "항상 a⁻¹b⁻¹",
+      "ab"
+    ],
+    "en": [
+      "In a group, what is \\((ab)^{-1}\\)?",
+      "Check that multiplying it by \\(ab\\) on either side gives the identity.",
+      "\\(b^{-1}a^{-1}\\)",
+      "Always \\(a^{-1}b^{-1}\\)",
+      "\\(ab\\)"
+    ]
+  },
+  "pf-algebra.legacy-3": {
+    "source": [
+      "부분군 H에서 h∈H라면 h⁻¹∈H인 이유는?",
+      "부분군의 연산과 역원은 원래 군에서 물려받는다.",
+      "역원에 대해 닫혀 있다",
+      "군은 모두 가환이다",
+      "모든 원소의 차수가 2다"
+    ],
+    "en": [
+      "Why does \\(h\\in H\\) imply \\(h^{-1}\\in H\\) for a subgroup \\(H\\)?",
+      "A subgroup inherits the operation and inverses from the original group.",
+      "It is closed under taking inverses.",
+      "All groups are abelian.",
+      "Every element has order 2."
+    ]
+  },
+  "pf-algebra.legacy-4": {
+    "source": [
+      "군 준동형 f에서 f(e)=e′를 보이는 출발점은?",
+      "e=e·e에 준동형을 적용하고 소거한다.",
+      "f(e)=f(e)f(e)",
+      "f(e)=0이 정의다",
+      "e가 유일한 원소다"
+    ],
+    "en": [
+      "For a group homomorphism \\(f\\), what is the starting point for proving \\(f(e)=e'\\)?",
+      "Apply the homomorphism to \\(e=e\\cdot e\\) and cancel.",
+      "\\(f(e)=f(e)f(e)\\)",
+      "\\(f(e)=0\\) by definition.",
+      "\\(e\\) is the only element."
+    ]
+  },
+  "pf-algebra.legacy-5": {
+    "source": [
+      "유한군 G의 부분군 H의 크기가 G의 크기를 나누는 이유는?",
+      "각 잉여류는 H와 전단사이다.",
+      "잉여류가 G를 같은 크기로 분할한다",
+      "모든 부분군이 정규이다",
+      "모든 원소가 교환한다"
+    ],
+    "en": [
+      "Why does the order of a subgroup \\(H\\) of a finite group \\(G\\) divide the order of \\(G\\)?",
+      "Each coset is in bijection with \\(H\\).",
+      "The cosets partition \\(G\\) into sets of equal cardinality.",
+      "All subgroups are normal.",
+      "All elements commute."
+    ]
+  },
+  "pf-rings.legacy-1": {
+    "source": [
+      "환에서 a·0=0을 보이기 위해 먼저 쓰는 식은?",
+      "분배법칙을 적용한 뒤 덧셈 소거를 한다.",
+      "a(0+0)=a·0+a·0",
+      "a/0=0",
+      "a+0=0"
+    ],
+    "en": [
+      "Which equality is used first to prove \\(a\\cdot0=0\\) in a ring?",
+      "Apply distributivity and then additive cancellation.",
+      "\\(a(0+0)=a\\cdot0+a\\cdot0\\)",
+      "\\(a/0=0\\)",
+      "\\(a+0=0\\)"
+    ]
+  },
+  "pf-rings.legacy-2": {
+    "source": [
+      "ℤ/6ℤ에서 영인수의 곱이 0인 예는?",
+      "두 인수는 0이 아니지만 곱은 6의 배수이다.",
+      "2·3",
+      "1·5",
+      "2·2"
+    ],
+    "en": [
+      "In \\(\\mathbb Z/6\\mathbb Z\\), which product of zero divisors is zero?",
+      "Both factors are nonzero, but their product is a multiple of 6.",
+      "\\(2\\cdot3\\)",
+      "\\(1\\cdot5\\)",
+      "\\(2\\cdot2\\)"
+    ]
+  },
+  "pf-rings.legacy-3": {
+    "source": [
+      "환 준동형 φ의 핵에 x,y가 속한다. x−y도 핵에 속하는 이유는?",
+      "덧셈 구조 보존으로 핵은 차에 닫힌다.",
+      "φ(x−y)=0−0",
+      "모든 원소가 가역이다",
+      "φ가 단사다"
+    ],
+    "en": [
+      "Suppose \\(x,y\\) lie in the kernel of a ring homomorphism \\(\\varphi\\). Why does \\(x-y\\) also lie in the kernel?",
+      "Preservation of the additive structure makes the kernel closed under differences.",
+      "\\(\\varphi(x-y)=0-0\\)",
+      "Every element is invertible.",
+      "\\(\\varphi\\) is injective."
+    ]
+  },
+  "pf-rings.legacy-4": {
+    "source": [
+      "정역에서 ab=ac이고 a≠0이면 b=c인 이유는?",
+      "정역에서는 0이 아닌 두 원소의 곱이 0일 수 없다.",
+      "a(b−c)=0이고 영인수가 없다",
+      "a는 반드시 단원이다",
+      "a가 양수이다"
+    ],
+    "en": [
+      "In an integral domain, why do \\(ab=ac\\) and \\(a\\ne0\\) imply \\(b=c\\)?",
+      "In an integral domain, the product of two nonzero elements cannot be zero.",
+      "\\(a(b-c)=0\\), and there are no zero divisors.",
+      "\\(a\\) must be a unit.",
+      "\\(a\\) is positive."
+    ]
+  },
+  "pf-rings.legacy-5": {
+    "source": [
+      "ℤ에서 짝수들의 집합이 아이디얼임을 보일 때 덧셈 부분군 외의 조건은?",
+      "환의 임의 원소에 의한 곱셈에 흡수된다.",
+      "정수와 짝수의 곱이 짝수이다",
+      "모든 짝수가 가역이다",
+      "모든 정수가 짝수이다"
+    ],
+    "en": [
+      "Besides being an additive subgroup, what condition is needed to show that the even integers form an ideal of \\(\\mathbb Z\\)?",
+      "The set absorbs multiplication by arbitrary ring elements.",
+      "The product of an integer and an even integer is even.",
+      "Every even integer is invertible.",
+      "Every integer is even."
+    ]
+  },
+  "pf-linear.legacy-1": {
+    "source": [
+      "두 부분공간 U,V의 교집합이 부분공간임을 보이는 이유는?",
+      "공통 벡터들의 선형결합은 두 공간 모두에 남는다.",
+      "두 공간의 선형결합 닫힘이 교집합에도 성립한다",
+      "합집합이 항상 부분공간이다",
+      "교집합의 차원은 항상 1이다"
+    ],
+    "en": [
+      "Why is the intersection of two subspaces \\(U,V\\) a subspace?",
+      "Linear combinations of common vectors remain in both spaces.",
+      "Closure under linear combinations in both spaces carries over to the intersection.",
+      "The union is always a subspace.",
+      "The intersection always has dimension 1."
+    ]
+  },
+  "pf-linear.legacy-2": {
+    "source": [
+      "선형사상 T에서 T(0)=0을 보이는 출발점은?",
+      "덧셈 보존을 쓴 뒤 소거한다.",
+      "T(0+0)=T(0)+T(0)",
+      "T가 전사이다",
+      "T가 단사이다"
+    ],
+    "en": [
+      "What is the starting point for proving \\(T(0)=0\\) for a linear map \\(T\\)?",
+      "Use additivity, then cancel.",
+      "\\(T(0+0)=T(0)+T(0)\\)",
+      "\\(T\\) is surjective.",
+      "\\(T\\) is injective."
+    ]
+  },
+  "pf-linear.legacy-3": {
+    "source": [
+      "벡터 목록이 일차종속임을 보이는 증인은?",
+      "자명하지 않은 관계가 종속성의 정의다.",
+      "모두 0이지 않은 계수로 만든 영벡터 선형결합",
+      "모든 계수를 0으로 둔 결합",
+      "벡터 한 개의 길이"
+    ],
+    "en": [
+      "What witnesses linear dependence of a list of vectors?",
+      "A nontrivial relation is the definition of dependence.",
+      "A linear combination equal to the zero vector with coefficients not all zero",
+      "A combination with every coefficient zero",
+      "The length of one vector"
+    ]
+  },
+  "pf-linear.legacy-4": {
+    "source": [
+      "선형사상 T의 핵이 {0}일 때 T(u)=T(v)에서 쓰는 식은?",
+      "u−v가 핵에 있으므로 u=v이다.",
+      "T(u−v)=0",
+      "T(u+v)=0",
+      "u와 v는 모두 0이다"
+    ],
+    "en": [
+      "If the kernel of a linear map \\(T\\) is \\(\\{0\\}\\), which equality is used when \\(T(u)=T(v)\\)?",
+      "Since \\(u-v\\) belongs to the kernel, \\(u=v\\).",
+      "\\(T(u-v)=0\\)",
+      "\\(T(u+v)=0\\)",
+      "Both \\(u,v\\) are zero."
+    ]
+  },
+  "pf-linear.legacy-5": {
+    "source": [
+      "ℝ²의 두 좌표축의 합집합이 부분공간이 아님을 보이는 합은?",
+      "합 (1,1)은 어느 축에도 속하지 않는다.",
+      "(1,0)+(0,1)",
+      "(1,0)+(2,0)",
+      "(0,1)+(0,2)"
+    ],
+    "en": [
+      "Which sum shows that the union of the two coordinate axes in \\(\\mathbb R^2\\) is not a subspace?",
+      "The sum \\((1,1)\\) belongs to neither axis.",
+      "\\((1,0)+(0,1)\\)",
+      "\\((1,0)+(2,0)\\)",
+      "\\((0,1)+(0,2)\\)"
+    ]
+  },
+  "pf-complex.legacy-1": {
+    "source": [
+      "임의의 복소수 z에 대해 z와 그 켤레의 곱은?",
+      "(a+bi)(a−bi)=a²+b²이다.",
+      "z의 절댓값의 제곱",
+      "항상 z²",
+      "항상 음수"
+    ],
+    "en": [
+      "For any complex number \\(z\\), what is the product of \\(z\\) and its conjugate?",
+      "\\((a+bi)(a-bi)=a^2+b^2\\).",
+      "The square of the modulus of \\(z\\)",
+      "Always \\(z^2\\)",
+      "Always negative"
+    ]
+  },
+  "pf-complex.legacy-2": {
+    "source": [
+      "복소수에서 z²=−1의 해를 모두 얻는 인수분해는?",
+      "z²+1의 두 근은 i와 −i이다.",
+      "(z−i)(z+i)=0",
+      "(z−1)(z+1)=0",
+      "(z−i)²=0"
+    ],
+    "en": [
+      "Which factorization gives all complex solutions of \\(z^2=-1\\)?",
+      "The two roots of \\(z^2+1\\) are \\(i\\) and \\(-i\\).",
+      "\\((z-i)(z+i)=0\\)",
+      "\\((z-1)(z+1)=0\\)",
+      "\\((z-i)^2=0\\)"
+    ]
+  },
+  "pf-complex.legacy-3": {
+    "source": [
+      "실수 a,b에 대해 a²+b²=0이면?",
+      "음이 아닌 두 수의 합이 0이면 각각 0이다.",
+      "a=b=0",
+      "a=−b이면 언제나 된다",
+      "항상 a=1이다"
+    ],
+    "en": [
+      "If \\(a^2+b^2=0\\) for real \\(a,b\\), what follows?",
+      "If the sum of two nonnegative numbers is zero, each is zero.",
+      "\\(a=b=0\\)",
+      "It holds whenever \\(a=-b\\).",
+      "Always \\(a=1\\)."
+    ]
+  },
+  "pf-complex.legacy-4": {
+    "source": [
+      "z가 실수임을 켤레로 판정하는 필요충분조건은?",
+      "a+bi=a−bi이면 b=0이다.",
+      "z가 자신의 켤레와 같다",
+      "z의 절댓값이 1이다",
+      "z²이 실수이다"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition involving conjugation for \\(z\\) to be real?",
+      "If \\(a+bi=a-bi\\), then \\(b=0\\).",
+      "\\(z\\) equals its conjugate.",
+      "The modulus of \\(z\\) is 1.",
+      "\\(z^2\\) is real."
+    ]
+  },
+  "pf-complex.legacy-5": {
+    "source": [
+      "유리수 r과 무리수 s의 합이 무리수임을 귀류법으로 보인다. r+s가 유리수라면?",
+      "유리수는 뺄셈에 닫혀 있다.",
+      "s=(r+s)−r가 유리수가 된다",
+      "s가 0이 된다",
+      "r이 음수가 된다"
+    ],
+    "en": [
+      "To prove by contradiction that the sum of a rational \\(r\\) and an irrational \\(s\\) is irrational, what follows if \\(r+s\\) is rational?",
+      "The rationals are closed under subtraction.",
+      "\\(s=(r+s)-r\\) is rational.",
+      "\\(s=0\\).",
+      "\\(r\\) is negative."
+    ]
+  },
+  "pf-topology.legacy-1": {
+    "source": [
+      "열린집합들의 임의 합집합이 열림을 보이려 한다. 합집합의 점 x에서 쓸 근방은?",
+      "한 구성 집합에만 포함되어도 그 근방은 합집합 안에 있다.",
+      "x를 포함하는 한 구성 집합 안의 근방",
+      "모든 구성 집합에 동시에 포함된 근방",
+      "합집합 밖의 근방"
+    ],
+    "en": [
+      "To show that an arbitrary union of open sets is open, what neighborhood can be used at a point \\(x\\) of the union?",
+      "A neighborhood contained in even one constituent set lies in the union.",
+      "A neighborhood inside one constituent set containing \\(x\\)",
+      "A neighborhood contained in all constituent sets simultaneously",
+      "A neighborhood outside the union"
+    ]
+  },
+  "pf-topology.legacy-2": {
+    "source": [
+      "연속함수의 합성 g∘f가 연속임을 원상으로 보이는 등식은?",
+      "공역에서부터 역순으로 열린집합의 원상을 취한다.",
+      "(g∘f)⁻¹(U)=f⁻¹(g⁻¹(U))",
+      "(g∘f)⁻¹(U)=g⁻¹(f⁻¹(U))",
+      "원상은 항상 U와 같다"
+    ],
+    "en": [
+      "Which identity proves continuity of a composition \\(g\\circ f\\) of continuous functions using preimages?",
+      "Starting from the codomain, take preimages of open sets in reverse order.",
+      "\\((g\\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))\\)",
+      "\\((g\\circ f)^{-1}(U)=g^{-1}(f^{-1}(U))\\)",
+      "The preimage always equals \\(U\\)."
+    ]
+  },
+  "pf-topology.legacy-3": {
+    "source": [
+      "ℝ에서 열린집합의 무한 교집합이 열리지 않을 수 있는 예는?",
+      "첫 교집합은 열린집합이 아닌 {0}이다.",
+      "n≥1에 대한 (−1/n,1/n)의 교집합",
+      "(0,1)과 (0,2)의 교집합",
+      "ℝ과 ℝ의 교집합"
+    ],
+    "en": [
+      "Which example shows that an infinite intersection of open sets in \\(\\mathbb R\\) need not be open?",
+      "The first intersection is \\(\\{0\\}\\), which is not open.",
+      "The intersection of \\((-1/n,1/n)\\) over \\(n\\ge1\\)",
+      "The intersection of \\((0,1)\\) and \\((0,2)\\)",
+      "The intersection of \\(\\mathbb R\\) with \\(\\mathbb R\\)"
+    ]
+  },
+  "pf-topology.legacy-4": {
+    "source": [
+      "공간이 연결되지 않았음을 보이는 분리는?",
+      "두 열린 조각이 모두 존재하고 전체를 분할해야 한다.",
+      "공간을 덮는 서로소인 두 비어 있지 않은 열린집합",
+      "임의의 두 열린집합",
+      "서로 다른 두 점"
+    ],
+    "en": [
+      "What separation shows that a space is disconnected?",
+      "Both open pieces must be nonempty and partition the whole space.",
+      "Two disjoint nonempty open sets covering the space",
+      "Any two open sets",
+      "Two distinct points"
+    ]
+  },
+  "pf-topology.legacy-5": {
+    "source": [
+      "콤팩트성의 열린 덮개 정의에서 필요한 결론은?",
+      "전체를 덮는 데 필요한 일부만 유한하면 된다.",
+      "주어진 덮개에서 유한 부분덮개를 고를 수 있다",
+      "모든 열린 덮개 자체가 유한하다",
+      "공간이 유한집합이다"
+    ],
+    "en": [
+      "What conclusion is required in the open-cover definition of compactness?",
+      "Only the subcollection needed to cover the whole space must be finite.",
+      "A finite subcover can be chosen from the given cover.",
+      "Every open cover is itself finite.",
+      "The space is a finite set."
+    ]
+  },
+  "pf-general.legacy-1": {
+    "source": [
+      "“1+3+5+7=16”을 모든 양의 정수 n으로 일반화한 식은?",
+      "n=4에서 원래 예를 복원하고, 항의 수를 변수로 만든다.",
+      "첫 n개 양의 홀수의 합은 n²이다",
+      "첫 n개 양의 홀수의 합은 16이다",
+      "모든 홀수의 합은 짝수이다"
+    ],
+    "en": [
+      "Which formula generalizes \\(1+3+5+7=16\\) to every positive integer \\(n\\)?",
+      "The original example is recovered at \\(n=4\\), and the number of terms becomes a variable.",
+      "The sum of the first \\(n\\) positive odd integers is \\(n^2\\).",
+      "The sum of the first \\(n\\) positive odd integers is 16.",
+      "The sum of all odd integers is even."
+    ]
+  },
+  "pf-general.legacy-2": {
+    "source": [
+      "유한집합에 대해 증명한 주장을 무한집합으로 확장하기 전에 확인할 점은?",
+      "유한성에 의존한 단계가 새 범위에서 실패할 수 있다.",
+      "증명에서 유한성을 어디에 사용했는가",
+      "기호의 글꼴이 같은가",
+      "작은 유한집합 예가 하나 더 있는가"
+    ],
+    "en": [
+      "Before extending a claim proved for finite sets to infinite sets, what should be checked?",
+      "A step relying on finiteness may fail in the extended domain.",
+      "Where finiteness was used in the proof",
+      "Whether the symbols use the same font",
+      "Whether there is one more small finite example"
+    ]
+  },
+  "pf-general.legacy-3": {
+    "source": [
+      "“임의의 실수 x에 대해 x²≥0”에서 정수 k에 대한 결과를 얻는 추론은?",
+      "모든 정수는 실수이므로 정리의 범위 안에 있다.",
+      "실수 x에 k를 대입하는 특수화",
+      "정수에서 실수 전체로의 일반화",
+      "대우로의 변환"
+    ],
+    "en": [
+      "What inference obtains a result for an integer \\(k\\) from “For every real \\(x\\), \\(x^2\\ge0\\)”?",
+      "Every integer is real and therefore lies in the theorem's domain.",
+      "Specialization by substituting \\(k\\) for \\(x\\)",
+      "Generalization from the integers to all real numbers",
+      "Taking the contrapositive"
+    ]
+  },
+  "pf-general.legacy-4": {
+    "source": [
+      "정사각형의 대각선 길이 √2a를 직사각형으로 일반화하면?",
+      "b=a로 되돌리면 원래 공식을 얻는다.",
+      "변 a,b일 때 √(a²+b²)",
+      "변 a,b일 때 a+b",
+      "변 a,b일 때 2ab"
+    ],
+    "en": [
+      "How does the diagonal length \\(\\sqrt2a\\) of a square generalize to a rectangle?",
+      "Setting \\(b=a\\) recovers the original formula.",
+      "For sides \\(a,b\\), \\(\\sqrt{a^2+b^2}\\)",
+      "For sides \\(a,b\\), \\(a+b\\)",
+      "For sides \\(a,b\\), \\(2ab\\)"
+    ]
+  },
+  "pf-general.legacy-5": {
+    "source": [
+      "'모든 양의 수의 역수는 양수'에서 양수 조건을 단순히 제거할 수 없는 이유는?",
+      "확장된 영역에서는 정의 가능성과 결론을 모두 확인해야 한다.",
+      "0에서는 역수가 정의되지 않는다",
+      "1에서는 역수가 0이다",
+      "모든 음수의 역수가 양수이다"
+    ],
+    "en": [
+      "Why can the positivity condition in “The reciprocal of every positive number is positive” not simply be removed?",
+      "In the enlarged domain, both well-definedness and the conclusion must be checked.",
+      "The reciprocal is undefined at 0.",
+      "The reciprocal of 1 is 0.",
+      "The reciprocal of every negative number is positive."
+    ]
+  },
+  "pf-axioms.legacy-1": {
+    "source": [
+      "어떤 명제가 공리들에서 따라오지 않음을 보이는 방법은?",
+      "공리에서 증명된 명제는 공리를 만족하는 모든 모형에서 참이다.",
+      "공리들은 참이고 그 명제는 거짓인 모형을 만든다",
+      "공리를 하나 지워 본다",
+      "명제의 예를 하나 찾는다"
+    ],
+    "en": [
+      "How can one show that a statement does not follow from a set of axioms?",
+      "A statement proved from axioms is true in every model satisfying them.",
+      "Construct a model in which the axioms are true but the statement is false.",
+      "Try deleting one axiom.",
+      "Find one example of the statement."
+    ]
+  },
+  "pf-axioms.legacy-2": {
+    "source": [
+      "모순된 명제를 동시에 도출할 수 없다는 공리계의 성질은?",
+      "서로 부정인 문장을 동시에 증명할 수 없는지에 관한 성질이다.",
+      "무모순성",
+      "가환성",
+      "전사성"
+    ],
+    "en": [
+      "What property of an axiom system means that contradictory statements cannot both be derived?",
+      "It concerns whether a sentence and its negation can both be proved.",
+      "Consistency",
+      "Commutativity",
+      "Surjectivity"
+    ]
+  },
+  "pf-axioms.legacy-3": {
+    "source": [
+      "연산에 결합법칙을 가정할 때 허용되는 변형은?",
+      "괄호 위치만 바꿀 수 있고 순서 변경은 다른 공리다.",
+      "(ab)c=a(bc)",
+      "ab=ba",
+      "aa=a"
+    ],
+    "en": [
+      "Assuming an operation is associative, which manipulation is permitted?",
+      "Only the grouping may be changed; changing the order requires a different axiom.",
+      "\\((ab)c=a(bc)\\)",
+      "\\(ab=ba\\)",
+      "\\(aa=a\\)"
+    ]
+  },
+  "pf-axioms.legacy-4": {
+    "source": [
+      "연산의 가환성이 결합법칙만으로 따라오지 않음을 보일 모형은?",
+      "행렬 곱은 결합적이지만 일반적으로 AB≠BA이다.",
+      "정사각행렬의 곱셈 (차수 2 이상)",
+      "정수의 덧셈",
+      "실수의 곱셈"
+    ],
+    "en": [
+      "Which model shows that commutativity does not follow from associativity alone?",
+      "Matrix multiplication is associative, but in general \\(AB\\ne BA\\).",
+      "Multiplication of square matrices of size at least 2",
+      "Addition of integers",
+      "Multiplication of real numbers"
+    ]
+  },
+  "pf-axioms.legacy-5": {
+    "source": [
+      "다른 공리들로부터 이미 증명되는 공리를 추가한다. 증명 가능한 명제의 집합은?",
+      "새 공리를 사용하는 자리에 기존 증명을 넣을 수 있다.",
+      "같다",
+      "항상 작아진다",
+      "반드시 커진다"
+    ],
+    "en": [
+      "Suppose an axiom already provable from the other axioms is added. What happens to the set of provable statements?",
+      "Every use of the new axiom can be replaced by its existing proof.",
+      "It stays the same.",
+      "It always becomes smaller.",
+      "It necessarily becomes larger."
+    ]
   }
 });
