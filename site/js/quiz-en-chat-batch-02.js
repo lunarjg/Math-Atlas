@@ -1760,5 +1760,645 @@ MA.quizEnglish.register({
       "The rejection probability under the null tends to 1.",
       "The error is zero at every sample size."
     ]
+  },
+  "ode-basic.legacy-1": {
+    "source": [
+      "(y″)³+y′=t의 미분방정식 차수는?",
+      "가장 높은 도함수는 y″이다.",
+      "2",
+      "3",
+      "1"
+    ],
+    "en": [
+      "What is the order of the differential equation \\((y'')^3+y'=t\\)?",
+      "The highest derivative is \\(y''\\).",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ode-basic.legacy-2": {
+    "source": [
+      "y′=2y, y(0)=3의 해는?",
+      "초기값과 도함수 조건을 모두 대입한다.",
+      "3e^(2t)",
+      "2e^(3t)",
+      "3+2t"
+    ],
+    "en": [
+      "What is the solution of \\(y'=2y,\\ y(0)=3\\)?",
+      "Substitute into both the initial condition and the differential equation.",
+      "\\(3e^{2t}\\)",
+      "\\(2e^{3t}\\)",
+      "\\(3+2t\\)"
+    ]
+  },
+  "ode-basic.legacy-3": {
+    "source": [
+      "y′=y(1−y)의 상수해는?",
+      "상수해에서는 우변이 0이다.",
+      "0과 1",
+      "1만 존재",
+      "모든 실수"
+    ],
+    "en": [
+      "What are the constant solutions of \\(y'=y(1-y)\\)?",
+      "The right-hand side is zero for a constant solution.",
+      "0 and 1",
+      "Only 1",
+      "All real numbers"
+    ]
+  },
+  "ode-basic.legacy-4": {
+    "source": [
+      "다음 중 y에 관한 선형식은?",
+      "y와 도함수의 계수는 독립변수에만 의존할 수 있다.",
+      "y′+t²y=sin t",
+      "y′+y²=t",
+      "yy′=1"
+    ],
+    "en": [
+      "Which of the following equations is linear in \\(y\\)?",
+      "The coefficients of \\(y\\) and its derivatives may depend only on the independent variable.",
+      "\\(y'+t^2y=\\sin t\\)",
+      "\\(y'+y^2=t\\)",
+      "\\(yy'=1\\)"
+    ]
+  },
+  "ode-basic.legacy-5": {
+    "source": [
+      "y′=t−y의 방향장에서 (2,3)을 지나는 해의 기울기는?",
+      "주어진 점에서 우변 2−3을 계산한다.",
+      "−1",
+      "1",
+      "5"
+    ],
+    "en": [
+      "In the slope field of \\(y'=t-y\\), what is the slope of the solution through \\((2,3)\\)?",
+      "Evaluate the right-hand side \\(2-3\\) at the given point.",
+      "\\(-1\\)",
+      "\\(1\\)",
+      "\\(5\\)"
+    ]
+  },
+  "ode-first.legacy-1": {
+    "source": [
+      "y′=ty, y(0)=2의 해는?",
+      "변수를 분리해 적분하면 지수가 t²/2이다.",
+      "2exp(t²/2)",
+      "2exp(t)",
+      "exp(t²)+1"
+    ],
+    "en": [
+      "What is the solution of \\(y'=ty,\\ y(0)=2\\)?",
+      "Separating variables and integrating gives the exponent \\(t^2/2\\).",
+      "\\(2\\exp(t^2/2)\\)",
+      "\\(2\\exp(t)\\)",
+      "\\(\\exp(t^2)+1\\)"
+    ]
+  },
+  "ode-first.legacy-2": {
+    "source": [
+      "y′+3y=t에 쓸 적분인자는?",
+      "μ′=3μ이면 좌변이 (μy)′ 꼴이다.",
+      "e^(3t)",
+      "e^(t²/2)",
+      "3t"
+    ],
+    "en": [
+      "What integrating factor can be used for \\(y'+3y=t\\)?",
+      "If \\(\\mu'=3\\mu\\), the left-hand side takes the form \\((\\mu y)'\\).",
+      "\\(e^{3t}\\)",
+      "\\(e^{t^2/2}\\)",
+      "\\(3t\\)"
+    ]
+  },
+  "ode-first.legacy-3": {
+    "source": [
+      "y′=1+y², y(0)=0의 해가 유한한 최대 열린 구간은?",
+      "해 tan t에서 처음으로 나타나는 양쪽 극을 찾는다.",
+      "(−π/2,π/2)",
+      "(−π,π)",
+      "실수 전체"
+    ],
+    "en": [
+      "What is the maximal open interval on which the solution of \\(y'=1+y^2,\\ y(0)=0\\) is finite?",
+      "Find the first poles of the solution \\(\\tan t\\) on either side.",
+      "\\((-\\pi/2,\\pi/2)\\)",
+      "\\((-\\pi,\\pi)\\)",
+      "All of \\(\\mathbb R\\)"
+    ]
+  },
+  "ode-first.legacy-4": {
+    "source": [
+      "(2xy+1)dx+x²dy=0의 해곡선을 주는 보존량은?",
+      "x²y+x의 전미분을 취하면 주어진 식이다.",
+      "x²y+x",
+      "xy²+y",
+      "2xy+x²"
+    ],
+    "en": [
+      "Which conserved quantity describes the solution curves of \\((2xy+1)\\,dx+x^2\\,dy=0\\)?",
+      "Taking the total differential of \\(x^2y+x\\) yields the given expression.",
+      "\\(x^2y+x\\)",
+      "\\(xy^2+y\\)",
+      "\\(2xy+x^2\\)"
+    ]
+  },
+  "ode-first.legacy-5": {
+    "source": [
+      "y′+y=y²에서 영이 아닌 해에 쓰는 치환은?",
+      "u′=−y′/y²를 쓰면 u′−u=−1이 된다.",
+      "u=1/y",
+      "u=e^y",
+      "u=y³"
+    ],
+    "en": [
+      "What substitution is used for nonzero solutions of \\(y'+y=y^2\\)?",
+      "Using \\(u'=-y'/y^2\\) gives \\(u'-u=-1\\).",
+      "\\(u=1/y\\)",
+      "\\(u=e^y\\)",
+      "\\(u=y^3\\)"
+    ]
+  },
+  "ode-models.legacy-1": {
+    "source": [
+      "20°C 방에서 80°C인 물체가 뉴턴 냉각 법칙을 따라 10분 후 50°C다. 20분 후 온도는?",
+      "주위와의 온도 차가 10분마다 절반이 된다.",
+      "35°C",
+      "25°C",
+      "40°C"
+    ],
+    "en": [
+      "An object initially at 80°C in a room at 20°C cools according to Newton's law and reaches 50°C after 10 minutes. What is its temperature after 20 minutes?",
+      "The temperature difference from the surroundings halves every 10 minutes.",
+      "35°C",
+      "25°C",
+      "40°C"
+    ]
+  },
+  "ode-models.legacy-2": {
+    "source": [
+      "반감기가 3시간인 물질 80g은 9시간 후 얼마인가?",
+      "반감기 세 번 동안 80(1/2)³으로 감소한다.",
+      "10g",
+      "20g",
+      "30g"
+    ],
+    "en": [
+      "A substance with a half-life of 3 hours initially weighs 80 g. How much remains after 9 hours?",
+      "After three half-lives, the amount decreases to \\(80(1/2)^3\\).",
+      "10 g",
+      "20 g",
+      "30 g"
+    ]
+  },
+  "ode-models.legacy-3": {
+    "source": [
+      "용액이 잘 섞인 100L 탱크에서 분당 2L를 빼고 같은 양의 순수를 넣는다. 소금량 S의 식은?",
+      "유출량은 유량 2에 농도 S/100을 곱한다.",
+      "S′=−S/50",
+      "S′=−2S",
+      "S′=−S/100"
+    ],
+    "en": [
+      "A well-mixed 100 L tank has 2 L of solution removed each minute and the same amount of pure water added. Which equation governs the amount of salt \\(S\\)?",
+      "The outflow of salt is the flow rate 2 times the concentration \\(S/100\\).",
+      "\\(S'=-S/50\\)",
+      "\\(S'=-2S\\)",
+      "\\(S'=-S/100\\)"
+    ]
+  },
+  "ode-models.legacy-4": {
+    "source": [
+      "개체수 P의 증가율이 P′=0.1P(1−P/400)이다. 0보다 큰 평형 개체수는?",
+      "증가율의 두 인자 중 두 번째가 0이 되어야 한다.",
+      "400",
+      "40",
+      "4"
+    ],
+    "en": [
+      "A population \\(P\\) has growth rate \\(P'=0.1P(1-P/400)\\). What is its positive equilibrium population?",
+      "The second of the two factors in the growth rate must vanish.",
+      "\\(400\\)",
+      "\\(40\\)",
+      "\\(4\\)"
+    ]
+  },
+  "ode-models.legacy-5": {
+    "source": [
+      "아래 방향이 양이고 낙하 속도가 v≥0이다. 선형 저항에서 mv′=mg−kv이면 종단 속도는?",
+      "중력과 저항이 같아져 가속도가 0이다.",
+      "mg/k",
+      "k/mg",
+      "g/k"
+    ],
+    "en": [
+      "Take downward as positive and let the falling speed be \\(v\\ge0\\). Under linear drag, \\(mv'=mg-kv\\). What is the terminal velocity?",
+      "Gravity and drag balance, making acceleration zero.",
+      "\\(mg/k\\)",
+      "\\(k/(mg)\\)",
+      "\\(g/k\\)"
+    ]
+  },
+  "ode-second.legacy-1": {
+    "source": [
+      "y″−4y′+4y=0의 독립인 해 한 쌍은?",
+      "특성근 2가 중복되어 두 번째 해에 t가 붙는다.",
+      "e^(2t), te^(2t)",
+      "e^(2t), e^(−2t)",
+      "cos(2t), sin(2t)"
+    ],
+    "en": [
+      "Which pair consists of linearly independent solutions of \\(y''-4y'+4y=0\\)?",
+      "The characteristic root 2 is repeated, so the second solution has a factor of \\(t\\).",
+      "\\(e^{2t},te^{2t}\\)",
+      "\\(e^{2t},e^{-2t}\\)",
+      "\\(\\cos(2t),\\sin(2t)\\)"
+    ]
+  },
+  "ode-second.legacy-2": {
+    "source": [
+      "y″+9y=0, y(0)=0, y′(0)=6의 해는?",
+      "초기 속도는 사인 계수의 세 배다.",
+      "2sin(3t)",
+      "6sin(3t)",
+      "2cos(3t)"
+    ],
+    "en": [
+      "What is the solution of \\(y''+9y=0,\\ y(0)=0,\\ y'(0)=6\\)?",
+      "The initial velocity is three times the sine coefficient.",
+      "\\(2\\sin(3t)\\)",
+      "\\(6\\sin(3t)\\)",
+      "\\(2\\cos(3t)\\)"
+    ]
+  },
+  "ode-second.legacy-3": {
+    "source": [
+      "y″+y=cos t에 합당한 특수해 후보는?",
+      "우변이 동차해와 공명하므로 t를 곱한다.",
+      "t(Acos t+Bsin t)",
+      "Acos t+Bsin t",
+      "Aexp(t)"
+    ],
+    "en": [
+      "Which trial particular solution is appropriate for \\(y''+y=\\cos t\\)?",
+      "The forcing term resonates with a homogeneous solution, so multiply by \\(t\\).",
+      "\\(t(A\\cos t+B\\sin t)\\)",
+      "\\(A\\cos t+B\\sin t\\)",
+      "\\(A\\exp(t)\\)"
+    ]
+  },
+  "ode-second.legacy-4": {
+    "source": [
+      "y₁=e^t, y₂=e^(−t)에 대해 W=y₁y₂′−y₁′y₂의 값은?",
+      "두 곱의 값은 각각 −1과 1이다.",
+      "−2",
+      "0",
+      "2e^t"
+    ],
+    "en": [
+      "For \\(y_1=e^t,\\ y_2=e^{-t}\\), what is \\(W=y_1y_2'-y_1'y_2\\)?",
+      "The two products are \\(-1\\) and 1, respectively.",
+      "\\(-2\\)",
+      "\\(0\\)",
+      "\\(2e^t\\)"
+    ]
+  },
+  "ode-second.legacy-5": {
+    "source": [
+      "y″+2y′+5y=0의 실수해가 보이는 거동은?",
+      "특성근은 −1±2i이므로 진폭이 e^(−t)로 줄어든다.",
+      "감쇠 진동",
+      "무감쇠 진동",
+      "단조 지수 성장"
+    ],
+    "en": [
+      "What behavior do real solutions of \\(y''+2y'+5y=0\\) exhibit?",
+      "The characteristic roots are \\(-1\\pm2i\\), so the amplitude decays as \\(e^{-t}\\).",
+      "Damped oscillations",
+      "Undamped oscillations",
+      "Monotone exponential growth"
+    ]
+  },
+  "ode-higher.legacy-1": {
+    "source": [
+      "(D−1)³y=0의 일반해는? D는 미분이다.",
+      "삼중근 1의 해에 0차부터 2차까지 다항식을 곱한다.",
+      "e^t(A+Bt+Ct²)",
+      "Ae^t+Be^(2t)+Ce^(3t)",
+      "A+Bt+Ct²"
+    ],
+    "en": [
+      "What is the general solution of \\((D-1)^3y=0\\), where \\(D\\) denotes differentiation?",
+      "For the triple root 1, multiply the exponential solution by polynomials of degrees 0 through 2.",
+      "\\(e^t(A+Bt+Ct^2)\\)",
+      "\\(Ae^t+Be^{2t}+Ce^{3t}\\)",
+      "\\(A+Bt+Ct^2\\)"
+    ]
+  },
+  "ode-higher.legacy-2": {
+    "source": [
+      "y‴−y′=0의 해공간을 생성하는 함수는?",
+      "특성식 r(r−1)(r+1)=0을 푼다.",
+      "1, e^t, e^(−t)",
+      "1, t, t²",
+      "e^t, te^t, t²e^t"
+    ],
+    "en": [
+      "Which functions span the solution space of \\(y'''-y'=0\\)?",
+      "Solve the characteristic equation \\(r(r-1)(r+1)=0\\).",
+      "\\(1,e^t,e^{-t}\\)",
+      "\\(1,t,t^2\\)",
+      "\\(e^t,te^t,t^2e^t\\)"
+    ]
+  },
+  "ode-higher.legacy-3": {
+    "source": [
+      "최고차 계수가 1이고 연속계수를 갖는 4차 선형 동차식의 해공간 차원은?",
+      "한 점에서 0차부터 3차까지 초기값이 해를 결정한다.",
+      "4",
+      "2",
+      "5"
+    ],
+    "en": [
+      "What is the dimension of the solution space of a fourth-order homogeneous linear equation with leading coefficient 1 and continuous coefficients?",
+      "Initial values of derivatives of orders 0 through 3 at one point determine a solution.",
+      "\\(4\\)",
+      "\\(2\\)",
+      "\\(5\\)"
+    ]
+  },
+  "ode-higher.legacy-4": {
+    "source": [
+      "(D²+1)²y=0에서 cos t, sin t 외에 더 필요한 기본해는?",
+      "근 ±i가 모두 두 번 나타난다.",
+      "t cos t, t sin t",
+      "cos(2t), sin(2t)",
+      "1, t"
+    ],
+    "en": [
+      "For \\((D^2+1)^2y=0\\), which additional fundamental solutions are needed besides \\(\\cos t,\\sin t\\)?",
+      "The roots \\(\\pm i\\) both occur twice.",
+      "\\(t\\cos t,t\\sin t\\)",
+      "\\(\\cos(2t),\\sin(2t)\\)",
+      "\\(1,t\\)"
+    ]
+  },
+  "ode-higher.legacy-5": {
+    "source": [
+      "L이 선형일 때 Ly₁=f, Ly₂=f라면 y₁−y₂가 만족하는 식은?",
+      "선형성에 의해 우변의 차는 f−f이다.",
+      "L(y₁−y₂)=0",
+      "L(y₁−y₂)=2f",
+      "L(y₁−y₂)=f²"
+    ],
+    "en": [
+      "If \\(L\\) is linear and \\(Ly_1=f,\\ Ly_2=f\\), which equation does \\(y_1-y_2\\) satisfy?",
+      "By linearity, the difference of the right-hand sides is \\(f-f\\).",
+      "\\(L(y_1-y_2)=0\\)",
+      "\\(L(y_1-y_2)=2f\\)",
+      "\\(L(y_1-y_2)=f^2\\)"
+    ]
+  },
+  "ode-series.legacy-1": {
+    "source": [
+      "y″+y=0에 y=Σaₙxⁿ을 대입한 점화식은?",
+      "y″의 xⁿ 계수는 (n+2)(n+1)aₙ₊₂이다.",
+      "aₙ₊₂=−aₙ/((n+2)(n+1))",
+      "aₙ₊₂=−aₙ",
+      "aₙ₊₁=aₙ/(n+1)"
+    ],
+    "en": [
+      "What recurrence results from substituting \\(y=\\sum_n a_nx^n\\) into \\(y''+y=0\\)?",
+      "The coefficient of \\(x^n\\) in \\(y''\\) is \\((n+2)(n+1)a_{n+2}\\).",
+      "\\(a_{n+2}=-a_n/((n+2)(n+1))\\)",
+      "\\(a_{n+2}=-a_n\\)",
+      "\\(a_{n+1}=a_n/(n+1)\\)"
+    ]
+  },
+  "ode-series.legacy-2": {
+    "source": [
+      "y″=xy, y(0)=1, y′(0)=0에서 x³의 계수는?",
+      "y‴(0)=y(0)+0·y′(0)=1이고 3!로 나눈다.",
+      "1/6",
+      "1/3",
+      "0"
+    ],
+    "en": [
+      "For \\(y''=xy,\\ y(0)=1,\\ y'(0)=0\\), what is the coefficient of \\(x^3\\)?",
+      "We have \\(y'''(0)=y(0)+0\\cdot y'(0)=1\\), and divide by \\(3!\\).",
+      "\\(1/6\\)",
+      "\\(1/3\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ode-series.legacy-3": {
+    "source": [
+      "x²y″+xy′−4y=0에서 y=xʳ의 지표방정식은?",
+      "r(r−1)+r−4를 정리한다.",
+      "r²−4=0",
+      "r²+r−4=0",
+      "r(r−1)−4=0"
+    ],
+    "en": [
+      "What is the indicial equation obtained from \\(y=x^r\\) in \\(x^2y''+xy'-4y=0\\)?",
+      "Simplify \\(r(r-1)+r-4\\).",
+      "\\(r^2-4=0\\)",
+      "\\(r^2+r-4=0\\)",
+      "\\(r(r-1)-4=0\\)"
+    ]
+  },
+  "ode-series.legacy-4": {
+    "source": [
+      "표준형 y″+p(x)y′+q(x)y=0에서 x=0이 보통점인 충분조건은?",
+      "계수가 그 점에서 해석적이면 보통점 멱급수 전개가 가능하다.",
+      "p와 q가 0 부근에서 해석적이다",
+      "p(0)=q(0)=0이다",
+      "p와 q가 서로 같다"
+    ],
+    "en": [
+      "For the standard form \\(y''+p(x)y'+q(x)y=0\\), what is a sufficient condition for \\(x=0\\) to be an ordinary point?",
+      "If the coefficients are analytic at that point, a power series expansion at an ordinary point is possible.",
+      "\\(p\\) and \\(q\\) are analytic near 0.",
+      "\\(p(0)=q(0)=0\\).",
+      "\\(p\\) and \\(q\\) are equal."
+    ]
+  },
+  "ode-series.legacy-5": {
+    "source": [
+      "프로베니우스 해법의 기본 가정 꼴은?",
+      "지표 r을 미정으로 두어 정칙특이점 주위에서 선도 차수를 맞춘다.",
+      "xʳΣaₙxⁿ (a₀≠0)",
+      "e^(rx)만 사용",
+      "Σaₙsin(nx)만 사용"
+    ],
+    "en": [
+      "What is the basic ansatz in the Frobenius method?",
+      "Leave the exponent \\(r\\) undetermined to match the leading order near a regular singular point.",
+      "\\(x^r\\sum_n a_nx^n\\), with \\(a_0\\ne0\\)",
+      "Use only \\(e^{rx}\\)",
+      "Use only \\(\\sum_n a_n\\sin(nx)\\)"
+    ]
+  },
+  "ode-laplace.legacy-1": {
+    "source": [
+      "Y(s)=L{y}(s)라 하면 L{y′}는?",
+      "부분적분의 아랫끝에서 초기값 항이 생긴다.",
+      "sY(s)−y(0)",
+      "sY(s)+y(0)",
+      "Y(s)/s"
+    ],
+    "en": [
+      "If \\(Y(s)=\\mathcal L\\{y\\}(s)\\), what is \\(\\mathcal L\\{y'\\}\\)?",
+      "The initial-value term arises from the lower endpoint in integration by parts.",
+      "\\(sY(s)-y(0)\\)",
+      "\\(sY(s)+y(0)\\)",
+      "\\(Y(s)/s\\)"
+    ]
+  },
+  "ode-laplace.legacy-2": {
+    "source": [
+      "L⁻¹{1/(s+2)}는?",
+      "지수 e^(at)의 변환은 1/(s−a)이다.",
+      "e^(−2t)",
+      "e^(2t)",
+      "2sin t"
+    ],
+    "en": [
+      "What is \\(\\mathcal L^{-1}\\{1/(s+2)\\}\\)?",
+      "The transform of \\(e^{at}\\) is \\(1/(s-a)\\).",
+      "\\(e^{-2t}\\)",
+      "\\(e^{2t}\\)",
+      "\\(2\\sin t\\)"
+    ]
+  },
+  "ode-laplace.legacy-3": {
+    "source": [
+      "y″+4y=0, y(0)=0, y′(0)=1의 변환 Y(s)는?",
+      "변환 후 방정식은 (s²+4)Y=1이다.",
+      "1/(s²+4)",
+      "s/(s²+4)",
+      "1/(s+4)"
+    ],
+    "en": [
+      "What is the transform \\(Y(s)\\) of the solution of \\(y''+4y=0,\\ y(0)=0,\\ y'(0)=1\\)?",
+      "After transformation, the equation is \\((s^2+4)Y=1\\).",
+      "\\(1/(s^2+4)\\)",
+      "\\(s/(s^2+4)\\)",
+      "\\(1/(s+4)\\)"
+    ]
+  },
+  "ode-laplace.legacy-4": {
+    "source": [
+      "a>0이고 u가 단위 계단이면 u(t−a)f(t−a)의 변환은?",
+      "적분의 시작점을 a로 이동해 변수를 바꾼다.",
+      "e^(−as)F(s)",
+      "e^(as)F(s)",
+      "F(s−a)"
+    ],
+    "en": [
+      "If \\(a>0\\) and \\(u\\) is the unit step function, what is the transform of \\(u(t-a)f(t-a)\\)?",
+      "Shift the lower limit of integration to \\(a\\) and change variables.",
+      "\\(e^{-as}F(s)\\)",
+      "\\(e^{as}F(s)\\)",
+      "\\(F(s-a)\\)"
+    ]
+  },
+  "ode-laplace.legacy-5": {
+    "source": [
+      "F(s)G(s)를 역변환하면 시간 영역의 어떤 연산인가?",
+      "두 함수의 합성곱은 ∫₀ᵗ f(t−u)g(u)du이다.",
+      "합성곱",
+      "점별 곱",
+      "도함수의 합"
+    ],
+    "en": [
+      "Taking the inverse transform of \\(F(s)G(s)\\) corresponds to which time-domain operation?",
+      "The convolution of two functions is \\(\\int_0^t f(t-u)g(u)\\,du\\).",
+      "Convolution",
+      "Pointwise multiplication",
+      "Sum of derivatives"
+    ]
+  },
+  "ode-linsys.legacy-1": {
+    "source": [
+      "x′=Ax에서 Av=λv이면 초기값 v에서 출발하는 해는?",
+      "도함수가 A를 곱한 것과 일치하고 t=0에서 v이다.",
+      "e^(λt)v",
+      "e^t λv",
+      "v+λt"
+    ],
+    "en": [
+      "In \\(x'=Ax\\), if \\(Av=\\lambda v\\), what solution starts at the initial value \\(v\\)?",
+      "Its derivative agrees with multiplication by \\(A\\), and its value at \\(t=0\\) is \\(v\\).",
+      "\\(e^{\\lambda t}v\\)",
+      "\\(e^t\\lambda v\\)",
+      "\\(v+\\lambda t\\)"
+    ]
+  },
+  "ode-linsys.legacy-2": {
+    "source": [
+      "A=diag(−2,3), x(0)=(1,2)일 때 둘째 성분은?",
+      "대각계의 둘째 방정식은 x₂′=3x₂이다.",
+      "2e^(3t)",
+      "2e^(−2t)",
+      "3e^(2t)"
+    ],
+    "en": [
+      "If \\(A=\\operatorname{diag}(-2,3)\\) and \\(x(0)=(1,2)\\), what is the second component?",
+      "The second equation of the diagonal system is \\(x_2'=3x_2\\).",
+      "\\(2e^{3t}\\)",
+      "\\(2e^{-2t}\\)",
+      "\\(3e^{2t}\\)"
+    ]
+  },
+  "ode-linsys.legacy-3": {
+    "source": [
+      "기본행렬 Φ(t)의 열은 어떤 성질을 가져야 하나?",
+      "각 열이 해이고 계의 전체 해공간을 생성한다.",
+      "동차계의 선형독립인 해",
+      "항상 단위벡터",
+      "모두 같은 초기값"
+    ],
+    "en": [
+      "What property must the columns of a fundamental matrix \\(\\Phi(t)\\) have?",
+      "Each column is a solution, and the columns span the system's entire solution space.",
+      "Linearly independent solutions of the homogeneous system",
+      "Always unit vectors",
+      "All have the same initial value"
+    ]
+  },
+  "ode-linsys.legacy-4": {
+    "source": [
+      "상수행렬 A에 대해 t=0의 행렬지수 e^(tA)는?",
+      "멱급수에서 0차항만 남는다.",
+      "단위행렬",
+      "영행렬",
+      "A"
+    ],
+    "en": [
+      "For a constant matrix \\(A\\), what is the matrix exponential \\(e^{tA}\\) at \\(t=0\\)?",
+      "Only the degree-zero term of the power series remains.",
+      "The identity matrix",
+      "The zero matrix",
+      "\\(A\\)"
+    ]
+  },
+  "ode-linsys.legacy-5": {
+    "source": [
+      "x′=Ax+b(t)의 해에서 외력이 만드는 항은?",
+      "시각 s의 입력을 e^((t−s)A)로 시각 t까지 전파한다.",
+      "∫₀ᵗe^((t−s)A)b(s)ds",
+      "e^(tA)b(t)",
+      "∫₀ᵗAb(t)ds"
+    ],
+    "en": [
+      "In the solution of \\(x'=Ax+b(t)\\), which term is contributed by the external forcing?",
+      "The input at time \\(s\\) is propagated to time \\(t\\) by \\(e^{(t-s)A}\\).",
+      "\\(\\int_0^t e^{(t-s)A}b(s)\\,ds\\)",
+      "\\(e^{tA}b(t)\\)",
+      "\\(\\int_0^t Ab(t)\\,ds\\)"
+    ]
   }
 });
