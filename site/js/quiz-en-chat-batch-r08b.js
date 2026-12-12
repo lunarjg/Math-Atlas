@@ -1084,5 +1084,383 @@ MA.quizEnglish.register({
       "There is always one more zero than pole",
       "There need not be any poles"
     ]
+  },
+  "fill.holomorphic-bundle.q01": {
+    "source": [
+      "holomorphic vector bundle의 local trivialization에서 transition functions는?",
+      "complex analytic bundle structure이다.",
+      "holomorphic maps to GL_r(C)",
+      "임의 continuous maps only",
+      "항상 constant matrices"
+    ],
+    "en": [
+      "What are the transition functions in local trivializations of a holomorphic vector bundle?",
+      "They encode the complex-analytic bundle structure.",
+      "Holomorphic maps to GL_r(C)",
+      "Merely arbitrary continuous maps",
+      "Always constant matrices"
+    ]
+  },
+  "fill.holomorphic-bundle.q02": {
+    "source": [
+      "holomorphic line bundle의 transition group은?",
+      "rank one complex linear automorphisms이다.",
+      "C×",
+      "C additive",
+      "GL₂(C)"
+    ],
+    "en": [
+      "What is the transition group of a holomorphic line bundle?",
+      "It consists of complex linear automorphisms in rank one.",
+      "C×",
+      "The additive group of C",
+      "GL₂(C)"
+    ]
+  },
+  "fill.holomorphic-bundle.q03": {
+    "source": [
+      "dual holomorphic line bundle L*의 transition functions는 원래 scalar transition g에 대해?",
+      "dual linear maps에서 inverse scalar가 나타난다.",
+      "g⁻¹",
+      "−g",
+      "g²"
+    ],
+    "en": [
+      "If the original scalar transition function is g, what is the corresponding transition function of the dual holomorphic line bundle L*?",
+      "Dual linear maps give the inverse scalar.",
+      "g⁻¹",
+      "−g",
+      "g²"
+    ]
+  },
+  "fill.holomorphic-bundle.q04": {
+    "source": [
+      "holomorphic vector bundle이 holomorphically trivial이라는 뜻은?",
+      "global holomorphic product trivialization과 동치이다.",
+      "global holomorphic frame이 존재",
+      "항상 smooth frame만 존재",
+      "base가 compact"
+    ],
+    "en": [
+      "What does it mean for a holomorphic vector bundle to be holomorphically trivial?",
+      "This is equivalent to a global holomorphic product trivialization.",
+      "There exists a global holomorphic frame",
+      "There always exists only a smooth frame",
+      "The base is compact"
+    ]
+  },
+  "fill.holomorphic-bundle.q05": {
+    "source": [
+      "line bundles L,M의 tensor transition이 각각 g,h이면 L⊗M의 transition은?",
+      "tensor product action이다.",
+      "gh",
+      "g+h",
+      "g−h"
+    ],
+    "en": [
+      "If the transition functions of line bundles L,M are g,h respectively, what is the transition function of L⊗M?",
+      "This follows from the tensor product action.",
+      "gh",
+      "g+h",
+      "g−h"
+    ]
+  },
+  "fill.holomorphic-bundle.q06": {
+    "source": [
+      "L⊗L*는 어떤 holomorphic line bundle인가?",
+      "evaluation pairing이 trivial line bundle을 준다.",
+      "trivial",
+      "항상 nontrivial",
+      "rank two"
+    ],
+    "en": [
+      "What kind of holomorphic line bundle is L⊗L*?",
+      "The evaluation pairing gives the trivial line bundle.",
+      "Trivial",
+      "Always nontrivial",
+      "Rank two"
+    ]
+  },
+  "fill.localizations.q01": {
+    "source": [
+      "commutative ring R에서 multiplicative subset S의 localization S⁻¹R의 원소 표기는?",
+      "S의 원소들을 invert한다.",
+      "r/s, r∈R,s∈S",
+      "r+s만",
+      "R의 모든 subsets"
+    ],
+    "en": [
+      "How are elements of the localization S⁻¹R of a commutative ring R at a multiplicative subset S represented?",
+      "The elements of S are inverted.",
+      "r/s, r∈R,s∈S",
+      "Only r+s",
+      "All subsets of R"
+    ]
+  },
+  "fill.localizations.q02": {
+    "source": [
+      "prime ideal p에서 localization R_p에 사용하는 multiplicative subset은?",
+      "prime ideal의 complement는 multiplicatively closed이다.",
+      "R∖p",
+      "p 자체",
+      "R 전체 항상"
+    ],
+    "en": [
+      "What multiplicative subset is used in the localization R_p at a prime ideal p?",
+      "The complement of a prime ideal is multiplicatively closed.",
+      "R∖p",
+      "p itself",
+      "Always all of R"
+    ]
+  },
+  "fill.localizations.q03": {
+    "source": [
+      "localization map R→S⁻¹R에서 r/1=0이 되는 조건은?",
+      "분수 equivalence relation에서 따른다.",
+      "어떤 s∈S에 대해 sr=0",
+      "r=0이어야만 함",
+      "r이 unit"
+    ],
+    "en": [
+      "Under what condition does r/1=0 in the localization map R→S⁻¹R?",
+      "This follows from the equivalence relation defining fractions.",
+      "sr=0 for some s∈S",
+      "Only if r=0",
+      "r is a unit"
+    ]
+  },
+  "fill.localizations.q04": {
+    "source": [
+      "commutative ring의 localization functor on modules는?",
+      "S⁻¹R은 flat R-module이다.",
+      "exact",
+      "항상 left exact only",
+      "항상 zero"
+    ],
+    "en": [
+      "What property does the localization functor on modules over a commutative ring have?",
+      "S⁻¹R is a flat R-module.",
+      "Exact",
+      "Always only left exact",
+      "Always zero"
+    ]
+  },
+  "fill.localizations.q05": {
+    "source": [
+      "Z를 2의 거듭제곱으로 localize하면 1/8은 포함되는가?",
+      "8이 multiplicative set에 있다.",
+      "그렇다",
+      "아니다",
+      "1/3도 반드시 포함"
+    ],
+    "en": [
+      "Does the localization of Z at the powers of 2 contain 1/8?",
+      "The multiplicative set contains 8.",
+      "Yes",
+      "No",
+      "It must also contain 1/3"
+    ]
+  },
+  "fill.localizations.q06": {
+    "source": [
+      "R domain이고 S가 0을 포함하지 않으면 localization map은?",
+      "sr=0에서 s≠0이면 r=0이다.",
+      "injective",
+      "항상 surjective",
+      "zero map"
+    ],
+    "en": [
+      "If R is a domain and S does not contain 0, what property does the localization map have?",
+      "If sr=0 and s≠0, then r=0.",
+      "Injective",
+      "Always surjective",
+      "The zero map"
+    ]
+  },
+  "fill.dedekind.q01": {
+    "source": [
+      "field가 아닌 Dedekind domain의 표준 정의 중 하나는?",
+      "세 가지 조건을 결합한다.",
+      "Noetherian integrally closed domain of Krull dimension 1",
+      "모든 finite rings",
+      "모든 local Artinian rings"
+    ],
+    "en": [
+      "What is one standard definition of a Dedekind domain that is not a field?",
+      "It combines three conditions.",
+      "A Noetherian integrally closed domain of Krull dimension 1",
+      "Any finite ring",
+      "Any local Artinian ring"
+    ]
+  },
+  "fill.dedekind.q02": {
+    "source": [
+      "fractional ideal I of a domain R with fraction field K의 조건은?",
+      "공통 분모를 제거할 수 있다.",
+      "nonzero R-submodule of K이며 어떤 d≠0에 대해 dI⊂R",
+      "K의 arbitrary subset",
+      "반드시 principal ideal"
+    ],
+    "en": [
+      "What conditions define a fractional ideal I of a domain R with fraction field K?",
+      "A common denominator can be cleared.",
+      "A nonzero R-submodule of K such that dI⊂R for some d≠0",
+      "An arbitrary subset of K",
+      "Necessarily a principal ideal"
+    ]
+  },
+  "fill.dedekind.q03": {
+    "source": [
+      "nonzero fractional ideal의 inverse I⁻¹의 표준 정의는?",
+      "ideal multiplication의 inverse 후보이다.",
+      "{x∈K:xI⊂R}",
+      "{1/a:a∈I}만",
+      "K∖I"
+    ],
+    "en": [
+      "What is the standard definition of the inverse I⁻¹ of a nonzero fractional ideal?",
+      "It is the candidate for an inverse under ideal multiplication.",
+      "{x∈K:xI⊂R}",
+      "Only {1/a:a∈I}",
+      "K∖I"
+    ]
+  },
+  "fill.dedekind.q04": {
+    "source": [
+      "Dedekind domain의 nonzero proper integral ideals는?",
+      "unique ideal factorization이다.",
+      "nonzero prime ideals의 유일한 유한 곱",
+      "항상 principal",
+      "항상 maximal 하나뿐"
+    ],
+    "en": [
+      "How do nonzero proper integral ideals of a Dedekind domain factor?",
+      "This is unique ideal factorization.",
+      "As a unique finite product of nonzero prime ideals",
+      "They are always principal",
+      "They always consist of just one maximal ideal"
+    ]
+  },
+  "fill.dedekind.q05": {
+    "source": [
+      "Z에서 ideal (12)의 prime-ideal factorization은?",
+      "12=2²·3이다.",
+      "(2)²(3)",
+      "(2)(3)²",
+      "(12) 자체 prime"
+    ],
+    "en": [
+      "What is the prime-ideal factorization of (12) in Z?",
+      "We have 12=2²·3.",
+      "(2)²(3)",
+      "(2)(3)²",
+      "(12) itself is prime"
+    ]
+  },
+  "fill.dedekind.q06": {
+    "source": [
+      "Dedekind domain의 nonzero fractional ideal I에 대해 II⁻¹은?",
+      "모든 nonzero fractional ideal이 invertible이다.",
+      "R",
+      "I",
+      "0"
+    ],
+    "en": [
+      "For a nonzero fractional ideal I of a Dedekind domain, what is II⁻¹?",
+      "Every nonzero fractional ideal is invertible.",
+      "R",
+      "I",
+      "0"
+    ]
+  },
+  "fill.poisson-process.q01": {
+    "source": [
+      "rate λ>0 Poisson process N_t에서 t≥s인 increment N_t−N_s의 law는?",
+      "stationary independent Poisson increments이다.",
+      "Poisson(λ(t−s))",
+      "Normal(0,t−s)",
+      "Bernoulli(λ) 항상"
+    ],
+    "en": [
+      "For a Poisson process N_t of rate λ>0, what is the distribution of the increment N_t−N_s when t≥s?",
+      "The process has stationary independent Poisson increments.",
+      "Poisson(λ(t−s))",
+      "Normal(0,t−s)",
+      "Always Bernoulli(λ)"
+    ]
+  },
+  "fill.poisson-process.q02": {
+    "source": [
+      "counting process의 paths는 어떤 값을 갖는가?",
+      "event 수를 누적한다.",
+      "nonnegative integers이며 nondecreasing",
+      "모든 실수와 strictly decreasing",
+      "항상 continuous nonconstant"
+    ],
+    "en": [
+      "What values do the paths of a counting process take, and how do they evolve?",
+      "The number of events accumulates.",
+      "Nonnegative integer values, with nondecreasing paths",
+      "All real values, with strictly decreasing paths",
+      "Always continuous and nonconstant"
+    ]
+  },
+  "fill.poisson-process.q03": {
+    "source": [
+      "homogeneous Poisson process의 interarrival times의 law는?",
+      "independent stationary increments에서 exponential waiting times를 얻는다.",
+      "i.i.d. exponential(rate λ)",
+      "i.i.d. uniform(0,1)",
+      "항상 deterministic"
+    ],
+    "en": [
+      "What is the distribution of the interarrival times of a homogeneous Poisson process?",
+      "Independent stationary increments give exponential waiting times.",
+      "i.i.d. exponential random variables (rate λ)",
+      "i.i.d. uniform(0,1) random variables",
+      "Always deterministic"
+    ]
+  },
+  "fill.poisson-process.q04": {
+    "source": [
+      "independent rate λ,μ Poisson processes의 sum은?",
+      "independent Poisson variables가 합에서 parameter를 더한다.",
+      "rate λ+μ Poisson process",
+      "rate λμ 항상",
+      "Brownian motion"
+    ],
+    "en": [
+      "What is the sum of independent Poisson processes of rates λ and μ?",
+      "The parameters of independent Poisson random variables add when they are summed.",
+      "A Poisson process of rate λ+μ",
+      "Always a process of rate λμ",
+      "Brownian motion"
+    ]
+  },
+  "fill.poisson-process.q05": {
+    "source": [
+      "rate 3 process의 N_2 expectation은?",
+      "λt=3·2이다."
+    ],
+    "en": [
+      "What is the expectation of N_2 for a Poisson process of rate 3?",
+      "We have λt=3·2."
+    ]
+  },
+  "fill.poisson-process.q06": {
+    "source": [
+      "rate 2 process에서 첫 arrival이 time 3보다 늦을 확률은?",
+      "P(N_3=0)=exp(−2·3)이다.",
+      "e⁻⁶",
+      "1−e⁻⁶",
+      "e⁻³"
+    ],
+    "en": [
+      "For a Poisson process of rate 2, what is the probability that the first arrival occurs after time 3?",
+      "We have P(N_3=0)=exp(−2·3).",
+      "e⁻⁶",
+      "1−e⁻⁶",
+      "e⁻³"
+    ]
   }
 });
