@@ -108,15 +108,21 @@ const skipTitle = require('./skip-title.cjs');
     for (const [id, bonus] of [[field,100],[field,100]]) {
       await enter(id,firstField);
       assert.match(await dialog.locator('[role=timer]').textContent(),firstField?/^(119|120)초/:/^(59|60)초/);
-      const seen = new Set();
-      for (let i=0; i<15; i++) {
+      // Advanced questions can revisit a book before all 13 seals appear.
+      const seen = new Set(), books = new Set();
+      for (let i=0; ; i++) {
+        const book=await dialog.locator('.quiz').getAttribute('data-book');
+        assert.ok(book);
+        books.add(book);
+        const won=i+1>=15 && books.size===13;
         const q = await answer(page);
+        assert.ok(!seen.has(q.prompt));
         seen.add(q.prompt);
-        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+Math.min(i+1,13)+'/13');
+        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+books.size+'/13');
         assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1)+'/15');
-        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===14?'victory':'active');
-        assert.equal((await hp('enemy'))==='보스 HP 0',i===14);
-        if (i===14) {
+        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),won?'victory':'active');
+        assert.equal((await hp('enemy'))==='보스 HP 0',won);
+        if (won) {
           assert.equal(await unlock.count(),0,'no region toast behind victory');
           if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
           else assert.equal(await dialog.locator('.mastery-gain').count(),0);
@@ -124,6 +130,7 @@ const skipTitle = require('./skip-title.cjs');
           await shot(id);
         }
         await next();
+        if (won) break;
       }
       assert.equal(await dialog.count(),0);
       if (firstField) {
@@ -133,7 +140,8 @@ const skipTitle = require('./skip-title.cjs');
         await shot('unlock-exit');
       } else assert.equal(await unlock.count(),0,'no repeat on rematch');
       firstField=false;
-      assert.equal(seen.size,15);
+      assert.ok(seen.size>=15);
+      assert.equal(books.size,13);
       assert.equal(await total(),xp+bonus);
       assert.equal(await card(area).locator('button').count(),0);
       await page.waitForFunction(()=>MA.app.world.books.has('pugh'));

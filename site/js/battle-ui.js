@@ -68,7 +68,7 @@ MA.battleUI = (() => {
         h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), MA.mathText.render(shown(q,'choice',choice)))));
     const timer = state.bossId ? h('strong', {role:'timer'}) : null;
-    const body = h('div', {class:'quiz', 'data-question':q.id}, stats(state), arena.canvas,
+    const body = h('div', {class:'quiz', 'data-question':q.id, 'data-book':q.bookId}, stats(state), arena.canvas,
       h('p', {class:'battle-source'}, timer,
         q.difficulty ? h('strong',null,[null,tr('기초','Easy'),tr('중급','Medium'),tr('심화','Hard')][q.difficulty]+' · ') : null, source),
       MA.mathText.cyclicNotation(q) ? h('p', {class:'setting-help'}, MA.mathText.render(tr('표기: \\(C_n\\)은 order가 \\(n\\)인 cyclic group을 뜻합니다.', 'Notation: \\(C_n\\) denotes a cyclic group of order \\(n\\).'))) : null, group);
