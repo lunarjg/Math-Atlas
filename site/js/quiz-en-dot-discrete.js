@@ -5040,5 +5040,1125 @@ MA.quizEnglish.register({
       "\\(\\log n\\)",
       "\\(n^2\\)"
     ]
+  },
+  "di-circuits.legacy-1": {
+    "source": [
+      "논리 회로의 깊이는 어떤 양인가?",
+      "가장 긴 계산 의존 사슬이 병렬 계산 단계의 하한이 된다.",
+      "입력에서 출력까지 경로의 최대 게이트 수",
+      "게이트 총수",
+      "출력 비트 수"
+    ],
+    "en": [
+      "What is the depth of a Boolean circuit?",
+      "The longest chain of dependencies gives a lower bound on the number of parallel computation steps.",
+      "The maximum number of gates on an input-to-output path",
+      "The total number of gates",
+      "The number of output bits"
+    ]
+  },
+  "di-circuits.legacy-2": {
+    "source": [
+      "입력 제한에서 변수 x를 0으로 고정했다. x∧y 게이트의 간소화 결과는?",
+      "AND의 한 입력이 0이면 다른 입력과 무관하게 출력이 0이다.",
+      "0",
+      "y",
+      "1"
+    ],
+    "en": [
+      "Under a restriction that fixes \\(x=0\\), what does the gate \\(x\\land y\\) simplify to?",
+      "An AND gate with a zero input outputs zero regardless of the other input.",
+      "\\(0\\)",
+      "\\(y\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-circuits.legacy-3": {
+    "source": [
+      "n비트 패리티에서 일부 입력을 상수로 고정하면 남는 함수는?",
+      "고정된 1의 개수의 홀짝만 전체 결과를 뒤집는다.",
+      "남은 비트들의 패리티 또는 그 부정",
+      "항상 상수 0",
+      "항상 남은 비트들의 AND"
+    ],
+    "en": [
+      "If some inputs of the \\(n\\)-bit parity function are fixed to constants, what function remains?",
+      "The output is flipped exactly when an odd number of inputs are fixed to \\(1\\).",
+      "The parity of the remaining bits or its negation",
+      "Always the constant \\(0\\)",
+      "Always the AND of the remaining bits"
+    ]
+  },
+  "di-circuits.legacy-4": {
+    "source": [
+      "입력 팬인이 2인 회로에서 깊이 d인 한 게이트가 의존할 수 있는 입력 수의 상한은?",
+      "한 층을 거슬러 올라갈 때 가능한 선행 게이트 수가 최대 두 배가 된다.",
+      "2ᵈ",
+      "d",
+      "항상 2"
+    ],
+    "en": [
+      "In a circuit of fan-in at most \\(2\\), how many inputs can a gate at depth \\(d\\) depend on at most?",
+      "Tracing the dependencies back one layer can at most double the number of predecessors.",
+      "\\(2^d\\)",
+      "\\(d\\)",
+      "Always \\(2\\)"
+    ]
+  },
+  "di-circuits.legacy-5": {
+    "source": [
+      "무작위 제한을 이용한 회로 하계에서 기대하는 대조는?",
+      "같은 제한 뒤 두 표현의 복잡도가 양립하지 않음을 이용한다.",
+      "가정한 작은 회로는 단순해지고 목표 함수는 여전히 복잡하다",
+      "작은 회로만 모든 입력을 보존한다",
+      "제한이 회로의 게이트 수를 반드시 늘린다"
+    ],
+    "en": [
+      "What contrast is sought in a circuit lower bound based on random restrictions?",
+      "After applying the same restriction, the complexity of the simplified circuit is incompatible with that of the target function.",
+      "The purported small circuit simplifies, but the target function remains complex.",
+      "Only a small circuit preserves every input.",
+      "A restriction necessarily increases the number of gates."
+    ]
+  },
+  "di-discrepancy.legacy-1": {
+    "source": [
+      "집합 S에서 +1이 6개, −1이 4개일 때 S의 절댓값 불일치는?",
+      "색의 합 6−4의 절댓값이다.",
+      "2",
+      "10",
+      "4"
+    ],
+    "en": [
+      "A set \\(S\\) has six elements colored \\(+1\\) and four colored \\(-1\\). What is its absolute discrepancy?",
+      "It is the absolute value of the color sum \\(6-4\\).",
+      "\\(2\\)",
+      "\\(10\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-discrepancy.legacy-2": {
+    "source": [
+      "세 원소 집합을 ±1로 칠할 때 그 집합에서 가능한 최소 절댓값 불일치는?",
+      "홀수 개의 홀수 합은 홀수이고 두 색을 2대1로 나누면 1이다.",
+      "1",
+      "0",
+      "2"
+    ],
+    "en": [
+      "For a three-element set colored with \\(\\pm1\\), what is the smallest possible absolute discrepancy?",
+      "A sum of three odd numbers is odd, and a two-to-one split gives absolute value \\(1\\).",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(2\\)"
+    ]
+  },
+  "di-discrepancy.legacy-3": {
+    "source": [
+      "집합족의 불일치를 정의할 때 최적화 순서는?",
+      "하나의 색칠로 최악의 집합 오차를 작게 만든다.",
+      "색칠에 대해 최소, 각 색칠에서는 집합에 대해 최대",
+      "색칠과 집합 모두 최소",
+      "집합 개수만 최대"
+    ],
+    "en": [
+      "In which order is the discrepancy of a set family optimized?",
+      "Choose one coloring to make the worst imbalance over the sets as small as possible.",
+      "Minimize over colorings the maximum over sets for each coloring.",
+      "Minimize over both colorings and sets.",
+      "Maximize only the number of sets."
+    ]
+  },
+  "di-discrepancy.legacy-4": {
+    "source": [
+      "독립 공정 ±1 색을 붙인 k개 원소의 색 합의 분산은?",
+      "각 항은 평균 0, 분산 1이고 서로 독립이다.",
+      "k",
+      "k²",
+      "0"
+    ],
+    "en": [
+      "What is the variance of the color sum of \\(k\\) independent fair \\(\\pm1\\) colors?",
+      "Each independent term has mean zero and variance one.",
+      "\\(k\\)",
+      "\\(k^2\\)",
+      "\\(0\\)"
+    ]
+  },
+  "di-discrepancy.legacy-5": {
+    "source": [
+      "행은 집합, 열은 원소인 발생행렬 A에서 색 벡터 χ의 집합별 합을 담는 것은?",
+      "각 행과 색 벡터의 내적이 해당 집합의 불균형이다.",
+      "Aχ",
+      "A의 행렬식",
+      "χ의 원소 개수"
+    ],
+    "en": [
+      "In an incidence matrix \\(A\\) with rows indexed by sets and columns by elements, what gives the per-set sums of a coloring vector \\(\\chi\\)?",
+      "The dot product of each row with \\(\\chi\\) is the signed imbalance of that set.",
+      "\\(A\\chi\\)",
+      "The determinant of \\(A\\)",
+      "The number of entries of \\(\\chi\\)"
+    ]
+  },
+  "di-epsilon-net.legacy-1": {
+    "source": [
+      "유한 확률공간에서 ε-그물이 모든 범위 R에 대해 해야 할 일은?",
+      "무거운 범위를 빠뜨리지 않는 표본이다.",
+      "측도 ε 이상인 모든 R을 적어도 한 번 만난다",
+      "모든 R의 모든 원소를 담는다",
+      "정확히 ε개의 점만 뽑는다"
+    ],
+    "en": [
+      "What must an \\(\\varepsilon\\)-net do in a finite probability space with a family of ranges?",
+      "The sample must hit every range with sufficiently large measure.",
+      "Meet every range \\(R\\) of measure at least \\(\\varepsilon\\).",
+      "Contain every element of every range \\(R\\).",
+      "Contain exactly \\(\\varepsilon\\) points."
+    ]
+  },
+  "di-epsilon-net.legacy-2": {
+    "source": [
+      "측도가 ε인 고정 범위를 독립 표본 m개가 모두 놓칠 확률은?",
+      "각 표본이 밖에 있을 확률을 곱한다.",
+      "(1−ε)ᵐ",
+      "εᵐ",
+      "1−(1−ε)ᵐ"
+    ],
+    "en": [
+      "What is the probability that \\(m\\) independent draws all miss a fixed range of measure \\(\\varepsilon\\)?",
+      "Multiply the probabilities that each draw lands outside the range.",
+      "\\((1-\\varepsilon)^m\\)",
+      "\\(\\varepsilon^m\\)",
+      "\\(1-(1-\\varepsilon)^m\\)"
+    ]
+  },
+  "di-epsilon-net.legacy-3": {
+    "source": [
+      "수직선 위의 모든 구간이 두 서로 다른 점을 산산이 나눌 수 있는 이유는?",
+      "빈집합, 각 한 점, 두 점 모두를 각각 실현할 수 있다.",
+      "각 부분집합을 어떤 구간과의 교집합으로 얻는다",
+      "두 점 사이에 유한한 구간만 있다",
+      "모든 구간이 두 점을 모두 담는다"
+    ],
+    "en": [
+      "Why can the family of intervals on the real line shatter two distinct points?",
+      "Intervals can select neither point, either point alone, or both.",
+      "Every subset of the two points can be realized by intersecting them with an interval.",
+      "There are only finitely many intervals between them.",
+      "Every interval contains both points."
+    ]
+  },
+  "di-epsilon-net.legacy-4": {
+    "source": [
+      "수직선 위 구간들의 VC 차원은?",
+      "두 점은 분쇄할 수 있지만 세 점에서는 양 끝만 포함하는 구간이 없다.",
+      "2",
+      "3",
+      "1"
+    ],
+    "en": [
+      "What is the VC dimension of intervals on the real line?",
+      "Intervals shatter two points, but cannot select only the two extreme points of any three-point set.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-epsilon-net.legacy-5": {
+    "source": [
+      "각각의 측도가 ε 이상인 범위 N개를 표본 m개로 맞히려 한다. 어떤 조건이면 가능한 표본이 존재하는가?",
+      "범위 하나라도 놓칠 확률을 합집합 상계로 제한한다.",
+      "N(1−ε)ᵐ<1",
+      "Nε>1이면 무조건",
+      "m<ε"
+    ],
+    "en": [
+      "We want \\(m\\) samples that hit each of \\(N\\) ranges of measure at least \\(\\varepsilon\\). What suffices to guarantee such a sample exists?",
+      "Use the union bound on the probability of missing at least one range.",
+      "\\(N(1-\\varepsilon)^m<1\\)",
+      "It always suffices that \\(N\\varepsilon>1\\).",
+      "\\(m<\\varepsilon\\)"
+    ]
+  },
+  "di-entropy.legacy-1": {
+    "source": [
+      "공정한 네 값 중 하나를 내는 변수의 샤논 엔트로피는? 로그 밑은 2다.",
+      "균등 N값의 엔트로피는 log₂N이다.",
+      "2비트",
+      "4비트",
+      "1비트"
+    ],
+    "en": [
+      "What is the base-two Shannon entropy of a variable uniformly distributed on four outcomes?",
+      "A uniform variable on \\(N\\) outcomes has entropy \\(\\log_2 N\\).",
+      "\\(2\\) bits",
+      "\\(4\\) bits",
+      "\\(1\\) bit"
+    ]
+  },
+  "di-entropy.legacy-2": {
+    "source": [
+      "이산 확률변수 X,Y가 독립일 때 H(X,Y)는?",
+      "결합 확률이 곱이어서 음의 로그가 합이 된다.",
+      "H(X)+H(Y)",
+      "H(X)H(Y)",
+      "max(H(X),H(Y))"
+    ],
+    "en": [
+      "For independent discrete random variables \\(X\\) and \\(Y\\), what is \\(H(X,Y)\\)?",
+      "The joint probability factors, so the negative log of the joint probability is a sum.",
+      "\\(H(X)+H(Y)\\)",
+      "\\(H(X)H(Y)\\)",
+      "\\(\\max(H(X),H(Y))\\)"
+    ]
+  },
+  "di-entropy.legacy-3": {
+    "source": [
+      "이진 접두 부호의 길이가 1,2,2일 때 크라프트 합은?",
+      "2⁻¹+2⁻²+2⁻²=1이다.",
+      "1",
+      "3/2",
+      "3/4"
+    ],
+    "en": [
+      "What is the Kraft sum for a binary prefix code with codeword lengths \\(1,2,2\\)?",
+      "\\(2^{-1}+2^{-2}+2^{-2}=1\\).",
+      "\\(1\\)",
+      "\\(\\frac32\\)",
+      "\\(\\frac34\\)"
+    ]
+  },
+  "di-entropy.legacy-4": {
+    "source": [
+      "엔트로피 연쇄 법칙에서 H(X,Y)−H(X)는?",
+      "X를 알고 난 뒤 추가로 필요한 Y의 평균 정보량이다.",
+      "H(Y ∣ X)",
+      "H(X ∣ Y)",
+      "항상 0"
+    ],
+    "en": [
+      "By the entropy chain rule, what is \\(H(X,Y)-H(X)\\)?",
+      "It is the average additional information needed about \\(Y\\) after learning \\(X\\).",
+      "\\(H(Y\\mid X)\\)",
+      "\\(H(X\\mid Y)\\)",
+      "Always \\(0\\)"
+    ]
+  },
+  "di-entropy.legacy-5": {
+    "source": [
+      "균등한 숨은 값이 8가지인 스무고개에서 예/아니오 질문의 최악 횟수 하한은?",
+      "깊이 2의 이진 결정트리는 최대 4개 결말만 구별한다.",
+      "3",
+      "2",
+      "8"
+    ],
+    "en": [
+      "Eight equally likely hidden values are possible. What lower bound holds for the worst-case number of yes-or-no questions needed to identify the value?",
+      "A binary decision tree of depth two can distinguish at most four outcomes.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-derandom.legacy-1": {
+    "source": [
+      "조건부 기댓값 방법으로 목적함수를 최대화할 때 다음 비트는 어떻게 고르는가?",
+      "현재 평균이 두 자식 평균의 가중평균이라 적어도 하나는 그 이상이다.",
+      "현재 조건부 평균 이상인 자식 분기를 선택",
+      "무조건 0을 선택",
+      "조건부 평균보다 작은 분기만 선택"
+    ],
+    "en": [
+      "How do you choose the next bit when maximizing an objective by the method of conditional expectations?",
+      "The current value is a weighted average of the two branch values, so at least one is no smaller.",
+      "Choose a branch whose conditional expectation is at least the current one.",
+      "Always choose \\(0\\).",
+      "Choose only branches with smaller conditional expectation."
+    ]
+  },
+  "di-derandom.legacy-2": {
+    "source": [
+      "무작위 절단에서 변 수의 절반을 얻는 기대값 증명을 결정적으로 바꾸려 한다. 새 정점의 색 선택 기준은?",
+      "조건부 목적값을 유지하면 모든 색을 정한 뒤에도 초기 평균 이상이다.",
+      "기대 절단 크기가 줄지 않는 색",
+      "이미 칠한 첫 정점과 같은 색",
+      "항상 빨강"
+    ],
+    "en": [
+      "A random cut crosses half the edges on average. To derandomize the proof, how should you color the next vertex?",
+      "Preserving the conditional objective ensures that the final cut is at least as large as the initial expectation.",
+      "Choose a color that does not decrease the conditional expected cut size.",
+      "Use the color of the first vertex colored.",
+      "Always choose red."
+    ]
+  },
+  "di-derandom.legacy-3": {
+    "source": [
+      "비음수 실패 개수의 초기 조건부 기댓값이 0.8이고 매 선택마다 늘지 않는다. 선택을 마친 실패 개수는?",
+      "최종 조건부 평균은 실제 정수값과 같아서 1보다 작다.",
+      "0",
+      "1",
+      "0.8"
+    ],
+    "en": [
+      "The initial expected number of failures is \\(0.8\\), and each choice leaves the conditional expectation no larger. How many failures are there once all choices are fixed?",
+      "The final conditional expectation equals the actual count, an integer less than one.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(0.8\\)"
+    ]
+  },
+  "di-derandom.legacy-4": {
+    "source": [
+      "결정적 다항 시간 알고리즘을 얻으려면 조건부 평균 비교에 어떤 계산 조건이 필요한가?",
+      "존재 증명과 달리 각 선택을 실제로 할 수 있어야 한다.",
+      "각 분기에서 효율적으로 계산하거나 보수적 추정량을 갱신할 수 있어야 한다",
+      "분기가 반드시 한 개뿐이어야 한다",
+      "조건부 평균이 항상 정수여야 한다"
+    ],
+    "en": [
+      "What computational condition on the branch comparisons is needed for a polynomial-time deterministic algorithm?",
+      "Unlike an existence proof, an algorithm must carry out each choice efficiently.",
+      "The conditional expectation can be computed efficiently for each branch, or an appropriate conservative estimator can be updated efficiently.",
+      "There must be only one branch.",
+      "The conditional expectation must always be an integer."
+    ]
+  },
+  "di-derandom.legacy-5": {
+    "source": [
+      "유한 표본공간 전체가 다항 크기이고 각 결과의 목적값을 다항 시간에 구한다. 평균 이상의 해를 찾는 방법은?",
+      "최댓값은 평균 이상이며 전체 조사도 다항 시간이다.",
+      "모든 결과를 조사해 최댓값을 선택",
+      "기댓값을 반올림해 해로 출력",
+      "전혀 불가능"
+    ],
+    "en": [
+      "A finite sample space has polynomial size, and each outcome's objective can be evaluated in polynomial time. How can we find an outcome whose value is at least the mean?",
+      "The maximum is at least the average, and exhaustive search takes polynomial time here.",
+      "Evaluate every outcome and choose a maximizer.",
+      "Round the mean and return that as an outcome.",
+      "It is impossible."
+    ]
+  },
+  "di-testing.legacy-1": {
+    "source": [
+      "조밀 그래프 모형에서 삼각형 없음과 ε-멀다는 말의 뜻은?",
+      "크기 정규화는 가능한 정점 쌍의 차수인 n²를 기준으로 한다.",
+      "삼각형을 모두 없애려면 εn² 규모 이상의 인접성 편집이 필요하다",
+      "삼각형이 하나라도 있다",
+      "최소 차수가 ε다"
+    ],
+    "en": [
+      "In the dense graph model, what does it mean to be \\(\\varepsilon\\)-far from triangle-free?",
+      "Distances are normalized on the scale \\(n^2\\), the order of the number of vertex pairs.",
+      "At least on the order of \\(\\varepsilon n^2\\) adjacency edits are needed to remove all triangles.",
+      "There is at least one triangle.",
+      "The minimum degree is \\(\\varepsilon\\)."
+    ]
+  },
+  "di-testing.legacy-2": {
+    "source": [
+      "삼각형 없음에 대한 한쪽 오류 검정기가 거부할 수 있는 확실한 증거는?",
+      "삼각형을 보았으면 원 그래프는 해당 성질을 만족하지 않는다.",
+      "실제로 표본에서 얻은 삼각형",
+      "표본에서 고립점을 봄",
+      "정점의 차수가 2임"
+    ],
+    "en": [
+      "What conclusive evidence can a one-sided-error tester use to reject triangle-freeness?",
+      "Finding a triangle proves the full graph is not triangle-free.",
+      "A triangle found in the sample",
+      "An isolated vertex found in the sample",
+      "A vertex of degree \\(2\\)"
+    ]
+  },
+  "di-testing.legacy-3": {
+    "source": [
+      "무작위 삼중항 하나가 위반을 드러낼 확률이 δ다. 독립적으로 t번 골랐을 때 모두 놓칠 확률은?",
+      "각 시행의 실패 확률을 곱한다.",
+      "(1−δ)ᵗ",
+      "1−δᵗ",
+      "δ/t"
+    ],
+    "en": [
+      "A sampled triple exposes a violation with probability \\(\\delta\\). If you sample independently \\(t\\) times, what is the probability that you miss all violations?",
+      "Multiply the miss probabilities of the \\(t\\) independent trials.",
+      "\\((1-\\delta)^t\\)",
+      "\\(1-\\delta^t\\)",
+      "\\(\\delta/t\\)"
+    ]
+  },
+  "di-testing.legacy-4": {
+    "source": [
+      "성질 검정기의 질의 수가 n과 무관하고 ε에만 의존할 때 무엇을 뜻하는가?",
+      "성질 만족 입력과 충분히 먼 입력을 확률적으로 구별한다.",
+      "고정 정확도에서 거대한 입력의 일부만 검사한다",
+      "모든 위반의 위치를 찾아낸다",
+      "모든 그래프를 오차 없이 분류한다"
+    ],
+    "en": [
+      "What does it mean for a property tester's query count to depend on \\(\\varepsilon\\) but not on \\(n\\)?",
+      "It can distinguish inputs with the property from sufficiently distant inputs probabilistically.",
+      "At a fixed accuracy parameter, it inspects only a small part of a huge input.",
+      "It finds every violation.",
+      "It classifies all graphs without error."
+    ]
+  },
+  "di-testing.legacy-5": {
+    "source": [
+      "삼각형 제거 보조정리가 표본 검정에 주는 연결은?",
+      "편집 거리가 큰 경우 표본에서 잡을 충분한 수의 증거가 있다.",
+      "삼각형 없음과 멀면 양의 비율의 정점 삼중항이 삼각형이다",
+      "모든 삼각형들이 변을 공유한다",
+      "삼각형 하나면 그래프가 ε-멀다"
+    ],
+    "en": [
+      "How does the triangle removal lemma support sample-based testing?",
+      "A large edit distance guarantees enough witnesses to detect one by sampling.",
+      "A graph far from triangle-free has triangles on a positive fraction of its vertex triples.",
+      "All triangles share an edge.",
+      "One triangle makes a graph \\(\\varepsilon\\)-far."
+    ]
+  },
+  "di-electrical.legacy-1": {
+    "source": [
+      "단위 저항 두 개를 직렬로 연결하면 유효 저항은?",
+      "같은 전류가 흐르고 두 전압 강하가 더해진다.",
+      "2",
+      "1/2",
+      "1"
+    ],
+    "en": [
+      "What is the effective resistance of two unit resistors in series?",
+      "The current is the same in both, and their voltage drops add.",
+      "\\(2\\)",
+      "\\(\\frac12\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-electrical.legacy-2": {
+    "source": [
+      "1Ω과 2Ω을 병렬로 연결했을 때 유효 저항은?",
+      "전도도의 합은 1+1/2=3/2 S다.",
+      "2/3Ω",
+      "3Ω",
+      "3/2Ω"
+    ],
+    "en": [
+      "What is the effective resistance of a \\(1\\,\\Omega\\) resistor and a \\(2\\,\\Omega\\) resistor in parallel?",
+      "The conductances add to \\(1+\\frac12=\\frac32\\,\\mathrm{S}\\).",
+      "\\(\\frac23\\,\\Omega\\)",
+      "\\(3\\,\\Omega\\)",
+      "\\(\\frac32\\,\\Omega\\)"
+    ]
+  },
+  "di-electrical.legacy-3": {
+    "source": [
+      "전원이 없는 내부 정점의 전위는 단위 저항 회로망에서 무엇과 같은가?",
+      "키르히호프 전류 법칙과 옴의 법칙을 결합한다.",
+      "이웃 전위의 산술평균",
+      "이웃 전위의 합",
+      "항상 0"
+    ],
+    "en": [
+      "In a unit-resistance network, what is the potential at an interior vertex with no source or sink?",
+      "Combine Kirchhoff's current law with Ohm's law.",
+      "The arithmetic mean of its neighbors' potentials",
+      "The sum of its neighbors' potentials",
+      "Always zero"
+    ]
+  },
+  "di-electrical.legacy-4": {
+    "source": [
+      "단위 저항 삼각형에서 두 꼭짓점 사이 유효 저항은?",
+      "직접 경로 1Ω과 나머지 두 변의 직렬 경로 2Ω이 병렬이다.",
+      "2/3Ω",
+      "1Ω",
+      "1/3Ω"
+    ],
+    "en": [
+      "In a triangle with unit resistance on each edge, what is the effective resistance between two vertices?",
+      "The direct \\(1\\,\\Omega\\) edge is in parallel with a \\(2\\,\\Omega\\) path using the other edges in series.",
+      "\\(\\frac23\\,\\Omega\\)",
+      "\\(1\\,\\Omega\\)",
+      "\\(\\frac13\\,\\Omega\\)"
+    ]
+  },
+  "di-electrical.legacy-5": {
+    "source": [
+      "같은 단자 사이에 양의 전도도를 가진 변을 추가할 때 유효 저항은?",
+      "레일리 단조성 또는 단위 전류 에너지의 최소화로 설명한다.",
+      "증가할 수 없다",
+      "항상 증가한다",
+      "반드시 0이 된다"
+    ],
+    "en": [
+      "How does adding an edge of positive conductance affect the effective resistance between fixed terminals?",
+      "This is Rayleigh monotonicity; it also follows by minimizing the energy of a unit flow.",
+      "It cannot increase.",
+      "It always increases.",
+      "It must become zero."
+    ]
+  },
+  "di-flow.legacy-1": {
+    "source": [
+      "용량이 정수인 최대유량 문제에서 보장되는 것은?",
+      "정수 용량에서는 증대 경로 알고리즘이 정수 유량을 유지할 수 있다.",
+      "모든 변에서 정수인 최대유량이 존재한다",
+      "모든 최대유량이 반드시 정수다",
+      "최대유량이 항상 1이다"
+    ],
+    "en": [
+      "What does integrality of the capacities guarantee in a maximum-flow problem?",
+      "With integer capacities, an augmenting-path algorithm can maintain an integer flow.",
+      "There is a maximum flow integral on every edge.",
+      "Every maximum flow is integral.",
+      "The maximum flow value is always \\(1\\)."
+    ]
+  },
+  "di-flow.legacy-2": {
+    "source": [
+      "어떤 s-t 절단의 순방향 용량 합이 9다. 임의의 실행 가능 유량 값은?",
+      "보존 법칙으로 유량 값은 순방향 흐름에서 역방향 흐름을 뺀 값이다.",
+      "9 이하",
+      "9 이상",
+      "정확히 9"
+    ],
+    "en": [
+      "The forward arcs of an \\(s\\)-\\(t\\) cut have total capacity \\(9\\). What can be said about any feasible flow value?",
+      "By flow conservation, the value equals forward flow across the cut minus backward flow.",
+      "It is at most \\(9\\).",
+      "It is at least \\(9\\).",
+      "It is exactly \\(9\\)."
+    ]
+  },
+  "di-flow.legacy-3": {
+    "source": [
+      "용량 7인 호에 4가 흐른다. 원래 호를 따라 추가 가능한 잔여 용량은?",
+      "정방향 잔여 용량은 원래 용량에서 현재 유량을 뺀 값이다.",
+      "3",
+      "4",
+      "11"
+    ],
+    "en": [
+      "An arc of capacity \\(7\\) carries flow \\(4\\). What is its forward residual capacity?",
+      "Subtract the current flow from the original capacity.",
+      "\\(3\\)",
+      "\\(4\\)",
+      "\\(11\\)"
+    ]
+  },
+  "di-flow.legacy-4": {
+    "source": [
+      "최대유량-최소절단 정리에서 서로 같은 두 값은?",
+      "증대 경로가 사라진 잔여망에서 같은 값의 절단을 얻는다.",
+      "최대 실행 가능 유량과 최소 s-t 절단 용량",
+      "모든 변 용량의 합과 모든 절단 용량",
+      "최장 경로 길이와 최소 차수"
+    ],
+    "en": [
+      "Which two values does the max-flow min-cut theorem equate?",
+      "When no augmenting path remains, the residual network gives a cut of capacity equal to the flow value.",
+      "The maximum feasible flow value and the minimum \\(s\\)-\\(t\\) cut capacity",
+      "The total capacity of all arcs and the sum of all cut capacities",
+      "The longest path length and the minimum degree"
+    ]
+  },
+  "di-flow.legacy-5": {
+    "source": [
+      "단위 용량 유향망의 정수 유량 k에서 순환을 제거한 뒤 추출할 수 있는 것은?",
+      "각 호가 최대 한 단위이므로 경로 분해가 호를 공유하지 않는다.",
+      "서로 호가 겹치지 않는 s-t 경로 k개",
+      "서로 꼭짓점이 겹치지 않는 경로 k개가 항상 존재",
+      "길이 k인 경로 하나"
+    ],
+    "en": [
+      "Given an integer \\(s\\)-\\(t\\) flow of value \\(k\\) in a unit-capacity directed network, what can be extracted after removing cycles?",
+      "Each arc carries at most one unit, so the paths in the flow decomposition do not share arcs.",
+      "\\(k\\) arc-disjoint \\(s\\)-\\(t\\) paths",
+      "Always \\(k\\) vertex-disjoint paths",
+      "One path of length \\(k\\)"
+    ]
+  },
+  "di-extremal.legacy-1": {
+    "source": [
+      "삼각형 없는 단순 그래프의 정점이 8개일 때 최대 변 수는?",
+      "만텔 정리의 ⌊n²/4⌋를 균형 완전이분그래프가 달성한다.",
+      "16",
+      "24",
+      "15"
+    ],
+    "en": [
+      "What is the maximum number of edges in a triangle-free simple graph on eight vertices?",
+      "By Mantel's theorem, a balanced complete bipartite graph attains \\(\\lfloor n^2/4\\rfloor\\).",
+      "\\(16\\)",
+      "\\(24\\)",
+      "\\(15\\)"
+    ]
+  },
+  "di-extremal.legacy-2": {
+    "source": [
+      "Kᵣ₊₁이 없는 n정점 그래프에서 최대 변 수를 달성하는 투란 그래프는?",
+      "부분 안에는 변이 없고 서로 다른 부분은 모두 연결한다.",
+      "부분의 크기 차이가 최대 1인 완전 r부 그래프",
+      "r개의 같은 크기 클릭의 서로소 합",
+      "항상 길이 n의 경로"
+    ],
+    "en": [
+      "Which Turán graph maximizes the number of edges in a \\(K_{r+1}\\)-free graph on \\(n\\) vertices?",
+      "There are no edges within a part, and all pairs in distinct parts are joined.",
+      "The complete \\(r\\)-partite graph whose part sizes differ by at most one",
+      "The disjoint union of \\(r\\) equal-sized cliques",
+      "Always a path of length \\(n\\)"
+    ]
+  },
+  "di-extremal.legacy-3": {
+    "source": [
+      "단순 그래프 G에서 안정집합은 여그래프에서 무엇인가?",
+      "G에서 서로 인접하지 않던 각 정점 쌍이 여그래프에서는 인접한다.",
+      "클릭",
+      "신장 트리",
+      "절단"
+    ],
+    "en": [
+      "What does an independent set in a simple graph \\(G\\) become in its complement?",
+      "Every pair that was nonadjacent in \\(G\\) becomes adjacent in the complement.",
+      "A clique",
+      "A spanning tree",
+      "A cut"
+    ]
+  },
+  "di-extremal.legacy-4": {
+    "source": [
+      "n정점 그래프의 독립수 α와 최소 정점 덮개 크기 τ의 관계는?",
+      "독립집합의 여집합이 정점 덮개이고 역도 성립한다.",
+      "α+τ=n",
+      "ατ=n",
+      "α=τ"
+    ],
+    "en": [
+      "How are the independence number \\(\\alpha\\) and the minimum vertex cover size \\(\\tau\\) related in an \\(n\\)-vertex graph?",
+      "The complement of an independent set is a vertex cover, and conversely.",
+      "\\(\\alpha+\\tau=n\\)",
+      "\\(\\alpha\\tau=n\\)",
+      "\\(\\alpha=\\tau\\)"
+    ]
+  },
+  "di-extremal.legacy-5": {
+    "source": [
+      "완전 3부 그래프 K₂,₃,₃의 최대 클릭 크기는?",
+      "각 부분에서 최대 한 정점을 고르고 세 부분에서 하나씩 고를 수 있다.",
+      "3",
+      "5",
+      "8"
+    ],
+    "en": [
+      "What is the clique number of the complete tripartite graph \\(K_{2,3,3}\\)?",
+      "A clique uses at most one vertex from each part, and choosing one from each works.",
+      "\\(3\\)",
+      "\\(5\\)",
+      "\\(8\\)"
+    ]
+  },
+  "di-spectrum.legacy-1": {
+    "source": [
+      "무향 단순 그래프의 인접행렬이 실수 고유값만 가지는 이유는?",
+      "실대칭행렬에 대한 스펙트럼 정리를 적용한다.",
+      "실대칭행렬이기 때문이다",
+      "모든 성분이 1이기 때문이다",
+      "계수가 정수이면 언제나 그렇다"
+    ],
+    "en": [
+      "Why does the adjacency matrix of a simple undirected graph have only real eigenvalues?",
+      "Apply the spectral theorem for real symmetric matrices.",
+      "It is a real symmetric matrix.",
+      "All of its entries are ones.",
+      "Integer entries alone guarantee real eigenvalues."
+    ]
+  },
+  "di-spectrum.legacy-2": {
+    "source": [
+      "그래프 라플라시안 L=D−A에서 고유값 0의 중복도는?",
+      "이차형식 Σ(xᵤ−xᵥ)²가 0인 벡터는 각 성분에서 상수다.",
+      "연결 성분 수",
+      "변 수",
+      "홀수 차수 정점 수"
+    ],
+    "en": [
+      "What is the multiplicity of \\(0\\) as an eigenvalue of the graph Laplacian \\(L=D-A\\)?",
+      "The quadratic form \\(\\sum_{uv\\in E}(x_u-x_v)^2\\) vanishes exactly on vectors constant on each component.",
+      "The number of connected components",
+      "The number of edges",
+      "The number of vertices of odd degree"
+    ]
+  },
+  "di-spectrum.legacy-3": {
+    "source": [
+      "단순 그래프의 인접행렬 A에서 tr(A²)는?",
+      "정점에서 이웃으로 갔다 돌아오는 길이 2 닫힌 보행을 센다.",
+      "변 수의 두 배",
+      "삼각형 수의 세 배",
+      "정점 수"
+    ],
+    "en": [
+      "For the adjacency matrix \\(A\\) of a simple graph, what is \\(\\operatorname{tr}(A^2)\\)?",
+      "It counts closed walks of length two, traversing an edge and immediately returning.",
+      "Twice the number of edges",
+      "Three times the number of triangles",
+      "The number of vertices"
+    ]
+  },
+  "di-spectrum.legacy-4": {
+    "source": [
+      "군 Γ의 무향 케일리 그래프에서 S=S⁻¹이고 항등원이 S에 없으며 변이 g와 gs를 잇는다. 모든 정점의 차수는?",
+      "g에 서로 다른 생성원 s를 오른쪽에서 곱한 이웃들은 서로 다르다.",
+      "S의 원소 수",
+      "Γ의 원소 수",
+      "군 중심의 크기"
+    ],
+    "en": [
+      "In the undirected Cayley graph of \\(\\Gamma\\), let \\(S=S^{-1}\\) exclude the identity, with edges joining \\(g\\) to \\(gs\\) for \\(s\\in S\\). What is the degree of each vertex?",
+      "Right multiplication of \\(g\\) by different elements of \\(S\\) gives distinct neighbors.",
+      "The cardinality of \\(S\\)",
+      "The cardinality of \\(\\Gamma\\)",
+      "The order of the center of \\(\\Gamma\\)"
+    ]
+  },
+  "di-spectrum.legacy-5": {
+    "source": [
+      "그래프 자기동형에 대응하는 치환행렬 P와 인접행렬 A는 어떤 관계인가?",
+      "정점 이름을 바꾸어도 인접성이 보존된다.",
+      "PAPᵀ=A",
+      "P+A=0",
+      "P=A²"
+    ],
+    "en": [
+      "How are the permutation matrix \\(P\\) of a graph automorphism and the adjacency matrix \\(A\\) related?",
+      "Relabeling by the automorphism preserves adjacency.",
+      "\\(PAP^{\\mathsf T}=A\\)",
+      "\\(P+A=0\\)",
+      "\\(P=A^2\\)"
+    ]
+  },
+  "di-walk.legacy-1": {
+    "source": [
+      "연결된 유한 무향 그래프의 단순 무작위 보행에서 정점 v의 정상확률은?",
+      "각 유향 변의 정상확률 흐름이 역방향과 같다.",
+      "deg(v)/(2m), m은 변 수",
+      "항상 1/n",
+      "1/deg(v)"
+    ],
+    "en": [
+      "For simple random walk on a finite connected undirected graph with \\(m>0\\) edges, what is the stationary probability at vertex \\(v\\)?",
+      "Each directed edge has the same stationary probability flow as its reverse.",
+      "\\(\\deg(v)/(2m)\\)",
+      "Always \\(1/n\\)",
+      "\\(1/\\deg(v)\\)"
+    ]
+  },
+  "di-walk.legacy-2": {
+    "source": [
+      "정점 4개의 경로에서 끝점의 정상확률은?",
+      "전체 차수 합은 6이고 끝점의 차수는 1이다.",
+      "1/6",
+      "1/4",
+      "1/3"
+    ],
+    "en": [
+      "What is the stationary probability of an endpoint of a four-vertex path under simple random walk?",
+      "The total degree is six, and each endpoint has degree one.",
+      "\\(\\frac16\\)",
+      "\\(\\frac14\\)",
+      "\\(\\frac13\\)"
+    ]
+  },
+  "di-walk.legacy-3": {
+    "source": [
+      "변이 적어도 하나인 연결 이분 그래프에서 비지연 단순 보행의 주기는?",
+      "매번 양쪽을 교대하고 두 걸음 왕복이 가능하다.",
+      "2",
+      "1",
+      "그래프의 지름"
+    ],
+    "en": [
+      "What is the period of non-lazy simple random walk on a connected bipartite graph with at least one edge?",
+      "The walk alternates sides, and a two-step return is possible.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "The graph's diameter"
+    ]
+  },
+  "di-walk.legacy-4": {
+    "source": [
+      "단순 무작위 보행에 매 걸음 1/2의 제자리 확률을 더하면 무엇이 보장되는가?",
+      "각 정점에 자기 전이가 생긴다.",
+      "연결된 유한 그래프에서는 비주기적이다",
+      "정상분포가 언제나 균등해진다",
+      "되돌아갈 수 없다"
+    ],
+    "en": [
+      "What is guaranteed if a simple random walk stays put with probability \\(1/2\\) at each step?",
+      "Every vertex now has a self-transition.",
+      "On a finite connected graph the walk is aperiodic.",
+      "The stationary distribution always becomes uniform.",
+      "The walk cannot return to its start."
+    ]
+  },
+  "di-walk.legacy-5": {
+    "source": [
+      "연결 무향 그래프에서 단위 저항을 쓰면 양방향 평균 도달시간 합은?",
+      "통근시간 항등식은 변 수 m과 유효 저항을 연결한다.",
+      "2mRᵤᵥ",
+      "m/Rᵤᵥ",
+      "항상 거리의 두 배"
+    ],
+    "en": [
+      "In a connected undirected graph with \\(m\\) unit-resistance edges, what is the sum of the mean hitting times from \\(u\\) to \\(v\\) and from \\(v\\) to \\(u\\)?",
+      "The commute-time identity relates hitting times to the edge count and the effective resistance \\(R_{uv}\\).",
+      "\\(2mR_{uv}\\)",
+      "\\(m/R_{uv}\\)",
+      "Always twice the distance"
+    ]
+  },
+  "di-tutte.legacy-1": {
+    "source": [
+      "고리가 아니고 다리도 아닌 변 e에 대해 투트 다항식 T(G)는?",
+      "일반 변에는 삭제-축약 재귀를 적용한다.",
+      "T(G−e)+T(G/e)",
+      "T(G−e)T(G/e)",
+      "xT(G−e)"
+    ],
+    "en": [
+      "If edge \\(e\\) is neither a loop nor a bridge, how is the Tutte polynomial \\(T(G)\\) computed?",
+      "An ordinary edge obeys the deletion–contraction recurrence.",
+      "\\(T(G-e)+T(G/e)\\)",
+      "\\(T(G-e)T(G/e)\\)",
+      "\\(xT(G-e)\\)"
+    ]
+  },
+  "di-tutte.legacy-2": {
+    "source": [
+      "변이 k개인 트리의 투트 다항식은?",
+      "모든 변이 다리이고 다리 축약마다 x를 곱한다.",
+      "xᵏ",
+      "yᵏ",
+      "(x+y)ᵏ"
+    ],
+    "en": [
+      "What is the Tutte polynomial of a tree with \\(k\\) edges?",
+      "Each edge is a bridge, and contracting a bridge contributes a factor \\(x\\).",
+      "\\(x^k\\)",
+      "\\(y^k\\)",
+      "\\((x+y)^k\\)"
+    ]
+  },
+  "di-tutte.legacy-3": {
+    "source": [
+      "고리 하나만 달린 한 정점 그래프의 투트 다항식은?",
+      "고리는 삭제할 때 y 인자를 남긴다.",
+      "y",
+      "x",
+      "x+y"
+    ],
+    "en": [
+      "What is the Tutte polynomial of a one-vertex graph with one loop?",
+      "Deleting a loop contributes a factor \\(y\\).",
+      "\\(y\\)",
+      "\\(x\\)",
+      "\\(x+y\\)"
+    ]
+  },
+  "di-tutte.legacy-4": {
+    "source": [
+      "연결 그래프에서 T(1,1)이 세는 것은?",
+      "랭크 합 표현에서 연결이고 독립인 신장 부분그래프만 남는다.",
+      "신장 트리",
+      "정점 색칠",
+      "모든 부분집합"
+    ],
+    "en": [
+      "For a connected graph, what does \\(T(1,1)\\) count?",
+      "In the rank-sum expansion, only connected acyclic spanning subgraphs contribute.",
+      "Spanning trees",
+      "Proper vertex colorings",
+      "All subsets"
+    ]
+  },
+  "di-tutte.legacy-5": {
+    "source": [
+      "삼각형의 투트 다항식은?",
+      "한 변을 지우면 길이 2 트리, 축약하면 평행 변 두 개의 그래프가 된다.",
+      "x²+x+y",
+      "x³+y³",
+      "3xy"
+    ],
+    "en": [
+      "What is the Tutte polynomial of a triangle?",
+      "Deleting one edge gives a two-edge tree; contracting it gives two parallel edges.",
+      "\\(x^2+x+y\\)",
+      "\\(x^3+y^3\\)",
+      "\\(3xy\\)"
+    ]
+  },
+  "di-subgraphs.legacy-1": {
+    "source": [
+      "유도 부분그래프 G[S]에서 어떤 변을 남기는가?",
+      "정점 집합을 고르면 인접 관계까지 정해진다.",
+      "양 끝점이 모두 S에 속하는 모든 원래 변",
+      "임의로 고른 원래 변 하나",
+      "원래 없던 변도 모두"
+    ],
+    "en": [
+      "Which edges remain in the induced subgraph \\(G[S]\\)?",
+      "Once the vertex set is chosen, the adjacencies are determined.",
+      "All original edges with both endpoints in \\(S\\)",
+      "One arbitrarily chosen original edge",
+      "All pairs in \\(S\\), even if they were not edges"
+    ]
+  },
+  "di-subgraphs.legacy-2": {
+    "source": [
+      "삼각형의 세 정점 전체를 쓰고 변 하나를 지운 경로는 어떤 부분그래프인가?",
+      "모든 정점을 쓰지만 원래 변 하나를 누락했다.",
+      "신장이지만 유도 부분그래프는 아니다",
+      "유도 부분그래프다",
+      "부분그래프가 될 수 없다"
+    ],
+    "en": [
+      "Take all three vertices of a triangle and delete one edge, leaving a path. How is the path classified?",
+      "It uses all the vertices but omits an original edge.",
+      "A spanning subgraph, but not an induced subgraph",
+      "An induced subgraph",
+      "Not a subgraph"
+    ]
+  },
+  "di-subgraphs.legacy-3": {
+    "source": [
+      "K₄의 세 정점 유도 부분그래프는 몇 개인가? 정점 이름을 구별한다.",
+      "어느 정점 하나를 뺄지 고르는 네 가지다.",
+      "4",
+      "6",
+      "1"
+    ],
+    "en": [
+      "How many three-vertex induced subgraphs does labeled \\(K_4\\) have?",
+      "There are four choices of vertex to omit.",
+      "\\(4\\)",
+      "\\(6\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-subgraphs.legacy-4": {
+    "source": [
+      "고정된 n정점 m변 그래프의 신장 부분그래프 수는?",
+      "각 변을 남길지 독립적으로 고르고 정점은 모두 둔다.",
+      "2ᵐ",
+      "2ⁿ",
+      "n!"
+    ],
+    "en": [
+      "How many spanning subgraphs does a fixed graph with \\(n\\) vertices and \\(m\\) edges have?",
+      "Keep all vertices, and choose independently whether to keep each edge.",
+      "\\(2^m\\)",
+      "\\(2^n\\)",
+      "\\(n!\\)"
+    ]
+  },
+  "di-subgraphs.legacy-5": {
+    "source": [
+      "길이 3 경로 P₄에서 가운데 변 하나만 남겼다. 모든 원래 정점을 함께 두면 고립 정점은 몇 개인가?",
+      "가운데 두 점만 변에 닿으며 양 끝점에는 변이 없다.",
+      "2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "Keep only the middle edge of the three-edge path \\(P_4\\), while keeping all four vertices. How many isolated vertices remain?",
+      "The middle two vertices are incident to the edge, while both endpoints are isolated.",
+      "\\(2\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-blocks.legacy-1": {
+    "source": [
+      "정점이 셋 이상인 그래프가 2-연결일 필요충분조건 중 하나는?",
+      "2-연결성은 크기 1의 정점 절단이 없는 연결성이다.",
+      "연결이고 어떤 정점 하나를 지워도 연결이다",
+      "모든 정점의 차수가 정확히 2다",
+      "변 수가 짝수다"
+    ],
+    "en": [
+      "For a graph with at least three vertices, which condition is equivalent to \\(2\\)-connectivity?",
+      "\\(2\\)-connectivity means the graph is connected with no one-vertex cut.",
+      "The graph is connected and stays connected after deleting any one vertex.",
+      "Every vertex has degree exactly \\(2\\).",
+      "The number of edges is even."
+    ]
+  },
+  "di-blocks.legacy-2": {
+    "source": [
+      "두 삼각형이 한 정점만 공유한다. 공통 정점은?",
+      "그 정점을 지우면 두 나머지 변이 따로 떨어진다.",
+      "절단점",
+      "다리",
+      "고립점"
+    ],
+    "en": [
+      "Two triangles share exactly one vertex. What is their common vertex?",
+      "Deleting it leaves two disconnected edges.",
+      "A cut vertex",
+      "A bridge",
+      "An isolated vertex"
+    ]
+  },
+  "di-blocks.legacy-3": {
+    "source": [
+      "2-연결 그래프에 양 끝이 서로 다른 기존 정점이고 내부는 새 정점인 경로를 붙인다. 무엇이 유지되는가?",
+      "귀를 붙여도 정점 하나를 지운 뒤 남은 경로가 기존 그래프에 연결된다.",
+      "2-연결성",
+      "반드시 이분성",
+      "반드시 해밀턴성"
+    ],
+    "en": [
+      "Attach a path to a \\(2\\)-connected graph, with distinct endpoints in the original graph and all its internal vertices new. What is preserved?",
+      "After removing any one vertex, any remaining segment of the new path is still attached to the connected remainder of the original graph.",
+      "\\(2\\)-connectivity",
+      "Bipartiteness in every case",
+      "Hamiltonicity in every case"
+    ]
+  },
+  "di-blocks.legacy-4": {
+    "source": [
+      "연결 그래프의 서로 다른 두 극대 2-연결 블록은 정점을 최대 몇 개 공유할 수 있는가?",
+      "두 정점 이상 공유하면 합집합도 2-연결이 되어 극대성과 모순이다.",
+      "1",
+      "2",
+      "제한 없음"
+    ],
+    "en": [
+      "How many vertices can two distinct maximal \\(2\\)-connected blocks of a connected graph share at most?",
+      "If they shared two vertices, their union would also be \\(2\\)-connected, contradicting maximality.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "There is no bound."
+    ]
+  },
+  "di-blocks.legacy-5": {
+    "source": [
+      "단순 사이클 C₅에서 임의의 한 정점을 지운 결과는?",
+      "양옆 변 두 개가 사라지고 남은 네 정점은 일렬로 연결된다.",
+      "연결 경로",
+      "두 개의 경로 성분",
+      "또 다른 사이클"
+    ],
+    "en": [
+      "What remains after deleting any one vertex from the cycle \\(C_5\\)?",
+      "The two incident edges disappear, and the four remaining vertices are linked in a path.",
+      "A connected path",
+      "Two path components",
+      "Another cycle"
+    ]
   }
 });
