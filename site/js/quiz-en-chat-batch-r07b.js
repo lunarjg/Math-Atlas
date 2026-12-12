@@ -1818,5 +1818,375 @@ MA.quizEnglish.register({
       "\\(B=A+P\\)",
       "Only \\(B=P^*AP\\)"
     ]
+  },
+  "next.matrix.q02": {
+    "source": [
+      "unitary matrix U의 정의는?",
+      "complex inner product를 보존한다.",
+      "U*U=I",
+      "U²=0",
+      "U*=−U 항상"
+    ],
+    "en": [
+      "What is the definition of a unitary matrix U?",
+      "It preserves the complex inner product.",
+      "\\(U^*U=I\\)",
+      "\\(U^2=0\\)",
+      "Always \\(U^*=-U\\)"
+    ]
+  },
+  "next.matrix.q03": {
+    "source": [
+      "Hermitian matrix A의 조건은?",
+      "conjugate transpose와 같다.",
+      "A*=A",
+      "Aᵀ=−A",
+      "A²=I 항상"
+    ],
+    "en": [
+      "When is a matrix A Hermitian?",
+      "It equals its conjugate transpose.",
+      "\\(A^*=A\\)",
+      "\\(A^{\\mathsf T}=-A\\)",
+      "Always \\(A^2=I\\)"
+    ]
+  },
+  "next.matrix.q04": {
+    "source": [
+      "complex normal matrix는 어떤 similarity로 diagonalize되는가?",
+      "finite-dimensional spectral theorem이다.",
+      "unitary similarity",
+      "항상 real orthogonal similarity",
+      "어떤 similarity도 불가능"
+    ],
+    "en": [
+      "By what kind of similarity can a complex normal matrix be diagonalized?",
+      "This is the finite-dimensional spectral theorem.",
+      "Unitary similarity",
+      "Always real orthogonal similarity",
+      "No similarity can diagonalize it."
+    ]
+  },
+  "next.matrix.q05": {
+    "source": [
+      "A=[[2,1],[0,2]]의 eigenvalue 2의 eigenspace dimension은?",
+      "A−2I의 rank가 1이다."
+    ],
+    "en": [
+      "For \\(A=\\begin{pmatrix}2&1\\\\0&2\\end{pmatrix}\\), what is the dimension of the eigenspace for eigenvalue 2?",
+      "\\(A-2I\\) has rank 1."
+    ]
+  },
+  "next.matrix.q06": {
+    "source": [
+      "A=diag(1,−2,5)의 trace는?",
+      "1−2+5이다."
+    ],
+    "en": [
+      "What is the trace of \\(A=\\operatorname{diag}(1,-2,5)\\)?",
+      "It is \\(1-2+5\\)."
+    ]
+  },
+  "next.matrix.q07": {
+    "source": [
+      "A와 B가 similar이면 characteristic polynomial은?",
+      "det(tI−P⁻¹AP)=det(tI−A)이다.",
+      "같다",
+      "항상 부호 반대",
+      "degree만 같다"
+    ],
+    "en": [
+      "If A and B are similar, how are their characteristic polynomials related?",
+      "\\(\\det(tI-P^{-1}AP)=\\det(tI-A)\\).",
+      "They are equal.",
+      "They always have opposite signs.",
+      "Only their degrees are equal."
+    ]
+  },
+  "next.matrix.q08": {
+    "source": [
+      "Hermitian A=[[3,i],[−i,3]]의 최대 eigenvalue는?",
+      "characteristic polynomial (3−λ)²−1이다."
+    ],
+    "en": [
+      "What is the largest eigenvalue of the Hermitian matrix \\(A=\\begin{pmatrix}3&i\\\\-i&3\\end{pmatrix}\\)?",
+      "The characteristic polynomial is \\((3-\\lambda)^2-1\\)."
+    ]
+  },
+  "next.fuchsian.q01": {
+    "source": [
+      "upper half-plane H의 표준 hyperbolic metric은?",
+      "constant curvature −1 metric이다.",
+      "ds²=(dx²+dy²)/y²",
+      "ds²=dx²+dy²",
+      "ds²=y²dx²"
+    ],
+    "en": [
+      "What is the standard hyperbolic metric on the upper half-plane H?",
+      "It is a metric of constant curvature −1.",
+      "\\(ds^2=(dx^2+dy^2)/y^2\\)",
+      "\\(ds^2=dx^2+dy^2\\)",
+      "\\(ds^2=y^2dx^2\\)"
+    ]
+  },
+  "next.fuchsian.q02": {
+    "source": [
+      "Fuchsian group의 표준 정의는?",
+      "orientation-preserving hyperbolic isometries의 discrete subgroup이다.",
+      "discrete subgroup of PSL₂(R)",
+      "모든 finite subgroup of C×",
+      "arbitrary permutation group"
+    ],
+    "en": [
+      "What is the standard definition of a Fuchsian group?",
+      "It is a discrete subgroup of the group of orientation-preserving hyperbolic isometries.",
+      "A discrete subgroup of \\(\\operatorname{PSL}_2(\\mathbb R)\\)",
+      "Every finite subgroup of \\(\\mathbb C^\\times\\)",
+      "An arbitrary permutation group"
+    ]
+  },
+  "next.fuchsian.q03": {
+    "source": [
+      "real matrix [[a,b],[c,d]] with determinant 1의 Möbius action은?",
+      "fractional linear action이다.",
+      "z↦(az+b)/(cz+d)",
+      "z↦az+b+cz+d",
+      "z↦(a+c)z"
+    ],
+    "en": [
+      "What is the Möbius action of a real matrix \\(\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\) with determinant 1?",
+      "It is the fractional linear action.",
+      "\\(z\\mapsto(az+b)/(cz+d)\\)",
+      "\\(z\\mapsto az+b+cz+d\\)",
+      "\\(z\\mapsto(a+c)z\\)"
+    ]
+  },
+  "next.fuchsian.q04": {
+    "source": [
+      "γ=[[a,b],[c,d]]∈SL₂(R)이고 z가 upper half-plane에 있을 때 Möbius action의 Im γz는?",
+      "determinant 1을 이용한다.",
+      "Im z/|cz+d|²",
+      "Im z·|cz+d|²",
+      "항상 Im z"
+    ],
+    "en": [
+      "If \\(\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in\\operatorname{SL}_2(\\mathbb R)\\) and z lies in the upper half-plane, what is \\(\\operatorname{Im}(\\gamma z)\\) under the Möbius action?",
+      "Use the fact that the determinant is 1.",
+      "\\(\\operatorname{Im}z/|cz+d|^2\\)",
+      "\\(\\operatorname{Im}z\\cdot|cz+d|^2\\)",
+      "Always \\(\\operatorname{Im}z\\)"
+    ]
+  },
+  "next.fuchsian.q05": {
+    "source": [
+      "matrix [[1,3],[0,1]]의 action은?",
+      "translation이다.",
+      "z↦z+3",
+      "z↦3z",
+      "z↦−1/z"
+    ],
+    "en": [
+      "What is the action of the matrix \\(\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}\\)?",
+      "It is a translation.",
+      "\\(z\\mapsto z+3\\)",
+      "\\(z\\mapsto3z\\)",
+      "\\(z\\mapsto-1/z\\)"
+    ]
+  },
+  "next.fuchsian.q06": {
+    "source": [
+      "matrix [[0,−1],[1,0]]의 action은?",
+      "fractional linear formula이다.",
+      "z↦−1/z",
+      "z↦1/z",
+      "z↦z−1"
+    ],
+    "en": [
+      "What is the action of the matrix \\(\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\)?",
+      "Use the fractional linear formula.",
+      "\\(z\\mapsto-1/z\\)",
+      "\\(z\\mapsto1/z\\)",
+      "\\(z\\mapsto z-1\\)"
+    ]
+  },
+  "next.fuchsian.q07": {
+    "source": [
+      "inversion z↦−1/z의 upper half-plane fixed point는?",
+      "z²=−1에서 양의 허수부를 택한다.",
+      "i",
+      "−i",
+      "0"
+    ],
+    "en": [
+      "What is the fixed point of the inversion \\(z\\mapsto-1/z\\) in the upper half-plane?",
+      "Choose the solution of \\(z^2=-1\\) with positive imaginary part.",
+      "\\(i\\)",
+      "\\(-i\\)",
+      "\\(0\\)"
+    ]
+  },
+  "next.fuchsian.q08": {
+    "source": [
+      "PSL₂(R)에서 −I는 어떤 원소로 작용하는가?",
+      "분자와 분모의 부호가 상쇄된다.",
+      "identity",
+      "z↦−z",
+      "z↦conj z"
+    ],
+    "en": [
+      "As which element does \\(-I\\) act in \\(\\operatorname{PSL}_2(\\mathbb R)\\)?",
+      "The signs in the numerator and denominator cancel.",
+      "The identity",
+      "\\(z\\mapsto-z\\)",
+      "\\(z\\mapsto\\overline z\\)"
+    ]
+  },
+  "next.mobius.q01": {
+    "source": [
+      "complex Möbius transformation의 표준 형식은?",
+      "sphere의 degree-one rational map이다.",
+      "(az+b)/(cz+d), ad−bc≠0",
+      "arbitrary polynomial",
+      "a+bz² 항상"
+    ],
+    "en": [
+      "What is the standard form of a complex Möbius transformation?",
+      "It is a degree-one rational map of the sphere.",
+      "\\((az+b)/(cz+d)\\), \\(ad-bc\\ne0\\)",
+      "An arbitrary polynomial",
+      "Always \\(a+bz^2\\)"
+    ]
+  },
+  "next.mobius.q02": {
+    "source": [
+      "Möbius transformation의 pole은 c≠0일 때?",
+      "denominator가 0인 점이다.",
+      "−d/c",
+      "−b/a",
+      "a/c"
+    ],
+    "en": [
+      "Where is the pole of a Möbius transformation when \\(c\\ne0\\)?",
+      "It is the point where the denominator vanishes.",
+      "\\(-d/c\\)",
+      "\\(-b/a\\)",
+      "\\(a/c\\)"
+    ]
+  },
+  "next.mobius.q03": {
+    "source": [
+      "서로 다른 네 유한 복소수의 cross ratio (z₁,z₂;z₃,z₄)의 한 표준 정의는?",
+      "네 점의 projective invariant이다.",
+      "(z₁−z₃)(z₂−z₄)/((z₁−z₄)(z₂−z₃))",
+      "z₁+z₂−z₃−z₄",
+      "z₁z₂z₃z₄"
+    ],
+    "en": [
+      "What is one standard definition of the cross ratio \\((z_1,z_2;z_3,z_4)\\) of four distinct finite complex numbers?",
+      "It is a projective invariant of four points.",
+      "\\((z_1-z_3)(z_2-z_4)/((z_1-z_4)(z_2-z_3))\\)",
+      "\\(z_1+z_2-z_3-z_4\\)",
+      "\\(z_1z_2z_3z_4\\)"
+    ]
+  },
+  "next.mobius.q04": {
+    "source": [
+      "Möbius transformations는 generalized circles를 무엇으로 보내는가?",
+      "circles와 lines를 교환할 수 있다.",
+      "generalized circles",
+      "항상 원점",
+      "항상 straight lines만"
+    ],
+    "en": [
+      "To what do Möbius transformations send generalized circles?",
+      "They can interchange circles and lines.",
+      "Generalized circles",
+      "Always the origin",
+      "Always straight lines only"
+    ]
+  },
+  "next.mobius.q05": {
+    "source": [
+      "f(z)=(z−2)/(z+1)의 f(∞)는?",
+      "leading coefficients의 비이다."
+    ],
+    "en": [
+      "For \\(f(z)=(z-2)/(z+1)\\), what is \\(f(\\infty)\\)?",
+      "It is the ratio of the leading coefficients."
+    ]
+  },
+  "next.mobius.q06": {
+    "source": [
+      "f(z)=(2z+3)/(z+2)의 determinant ad−bc는?",
+      "4−3=1이다."
+    ],
+    "en": [
+      "For \\(f(z)=(2z+3)/(z+2)\\), what is the determinant \\(ad-bc\\)?",
+      "\\(4-3=1\\)."
+    ]
+  },
+  "next.mobius.q07": {
+    "source": [
+      "세 distinct points를 각각 다른 세 distinct points로 보내는 Möbius map은 몇 개인가?",
+      "three-transitivity와 fixed point의 최대 개수 때문이다.",
+      "유일하다",
+      "항상 두 개",
+      "무한히 많다"
+    ],
+    "en": [
+      "How many Möbius transformations send three distinct points to three prescribed distinct points, respectively?",
+      "This follows from three-transitivity and the maximum number of fixed points of a nonidentity Möbius transformation.",
+      "Exactly one",
+      "Always two",
+      "Infinitely many"
+    ]
+  },
+  "next.mobius.q08": {
+    "source": [
+      "f(z)=1/z와 g(z)=1/z의 합성은?",
+      "inversion을 두 번 적용한다.",
+      "identity",
+      "z↦−z",
+      "constant 1"
+    ],
+    "en": [
+      "What is the composition of \\(f(z)=1/z\\) and \\(g(z)=1/z\\)?",
+      "Apply inversion twice.",
+      "The identity",
+      "\\(z\\mapsto-z\\)",
+      "The constant 1"
+    ]
+  },
+  "next.locally-convex.q01": {
+    "source": [
+      "topological vector space의 기본 조건은?",
+      "vector structure와 topology가 호환된다.",
+      "vector addition과 scalar multiplication이 continuous",
+      "norm이 반드시 주어짐",
+      "모든 subset이 open"
+    ],
+    "en": [
+      "What is the basic condition for a topological vector space?",
+      "The vector space structure and the topology must be compatible.",
+      "Vector addition and scalar multiplication are continuous.",
+      "A norm must be given.",
+      "Every subset is open."
+    ]
+  },
+  "next.locally-convex.q02": {
+    "source": [
+      "seminorm p의 기본 공리는?",
+      "norm과 달리 nonzero kernel이 가능하다.",
+      "p≥0, subadditivity, p(λx)=|λ|p(x)",
+      "p(x)=0 iff x=0 반드시",
+      "p(x+y)=p(x)+p(y) 항상"
+    ],
+    "en": [
+      "What are the basic axioms of a seminorm p?",
+      "Unlike a norm, it may have a nontrivial kernel.",
+      "\\(p\\ge0\\), subadditivity, and \\(p(\\lambda x)=|\\lambda|p(x)\\)",
+      "Necessarily \\(p(x)=0\\) if and only if \\(x=0\\)",
+      "Always \\(p(x+y)=p(x)+p(y)\\)"
+    ]
   }
 });
