@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 6431,
-    "distinctPrompts": 6284,
+    "registeredIds": 6566,
+    "distinctPrompts": 6419,
     "rolesById": {
-      "chapter": 4827,
+      "chapter": 4962,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 4711,
+      "chapter": 4846,
       "shared": 1292,
       "synthesis": 281
     },
@@ -23,10 +23,10 @@
     "totalBooks": 435,
     "fieldSampleThreshold": 15,
     "fieldsWithFiveCandidates": 56,
-    "assignedIds": 6382,
-    "assignedDistinctPrompts": 6236,
+    "assignedIds": 6517,
+    "assignedDistinctPrompts": 6371,
     "assignedDistinctRole": {
-      "chapter": 4663,
+      "chapter": 4798,
       "shared": 1292,
       "synthesis": 281
     },
@@ -160,7 +160,7 @@
       "id": "pressley",
       "field": "diff-geom",
       "totalChapters": 11,
-      "coveredChapters": 9,
+      "coveredChapters": 11,
       "candidates": 15,
       "synthesis": 6
     },
@@ -200,7 +200,7 @@
       "id": "tu",
       "field": "diff-geom",
       "totalChapters": 6,
-      "coveredChapters": 3,
+      "coveredChapters": 6,
       "candidates": 17,
       "synthesis": 2
     },
@@ -496,7 +496,7 @@
       "id": "spivak",
       "field": "diff-geom",
       "totalChapters": 11,
-      "coveredChapters": 4,
+      "coveredChapters": 11,
       "candidates": 1,
       "synthesis": 0
     },
@@ -1264,7 +1264,7 @@
       "id": "petersen",
       "field": "diff-geom",
       "totalChapters": 12,
-      "coveredChapters": 9,
+      "coveredChapters": 12,
       "candidates": 23,
       "synthesis": 6
     },
