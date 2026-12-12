@@ -3163,7 +3163,7 @@ MA.quizEnglish.register({
     ],
     "en": [
       "What is the Krull dimension of the face ring of a nonempty finite simplicial complex \\(\\Delta\\)?",
-      "It is the number of vertices in a face of maximal dimension.",
+      "It is the number of vertices in a maximal face.",
       "\\(\\dim\\Delta+1\\)",
       "\\(\\dim\\Delta-1\\)",
       "Always the number of vertices"
