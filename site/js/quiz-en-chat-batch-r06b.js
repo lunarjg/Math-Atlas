@@ -1182,5 +1182,381 @@ MA.quizEnglish.register({
       "Always the number of positive eigenvalues",
       "The critical value itself"
     ]
+  },
+  "def.hecke.q01": {
+    "source": [
+      "normalized Hecke eigenform의 의미는?",
+      "eigenvector 조건과 정규화를 함께 요구한다.",
+      "Hecke operators의 공통 eigenform이며 첫 Fourier 계수가 1",
+      "모든 Fourier 계수가 1",
+      "constant modular form만"
+    ],
+    "en": [
+      "What does it mean for a Hecke eigenform to be normalized?",
+      "Both the eigenvector condition and normalization are required.",
+      "It is a simultaneous eigenform for the Hecke operators, and its first Fourier coefficient is 1.",
+      "All its Fourier coefficients are 1.",
+      "Only a constant modular form"
+    ]
+  },
+  "def.hecke.q02": {
+    "source": [
+      "weight k level 1의 표준 normalized Hecke operator T_n에 대해 f=Σa_j q^j일 때 T_n f의 양의 차수 m번째 coefficient b_m은?",
+      "positive index coefficients의 표준 normalized T_n 공식이다.",
+      "b_m=Σ_{d|gcd(m,n)} d^(k−1)a_(mn/d²)",
+      "b_m=a_m+n",
+      "b_m=na_m 항상"
+    ],
+    "en": [
+      "For the standard normalized Hecke operator T_n of weight k and level 1, if f=Σa_j q^j, what is the coefficient b_m of positive degree m in T_n f?",
+      "This is the standard normalized T_n formula for coefficients with positive indices.",
+      "b_m=Σ_{d|gcd(m,n)} d^(k−1)a_(mn/d²)",
+      "b_m=a_m+n",
+      "Always b_m=na_m"
+    ]
+  },
+  "def.hecke.q03": {
+    "source": [
+      "modular form의 Hecke eigenvalue란?",
+      "eigenform에 대한 연산자 고유값이다.",
+      "T_n f=λ_n f에서 λ_n",
+      "f의 weight k 자체",
+      "모든 f의 constant term"
+    ],
+    "en": [
+      "What is a Hecke eigenvalue of a modular form?",
+      "It is the eigenvalue of the operator acting on the eigenform.",
+      "λ_n in T_n f=λ_n f",
+      "The weight k of f itself",
+      "The constant term of every f"
+    ]
+  },
+  "def.hecke.q04": {
+    "source": [
+      "weight k level 1 normalized cuspidal eigenform f=Σa_n q^n에서 a_n과 T_n eigenvalue는?",
+      "T_n f의 q¹ coefficient가 a_n이고 a₁=1이다.",
+      "같다",
+      "항상 부호가 반대",
+      "a_n=0 항상"
+    ],
+    "en": [
+      "For a normalized cuspidal eigenform f=Σa_n q^n of weight k and level 1, how are a_n and the T_n eigenvalue related?",
+      "The coefficient of q¹ in T_n f is a_n, and a₁=1.",
+      "They are equal.",
+      "They always have opposite signs.",
+      "Always a_n=0"
+    ]
+  },
+  "def.hecke.q05": {
+    "source": [
+      "Hecke operators가 서로 commute한다는 의미는?",
+      "연산 합성 순서에 무관하다.",
+      "T_m T_n=T_n T_m",
+      "T_m+T_n=0",
+      "T_m=T_n 항상"
+    ],
+    "en": [
+      "What does it mean for the Hecke operators to commute?",
+      "The order of composition of the operators does not matter.",
+      "T_m T_n=T_n T_m",
+      "T_m+T_n=0",
+      "Always T_m=T_n"
+    ]
+  },
+  "def.alt-group.q01": {
+    "source": [
+      "alternating group A_n의 정의는?",
+      "sign homomorphism의 kernel이다.",
+      "S_n의 even permutations 전체",
+      "odd permutations 전체",
+      "모든 n-cycle 전체"
+    ],
+    "en": [
+      "What is the definition of the alternating group A_n?",
+      "It is the kernel of the sign homomorphism.",
+      "All even permutations in S_n",
+      "All odd permutations",
+      "All n-cycles"
+    ]
+  },
+  "def.alt-group.q02": {
+    "source": [
+      "permutation의 sign이 +1이라는 조건은?",
+      "transposition decomposition의 parity는 잘 정의된다.",
+      "짝수 개 transposition의 곱으로 표현됨",
+      "fixed point가 짝수 개임",
+      "cycle 수가 항상 짝수"
+    ],
+    "en": [
+      "What condition means that a permutation has sign +1?",
+      "The parity of a decomposition into transpositions is well-defined.",
+      "It can be expressed as a product of an even number of transpositions.",
+      "It has an even number of fixed points.",
+      "The number of cycles is always even."
+    ]
+  },
+  "def.alt-group.q03": {
+    "source": [
+      "cycle type의 정의는?",
+      "순서에 무관한 cycle 길이 자료이다.",
+      "disjoint cycle decomposition의 cycle 길이들의 partition",
+      "permutation의 고유값만",
+      "fixed point 하나의 값"
+    ],
+    "en": [
+      "What is the definition of cycle type?",
+      "It records the cycle lengths independently of their order.",
+      "The partition given by the cycle lengths in a disjoint cycle decomposition",
+      "Only the eigenvalues of the permutation",
+      "The value of one fixed point"
+    ]
+  },
+  "def.alt-group.q04": {
+    "source": [
+      "conjugacy in S_n의 표준 판정조건은?",
+      "conjugation은 cycle의 라벨을 바꾼다.",
+      "같은 cycle type",
+      "같은 sign이면 충분",
+      "같은 위수이면 충분"
+    ],
+    "en": [
+      "What is the standard criterion for conjugacy in S_n?",
+      "Conjugation relabels the entries in the cycles.",
+      "Having the same cycle type",
+      "Having the same sign is sufficient.",
+      "Having the same order is sufficient."
+    ]
+  },
+  "def.alt-group.q05": {
+    "source": [
+      "simple group의 정의는?",
+      "normal subgroup의 부재가 핵심이다.",
+      "nontrivial group이고 nontrivial proper normal subgroup이 없음",
+      "모든 subgroup이 자명",
+      "모든 원소가 prime order"
+    ],
+    "en": [
+      "What is the definition of a simple group?",
+      "The absence of nontrivial proper normal subgroups is the key property.",
+      "A nontrivial group with no nontrivial proper normal subgroups",
+      "Every subgroup is trivial.",
+      "Every element has prime order."
+    ]
+  },
+  "next.riemann-metric.q01": {
+    "source": [
+      "Riemannian metric g의 점별 정의는?",
+      "smooth inner product의 장이다.",
+      "각 tangent space 위의 smoothly varying positive definite symmetric bilinear form",
+      "모든 점에 같은 scalar 부여",
+      "skew-symmetric bilinear form"
+    ],
+    "en": [
+      "What is the pointwise definition of a Riemannian metric g?",
+      "It is a smooth field of inner products.",
+      "A smoothly varying positive definite symmetric bilinear form on each tangent space",
+      "Assigning the same scalar to every point",
+      "A skew-symmetric bilinear form"
+    ]
+  },
+  "next.riemann-metric.q02": {
+    "source": [
+      "Riemannian manifolds 사이 diffeomorphism F:M→N이 isometry인 조건은?",
+      "metric을 보존하는 diffeomorphism이다.",
+      "F*g_N=g_M",
+      "F*g_N=0",
+      "F가 단사인 것만"
+    ],
+    "en": [
+      "When is a diffeomorphism F:M→N between Riemannian manifolds an isometry?",
+      "It is a diffeomorphism that preserves the metric.",
+      "F*g_N=g_M",
+      "F*g_N=0",
+      "Merely that F is injective"
+    ]
+  },
+  "next.riemann-metric.q03": {
+    "source": [
+      "Riemannian gradient ∇f는 어떤 식으로 정해지는가?",
+      "metric으로 cotangent vector를 tangent vector로 바꾼다.",
+      "g(∇f,X)=df(X)",
+      "g(∇f,X)=f 항상",
+      "∇f=df라는 1-form 자체"
+    ],
+    "en": [
+      "What equation defines the Riemannian gradient ∇f?",
+      "The metric converts a cotangent vector into a tangent vector.",
+      "g(∇f,X)=df(X)",
+      "Always g(∇f,X)=f",
+      "∇f=df, the 1-form itself"
+    ]
+  },
+  "next.riemann-metric.q04": {
+    "source": [
+      "metric g를 c²g로 바꾸면 c>0에서 곡선 길이는?",
+      "속도의 norm은 제곱근을 취한다.",
+      "c배",
+      "c²배",
+      "불변"
+    ],
+    "en": [
+      "If the metric g is replaced by c²g with c>0, how does the length of a curve change?",
+      "The norm of the velocity is obtained by taking a square root.",
+      "It is multiplied by c.",
+      "It is multiplied by c².",
+      "It is unchanged."
+    ]
+  },
+  "next.riemann-metric.q05": {
+    "source": [
+      "R²에서 g=4dx²+9dy²일 때 tangent vector (2,1)의 norm은?",
+      "4·4+9=25이다."
+    ],
+    "en": [
+      "On R² with g=4dx²+9dy², what is the norm of the tangent vector (2,1)?",
+      "4·4+9=25."
+    ]
+  },
+  "next.riemann-metric.q06": {
+    "source": [
+      "g=diag(4,9)인 평면의 Riemannian volume density는?",
+      "√det g=6이다."
+    ],
+    "en": [
+      "What is the Riemannian volume density on the plane with g=diag(4,9)?",
+      "√det g=6."
+    ]
+  },
+  "next.riemann-metric.q07": {
+    "source": [
+      "n차원 metric을 4g로 바꾸면 volume form의 배율은?",
+      "det가 4ⁿ배이고 제곱근을 취한다.",
+      "2ⁿ",
+      "4ⁿ",
+      "2"
+    ],
+    "en": [
+      "If an n-dimensional metric is replaced by 4g, by what factor does the volume form change?",
+      "The determinant is multiplied by 4ⁿ, and then its square root is taken.",
+      "2ⁿ",
+      "4ⁿ",
+      "2"
+    ]
+  },
+  "next.riemann-metric.q08": {
+    "source": [
+      "g=4dx²+dy²에서 f=x+y의 gradient 첫 좌표는?",
+      "g^{-1}df=(1/4,1)이다."
+    ],
+    "en": [
+      "For g=4dx²+dy² and f=x+y, what is the first coordinate of the gradient of f?",
+      "g^{-1}df=(1/4,1)."
+    ]
+  },
+  "next.connection.q01": {
+    "source": [
+      "affine connection의 첫 변수 C∞-linearity 조건은?",
+      "첫 변수는 tensorial이다.",
+      "∇_(fX)Y=f∇_X Y",
+      "∇_(fX)Y=X(f)Y",
+      "∇_(fX)Y=0 항상"
+    ],
+    "en": [
+      "What is the C∞-linearity condition in the first argument of an affine connection?",
+      "The first argument is tensorial.",
+      "∇_(fX)Y=f∇_X Y",
+      "∇_(fX)Y=X(f)Y",
+      "Always ∇_(fX)Y=0"
+    ]
+  },
+  "next.connection.q02": {
+    "source": [
+      "connection의 두 번째 변수 Leibniz rule은?",
+      "vector field의 coefficient를 미분한다.",
+      "∇_X(fY)=X(f)Y+f∇_X Y",
+      "∇_X(fY)=f∇_X Y만",
+      "∇_X(fY)=Y(f)X"
+    ],
+    "en": [
+      "What is the Leibniz rule in the second argument of a connection?",
+      "It differentiates the coefficient of the vector field.",
+      "∇_X(fY)=X(f)Y+f∇_X Y",
+      "Only ∇_X(fY)=f∇_X Y",
+      "∇_X(fY)=Y(f)X"
+    ]
+  },
+  "next.connection.q03": {
+    "source": [
+      "connection torsion의 표준 정의는?",
+      "connection의 비대칭을 Lie bracket과 비교한다.",
+      "T(X,Y)=∇_X Y−∇_Y X−[X,Y]",
+      "T(X,Y)=∇_X Y+∇_Y X",
+      "T(X,Y)=[X,Y]만"
+    ],
+    "en": [
+      "What is the standard definition of the torsion of a connection?",
+      "It compares the asymmetry of the connection with the Lie bracket.",
+      "T(X,Y)=∇_X Y−∇_Y X−[X,Y]",
+      "T(X,Y)=∇_X Y+∇_Y X",
+      "Only T(X,Y)=[X,Y]"
+    ]
+  },
+  "next.connection.q04": {
+    "source": [
+      "Levi-Civita connection의 유일성을 정하는 조건은?",
+      "Riemannian metric이 두 조건을 만족하는 connection을 유일하게 정한다.",
+      "metric compatibility와 torsion free",
+      "flatness와 compactness",
+      "모든 Christoffel symbol이 0"
+    ],
+    "en": [
+      "Which conditions uniquely characterize the Levi-Civita connection?",
+      "A Riemannian metric uniquely determines a connection satisfying these two conditions.",
+      "Metric compatibility and vanishing torsion",
+      "Flatness and compactness",
+      "All Christoffel symbols are zero."
+    ]
+  },
+  "next.connection.q05": {
+    "source": [
+      "Euclidean Cartesian 좌표에서 ∇_(∂x)(x²∂y)의 ∂y coefficient를 x=3에서 구하면?",
+      "ordinary directional differentiation이다."
+    ],
+    "en": [
+      "In Euclidean Cartesian coordinates, what is the ∂y coefficient of ∇_(∂x)(x²∂y) at x=3?",
+      "This is ordinary directional differentiation."
+    ]
+  },
+  "next.connection.q06": {
+    "source": [
+      "curve γ 위 parallel vector field V의 조건은?",
+      "covariant derivative가 사라진다.",
+      "∇_{γ'}V=0",
+      "V=0",
+      "V=γ' 항상"
+    ],
+    "en": [
+      "What condition must a parallel vector field V along a curve γ satisfy?",
+      "The covariant derivative vanishes.",
+      "∇_{γ'}V=0",
+      "V=0",
+      "Always V=γ'"
+    ]
+  },
+  "next.connection.q07": {
+    "source": [
+      "metric-compatible connection에서 parallel vector field V의 norm은?",
+      "d g(V,V)/dt=2g(∇V,V)=0이다.",
+      "일정",
+      "항상 증가",
+      "항상 0"
+    ],
+    "en": [
+      "For a metric-compatible connection, how does the norm of a parallel vector field V vary?",
+      "d g(V,V)/dt=2g(∇V,V)=0.",
+      "It is constant.",
+      "It always increases.",
+      "It is always zero."
+    ]
   }
 });
