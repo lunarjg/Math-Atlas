@@ -348,3 +348,30 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 #travel-glint[data-travel=return] { z-index:39; color:#92f6ff }
 #travel-glint span { position:absolute; inset:-22px; border:3px solid currentColor; box-shadow:0 0 0 2px #362440, inset 0 0 0 2px #362440, 0 0 20px currentColor }
 #travel-glint i { position:absolute; width:4px; height:4px; background:#fff9dc; box-shadow:0 -4px currentColor, 0 4px currentColor, -4px 0 currentColor, 4px 0 currentColor; filter:drop-shadow(1px 2px #362440) }
+
+/* Keep the map measured while the lodge covers it. */
+.at-hub #game > :is(#map,#hud,#tools,#tutorialCard,#zoom,#miniWrap) { visibility:hidden }
+#hub { position:fixed; inset:0; z-index:6; overflow:auto; display:grid; padding:18px 12px;
+  background:radial-gradient(ellipse at 50% 39%, #44345980, #120f21 90%),
+    repeating-linear-gradient(90deg, #211c34 0 38px, #231f38 38px 40px) }
+.hub-inner { width:min(100%,670px); margin:auto; text-align:center; min-width:0 }
+.hub-inner h1 { margin:0 0 16px; font:clamp(36px,7vw,68px)/1.12 'Atlas Title',var(--bold); color:#f7db99; text-shadow:0 4px #8b4335,0 7px #100c19; letter-spacing:.04em }
+.hero-card { padding:8px 12px 12px; text-align:left; overflow-wrap:anywhere }
+.hero-name, .hero-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px }
+.hero-name { font:1.35rem/1.4 var(--bold); padding:0 2px 6px }
+.lodge { width:100%; display:block; image-rendering:pixelated; background:#21172a; border:2px solid var(--ink) }
+.hero-meta { padding-block:9px 5px }
+.worn-cloak { font-size:.92rem }
+.hub-nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:14px 0 0 }
+.hub-nav button { min-height:64px; font:1.15rem/1.25 var(--bold); padding:4px 2px; flex-wrap:wrap; overflow-wrap:anywhere }
+#hubExplore { grid-column:1/-1; font-size:1.4rem; gap:12px }
+.hub-nav button:hover { filter:brightness(1.12) }
+.hub-nav button:focus-visible { outline:2px solid #ffe0a4; outline-offset:2px }
+.at-hub #panel { inset:0; margin:auto; width:min(560px,calc(100vw - 18px)); height:fit-content; max-height:90dvh; box-shadow:0 0 0 100vmax #0e0b20c9 }
+.cloak-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px }
+.cloak-swatch { width:14px; height:14px; flex:none; border:2px solid var(--ink) }
+@media(max-width:640px) {
+  .hub-nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px }
+  .hub-nav button { min-height:56px; font-size:1rem }
+  .hero-card { padding:6px }
+}

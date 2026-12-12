@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 
 const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-title-'));
 const SHOTS = process.env.SHOTS || '';
-const FILE = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const FILE = process.env.ATLAS_TEST_URL || pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
 const PASSWORD = 'synthetic-Title-Pass-42';
 const results = [];
 function check(ok, name, detail = '') {
@@ -100,7 +100,7 @@ async function main() {
       await page.fill('#intro-confirm', PASSWORD);
       await page.click('.intro-go');
       await gone(page); await ready(page);
-      check(!await page.evaluate(() => document.getElementById('game').inert), 'signing up opens the map');
+      check(!await page.evaluate(() => document.getElementById('game').inert), 'signing up enables the game');
       check(await page.evaluate(() => sessionStorage.getItem('math-atlas-title-v1') === '1'), 'the tab remembers it has passed the title');
       check(errors.length === 0, 'no page errors on the title', errors.join(' | '));
       await page.reload();
@@ -108,7 +108,7 @@ async function main() {
       check(!await page.locator('#intro').count(), 'a reload in the same tab skips the title');
       await page.waitForFunction(() => MA.accounts.currentUser()?.username === 'title_alice');
       check(true, 'the player stays signed in after a reload');
-      await page.click('#btnSettings');
+      await page.click('#hubSettings');
       await page.locator('#settingsSignOut').waitFor();
       check(/@title_alice/.test(await page.locator('#panel').textContent()), 'settings show who is signed in');
       await page.click('#settingsSignOut');
@@ -123,8 +123,8 @@ async function main() {
       await page.fill('#intro-password', PASSWORD);
       await page.click('.intro-go');
       await gone(page);
-      check(!await page.evaluate(() => document.getElementById('game').inert), 'signing in again from the title opens the map at once');
-      await page.click('#btnSettings');
+      check(!await page.evaluate(() => document.getElementById('game').inert), 'signing in again enables the game');
+      await page.click('#hubSettings');
       await page.locator('#settingsSignOut').waitFor();
       check(true, 'settings show the new sign-in');
       await page.click('#panelClose');
@@ -247,7 +247,7 @@ async function main() {
       const waiting = await page.locator('.intro-card[data-view="waiting"]').count();
       check(waiting === 1 || await page.evaluate(() => !!document.body.dataset.ready), 'an early start shows map progress on the title');
       await gone(page); await ready(page);
-      check(true, 'the map opens once it is ready');
+      check(await page.locator('#hubExplore').isVisible(), 'the hub opens once the game is ready');
       await ctx.close();
     }
 

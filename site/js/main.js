@@ -24,6 +24,7 @@
       button.title = id === 'btnSettings' ? t('설정 / Settings', 'Settings / 설정') : t(ko, en) + shortcut;
       button.setAttribute('aria-label', button.title);
     }
+    $('btnHub').textContent = t('메인', 'Home');
     $('btnLibrary').textContent = t('도서관', 'Library');
     $('btnLibrary').setAttribute('aria-label', t('도서관 입장', 'Enter library'));
     $('search').placeholder = t('검색 · Search (/)', 'Search (/)');
@@ -142,7 +143,7 @@
       intro.close();
     } catch (err) { console.error(err) } finally { intro = null }
     MA.accounts.sync(MA.accounts.snapshotOf(A));
-    $('map').focus({ preventScroll: true });
+    showHub(true);
   }
 
   function loadingProgress(percent, label) {
@@ -210,6 +211,7 @@
   // ---- HUD and scale bar ----
   function hud() {
     const lv = A.map.level, g = A.map.game, title = g.titles.includes(A.progress.title) ? A.progress.title : '';
+    MA.hub.render(A);
     $('lv').textContent = 'Lv ' + lv.level;
     $('title').textContent = title ? g.titleLabel(title) : '';
     $('title').classList.toggle('atlas-medal', Boolean(title));
@@ -233,16 +235,30 @@
   }
 
   // ---- panels ----
+  const hubKey = 'math-atlas-hub-v1';
+  function showHub(on) {
+    closePanel();
+    $('results').hidden = true;
+    ui.hideTip();
+    $('hub').hidden = !on;
+    document.body.classList.toggle('at-hub', on);
+    try { sessionStorage.setItem(hubKey, on ? '1' : '0') } catch {}
+    if (on) MA.hub.render(A);
+    else { measureInsets(); A.view.resize() }
+    $(on ? 'hubExplore' : 'map').focus({preventScroll:true});
+  }
   function renderPanel(focus) {
     const top = A.stack[A.stack.length - 1]; if (!top) return closePanel();
     const body = $('panelBody'), panel = $('panel'), y = panel.scrollTop;
     body.replaceChildren(...[top()].flat(Infinity).filter(Boolean));
+    $('hub').inert = true;
     panel.hidden = false; document.body.classList.add('panel-open'); measureInsets();
     $('panelBack').hidden = A.stack.length < 2;
     if (focus) { panel.scrollTop = 0; body.querySelector('h2')?.focus({ preventScroll: true }) } else panel.scrollTop = y;
   }
   function openPanel(render, push) { if (!push) A.stack = []; A.stack.push(render); renderPanel(true) }
   function closePanel() {
+    $('hub').inert = false;
     A.stack = []; $('panel').hidden = true; document.body.classList.remove('panel-open'); measureInsets();
     if (A.view) { A.view.v.selected = null; A.view.v.focusProvince = null; A.view.redraw() }
   }
@@ -254,12 +270,14 @@
   }
   function openBook(id, o = {}) {
     if (!A.map.books.has(id)) return;
+    if (!$('hub').hidden) showHub(false);
     rememberContinent(province(A.world.books.get(id)?.province)?.area);
     A.view.v.selected = id; A.view.v.focusProvince = null;
     openPanel(() => ui.panels.book(A, id), o.push); if (o.fly) flyToBook(id); A.view.redraw();
   }
   function openField(key, o = {}) {
     if (!A.map.region(key)) return;
+    if (!$('hub').hidden) showHub(false);
     rememberContinent(province(key)?.area);
     A.view.v.focusProvince = key; A.view.v.selected = null;
     openPanel(() => ui.panels.field(A, key), o.push); if (o.fly) flyToField(key); A.view.redraw();
@@ -423,7 +441,7 @@
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
   // Study: record session time only; never write chapter progress or award study XP.
   const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
-  Object.assign(A, { study, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
+  Object.assign(A, { study, showHub, openPanel, importText, copyProgress, copyText, setProfile, openShare, previewFriend, addFriend, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, exportProgress, resetProgress, setProgress });
 
   // ---- search ----
   function search() {
@@ -547,13 +565,17 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
+    let toHub = !!intro;
+    try { toHub ||= sessionStorage.getItem(hubKey) === '1' } catch {}
     if (intro) {
       intro.ready();
       await intro.entered;
       intro.close();
       intro = null;
     }
+    if (toHub) showHub(true);
     revealMap();
+    if (toHub) $('hubExplore').focus({preventScroll:true});
     for (const x of first.fresh) ui.toast(x.text);
     MA.accounts.start(() => MA.accounts.snapshotOf(A));
     routeFriendLink();
@@ -565,6 +587,7 @@
     $('zoomIn').onclick = () => A.view.zoomBy(1.5);
     $('zoomOut').onclick = () => A.view.zoomBy(1 / 1.5);
     $('zoomFit').onclick = () => A.view.fit();
+    $('btnHub').onclick = () => showHub(true);
     $('btnLibrary').onclick = () => { closePanel(); study(null, null) };
     $('btnQuests').onclick = () => openPanel(() => ui.panels.quests(A));
     $('btnShelf').onclick = () => openPanel(() => ui.panels.shelf(A));
@@ -592,9 +615,10 @@
       if (e.key === 'Escape') {
         if (!$('results').hidden) { $('results').hidden = true; s.focus() }
         else if (!$('tip').hidden) ui.hideTip();
-        else if (!$('panel').hidden) { closePanel(); $('map').focus() }
+        else if (!$('panel').hidden) { closePanel(); $($('hub').hidden ? 'map' : 'hubExplore').focus() }
         return;
       }
+      if (!$('hub').hidden) return;
       if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,textarea,select')) return;
       if (e.key === '/') { e.preventDefault(); s.focus(); return }
       const k = e.key.toLowerCase();

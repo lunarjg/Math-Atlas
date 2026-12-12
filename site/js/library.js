@@ -715,7 +715,7 @@ MA.library = (() => {
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
           h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
           h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
-          [{ label: direct ? t('지도로 돌아가기', 'Back to map') : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
+          [{ label: direct ? (document.getElementById('hub').hidden ? t('지도로 돌아가기', 'Back to map') : t('메인으로 돌아가기', 'Back to home')) : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
       } else if (done?.book) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
       close();
       if (done?.book && !direct) A.openBook(done.book, { fly: true });

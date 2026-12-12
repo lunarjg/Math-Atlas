@@ -55,6 +55,7 @@ MA.dungeon = (() => {
     const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
+    const cloak=MA.hub.cloakColor(MA.app.progress);
     const hero = new Image();
     hero.src = MA.friends.avatarURL(MA.friends.profileOf(MA.app.progress).avatar, 1);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -144,8 +145,11 @@ MA.dungeon = (() => {
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
       if (!a?.dead || elapsed<750) {
         // Use the player's actual hat and face, with boots, cloak and a spellbook.
+        if (cloak) {
+          for (let i=0;i<14;i++) rect(px-10-Math.floor(i/2),heroY-17+i,14,1,i===12?gold:cloak);
+        }
         rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
-        rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,'#48528d');
+        rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,cloak||'#48528d');
         rect(px-9,heroY-10,17,2,gold);
         if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
         sprite(book,px+4,heroY-17-(hit?Math.round(cast*6):0),1,colors);

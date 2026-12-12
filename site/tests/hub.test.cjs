@@ -1,0 +1,60 @@
+// Exercise the normal title-to-lodge path with a temporary player and no personal data.
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const shot=async n=>{
+      if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS,n+'.png')});
+    };
+    await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+    await page.getByRole('button',{name:/모험 시작|계정 없이 시작/}).click();
+    await page.waitForSelector('#hubExplore',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    await page.locator('#intro').waitFor({state:'detached'});
+    assert.ok(await page.isHidden('#map'));
+    await shot('hub');
+    await page.click('#hubGear');
+    await page.click('[data-cloak=lake]');
+    await page.waitForTimeout(200);
+    await shot('gear');
+    await page.click('#panelClose');
+    assert.match(await page.textContent('.worn-cloak'),/호수/);
+    await page.click('#hubFriends');
+    await page.waitForSelector('#panel');
+    await page.keyboard.press('Escape');
+    await page.click('#hubLibrary');
+    await page.waitForSelector('#library');
+    await page.click('[data-lib=exit]');
+    await page.locator('#library').waitFor({state:'detached'});
+    await page.click('#hubSettings');
+    await page.selectOption('#atlasLanguage','en');
+    await page.selectOption('#atlasTheme','dark');
+    await page.click('#panelClose');
+    assert.equal(await page.textContent('#hubExplore'),'Explore');
+    await page.click('#hubExplore');
+    await page.waitForSelector('#map');
+    await page.evaluate(()=>MA.app.openBook('stewart'));
+    await page.click('[data-stage="1"]');
+    await page.waitForTimeout(600);
+    assert.equal(await page.evaluate(()=>MA.hub.cloakColor(MA.app.progress)),'#1b958f');
+    await shot('cloak-dungeon');
+    await page.keyboard.press('Escape');
+    await page.click('#panelClose');
+    await page.click('#btnHub');
+    await page.setViewportSize({width:1240,height:820});
+    await page.reload();
+    await page.waitForSelector('#hubGear',{timeout:90000});
+    await page.locator('#loading').waitFor({state:'hidden'});
+    assert.match(await page.textContent('.worn-cloak'),/Lake cloak/);
+    await shot('hub-dark');
+    assert.deepEqual(errors,[]);
+    console.log('PASS hub, equipment, friends, library, settings, explore, dungeon, return and reload');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
