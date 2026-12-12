@@ -3200,5 +3200,965 @@ MA.quizEnglish.register({
       "\\(\\neg x\\land\\neg y\\)",
       "\\(x\\lor y\\)"
     ]
+  },
+  "di-structures.legacy-1": {
+    "source": [
+      "두 원소 집합 A에서 세 원소 집합 B로 가는 함수의 그래프는 A×B에서 몇 개의 순서쌍을 포함하는가?",
+      "정의역 원소마다 정확히 한 순서쌍이 있다.",
+      "2",
+      "3",
+      "6"
+    ],
+    "en": [
+      "How many ordered pairs in \\(A\\times B\\) belong to the graph of a function from a two-element set \\(A\\) to a three-element set \\(B\\)?",
+      "There is exactly one ordered pair for each element of the domain.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(6\\)"
+    ]
+  },
+  "di-structures.legacy-2": {
+    "source": [
+      "양의 정수 중 12의 약수를 나눗셈으로 정렬한다. 최소 원소와 최대 원소는?",
+      "1은 모든 원소를 나누고 모든 원소는 12를 나눈다.",
+      "1과 12",
+      "2와 6",
+      "3과 4"
+    ],
+    "en": [
+      "Order the positive divisors of \\(12\\) by divisibility. What are the least and greatest elements?",
+      "\\(1\\) divides every element, and every element divides \\(12\\).",
+      "\\(1\\) and \\(12\\)",
+      "\\(2\\) and \\(6\\)",
+      "\\(3\\) and \\(4\\)"
+    ]
+  },
+  "di-structures.legacy-3": {
+    "source": [
+      "정점 두 개를 잇는 변이 하나 있는 그래프의 인접행렬에서 대각 성분은?",
+      "자기 자신으로 가는 고리가 없다.",
+      "둘 다 0",
+      "둘 다 1",
+      "하나만 1"
+    ],
+    "en": [
+      "Two vertices are joined by a single edge. What are the diagonal entries of the adjacency matrix?",
+      "Neither vertex has a loop.",
+      "Both are \\(0\\).",
+      "Both are \\(1\\).",
+      "Exactly one is \\(1\\)."
+    ]
+  },
+  "di-structures.legacy-4": {
+    "source": [
+      "1,3,6,10,…이 a₀=0에서 매번 다음 자연수를 더한 수열일 때 a₅는?",
+      "a₄=10에서 5를 더한다.",
+      "15",
+      "14",
+      "16"
+    ],
+    "en": [
+      "The sequence \\(1,3,6,10,\\dots\\) is formed by starting with \\(a_0=0\\) and successively adding the next positive integer. What is \\(a_5\\)?",
+      "Add \\(5\\) to \\(a_4=10\\).",
+      "\\(15\\)",
+      "\\(14\\)",
+      "\\(16\\)"
+    ]
+  },
+  "di-structures.legacy-5": {
+    "source": [
+      "원소 3개인 집합의 멱집합에 포함 관계를 둔다. 공집합 바로 위의 원소 수는?",
+      "중간 집합 없이 공집합을 포함하려면 한 원소 집합이어야 한다.",
+      "3",
+      "6",
+      "7"
+    ],
+    "en": [
+      "Order the power set of a three-element set by inclusion. How many elements cover the empty set?",
+      "Only singletons contain the empty set with no set strictly in between.",
+      "\\(3\\)",
+      "\\(6\\)",
+      "\\(7\\)"
+    ]
+  },
+  "di-advanced-counting.legacy-1": {
+    "source": [
+      "길이 n인 이진 문자열 중 연속한 1이 없는 수를 aₙ이라 한다. n≥2에서 점화식은?",
+      "0으로 시작하면 뒤에 n−1자리, 10으로 시작하면 뒤에 n−2자리가 남는다.",
+      "aₙ=aₙ₋₁+aₙ₋₂",
+      "aₙ=2aₙ₋₁",
+      "aₙ=aₙ₋₁+aₙ₋₂+1"
+    ],
+    "en": [
+      "Let \\(a_n\\) count binary strings of length \\(n\\) with no consecutive ones. What recurrence holds for \\(n\\ge2\\)?",
+      "A string starting with \\(0\\) has \\(n-1\\) positions left; one starting with \\(10\\) has \\(n-2\\) left.",
+      "\\(a_n=a_{n-1}+a_{n-2}\\)",
+      "\\(a_n=2a_{n-1}\\)",
+      "\\(a_n=a_{n-1}+a_{n-2}+1\\)"
+    ]
+  },
+  "di-advanced-counting.legacy-2": {
+    "source": [
+      "x+y+z=7을 만족하는 음이 아닌 정수해 중 x≥3인 것은 몇 개인가?",
+      "x에서 3을 빼 합이 4인 세 변수의 해 C(6,2)를 센다.",
+      "15",
+      "21",
+      "10"
+    ],
+    "en": [
+      "How many nonnegative integer solutions of \\(x+y+z=7\\) satisfy \\(x\\ge3\\)?",
+      "Subtract \\(3\\) from \\(x\\) and count solutions with sum \\(4\\), giving \\(\\binom{6}{2}\\).",
+      "\\(15\\)",
+      "\\(21\\)",
+      "\\(10\\)"
+    ]
+  },
+  "di-advanced-counting.legacy-3": {
+    "source": [
+      "1부터 40까지 3 또는 5의 배수는 몇 개인가?",
+      "13+8−2이며 두 번 센 수는 15,30이다.",
+      "19",
+      "21",
+      "18"
+    ],
+    "en": [
+      "How many integers from \\(1\\) to \\(40\\) are multiples of \\(3\\) or \\(5\\)?",
+      "The count is \\(13+8-2\\); \\(15\\) and \\(30\\) were counted twice.",
+      "\\(19\\)",
+      "\\(21\\)",
+      "\\(18\\)"
+    ]
+  },
+  "di-advanced-counting.legacy-4": {
+    "source": [
+      "(1+x+x²)³에서 x²의 계수는?",
+      "한 인수에서 x²를 고르는 3가지, 두 인수에서 x를 고르는 3가지다.",
+      "6",
+      "3",
+      "9"
+    ],
+    "en": [
+      "What is the coefficient of \\(x^2\\) in \\((1+x+x^2)^3\\)?",
+      "There are three ways to choose \\(x^2\\) from one factor and three ways to choose \\(x\\) from two factors.",
+      "\\(6\\)",
+      "\\(3\\)",
+      "\\(9\\)"
+    ]
+  },
+  "di-advanced-counting.legacy-5": {
+    "source": [
+      "사람 3명이 모자를 하나씩 무작위로 받는다. 누구도 자기 모자를 받지 않는 배치는 몇 가지인가?",
+      "가능한 순열은 두 방향의 3-사이클뿐이다.",
+      "2",
+      "3",
+      "1"
+    ],
+    "en": [
+      "Three people each get one of their three hats at random. In how many assignments does nobody get their own hat?",
+      "The only possible permutations are the two \\(3\\)-cycles.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-connectivity.legacy-1": {
+    "source": [
+      "연결 그래프에서 정점 하나를 지우고 그에 닿은 변도 지웠더니 성분 수가 증가했다. 그 정점은?",
+      "절단점의 정의가 정점 제거 후 연결 성분의 증가다.",
+      "절단점",
+      "단말점",
+      "고립점"
+    ],
+    "en": [
+      "Deleting a vertex and all its incident edges from a connected graph increases the number of components. What is this vertex called?",
+      "A cut vertex is one whose removal increases the number of connected components.",
+      "A cut vertex",
+      "A leaf",
+      "An isolated vertex"
+    ]
+  },
+  "di-connectivity.legacy-2": {
+    "source": [
+      "완전그래프 K₅의 꼭짓점 연결도는?",
+      "완전그래프 Kₙ의 연결도는 n−1이며 여기서는 4다.",
+      "4",
+      "5",
+      "3"
+    ],
+    "en": [
+      "What is the vertex connectivity of \\(K_5\\)?",
+      "The vertex connectivity of the complete graph \\(K_n\\) is \\(n-1\\).",
+      "\\(4\\)",
+      "\\(5\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-connectivity.legacy-3": {
+    "source": [
+      "두 비인접 정점 사이 내부 정점이 서로 겹치지 않는 경로가 3개 있다. 두 정점을 분리하려면 내부 정점을 최소 몇 개 이상 지워야 하는가?",
+      "세 경로마다 서로 다른 내부 정점을 적어도 하나 지워야 한다.",
+      "3",
+      "2",
+      "1"
+    ],
+    "en": [
+      "There are three internally vertex-disjoint paths between two nonadjacent vertices. What lower bound does this give on the number of internal vertices you must delete to separate the endpoints?",
+      "At least one internal vertex must be deleted from each of the three paths, and these vertices are distinct.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-connectivity.legacy-4": {
+    "source": [
+      "사이클 C₆의 변 연결도는?",
+      "한 변을 제거해도 경로로 연결되며 인접한 두 변을 제거하면 한 정점이 고립된다.",
+      "2",
+      "1",
+      "3"
+    ],
+    "en": [
+      "What is the edge connectivity of the cycle \\(C_6\\)?",
+      "Removing one edge leaves a connected path. Removing two adjacent edges isolates a vertex.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-connectivity.legacy-5": {
+    "source": [
+      "무향 연결 그래프에서 한 변이 다리일 필요충분조건은?",
+      "대체 경로가 있으면 그 변과 함께 사이클이 생긴다.",
+      "그 변을 포함하는 사이클이 없다",
+      "양 끝점 차수가 같다",
+      "변 수가 홀수다"
+    ],
+    "en": [
+      "What is the necessary and sufficient condition for an edge in a connected undirected graph to be a bridge?",
+      "An alternative path between the endpoints forms a cycle together with the edge.",
+      "No cycle contains the edge.",
+      "Its endpoints have the same degree.",
+      "The number of edges is odd."
+    ]
+  },
+  "di-edges.legacy-1": {
+    "source": [
+      "짝수 사이클 C₆의 변 색칠수는?",
+      "두 색을 번갈아 칠하면 끝에서도 충돌하지 않으며 인접 변 때문에 하나로는 안 된다.",
+      "2",
+      "3",
+      "6"
+    ],
+    "en": [
+      "What is the edge chromatic number of the even cycle \\(C_6\\)?",
+      "Alternating two colors works around the entire cycle, and one color cannot handle adjacent edges.",
+      "\\(2\\)",
+      "\\(3\\)",
+      "\\(6\\)"
+    ]
+  },
+  "di-edges.legacy-2": {
+    "source": [
+      "단순 그래프의 최대 차수가 Δ일 때 변 색칠수의 하한은?",
+      "한 정점에 닿는 Δ개 변은 모두 서로 다른 색이어야 한다.",
+      "Δ",
+      "항상 Δ+1",
+      "정점 수"
+    ],
+    "en": [
+      "What lower bound does the maximum degree \\(\\Delta\\) give for the edge chromatic number of a simple graph?",
+      "The \\(\\Delta\\) edges incident to a vertex of maximum degree all need different colors.",
+      "\\(\\Delta\\)",
+      "Always \\(\\Delta+1\\)",
+      "The number of vertices"
+    ]
+  },
+  "di-edges.legacy-3": {
+    "source": [
+      "K₅에서 해밀턴 사이클은 방향과 시작점을 무시하면 몇 개인가?",
+      "한 정점을 고정한 나머지 4!개 순환 배열을 역방향 중복 때문에 2로 나눈다.",
+      "12",
+      "24",
+      "60"
+    ],
+    "en": [
+      "How many Hamiltonian cycles does \\(K_5\\) have if direction and starting point are ignored?",
+      "Fix the starting vertex. There are \\(4!\\) orders of the others, and reversal counts each cycle twice.",
+      "\\(12\\)",
+      "\\(24\\)",
+      "\\(60\\)"
+    ]
+  },
+  "di-edges.legacy-4": {
+    "source": [
+      "정점 수가 3 이상인 그래프에 다리가 있다. 해밀턴 사이클이 불가능한 이유는?",
+      "다리 제거로 생기는 두 부분 사이를 한 사이클이 한 번만 건널 수 없다.",
+      "양쪽을 오가려면 다리 외에 다른 통로가 필요하다",
+      "다리의 양 끝은 항상 차수가 1이다",
+      "해밀턴 사이클은 모든 변을 사용한다"
+    ],
+    "en": [
+      "A graph with at least three vertices has a bridge. Why can it have no Hamiltonian cycle?",
+      "A cycle cannot cross the cut formed by deleting the bridge exactly once.",
+      "A cycle visiting both sides needs a second edge between them.",
+      "The endpoints of the bridge always have degree \\(1\\).",
+      "A Hamiltonian cycle uses every edge."
+    ]
+  },
+  "di-edges.legacy-5": {
+    "source": [
+      "단순 그래프 G의 변 색칠은 어떤 그래프의 정점 색칠과 같은가?",
+      "L(G)의 정점은 G의 변이고 끝점을 공유하는 두 변이 인접한다.",
+      "선 그래프 L(G)",
+      "여그래프",
+      "정점 집합이 같은 완전그래프"
+    ],
+    "en": [
+      "Edge coloring a simple graph \\(G\\) is equivalent to vertex coloring which graph?",
+      "The vertices of \\(L(G)\\) are the edges of \\(G\\), and two are adjacent if their edges share an endpoint.",
+      "The line graph \\(L(G)\\)",
+      "The complement of \\(G\\)",
+      "The complete graph on the same vertices"
+    ]
+  },
+  "di-advanced-graph.legacy-1": {
+    "source": [
+      "그래프의 순환 매트로이드에서 독립인 변 집합은?",
+      "독립성은 숲을 이루는 것으로 정의한다.",
+      "사이클 없는 변 집합",
+      "서로 끝점을 공유하지 않는 변 집합만",
+      "연결인 변 집합만"
+    ],
+    "en": [
+      "Which edge sets are independent in a graph's cycle matroid?",
+      "By definition, the independent edge sets are forests.",
+      "Acyclic edge sets",
+      "Only edge sets with no shared endpoints",
+      "Only connected edge sets"
+    ]
+  },
+  "di-advanced-graph.legacy-2": {
+    "source": [
+      "완전그래프 Kₙ의 인접행렬에 모든 성분이 1인 벡터를 곱한다. 대응하는 고유값은?",
+      "각 행에는 1이 n−1개다.",
+      "n−1",
+      "n",
+      "1"
+    ],
+    "en": [
+      "For the adjacency matrix of \\(K_n\\), what eigenvalue corresponds to the all-ones vector?",
+      "Every row contains \\(n-1\\) entries equal to \\(1\\).",
+      "\\(n-1\\)",
+      "\\(n\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-advanced-graph.legacy-3": {
+    "source": [
+      "완벽 그래프의 정의에서 모든 유도 부분그래프 H가 만족할 등식은?",
+      "모든 유도 부분그래프의 채색 최솟값이 최대 클릭의 크기와 같다.",
+      "색칠수 χ(H)=클릭 수 ω(H)",
+      "정점 수=변 수",
+      "최대 차수=최소 차수"
+    ],
+    "en": [
+      "Which equality must hold for every induced subgraph \\(H\\) of a perfect graph?",
+      "In every induced subgraph the minimum number of colors equals the size of the largest clique.",
+      "Chromatic number \\(\\chi(H)=\\omega(H)\\), the clique number",
+      "Number of vertices \\(=\\) number of edges",
+      "Maximum degree \\(=\\) minimum degree"
+    ]
+  },
+  "di-advanced-graph.legacy-4": {
+    "source": [
+      "5-사이클 C₅가 완벽 그래프가 아닌 이유는?",
+      "C₅ 자체가 완벽성 등식을 위배하는 유도 부분그래프다.",
+      "클릭 수는 2지만 색칠수는 3이다",
+      "모든 정점 차수가 2다",
+      "정점 수가 소수다"
+    ],
+    "en": [
+      "Why is the cycle \\(C_5\\) not a perfect graph?",
+      "\\(C_5\\) itself is an induced subgraph that violates the defining equality.",
+      "Its clique number is \\(2\\), but its chromatic number is \\(3\\).",
+      "Every vertex has degree \\(2\\).",
+      "It has a prime number of vertices."
+    ]
+  },
+  "di-advanced-graph.legacy-5": {
+    "source": [
+      "연결 그래프의 순환 매트로이드에서 기저에 해당하는 것은?",
+      "극대 숲은 연결 그래프의 모든 정점을 하나로 잇는 트리다.",
+      "신장 트리",
+      "최소 정점 덮개",
+      "최대 매칭"
+    ],
+    "en": [
+      "What are the bases of the cycle matroid of a connected graph?",
+      "A maximal forest in a connected graph is a tree spanning all the vertices.",
+      "Spanning trees",
+      "Minimum vertex covers",
+      "Maximum matchings"
+    ]
+  },
+  "di-levin-extra.legacy-1": {
+    "source": [
+      "1+2x+4x²+8x³+⋯의 일반항을 생성하는 유리식은?",
+      "계수는 공비 2인 수열이다.",
+      "1/(1−2x)",
+      "1/(1−x²)",
+      "2/(1−x)"
+    ],
+    "en": [
+      "Which rational function has the power series \\(1+2x+4x^2+8x^3+\\cdots\\)?",
+      "The coefficients form a geometric sequence with ratio \\(2\\).",
+      "\\(\\frac{1}{1-2x}\\)",
+      "\\(\\frac{1}{1-x^2}\\)",
+      "\\(\\frac{2}{1-x}\\)"
+    ]
+  },
+  "di-levin-extra.legacy-2": {
+    "source": [
+      "1/(1−x²)의 x⁵ 계수는?",
+      "0 이상의 짝수 차수만 등장한다.",
+      "0",
+      "1",
+      "5"
+    ],
+    "en": [
+      "What is the coefficient of \\(x^5\\) in \\(\\frac{1}{1-x^2}\\)?",
+      "Only nonnegative even powers appear.",
+      "\\(0\\)",
+      "\\(1\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-levin-extra.legacy-3": {
+    "source": [
+      "정수 방정식 6x+9y=1의 해가 없는 이유는?",
+      "두 계수의 최대공약수 3이 1을 나누지 못한다.",
+      "왼쪽은 항상 3의 배수다",
+      "x와 y가 양수여야 한다",
+      "오른쪽이 홀수다"
+    ],
+    "en": [
+      "Why does \\(6x+9y=1\\) have no integer solutions?",
+      "The greatest common divisor of the two coefficients is \\(3\\), which does not divide \\(1\\).",
+      "The left side is always a multiple of \\(3\\).",
+      "\\(x\\) and \\(y\\) must be positive.",
+      "The right side is odd."
+    ]
+  },
+  "di-levin-extra.legacy-4": {
+    "source": [
+      "법 5에서 3x≡1의 해는?",
+      "3·2=6≡1이다.",
+      "x≡2",
+      "x≡3",
+      "x≡4"
+    ],
+    "en": [
+      "What solves \\(3x\\equiv1\\pmod{5}\\)?",
+      "\\(3\\cdot2=6\\equiv1\\pmod{5}\\).",
+      "\\(x\\equiv2\\)",
+      "\\(x\\equiv3\\)",
+      "\\(x\\equiv4\\)"
+    ]
+  },
+  "di-levin-extra.legacy-5": {
+    "source": [
+      "1원과 2원 동전을 무제한 쓸 때 5원을 만드는 조합 수는?",
+      "2원 동전을 0,1,2개 쓰는 각각의 경우 나머지는 1원으로 채운다.",
+      "3",
+      "5",
+      "4"
+    ],
+    "en": [
+      "How many combinations of \\(1\\)-won and \\(2\\)-won coins total \\(5\\) won, if you have an unlimited supply of each?",
+      "Use \\(0,1,\\) or \\(2\\) of the \\(2\\)-won coins and fill the remainder with \\(1\\)-won coins.",
+      "\\(3\\)",
+      "\\(5\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-tools.legacy-1": {
+    "source": [
+      "8명 중 같은 요일에 태어난 두 사람이 반드시 존재하는 이유는?",
+      "여덟 사람을 일곱 범주에 넣으면 한 범주가 겹친다.",
+      "요일이 7개이기 때문",
+      "생일이 모두 달라야 해서",
+      "매주 같은 수가 태어나서"
+    ],
+    "en": [
+      "Why must two of eight people have been born on the same day of the week?",
+      "Putting eight people into seven categories forces some category to contain at least two.",
+      "There are only seven days of the week.",
+      "Their dates of birth must all differ.",
+      "The same number of people is born every week."
+    ]
+  },
+  "di-tools.legacy-2": {
+    "source": [
+      "귀납법에서 ‘n명이면 성립 ⇒ n+1명이면 성립’ 외에 필요한 것은?",
+      "귀납 단계가 출발할 참인 명제가 있어야 한다.",
+      "주장의 첫 n에 대한 증명",
+      "무작위로 큰 n에서 확인",
+      "반대 방향 함의만"
+    ],
+    "en": [
+      "In an induction proof, what is needed besides the step from \\(n\\) to \\(n+1\\)?",
+      "The induction step needs a true statement to start from.",
+      "A proof for the initial value of \\(n\\)",
+      "A random check for a large \\(n\\)",
+      "Only the implication in the reverse direction"
+    ]
+  },
+  "di-tools.legacy-3": {
+    "source": [
+      "A에서 B로 가는 단사 함수를 만들었다. 두 집합이 유한하다면?",
+      "A의 서로 다른 원소에 B의 서로 다른 자리가 필요하다.",
+      "A의 크기는 B 이하",
+      "A의 크기는 B 이상",
+      "항상 크기가 같다"
+    ],
+    "en": [
+      "There is an injection from the finite set \\(A\\) to the finite set \\(B\\). What follows?",
+      "Distinct elements of \\(A\\) must map to distinct elements of \\(B\\).",
+      "\\(A\\) has at most as many elements as \\(B\\).",
+      "\\(A\\) has at least as many elements as \\(B\\).",
+      "\\(A\\) and \\(B\\) always have the same size."
+    ]
+  },
+  "di-tools.legacy-4": {
+    "source": [
+      "n명의 악수를 사람별 횟수로 두 번 세면 총 악수 수는?",
+      "한 악수에 정확히 두 사람이 관여한다.",
+      "사람별 악수 횟수 합의 절반",
+      "사람별 악수 횟수 합",
+      "항상 n/2"
+    ],
+    "en": [
+      "For \\(n\\) people, you count how many handshakes each person took part in. How do you recover the total number of handshakes?",
+      "Each handshake involves exactly two people.",
+      "Take half the sum of the individual counts.",
+      "Take the sum of the individual counts.",
+      "The answer is always \\(n/2\\)."
+    ]
+  },
+  "di-tools.legacy-5": {
+    "source": [
+      "네 원소의 부분집합 A를 그 여집합에 대응하면 크기 1인 부분집합은 어디에 대응하는가?",
+      "빠진 원소가 세 개이며 여집합을 다시 취하면 원래 집합이다.",
+      "크기 3인 부분집합",
+      "크기 2인 부분집합",
+      "공집합"
+    ],
+    "en": [
+      "In a four-element set, map each subset to its complement. Where does a one-element subset go?",
+      "Three elements lie outside the singleton, and taking the complement again recovers the original subset.",
+      "To a three-element subset",
+      "To a two-element subset",
+      "To the empty set"
+    ]
+  },
+  "di-color-match.legacy-1": {
+    "source": [
+      "별 그래프 K₁,₄의 최대 매칭 크기는?",
+      "모든 변이 중심 정점을 공유한다.",
+      "1",
+      "2",
+      "4"
+    ],
+    "en": [
+      "What is the maximum matching size in the star graph \\(K_{1,4}\\)?",
+      "Every edge is incident to the center.",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-color-match.legacy-2": {
+    "source": [
+      "K₃의 꼭짓점 색칠수는?",
+      "세 정점이 서로 쌍으로 인접한다.",
+      "3",
+      "2",
+      "1"
+    ],
+    "en": [
+      "What is the chromatic number of \\(K_3\\)?",
+      "All three vertices are pairwise adjacent.",
+      "\\(3\\)",
+      "\\(2\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-color-match.legacy-3": {
+    "source": [
+      "이분 그래프의 왼쪽을 모두 덮는 매칭에서 왼쪽의 임의 부분집합 S에 필요한 이웃 수는?",
+      "S의 정점들이 서로 다른 이웃과 짝을 이루어야 한다.",
+      "S의 크기 이상",
+      "항상 정확히 1",
+      "S의 크기보다 작아야 한다"
+    ],
+    "en": [
+      "A matching in a bipartite graph covers the entire left side. What lower bound must the neighbor set of any subset \\(S\\) of the left side satisfy?",
+      "The vertices of \\(S\\) have to be matched to distinct neighbors.",
+      "It has at least as many vertices as \\(S\\).",
+      "It always has exactly one vertex.",
+      "It has fewer vertices than \\(S\\)."
+    ]
+  },
+  "di-color-match.legacy-4": {
+    "source": [
+      "사이클 C₄의 완전 매칭은 몇 개인가?",
+      "출발 정점에서 어느 이웃과 짝을 이룰지 고르면 나머지 변도 정해진다.",
+      "2",
+      "1",
+      "4"
+    ],
+    "en": [
+      "How many perfect matchings does \\(C_4\\) have?",
+      "Choose which neighbor to match to a fixed vertex; the remaining edge is then forced.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(4\\)"
+    ]
+  },
+  "di-color-match.legacy-5": {
+    "source": [
+      "홀수 사이클 하나를 꼭짓점 두 색으로 제대로 칠할 수 없는 이유는?",
+      "사이클을 한 바퀴 도는 동안 색을 홀수 번 바꿔 출발 색과 모순된다.",
+      "번갈아 칠하면 닫는 변 양쪽 색이 같다",
+      "정점의 차수가 홀수라서",
+      "완전그래프라서"
+    ],
+    "en": [
+      "Why can an odd cycle not be properly vertex-colored with two colors?",
+      "Alternating around the odd cycle would return to the starting vertex with the opposite color.",
+      "Alternating the colors gives identical colors at the ends of the closing edge.",
+      "Its vertices have odd degree.",
+      "It is a complete graph."
+    ]
+  },
+  "di-integer-proofs.legacy-1": {
+    "source": [
+      "정수 k에 대해 (2k+1)²이 홀수임을 보이는 전개는?",
+      "전개하면 4k²+4k+1로, 정수의 두 배보다 1 크다.",
+      "2(2k²+2k)+1",
+      "2(2k²+k)",
+      "4k²+1만 남는다"
+    ],
+    "en": [
+      "Which expansion shows that \\((2k+1)^2\\) is odd for every integer \\(k\\)?",
+      "The expansion is \\(4k^2+4k+1\\), one more than twice an integer.",
+      "\\(2(2k^2+2k)+1\\)",
+      "\\(2(2k^2+k)\\)",
+      "Only \\(4k^2+1\\) remains."
+    ]
+  },
+  "di-integer-proofs.legacy-2": {
+    "source": [
+      "‘a가 b를 나누고 b가 c를 나누면 a가 c를 나눈다’의 직접증명은?",
+      "정수 k,m의 곱도 정수여서 c가 a의 배수다.",
+      "b=ak, c=bm에서 c=a(km)",
+      "a=bk, b=cm에서 c=ak",
+      "c가 소수라고 가정한다"
+    ],
+    "en": [
+      "Which is a direct proof that if \\(a\\) divides \\(b\\) and \\(b\\) divides \\(c\\), then \\(a\\) divides \\(c\\)?",
+      "The product \\(km\\) is an integer, so \\(c\\) is a multiple of \\(a\\).",
+      "Write \\(b=ak\\) and \\(c=bm\\), so \\(c=a(km)\\).",
+      "Write \\(a=bk\\) and \\(b=cm\\), so \\(c=ak\\).",
+      "Assume \\(c\\) is prime."
+    ]
+  },
+  "di-integer-proofs.legacy-3": {
+    "source": [
+      "‘n²이 짝수이면 n도 짝수’를 대우로 증명하려면?",
+      "결론을 부정한 것에서 출발해 가정을 부정하는 문장을 얻는다.",
+      "홀수 n의 제곱이 홀수임을 보인다",
+      "짝수 n의 제곱이 짝수임을 보인다",
+      "짝수 두 개의 합이 짝수임을 보인다"
+    ],
+    "en": [
+      "To prove by contraposition that even \\(n^2\\) implies even \\(n\\), what do you show?",
+      "Start with the negation of the conclusion and derive the negation of the hypothesis.",
+      "The square of an odd integer is odd.",
+      "The square of an even integer is even.",
+      "The sum of two even integers is even."
+    ]
+  },
+  "di-integer-proofs.legacy-4": {
+    "source": [
+      "정수 n에 대해 n(n+1)이 짝수인 가장 직접적인 이유는?",
+      "인수 하나가 2의 배수이면 곱도 2의 배수다.",
+      "연속한 두 정수 중 하나는 짝수다",
+      "항상 n이 짝수다",
+      "두 수의 합이 짝수다"
+    ],
+    "en": [
+      "Why is \\(n(n+1)\\) even for every integer \\(n\\)?",
+      "If a factor is divisible by \\(2\\), so is the product.",
+      "One of two consecutive integers is even.",
+      "\\(n\\) is always even.",
+      "The sum of the two integers is even."
+    ]
+  },
+  "di-integer-proofs.legacy-5": {
+    "source": [
+      "소수가 유한하다고 가정하고 모든 소수의 곱에 1을 더했다. 이 수에 관해 확실한 것은?",
+      "목록의 어느 소수로 나눠도 나머지가 1인데 1보다 큰 정수에는 소인수가 있어야 한다.",
+      "목록에 있는 어느 소수도 이를 나누지 않는다",
+      "이 수 자체가 반드시 소수다",
+      "이 수는 모든 소수의 배수다"
+    ],
+    "en": [
+      "Suppose there are finitely many primes. Add \\(1\\) to their product. What is guaranteed about the resulting number?",
+      "Division by any listed prime leaves remainder \\(1\\), yet every integer greater than \\(1\\) has a prime divisor.",
+      "No prime on the list divides it.",
+      "The number itself must be prime.",
+      "The number is a multiple of every prime."
+    ]
+  },
+  "di-tree-distance.legacy-1": {
+    "source": [
+      "경로 P₇의 양 끝점 사이의 그래프 거리는?",
+      "7개 정점을 잇는 경로에는 변이 6개다.",
+      "6",
+      "7",
+      "5"
+    ],
+    "en": [
+      "What is the distance between the endpoints of the path \\(P_7\\)?",
+      "A path on seven vertices has six edges.",
+      "\\(6\\)",
+      "\\(7\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-tree-distance.legacy-2": {
+    "source": [
+      "별 K₁,₅에서 중심의 이심률은?",
+      "다른 모든 정점까지 거리가 1이므로 최대 거리도 1이다.",
+      "1",
+      "2",
+      "5"
+    ],
+    "en": [
+      "What is the eccentricity of the center of \\(K_{1,5}\\)?",
+      "All other vertices are at distance \\(1\\), so the maximum distance is \\(1\\).",
+      "\\(1\\)",
+      "\\(2\\)",
+      "\\(5\\)"
+    ]
+  },
+  "di-tree-distance.legacy-3": {
+    "source": [
+      "가중치 없는 트리에서 가장 먼 두 정점 사이의 유일한 경로 길이는 무엇인가?",
+      "지름은 모든 정점 쌍 사이 최단거리의 최댓값이다.",
+      "지름",
+      "반지름",
+      "평균 거리"
+    ],
+    "en": [
+      "In an unweighted tree, what is the length of the unique path between two vertices that are as far apart as possible called?",
+      "The diameter is the largest shortest-path distance over all vertex pairs.",
+      "The diameter",
+      "The radius",
+      "The average distance"
+    ]
+  },
+  "di-tree-distance.legacy-4": {
+    "source": [
+      "트리의 변 e를 지우면 두 정점 u,v가 서로 다른 성분에 놓인다. 원래의 u-v 경로는?",
+      "e를 지나지 않는 경로가 있었다면 제거 후에도 연결돼 있다.",
+      "e를 반드시 지났다",
+      "e를 지날 수 없었다",
+      "정확히 두 개였다"
+    ],
+    "en": [
+      "Deleting an edge \\(e\\) of a tree leaves \\(u\\) and \\(v\\) in different components. What was true of the original \\(u\\)-\\(v\\) path?",
+      "A path avoiding \\(e\\) would still connect \\(u\\) and \\(v\\) after deletion.",
+      "It necessarily used \\(e\\).",
+      "It could not have used \\(e\\).",
+      "There were exactly two such paths."
+    ]
+  },
+  "di-tree-distance.legacy-5": {
+    "source": [
+      "경로 P₆의 지름은 5다. 이 트리의 중심 정점 수는?",
+      "길이 5의 지름 경로 가운데 변의 양 끝점은 모두 이심률 3이다.",
+      "2",
+      "1",
+      "3"
+    ],
+    "en": [
+      "The path \\(P_6\\) has diameter \\(5\\). How many vertices are in its center?",
+      "Both endpoints of the middle edge of the diameter path have eccentricity \\(3\\).",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(3\\)"
+    ]
+  },
+  "di-running-time.legacy-1": {
+    "source": [
+      "크기 n인 배열을 처음부터 끝까지 한 번 검사하면 원소 비교 횟수의 차수는?",
+      "각 위치에 상수 번의 비교가 든다.",
+      "Θ(n)",
+      "Θ(log n)",
+      "Θ(n²)"
+    ],
+    "en": [
+      "What is the order of growth of the number of comparisons in a single full scan of an array of size \\(n\\), doing a fixed positive number of comparisons per entry?",
+      "Each position takes a constant number of comparisons.",
+      "\\(\\Theta(n)\\)",
+      "\\(\\Theta(\\log n)\\)",
+      "\\(\\Theta(n^2)\\)"
+    ]
+  },
+  "di-running-time.legacy-2": {
+    "source": [
+      "1에서 시작하는 반복 변수를 매회 2배로 키워 n을 처음 넘긴다. 반복 횟수의 차수는?",
+      "k회 뒤 변수 값은 2ᵏ이다.",
+      "Θ(log n)",
+      "Θ(n)",
+      "Θ(2ⁿ)"
+    ],
+    "en": [
+      "A loop variable starts at \\(1\\) and doubles until it first exceeds \\(n\\). What is the order of growth of the iteration count?",
+      "After \\(k\\) iterations the variable equals \\(2^k\\).",
+      "\\(\\Theta(\\log n)\\)",
+      "\\(\\Theta(n)\\)",
+      "\\(\\Theta(2^n)\\)"
+    ]
+  },
+  "di-running-time.legacy-3": {
+    "source": [
+      "모든 1≤i<j≤n인 쌍을 한 번씩 검사하면 검사 횟수는?",
+      "순서 없는 서로 다른 두 위치를 고르는 수다.",
+      "n(n−1)/2",
+      "n²",
+      "n−1"
+    ],
+    "en": [
+      "If you check each pair \\(1\\le i<j\\le n\\) once, how many checks do you make?",
+      "Choose two distinct positions without regard to order.",
+      "\\(\\frac{n(n-1)}2\\)",
+      "\\(n^2\\)",
+      "\\(n-1\\)"
+    ]
+  },
+  "di-running-time.legacy-4": {
+    "source": [
+      "3n²+4n을 O(n²)임을 보일 때 모든 정수 n≥1에 유효한 상수 C는?",
+      "4n≤4n²이므로 3n²+4n≤7n²이다.",
+      "7",
+      "3",
+      "1"
+    ],
+    "en": [
+      "To show \\(3n^2+4n=O(n^2)\\), which constant \\(C\\) works for every integer \\(n\\ge1\\)?",
+      "Since \\(4n\\le4n^2\\), we have \\(3n^2+4n\\le7n^2\\).",
+      "\\(7\\)",
+      "\\(3\\)",
+      "\\(1\\)"
+    ]
+  },
+  "di-running-time.legacy-5": {
+    "source": [
+      "두 순차 단계가 각각 Θ(n log n), Θ(n) 시간이 걸린다. 전체는?",
+      "단계를 차례로 수행하면 시간을 더하며 큰 항이 지배한다.",
+      "Θ(n log n)",
+      "Θ(n² log n)",
+      "Θ(log n)"
+    ],
+    "en": [
+      "Two successive stages take \\(\\Theta(n\\log n)\\) and \\(\\Theta(n)\\) time. What is the total running time?",
+      "Add the times of the two stages; the larger term dominates.",
+      "\\(\\Theta(n\\log n)\\)",
+      "\\(\\Theta(n^2\\log n)\\)",
+      "\\(\\Theta(\\log n)\\)"
+    ]
+  },
+  "di-machines.legacy-1": {
+    "source": [
+      "문법 S→aSb 또는 S→ε로 만들 수 있는 문자열은?",
+      "규칙을 두 번 적용한 뒤 S를 지우면 aabb가 된다.",
+      "aabb",
+      "abab",
+      "abba"
+    ],
+    "en": [
+      "Which string can be generated by the productions \\(S\\to aSb\\) and \\(S\\to\\varepsilon\\)?",
+      "Apply the first production twice, then replace \\(S\\) with the empty string.",
+      "\\(\\mathtt{aabb}\\)",
+      "\\(\\mathtt{abab}\\)",
+      "\\(\\mathtt{abba}\\)"
+    ]
+  },
+  "di-machines.legacy-2": {
+    "source": [
+      "입력 기호를 읽지 않고도 이동하는 ε-전이가 허용되는 기계는?",
+      "ε-NFA는 입력 위치를 고정한 상태로 상태를 바꿀 수 있다.",
+      "ε-NFA",
+      "일반 DFA의 필수 전이",
+      "결정적 튜링 기계의 정지 상태만"
+    ],
+    "en": [
+      "Which machine allows \\(\\varepsilon\\)-transitions, which consume no input symbol?",
+      "An \\(\\varepsilon\\)-NFA can change state without advancing the input position.",
+      "An \\(\\varepsilon\\)-NFA",
+      "A required transition of an ordinary DFA",
+      "Only the halting state of a deterministic Turing machine"
+    ]
+  },
+  "di-machines.legacy-3": {
+    "source": [
+      "비결정적 유한 오토마톤이 문자열을 받아들이는 조건은?",
+      "비결정적 수용은 가능한 경로들 중 존재 조건이다.",
+      "수용 상태에서 끝나는 계산 경로가 하나 이상 있다",
+      "모든 계산 경로가 수용해야 한다",
+      "경로가 정확히 하나여야 한다"
+    ],
+    "en": [
+      "When does a nondeterministic finite automaton accept a string?",
+      "Nondeterministic acceptance requires the existence of an accepting path.",
+      "At least one computation path ends in an accepting state.",
+      "All computation paths must accept.",
+      "There must be exactly one computation path."
+    ]
+  },
+  "di-machines.legacy-4": {
+    "source": [
+      "유한 오토마톤보다 튜링 기계에 추가되는 기억 장치는?",
+      "테이프의 새 칸을 활용해 입력 길이에 맞춰 작업 공간을 늘릴 수 있다.",
+      "읽고 쓰며 이동하는 무한 테이프",
+      "입력 길이에 관계없이 고정된 두 상태",
+      "항상 유한한 진리표 하나"
+    ],
+    "en": [
+      "What extra memory does a Turing machine have compared with a finite automaton?",
+      "The machine can use additional tape cells as its workspace needs grow.",
+      "An unbounded tape that it can read, write, and move along",
+      "Exactly two fixed states for every input length",
+      "Always a single finite truth table"
+    ]
+  },
+  "di-machines.legacy-5": {
+    "source": [
+      "알파벳 {a,b}에서 a*b*가 받아들이는 문자열은?",
+      "a가 0회 이상 먼저 나오고 b가 0회 이상 뒤따른다.",
+      "aaabb",
+      "baba",
+      "abaa"
+    ],
+    "en": [
+      "Over the alphabet \\(\\{a,b\\}\\), which string matches \\(a^*b^*\\)?",
+      "Zero or more \\(a\\)'s come first, followed by zero or more \\(b\\)'s.",
+      "\\(\\mathtt{aaabb}\\)",
+      "\\(\\mathtt{baba}\\)",
+      "\\(\\mathtt{abaa}\\)"
+    ]
   }
 });
