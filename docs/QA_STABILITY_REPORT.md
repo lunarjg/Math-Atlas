@@ -42,7 +42,7 @@
 - Node 테스트(server+library, study, questions, combat, battles, coast, relics, math-text, katex)
 - 브라우저 테스트(library, library-chat, written-quiz, question-banks, study-xp, title, settings, friend-links, accounts public/invite, dungeon, coast-play, loot, armory, hub, pickers, field-guide, progress-tabs, world, site) 및 algebra-topology
 
-결과: 최종 실행 요약은 PR 본문을 참고한다. 새 회귀 검사는 수정 전 코드에서 실패하고 수정 후 통과하는 것을 확인했다.
+결과: **30개 스위트 모두 통과**(Node 9 + 브라우저 21). 새 회귀 검사(대용량 저장, 보스 조기 종료, 로그아웃 후 새로고침)는 수정 전 코드에서 실패하고 수정 후 통과하는 것을 확인했다. CI에서 제외된 `loading.test.cjs`는 실행하지 않았다.
 
 **에이전트 검증**
 
