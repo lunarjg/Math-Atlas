@@ -397,3 +397,45 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   .stage:has(.replay) .name { order:1; flex-basis:100% }
   .hero-meta { gap:2px 8px; overflow-wrap:anywhere }
 }
+
+/* Keep real form controls for native keyboard, touch and assistive technology. */
+@media (forced-colors:none) {
+  :root {
+    --pixel-tick: polygon(0 37%,25% 37%,25% 50%,38% 50%,38% 63%,50% 63%,50% 50%,63% 50%,63% 37%,75% 37%,75% 24%,88% 24%,88% 11%,100% 11%,100% 49%,88% 49%,88% 62%,75% 62%,75% 75%,63% 75%,63% 88%,50% 88%,50% 100%,25% 100%,25% 88%,13% 88%,13% 75%,0 75%);
+  }
+  input[type=checkbox], select option::before {
+    appearance:none; box-sizing:border-box; flex:none; width:20px; height:20px; cursor:pointer;
+    display:inline-grid; place-content:center; border:2px solid var(--ink); border-radius:0; background:var(--paper);
+    box-shadow:inset 2px 2px var(--shade), 2px 2px var(--shade);
+  }
+  input[type=checkbox]:checked, select option:checked::before { background:#edba59; border-color:#402617; box-shadow:inset 2px 2px #ffde82,2px 2px var(--shade) }
+  input[type=checkbox]:checked::before { content:""; width:14px; height:14px; background:#402617; clip-path:var(--pixel-tick) }
+  input[type=checkbox]:disabled { cursor:default; opacity:.55 }
+  #game select, #library select {
+    max-width:100%; border:6px solid transparent; border-image:var(--btn-img) 8 fill / 7px round;
+    padding:4px 9px; min-height:44px; border-radius:0; image-rendering:pixelated; cursor:pointer
+  }
+  @supports (appearance:base-select) {
+    select, select::picker(select) { appearance:base-select }
+    select { -webkit-tap-highlight-color:transparent; align-items:center; gap:12px; white-space:normal; overflow-wrap:anywhere }
+    select::picker-icon {
+      content:""; width:14px; height:8px; flex:none; background:var(--ink);
+      clip-path:polygon(0 0,100% 0,100% 25%,85% 25%,85% 50%,70% 50%,70% 75%,58% 75%,58% 100%,42% 100%,42% 75%,30% 75%,30% 50%,15% 50%,15% 25%,0 25%);
+    }
+    select:open::picker-icon { transform:rotate(180deg) }
+    select::picker(select) {
+      color:var(--ink); background:var(--paper); font:inherit; margin-block:4px; padding:2px;
+      border:8px solid transparent; border-image:var(--panel-img) 8 fill / 8px round;
+      box-shadow:4px 4px #160d1d66; border-radius:0; image-rendering:pixelated;
+      min-width:min(172px,calc(100vw - 28px)); max-width:calc(100vw - 24px); max-height:45dvh; overflow:auto; overscroll-behavior:contain
+    }
+    select option { min-height:44px; padding:7px 12px; gap:12px; display:flex; align-items:center; cursor:pointer;
+      font:inherit; color:var(--ink); line-height:1.4; white-space:normal; overflow-wrap:anywhere; border-radius:0 }
+    select option::checkmark { display:none }
+    select option::before { content:"" }
+    select option:checked::before { background-image:var(--check-img); background-size:cover }
+    select option:checked { color:var(--accent); font-family:var(--bold) }
+    select option:is(:hover,:focus-visible) { background:var(--paper2); outline:2px solid var(--accent); outline-offset:-2px }
+    select optgroup { padding:4px 0; border-top:2px dashed var(--shade); font:1em/1.5 var(--bold) }
+  }
+}

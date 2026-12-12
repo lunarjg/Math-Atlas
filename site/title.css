@@ -118,7 +118,7 @@
 
 .intro-form { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 10px; align-items: center }
 .intro-form label { font: 1.00000rem/1.2 var(--bold); white-space: nowrap }
-.intro-form input {
+.intro-form input:not([type=checkbox]) {
   box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px;
   font: 1.45455rem/1.2 var(--font); color: var(--ink); background: var(--field);
   border: 2px solid var(--ink); border-radius: 0; box-shadow: inset 2px 2px 0 var(--shade);

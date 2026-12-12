@@ -614,6 +614,13 @@
       if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? items[i - 1] : s).focus() }
     });
     $('map').addEventListener('pointerleave', ui.hideTip);
+    // Customizable native pickers bubble Escape to the surrounding panel/dialog.
+    // Leave the default close action to the browser and keep the parent open.
+    if (CSS.supports('selector(select:open)')) {
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && document.querySelector('select:open')) e.stopPropagation();
+      }, true);
+    }
     window.addEventListener('keydown', e => {
       if (intro || $('dialogWrap') || MA.library.open()) return;
       if (e.key === 'Escape') {

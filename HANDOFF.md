@@ -12,6 +12,10 @@ The translation integration branch, question content and deployment configuratio
   the existing panels and session logic. Equipment supports title selection and three cosmetic
   cloaks. The [phone layout](docs/lobby/lobby-phone.png) puts navigation below the character.
 
+- [Title](docs/lobby/title.png) and [language](docs/lobby/language.png) menus use native
+  selects with pixel frames and gold checkmarks in browsers supporting `appearance: base-select`.
+  Other browsers and forced-colors mode keep the system picker. Escape dismisses the open
+  list before the surrounding panel. Checkboxes also use a pixel tick.
 - Open a book and select **던전 입장**. The profile avatar and an original pixel slime face
   each other in the rune hall. A correct answer casts a spell. A miss triggers a counterattack
   and queues that question at the back. Five distinct correct answers win, three mistakes end
@@ -70,7 +74,8 @@ plus missing boss assignments by scope. The live loaders take precedence over ea
 Bundled pinned KaTeX 0.19.1 with `node tools/vendor_katex.mjs`. Ran
 `node site/tests/<name>.test.cjs` for `combat`, `battles`, `questions`, `study`, `math-text`,
 `katex`, `written-quiz`, `question-banks` (10/10), `settings` (desktop and mobile),
-`site` (64/64), `title` (58/58), `hub`, `loot` and `dungeon`. Browser tests used Playwright with local Chromium and synthetic
+`site` (64/64), `title` (58/58), `hub`, `loot`, `pickers` and `dungeon`. The picker test
+checks touch and keyboard selection, the checkmark sprite, Escape and [dark mode](docs/lobby/language-dark.png). Browser tests used Playwright with local Chromium and synthetic
 profiles. Static page tests used `ATLAS_TEST_URL=http://127.0.0.1:34880/index.html` served by
 `python3 -m http.server 34880 --bind 127.0.0.1 --directory site`. Set `SHOTS` for dungeon captures.
 
