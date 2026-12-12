@@ -58,7 +58,7 @@ MA.combat = (() => {
     if (requiredBooks.some(b=>!covered.has(b))) throw Error('Missing required book coverage');
     return Object.freeze({bossId,kind,requiredBooks:Object.freeze(requiredBooks.slice()),
       questions:Object.freeze(deck),sealedBooks:Object.freeze([]),playerHP,bossHP,
-      attack,critChance,critMultiplier,armor,penalty,minimum,correctCount:0,index:0,status:'active',
+      attack,critChance,critMultiplier,armor,penalty,minimum,guarded:false,correctCount:0,index:0,status:'active',
       deadline:now+deck[0].seconds*1000,lastAt:now,last:null});
   }
   const damageTaken = (penalty,armor) => Math.max(1,Math.ceil(penalty*(1-armor)));
@@ -80,15 +80,20 @@ MA.combat = (() => {
     } else {
       loss=damageTaken(s.penalty,s.armor);
     }
-    const playerHP=Math.max(0,s.playerHP-loss),bossHP=Math.max(0,s.bossHP-damage);
     const correctCount=s.correctCount+Number(hit);
     const enough=correctCount>=s.minimum;
-    const complete=s.requiredBooks.every(b=>sealed.has(b));
+    // A correct answer can also earn a seal. Reserve one HP per remaining
+    // mandatory hit, never healing a boss whose starting HP was smaller.
+    const remaining=Math.max(s.minimum-correctCount,s.requiredBooks.length-sealed.size);
+    const floor=Math.min(s.bossHP,remaining);
+    const guarded=remaining>0 && s.bossHP-damage<=floor;
+    damage=Math.min(damage,s.bossHP-floor);
+    const playerHP=Math.max(0,s.playerHP-loss),bossHP=s.bossHP-damage;
     let index=s.index+1;
-    // Once HP and the correct-answer target are exhausted, spend remaining questions only on missing seals.
-    while (!bossHP && enough && !complete && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
-    const status=playerHP===0?'dead':bossHP===0&&complete&&enough?'victory':index>=s.questions.length?'retry':'active';
-    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,sealedBooks:Object.freeze([...sealed]),
+    // With only the seal reserve left, skip books already sealed.
+    while (guarded && enough && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
+    const status=playerHP===0?'dead':bossHP===0?'victory':index>=s.questions.length?'retry':'active';
+    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,guarded,sealedBooks:Object.freeze([...sealed]),
       deadline:status==='active'?now+s.questions[index].seconds*1000:null,lastAt:now,
       last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss})});
   }

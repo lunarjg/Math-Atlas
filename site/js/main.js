@@ -351,10 +351,10 @@
       return true;
     }
     savedText = raw;
-    setProgress(tidy(game.load()), true);
+    setProgress(tidy(game.load()), {external:true});
     return true;
   }
-  function setProgress(next, external = false, switching = false) {
+  function setProgress(next, {external = false, switching = false, battleUnlocks} = {}) {
     if (!external && MA.saves.busy()) {
       ui.toast(t('기록을 불러온 후 다시 시도하세요.','Please retry after progress loads.'));
       return false;
@@ -396,7 +396,10 @@
     if (!switching && A.stack.length) renderPanel(false);
     if (external) return true;
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
-    for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
+    for (const x of a.fresh) {
+      if (x.kind === 'field' && battleUnlocks) battleUnlocks.push(MA.lang.field(A.map.region(x.key)));
+      else ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
+    }
     return true;
   }
   async function toggleStage(id, n, on, replay = false) {
@@ -406,13 +409,13 @@
     const cleared = n in (A.progress.cleared[id] || {});
     if (!stage || $('dialogWrap') || (replay ? !on || !cleared : cleared === on)) return;
     if (on) {
-      await ui.chapterChallenge(b, stage, () => {
+      await ui.chapterChallenge(b, stage, battleUnlocks => {
         const first = !replay && !(n in (A.progress.cleared[id] || {}));
         if (!A.map.canRead(id)) return t('잠긴 지역','Region locked');
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
         const regional=MA.relics.roll(A.cat,drop.progress,b.primary);
-        if (regional.progress !== A.progress && !setProgress(regional.progress))
+        if (regional.progress !== A.progress && !setProgress(regional.progress, {battleUnlocks}))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
@@ -640,7 +643,7 @@
     MA.saves.init(p=>{
       if (!p) savedText=currentSave();
       unsaved=false;
-      setProgress(tidy(p || game.load()),true,true);
+      setProgress(tidy(p || game.load()), {external:true, switching:true});
     });
     await MA.accounts.start(() => MA.accounts.snapshotOf(A));
     if (chartTask) { await chartTask; home() }
