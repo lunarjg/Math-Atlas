@@ -59,15 +59,24 @@ const PICKS = [
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
-          if (C.ready(b.id, s.n) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
+          if ((kind!=='tutorial' && kind!=='written' || A.map.canRead(b.id)) && C.ready(b.id, s.n) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
         return null;
       }, pick.kind);
       if (!target) { check(false, pick.why + ': a playable chapter exists'); continue }
       const before = await page.evaluate(() => MA.app.map.level.total);
       await page.evaluate(t => MA.app.openBook(t.book), target);
-      const chip = page.locator(`#panel [data-stage="${target.n}"]`);
-      await chip.waitFor();
-      await chip.click();
+      const open = await page.evaluate(t=>MA.app.map.canRead(t.book),target);
+      if (open) {
+        await page.locator(`#panel [data-stage="${target.n}"]`).click();
+      } else {
+        // Unreleased banks still need a real renderer and grader test in isolation.
+        await page.locator('#panel [data-locked]').waitFor();
+        check(!await page.locator('#panel [data-stage]').count(),pick.why+' is gated');
+        await page.evaluate(t=>{
+          const b=MA.app.cat.byId.get(t.book);
+          MA.ui.chapterChallenge(b,b.stages.find(s=>s.n===t.n)).then(result=>window.bankResult=result);
+        },target);
+      }
       const dialog = page.getByRole('dialog');
       let why = 0, shuffledSeen = false;
       const prompts = new Set();
@@ -82,17 +91,17 @@ const PICKS = [
       await dialog.locator('[data-result=victory]').waitFor();
       if (pick === PICKS[1]) await page.screenshot({ path: path.join(OUT, 'review-written.png') });
       await dialog.getByRole('button', { name: '확인' }).click();
-      await page.waitForFunction(b => MA.app.map.level.total > b, before);
+      if (open) await page.waitForFunction(b => MA.app.map.level.total > b, before);
       const after = await page.evaluate(() => MA.app.map.level.total);
-      check(count === 5 && why === count && after === before + target.xp,
-        `${pick.why} (${target.book}/${target.n}): ${count} questions, ${why} explanations, +${target.xp} XP`, JSON.stringify({ count, why, before, after }));
+      check(count === 5 && why === count && after === before + (open ? target.xp : 0),
+        `${pick.why} (${target.book}/${target.n}): ${count} questions, ${why} explanations, +${after-before} XP`, JSON.stringify({ count, why, before, after }));
       if (shuffledSeen) results.shuffled = true;
       await page.keyboard.press('Escape');
     }
     check(results.shuffled === true, 'multiple-choice options appear in a shuffled order at least once');
 
     // A chapter without a bank: no challenge button, no invented questions.
-    const empty = await page.evaluate(() => { for (const b of MA.app.cat.books) for (const s of b.stages) if (!MA.challenge.bank(b.id, s.n)) return { book: b.id, n: s.n }; return null });
+    const empty = await page.evaluate(() => { for (const b of MA.app.cat.books) for (const s of b.stages) if (MA.app.map.canRead(b.id) && !MA.challenge.bank(b.id, s.n)) return { book: b.id, n: s.n }; return null });
     await page.evaluate(t => MA.app.openBook(t.book), empty);
     await page.locator('#panel .pending-bank').first().waitFor();
     check(await page.locator(`#panel [data-stage="${empty.n}"]`).count() === 0 && await page.evaluate(t => MA.challenge.draw(t.book, t.n).length, empty) === 0,

@@ -1,3 +1,57 @@
+## Character creation and library (2026-12-12)
+
+- First entry after the title offers a 48×60 character editor for new players.
+  Reopen it in the lobby. Four hairstyles, five hair colors, three skin tones
+  and four outfits give 240 looks. Existing avatar IDs 0–11 retain their
+  portraits. IDs 12–251 travel in the same account, friend and seat fields.
+  Character choices are cosmetic. Equipment stats remain separate.
+- Enter the library directly from the lobby or map. A free study timer starts
+  before any book selection. Book tracking is optional and stays local.
+  Chapter Study buttons have been removed. Time awards no XP or gold.
+- Open chat in the signed-in shared room. Messages are delivered live via SSE
+  to current room seats only. Closing clears this tab's draft and messages.
+  Guests can study alone. No chat history or offline delivery. See docs/LIBRARY.md.
+  Roll out the Node server and static client together for avatar and chat support.
+- Tested guest and account character saves, all 240 sprite combinations, mobile
+  combat, chat across two isolated local accounts and browser contexts, study
+  recovery, and server validation. All 29 server tests and 63 title checks passed.
+  No production database, live account, or physical device was used.
+
+## Five coastal regions and dungeon loot (2026-12-12)
+
+- Calculus opens basic analysis, proofs opens point-set topology, introductory
+  linear algebra opens differential geometry, and discrete mathematics opens
+  Combinatorics Island. Both of the last two bosses are needed for general
+  algebra. Three distinct clears in analysis, topology or algebra open their
+  advanced routes. The four combinatorics previews and differential topology
+  stay under clouds. Settlements, terrain and roads are built only for open
+  areas. Scripts and the catalog load up front. The opening chart has 39 towns.
+- Region practice includes 126 basic analysis, 115 point-set topology, 122
+  differential geometry, 131 algebra and 130 combinatorics questions. Each
+  five-question fight samples different families with bilingual feedback and
+  grants no progress or loot. Another 75 short-answer problems are chapter
+  exercises. New content totals 472 direct answers, 95 multiple choice and
+  132 true/false. No new tutorial or logic questions. Review is provisional.
+- The catalog has 2,018 battle-ready chapters, up from 1,952. Unavailable
+  chapters show Update Soon. Run `node tools/audit-battles.cjs` for the 25
+  short pools affecting 102 chapters. Every field still requires 15 distinct
+  correct answers, zero HP and all book seals. Six hard questions appear in
+  the opening 15 where available. All six tutorial bosses and four of the
+  five coast bosses are playable. Basic analysis still needs Cartan chapters,
+  complex analysis needs Silver, and the final allocation lacks 23 books.
+- Regional gear rolls separately from ordinary weapons on chapter wins and
+  replays. An eligible item has a 0.5–12% chance. Milestones unlock chances.
+  Pre-change saves retain earned gear based on original book geography.
+  New loot shines in the victory scene. Duplicates, practice and missed rolls
+  do not trigger it. Deploy the server with support for `relics` before the
+  new account client. This branch has not been deployed.
+- Node coverage, questions, combat, battle, algebra-topology, relics, study,
+  math-text, KaTeX, world and 26 server tests passed. Chromium with synthetic
+  profiles passed all five mobile practice battles, timed island field boss,
+  39-seal tutorial boss, mixed inputs, 55 map checks, replays, armor, drops,
+  equipment and cross-tab persistence. Drop tests control random rolls.
+  No physical phone or production account was used.
+
 ## Guest play and algebra / topology dungeons (2026-12-12)
 
 - Start as a guest from the title, including a remembered account's welcome screen.

@@ -34,15 +34,25 @@ const answer=require('./answer-turn.cjs');
     });
     console.log('Image audit',unique);
     const next=()=>page.click('#dialogWrap [data-dialog=true]');
-    await page.evaluate(()=>MA.app.openBook('stewart'));
-    for (const n of [1,2]) {
-      await page.click('[data-stage="'+n+'"]');
+    await page.evaluate(()=>{
+      const weapon=MA.loot.roll;
+      MA.loot.roll=(cat,p,source)=>weapon(cat,p,source,()=>.99);
+      const roll=MA.relics.roll;
+      MA.relics.roll=(cat,p,field)=>roll(cat,p,field,()=>window.hit ? 0 : .99);
+      MA.app.openBook('stewart');
+    });
+    for (const [n,replay] of [[1,false],[1,true],[2,false]]) {
+      await page.evaluate(hit=>window.hit=hit,replay||n===2);
+      await page.click('[data-'+(replay?'replay':'stage')+'="'+n+'"]');
       assert.equal(await page.getAttribute('.dungeon','data-enemy'),'monster.tutorial.'+(n-1));
       for(let i=0;i<5;i++) {
         await answer(page);
         if(i<4)await next();
       }
-      assert.match(await page.innerText('.relic-prize'),/지역 보상/);
+      assert.equal(await page.locator('.drop-items canvas').count(),replay||n===2?1:0);
+      if (replay || n===2) assert.match(await page.innerText('.relic-prize'),/지역 드롭/);
+      else assert.equal(await page.locator('.relic-prize').count(),0);
+      assert.equal(await page.evaluate(()=>MA.app.map.wallet.gold),50*n);
       await next();
     }
     await page.click('#panelClose');
@@ -78,16 +88,16 @@ const answer=require('./answer-turn.cjs');
     await page.click('[data-stage="3"]');
     await shot('bat');
     await page.keyboard.press('Escape');
-    await page.evaluate(()=>MA.app.openField('combinatorics'));
-    await page.click('[data-boss="field.combinatorics"] > summary');
-    await page.click('[data-boss="field.combinatorics"] > button');
+    await page.evaluate(()=>MA.app.openField('calculus'));
+    await page.click('[data-boss="field.calculus"] > summary');
+    await page.click('[data-boss="field.calculus"] > button');
     await next();
     await shot('spider');
-    assert.equal(await page.getAttribute('.dungeon','data-enemy'),'field.combinatorics');
+    assert.equal(await page.getAttribute('.dungeon','data-enemy'),'field.calculus');
     assert.deepEqual(errors,[]);
-    assert.equal(unique.foes,101);
+    assert.equal(unique.foes,102);
     assert.deepEqual(unique.repeats,[]);
-    assert.equal(unique.equipment,196);
-    console.log('PASS two real chapter milestones, gear persistence, all regions, monster and guardian battles');
+    assert.equal(unique.equipment,198);
+    console.log('PASS missed gear, replay drops, gear persistence, all regions, monster and guardian battles');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

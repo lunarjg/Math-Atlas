@@ -148,7 +148,7 @@ MA.ui = (() => {
   // ---- panels ----
   function book(A, id) {
     const b = A.map.books.get(id), cat = A.cat.byId.get(id), got = A.progress.cleared[id] || {}, field = b.primary, game = A.map.game;
-    const locked = field && game.state(field) === 'locked';
+    if (!A.map.canRead(id)) return gate(A,field);
     const ins = A.map.roads.filter(r => r.to === id), outs = A.map.roads.filter(r => r.from === id);
     const roadLine = (r, other) => bookLine(A, other, KIND[r.kind] + (r.ahead ? tr(' · 앞길', ' · Up next') : '') + (r.why ? ' — ' + r.why : ''));
     return [
@@ -162,7 +162,6 @@ MA.ui = (() => {
       cat.stages.some(s=>MA.challenge.ready(id,s.n)) ? h('small',{class:'chapter-gold'},
         tr('던전 첫 클리어 · 장별 XP + ','First clear · chapter XP + ')+MA.bosses.chapterGold+tr(' 골드',' Gold')) : null,
       field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field)) : null,
-      locked ? h('p', { class: 'notice' }, tr('잠긴 지역의 책입니다. 권장 선행: ', 'This book is in a locked region. Recommended prerequisite: ') + game.fields.get(field).requirement.text) : null,
       h('div', { class: 'row' },
         b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
         b.next && MA.challenge.ready(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, tr('다음 던전 입장 +', 'Next dungeon +') + b.next.xp + ' XP') : null,
@@ -173,8 +172,7 @@ MA.ui = (() => {
             ? h('button', { type: 'button', class: 'chip', 'aria-label': tr(s.title + ' 완료 취소', 'Undo completion of ' + s.title), onclick: () => A.toggleStage(id, s.n, false) }, tr('완료 ✓', 'Cleared ✓'))
             : MA.challenge.ready(id, s.n)
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
-              : h('small', { class: 'pending-bank' }, MA.challenge.bank(id, s.n) ? tr('5문제 전투 준비 중', '5-question battle pending') : tr('출제 준비 중', 'Questions pending')),
-          h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
+              : h('small', { class: 'pending-bank' }, 'Update Soon'),
           h('span', { class: 'name' },
             s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
               onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · ','Replay · ')+MA.bosses.chapterPrize(0,false)) : null,
@@ -186,13 +184,30 @@ MA.ui = (() => {
         avatar(f.avatar, 2), h('div', null, h('span', null, f.nick), h('small', null, status === 'cleared' ? STATUS.cleared : tr(`읽는 중 · ${r[1]}/${r[2]}장`, `Reading · ${r[1]}/${r[2]} chapters`)))))] : null })(),
     ];
   }
+  function gate(A,key) {
+    const r=A.map.region(key), f=A.map.game.fields.get(key);
+    return [heading(MA.lang.field(r)),h('section',{class:'route-gate','data-locked':key},
+      h('div',{class:'gate-lock','aria-hidden':'true'}),
+      h('h3',null,f.soon?'Update Soon':tr('항로 잠김','Route locked')),
+      f.soon ? h('p',null,tr('다음 탐험을 준비 중이에요.','This region is in preparation.')) :
+        [requirement(A,f.requirement),f.requirement.groups.flat().filter(x=>!x.met).map(x=>{
+          const target=x.atom.field;
+          if(A.map.unexploredLand(target))return null;
+          return h('button',{class:'px-btn',type:'button',onclick:()=>A.openField(target,{push:true,fly:true})},
+            MA.lang.field(A.map.region(target))+'  ›');
+        })])];
+  }
   function field(A, key) {
+    if (A.map.unexploredLand(key)) return gate(A,key);
     const r = A.map.region(key), f = A.map.game.fields.get(key), era = r.era;
     const eraText = era && MA.fieldText.eras[era.key];
-    const others = r.members.filter(id => !r.settled.includes(id));
+    const others = r.members.filter(id => !r.settled.includes(id) && A.map.canRead(id));
     return [
       heading(MA.lang.field(r), tr(r.en, null)),
       h('p',{class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+key)),
+      MA.coast.fields.has(key) ? h('button',{type:'button',class:'px-btn primary','data-practice':key,
+        onclick:()=>MA.battleUI.practice(A,key)},tr('연습 전투 · 5문제 / ','Practice · 5 of ')+MA.coast.fields.get(key).size) : null,
+      routeGuide(A,key),
       MA.battleUI.panel(A, key),
       era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
       r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
@@ -229,17 +244,38 @@ MA.ui = (() => {
       h('select', { id: 'titleSelect', onchange: e => A.setTitle(e.target.value || null) },
         h('option', { value: '' }, g.titles.length ? tr('칭호 없음', 'No title') : tr('아직 얻은 칭호가 없습니다', 'No titles earned yet')), groups));
   }
+  function routeGuide(A,key) {
+    const routes=A.map.game.routes.filter(r=>!key || r.bosses.includes(key) || r.intro===key);
+    if (!routes.length) return null;
+    return h('div',{class:'route-guide'},routes.map(route=>{
+      const {intro,bosses,open,won,next,clears}=route;
+      if (open && !next.length) return h('div',{class:'route-line'},'✓ ',
+        h('button',{type:'button',class:'px-link',onclick:()=>A.openField(intro,{fly:true})},MA.lang.field(A.map.region(intro))),
+        tr(' 개방',' unlocked'));
+      const goals=open ? next : [intro], steps=open ? [intro] : bosses;
+      return h('div',{class:'route-line'},
+        h('span',null,steps.map(k=>h('button',{type:'button',class:'px-link',onclick:()=>A.openField(k,{fly:true})},
+          (!open && won.includes(k)?'✓ ':'')+MA.lang.field(A.map.region(k)))),
+          open?' '+Math.min(clears,3)+'/3':tr(' 보스',' boss')),
+        ' → ',h('strong',null,goals.map(k=>MA.lang.field(A.map.region(k))).join(' · ')));
+    }));
+  }
   // Tutorial checklist: finished steps, the active step with its progress, later steps hidden.
   function tutorial(A, compact) {
     const t = A.map.game.tutorial; if (!t.steps.length) return null;
     const skipped = A.progress.tutorial === 'skipped';
-    if (compact && (skipped || !t.active)) return null;
+    if (compact) {
+      if (skipped || A.map.game.routes.every(r=>r.open && (!r.next.length || r.clears>=3))) return null;
+      return [routeGuide(A),h('button',{class:'px-link',type:'button',onclick:()=>A.skipTutorial(true)},tr('안내 숨기기','Hide guide'))];
+    }
     const items = t.steps.map((q, i) => q.done ? h('li', { class: 'tut done' }, '✓ ' + q.name)
       : q === t.active ? h('li', { class: 'tut active' }, h('strong', null, q.name), q.why ? h('small', null, q.why) : null, compact ? h('small', null, q.requirement.text) : requirement(A, q.requirement))
       : h('li', { class: 'tut later' }, '???'));
     return [
+      routeGuide(A),
+      h('button',{class:'px-link',type:'button',onclick:()=>A.skipTutorial(!skipped)},skipped?tr('항로 안내 보기','Show route guide'):tr('항로 안내 숨기기','Hide route guide')),
+      h('h4',null,tr('선택 학습 목표','Optional study goals')),
       h('ol', { class: 'tutorial' }, items),
-      t.active ? h('button', { class: 'px-link', type: 'button', onclick: () => A.skipTutorial(!skipped) }, skipped ? tr('튜토리얼 다시 보기', 'Show tutorial again') : tr('튜토리얼 건너뛰기', 'Skip tutorial')) : h('p', null, tr('튜토리얼을 마쳤습니다.', 'Tutorial complete.')),
     ];
   }
   function fieldRanks(A, key) {
@@ -284,7 +320,8 @@ MA.ui = (() => {
     ];
   }
   function list(A) {
-    const areas = A.world.conts.map(c => ({ key:c.key, ko: c.ko, en: c.en, fields: c.provinces.map(p => p.key) }));
+    const areas = MA.world.areasFor(A.cat).sort((a,b)=>Number(b.key==='tutorial')-Number(a.key==='tutorial'));
+    const preview=A.cat.districts.filter(k=>k.preview).map(k=>k.key);
     const won = id => A.map.conquered.has(id);
     const conquest = id => won(id) ? h('strong',{class:'conquest','data-won':id},tr(' · 정복',' · Conquered')) : null;
     const fields = areas.flatMap(a=>a.fields);
@@ -294,11 +331,11 @@ MA.ui = (() => {
       h('p',{id:'conquestTotals'},tr('분야 ','Fields ')+fields.filter(k=>won('field.'+k)).length+'/'+fields.length+
         tr(' · 대륙과 섬 ',' · Continents and islands ')+areas.filter(a=>won('continent.'+a.key)).length+'/'+areas.length),
       areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en), conquest('continent.'+a.key)),
-        a.fields.filter(k => A.map.region(k)).map(k => {
+        a.fields.concat(a.key==='combinatorics'?preview:[]).filter(k => A.map.region(k)).map(k => {
           const r = A.map.region(k), st = A.map.game.state(k);
           return h('button', { class: 'line', type: 'button', onclick: () => A.openField(k, { push: true, fly: true }) },
             h('div', null, h('span', null, (A.map.unexploredLand(k) ? '🔒 ' : '') + tr(r.ko + ' · ' + r.en, MA.lang.field(r)),conquest('field.'+k)),
-              h('small', null, (won('field.'+k) && st==='locked' ? tr('학습 선행 조건 미달','Study prerequisites pending') : STATE[st]) + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
+              h('small', null, st==='locked' ? A.map.game.fields.get(k).requirement.text : STATE[st] + tr(` · 책 ${r.settled.length}권 · 완주 ${r.cleared}`, ` · Books: ${r.settled.length} · Cleared: ${r.cleared}`) + ' · ' + r.xp + ' XP · ' + Math.round(r.progress * 100) + '%')));
         })]),
     ];
   }

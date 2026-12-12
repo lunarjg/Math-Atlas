@@ -24,6 +24,8 @@ const answer=require('./answer-turn.cjs');
     await page.evaluate(()=>{
       const roll=MA.loot.roll;
       MA.loot.roll=(cat,p,source)=>roll(cat,p,source,()=>0);
+      const regional=MA.relics.roll;
+      MA.relics.roll=(cat,p,field)=>regional(cat,p,field,()=>0);
       MA.app.openBook('stewart');
     });
     await page.click('[data-stage="1"]');
@@ -36,7 +38,13 @@ const answer=require('./answer-turn.cjs');
         if(j<4)await next();
       }
       assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
-      if(!i){ await page.waitForTimeout(600);await shot('drop') }
+      assert.equal(await page.locator('.drop-items canvas').count(),i?0:2);
+      if(!i) {
+        assert.match(await page.innerText('.drop-light'),/아이템 획득!/);
+        await page.waitForTimeout(520);
+        await shot('drop');
+        await shot('acquired');
+      }
       await next();
       assert.equal(await page.evaluate(()=>MA.app.map.level.total),15);
       assert.deepEqual(await page.evaluate(()=>MA.app.progress.weapons),['chapter.calculus']);
@@ -65,12 +73,12 @@ const answer=require('./answer-turn.cjs');
     await page.setViewportSize({width:1440,height:850});
     await shot('lobby');
     await page.click('#hubExplore');
-    await page.evaluate(()=>MA.app.openField('combinatorics'));
-    await page.click('[data-boss="field.combinatorics"] > summary');
-    await page.click('[data-boss="field.combinatorics"] > button');
+    await page.evaluate(()=>MA.app.openField('calculus'));
+    await page.click('[data-boss="field.calculus"] > summary');
+    await page.click('[data-boss="field.calculus"] > button');
     await next();
     await answer(page);
-    assert.match(await page.innerText('[data-hp=enemy]'),/77|65/);
+    assert.match(await page.innerText('[data-hp=enemy]'),/277|265/);
     await page.keyboard.press('Escape');
     await page.click('.retreat button:last-child');
     assert.deepEqual(errors,[]);

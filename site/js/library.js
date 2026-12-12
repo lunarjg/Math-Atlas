@@ -1,4 +1,4 @@
-// The study library: a pixel-art reading room entered from the HUD or a chapter.
+// The study library: a pixel-art reading room with optional book tracking.
 //
 // Online (signed in on the account server) players sit in one shared room. The server assigns
 // seats and pushes the room over Server-Sent Events (see server/library.mjs). Without an account
@@ -386,16 +386,18 @@ MA.library = (() => {
     const totalsEl = h('small', { class: 'lib-totals' });
     const peopleEl = h('div', { class: 'lib-people' });
     const card = h('div', { class: 'px-panel lib-card', role: 'dialog', 'aria-modal': 'false', hidden: true });
+    const chat = MA.libraryChat();
     const chapterSel = h('select', { id: 'libChapter', onchange: e => setChapter(bookNow(), e.target.value === '' ? null : Number(e.target.value)) });
     const bookSel = h('select', { id: 'libBook', onchange: e => { const b = A.cat.byId.get(e.target.value); setChapter(b?.id ?? null, b ? nextChapter(b.id) : null) } });
     const coverBox = h('div', { class: 'lib-cover' });
     const desk = h('aside', { class: 'px-panel lib-desk', 'aria-label': t('공부 패널', 'Study panel') },
       h('div', { class: 'lib-book' }, coverBox, h('div', null,
-        h('label', { class: 'lib-field' }, h('span', null, t('책', 'Book')), bookSel),
+        h('label', { class: 'lib-field' }, h('span', null, t('책 (선택)', 'Book (optional)')), bookSel),
         h('label', { class: 'lib-field' }, h('span', null, t('장', 'Chapter')), chapterSel))),
-      h('div', { class: 'row lib-controls' }, pauseBtn, finishBtn),
+      h('div', { class: 'row lib-controls' }, pauseBtn, chat.toggle, finishBtn),
+      chat.hint, chat.panel,
       totalsEl,
-      h('small', { class: 'lib-note' }, t('공부 시간은 도서관에 머문 시간을 기록할 뿐, 실제 집중 여부를 확인하지 않아요. 경험치는 장 도전으로만 얻어요.', 'Study time records how long this session was open; it does not verify focus. XP still comes only from chapter challenges.')),
+      h('small', { class: 'lib-note' }, t('공부 시간은 이 기기에 기록돼요. 경험치와 챕터 진도에는 반영되지 않아요.', 'Study time is saved on this device. It does not affect XP or chapter progress.')),
       status, actions,
       h('details', { class: 'lib-more' }, h('summary', null, t('열람실 사람들', 'Readers in this room')), peopleEl),
       sharingBox());
@@ -442,17 +444,18 @@ MA.library = (() => {
 
     function fillSelectors() {
       const id = bookNow(), b = A.cat.byId.get(id);
-      const ids = A.cat.books.filter(x => x.stages.length).map(x => x.id);
-      bookSel.replaceChildren(h('option', { value: '' }, t('책 선택 안 함', 'No book selected')), ...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
+      const ids = A.cat.books.filter(x => x.stages.length && A.map.canRead(x.id)).map(x => x.id);
+      bookSel.replaceChildren(h('option', { value: '' }, t('자유 공부', 'Free study')), ...ids.map(x => h('option', { value: x }, A.cat.byId.get(x).title)));
       bookSel.value = id ?? '';
       chapterSel.replaceChildren(h('option', { value: '' }, t('장 선택 안 함', 'No chapter')), ...(b?.stages || []).map(s => h('option', { value: String(s.n) }, stageLabel(id, s.n))));
       chapterSel.disabled = !b;
+      chapterSel.parentElement.hidden = coverBox.hidden = !b;
       chapterSel.value = chapterNow() === null ? '' : String(chapterNow());
       coverBox.replaceChildren(...(b ? [MA.covers.element(b, 'list', null)] : []));
     }
     function render() {
       const s = MA.study.session, running = Boolean(s?.running);
-      pauseBtn.disabled = !bookNow();
+      pauseBtn.disabled = !s;
       pauseBtn.textContent = running ? t('일시정지', 'Pause') : t('계속하기', 'Resume');
       pauseBtn.setAttribute('aria-pressed', String(!running));
       root.dataset.mode = L.mode;
@@ -498,7 +501,7 @@ MA.library = (() => {
       const texts = {
         file: [t('오프라인 개인 열람실이에요. 다른 사람은 보이지 않아요.', 'This is an offline personal room. No other readers are shown.')],
         pages: [t('이 주소에는 계정 서버가 없어 개인 열람실로 열었어요. 다른 사람은 보이지 않아요.', 'This address has no account server, so this is a personal room. No other readers are shown.')],
-        'signed-out': [t('로그인하면 같은 시간에 공부하는 사람들과 공동 열람실에 앉을 수 있어요. 지금은 개인 열람실이에요.', 'Sign in under Friends to sit in the shared room with other readers. This is your personal room.'), retry],
+        'signed-out': [t('로그인하면 같은 시간에 공부하는 사람들과 공동 열람실에 앉을 수 있어요. 지금은 개인 열람실이에요.', 'Sign in to share a room with other readers. This is your personal room.'), retry],
         full: [t('공동 열람실이 가득 차서 개인 열람실에 앉았어요.', 'The shared room is full, so you are in a personal room.'), retry],
         unreachable: [t('계정 서버에 연결할 수 없어 개인 열람실로 열었어요. 공부 시간은 계속 기록돼요.', 'The account server could not be reached, so this is a personal room. Your study time is still recorded.'), retry],
         chosen: [t('혼자 공부하는 중이에요. 다른 사람은 보이지 않아요.', 'You are studying on your own. No other readers are shown.'), [t('공동 열람실로 옮기기', 'Move to the shared room'), () => goShared()]],
@@ -535,6 +538,7 @@ MA.library = (() => {
       return join();
     }
     async function join() {
+      chat.reset();
       clearTimeout(L.retryTimer);
       let r;
       try { r = await MA.accounts.api('library/join', 'POST', { room: ROOM, ...myCard() }) }
@@ -560,6 +564,7 @@ MA.library = (() => {
       L.es?.close();
       const es = new EventSource('/api/library/events?conn=' + encodeURIComponent(L.conn));
       L.es = es;
+      chat.bind(es, L.conn, L.me);
       es.addEventListener('state', e => {
         if (!active || L.es !== es) return;
         let data; try { data = JSON.parse(e.data) } catch { return }
@@ -587,6 +592,7 @@ MA.library = (() => {
     }
     function reconnectLater() {
       if (!active || L.mode !== 'shared') return;
+      chat.reset();
       L.es?.close(); L.es = null;
       clearInterval(L.heartbeat); clearTimeout(L.retryTimer);
       if (L.reason !== 'reconnecting') setStatus('reconnecting', t('연결이 끊겼어요. 다시 연결하는 중… 공부 시간은 이 기기에 계속 기록돼요. 연결이 없는 동안 다른 사람은 보이지 않아요.', 'Connection lost. Reconnecting… Your study time is still recorded on this device. Other readers are hidden until you reconnect.'));
@@ -613,6 +619,7 @@ MA.library = (() => {
       if (s.mode === 'shared' || L.mode === 'shared') { L.mode = 'shared'; join() } else solo('chosen');
     }
     function stopShared() {
+      chat.reset();
       L.es?.close(); L.es = null;
       clearInterval(L.heartbeat); clearTimeout(L.retryTimer);
       L.conn = null;
@@ -633,7 +640,6 @@ MA.library = (() => {
 
     // ---- controls ----
     function setRunning(run) {
-      if (run && !bookNow()) return;
       if (run) MA.study.resume(); else MA.study.pause();
       push({ paused: !run });
       render();
@@ -641,6 +647,7 @@ MA.library = (() => {
     function setChapter(id, n) {
       MA.study.setChapter(id, n);
       fillSelectors();
+      placeInsets();
       push({ paused: !MA.study.session?.running });
       render();
     }
@@ -689,7 +696,12 @@ MA.library = (() => {
       card.querySelector('button.close').focus();
     }
     function closeCard() { card.hidden = true; delete card.dataset.pid; canvas.focus() }
-    root.addEventListener('keydown', e => { if (e.key === 'Escape' && !document.getElementById('dialogWrap')) { e.stopPropagation(); if (!card.hidden) closeCard() } });
+    root.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || e.isComposing || document.getElementById('dialogWrap')) return;
+      e.stopPropagation();
+      if (!card.hidden) closeCard();
+      else chat.close();
+    });
 
     // ---- leaving ----
     async function finish(summary) {
@@ -697,14 +709,14 @@ MA.library = (() => {
       L.closing = true;
       const done = MA.study.finish();
       leaveServer();
-      if (summary && done && done.book) {
+      if (summary && done) {
         await dialog(t('공부 기록', 'Study record'), h('div', { class: 'lib-summary' },
-          h('p', null, A.cat.byId.get(done.book)?.title, done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
+          h('p', null, done.book ? A.cat.byId.get(done.book)?.title : t('자유 공부', 'Free study'), done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
-          h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal)),
+          h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + (done.book ? t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal) : '')),
           h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
-          [{ label: direct ? (document.getElementById('hub').hidden ? t('지도로 돌아가기', 'Back to map') : t('메인으로 돌아가기', 'Back to home')) : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
-      } else if (done?.book) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), A.cat.byId.get(done.book)?.title, 2600);
+          [{ label: direct || !done.book ? (document.getElementById('hub').hidden ? t('지도로 돌아가기', 'Back to map') : t('메인으로 돌아가기', 'Back to home')) : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
+      } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), done.book ? A.cat.byId.get(done.book)?.title : t('자유 공부', 'Free study'), 2600);
       close();
       if (done?.book && !direct) A.openBook(done.book, { fly: true });
     }
@@ -713,6 +725,7 @@ MA.library = (() => {
       stopShared();
       sc.destroy();
       removeEventListener('pagehide', persist);
+      removeEventListener('resize', placeInsets);
       document.removeEventListener('visibilitychange', persist);
       removeEventListener('online', onOnline);
       root.remove();

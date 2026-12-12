@@ -31,6 +31,7 @@ jobs:
           node site/tests/questions.test.cjs
           node site/tests/combat.test.cjs
           node site/tests/battles.test.cjs
+          node site/tests/coast.test.cjs
           node site/tests/relics.test.cjs
           node site/tests/math-text.test.cjs
           ATLAS_MATH_AUDIT_PATH="$RUNNER_TEMP/atlas-math-audit.json" node site/tests/katex.test.cjs
@@ -51,6 +52,7 @@ jobs:
       - name: Shared and offline browser tests
         run: |
           node site/tests/library.test.cjs
+          node site/tests/library-chat.test.cjs
           node site/tests/written-quiz.test.cjs
           node site/tests/question-banks.test.cjs
           node site/tests/study-xp.test.cjs
@@ -68,7 +70,7 @@ jobs:
           trap 'kill "$server"' EXIT
           export ATLAS_TEST_URL=http://127.0.0.1:34882/index.html
           curl --retry 5 --retry-connrefused --silent --fail "$ATLAS_TEST_URL" >/dev/null
-          for suite in dungeon loot armory hub pickers field-guide progress-tabs; do
+          for suite in dungeon coast-play loot armory hub pickers field-guide progress-tabs; do
             node "site/tests/$suite.test.cjs"
           done
       - name: Map browser tests

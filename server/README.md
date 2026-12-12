@@ -94,7 +94,11 @@ database and presence is pushed with Server-Sent Events on `/api/library/events`
 not buffer that route (the server sends `X-Accel-Buffering: no` and a comment every 15 seconds) and
 should allow long-lived responses. The room has 24 seats; set `ATLAS_LIBRARY_SEATS` (1–200) to change
 it. Presence is kept in memory, so run a single instance. Design and API: `docs/LIBRARY.md`.
-Run `node --test server/library.test.mjs` for the seat and presence checks.
+Seated players can post `{conn, text}` to `POST /api/library/chat`. Messages are single lines of
+1–200 Unicode code points, limited to six per account per ten seconds. Each live stream in the
+room receives a `chat` event containing `{pid, nick, text, at}`, including the sender's stream.
+Render the text as plain text. Chat has no stored transcript or replay on reconnect.
+Run `node --test server/library.test.mjs` for the seat, presence and room chat checks.
 
 ## Public deployment
 

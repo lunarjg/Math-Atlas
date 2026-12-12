@@ -19,10 +19,12 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
   const balance = () => page.evaluate(()=>[MA.app.map.bookXP,MA.app.map.wallet.gold]);
   await ready();
   assert.equal(await page.textContent('.hero-name'),'게스트');
+  await page.locator('#characterEditor').waitFor();
+  await page.click('#dialogWrap [data-dialog=true]');
   await page.click('#hubExplore');
   assert.deepEqual(await balance(),[0,0]);
   for (const [id,n,language,expected,replay] of [
-    ['df',1,'ko',[25,50],false],['df',1,'en',[25,50],true],['munkres',2,'en',[60,100],false]
+    ['leon',2,'ko',[20,50],false],['leon',2,'en',[20,50],true],['leon',3,'en',[50,100],false]
   ]) {
     await page.evaluate(([id,lang])=>{
       MA.settings.set('quizLanguage',lang);
@@ -51,7 +53,7 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
   }
   await page.reload();
   await ready();
-  assert.deepEqual(await balance(),[60,100]);
+  assert.deepEqual(await balance(),[50,100]);
   assert.deepEqual(requests,['/api/session']);
   assert.deepEqual(errors,[]);
   await page.close();

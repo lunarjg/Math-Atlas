@@ -46,8 +46,11 @@ MA.dungeon = (() => {
     const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
     const armor=MA.bosses.account(MA.app.cat,MA.app.progress).armor;
     const cloak=MA.hub.cloakColor(MA.app.progress);
-    const hero = new Image();
-    hero.src = MA.friends.avatarURL(MA.friends.profileOf(MA.app.progress).avatar, 1);
+    const avatar=MA.friends.profileOf(MA.app.progress).avatar;
+    canvas.dataset.avatar=String(avatar);
+    const custom=MA.character.custom(avatar);
+    const hero=custom ? MA.character.sprite(avatar,cloak) : new Image();
+    if(!custom) hero.src=MA.friends.avatarURL(avatar,1);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rect = (x,y,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),w,h) };
     function sprite(rows,x,y,scale,colors) {
@@ -137,15 +140,20 @@ MA.dungeon = (() => {
       const heroY=66-Math.round((hit?5*cast:6*recoil)+Math.abs(bob));
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
       if (!a?.dead || elapsed<750) {
-        // Use the player's actual hat and face, with boots, cloak and a spellbook.
-        if (cloak) {
-          for (let i=0;i<14;i++) rect(px-10-Math.floor(i/2),heroY-17+i,14,1,i===12?gold:cloak);
+        if(custom) {
+          ctx.drawImage(hero,px-20,heroY-50,40,50);
+          if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
+        } else {
+          // Use the player's actual hat and face, with boots, cloak and a spellbook.
+          if (cloak) {
+            for (let i=0;i<14;i++) rect(px-10-Math.floor(i/2),heroY-17+i,14,1,i===12?gold:cloak);
+          }
+          rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
+          rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,cloak||'#48528d');
+          rect(px-9,heroY-10,17,2,gold);
+          if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
+          MA.loot.drawArmor(ctx,armor,px-8,heroY-13,1);
         }
-        rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
-        rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,cloak||'#48528d');
-        rect(px-9,heroY-10,17,2,gold);
-        if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
-        MA.loot.drawArmor(ctx,armor,px-8,heroY-13,1);
         const lift=hit?Math.round(cast*6):0;
         if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
         else sprite(book,px+4,heroY-17-lift,1,colors);

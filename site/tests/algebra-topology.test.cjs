@@ -7,7 +7,7 @@ const html = fs.readFileSync(require.resolve('../index.html'),'utf8');
 for (const [,file] of html.matchAll(/src="(js\/quiz-en[\w-]+\.js)"/g)) require('../'+file);
 const {challenge:C, game, quizEnglish:en} = MA;
 const fields = new Set([...MA.world.areasFor(cat).find(a=>a.key==='algebra').fields,
-  'point-set','alg-top','geom-top','diff-top']);
+  'intro-linear','point-set','alg-top','geom-top','diff-top']);
 const questions=new Set();
 let ready=0, pending=0, xp=0, progress=game.empty();
 for (const book of cat.books.filter(b=>fields.has(b.primary))) {
@@ -45,5 +45,5 @@ for (const q of questions) {
 const after=game.summarize(cat,game.load({getItem:()=>JSON.stringify(progress)}));
 assert.equal(after.bookXP,xp);
 assert.equal(after.wallet.gold,50*ready);
-assert.deepEqual([fields.size,ready,pending,questions.size],[13,461,705,1329]);
+assert.deepEqual([fields.size,ready,pending,questions.size],[14,479,687,1582]);
 console.log('PASS algebra and topology', {ready,pending,bilingual:questions.size,xp,gold:after.wallet.gold});

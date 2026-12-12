@@ -144,6 +144,7 @@
     } catch (err) { console.error(err) } finally { intro = null }
     MA.accounts.sync(MA.accounts.snapshotOf(A));
     showHub(true);
+    MA.character.welcome(A);
   }
 
   function loadingProgress(percent, label) {
@@ -191,6 +192,28 @@
   }
 
   // ---- painting ----
+  // Only replace the chart when the set of reachable fields changes. If a
+  // save switch overtakes generation, never install the previous player's chart.
+  let chartTask;
+  function updateChart() {
+    if (chartTask) return chartTask;
+    chartTask=(async()=>{
+      while (A.world.chartKey!==A.map.chartKey) {
+        const snapshot=A.map;
+        const world=await MA.world.generateAsync(A.cat,undefined,snapshot);
+        if (world.chartKey!==A.map.chartKey) continue;
+        A.world=world;
+        A.view.setWorld(world);
+        A.base={};
+        paint();
+        if (A.view.v.selected && world.books.has(A.view.v.selected)) flyToBook(A.view.v.selected);
+      }
+    })().catch(err=>{
+      console.error(err);
+      ui.toast(t('지도를 새로고침해 주세요.','Please reload the map.'));
+    }).finally(()=>{ chartTask=null });
+    return chartTask;
+  }
   function paint() {
     const key = A.night ? 'night' : 'day';
     if (!A.base[key]) A.base[key] = MA.art.paintBase(A.world, A.night);
@@ -224,7 +247,11 @@
     if (c) {
       const s = c.starter && A.map.books.get(c.starter);
       const need = g.fields.get(c.field).requirement.groups.filter(x => !x.some(a => a.met)).map(x => x.map(a => a.label).join(t(' 또는 ', ' or '))).join(' · ');
-      btn.textContent = t('다음: ', 'Next: ') + field(A.map.region(c.field)) + (c.reason === 'closest' ? ' · ' + need : s ? ' · 『' + s.title + '』' : '');
+      const route = g.routes.find(r=>!r.open && r.bosses.includes(c.field));
+      const studyRoute = g.routes.find(r=>r.open && r.next.length && r.intro===c.field && r.clears<3);
+      btn.textContent = route ? field(A.map.region(c.field))+t(' 보스 → ',' boss → ')+field(A.map.region(route.intro))
+        : studyRoute ? field(A.map.region(c.field))+' · '+studyRoute.clears+'/3'+t('장',' chapters')
+        : t('다음: ', 'Next: ') + field(A.map.region(c.field)) + (c.reason === 'closest' ? ' · ' + need : s ? ' · 『' + s.title + '』' : '');
       btn.title = c.reason === 'closest' ? g.fields.get(c.field).requirement.text : '';
       btn.onclick = () => openField(c.field, { fly: true });
     }
@@ -265,11 +292,12 @@
   const visitKey = 'math-atlas-last-continent-v1';
   function province(key) { return A.world.provinces.find(p => p.key === key); }
   function rememberContinent(key) {
-    if (!key || !A.world.conts.some(c => c.key === key)) return;
+    if (!key || !A.world.conts.some(c => c.key === key && c.provinces.some(p=>!A.map.unexploredLand(p.key)))) return;
     try { localStorage.setItem(visitKey, key); } catch {}
   }
   function openBook(id, o = {}) {
     if (!A.map.books.has(id)) return;
+    if (!A.map.canRead(id)) return openField(A.map.books.get(id).primary,o);
     if (!$('hub').hidden) showHub(false);
     rememberContinent(province(A.world.books.get(id)?.province)?.area);
     A.view.v.selected = id; A.view.v.focusProvince = null;
@@ -278,7 +306,7 @@
   function openField(key, o = {}) {
     if (!A.map.region(key)) return;
     if (!$('hub').hidden) showHub(false);
-    rememberContinent(province(key)?.area);
+    if (!A.map.unexploredLand(key)) rememberContinent(province(key)?.area);
     A.view.v.focusProvince = key; A.view.v.selected = null;
     openPanel(() => ui.panels.field(A, key), o.push); if (o.fly) flyToField(key); A.view.redraw();
   }
@@ -353,7 +381,12 @@
     }
     if (!A.view || !A.canvas) return true;
     const terrain = ['cleared','started','tutorial','bossWins'];
-    if (terrain.some(key => prev[key] !== next[key] && JSON.stringify(prev[key]) !== JSON.stringify(next[key]))) paint();
+    if (A.world.chartKey!==A.map.chartKey) {
+      if (A.view.v.selected && !A.map.canRead(A.view.v.selected)) A.view.v.selected=null;
+      A.view.v.map=A.map;
+      if ([...A.world.books.keys()].some(id=>!A.map.canRead(id))) paint();
+      updateChart();
+    } else if (terrain.some(key => prev[key] !== next[key] && JSON.stringify(prev[key]) !== JSON.stringify(next[key]))) paint();
     else {
       A.view.v.map = A.map;
       A.view.v.friendMarks = MA.friends.marks(A.progress);
@@ -366,14 +399,8 @@
     for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
     return true;
   }
-  // Soft locks: studying in a locked field is allowed; the first time, say what is recommended first.
-  function warnLocked(id) {
-    const f = A.cat.byId.get(id).primary;
-    if (!f || A.map.game.state(f) !== 'locked' || A.progress.warned.includes(f)) return;
-    ui.toast(t('권장 선행 미충족', 'Recommended prerequisites pending'), field(A.map.region(f)) + ': ' + A.map.game.fields.get(f).requirement.text, 5200);
-    A.progress = { ...A.progress, warned: [...A.progress.warned, f] };
-  }
   async function toggleStage(id, n, on, replay = false) {
+    if (!A.map.canRead(id)) return;
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
     const cleared = n in (A.progress.cleared[id] || {});
@@ -381,17 +408,15 @@
     if (on) {
       await ui.chapterChallenge(b, stage, () => {
         const first = !replay && !(n in (A.progress.cleared[id] || {}));
-        if (first) warnLocked(id);
+        if (!A.map.canRead(id)) return t('잠긴 지역','Region locked');
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
-        if (drop.progress !== A.progress && !setProgress(drop.progress))
+        const regional=MA.relics.roll(A.cat,drop.progress,b.primary);
+        if (regional.progress !== A.progress && !setProgress(regional.progress))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
-        const prize = first && MA.relics.reward(A.cat,earned,b.primary);
-        return [first ? prizeText : t('재도전 · ','Replay · ')+prizeText, MA.loot.announce(drop),
-          prize ? ui.h('p',{class:'relic-prize'},MA.sprites.icon(prize),
-            t('지역 보상 · ','Region reward · ')+MA.relics.label(prize)) : null];
+        return MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
       }, replay);
       return;
     }
@@ -402,20 +427,25 @@
       return;
     }
     if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
-      MA.challenge.ready(id,n) ? t('획득한 XP와 골드가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes XP and gold and may relock regional equipment.') :
+      MA.challenge.ready(id,n) ? t('획득한 XP와 골드가 차감돼요. 얻은 장비는 유지돼요.', 'XP and gold are removed. Collected gear stays yours.') :
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
     if (!funded() || !(n in (A.progress.cleared[id] || {}))) return;
-    warnLocked(id);
+    if (!A.map.canRead(id)) return;
     setProgress(game.clearStage(A.progress, b, n, false));
   }
   const clearNext = id => { const b = A.map.books.get(id); if (b.next) toggleStage(id, b.next.n, true) };
-  const start = id => { warnLocked(id); setProgress(game.start(A.progress, A.cat.byId.get(id))) };
+  const start = id => { if (!A.map.canRead(id)) return; setProgress(game.start(A.progress, A.cat.byId.get(id))) };
   const setTitle = t => setProgress({ ...A.progress, title: t });
   const skipTutorial = on => setProgress({ ...A.progress, tutorial: on ? 'skipped' : null });
   function tutorialCard() {
     const card = $('tutorialCard'), body = ui.tutorial(A, true);
     card.hidden = !body;
-    if (body) { const tutorial = A.map.game.tutorial; card.replaceChildren(h('h2', null, t('튜토리얼 ', 'Tutorial ') + (tutorial.steps.indexOf(tutorial.active) + 1) + '/' + tutorial.steps.length), ...[body].flat(Infinity).filter(Boolean)) }
+    if (body) {
+      const guide=h('details',null,h('summary',null,t('개척 항로','Sea routes')), ...body.flat(Infinity).filter(Boolean));
+      guide.open=card.querySelector('details')?.open ?? (innerWidth>700);
+      guide.addEventListener('toggle',measureInsets);
+      card.replaceChildren(guide);
+    }
     measureInsets();
   }
   // Screen areas covered by the HUD and toolbars; the fit view and home view stay clear of them.
@@ -459,7 +489,7 @@
   function setProfile(patch) {
     const pr = MA.friends.profileOf(A.progress), next = { ...pr, ...patch };
     next.nick = MA.friends.cleanText(next.nick, 20) || t('탐험가', 'Explorer');
-    setProgress({ ...A.progress, profile: next });
+    return setProgress({ ...A.progress, profile: next });
   }
   async function removeFriend(id) {
     const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return;
@@ -468,7 +498,7 @@
   }
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
   // Study: record session time only; never write chapter progress or award study XP.
-  const study = (id, n) => { if (!MA.library.open()) MA.library.enter(A, id, n) };
+  const study = (id, n) => { if ((!id || A.map.canRead(id)) && !MA.library.open()) MA.library.enter(A, id, n) };
   Object.assign(A, { saveStatus: MA.saves.panel, study, showHub, openPanel, setProfile, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, resetProgress, setProgress });
 
   // ---- search ----
@@ -494,6 +524,7 @@
   const hooks = {
     onTap(hit, road, p) {
       ui.hideTip();
+      if (hit.fieldLabel && A.map.unexploredLand(hit.fieldLabel)) return openField(hit.fieldLabel,{fly:true});
       if (hit.fieldLabel) {
         closePanel();
         A.view.v.focusProvince = hit.fieldLabel;
@@ -548,7 +579,7 @@
     try { key = localStorage.getItem(visitKey); } catch {}
     const lastBook = A.world.books.get(A.progress.last);
     const migratedArea = lastBook && province(lastBook.province)?.area;
-    const continents = A.world.conts;
+    const continents = A.world.conts.filter(c=>c.provinces.some(p=>!A.map.unexploredLand(p.key)));
     const target = continents.find(c => c.key === key) || continents.find(c => c.key === migratedArea)
       || continents.find(c => c.key === 'tutorial');
     if (target) showContinent(target, false);
@@ -577,7 +608,7 @@
       if (e.key === game.STORE_KEY || e.key === null) refreshSave();
     });
     loadingProgress(8, t('육지와 바닷길을 그리는 중…', 'Charting the land and sea…'));
-    A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)));
+    A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)), A.map);
     loadingProgress(80, t('지도 글꼴을 준비하는 중…', 'Preparing map labels…'));
     try { await Promise.all([document.fonts.load('11px Galmuri11'), document.fonts.load('11px "Galmuri11 Bold"')]) } catch { }
     A.view = MA.view.create($('map'), $('minimap'), hooks);
@@ -597,7 +628,8 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
-    let toHub = !!intro;
+    const passedTitle=!!intro;
+    let toHub = passedTitle;
     try { toHub ||= sessionStorage.getItem(hubKey) === '1' } catch {}
     if (intro) {
       intro.ready();
@@ -611,6 +643,7 @@
       setProgress(tidy(p || game.load()),true,true);
     });
     await MA.accounts.start(() => MA.accounts.snapshotOf(A));
+    if (chartTask) { await chartTask; home() }
     if (toHub) showHub(true);
     revealMap();
     if (toHub) $('hubExplore').focus({preventScroll:true});
@@ -618,6 +651,7 @@
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
+    else if (passedTitle && !A.stack.length) MA.character.welcome(A);
   }
 
   function wire() {

@@ -94,7 +94,7 @@ async function fixture(t, library = {}) {
 
 test('every library route requires a signed-in account and a same-origin request', async t => {
   const f = await fixture(t);
-  for (const path of ['join', 'heartbeat', 'update', 'leave', 'friend']) {
+  for (const path of ['join', 'heartbeat', 'update', 'chat', 'leave', 'friend']) {
     const r = await f.send('POST', '/api/library/' + path, { conn: '0'.repeat(32) });
     assert.equal(r.status, 401, path);
   }
@@ -104,6 +104,8 @@ test('every library route requires a signed-in account and a same-origin request
   const cross = await f.send('POST', '/api/library/join', card(), a.cookie, { origin: 'https://evil.example' });
   assert.equal(cross.status, 403);
   const joined = await a.join();
+  const chat = await f.send('POST', '/api/library/chat', { conn: joined.data.conn, text: 'ping' }, a.cookie, { origin: 'https://evil.example' });
+  assert.equal(chat.status, 403);
   const site = await f.send('GET', '/api/library/events?conn=' + joined.data.conn, undefined, a.cookie, { 'sec-fetch-site': 'cross-site' });
   assert.equal(site.status, 403);
   assert.equal((await f.send('GET', '/api/library/events?conn=' + 'f'.repeat(32), undefined, a.cookie)).status, 409);
@@ -173,6 +175,86 @@ test('presence shows only shared fields and is pushed to everyone in the room', 
   await b.post('leave', { conn: jb.conn });
   await sa.until(e => e.event === 'state' && e.data.online === 1);
   await sa.close();
+});
+
+test('chat echoes plain text with the account nickname only to live seats in the same room', async t => {
+  const f = await fixture(t, { rooms: { main: { capacity: 4 }, quiet: { capacity: 2 } } });
+  const [a, b, c] = await f.users(['chat_a', 'chat_b', 'chat_c']);
+  const ja = (await a.join({ nick: '별명', avatar: 255 })).data;
+  assert.equal(ja.seats[0].avatar, 255);
+  const jb = (await b.join()).data;
+  const jc = (await c.join({ room: 'quiet' })).data;
+  const sa = f.stream(a.cookie, ja.conn), sb = f.stream(b.cookie, jb.conn), sc = f.stream(c.cookie, jc.conn);
+  await Promise.all([sa, sb, sc].map(s => s.until(e => e.event === 'state')));
+  assert.equal((await f.send('PUT', '/api/nickname', { nick: '공부중' }, a.cookie)).status, 200);
+  const text = '<b>φ: G → H</b> "준동형"';
+  const start = Date.now();
+  const r = await a.post('chat', { conn: ja.conn, text: '  ' + text + '  ' });
+  assert.deepEqual(r.data, { ok: true });
+  const [echo, received] = await Promise.all([sa, sb].map(s => s.until(e => e.event === 'chat')));
+  assert.deepEqual(received.data, echo.data);
+  const { at } = echo.data;
+  assert.ok(Number.isInteger(at) && at >= start && at <= Date.now());
+  assert.deepEqual(echo.data, { at, pid: ja.you, nick: '공부중', text });
+
+  // Deliver a second event as a barrier, so the absence checks don't rely on network timing.
+  await c.post('chat', { conn: jc.conn, text: 'quiet room' });
+  await sc.until(e => e.event === 'chat' && e.data.text === 'quiet room');
+  assert.deepEqual(sc.events.filter(e => e.event === 'chat').map(e => e.data.text), ['quiet room']);
+  await sb.close();
+  const resumed = f.stream(b.cookie, jb.conn);
+  const state = await resumed.until(e => e.event === 'state');
+  assert.ok(!JSON.stringify(state.data).includes('준동형'));
+  const next = '📖'.repeat(200);
+  assert.equal((await b.post('chat', { conn: jb.conn, text: next })).status, 200);
+  for (const s of [sa, resumed]) await s.until(e => e.event === 'chat' && e.data.text === next);
+  const messages = s => s.events.filter(e => e.event === 'chat').map(e => e.data.text);
+  assert.deepEqual(messages(sa), [text, next]);
+  assert.deepEqual(messages(resumed), [next], 'no replay after reconnect');
+  await Promise.all([sa.close(), resumed.close(), sc.close()]);
+});
+
+test('chat rejects invalid messages, spoofed identities, stale seats and bursts', async t => {
+  const f = await fixture(t);
+  const [a, b] = await f.users(['chat_limit', 'chat_other']);
+  const old = (await a.join({ avatar: 32 })).data;
+  const { conn } = (await a.join()).data;
+  const send = text => a.post('chat', { conn, text });
+  for (const text of ['', '  ', null, 1, {}, [], '가'.repeat(201), 'line\nbreak', 'bad\u0000', 'bidi\u202e', '\ud800']) {
+    assert.equal((await send(text)).status, 400, JSON.stringify(text));
+  }
+  for (const extra of [{ nick: '사칭' }, { room: 'main' }, { pid: old.you }, { at: 1 }]) {
+    assert.equal((await a.post('chat', { conn, text: 'no', ...extra })).status, 400);
+  }
+  assert.equal((await a.post('chat', { conn: old.conn, text: 'stale' })).status, 409);
+  assert.equal((await b.post('chat', { conn, text: 'no seat' })).status, 404);
+  const other = (await b.join()).data;
+  assert.equal((await b.post('chat', { conn, text: 'wrong seat' })).status, 409);
+  for (let i = 0; i < 6; i++) assert.equal((await send('message ' + i)).status, 200);
+  assert.equal((await send('slow down')).status, 429);
+  assert.equal((await b.post('chat', { conn: other.conn, text: 'still here' })).status, 200);
+  assert.equal((await a.post('heartbeat', { conn })).status, 200);
+  const fresh = (await a.join()).data;
+  assert.equal((await a.post('chat', { conn: fresh.conn, text: 'rejoined' })).status, 429);
+  await a.post('leave', { conn: fresh.conn });
+  assert.equal((await a.post('chat', { conn: fresh.conn, text: 'gone' })).status, 404);
+});
+
+test('expired seats cannot send or receive chat before the next sweep', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const f = await fixture(t, { lease: 30000, sweep: 60000 });
+  const [a, b] = await f.users(['chat_expired', 'chat_active']);
+  const ja = (await a.join()).data, jb = (await b.join()).data;
+  const s = f.stream(a.cookie, ja.conn);
+  await s.until(e => e.event === 'state');
+  t.mock.timers.tick(20000);
+  assert.equal((await b.post('heartbeat', { conn: jb.conn })).status, 200);
+  t.mock.timers.tick(15000);
+  assert.equal((await a.post('chat', { conn: ja.conn, text: 'expired' })).status, 404);
+  assert.equal((await b.post('chat', { conn: jb.conn, text: 'active' })).status, 200);
+  f.server.library.expire();
+  await s.until(e => e.event === 'end');
+  assert.ok(!s.events.some(e => e.event === 'chat'));
 });
 
 test('pause and resume stop and restart the shared session timer', async t => {
@@ -252,7 +334,7 @@ test('malicious and malformed input is rejected or stored as plain text', async 
   const a = await f.user('lib_evil');
   const bad = [
     { nick: '' }, { nick: ' '.repeat(5) }, { nick: 'x'.repeat(21) }, { nick: 'a\u0000b' }, { nick: 'rtl‮evil' }, { nick: 5 },
-    { avatar: -1 }, { avatar: 32 }, { avatar: 1.5 }, { avatar: '1' }, { level: 0 }, { level: '3' },
+    { avatar: -1 }, { avatar: 256 }, { avatar: 1.5 }, { avatar: '1' }, { level: 0 }, { level: '3' },
     { book: '../etc' }, { book: '<script>' }, { book: 'A' }, { book: 'x'.repeat(65) }, { chapter: -1 }, { chapter: 1000 },
     { friendRequests: 'yes' }, { paused: 1 }, { room: 'other' }, { room: '__proto__' }, { room: 'constructor' },
   ];

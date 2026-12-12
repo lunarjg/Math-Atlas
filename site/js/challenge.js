@@ -83,7 +83,8 @@ MA.challenge = (() => {
           !Number.isInteger(q.difficulty) || q.difficulty < 1 || q.difficulty > 3 ||
           !['ko','en'].includes(q.language) || !text(q.prompt) || !text(q.why) ||
           (q.written ? (q.choices!==undefined || q.answerIndex!==undefined || !parsedAnswer(q.written.expected,q.written.type)) :
-          (!Array.isArray(q.choices) || q.choices.length<3 || q.choices.length>5 ||
+          (!Array.isArray(q.choices) || (q.choices.length<3 &&
+            !(q.binary===true && q.choices.length===2 && q.choices[0]==='참' && q.choices[1]==='거짓')) || q.choices.length>5 ||
           !q.choices.every(text) || new Set(q.choices).size!==q.choices.length ||
           !Number.isInteger(q.answerIndex) || q.answerIndex<0 || q.answerIndex>=q.choices.length)))
         throw Error('Invalid question record: ' + topic + '/' + (q?.id ?? '?'));
@@ -140,6 +141,18 @@ MA.challenge = (() => {
   }
   function assignTopics(book,n,topics,options) {
     const key=keyFor(book,n); chapters.set(key,mapping(key,topics,options));
+  }
+  // Preserve difficulty filters on an existing chapter. Do not turn a single
+  // family of numerical variants into a new five-question chapter.
+  function supplement(book,n,topics) {
+    const key=keyFor(book,n), base=chapters.get(key);
+    if (!base && topics.length<3) return;
+    const extra=mapping('extra:'+key,topics);
+    if (!base) { chapters.set(key,extra); return }
+    const pool=base.pool.concat(extra.pool);
+    if (new Set(pool.map(q=>q.prompt)).size!==pool.length) throw Error('Repeated prompt: '+key);
+    chapters.set(key,Object.freeze({topics:Object.freeze(base.topics.concat(topics)),
+      groups:Object.freeze(base.groups.concat(extra.groups)),pool:Object.freeze(pool)}));
   }
   function assign(book,first,topics) {
     const pending=[];
@@ -198,10 +211,31 @@ MA.challenge = (() => {
   function draw(id,n,random=Math.random,history=[]) {
     const m=chapters.get(id+'/'+n);
     if(!ready(id,n)) return [];
+    return drawPool(m,random,history);
+  }
+  function drawPool(m,random,history,practice=false) {
     const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
     const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
     const count=roundSize;
-    const chosen=ordered(m.groups.flatMap(group=>ordered(group).slice(0,1))).slice(0,count);
+    const leaders=ordered(m.groups.map(group=>ordered(group)[0]));
+    // When many families compete for five slots, mix formats among equally fresh questions.
+    const chosen=[];
+    if (leaders.length>count) {
+      const fresh=leaders.filter(q=>!rank.has(exposureById.get(q.id)));
+      for (const accept of [q=>kindOf(q)==='definition',q=>q.choices.length===2,q=>q.written,q=>q.difficulty===3,q=>q.difficulty===2]) {
+        const q=fresh.find(accept);
+        if (q && !chosen.includes(q)) chosen.push(q);
+      }
+    }
+    for (const q of leaders) {
+      if(chosen.length===count) break;
+      if (!chosen.includes(q) && (practice || !rank.has(exposureById.get(q.id)))) chosen.push(q);
+    }
+    const finish=()=>{
+      const round=shuffled(chosen,random).map(q=>({...q,choices:shuffled(q.choices,random)}));
+      return practice ? round.sort((a,b)=>a.difficulty-b.difficulty) : round;
+    };
+    if(chosen.length===count) return finish();
     const taken=new Set(chosen.map(q=>exposureById.get(q.id))), kinds=new Set(chosen.map(kindOf));
     const rest=ordered(m.pool.filter(q=>!taken.has(exposureById.get(q.id))));
     const add=q=>{if(chosen.length<count&&!taken.has(exposureById.get(q.id))){chosen.push(q);taken.add(exposureById.get(q.id));kinds.add(kindOf(q))}};
@@ -209,23 +243,35 @@ MA.challenge = (() => {
     const fresh=rest.filter(q=>!rank.has(exposureById.get(q.id)));
     if(!kinds.has('definition')){const d=fresh.find(q=>kindOf(q)==='definition');if(d)add(d)}
     for(const q of fresh)if(!kinds.has(kindOf(q)))add(q);
+    // Take a second lap across families before a third variant of the same exercise.
+    for(const q of fresh) {
+      if(chosen.length===count) break;
+      if(chosen.filter(x=>x.topic===q.topic).length<2)add(q);
+    }
     for(const q of rest)add(q);
-    return shuffled(chosen,random).map(q=>({...q,choices:shuffled(q.choices,random)}));
+    return finish();
   }
   const HISTORY_KEY='math-atlas-question-history-v1';
   let fallbackHistory=[];
   function drawForPlayer(id,n) {
+    return withHistory(history=>draw(id,n,Math.random,history));
+  }
+  function practice(topics) {
+    const pool=mapping('practice',topics);
+    return withHistory(history=>drawPool(pool,Math.random,history,true));
+  }
+  function withHistory(pick) {
     let history=fallbackHistory;
     try {
       const raw=JSON.parse(window.localStorage.getItem(HISTORY_KEY)||'[]');
       if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
     } catch {}
-    const round=draw(id,n,Math.random,history);
+    const round=pick(history);
     const seen=new Set(round.map(q=>exposureById.get(q.id)??q.id));
     fallbackHistory=[...new Set(history.map(x=>exposureById.get(x)??x).reverse())].reverse().filter(x=>!seen.has(x)).concat([...seen]).slice(-4000);
     try { window.localStorage.setItem(HISTORY_KEY,JSON.stringify(fallbackHistory)) } catch {}
     return round;
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
+  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,grade,allQuestions};
 })();

@@ -37,7 +37,7 @@ function card(data, partial) {
     check(title === null || (typeof title === 'string' && !NICK_BAD.test(title) && [...title].length <= 80));
     out.title = title;
   }
-  if (!partial || has('avatar')) { check(Number.isInteger(data.avatar) && data.avatar >= 0 && data.avatar < 32); out.avatar = data.avatar; }
+  if (!partial || has('avatar')) { check(Number.isInteger(data.avatar) && data.avatar >= 0 && data.avatar < 256); out.avatar = data.avatar; }
   if (!partial || has('level')) {
     check(data.level === null || (Number.isInteger(data.level) && data.level >= 1 && data.level <= 1000000));
     out.level = data.level;
@@ -233,6 +233,21 @@ export function openLibrary(store, options = {}) {
     changed(row.room);
     return snapshotFor(row.room, row.pid);
   }
+  function chat(user, { conn, text }) {
+    const row = mine(user.id, conn);
+    check(typeof text === 'string' && text.isWellFormed() && !NICK_BAD.test(text) &&
+      text.trim().length > 0 && [...text].length <= 200, '채팅은 한 줄에 1~200자로 입력하세요.');
+    limit('library-chat:' + user.id, 6, 10000);
+    const at = Date.now();
+    const message = { pid: row.pid, nick: user.nick, text: text.trim(), at };
+    // Live only. A stream can outlive its seat or account session between sweeps.
+    const seats = stmt('SELECT user_id,conn FROM library_seats WHERE room=? AND lease>?').all(row.room, at);
+    for (const seat of seats) {
+      const s = streams.get(seat.user_id);
+      if (s && s.room === row.room && s.conn === seat.conn && s.authorized()) send(s.res, 'chat', message);
+    }
+    return { ok: true };
+  }
   function leave(user, data) {
     check(typeof data.conn === 'string' && CONN.test(data.conn));
     const gone = stmt('DELETE FROM library_seats WHERE user_id=? AND conn=? RETURNING room,studied_ms,active_since').get(user.id, data.conn);
@@ -272,6 +287,6 @@ export function openLibrary(store, options = {}) {
     for (const id of [...streams.keys()]) endStream(id, 'closing');
   }
   store.onClose(() => { closed = true; clearInterval(sweeper); clearInterval(pinger); if (flushing) clearImmediate(flushing); closeAll(); });
-  return { rename, join, heartbeat, update, leave, events, snapshot, expire, closeAll, revokeInvalidStreams,
+  return { rename, join, heartbeat, update, chat, leave, events, snapshot, expire, closeAll, revokeInvalidStreams,
     streams: () => streams.size, rooms: Object.keys(rooms), KEYS: PROFILE_KEYS };
 }

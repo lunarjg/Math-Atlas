@@ -58,6 +58,7 @@ MA.bosses = (() => {
   const wallet = (cat,p) => account(cat,p).wallet;
   // Discard invalid entries on import so they cannot consume later earnings.
   function restore(cat,p) {
+    p=MA.relics.migrate(cat,p);
     if (!('purchases' in p || 'armor' in p)) return p;
     const {owned,armor} = account(cat,p);
     const clean = {...p,purchases:owned.filter(item=>offers.includes(item)).map(item=>item.id)};
@@ -107,10 +108,11 @@ MA.bosses = (() => {
     const incomplete = books.filter(b => !b.scored || b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
     const {missing, empty} = MA.bossQuestions.allocate(books);
     const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
-    const covered = books.length > 0 && !missing.length && count >= 5;
+    const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;
+    const covered = books.length > 0 && !missing.length && count >= minimum;
     const ready = covered && (kind !== 'continent' || MA.combat.continentReady(fields.map(fieldId), wins))
       && (kind !== 'final' || !incomplete.length);
-    return {kind, key, bossId, books, fields, pendingFields, missing, empty, count, incomplete, covered, ready,
+    return {kind, key, bossId, books, fields, pendingFields, missing, empty, count, minimum, incomplete, covered, ready,
       won: wins.includes(bossId)};
   }
 
@@ -118,7 +120,11 @@ MA.bosses = (() => {
     const info = inspect(cat, progress, kind, key);
     if (!info.ready) return null;
     const shuffle = list => MA.challenge.shuffled(list, random);
-    const {allocated, missing} = MA.bossQuestions.allocate(info.books, shuffle);
+    // Rank inside each book before matching. A difficult item may never evict
+    // another book's only possible seal or bypass the reviewed candidate list.
+    const rank=q=>q.difficulty===3 ? 3 : MA.bossQuestions.eligibility(q.id).role==='synthesis' ? 2 : 1;
+    const order=list=>kind==='field' ? shuffle(list).sort((a,b)=>rank(b)-rank(a)) : shuffle(list);
+    const {allocated, missing} = MA.bossQuestions.allocate(info.books, order);
     if (missing.length) return null;
     const used = new Set(), deck = [], extras = [];
     function add({bookId, q}) {
@@ -134,6 +140,21 @@ MA.bosses = (() => {
       for (const q of pool) if (q.id !== questionId) extras.push({bookId, q});
     }
     const spare = shuffle(extras);
+    if (kind==='field') {
+      // Interleave six advanced problems in the first fifteen where possible.
+      // Sparse legacy pools use their strongest available synthesis items.
+      spare.sort((a,b)=>rank(b.q)-rank(a.q));
+      const target=Math.min(6,info.minimum);
+      for (const item of spare) {
+        const strength=rank(item.q);
+        if (strength<2 || deck.filter(q=>rank(q)>=strength).length>=target) break;
+        add(item);
+      }
+      const core=deck.filter(q=>rank(q)>=2).sort((a,b)=>rank(b)-rank(a)).slice(0,target);
+      const others=deck.filter(q=>!core.includes(q));
+      for (const [i,q] of core.entries()) others.splice(2*i,0,q);
+      deck.splice(0,deck.length,...others);
+    }
     const backed = new Set();
     for (const item of spare) {
       if (backed.has(item.bookId)) continue;
@@ -142,10 +163,10 @@ MA.bosses = (() => {
       if (deck.length > before) backed.add(item.bookId);
     }
     for (const item of spare) {
-      if (deck.length >= 8) break;
+      if (deck.length >= (kind==='field' ? info.minimum+6 : 8)) break;
       add(item);
     }
-    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: 100,
+    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: kind==='field' ? 20*info.minimum : 100,
       ...loadout(cat,progress)};
   }
   return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};

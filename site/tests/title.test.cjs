@@ -113,6 +113,12 @@ async function main() {
       await page.click('.intro-go');
       await gone(page); await ready(page);
       check(!await page.evaluate(() => document.getElementById('game').inert), 'signing up enables the game');
+      await page.locator('#characterEditor').waitFor();
+      await page.locator('.char-row').first().locator('button').last().click();
+      await page.click('[data-dialog=true]');
+      await page.waitForFunction(()=>MA.app.progress.profile.avatar===15);
+      await page.evaluate(()=>MA.saves.flush());
+      check((await page.evaluate(()=>MA.accounts.api('progress'))).progress.avatar===15, 'custom character is saved to the account');
       check(await page.evaluate(() => sessionStorage.getItem('math-atlas-title-v1') === '1'), 'the tab remembers it has passed the title');
       check(errors.length === 0, 'no page errors on the title', errors.join(' | '));
       await page.reload();

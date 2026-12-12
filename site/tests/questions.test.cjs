@@ -58,7 +58,7 @@ for (const key of MA.challenge.assignments()) {
 }
 assert.ok(covered >= 643 && prompts.size >= 1660);
 const df=MA.challenge.bank('df',3), fr=MA.challenge.bank('fraleigh',14);
-assert.equal(df.length,39);
+assert.equal(df.length,44);
 assert.equal(fr.length,26);
 assert.ok(fr.every(q=>df.some(d=>d.id===q.id)));
 for(let seed=1;seed<=40;seed++){
@@ -66,7 +66,7 @@ for(let seed=1;seed<=40;seed++){
   const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   const a=MA.challenge.draw('df',3,rng);
   assert.equal(a.length,5);
-  assert.equal(new Set(a.map(q=>q.topic)).size,3);
+  assert.equal(new Set(a.map(q=>q.topic)).size,4);
   assert.equal(new Set(MA.challenge.draw('fraleigh',14,rng).map(q=>q.topic)).size,2);
 }
 const api=MA.challenge;
@@ -198,10 +198,10 @@ assert.deepEqual(report.summary.distinctRole,distinctRoles);
 global.window=global;
 require('../js/util.js');
 require('../js/world.js');
-const actualAreas=MA.world.AREAS.map(a=>({...a,fields:a.fields.filter(k=>cat.categories.some(c=>c.key===k))}));
-const placed=new Set(actualAreas.flatMap(a=>a.fields));
-actualAreas.push({...MA.world.TUTORIAL,fields:cat.categories.filter(c=>c.tutorial).map(c=>c.key).concat(cat.categories.filter(c=>!placed.has(c.key)&&!c.tutorial).map(c=>c.key))});
-const coverage=boss.coverage(cat,actualAreas);
+require('../js/game.js');
+const prepared=MA.game.prepare(cat);
+const actualAreas=MA.world.areasFor(prepared);
+const coverage=boss.coverage(prepared,actualAreas);
 assert.deepEqual(coverage.byBook,report.byBook);
 assert.deepEqual(coverage.fields,report.fields);
 assert.deepEqual(coverage.areas,report.areas);
@@ -212,7 +212,7 @@ for(const b of cat.books){
   assert.ok(pool.every(q=>allowed.has(q.id)&&boss.isCandidate(q)));
 }
 for(const area of actualAreas){
-  const books=cat.books.filter(b=>area.fields.includes(b.categories[0]));
+  const books=prepared.books.filter(b=>area.fields.includes(b.primary));
   const a=boss.allocate(books),selected=new Set(a.allocated.map(x=>x.canonicalId));
   assert.equal(selected.size,a.allocated.length);
   assert.equal(a.allocated.length+a.missing.length,books.length);

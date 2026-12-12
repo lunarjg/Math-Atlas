@@ -104,6 +104,13 @@ MA.hub = (() => {
     }
     fill(101,80,38,3,'#4b2031');
     const profile=MA.friends.profileOf(A.progress), shade=cloakColor(A.progress);
+    if(MA.character.custom(profile.avatar)) {
+      g.drawImage(MA.character.sprite(profile.avatar,shade),96,21);
+      const armor=MA.bosses.account(A.cat,A.progress).armor;
+      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
+      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
+      return canvas;
+    }
     const hero=new Image();
     hero.onload=()=>{
       if (shade) {
@@ -317,7 +324,7 @@ MA.hub = (() => {
             const have=owned.has(item.id);
             const btn=h('button',{class:'relic-cell',type:'button','data-relic':item.id,
               'aria-label':MA.relics.label(item),'data-owned':String(have),onclick:()=>pick(item)},
-              MA.sprites.icon(item),h('small',null,(have?'✓ ':'')+item.need+t('장',' ch.')));
+              MA.sprites.icon(item),h('small',null,(have?'✓ ':'')+item.chance+'%'));
             return btn;
           });
           function pick(item) {
@@ -326,18 +333,19 @@ MA.hub = (() => {
               h('strong',null,MA.relics.label(item)),h('small',null,
                 item.kind==='armor'?mitigation(item):t('공격력 +','ATK +')+item.attack),
               h('small',null,owned.has(item.id)?t('보유 중 · 장비에서 장착','Owned · Equip in Equipment'):
-                t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters'))));
+                item.need>count ? t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters') :
+                t('챕터 승리마다 ','Each chapter win · ')+item.chance+'%')));
           }
-          pick(set.rewards.find(i=>i.need>count)||set.rewards.at(-1));
+          pick(set.rewards.find(i=>!owned.has(i.id))||set.rewards.at(-1));
           body.replaceChildren(residents,h('h3',null,t('지역 보상','Region rewards')+' · '+set.rewards.filter(i=>owned.has(i.id)).length+'/8'),
-            h('p',null,t('완료한 챕터 '+count+'개 · 다른 챕터를 깨면 장비를 얻어요.',
-              count+' chapters cleared · Complete distinct chapters to earn gear.')),
+            h('p',null,t('완료 '+count+'장 · 새 장을 깨면 드롭 후보가 늘어요. 재도전에서도 획득할 수 있어요.',
+              count+' cleared · New clears unlock more drops. Replays also roll for gear.')),
             h('div',{class:'relic-grid'},choices),detail);
         } else {
           const rows=[];
           for(const field of set.area.fields) {
             const item=items.get('chapter.'+field);
-            const playable=set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
+            const playable=!A.map.unexploredLand(field)&&set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
             rows.push(h('h3',null,itemName(item.region)),h('div',{class:'relic-detail'},MA.sprites.icon(item),
               h('div',null,h('strong',null,MA.loot.stats(item)),h('small',null,
                 (owned.has(item.id)?'✓ ':'')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))))));
@@ -348,7 +356,7 @@ MA.hub = (() => {
             const enemy=all.find(e=>e.id===info.bossId);
             return h('section',{class:'folio-boss','data-foe':info.bossId},
               h('small',null,(kind==='field'?t('분야 보스','Field boss'):kind==='final'?t('최종 보스','Final boss'):t('지역 보스','Region boss'))+
-                ' · '+(info.won?t('정복','Conquered'):info.ready?t('도전 가능','Ready'):t('잠김','Locked'))+
+                ' · '+(info.won?t('정복','Conquered'):info.ready && (kind!=='field'||!A.map.unexploredLand(id))?t('도전 가능','Ready'):t('잠김','Locked'))+
                 (owned.has(info.bossId)?t(' · 무기 보유',' · Weapon owned'):'')),
               trophy(A,enemy,items.get(info.bossId)));
           }
@@ -400,10 +408,19 @@ MA.hub = (() => {
 
   // Newest first. Each new entry needs a stable ID for the local unread marker.
   const notices = [
+    {id:'coastal-adventures', date:'2026-12-12', title:['새 항로와 캐릭터 만들기','New routes and character creation'],
+      lines:[
+        ['로비에서 머리 모양과 색, 피부톤, 의상을 바꿔 보세요. 전투 중에도 내 모습이 그대로 보여요.',
+         'Choose a hairstyle, colors, skin tone and outfit in the lobby. Wear the same look in battle.'],
+        ['이산수학 보스를 이기면 조합론 섬이 열려요. 새 5개 지역에서 객관식, 직접입력, 참·거짓으로 연습할 수 있어요.',
+         'Beat the discrete math boss to reach Combinatorics Island. Practice in five regions with multiple choice, written answers and true or false.'],
+        ['도서관에 들어가면 자유 공부가 시작돼요. 공동 열람실에서는 채팅을 열고 닫을 수 있어요.',
+         'Enter the library for free study. Open or close chat in the shared reading room.']
+      ]},
     {id:'guest-dungeons', date:'2026-12-12', title:['대수와 위상수학 던전','Algebra and topology dungeons'],
       lines:[
-        ['461개 챕터에서 한국어와 영어로 문제를 풀 수 있어요. 설정에서 문제 언어를 선택하세요.',
-         'Choose Korean or English in Settings for questions in 461 chapters.'],
+        ['479개 챕터에서 한국어와 영어로 문제를 풀 수 있어요. 설정에서 문제 언어를 선택하세요.',
+         'Choose Korean or English in Settings for questions in 479 chapters.'],
         ['던전을 처음 깨면 장별 XP와 50골드를 받아요. 이전에 깬 던전도 포함돼요. 재도전에는 XP나 골드가 추가되지 않아요.',
          'Earn chapter XP and 50 gold per dungeon. Past clears count too. Replays give no extra XP or gold.'],
         ['게스트로 바로 시작할 수 있어요. 게스트 진도는 이 브라우저에만 저장돼요.',
@@ -413,8 +430,8 @@ MA.hub = (() => {
       lines:[
         ['장비에서 탐험 도감을 열어 지역별 몬스터와 보스가 떨어뜨리는 무기를 확인하세요.',
          'Open the field guide in Equipment to see local monsters and the weapons each boss drops.'],
-        ['한 지역에서 서로 다른 챕터를 1·3·6·10개 깨면 방어구를, 2·4·8·12개 깨면 무기를 얻어요. 이미 깬 챕터도 포함돼요.',
-         'Clear 1, 3, 6 or 10 distinct chapters in one region for armor, and 2, 4, 8 or 12 for weapons. Previous clears count.']
+        ['한 지역에서 서로 다른 챕터를 1·3·6·10개 깨면 방어구를, 2·4·8·12개 깨면 무기를 얻을 기회가 열려요. 재도전에서도 드롭돼요.',
+         'Clear 1, 3, 6 or 10 distinct chapters in one region for armor, and 2, 4, 8 or 12 for weapons. Drops are random and replays also count.']
       ]},
     {id:'conquest', date:'2026-12-12', title:['보스 정복과 장비 상점','Conquest and the equipment shop'],
       lines:[
@@ -502,6 +519,7 @@ MA.hub = (() => {
         h('strong',null,'Lv. '+lv.level),
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
+      h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 꾸미기','Customize')),
       h('button',{id:'hubRanking',type:'button',class:'px-btn',
         'aria-label':t('레벨 랭킹','Level ranking'),title:t('레벨 랭킹','Level ranking'),
         onclick:()=>A.openPanel(()=>MA.accounts.panel(A,true))},

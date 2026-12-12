@@ -9,6 +9,7 @@
   const SESSION_KEY = 'math-atlas-study-session-v1', LOG_KEY = 'math-atlas-study-log-v1';
   const GAP = 90000, STALE = 12 * 3600000, SAVE_EVERY = 10000, MAX_DAYS = 400, MAX_SESSIONS = 60;
   const BOOK = /^[a-z0-9][a-z0-9-]{0,63}$/;
+  const validBook = book => book === null || (typeof book === 'string' && BOOK.test(book));
   const num = v => Number.isFinite(v) && v >= 0 ? v : 0;
   const pad = n => String(n).padStart(2, '0');
   const dayKey = t => { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) };
@@ -29,15 +30,16 @@
       for (const [k, v] of Object.entries(raw.days || {})) if (/^\d{4}-\d\d-\d\d$/.test(k)) log.days[k] = num(v);
       for (const [k, v] of Object.entries(raw.credited || {})) if (k in log.days) log.credited[k] = Math.min(num(v), log.days[k]);
       for (const [k, v] of Object.entries(raw.books || {})) if (BOOK.test(k)) log.books[k] = num(v);
-      if (Array.isArray(raw.sessions)) log.sessions = raw.sessions.filter(s => s && BOOK.test(s.book) && Number.isFinite(s.start))
+      if (Array.isArray(raw.sessions)) log.sessions = raw.sessions.filter(s => s && validBook(s.book) && Number.isFinite(s.start))
         .map(s => ({ book: s.book, chapter: Number.isInteger(s.chapter) ? s.chapter : null, start: s.start, ms: num(s.ms) })).slice(-MAX_SESSIONS);
       return log;
     }
     function credit(book, ms, t) {
-      if (!(ms > 0) || typeof book !== 'string' || !BOOK.test(book)) return;
+      if (!(ms > 0) || !validBook(book)) return;
       const log = readLog(), day = dayKey(t);
       log.days[day] = (log.days[day] || 0) + ms;
-      log.books[book] = (log.books[book] || 0) + ms;
+      // Free study contributes to today's time without inventing a book ID.
+      if (book !== null) log.books[book] = (log.books[book] || 0) + ms;
       const keys = Object.keys(log.days).sort();
       for (const k of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) { delete log.days[k]; delete log.credited[k] }
       write(LOG_KEY, log);
@@ -63,7 +65,7 @@
     const owner = () => read(SESSION_KEY)?.owner;
     function owns() { if (s && owner() !== page) s = null; return Boolean(s) }
     function valid(raw) {
-      return raw && raw.v === 1 && (raw.book === null || (typeof raw.book === 'string' && BOOK.test(raw.book))) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
+      return raw && raw.v === 1 && validBook(raw.book) && (raw.chapter === null || Number.isInteger(raw.chapter)) &&
         ['shared', 'solo'].includes(raw.mode) && Number.isFinite(raw.started) && Number.isFinite(raw.mark) &&
         typeof raw.running === 'boolean' && Number.isInteger(raw.seat) ? raw : null;
     }
@@ -88,7 +90,7 @@
       start(book, chapter, mode, seat, direct = false) {
         if (s) api.finish();
         const t = now();
-        s = { book, chapter, mode, seat, direct, started: t, acc: 0, pending: 0, mark: t, running: Boolean(book) };
+        s = { book, chapter, mode, seat, direct, started: t, acc: 0, pending: 0, mark: t, running: true };
         save(t, true);
         return s;
       },
@@ -113,12 +115,11 @@
       release() { if (s && owner() === page) { api.flush() } s = null },
       flush() { if (!owns()) return; const t = now(); advance(t); save(t, true) },
       pause() { if (!owns() || !s.running) return; api.flush(); s.running = false; save(now(), true) },
-      resume() { if (!owns() || s.running || !s.book) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
+      resume() { if (!owns() || s.running) return; const t = now(); s.mark = t; s.running = true; save(t, true) },
       setChapter(book, chapter) {
         if (!owns()) return;
         api.flush();
-        s.book = book; s.chapter = chapter;
-        if (!book) s.running = false;
+        s.book = book; s.chapter = book ? chapter : null;
         save(now(), true);
       },
       setMode(mode, seat) { if (!owns()) return; s.mode = mode; s.seat = seat; save(now(), true) },
@@ -129,7 +130,7 @@
         advance(t); save(t, true);
         const done = { book: s.book, chapter: s.chapter, start: s.started, ms: s.acc };
         const log = readLog();
-        if (done.book) log.sessions = [...log.sessions, done].slice(-MAX_SESSIONS);
+        if (done.ms > 0 || done.book) log.sessions = [...log.sessions, done].slice(-MAX_SESSIONS);
         write(LOG_KEY, log);
         write(SESSION_KEY, null);
         s = null;

@@ -196,11 +196,38 @@ MA.world = (() => {
     if (tutorial.fields.length) areas.push(tutorial);
     return areas;
   }
-  function* layoutProvinces(cat) {
+  // Stable ports, measured in art pixels relative to the middle of the strait.
+  // The campaign chart needs only an outline for unreleased continents. Keep
+  // the full atlas generator available to catalog tooling and layout audits.
+  const chart = {
+    tutorial: {calculus:[-230,510,370,320], proofs:[40,460,252,234], 'intro-linear':[255,535,220,198],
+      discrete:[175,700,185,174], ode:[-215,761,224,210], 'prob-intro':[-25,655,245,225]},
+    analysis: {'basic-analysis':[-528,38,390,324], complex:[-722,-228,380,308], measure:[-438,-265,300,280],
+      functional:[-579,-490,495,355]},
+    geometry: {'point-set':[-178,22,258,220], 'alg-top':[-164,-242,326,315],
+      'diff-geom':[166,-14,398,346], 'geom-top':[134,-350,324,264], 'diff-top':[-109,-538,334,292]},
+    algebra: {'general-algebra':[510,33,255,235], commutative:[485,-218,264,236],
+      'linear-algebra':[747,-53,300,262], 'group-theory':[554,-480,396,397]},
+    foundations: {logic:[-812,620,546,612]},
+    combinatorics: {combinatorics:[788,548,270,228], 'graph-theory':[625,423,190,176],
+      'algebraic-comb':[956,411,205,192], 'probabilistic-comb':[979,643,188,192],
+      'extremal-comb':[721,745,215,174]},
+    numbers: {'elem-nt':[947,-461,352,420]},
+    applied: {numerical:[-1070,-246,300,450]},
+    representations: {'rep-general':[1090,65,304,355]}
+  };
+  function* layoutProvinces(cat, map) {
     const areas = areasFor(cat);
+    const ports=map && cat.frontier ? chart : null;
     const provinces = [], books = new Map(), weights = roadWeights(cat.roads);
     for (const area of areas) {
-      for (const key of area.fields) {
+      for (const key of ports ? Object.keys(ports[area.key]) : area.fields) {
+        const port=ports?.[area.key][key];
+        if (port && map.unexploredLand(key)) {
+          const [,,w,h]=port;
+          provinces.push({key,area:area.key,w,h,books:[],fog:true});
+          continue;
+        }
         const settled = cat.books.filter(b => b.primary === key);
         const ids = new Set(settled.map(b => b.id));
         // Foundational books settle first and anchor the field.
@@ -216,7 +243,12 @@ MA.world = (() => {
         yield 0.01 * provinces.length / cat.categories.length;
       }
     }
-    const conts = yield* placeWorld(cat, areas, provinces);
+    if (ports) for (const p of provinces) {
+      const [x,y,w,h]=ports[p.area][p.key];
+      p.w=w; p.h=h; p.x=x-w/2; p.y=y-h/2;
+    }
+    const conts = ports ? areas.map(a=>({...a,provinces:provinces.filter(p=>p.area===a.key)}))
+      : yield* placeWorld(cat, areas, provinces);
     const xs = provinces.map(p => p.x), ys = provinces.map(p => p.y);
     const minX = Math.min(...xs), minY = Math.min(...ys);
     for (const p of provinces) { p.x = Math.round(p.x - minX + L.margin); p.y = Math.round(p.y - minY + L.margin) }
@@ -279,7 +311,17 @@ MA.world = (() => {
 
     // Join neighbouring headlands so each continent has a continuous interior. The empty
     // diameter-circle rule retains a connected skeleton without filling every bay with land.
-    for (const [ci, c] of conts.entries()) {
+    // The four northern starters share a landmass but retain their own
+    // progression, fog ownership and encounter tables.
+    const chains=conts.slice();
+    if (provinces.some(p=>p.fog)) {
+      const coast=['basic-analysis','point-set','diff-geom','general-algebra'];
+      for (const [i,key] of coast.slice(1).entries()) {
+        const pair=[coast[i],key].map(k=>provinces.find(p=>p.key===k));
+        if (pair.every(Boolean)) chains.push({provinces:pair});
+      }
+    }
+    for (const [ci, c] of chains.entries()) {
       const centres = c.provinces.map(p => ({ x: p.x + p.w / 2, y: p.y + p.h / 2,
         radius: Math.min(p.w, p.h) / 2, owner: index.get(p.key) }));
       for (let i = 0; i < centres.length; i++) for (let j = i + 1; j < centres.length; j++) {
@@ -294,11 +336,18 @@ MA.world = (() => {
             breadth, breadth, t < a.radius / (a.radius + b.radius) ? a.owner : b.owner);
         }
       }
-      yield 0.05 + 0.01 * (ci + 1) / conts.length;
+      yield 0.05 + 0.01 * (ci + 1) / chains.length;
     }
     for (const [pi, p] of provinces.entries()) {
       const owner = index.get(p.key), cx = p.x + p.w / 2, cy = p.y + p.h / 2;
       lobe(cx, cy, p.w * 0.35, p.h * 0.35, owner);
+      if (p.fog) {
+        // A scalloped bank of clouds, with no settlement placement or routes.
+        for (let k=0;k<9;k++) {
+          const a=k*Math.PI*2/9, reach=0.22+(hash(pi,k,54)%10)*0.009;
+          lobe(cx+Math.cos(a)*p.w*reach,cy+Math.sin(a)*p.h*reach,p.w*.19,p.h*.18,owner);
+        }
+      }
       for (const id of p.books) {
         const s = books.get(id);
         lobe(s.x, s.y, s.radius * 1.24, s.radius * 1.16, owner);
@@ -359,13 +408,13 @@ MA.world = (() => {
     });
   }
 
-  function* generateSteps(cat) {
+  function* generateSteps(cat, map) {
     // Approximate costs in the full catalog: geography 0–15%, coast distance 15–25%,
     // cover and decoration 25–37%, routing 37–100%. Within each phase count completed work.
     const t0 = performance.now(), times = {};
     let tick = t0;
     const mark = k => { const now = performance.now(); times[k] = Math.round(now - tick); tick = now };
-    const { W, H, provinces, conts, books } = yield* layoutProvinces(cat);
+    const { W, H, provinces, conts, books } = yield* layoutProvinces(cat, map);
     yield 0.045;
     const N = W * H, cls = new Uint8Array(N), prov = new Uint8Array(N), protect = new Uint8Array(N);
     const seed = 1337;
@@ -413,6 +462,7 @@ MA.world = (() => {
       for (let y = start; y < end; y++) for (let x = 0; x < W; x++) {
         const i = y * W + x, c = coast[i];
         if (c < 0) { const d = -c; cls[i] = d <= 2 && hash(x, y, 3) % 3 === 0 ? T.FOAM : d <= 7 ? T.SHALLOW : d <= 26 ? T.SEA : T.DEEP; continue }
+        if (provinces[prov[i]-1]?.fog) continue;
         const e = nf1(x, y) * 0.8 + Math.min(c, 80) / 80 * 0.15;
         elev[i] = e;
         if (c <= 2 + (nf8(x, y) > 0.55 ? 2 : 0)) { cls[i] = T.SAND; continue }
@@ -488,20 +538,20 @@ MA.world = (() => {
     // Roads routed over the land on a coarse grid; parallel roads share cells.
     const roads = yield* routeRoads(cat, W, H, cls, books);
     mark('roads');
-    const world = { W, H, cls, prov, coast, provinces, conts, books, roads, rivers, decor, T, isWater, layout: L, ms: 0 };
+    const world = { chartKey:map?.chartKey, W, H, cls, prov, coast, provinces, conts, books, roads, rivers, decor, T, isWater, layout: L, ms: 0 };
     world.ms = Math.round(performance.now() - t0);
     world.times = times;
     return world;
   }
 
-  function generate(cat) {
-    const steps = generateSteps(cat);
+  function generate(cat,map) {
+    const steps = generateSteps(cat,map);
     let step;
     do { step = steps.next() } while (!step.done);
     return step.value;
   }
 
-  async function generateAsync(cat, onProgress = () => {}) {
+  async function generateAsync(cat, onProgress = () => {}, map) {
     // A task boundary lets browsers paint or respond to input, even without a visible animation frame.
     // A posted message queues behind network replies, so the title screen's sign-in still answers
     // while the world is generated; scheduler.yield() would run ahead of them until the end.
@@ -511,7 +561,7 @@ MA.world = (() => {
     try {
       onProgress(0);
       await yieldToBrowser();
-      const steps = generateSteps(cat);
+      const steps = generateSteps(cat,map);
       let lastPercent = 0, sliceStart = performance.now();
       while (true) {
         const step = steps.next();

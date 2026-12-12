@@ -58,24 +58,34 @@ assert.equal(log.uncredited()[day], 60000, 'new time after a reset is offered');
 assert.equal(log.totals('pugh').today, 31 * 60000, 'the log keeps its own totals');
 console.log('PASS study time becomes level XP, at most 12 hours a day; reset and import keep credit consistent');
 
-// A library visit without a book never starts a timer, even after recovery.
+// Free study works in a personal or shared room. Optional book time starts only on selection.
 map.clear();
 const direct = create(storage, () => now);
 direct.start(null, null, 'solo', 0, true);
+assert.equal(direct.session.running, true);
 now += 1000;
-direct.resume();
-assert.equal(direct.tick(), 0);
+direct.pause();
+now += 7000;
+assert.equal(direct.tick(), 1000);
 const resumed = create(storage, () => now);
 assert.equal(resumed.recover().direct, true);
 assert.equal(resumed.session.book, null);
 assert.equal(resumed.session.running, false);
-resumed.setChapter('pugh', 1);
 resumed.resume();
+resumed.setMode('shared',3);
+now += 2000;
+assert.equal(resumed.tick(),3000);
+resumed.setChapter('pugh', 1);
 now += 1000;
-assert.equal(resumed.finish().ms, 1000);
+resumed.setChapter(null, null);
+assert.equal(resumed.session.running,true);
+now += 4000;
+assert.deepEqual(resumed.finish(),{book:null,chapter:null,start:now-15000,ms:8000,today:8000,bookTotal:0});
 assert.equal(resumed.totals('pugh').book, 1000);
+assert.equal(resumed.log().sessions.at(-1).book,null);
+assert.equal(resumed.log().sessions.at(-1).ms,8000);
 assert.equal(Object.hasOwn(resumed.log().books, 'null'), false);
-console.log('PASS direct library entry has no phantom study time');
+console.log('PASS free study recovers pause state, logs all study time and credits only selected book time');
 
 // Completion titles: every Dummit & Foote stage is required, and the title is epic.
 require('../catalog.js');

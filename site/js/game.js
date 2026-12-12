@@ -34,23 +34,43 @@ MA.game = (() => {
   };
   function bookRarity(xp) { return xp >= 1000 ? 'legendary' : xp >= 650 ? 'epic' : xp >= 350 ? 'rare' : 'common' }
   // ---- catalog ----
+  // Geography can change without changing the identities of books or their saved stages.
+  const foundationBooks = new Set(['leon','anton','elementary','strang-laa']);
+  const paths = [
+    {intro:'basic-analysis', bosses:['calculus'], next:['complex','measure']},
+    {intro:'point-set', bosses:['proofs'], next:['alg-top']},
+    {intro:'combinatorics', bosses:['discrete'], next:[]},
+    {intro:'diff-geom', bosses:['intro-linear'], next:[]},
+    {intro:'general-algebra', bosses:['intro-linear','discrete'], next:['commutative']}
+  ];
+  const previews = [
+    ['graph-theory','그래프이론','Graph Theory'],
+    ['algebraic-comb','대수조합','Algebraic Combinatorics'],
+    ['probabilistic-comb','확률조합','Probabilistic Combinatorics'],
+    ['extremal-comb','극단조합','Extremal Combinatorics']
+  ].map(([key,ko,en])=>({key,ko,en,preview:true}));
   function prepare(raw) {
+    const frontier=raw.categories.some(c=>c.key==='calculus'&&c.tutorial);
+    const categories=raw.categories.slice();
+    if (frontier) categories.push({key:'intro-linear',tutorial:true,ko:'교양 선형대수',en:'Introductory Linear Algebra',era:'c19'});
     const books = raw.books.map(b => {
       const stages = (b.stages || []).slice().sort((x, y) => x.n - y.n);
+      if (frontier && foundationBooks.has(b.id)) b={...b,categories:['intro-linear',...b.categories.slice(1)]};
       return { ...b, stages, totalXP: sum(stages.map(s => s.xp)), scored: stages.length > 0, primary: (b.categories || [])[0] || null };
     });
     const byId = new Map(books.map(b => [b.id, b]));
-    const categories = raw.categories.slice(), catByKey = new Map(categories.map(k => [k.key, k]));
+    const districts=frontier ? [...categories,...previews] : categories;
+    const catByKey = new Map(districts.map(k => [k.key, k]));
     const eras = new Map((raw.eras || []).map(e => [e.key, e]));
     const seen = new Set();
     const roads = (raw.roads || []).filter(r => r && byId.has(r.from) && byId.has(r.to) && r.from !== r.to && ROAD_KINDS.includes(r.kind)
       && !seen.has(r.from + '>' + r.to + '>' + r.kind) && seen.add(r.from + '>' + r.to + '>' + r.kind));
     const eraOf = key => { const k = catByKey.get(key); return k && k.era ? eras.get(k.era) || null : null };
-    return { raw, version: raw.version, books, byId, categories, catByKey, eras, eraOf, roads, unlocks: raw.unlocks || [], quests: raw.quests || [] };
+    return { raw, districts, frontier, version: raw.version, books, byId, categories, catByKey, eras, eraOf, roads, unlocks: raw.unlocks || [], quests: raw.quests || [] };
   }
 
   // ---- progress ----
-  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {}, bossWins: [] });
+  const empty = () => ({ format: 'math-atlas-progress', version: 1, cleared: {}, started: {}, announced: null, title: null, warned: [], tutorial: null, last: null, study: {}, bossWins: [], relics: [] });
   function validProgress(p) {
     if (!p || typeof p !== 'object' || p.format !== 'math-atlas-progress' || p.version !== 1) return false;
     if (!p.cleared || typeof p.cleared !== 'object' || Array.isArray(p.cleared)) return false;
@@ -72,6 +92,8 @@ MA.game = (() => {
   function normalize(p) {
     const validBoss = x => typeof x === 'string' && /^(final|(field|continent)\.[a-z0-9._-]{1,80})$/.test(x);
     return { ...empty(), ...p, started: p.started || {},
+      relics: p.relics===undefined ? undefined : Array.isArray(p.relics) ?
+        [...new Set(p.relics.filter(id=>typeof id==='string' && /^(armor|weapon)\.[a-z0-9-]+\.[0-3]$/.test(id)))] : [],
       bossWins: Array.isArray(p.bossWins) ? [...new Set(p.bossWins.filter(validBoss))] : [],
       warned: Array.isArray(p.warned) ? p.warned.filter(x => typeof x === 'string') : [],
       tutorial: p.tutorial === 'skipped' ? 'skipped' : null, study: cleanStudy(p.study) };
@@ -149,7 +171,7 @@ MA.game = (() => {
     }
     const roads = cat.roads.map(r => ({ ...r, ahead: books.get(r.from).status === 'cleared' && books.get(r.to).status === 'unexplored' && books.get(r.to).scored }));
     const kindRank = { prereq: 0, next: 1, bridge: 2 };
-    const regions = cat.categories.map(k => {
+    const regions = cat.districts.map(k => {
       const r = { key: k.key, ko: k.ko, en: k.en, era: cat.eraOf(k.key), origin: k.origin || '', members: [], settled: [], inProgress: 0, cleared: 0, unexplored: 0, scored: 0, xp: 0, progress: 0, suggestions: [], suggestedByRoad: false };
       let chapters = 0, finished = 0;
       for (const b of books.values()) {
@@ -174,12 +196,14 @@ MA.game = (() => {
     const wallet = MA.bosses ? MA.bosses.wallet(cat, p) : {bonusXP: 0, gold: 0, diamonds: 0};
     const map = { books, roads, regions, wallet, conquered: new Set(p.bossWins), region: key => regions.find(r => r.key === key), xp, bookXP: xp, studyXP: 0, level: level(xp + wallet.bonusXP) };
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
-    // A conquest reveals the terrain but never grants study XP or prerequisites.
-    map.unexploredLand = key => map.game.state(key) === 'locked' && !map.conquered.has('field.'+key);
+    map.unexploredLand = key => map.game.state(key) === 'locked';
+    map.canRead = id => books.has(id) && !map.unexploredLand(books.get(id).primary);
+    for (const r of regions) r.suggestions=r.suggestions.filter(map.canRead);
+    map.chartKey = regions.filter(r=>!map.unexploredLand(r.key)).map(r=>r.key).join('|');
     return map;
   }
 
-  // ---- unlocks and quests (soft locks: never block study) ----
+  // ---- route gates and title quests ----
   function atomOf(a) {
     if (!a || typeof a !== 'object' || Array.isArray(a)) return { kind: 'unknown' };
     const keys = Object.keys(a).sort().join(','), int = v => Number.isInteger(v) && v >= 0, text = v => typeof v === 'string';
@@ -196,7 +220,7 @@ MA.game = (() => {
     return req.map(g => g.map(atomOf));
   }
   function progression(map, cat, extra = []) {
-    const names = new Map(cat.categories.map(k => [k.key, fieldName(k)]));
+    const names = new Map(cat.districts.map(k => [k.key, fieldName(k)]));
     const xp = new Map(map.regions.map(r => [r.key, r.xp])), visited = map.regions.filter(r => r.xp > 0).length;
     const best = Math.max(0, ...map.regions.map(r => r.xp)), total = sum(map.regions.map(r => r.xp));
     const atom = (a, have, need, met, label) => ({ atom: a, have, need, met, label, remaining: met ? 0 : need <= 0 ? 1 : Math.max(0, Math.min(1, 1 - have / need)), text: label + ' (' + Math.min(have, need) + '/' + need + ')' });
@@ -216,9 +240,35 @@ MA.game = (() => {
     const rules = new Map();
     for (const u of cat.unlocks) { const f = u && typeof u.field === 'string' ? u.field : ''; if (names.has(f) && !rules.has(f)) rules.set(f, u) }
     const fields = new Map();
+    const routes = cat.frontier ? paths.map(path=>{
+      const won=path.bosses.filter(k=>map.conquered.has('field.'+k));
+      const clears=map.region(path.intro).settled.reduce((n,id)=>n+map.books.get(id).done,0);
+      return {...path,won,clears,open:won.length===path.bosses.length};
+    }) : [];
     for (const r of map.regions) {
       const rule = rules.get(r.key), req = requirement(rule ? rule.requires : []);
-      fields.set(r.key, { key: r.key, state: req.groups.length === 0 ? 'open' : req.met ? 'unlocked' : 'locked', requirement: req, why: rule?.why ? t(rule.why, MA.questText?.unlocks[r.key] ?? rule.why) : '' });
+      if (!cat.frontier) {
+        fields.set(r.key,{key:r.key,state:!req.groups.length?'open':req.met?'unlocked':'locked',requirement:req});
+        continue;
+      }
+      const route=routes.find(a=>a.intro===r.key||a.next.includes(r.key));
+      const intro=route?.intro===r.key;
+      const tutorial=cat.catByKey.get(r.key).tutorial;
+      const soon=!route && !tutorial;
+      const groups=[];
+      if (route) {
+        for (const key of route.bosses) {
+          const done=route.won.includes(key);
+          groups.push([atom({kind:'boss',field:key},Number(done),1,done,
+            names.get(key)+t(' 보스 처치',' boss defeated'))]);
+        }
+        if (!intro) groups.push([atom({kind:'chapters',field:route.intro},route.clears,3,route.clears>=3,
+          names.get(route.intro)+t(' 서로 다른 3장',' · 3 distinct chapters'))]);
+      }
+      const met=!soon && groups.every(([x])=>x.met);
+      const text=soon?'Update Soon':groups.flat().filter(x=>!x.met).map(x=>x.text).join(' · ');
+      fields.set(r.key,{key:r.key,soon,route,state:tutorial?'open':met?'unlocked':'locked',
+        requirement:{groups,met,text},why:''});
     }
     const quests = [], seen = new Set();
     for (const q of cat.quests) {
@@ -251,13 +301,18 @@ MA.game = (() => {
     const knownTitle = value => titleLabels.has(value);
     const state = k => fields.get(k)?.state || 'open';
     const order = map.regions.map(r => r.key), challenges = [];
-    const lockedKeys = order.filter(k => state(k) === 'locked');
+    // Prefer a reachable prerequisite. Never suggest travelling through fog.
+    for (const route of routes) {
+      const k = route.open ? (route.next.length && route.clears<3 ? route.intro : null) : route.bosses.find(b=>!route.won.includes(b));
+      if (k) challenges.push({field:k,reason:state(k),starter:starter(k,map)});
+    }
+    const lockedKeys = cat.frontier ? [] : order.filter(k => state(k) === 'locked');
     if (lockedKeys.length) {
       const closest = lockedKeys.reduce((a, b) => cmp([fields.get(b).requirement.remaining, b], [fields.get(a).requirement.remaining, a]) < 0 ? b : a);
       challenges.push({ field: closest, reason: 'closest', starter: starter(closest, map) });
     }
     for (const reason of ['unlocked', 'open']) for (const key of order) {
-      if (state(key) !== reason) continue;
+      if (state(key) !== reason || challenges.some(c=>c.field===key)) continue;
       const r = map.region(key);
       if (r.cleared === 0 && r.inProgress === 0) challenges.push({ field: key, reason, starter: starter(key, map) });
     }
@@ -269,14 +324,15 @@ MA.game = (() => {
     const tutorial = { steps, active: steps.find(q => !q.done) || null, done: steps.length > 0 && steps.every(q => q.done) };
     const ranks = key => quests.filter(q => q.kind === 'rank' && q.field === key).sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
     const special = key => quests.find(q => q.kind === 'field' && q.field === key) || null;
-    return { fields, quests, challenges, state, titles, titleLabel, titleRarity, knownTitle, achieved, tutorial, ranks, special };
+    return { fields, routes, quests, challenges, state, titles, titleLabel, titleRarity, knownTitle, achieved, tutorial, ranks, special };
   }
   function starter(key, map) {
     const r = map.region(key); if (!r) return null;
-    const members = new Set(r.members), open = r.members.filter(id => map.books.get(id).status === 'unexplored' && map.books.get(id).scored);
+    const members = new Set(r.settled), open = r.settled.filter(id => map.books.get(id).status === 'unexplored' && map.books.get(id).scored);
     const blocked = id => map.roads.some(x => x.kind === 'prereq' && x.to === id && !members.has(x.from) && map.books.get(x.from)?.status !== 'cleared');
     const light = ids => ids.length ? ids.reduce((a, b) => cmp([map.books.get(b).totalXP, b], [map.books.get(a).totalXP, a]) < 0 ? b : a) : null;
-    return light(open.filter(id => !blocked(id))) ?? light(open);
+    const playable = open.filter(id=>map.books.get(id).book.stages.some(s=>MA.challenge?.ready(id,s.n)));
+    return light(playable.filter(id => !blocked(id))) ?? light(playable) ?? light(open.filter(id => !blocked(id))) ?? light(open);
   }
   // New unlocks and quests since the last look. With no record yet (first visit or older data),
   // everything current counts as seen and nothing is announced.
@@ -293,7 +349,7 @@ MA.game = (() => {
   function search(cat, query, limit = 30) {
     const q = fold(query).trim(); if (!q) return [];
     const out = [];
-    for (const k of cat.categories) if (fold(k.ko).includes(q) || fold(k.en).includes(q) || fold(k.key).includes(q)) out.push({ kind: 'field', key: k.key, rank: 0 });
+    for (const k of cat.districts) if (fold(k.ko).includes(q) || fold(k.en).includes(q) || fold(k.key).includes(q)) out.push({ kind: 'field', key: k.key, rank: 0 });
     for (const b of cat.books) {
       if (fold(b.title).includes(q) || fold(b.author).includes(q)) out.push({ kind: 'book', id: b.id, rank: 1 });
       else { const s = b.stages.find(s => fold(s.title).includes(q)); if (s) out.push({ kind: 'book', id: b.id, stage: s.n, rank: 2 }) }

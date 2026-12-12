@@ -63,8 +63,19 @@ assert.throws(()=>C.start({...cfg,armor:1},0));
 assert.throws(()=>C.start({...cfg,requiredBooks:['a','a']},0));
 assert.throws(()=>C.resolve(s,'q.a',true,1000,()=>NaN));
 assert.throws(()=>C.resolve(x,'q.b',true,0,noCrit));
-const f=C.start({...cfg,kind:'field',requiredBooks:['a'],questions:[q[0]],bossHP:1},0);
-const win=C.resolve(f,'q.a',true,1,noCrit);
+const trial={...cfg,kind:'field',requiredBooks:['a'],bossHP:1,attack:1000,
+  questions:Array.from({length:17},(_,i)=>({id:'f.'+i,bookId:'a',seconds:30}))};
+assert.throws(()=>C.start({...trial,questions:trial.questions.slice(0,14)},0));
+let win=C.start(trial,0);
+win=C.tick(win,30000);
+win=C.resolve(win,'f.1',false,30001);
+for(let i=2;i<17;i++) {
+  assert.equal(win.status,'active');
+  win=C.resolve(win,'f.'+i,true,30000+i,()=>0);
+  assert.equal(win.correctCount,i-1);
+  assert.equal(win.bossHP,0);
+}
+assert.equal(win.status,'victory');
 assert.deepEqual(C.victoryReward(win,[]),{gold:300,bonusXP:100,diamonds:1});
 let spare=C.start({...cfg,questions:[q[0],q[1],q[2],{id:'q.d',bookId:'b',seconds:30}]},0);
 spare=C.resolve(spare,'q.a',true,1,noCrit);

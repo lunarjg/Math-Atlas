@@ -54,6 +54,12 @@ async function lookAt(page, key, z) {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
   const fixture = JSON.parse(fs.readFileSync(FIXTURE, 'utf8'));
 
+  // This synthetic profile is one clear away from the advanced analysis ports.
+  fixture.bossWins = ['field.calculus'];
+  delete fixture.cleared.abbott;
+  fixture.cleared.anton = Object.fromEntries(require('../../catalog.json').books.find(b=>b.id==='anton').stages.map(s=>[s.n,s.xp]));
+  delete fixture.cleared.pugh[3];
+
   // ---- desktop, light: zoom levels, panels and the progress loop ----
   {
     const { ctx, page } = await open(browser, { progress: fixture, name: 'desktop-light' });
@@ -93,7 +99,7 @@ async function lookAt(page, key, z) {
     await shot(page, 'desktop-light-far.png');
 
     // Locked region close up.
-    const locked = await app(page, () => MA.app.map.regions.find(r => MA.app.map.game.state(r.key) === 'locked' && r.key === 'alg-geom') ? 'alg-geom' : MA.app.map.regions.find(r => MA.app.map.game.state(r.key) === 'locked').key);
+    const locked = 'measure';
     await lookAt(page, locked, 2);
     await shot(page, 'desktop-light-locked.png');
 
@@ -130,7 +136,7 @@ async function lookAt(page, key, z) {
     check(await questions.count() === 1, 'a battle shows one question at a time');
     await page.keyboard.press('Escape');
     check(!await quiz.count() && await total(page) === xp0, 'leaving a challenge preserves progress');
-    await page.click('[data-stage="4"]');
+    await page.click('[data-stage="3"]');
     const answerTurn = require('./answer-turn.cjs');
     for (let i = 0; i < 3; i++) {
       await answerTurn(page, false);

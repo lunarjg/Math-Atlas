@@ -107,13 +107,15 @@ MA.view = (() => {
     function plaque(text, x, y, opt = {}) {
       const scope = opt.hit?.fieldLabel ? 'field.'+opt.hit.fieldLabel :
         opt.hit?.continentLabel ? 'continent.'+opt.hit.continentLabel : null;
-      const crowned = !!scope && v.map.conquered.has(scope);
+      const locked=opt.hit?.fieldLabel ? v.map.unexploredLand(opt.hit.fieldLabel) :
+        opt.hit?.continentLabel && v.world.conts.find(c=>c.key===opt.hit.continentLabel)?.provinces.every(p=>v.map.unexploredLand(p.key));
+      const crowned = !locked && !!scope && v.map.conquered.has(scope);
       const d = v.dpr, size = opt.size || 11, style = opt.style || 'ribbon', C = INK();
       const lines = Array.isArray(text) ? text : [text], sizes = lines.map((t, i) => i === 0 ? size : opt.sub || 11);
       const widths = lines.map((t, i) => { ctx.font = font(sizes[i], i === 0 && opt.bold); return Math.ceil(ctx.measureText(t).width) });
       const lhs = sizes.map(z => Math.round(z * 1.3) * d), tail = style === 'ribbon' ? 7 * d : 0;
       const unit = Math.max(1,Math.round(d * (size>=15 ? 2 : 1)));
-      const badge = crowned ? 11 * unit + 4 * d : 0;
+      const badge = locked || crowned ? 11 * unit + 4 * d : 0;
       const w = Math.max(widths[0]+badge,...widths) + 10 * d, h = lhs.reduce((a, b) => a + b, 0) + 4 * d;
       const px = Math.round(x * d - w / 2), py = Math.round(y * d);
       const box = { x: (px - tail) / d - 2, y: py / d - 1, w: (w + 2 * tail) / d + 4, h: h / d + 4 };
@@ -137,6 +139,15 @@ MA.view = (() => {
         ctx.fillStyle = edge; ctx.fillRect(px, py - d, w, h + 2 * d);
         ctx.fillStyle = bg; ctx.fillRect(px, py, w, h);
         ctx.fillStyle = edge; ctx.fillRect(px - d, py, d, h);  ctx.fillRect(px + w, py, d, h);
+      }
+      if (locked) {
+        const left=Math.round(x*d-(widths[0]+badge)/2), top=Math.round(py+2*d+(lhs[0]-10*unit)/2);
+        ['...####...','..#....#..','..#....#..','..#....#..','.########.','.#++++++#.','.#++##++#.','.#++##++#.','.#++++++#.','.########.']
+          .forEach((row,j)=>[...row].forEach((pixel,i)=>{
+            if(pixel==='.')return;
+            ctx.fillStyle=pixel==='#'?'#392538':'#f6bd58';
+            ctx.fillRect(left+i*unit,top+j*unit,unit,unit);
+          }));
       }
       if (crowned) {
         const left=Math.round(x*d-(widths[0]+badge)/2), top=Math.round(py+2*d+(lhs[0]-9*unit)/2);
@@ -209,7 +220,8 @@ MA.view = (() => {
         ctx.fillStyle = v.pattern; ctx.fillRect(Math.floor(-tx / s) - 2, Math.floor(-ty / s) - 2, Math.ceil(W / s) + 4, Math.ceil(H / s) + 4);
       }
       ctx.drawImage(v.image, 0, 0);
-      if (v.selected && s / d >= LOD.far) {
+      if (lifting) drawLift();
+      if (v.selected && v.world.books.has(v.selected) && s / d >= LOD.far) {
         const t = selectedTerritory();
         ctx.drawImage(t.tile, t.left, t.top);
       }
@@ -219,6 +231,7 @@ MA.view = (() => {
       const inView = (x, y, m = 80) => x > -m && y > -m && x < v.w + m && y < v.h + m;
       // Mini covers as settlement banners when close.
       if (z >= LOD.near && v.covers) for (const st of world.books.values()) {
+        if (map.unexploredLand(st.province)) continue;
         const [x, y] = at(st.x, st.y); if (!inView(x, y)) continue;
         const c = v.covers.mini(st.id); if (!c) continue;
         // A small banner beside the settlement: 1 CSS px per cover pixel, more only when very close.
@@ -237,11 +250,14 @@ MA.view = (() => {
           for (const p of focused.provinces) {
             const [x, y] = at((p.bounds.left + p.bounds.right) / 2, (p.bounds.top + p.bounds.bottom) / 2);
             if (!inView(x, y, 0)) continue;
-            const text = fieldName(map.region(p.key));
+            const short = compact && { 'intro-linear':'Linear Algebra I', 'prob-intro':'Probability',
+              'proofs':'Proofs', 'discrete':'Discrete Math', 'ode':'ODEs' }[p.key];
+            const name=fieldName(map.region(p.key));
+            const text=short ? t(name,short) : name;
             ctx.font = font(11, true);
             const half = ctx.measureText(text).width / (2 * d) + (map.conquered.has('field.'+p.key) ? 18 : 8);
             const cx = clamp(x, half, v.w - half);
-            for (const offset of [0, -24, 24, -48, 48]) {
+            for (const offset of [0, -24, 24, -48, 48, -72, 72]) {
               if (plaque(text, cx, y - 8 + offset, { size: 11, bold: true, style: 'halo', hit: { fieldLabel: p.key } })) break;
             }
           }
@@ -251,32 +267,35 @@ MA.view = (() => {
           if (compact) {
             const text = fieldName(c), size = v.w < 360 ? 11 : 12;
             ctx.font = font(size, true);
-            const half = ctx.measureText(text).width / (2 * d) + (map.conquered.has('continent.'+c.key) ? 15 : 5);
+            const half = ctx.measureText(text).width / (2 * d) + 15;
             const labelX = z <= fitZoom() * 1.05 ? clamp(x, half, v.w - half) : x;
             for (const shift of [0, -24, 24, -48, 48, -72, 72]) {
               if (plaque(text, labelX, y - 7 + shift, { size, bold: true, force: true, style: 'halo', hit: { continentLabel: c.key } })) break;
             }
           } else {
-            const name = fieldName(c), lines = name === c.en ? [name] : [name, spaced(c.en)];
+            const name = fieldName(c), upcoming=c.provinces.every(p=>map.game.fields.get(p.key).soon);
+            const lines = upcoming?[name,'Update Soon']:name === c.en ? [name] : [name, spaced(c.en)];
             plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft, hit: { continentLabel: c.key } });
           }
         }
-        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.unexploredLand(p.key) ? INK().faint : undefined, hit: { fieldLabel: p.key } }) }
+        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.unexploredLand(p.key) ? '#45392e' : undefined, halo: map.unexploredLand(p.key) ? '#fff' : undefined, hit: { fieldLabel: p.key } }) }
       } else {
         for (const p of world.provinces) {
           const r = map.region(p.key), hidden = map.unexploredLand(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
           if (!inView(x, y, 300)) continue;
-          const label = fieldName(r);
-          const name = hidden ? [label, t('미지의 땅 · Terra Incognita', 'Terra Incognita')]
-            : z >= 1.6 && label !== r.en ? [label, spaced(r.en)] : [label];
+          const level=hidden ? null : MA.loot.catalog(MA.app.cat).get('chapter.'+p.key)?.level;
+          const label = (level ? 'Lv '+level+' · ' : '')+fieldName(r);
+          const name = hidden ? [label, map.game.fields.get(p.key).soon?'Update Soon':t('항로 잠김','Route locked')]
+            : z >= 1.6 && fieldName(r) !== r.en ? [label, spaced(r.en)] : [label];
           plaque(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } });
-          if (!p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
-          if (hidden && z >= 1.4) {
+          if (!hidden && !p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
+          if (hidden && z >= 1.4 && !map.game.fields.get(p.key).soon) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;
             plaque([t('도전 조건', 'Requirements'), ...req.text.split(' · ')], lx, ly + 6, { size: 11, bg: INK().red, fg: INK().light, subFg: INK().light, edge: INK().ink, fold: v.night ? '#8a3a28' : '#7a2414' });
           }
         }
         if (z >= LOD.near) for (const st of world.books.values()) {
+        if (map.unexploredLand(st.province)) continue;
           const [x, y] = at(st.x, st.y); if (!inView(x, y)) continue;
           const b = map.books.get(st.id), who = shortAuthor(b);
           const maxW = Math.max(60, world.layout.cellW * z - 10), lines = (who ? [who, b.title] : [b.title]).map(t => fitText(t, 11, maxW));
@@ -286,6 +305,7 @@ MA.view = (() => {
       // In-progress markers bob gently (still when reduced motion is on).
       const bob = v.reduce ? 0 : Math.round(Math.sin(performance.now() / 260) * 2);
       for (const st of world.books.values()) {
+        if (map.unexploredLand(st.province)) continue;
         const b = map.books.get(st.id); if (b.status !== 'in-progress') continue;
         const [x, y] = at(st.x, st.y - (st.tier >= 2 ? 18 : 12)); if (!inView(x, y)) continue;
         const m = Math.max(2, Math.round(z * 1.5)) * d, px = Math.round(x * d), py = Math.round(y * d - 3 * m + bob * d);
@@ -299,6 +319,7 @@ MA.view = (() => {
       if (v.friendMarks && v.friendMarks.size && z >= 1.2) {
         const C = INK();
         for (const st of world.books.values()) {
+        if (map.unexploredLand(st.province)) continue;
           const m = v.friendMarks.get(st.id); if (!m) continue;
           const [x, y] = at(st.x - 14, st.y); if (!inView(x, y)) continue;
           let px = Math.round(x * d), py = Math.round(y * d);
@@ -389,6 +410,7 @@ MA.view = (() => {
         return [hit, null];
       }
       const [wx, wy] = toWorld(x, y), hit = MA.world.hit(v.world, wx, wy);
+      if (hit.province && v.map.unexploredLand(hit.province)) return [{book:null,province:hit.province},null];
       const road = !hit.book && v.cam.z >= LOD.far ? MA.world.nearRoad(v.world, wx, wy, 6 / Math.max(1, v.cam.z) + 2) : null;
       return [hit, road];
     }
@@ -502,7 +524,34 @@ MA.view = (() => {
     }
 
     // ---- content ----
-    function setWorld(world) { v.world = world; resize() }
+    let lifting=null;
+    function setWorld(world) {
+      lifting=null;
+      if (v.world && !v.reduce) {
+        const revealed=new Set(world.provinces.filter(p=>!p.fog).map(p=>p.key));
+        const banks=v.world.clouds?.filter(b=>revealed.has(b.key));
+        if (banks?.length) lifting={banks,sprite:MA.art.cloudSprite()};
+      }
+      v.world = world;
+      resize();
+    }
+    function drawLift() {
+      if (v.reduce) { lifting=null; return }
+      const now=performance.now();
+      lifting.start ??= now;
+      const elapsed=now-lifting.start;
+      ctx.save();
+      for (const {x,y,r} of lifting.banks) {
+        const t=clamp((elapsed-(x+y)%240)/950,0,1);
+        const size=(1-.38*t)*r/40;
+        ctx.globalAlpha=1-t*t;
+        const drift=Math.sin(x*.03)*28*t;
+        ctx.drawImage(lifting.sprite,x+drift-84*size,y-68*t*t-46*size,168*size,112*size);
+      }
+      ctx.restore();
+      if(elapsed>=1190) lifting=null;
+      v.dirty=true;
+    }
     function setImage(img, miniImg) {
       v.image = img; v.mini = miniImg;
       const k = Math.min(minimap.clientWidth / v.world.W, 1);

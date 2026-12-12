@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const {cat, audit} = require('../../tools/audit-battles.cjs');
 const {challenge:C, combat, bosses:B, game} = MA;
 const report = audit();
-assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2054,1952,102,25]);
+assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2120,2018,102,25]);
 assert.equal(new Set(report.shortPools.flatMap(p=>p.chapters)).size,102);
 for (const pool of report.shortPools) {
   assert.equal(pool.questions.length,4);
@@ -101,7 +101,7 @@ assert.equal(map.wallet.diamonds,1);
 
 const final = B.inspect(cat,p,'final');
 assert.equal(final.books.length,435);
-assert.equal(final.missing.length,52);
+assert.equal(final.missing.length,23);
 for (const id of ['silver','weil','cartan']) {
   assert.ok(final.incomplete.some(b=>b.id===id));
   assert.ok(final.empty.includes(id));
@@ -172,7 +172,7 @@ for (const item of B.offers) {
   assert.equal(combat.resolve(state,cfg.questions[0].id,false,1).last.loss,expected);
   assert.equal(combat.tick(state,60000).last.loss,expected);
 }
-assert.deepEqual(B.wallet(cat,wealthy),{gold:5100,diamonds:23,bonusXP:3600});
+assert.deepEqual(B.wallet(cat,wealthy),{gold:5700,diamonds:25,bonusXP:3800});
 const armorFreeChapter=C.startChapter(C.draw('stewart',1));
 assert.equal(armorFreeChapter.playerHP,3);
 assert.equal(C.submitChapter(armorFreeChapter,0,'x').playerHP,2);
@@ -200,11 +200,54 @@ assert.equal(clean.armor,undefined);
 assert.equal(B.restore(cat,free),free);
 assert.deepEqual(B.restore(cat,{...worn,purchases:['infinity','induction','vector']}),worn);
 assert.deepEqual(B.restore(cat,worn),worn);
-assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,10800);
+assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,11400);
 const before=game.summarize(cat,free), after=game.summarize(cat,first);
 assert.ok(before.unexploredLand('combinatorics'));
-assert.ok(!after.unexploredLand('combinatorics'));
+assert.ok(after.unexploredLand('combinatorics'));
 assert.equal(before.game.state('combinatorics'),after.game.state('combinatorics'));
 assert.equal(before.bookXP,after.bookXP);
-console.log('PASS malformed import cannot spend future rewards, conquest reveals terrain without study credit');
+console.log('PASS malformed import cannot spend future rewards, legacy conquest retains rewards without study credit');
 require('./algebra-topology.test.cjs');
+
+// A skipped guide, legacy titles and XP never substitute for a route victory.
+const itinerary=[
+  ['combinatorics','stanley-ec1',['discrete'],[]],
+  ['diff-geom','pressley',['intro-linear'],[]],
+  ['basic-analysis','pugh',['calculus'],['complex','measure']],
+  ['point-set','munkres',['proofs'],['alg-top']],
+  ['general-algebra','df',['discrete','intro-linear'],['commutative']]
+];
+for (const [intro,id,bosses,advanced] of itinerary) {
+  const b=cat.byId.get(id);
+  assert.equal(b.primary,intro);
+  let progress={...game.empty(),tutorial:'skipped'};
+  const summarize=()=>game.summarize(cat,progress);
+  const reload=()=>{progress=game.load({getItem:()=>JSON.stringify(progress)})};
+  for (const field of bosses) {
+    assert.ok(!summarize().canRead(id));
+    const info=report.fields.find(f=>f.id==='field.'+field);
+    assert.ok(info.covered && info.candidates>=15);
+    progress=play(info,progress);
+    reload();
+  }
+  assert.ok(summarize().canRead(id));
+  const stages=b.stages.filter(s=>C.ready(id,s.n)).slice(0,3);
+  assert.equal(stages.length,3);
+  for (const stage of stages) {
+    assert.ok(advanced.every(k=>summarize().unexploredLand(k)));
+    progress=game.clearStage(progress,b,stage.n);
+    progress=game.clearStage(progress,b,stage.n);
+    reload();
+  }
+  assert.ok(advanced.every(k=>!summarize().unexploredLand(k)));
+  progress={...progress,bossWins:[]};
+  assert.ok(!summarize().canRead(id) && advanced.every(k=>summarize().unexploredLand(k)));
+  assert.equal(summarize().books.get(id).done,3);
+}
+const linearOnly=game.summarize(cat,{...free,bossWins:['field.intro-linear']});
+assert.ok(linearOnly.canRead('leon') && !linearOnly.canRead('df') && !linearOnly.canRead('hoffman'));
+const tutorial=report.continents.find(a=>a.id==='continent.tutorial');
+assert.equal(tutorial.requiredFields.length,6);
+assert.equal(tutorial.covered,true);
+assert.ok(tutorial.requiredFields.every(k=>report.fields.find(f=>f.id==='field.'+k).covered));
+console.log('PASS tutorial boss decks, independent prerequisites, distinct clears, replay and save restoration');

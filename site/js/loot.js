@@ -55,11 +55,18 @@ MA.loot = (() => {
       MA.lang.t('무기 획득! 장비에서 착용 · ','Weapon found! Equip at home · '),stats(drop.item));
   }
 
+  // Build the reveal only for new items, after the caller has saved the roll.
+  function prize(message,drop,regional) {
+    const items=[drop.duplicate ? null : drop.item,regional].filter(Boolean);
+    return {items,message:[message,announce(drop),regional ?
+      MA.ui.h('p',{class:'relic-prize'},MA.sprites.icon(regional),
+        MA.lang.t('지역 드롭 · ','Regional drop · ')+label(regional)+' · '+regional.chance+'%') : null]};
+  }
   function draw(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.weapon(item),x-2*scale,y-5*scale,21*scale,21*scale);
   }
   function drawArmor(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
-  return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, announce, draw};
+  return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, prize, draw};
 })();

@@ -57,3 +57,19 @@
 .atlas-medal:is([data-rarity=epic],[data-rarity=legendary])::before { content:"◆ "; color:var(--medal-edge); }
 .atlas-medal:is([data-rarity=epic],[data-rarity=legendary])::after { content:" ◆"; color:var(--medal-edge); }
 #btnLibrary { margin-top:4px; }
+
+/* Keep chat within the scrollable study desk, away from the timer and room controls. */
+.lib-controls [data-lib=chat] { flex: 1.15 }
+.lib-controls .px-btn { padding-inline: 4px; white-space: normal; line-height: 1.2 }
+#libChat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 5px; margin-bottom: 10px }
+#libChat form { display: flex; gap: 4px }
+#libChat input { flex: 1; min-width: 0; font: inherit; font-size: max(16px, 1rem); color: var(--ink); background: var(--paper2); border: 2px solid var(--ink); padding: 4px }
+#libChat [role=status]:empty { display: none }
+.lib-chat-log { background: var(--paper2); border: 2px solid var(--ink); overflow: auto; overscroll-behavior: contain; height: clamp(110px, 28dvh, 300px); padding: 0 6px; overflow-wrap: anywhere; user-select: text }
+.lib-chat-log p { margin: 5px 0; line-height: 1.45 }
+.lib-chat-log strong { font-family: var(--bold) }
+@media (max-width: 700px) {
+  .lib-desk:has(#libChat:not([hidden])) .lib-book { display: none }
+  .lib-chat-log { height: clamp(68px, 16dvh, 150px) }
+  .lib-controls { margin-top: 4px; gap: 3px }
+}

@@ -1,26 +1,25 @@
 # Shared library (Task 08)
 
-Status: implemented on `claude/shared-library` (base `development` @ `c1d6ba5`). Owner of this
-task: Claude Code. Review: ChatGPT. Not merged.
-
 ## What the player sees
 
-- Every chapter of a scored book has a **공부하기 / Study** chip next to its challenge chip.
-- Study opens the library, a pixel-art reading room drawn on a canvas in the same palette as the map:
+- Enter from the lobby or map. The timer starts immediately in **자유 공부 / Free study**.
+  Selecting a book and chapter is optional. Chapter lists have no Study buttons.
+- The library uses the same pixel-art palette as the map, with
   wooden desks and chairs, tall bookshelves, arched windows (daylight or stars), candles that flicker,
-  wall sconces, plank floor and a carpet runner. Readers are the existing 12×14 avatars sitting behind
+  wall sconces, plank floor and a carpet runner. Readers use 12×14 portraits of their selected character behind
   their desks. A running reader turns a page now and then and writes in a notebook; a paused reader
   does not. With `prefers-reduced-motion` nothing animates.
-- Above each reader: nickname, then chapter and book title (zoomed out: nickname only). Your own tag
-  has a gold border.
-- Clicking (tapping) a reader opens a card: avatar, nickname, level (if shared), book and chapter (if
-  shared), time in this seat, and **친구 요청** if that reader allows library friend requests.
+- Readers show a nickname and equipped title. Book and chapter selection stays local.
+  Tap a reader to see their portrait, title and time in the room.
+- In a shared room, open **채팅 열기 / Open chat** to see new messages. Closing
+  chat or pressing Escape in chat clears drafts and the visible message list.
+  The timer continues. Personal rooms have no chat.
 - HUD (top): 도서관 · online count `온라인 n/24` (or `개인 열람실`) · my study time · 나가기.
 - Study panel (right on desktop, bottom sheet on phones): book and chapter selectors, pause/resume,
   finish, today's and this book's totals, a note that time is a session record and not verified focus,
   connection status, the readers in the room (accessible list), and the sharing settings.
 - Drag to pan, wheel or pinch to zoom, `+`/`−`/fit buttons; arrow keys, `+`, `-`, `0` on the canvas.
-- 나가기 records the time and returns to the book; 공부 마치기 shows a summary first.
+- 나가기 records time and returns to the lobby or map. 공부 마치기 shows a summary first.
 
 ## Modes
 
@@ -29,10 +28,9 @@ task: Claude Code. Review: ChatGPT. Not merged.
 | Signed in on the account server and agreed to the sharing notice | Shared room `main` (24 seats) |
 | `file://`, GitHub Pages without an account server, not signed in, server unreachable, room full, or the player chose to study alone | Personal room: the same scene with only the player. No other readers are shown or invented. |
 
-The first shared entry shows a consent dialog: nickname, avatar and seated time are visible to the
-room; the book/chapter and level are optional (on by default); library friend requests are opt-in
-(off by default) because the sender then sees your username in their sent requests. The choice is
-stored under `math-atlas-library-v1` and can be changed in **공개 설정** at any time.
+The shared-room prompt explains the visible nickname, avatar, equipped title
+and seated time. Chat messages go to active seats in the same room. Closing
+your own chat does not remove copies already delivered to other readers.
 
 ## Study time
 
@@ -44,8 +42,9 @@ laptop) is not counted. A refresh reopens the library with the same session and 
 for more than 12 h is closed instead. Each page records which page owns the session, so when a second
 window of the same browser takes the session over, the first stops timing and nothing is counted twice.
 
-Library time never calls `setProgress`; XP still comes only from chapter challenges. The study log is
-not yet part of progress export/import (see Known issues).
+Free study updates the daily total and session history without creating a
+book record. Only time after selecting a book is credited to that book.
+Library time grants no chapter completion, gold or XP.
 
 ## Server and communication
 
@@ -67,11 +66,17 @@ HTTP/2 proxy it does not apply.
 | Route | Body | Result |
 |---|---|---|
 | `POST /api/library/join` | `room, nick, avatar, level\|null, book\|null, chapter\|null, friendRequests, paused` | `conn, seat, you, resumed, heartbeat, capacity, online, seats, ms` · 409 when full |
-| `GET /api/library/events?conn=` | — | `text/event-stream`: `state` (room snapshot + `you`), `replaced`, `expired`, `closing` |
+| `GET /api/library/events?conn=` | — | `text/event-stream`: `chat`, `state` (room snapshot + `you`), `replaced`, `expired`, `closing` |
 | `POST /api/library/heartbeat` | `conn` | `ok, online` · 404 seat gone · 409 replaced |
 | `POST /api/library/update` | `conn` + any of the join fields except `room` | room snapshot |
+| `POST /api/library/chat` | `conn, text` | `ok` · live SSE message `{pid, nick, text, at}` |
 | `POST /api/library/leave` | `conn` | `left, ms` |
-| `POST /api/library/friend` | `conn, pid` | `sent` · 403 the reader does not accept · 404 nobody there |
+
+There is no chat history endpoint. The server accepts up to six one-line
+messages per ten seconds per account, each up to 200 Unicode code points.
+It reads the nickname from the authenticated account and rechecks current
+seats, sessions and connections before delivery. The client keeps the most
+recent 50 visible messages in the open panel.
 
 A snapshot seat is `{seat, pid, nick, avatar, level, book, chapter, friendRequests, running, ms}`.
 `pid` is a random id per seat, not an account id; usernames never appear in presence.
@@ -100,15 +105,14 @@ locally. `404` on heartbeat → rejoin; `409` → this window gave up its seat (
 
 ## Privacy and security
 
-- Shown to others: nickname, avatar, seated time; book/chapter and level only if enabled. Never email,
-  username, account id, notes, progress history or friend lists. The seat row is deleted on leave/expiry.
-- Library friend requests only to readers who opted in; the response never contains the username.
+- The room shows nickname, portrait, title, time and live messages. Usernames,
+  contact details, study history and friend lists are private.
+- Use the nickname-based friends panel for requests. Seat IDs cannot add friends.
 - Input validation on the server: nickname 1–20 code points with control and bidi/zero-width characters
-  refused; avatar 0–31; level 1–1 000 000 or null; book id `[a-z0-9-]{1,64}` or null; chapter 0–999 or
+  refused; avatar 0–255; level 1–1 000 000 or null; book id `[a-z0-9-]{1,64}` or null; chapter 0–999 or
   null; booleans; unknown fields refused; 4 KiB body limit; join rate limit 120/10 min and update
   limit 120/min per account (each update is pushed to the whole room).
-- Rendering: canvas `fillText` and DOM `textContent` only; no `innerHTML` with data. Book titles come
-  from the local catalog, so the server never sends free text other than the nickname.
+- Chat, titles and names render as plain text. Message text is never stored in SQLite.
 - The events route needs the session cookie (`SameSite=Lax`, not sent cross-site) and refuses a
   `Sec-Fetch-Site` other than `same-origin`.
 - Bounded resources: at most one stream per seated account, so streams ≤ seats.

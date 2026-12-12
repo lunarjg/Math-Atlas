@@ -3,7 +3,7 @@
 MA.saves = (() => {
   const {game,ui,lang:{t}}=MA, {h}=ui;
   const keys=['format','version','cleared','started','announced','warned','title','last','tutorial',
-    'bossWins','weapons','weapon','purchases','armor','cloak'];
+    'bossWins','relics','weapons','weapon','purchases','armor','cloak'];
   const snapshot=p=>({...Object.fromEntries(keys.filter(k=>k in p).map(k=>[k,p[k]])),avatar:MA.friends.profileOf(p).avatar});
   const restore=p=>({...p,profile:{avatar:p.avatar}});
   let slot=null, apply, timer, generation=0;
