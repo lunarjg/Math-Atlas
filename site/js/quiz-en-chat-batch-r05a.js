@@ -1526,5 +1526,387 @@ MA.quizEnglish.register({
       "\\(\\{-2,-3\\}\\)",
       "\\(\\{1,6\\}\\)"
     ]
+  },
+  "ex.linear-ode.q04": {
+    "source": [
+      "y''−2y'+y=0에서 일반해에 나타나는 두 독립함수는?",
+      "중근에 대한 두 번째 해이다.",
+      "eᵗ,teᵗ",
+      "eᵗ,e⁻ᵗ",
+      "1,t"
+    ],
+    "en": [
+      "Which two linearly independent functions appear in the general solution of \\(y''-2y'+y=0\\)?",
+      "A repeated root gives rise to a second solution.",
+      "\\(e^t,te^t\\)",
+      "\\(e^t,e^{-t}\\)",
+      "\\(1,t\\)"
+    ]
+  },
+  "ex.linear-ode.q05": {
+    "source": [
+      "y''+4y=0에서 y(0)=1,y'(0)=0인 해는?",
+      "초기조건이 cosine 계수를 정한다.",
+      "cos 2t",
+      "sin 2t",
+      "e²ᵗ"
+    ],
+    "en": [
+      "What is the solution of \\(y''+4y=0\\) with \\(y(0)=1\\) and \\(y'(0)=0\\)?",
+      "The initial conditions determine the cosine coefficient.",
+      "\\(\\cos 2t\\)",
+      "\\(\\sin 2t\\)",
+      "\\(e^{2t}\\)"
+    ]
+  },
+  "ex.linear-ode.q06": {
+    "source": [
+      "기본해행렬 Φ의 determinant에 대한 Liouville 공식은?",
+      "행렬 미분 공식에서 trace가 나타난다.",
+      "det Φ(t)=det Φ(0) exp(∫tr A)",
+      "det Φ=tr A",
+      "det Φ=0 항상"
+    ],
+    "en": [
+      "What is Liouville's formula for the determinant of a fundamental matrix \\(\\Phi\\)?",
+      "The trace appears in the formula for differentiating the determinant.",
+      "\\(\\det\\Phi(t)=\\det\\Phi(0)\\exp\\left(\\int_0^t\\operatorname{tr} A(s)\\,ds\\right)\\)",
+      "\\(\\det\\Phi=\\operatorname{tr}A\\)",
+      "Always \\(\\det\\Phi=0\\)"
+    ]
+  },
+  "ex.linear-ode.q07": {
+    "source": [
+      "A=[[0,1],[0,0]]이면 e^(tA)는?",
+      "A²=0이다.",
+      "I+tA",
+      "I+tA+t²I",
+      "eᵗI"
+    ],
+    "en": [
+      "If \\(A=\\begin{pmatrix}0&1\\\\0&0\\end{pmatrix}\\), what is \\(e^{tA}\\)?",
+      "We have \\(A^2=0\\).",
+      "\\(I+tA\\)",
+      "\\(I+tA+t^2I\\)",
+      "\\(e^tI\\)"
+    ]
+  },
+  "ex.linear-ode.q08": {
+    "source": [
+      "비동차 선형방정식의 두 해의 차는?",
+      "비동차항이 상쇄된다.",
+      "동차방정식의 해",
+      "항상 0",
+      "원래 비동차식의 해"
+    ],
+    "en": [
+      "What is the difference of two solutions of the same inhomogeneous linear equation?",
+      "The inhomogeneous terms cancel.",
+      "A solution of the homogeneous equation",
+      "Always zero",
+      "A solution of the original inhomogeneous equation"
+    ]
+  },
+  "ex.linear-ode.q09": {
+    "source": [
+      "y'+2y=4의 상수 특수해는?",
+      "미분항은 0이고 2y=4이다."
+    ],
+    "en": [
+      "What is the constant particular solution of \\(y'+2y=4\\)?",
+      "The derivative term vanishes, so \\(2y=4\\)."
+    ]
+  },
+  "ex.linear-ode.q10": {
+    "source": [
+      "연속 계수 선형계에서 한 시점에 독립인 n개 해는 다른 모든 시점에서?",
+      "Wronskian이 0이 되지 않는다.",
+      "독립",
+      "항상 종속",
+      "한 번만 독립"
+    ],
+    "en": [
+      "In a linear system with continuous coefficients, if \\(n\\) solutions are linearly independent at one time, what holds at every other time?",
+      "The Wronskian does not vanish.",
+      "They are linearly independent.",
+      "They are always linearly dependent.",
+      "They are independent at only one time."
+    ]
+  },
+  "ex.stability.q01": {
+    "source": [
+      "연속시간 자율계에서 equilibrium의 조건은?",
+      "상수해가 되는 점이다.",
+      "f(x*)=0",
+      "Df(x*)=I",
+      "x*=0만"
+    ],
+    "en": [
+      "What is the condition for an equilibrium of a continuous-time autonomous system?",
+      "It is a point that gives a constant solution.",
+      "\\(f(x^*)=0\\)",
+      "\\(Df(x^*)=I\\)",
+      "Only \\(x^*=0\\)"
+    ]
+  },
+  "ex.stability.q02": {
+    "source": [
+      "x'=−x+x³에서 원점의 국소 안정성은?",
+      "선형화 f'(0)=−1이다.",
+      "점근안정",
+      "불안정",
+      "중립안정"
+    ],
+    "en": [
+      "What is the local stability of the origin for \\(x'=-x+x^3\\)?",
+      "The linearization satisfies \\(f'(0)=-1\\).",
+      "Asymptotically stable",
+      "Unstable",
+      "Neutrally stable"
+    ]
+  },
+  "ex.stability.q03": {
+    "source": [
+      "x'=x³의 원점은?",
+      "양의 초기값은 증가하고 음의 초기값은 감소한다.",
+      "불안정",
+      "점근안정",
+      "모든 해 주기적"
+    ],
+    "en": [
+      "How is the origin classified for \\(x'=x^3\\)?",
+      "Solutions with positive initial values increase, while those with negative initial values decrease.",
+      "Unstable",
+      "Asymptotically stable",
+      "All solutions are periodic."
+    ]
+  },
+  "ex.stability.q04": {
+    "source": [
+      "x'=Ax, A의 고유값이 −1,2일 때 원점은?",
+      "안정 및 불안정 방향이 공존한다.",
+      "saddle",
+      "sink",
+      "center"
+    ],
+    "en": [
+      "How is the origin classified for \\(x'=Ax\\) if \\(A\\) has eigenvalues \\(-1,2\\)?",
+      "There are both stable and unstable directions.",
+      "A saddle",
+      "A sink",
+      "A center"
+    ]
+  },
+  "ex.stability.q05": {
+    "source": [
+      "x'=−x에서 V=x²의 시간미분은?",
+      "∇V·f=2x(−x)이다.",
+      "−2x²",
+      "2x²",
+      "0"
+    ],
+    "en": [
+      "For \\(x'=-x\\), what is the time derivative of \\(V=x^2\\)?",
+      "We have \\(\\nabla V\\cdot f=2x(-x)\\).",
+      "\\(-2x^2\\)",
+      "\\(2x^2\\)",
+      "\\(0\\)"
+    ]
+  },
+  "ex.stability.q06": {
+    "source": [
+      "Lyapunov 함수 V가 원점 근처 positive definite이고 V̇<0 away from 0이면?",
+      "엄격한 Lyapunov 조건은 국소 점근안정성을 준다.",
+      "국소 점근안정",
+      "반드시 전역 점근안정",
+      "불안정"
+    ],
+    "en": [
+      "If a Lyapunov function \\(V\\) is positive definite near the origin and \\(\\dot V<0\\) away from the origin there, what follows?",
+      "The strict Lyapunov condition yields local asymptotic stability.",
+      "Local asymptotic stability",
+      "Necessarily global asymptotic stability",
+      "Instability"
+    ]
+  },
+  "ex.stability.q07": {
+    "source": [
+      "평면 자율계에서 periodic orbit은?",
+      "유한 양의 주기를 갖는 비상수 해이다.",
+      "비상수 닫힌 궤도",
+      "모든 equilibrium",
+      "직선 전체"
+    ],
+    "en": [
+      "What is a periodic orbit of a planar autonomous system?",
+      "It is a nonconstant solution with a finite positive period.",
+      "A nonconstant closed orbit",
+      "Every equilibrium",
+      "An entire straight line"
+    ]
+  },
+  "ex.stability.q08": {
+    "source": [
+      "2차원 선형계의 고유값이 ±2i이면 원점 유형은?",
+      "실수부가 0인 켤레 순허수이며 대각화 가능하다.",
+      "center",
+      "saddle",
+      "sink"
+    ],
+    "en": [
+      "If a two-dimensional linear system has eigenvalues \\(\\pm2i\\), how is the origin classified?",
+      "The eigenvalues are purely imaginary conjugates with zero real part, and the matrix is diagonalizable over \\(\\mathbb C\\).",
+      "A center",
+      "A saddle",
+      "A sink"
+    ]
+  },
+  "ex.stability.q09": {
+    "source": [
+      "이산계 xₙ₊₁=2xₙ의 원점은?",
+      "배율 절댓값 2>1이다.",
+      "repelling",
+      "attracting",
+      "모든 초기값이 0으로 감쇠"
+    ],
+    "en": [
+      "How is the origin classified for the discrete system \\(x_{n+1}=2x_n\\)?",
+      "The absolute value of the multiplier is \\(2>1\\).",
+      "Repelling",
+      "Attracting",
+      "All initial values decay to zero."
+    ]
+  },
+  "ex.stability.q10": {
+    "source": [
+      "hyperbolic equilibrium에서 선형화의 양의 실수부 고유값은?",
+      "Hartman–Grobman 및 선형 안정성 이론이다.",
+      "불안정 방향을 준다",
+      "점근안정을 보장",
+      "항상 무시 가능"
+    ],
+    "en": [
+      "At a hyperbolic equilibrium, what do eigenvalues of the linearization with positive real parts imply?",
+      "This follows from the Hartman–Grobman theorem and linear stability theory.",
+      "They give unstable directions.",
+      "They guarantee asymptotic stability.",
+      "They can always be ignored."
+    ]
+  },
+  "ex.gamma.q01": {
+    "source": [
+      "Γ(z+1)의 함수방정식은?",
+      "적분의 부분적분으로 얻는다.",
+      "zΓ(z)",
+      "Γ(z)+1",
+      "Γ(z)²"
+    ],
+    "en": [
+      "What is the functional equation for \\(\\Gamma(z+1)\\)?",
+      "It follows by integration by parts.",
+      "\\(z\\Gamma(z)\\)",
+      "\\(\\Gamma(z)+1\\)",
+      "\\(\\Gamma(z)^2\\)"
+    ]
+  },
+  "ex.gamma.q02": {
+    "source": [
+      "Γ(5)의 값은?",
+      "Γ(n)=(n−1)!."
+    ],
+    "en": [
+      "What is the value of \\(\\Gamma(5)\\)?",
+      "For positive integers \\(n\\), \\(\\Gamma(n)=(n-1)!\\)."
+    ]
+  },
+  "ex.gamma.q03": {
+    "source": [
+      "Γ(1/2)의 제곱은?",
+      "Gaussian 적분으로 Γ(1/2)=√π.",
+      "π",
+      "2π",
+      "1/π"
+    ],
+    "en": [
+      "What is the square of \\(\\Gamma(1/2)\\)?",
+      "The Gaussian integral gives \\(\\Gamma(1/2)=\\sqrt{\\pi}\\).",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)",
+      "\\(1/\\pi\\)"
+    ]
+  },
+  "ex.gamma.q04": {
+    "source": [
+      "B(2,3)의 값은?",
+      "Γ(2)Γ(3)/Γ(5)=2/24."
+    ],
+    "en": [
+      "What is the value of \\(B(2,3)\\)?",
+      "We have \\(\\Gamma(2)\\Gamma(3)/\\Gamma(5)=2/24\\)."
+    ]
+  },
+  "ex.gamma.q05": {
+    "source": [
+      "Γ(z)의 극점은?",
+      "함수방정식으로 단순극이 생긴다.",
+      "0,−1,−2,…",
+      "1,2,3,…",
+      "반정수 전체"
+    ],
+    "en": [
+      "Where are the poles of \\(\\Gamma(z)\\)?",
+      "The functional equation gives rise to simple poles.",
+      "\\(0,-1,-2,\\ldots\\)",
+      "\\(1,2,3,\\ldots\\)",
+      "All half-integers"
+    ]
+  },
+  "ex.gamma.q06": {
+    "source": [
+      "Γ(1/2)Γ(3/2)는?",
+      "Γ(3/2)=Γ(1/2)/2이다.",
+      "π/2",
+      "π",
+      "2π"
+    ],
+    "en": [
+      "What is \\(\\Gamma(1/2)\\Gamma(3/2)\\)?",
+      "We have \\(\\Gamma(3/2)=\\Gamma(1/2)/2\\).",
+      "\\(\\pi/2\\)",
+      "\\(\\pi\\)",
+      "\\(2\\pi\\)"
+    ]
+  },
+  "ex.gamma.q07": {
+    "source": [
+      "Beta 함수 B(a,b)의 대칭성은?",
+      "적분에서 t↦1−t로 바꾼다.",
+      "B(a,b)=B(b,a)",
+      "B(a,b)=−B(b,a)",
+      "대칭이 아님"
+    ],
+    "en": [
+      "What symmetry does the beta function \\(B(a,b)\\) satisfy?",
+      "Make the substitution \\(t\\mapsto1-t\\) in the integral.",
+      "\\(B(a,b)=B(b,a)\\)",
+      "\\(B(a,b)=-B(b,a)\\)",
+      "It is not symmetric."
+    ]
+  },
+  "ex.gamma.q08": {
+    "source": [
+      "B(1,n)의 값은? (정수 n≥1)",
+      "∫₀¹(1−t)^(n−1)dt이다.",
+      "1/n",
+      "n",
+      "n!"
+    ],
+    "en": [
+      "What is the value of \\(B(1,n)\\) for an integer \\(n\\ge1\\)?",
+      "It is \\(\\int_0^1(1-t)^{n-1}\\,dt\\).",
+      "\\(1/n\\)",
+      "\\(n\\)",
+      "\\(n!\\)"
+    ]
   }
 });
