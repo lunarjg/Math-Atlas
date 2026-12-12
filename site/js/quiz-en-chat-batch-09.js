@@ -466,5 +466,627 @@ MA.quizEnglish.register({
       "What is the dimension of the space of translational Killing fields on Euclidean \\(\\mathbb R^3\\)?",
       "They correspond to constant vectors."
     ]
+  },
+  "depth.ricci.q01": {
+    "source": [
+      "Ricci tensor의 lower bound Ric≥(n−1)kg 의미는?",
+      "quadratic form inequality이다.",
+      "모든 tangent vector v에 대해 Ric(v,v)≥(n−1)k g(v,v)",
+      "모든 sectional curvature가 k 이상이라는 정의 자체",
+      "scalar curvature가 k 이상만"
+    ],
+    "en": [
+      "What does the lower bound \\(\\operatorname{Ric}\\ge(n-1)kg\\) on the Ricci tensor mean?",
+      "It is an inequality of quadratic forms.",
+      "\\(\\operatorname{Ric}(v,v)\\ge(n-1)kg(v,v)\\) for every tangent vector \\(v\\).",
+      "By definition, all sectional curvatures are at least \\(k\\).",
+      "Only the scalar curvature is at least \\(k\\)."
+    ]
+  },
+  "depth.ricci.q02": {
+    "source": [
+      "Riemannian volume measure의 좌표 density는?",
+      "metric volume density이다.",
+      "√det(g_ij)",
+      "det(g_ij)",
+      "tr(g_ij)"
+    ],
+    "en": [
+      "What is the coordinate density of the Riemannian volume measure?",
+      "It is the metric volume density.",
+      "\\(\\sqrt{\\det(g_{ij})}\\)",
+      "\\(\\det(g_{ij})\\)",
+      "\\(\\operatorname{tr}(g_{ij})\\)"
+    ]
+  },
+  "depth.ricci.q03": {
+    "source": [
+      "geodesic ball B(p,r)의 정의는?",
+      "intrinsic distance로 정의한다.",
+      "Riemannian distance d(p,x)<r인 점들",
+      "좌표 norm이 r 미만인 점들 항상",
+      "exp_p(r v)만"
+    ],
+    "en": [
+      "How is the geodesic ball \\(B(p,r)\\) defined?",
+      "It is defined using intrinsic distance.",
+      "Points with Riemannian distance \\(d(p,x)<r\\).",
+      "Always the points whose coordinate norm is less than \\(r\\).",
+      "Only \\(\\exp_p(rv)\\)"
+    ]
+  },
+  "depth.ricci.q04": {
+    "source": [
+      "diameter of metric space X의 정의는?",
+      "거리의 supremum이다.",
+      "sup_{x,y∈X}d(x,y)",
+      "inf_{x,y}d(x,y)",
+      "모든 ball의 volume"
+    ],
+    "en": [
+      "What is the diameter of a metric space \\(X\\)?",
+      "It is the supremum of distances.",
+      "\\(\\sup_{x,y\\in X}d(x,y)\\)",
+      "\\(\\inf_{x,y}d(x,y)\\)",
+      "The volume of all balls"
+    ]
+  },
+  "depth.ricci.q05": {
+    "source": [
+      "complete connected n-manifold에서 Ric≥(n−1)kg, k>0, n≥2이면 Bonnet–Myers의 diameter bound는?",
+      "positive Ricci bound가 diameter를 제어한다.",
+      "π/√k",
+      "2πk",
+      "무한"
+    ],
+    "en": [
+      "For a complete connected Riemannian \\(n\\)-manifold with \\(\\operatorname{Ric}\\ge(n-1)kg\\), \\(k>0\\), \\(n\\ge2\\), what diameter bound does Bonnet–Myers give?",
+      "A positive Ricci lower bound controls the diameter.",
+      "\\(\\pi/\\sqrt{k}\\)",
+      "\\(2\\pi k\\)",
+      "Infinity"
+    ]
+  },
+  "depth.ricci.q06": {
+    "source": [
+      "complete manifold에서 Ric≥0이면 Bishop–Gromov의 Vol B(p,r)/r^n은?",
+      "Euclidean model과 volume ratio를 비교한다.",
+      "nonincreasing",
+      "strictly increasing 항상",
+      "항상 0"
+    ],
+    "en": [
+      "For a complete manifold with \\(\\operatorname{Ric}\\ge0\\), what does Bishop–Gromov say about \\(\\operatorname{Vol}B(p,r)/r^n\\)?",
+      "Compare the volume ratio with the Euclidean model.",
+      "Nonincreasing",
+      "Always strictly increasing",
+      "Always zero"
+    ]
+  },
+  "depth.ricci.q07": {
+    "source": [
+      "완비 연결 4차원 Riemannian manifold에서 Ric≥12g이면 Bonnet–Myers diameter bound는?",
+      "(n−1)k=12에서 k=4이다.",
+      "π/2",
+      "π/4",
+      "2π"
+    ],
+    "en": [
+      "What diameter bound does Bonnet–Myers give for a complete connected four-dimensional Riemannian manifold with \\(\\operatorname{Ric}\\ge12g\\)?",
+      "From \\((n-1)k=12\\), we have \\(k=4\\).",
+      "\\(\\pi/2\\)",
+      "\\(\\pi/4\\)",
+      "\\(2\\pi\\)"
+    ]
+  },
+  "depth.ricci.q08": {
+    "source": [
+      "3차원 sectional curvature가 2인 공간에서 Ric의 계수는?",
+      "Ric=(n−1)Kg이다."
+    ],
+    "en": [
+      "In a three-dimensional space of constant sectional curvature 2, what is the coefficient of \\(g\\) in the Ricci tensor?",
+      "\\(\\operatorname{Ric}=(n-1)Kg\\)."
+    ]
+  },
+  "depth.ricci.q09": {
+    "source": [
+      "complete connected Riemannian manifold가 uniform positive Ricci lower bound를 가지면 fundamental group은?",
+      "universal cover에도 Bonnet–Myers를 적용해 compactness를 얻는다.",
+      "finite",
+      "항상 trivial",
+      "항상 infinite cyclic"
+    ],
+    "en": [
+      "If a complete connected Riemannian manifold has a uniform positive Ricci lower bound, what is true of its fundamental group?",
+      "Apply Bonnet–Myers to the universal cover as well to obtain compactness.",
+      "Finite",
+      "Always trivial",
+      "Always infinite cyclic"
+    ]
+  },
+  "depth.ricci.q10": {
+    "source": [
+      "Euclidean R³에서 Vol B(0,r)/r³는?",
+      "ball volume 공식이다.",
+      "4π/3",
+      "4πr",
+      "0"
+    ],
+    "en": [
+      "What is \\(\\operatorname{Vol}B(0,r)/r^3\\) in Euclidean \\(\\mathbb R^3\\)?",
+      "Use the volume formula for a ball.",
+      "\\(4\\pi/3\\)",
+      "\\(4\\pi r\\)",
+      "0"
+    ]
+  },
+  "depth.harmonic-map.q01": {
+    "source": [
+      "smooth map f:(M,g)→(N,h)의 Dirichlet energy density는?",
+      "Hilbert–Schmidt norm을 사용한다.",
+      "½|df|²",
+      "|f|²",
+      "det df 항상"
+    ],
+    "en": [
+      "What is the Dirichlet energy density of a smooth map \\(f:(M,g)\\to(N,h)\\)?",
+      "Use the Hilbert–Schmidt norm.",
+      "\\(\\frac12|df|^2\\)",
+      "\\(|f|^2\\)",
+      "Always \\(\\det df\\)"
+    ]
+  },
+  "depth.harmonic-map.q02": {
+    "source": [
+      "harmonic map의 variational 정의는?",
+      "compactly supported variations에 대한 first variation이 0이다.",
+      "Dirichlet energy의 critical map",
+      "항상 energy가 0인 map",
+      "모든 continuous map"
+    ],
+    "en": [
+      "What is the variational definition of a harmonic map?",
+      "The first variation vanishes for compactly supported variations.",
+      "A critical point of the Dirichlet energy",
+      "A map whose energy is always zero",
+      "Any continuous map"
+    ]
+  },
+  "depth.harmonic-map.q03": {
+    "source": [
+      "tension field τ(f)의 표준 표현은?",
+      "second covariant derivative의 trace이다.",
+      "trace_g ∇df",
+      "det df",
+      "df 자체"
+    ],
+    "en": [
+      "What is the standard expression for the tension field \\(\\tau(f)\\)?",
+      "It is the trace of the second covariant derivative.",
+      "\\(\\operatorname{tr}_g\\nabla df\\)",
+      "\\(\\det df\\)",
+      "\\(df\\) itself"
+    ]
+  },
+  "depth.harmonic-map.q04": {
+    "source": [
+      "weakly conformal map의 metric 조건은?",
+      "각 점에서 각도를 보존하는 scale을 허용한다.",
+      "f*h=λg, λ≥0",
+      "항상 f*h=g",
+      "df가 항상 zero"
+    ],
+    "en": [
+      "What metric condition characterizes a weakly conformal map?",
+      "A pointwise scale factor preserving angles is allowed.",
+      "\\(f^*h=\\lambda g,\\ \\lambda\\ge0\\)",
+      "Always \\(f^*h=g\\)",
+      "\\(df\\) is always zero."
+    ]
+  },
+  "depth.harmonic-map.q05": {
+    "source": [
+      "harmonic map equation의 smooth 형태는?",
+      "Euler–Lagrange equation이다.",
+      "τ(f)=0",
+      "df=0 항상",
+      "f가 injective"
+    ],
+    "en": [
+      "What is the smooth harmonic map equation?",
+      "It is the Euler–Lagrange equation.",
+      "\\(\\tau(f)=0\\)",
+      "Always \\(df=0\\)",
+      "\\(f\\) is injective."
+    ]
+  },
+  "depth.harmonic-map.q06": {
+    "source": [
+      "target이 Euclidean이면 harmonic map의 각 coordinate는?",
+      "tension field가 componentwise Laplacian이다.",
+      "harmonic function",
+      "항상 constant",
+      "항상 linear"
+    ],
+    "en": [
+      "When the target is Euclidean, what is each coordinate of a harmonic map?",
+      "The tension field is the componentwise Laplacian.",
+      "A harmonic function",
+      "Always constant",
+      "Always linear"
+    ]
+  },
+  "depth.harmonic-map.q07": {
+    "source": [
+      "f(x,y)=(x²−y²,2xy)는 Euclidean domains 사이 harmonic map인가?",
+      "두 coordinate의 Laplacian이 0이다.",
+      "그렇다",
+      "아니다",
+      "원점에서만"
+    ],
+    "en": [
+      "Is \\(f(x,y)=(x^2-y^2,2xy)\\) a harmonic map between Euclidean domains?",
+      "Both coordinate functions have zero Laplacian.",
+      "Yes",
+      "No",
+      "Only at the origin"
+    ]
+  },
+  "depth.harmonic-map.q08": {
+    "source": [
+      "f:R²→R², f(x,y)=(2x,3y)의 energy density는?",
+      "½(4+9)이다."
+    ],
+    "en": [
+      "What is the energy density of \\(f:\\mathbb R^2\\to\\mathbb R^2\\), \\(f(x,y)=(2x,3y)\\)?",
+      "It is \\(\\frac12(4+9)\\)."
+    ]
+  },
+  "depth.harmonic-map.q09": {
+    "source": [
+      "2차원 domain의 metric을 e^{2u}g로 바꾸면 Dirichlet energy는?",
+      "|df|²는 e^{-2u}, volume은 e^{2u}배이다.",
+      "불변",
+      "e^{2u}배 항상",
+      "항상 0"
+    ],
+    "en": [
+      "How does the Dirichlet energy change when the metric on a two-dimensional domain is replaced by \\(e^{2u}g\\)?",
+      "The squared norm \\(|df|^2\\) is scaled by \\(e^{-2u}\\), and the volume by \\(e^{2u}\\).",
+      "It is unchanged.",
+      "It is always multiplied by \\(e^{2u}\\).",
+      "It is always zero."
+    ]
+  },
+  "depth.harmonic-map.q10": {
+    "source": [
+      "constant map의 tension field는?",
+      "df=0이다.",
+      "0",
+      "항상 nonzero",
+      "target의 Ricci tensor"
+    ],
+    "en": [
+      "What is the tension field of a constant map?",
+      "We have \\(df=0\\).",
+      "0",
+      "Always nonzero",
+      "The Ricci tensor of the target"
+    ]
+  },
+  "depth.local-coeff.q01": {
+    "source": [
+      "path-connected locally simply connected space의 local system of abelian groups는 어떤 monodromy로 기술되는가?",
+      "parallel transport along loops가 fiber automorphisms를 준다.",
+      "π₁의 abelian-group automorphisms에 대한 representation",
+      "모든 points의 임의 함수",
+      "π₂의 scalar function"
+    ],
+    "en": [
+      "What monodromy describes a local system of abelian groups on a path-connected, locally simply connected space?",
+      "Parallel transport along loops gives automorphisms of the fiber.",
+      "A representation of \\(\\pi_1\\) in the automorphism group of an abelian group",
+      "An arbitrary function on all points",
+      "A scalar function on \\(\\pi_2\\)"
+    ]
+  },
+  "depth.local-coeff.q02": {
+    "source": [
+      "constant local system의 monodromy는?",
+      "모든 loop가 identity를 유도한다.",
+      "trivial",
+      "faithful 항상",
+      "surjective onto all automorphisms 항상"
+    ],
+    "en": [
+      "What is the monodromy of a constant local system?",
+      "Every loop induces the identity.",
+      "Trivial",
+      "Always faithful",
+      "Always surjective onto all automorphisms"
+    ]
+  },
+  "depth.local-coeff.q03": {
+    "source": [
+      "orientation local system의 fiber는 n-manifold의 p에서?",
+      "local top homology를 사용한다.",
+      "H_n(M,M∖{p};Z)",
+      "H₀(M;R) 항상",
+      "π₁(M,p)"
+    ],
+    "en": [
+      "What is the fiber of the orientation local system at \\(p\\) in an \\(n\\)-manifold?",
+      "Use local top-dimensional homology.",
+      "\\(H_n(M,M\\setminus\\{p\\};\\mathbb Z)\\)",
+      "Always \\(H_0(M;\\mathbb R)\\)",
+      "\\(\\pi_1(M,p)\\)"
+    ]
+  },
+  "depth.local-coeff.q04": {
+    "source": [
+      "group action M의 coinvariants M_G는?",
+      "action에 의해 달라지는 차이를 quotient한다.",
+      "M/⟨gm−m⟩",
+      "{m:gm=m}",
+      "M⊗M"
+    ],
+    "en": [
+      "What are the coinvariants \\(M_G\\) of a group action on \\(M\\)?",
+      "Quotient out the differences produced by the action.",
+      "\\(M/\\langle gm-m\\rangle\\)",
+      "\\(\\{m:gm=m\\}\\)",
+      "\\(M\\otimes M\\)"
+    ]
+  },
+  "depth.local-coeff.q05": {
+    "source": [
+      "connected CW complex의 local coefficient H₀는?",
+      "edge boundaries가 transport 차이를 생성한다.",
+      "monodromy coinvariants",
+      "항상 invariants",
+      "항상 Z"
+    ],
+    "en": [
+      "What is \\(H_0\\) of a connected CW complex with local coefficients?",
+      "Edge boundaries generate the differences arising from transport.",
+      "Monodromy coinvariants",
+      "Always the invariants",
+      "Always \\(\\mathbb Z\\)"
+    ]
+  },
+  "depth.local-coeff.q06": {
+    "source": [
+      "orientable connected manifold의 orientation local system은?",
+      "consistent local orientations가 존재한다.",
+      "trivializable",
+      "반드시 nontrivial",
+      "항상 rank zero"
+    ],
+    "en": [
+      "What is true of the orientation local system of a connected orientable manifold?",
+      "Consistent local orientations exist.",
+      "It is trivializable.",
+      "It is necessarily nontrivial.",
+      "It always has rank zero."
+    ]
+  },
+  "depth.local-coeff.q07": {
+    "source": [
+      "Z에 C₂가 sign action으로 작용할 때 coinvariants는?",
+      "gm−m=−2m이다.",
+      "Z/2",
+      "Z",
+      "0"
+    ],
+    "en": [
+      "What are the coinvariants when \\(C_2\\) acts on \\(\\mathbb Z\\) by the sign action?",
+      "We have \\(gm-m=-2m\\).",
+      "\\(\\mathbb Z/2\\)",
+      "\\(\\mathbb Z\\)",
+      "0"
+    ]
+  },
+  "depth.local-coeff.q08": {
+    "source": [
+      "같은 sign action의 invariant subgroup은?",
+      "m=−m이면 m=0이다.",
+      "0",
+      "Z/2",
+      "Z"
+    ],
+    "en": [
+      "What is the invariant subgroup for the same sign action?",
+      "If \\(m=-m\\), then \\(m=0\\).",
+      "0",
+      "\\(\\mathbb Z/2\\)",
+      "\\(\\mathbb Z\\)"
+    ]
+  },
+  "depth.local-coeff.q09": {
+    "source": [
+      "S¹의 sign local system Z에서 cellular differential C₁→C₀의 곱셈 계수 절댓값은?",
+      "monodromy−identity는 −2이고 orientation convention에 따라 부호가 바뀔 수 있다.",
+      "2",
+      "0",
+      "1"
+    ],
+    "en": [
+      "For the sign local system \\(\\mathbb Z\\) on \\(S^1\\), what is the absolute value of the multiplication coefficient in the cellular differential \\(C_1\\to C_0\\)?",
+      "Monodromy minus the identity is \\(-2\\), and the sign may change with orientation conventions.",
+      "2",
+      "0",
+      "1"
+    ]
+  },
+  "depth.local-coeff.q10": {
+    "source": [
+      "S¹의 sign local system Z_sign에 대한 H₁(S¹;Z_sign)은?",
+      "multiplication by 2의 kernel은 0이다.",
+      "0",
+      "Z",
+      "Z/2"
+    ],
+    "en": [
+      "What is \\(H_1(S^1;\\mathbb Z_{\\mathrm{sign}})\\) for the sign local system on \\(S^1\\)?",
+      "The kernel of multiplication by 2 is zero.",
+      "0",
+      "\\(\\mathbb Z\\)",
+      "\\(\\mathbb Z/2\\)"
+    ]
+  },
+  "depth.bordism.q01": {
+    "source": [
+      "closed smooth n-manifolds M,N의 unoriented bordism 조건은?",
+      "두 manifold를 boundary로 실현한다.",
+      "compact smooth (n+1)-manifold W with ∂W≅M⊔N",
+      "M,N이 diffeomorphic 반드시",
+      "M,N의 dimensions가 다름"
+    ],
+    "en": [
+      "What is the condition for closed smooth \\(n\\)-manifolds \\(M,N\\) to be unoriented bordant?",
+      "Realize the two manifolds as a boundary.",
+      "A compact smooth \\((n+1)\\)-manifold \\(W\\) with \\(\\partial W\\cong M\\sqcup N\\)",
+      "\\(M,N\\) must be diffeomorphic.",
+      "\\(M,N\\) have different dimensions."
+    ]
+  },
+  "depth.bordism.q02": {
+    "source": [
+      "oriented bordism에서 ∂W의 convention은?",
+      "outward-normal-first boundary orientation을 사용한다.",
+      "M⊔(−N)",
+      "M⊔N with same orientation always",
+      "M×N"
+    ],
+    "en": [
+      "What is the convention for \\(\\partial W\\) in oriented bordism?",
+      "Use the outward-normal-first boundary orientation.",
+      "\\(M\\sqcup(-N)\\)",
+      "Always \\(M\\sqcup N\\) with the same orientations",
+      "\\(M\\times N\\)"
+    ]
+  },
+  "depth.bordism.q03": {
+    "source": [
+      "bordism group의 addition은?",
+      "components를 나란히 합친다.",
+      "disjoint union",
+      "Cartesian product alone",
+      "connected sum only"
+    ],
+    "en": [
+      "What is addition in a bordism group?",
+      "Take the union of the components side by side.",
+      "Disjoint union",
+      "Cartesian product alone",
+      "Connected sum only"
+    ]
+  },
+  "depth.bordism.q04": {
+    "source": [
+      "oriented bordism에서 additive inverse of [M]은?",
+      "orientation reversal이다.",
+      "[−M]",
+      "[M×M]",
+      "[∅] 항상"
+    ],
+    "en": [
+      "What is the additive inverse of \\([M]\\) in oriented bordism?",
+      "Reverse the orientation.",
+      "\\([-M]\\)",
+      "\\([M\\times M]\\)",
+      "Always \\([\\varnothing]\\)"
+    ]
+  },
+  "depth.bordism.q05": {
+    "source": [
+      "closed manifold M이 null-bordant라는 것은?",
+      "bordism class가 0이다.",
+      "어떤 compact manifold의 전체 boundary",
+      "항상 contractible",
+      "항상 sphere"
+    ],
+    "en": [
+      "What does it mean for a closed manifold \\(M\\) to be null-bordant?",
+      "Its bordism class is zero.",
+      "It is the entire boundary of some compact manifold.",
+      "It is always contractible.",
+      "It is always a sphere."
+    ]
+  },
+  "depth.bordism.q06": {
+    "source": [
+      "M×[0,1]의 oriented boundary는?",
+      "cylinder는 M과 자신 사이 bordism이다.",
+      "M⊔(−M)",
+      "M⊔M with same orientation always",
+      "M×S¹"
+    ],
+    "en": [
+      "What is the oriented boundary of \\(M\\times[0,1]\\)?",
+      "The cylinder is a bordism from \\(M\\) to itself.",
+      "\\(M\\sqcup(-M)\\)",
+      "Always \\(M\\sqcup M\\) with the same orientations",
+      "\\(M\\times S^1\\)"
+    ]
+  },
+  "depth.bordism.q07": {
+    "source": [
+      "S²의 oriented bordism class는?",
+      "D³의 boundary이다.",
+      "0",
+      "nonzero generator always",
+      "order 2"
+    ],
+    "en": [
+      "What is the oriented bordism class of \\(S^2\\)?",
+      "It is the boundary of \\(D^3\\).",
+      "0",
+      "Always a nonzero generator",
+      "An element of order 2"
+    ]
+  },
+  "depth.bordism.q08": {
+    "source": [
+      "unoriented 0-dimensional bordism에서 세 점의 class는?",
+      "interval boundary가 두 점이다.",
+      "한 점의 class",
+      "0",
+      "세 점의 서로 다른 독립 class"
+    ],
+    "en": [
+      "What is the class of three points in zero-dimensional unoriented bordism?",
+      "The boundary of an interval consists of two points.",
+      "The class of a single point",
+      "0",
+      "Three distinct independent classes"
+    ]
+  },
+  "depth.bordism.q09": {
+    "source": [
+      "CP²는 standard complex orientation으로 oriented null-bordant인가?",
+      "CP²의 signature는 1이고 oriented boundary의 signature는 0이다.",
+      "아니다",
+      "그렇다",
+      "orientation을 바꾸면 반드시 그렇다"
+    ],
+    "en": [
+      "Is \\(\\mathbb{CP}^2\\), with its standard complex orientation, oriented null-bordant?",
+      "The signature of \\(\\mathbb{CP}^2\\) is 1, whereas an oriented boundary has signature zero.",
+      "No",
+      "Yes",
+      "Necessarily yes if its orientation is reversed."
+    ]
+  },
+  "depth.bordism.q10": {
+    "source": [
+      "oriented 0-manifold의 positive points 5개, negative points 2개의 signed count는?",
+      "5−2이다."
+    ],
+    "en": [
+      "What is the signed count of an oriented zero-manifold with five positive points and two negative points?",
+      "It is \\(5-2\\)."
+    ]
   }
 });
