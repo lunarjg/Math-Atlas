@@ -35,10 +35,9 @@ async function study(page, book, n) {
   await page.click('#panel [data-study="' + n + '"]');
   await page.locator('#library').waitFor();
 }
-async function accept(page, friendRequests) {
+async function accept(page) {
   const dialog = page.locator('.dialog-wrap [role=dialog]');
   await dialog.waitFor();
-  if (friendRequests) await dialog.locator('input[type=checkbox]').first().check();
   await dialog.locator('.px-btn.primary').click();
 }
 async function shot(page, name) { await page.screenshot({ path: path.join(OUT, name + '.png') }) }
@@ -209,7 +208,7 @@ async function online(browser) {
     });
     // Two players press Study at the same moment.
     await Promise.all([study(alice, 'pugh', 2), study(bob, 'pugh', 3)]);
-    await Promise.all([accept(alice, false), accept(bob, true)]);
+    await Promise.all([accept(alice), accept(bob)]);
     await Promise.all([until(alice, () => MA.library.state()?.online === 2), until(bob, () => MA.library.state()?.online === 2)]);
     const sa = await state(alice), sb = await state(bob);
     check(sa.mode === 'shared' && sb.mode === 'shared', 'both players sit in the shared room');
@@ -229,10 +228,7 @@ async function online(browser) {
     check(cardText.includes('<b onclick=x>밥') && cardText.includes('대수의 정복자') && !cardText.includes('Lv ') && !cardText.includes('3장') && cardText.includes('이번 자리'), 'clicking a reader opens their card with nickname, title and time', cardText);
     check(await alice.locator('#library b').count() === 0 && await bob.locator('#library b').count() === 0, 'a nickname containing markup is shown as text, not HTML');
     await shot(alice, 'shared-desktop-card');
-    await card.locator('[data-lib=friend]').click();
-    await card.getByText('친구 요청을 보냈어요', { exact: false }).waitFor();
-    const incoming = await bob.evaluate(() => fetch('/api/friends').then(r => r.json()));
-    check(incoming.incoming.some(f => f.username === 'syn_alice'), 'the friend request from the library reaches the other player');
+    check(!await card.locator('[data-lib=friend]').count(), 'no friend request by seat');
     await card.locator('button.close').click();
     // Bob pauses, then changes chapter; Alice sees both.
     await bob.click('[data-lib=pause]');
@@ -254,10 +250,10 @@ async function online(browser) {
     await until(alice, () => MA.library.state().online === 2);
     // A third player fills the room; a fourth finds it full.
     const carol = await player('carol', '캐럴', 1, { viewport: { width: 1024, height: 768 } });
-    await study(carol, 'pugh', 1); await accept(carol, false);
+    await study(carol, 'pugh', 1); await accept(carol);
     await until(alice, () => MA.library.state().online === 3);
     const dave = await player('dave', '데이브', 2, { viewport: { width: 1024, height: 768 } });
-    await study(dave, 'pugh', 1); await accept(dave, false);
+    await study(dave, 'pugh', 1); await accept(dave);
     await until(dave, () => MA.library.state()?.reason === 'full');
     check((await state(dave)).drawn === 1, 'a full room sends the next player to a personal room');
     // Carol's browser disappears without leaving: the seat is freed after the grace period.

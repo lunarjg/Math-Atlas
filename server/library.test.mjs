@@ -273,25 +273,12 @@ test('malicious and malformed input is rejected or stored as plain text', async 
   assert.equal(r.status, 400, 'unknown update fields are refused');
 });
 
-test('friend requests from the library reach only players who allow them', async t => {
-  const f = await fixture(t);
-  const [a, b, c] = await f.users(['lib_fa', 'lib_fb', 'lib_fc']);
-  const ja = (await a.join()).data;
-  const jb = (await b.join({ friendRequests: true })).data;
-  const jc = (await c.join({ friendRequests: false })).data;
-  const sent = await a.post('friend', { conn: ja.conn, pid: jb.you });
-  assert.deepEqual(sent.data, { sent: true });
-  assert.ok(!sent.raw.includes('lib_fb'));
-  const incoming = await f.send('GET', '/api/friends', undefined, b.cookie);
-  assert.deepEqual(incoming.data.incoming, [{ username: 'lib_fa', nick: '독자1' }]);
-  const refused = await a.post('friend', { conn: ja.conn, pid: jc.you });
-  assert.equal(refused.status, 403);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: ja.you })).status, 400);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: '0'.repeat(16) })).status, 404);
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: jb.you })).status, 200, 'repeating a pending request is harmless');
-  await b.post('leave', { conn: jb.conn });
-  assert.equal((await a.post('friend', { conn: ja.conn, pid: jb.you })).status, 404, 'a player who left cannot be reached');
-  void jc;
+test('library seat IDs can no longer create friendships, even with old preferences',async t=>{
+  const f=await fixture(t);
+  const [a,b]=await f.users(['lib_fa','lib_fb']);
+  const ja=(await a.join()).data, jb=(await b.join({friendRequests:true})).data;
+  assert.equal((await a.post('friend',{conn:ja.conn,pid:jb.you})).status,404);
+  assert.deepEqual((await f.send('GET','/api/friends',undefined,b.cookie)).data.incoming,[]);
 });
 
 test('updates are rate limited because each one is pushed to the whole room', async t => {

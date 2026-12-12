@@ -44,6 +44,10 @@ export function openStore(filename, registrationMode = 'public') {
     CREATE TABLE IF NOT EXISTS users (
       id INTEGER PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt BLOB NOT NULL, password_hash BLOB NOT NULL
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS game_saves (
+      user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+      revision INTEGER NOT NULL, progress TEXT NOT NULL
+    ) STRICT;
     CREATE TABLE IF NOT EXISTS account_names (
       user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
       nick TEXT NOT NULL, name_key TEXT NOT NULL UNIQUE, next_change INTEGER NOT NULL DEFAULT 0
@@ -167,6 +171,39 @@ export function openStore(filename, registrationMode = 'public') {
     }
     return transaction(() => { logout(previous); return issueSession(row.id, remember); });
   }
+  function progress(user) {
+    const row=stmt('SELECT revision,progress FROM game_saves WHERE user_id=?').get(user.id);
+    return {username:user.username,revision:row?.revision ?? 0,progress:row ? JSON.parse(row.progress) : null};
+  }
+  function saveProgress(user,{username,revision,progress:p}) {
+    // Cookies can change in another tab while a request is waiting to be sent.
+    if (username!==user.username || !user.nick) throw new HttpError(403,'계정을 확인해 주세요.');
+    limit('save:'+user.id,240,60000);
+    const record=o=>o && typeof o==='object' && !Array.isArray(o);
+    const strings=a=>Array.isArray(a) && a.every(s=>typeof s==='string' && s.length<=200);
+    const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
+      'bossWins','weapons','weapon','purchases','armor','cloak','avatar'];
+    if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
+        Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
+        !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
+          Object.entries(chapters).every(([n,xp])=>/^\d+$/.test(n) && Number.isInteger(xp) && xp>=0 && xp<=100000)) ||
+        !record(p.started) || !Object.values(p.started).every(v=>typeof v==='boolean') ||
+        ['announced','warned','bossWins','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
+        ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
+        (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255) {
+      throw new HttpError(400,'진행 기록을 확인해 주세요.');
+    }
+    const encoded=JSON.stringify(p);
+    return transaction(()=>{
+      const current=stmt('SELECT revision,progress FROM game_saves WHERE user_id=?').get(user.id);
+      // A lost acknowledgement can be replayed without making another revision.
+      if (current?.progress===encoded) return {revision:current.revision};
+      if ((current?.revision ?? 0)!==revision) throw new HttpError(409,'다른 기기에서 진행 기록이 바뀌었어요.');
+      stmt(`INSERT INTO game_saves VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET
+        revision=excluded.revision,progress=excluded.progress`).run(user.id,revision+1,encoded);
+      return {revision:revision+1};
+    });
+  }
   function nicknameFree(value, ip) {
     limit('nickname-check-ip:' + ip, 120, 15 * 60000);
     return !stmt('SELECT 1 FROM account_names WHERE name_key=?').get(nickname(value).key);
@@ -267,7 +304,8 @@ export function openStore(filename, registrationMode = 'public') {
     }
     return out;
   }
-  function changeTie(id, targetName, action, byNick = false) {
+  function changeTie(id, targetName, action) {
+    const byNick = action === 'request';
     const name = byNick ? nickname(targetName).key : username(targetName);
     if (action === 'request') limit('friend-request:' + id, 40, 60 * 60000);
     return transaction(() => {
@@ -275,7 +313,7 @@ export function openStore(filename, registrationMode = 'public') {
         : stmt('SELECT id FROM users WHERE username=?').get(name);
       if (!other && byNick) throw new HttpError(404, '해당 닉네임을 찾을 수 없어요.');
       if (!other) throw new HttpError(404, '해당 아이디를 찾을 수 없어요.');
-      if (id === other.id) throw new HttpError(400, '다른 사용자의 아이디를 입력하세요.');
+      if (id === other.id) throw new HttpError(400, '다른 사용자의 닉네임을 입력하세요.');
       const a = Math.min(id,other.id), b = Math.max(id,other.id);
       const tie = stmt('SELECT accepted,sender FROM ties WHERE a=? AND b=?').get(a,b);
       switch (action) {
@@ -303,7 +341,7 @@ export function openStore(filename, registrationMode = 'public') {
     });
   }
   const closing = [];
-  return { issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
+  return { progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
     // Shared with server/library.mjs, which keeps its seats in the same database.
     db, stmt, transaction, limit, onClose: fn => closing.push(fn),
     close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };

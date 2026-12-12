@@ -23,11 +23,11 @@
     return node;
   }
 
-  // The title is skipped once a tab has passed it, for friend and account links, which open their
+  // The title is skipped once a tab has passed it, for account links, which open their
   // own panel, and when a library session is being resumed.
   function wanted() {
     try { if (sessionStorage.getItem(KEY)) return false } catch { }
-    if (location.hash.startsWith('#friend=') || location.hash === '#account') return false;
+    if (location.hash === '#account') return false;
     if (MA.study && MA.study.peek()) return false;
     return true;
   }
@@ -280,11 +280,12 @@
       const hint=MA.accounts.nameHint(nick,{nickname:true,id:'intro-nick-hint',className:'intro-name-hint'});
       const form=el('form',{class:'intro-form',novalidate:true},label,nick,hint,
         el('button',{class:'intro-btn primary intro-go',type:'submit'},t('확인','Save')));
+      nick.addEventListener('input',()=>{ message.textContent=''; });
       form.onsubmit=async e=>{
         e.preventDefault();
         if (form.inert) return;
         if (!nick.value.trim() || hint.dataset.state==='taken') {
-          message.textContent=hint.textContent || t('닉네임을 설정해 주세요.','Please choose a nickname.');
+          message.textContent=hint.dataset.state==='taken' ? '' : t('닉네임을 설정해 주세요.','Please choose a nickname.');
           nick.focus();
           return;
         }
@@ -301,8 +302,7 @@
       };
       return [
         el('p',{class:'intro-welcome'},t('닉네임을 설정해 주세요','Choose a nickname')),
-        note(t('1~20자로 입력하세요. 이 이름으로 친구가 나를 찾을 수 있어요.',
-          'Use 1–20 characters. Friends can find you by this name.')),
+        note(MA.accounts.nicknameGuide()),
         form,message,
         el('div',{class:'intro-links'},link(t('다른 계정으로 로그인','Use another account'),async()=>{
           try { await MA.accounts.logout(); state.user=null; show('signin') } catch(err) { message.textContent=err.message }

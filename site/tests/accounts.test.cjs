@@ -51,6 +51,7 @@ async function main() {
       await page.getByLabel('비밀번호').fill(password);
       await btn(page, '가입하기').click();
       await expectText(page, '가입했어요.');
+      assert.match(await page.locator('#renameForm').innerText(),/나중에 변경할 수 있어요.*30일/);
       await page.locator('#renameForm input').fill(user==='test_alice'?'수학앨리스':'수학밥');
       await expectText(page,'사용할 수 있는 닉네임이에요.');
       await page.click('#renameForm button');
@@ -61,14 +62,14 @@ async function main() {
     // The username check sees the new accounts, whatever the letter case.
     const taken = await alice.evaluate(() => MA.accounts.checkName('TEST_BOB'));
     assert.equal(taken.available, false);
-    const send = async (byId=false) => {
-      if (byId) await alice.locator('.online-add select').selectOption('username');
-      await alice.getByLabel(byId?'친구의 계정 아이디':'친구의 닉네임').fill(byId?'test_bob':'수학밥');
+    const send = async () => {
+      assert.equal(await alice.locator('.online-add select').count(),0);
+      await alice.getByLabel('친구의 닉네임').fill('수학밥');
       await btn(alice, '친구 요청 보내기').click();
       await expectText(alice, '보낸 요청 (1)');
     };
     const refresh = page => btn(page, '새로고침').click();
-    await send(true);
+    await send();
     await btn(alice, '요청 취소').click();
     await expectText(alice, '보낸 요청 (0)');
     await send();
@@ -130,7 +131,45 @@ async function main() {
     await btn(bob, '친구').click();
     await refresh(bob);
     await expectText(bob, '공유한 학습 요약이 없어요.');
+    if (registrationMode !== 'invite') {
+      // A second device starts with the same account but no browser storage.
+      await alice.evaluate(()=>MA.saves.flush());
+      const read=page=>page.evaluate(()=>MA.accounts.api('progress'));
+      const saved=await read(alice);
+      assert.ok(saved.progress.cleared.stewart['1']>0);
+      assert.ok(!('friends' in saved.progress || 'profile' in saved.progress || 'study' in saved.progress));
+      assert.equal((await read(bob)).progress,null);
+      const phone=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+      await skipTitle(phone);
+      await phone.context().addCookies(await alice.context().cookies());
+      await phone.goto(origin);
+      await phone.locator('body[data-ready]').waitFor({timeout:90000});
+      assert.deepEqual(await phone.evaluate(()=>MA.app.progress.cleared),saved.progress.cleared);
+      const equip=async(page,cloak)=>page.evaluate(async cloak=>{
+        MA.app.setProgress({...MA.app.progress,cloak});
+        await MA.saves.flush();
+      },cloak);
+      await equip(alice,'iris');
+      await equip(phone,'ember');
+      await phone.click('#btnData');
+      await phone.locator('[data-save-state="conflict"]').waitFor();
+      assert.equal((await read(phone)).progress.cloak,'iris','stale phone did not overwrite the desktop');
+      await phone.getByRole('button',{name:'기록 선택'}).click();
+      await phone.getByRole('button',{name:/서버 ·/}).click();
+      await phone.waitForFunction(()=>MA.app.progress.cloak==='iris');
+      await phone.route('**/api/progress',r=>r.abort());
+      await equip(phone,'lake');
+      await phone.locator('[data-save-state="offline"]').waitFor();
+      await phone.unroute('**/api/progress');
+      await phone.reload();
+      await phone.locator('body[data-ready]').waitFor({timeout:90000});
+      await phone.evaluate(()=>MA.saves.flush());
+      assert.equal((await read(phone)).progress.cloak,'lake','offline changes survive reload and retry');
+      await phone.close();
+    }
     await btn(alice, '로그아웃').click();
+    await expectText(alice, '로그아웃했어요.');
+    assert.equal(await alice.evaluate(()=>MA.app.map.level.total),0,'logout restores the untouched guest save');
     await expectText(alice, '로그아웃했어요.');
     // "Remember me" in the panel: on by default after signing up, so the username is filled in.
     assert.equal(await alice.getByLabel('계정 아이디').inputValue(), 'test_alice', 'the panel fills in a remembered username');
@@ -144,6 +183,7 @@ async function main() {
     assert.equal(loginRequest.postDataJSON().remember, false, 'the panel sends the choice');
     await expectText(alice, '온라인 친구 목록 (1)');
     const cookie = (await alice.context().cookies()).find(c => c.name.includes('atlas_session'));
+    assert.ok(await alice.evaluate(()=>MA.app.progress.cleared.stewart['1']>0));
     assert.equal(cookie.expires, -1, 'an unremembered panel sign-in ends with the browser');
     await open(alice);
     await expectText(alice, '온라인 친구 목록 (1)');
@@ -157,8 +197,7 @@ async function main() {
     await alice.route('**/api/session', route => route.abort());
     await refresh(alice);
     await expectText(alice, '계정 서버가 응답하지 않아요. 연결을 확인하고 다시 시도해 주세요.');
-    await alice.locator('.code-friends > summary').click();
-    assert.ok(await alice.locator('#friendCode').isVisible(), 'friend codes stay available behind their fold');
+    assert.equal(await alice.locator('#friendCode,#shareBtn,.code-friends').count(),0);
     console.log('PASS real signup/login, session reload, pending/rejected/accepted/removed friendships, username checks, opt-in level sharing that follows progress, friend and global rankings, and network failure in two Chromium sessions.');
   } finally {
     if (browser) await browser.close();

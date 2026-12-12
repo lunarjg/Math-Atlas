@@ -102,6 +102,9 @@ async function main() {
       await page.click('.intro-go');
       await page.locator('#intro-nick').waitFor();
       check(!await page.locator('#intro-password').count(),'nickname follows successful signup');
+      const guide=await page.locator('.intro-note').innerText();
+      check(guide.includes('나중에 변경할 수 있어요') && guide.includes('30일') && !guide.includes('친구'),
+        'nickname setup explains later changes and the cooldown');
       await shot(page,'choose-nickname');
       await page.reload();
       await page.locator('#intro-nick').waitFor();

@@ -18,7 +18,7 @@ const server = createServer((req,res) => {
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   let browser;
   try {
-    browser=await chromium.launch();
+    browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
     const ctx=await browser.newContext({viewport:{width:1280,height:900}});
     await skipTitle(ctx);
     const a=await ctx.newPage(), b=await ctx.newPage();
@@ -46,9 +46,8 @@ const server = createServer((req,res) => {
     await b.reload();await ready(b);
     assert.ok(await b.evaluate(()=>MA.app.progress.cleared.leon['1']>0));
     assert.equal(await b.evaluate(()=>MA.app.map.studyXP),0,'boot must not grant XP from logs');
-    const backup=await b.evaluate(()=>JSON.stringify({...MA.app.progress,study:{'2020-01-01':600}}));
-    const imported=b.evaluate(text=>MA.app.importText(text),backup);
-    await b.locator('.dialog-wrap [role=dialog]').getByRole('button',{name:'덮어쓰기'}).click();await imported;
+    await b.evaluate(()=>MA.app.setProgress({...MA.app.progress,study:{'2020-01-01':600}}));
+    await b.reload();await ready(b);
     assert.equal(await b.evaluate(()=>MA.app.map.studyXP),0,'preview backup must not grant study XP');
     assert.equal(await b.evaluate(()=>MA.app.progress.study['2020-01-01']),600,'preview backup metadata is retained');
     const reset=b.evaluate(()=>MA.app.resetProgress());

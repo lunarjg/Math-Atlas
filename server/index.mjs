@@ -14,15 +14,15 @@ const TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=ut
   '.js':'application/javascript; charset=utf-8', '.png':'image/png', '.woff2':'font/woff2', '.woff':'font/woff', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8' };
 const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|title\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|vendor\/katex\/(?:katex\.min\.(?:js|css)|LICENSE\.txt|fonts\/KaTeX_[\w-]+\.(?:woff2|woff|ttf))|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE(?:-\w+)?\.txt))$/;
 const ACTIONS = new Map([
-  ['POST /api/friends/requests','request'],['DELETE /api/friends/requests','cancel'],
+  ['DELETE /api/friends/requests','cancel'],
   ['POST /api/friends/accept','accept'],['POST /api/friends/reject','reject'],['DELETE /api/friends','remove'],
 ]);
 
-async function body(req, keys, optional = []) {
+async function body(req, keys, optional = [], maxBytes = 4096) {
   if (keys.length && req.headers['content-type']?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     throw new HttpError(415, 'JSON 형식으로 보내 주세요.');
   }
-  if (Number(req.headers['content-length']) > 4096) throw new HttpError(413, '요청 내용이 너무 커요.');
+  if (Number(req.headers['content-length']) > maxBytes) throw new HttpError(413, '요청 내용이 너무 커요.');
   let size=0;
   const chunks=[];
   for await (const chunk of req.iterator({destroyOnReturn:false})) {
@@ -94,7 +94,6 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
     ['POST /api/library/heartbeat',[['conn'],[],library.heartbeat]],
     ['POST /api/library/update',[['conn'],library.KEYS,library.update]],
     ['POST /api/library/leave',[['conn'],[],library.leave]],
-    ['POST /api/library/friend',[['conn','pid'],[],library.befriend]],
   ]);
   const cookieName = secure ? '__Host-atlas_session' : 'atlas_session';
   // A remembered session lasts SESSION_DAYS; otherwise the cookie has no Max-Age and ends with the
@@ -155,6 +154,11 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         return json(res,200,store.session(null));
       }
       if (!user) throw new HttpError(401,'로그인해 주세요.');
+      if (route==='GET /api/progress') return json(res,200,store.progress(user));
+      if (route==='PUT /api/progress') {
+        const save=await body(req,['username','revision','progress'],[],512*1024);
+        return json(res,200,store.saveProgress(user,save));
+      }
       if (route==='PUT /api/nickname') {
         const {nick,previous}=await body(req,['nick'],['previous']);
         store.changeNickname(user.id,nick,previous);
@@ -163,8 +167,9 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         return json(res,200,session);
       }
       if (route==='POST /api/friends/by-nickname') {
+        if (!user.nick) throw new HttpError(409,'닉네임을 설정해 주세요.');
         const {nick}=await body(req,['nick']);
-        return json(res,200,store.changeTie(user.id,nick,'request',true));
+        return json(res,200,store.changeTie(user.id,nick,'request'));
       }
       if (route==='GET /api/library/events') {
         // EventSource cannot send an Origin header; browsers that label requests must say same-origin.

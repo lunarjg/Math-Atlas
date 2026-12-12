@@ -16,7 +16,7 @@ MA.library = (() => {
     let raw = null;
     try { raw = JSON.parse(localStorage.getItem(PREFS_KEY)) } catch { }
     const flag = (v, d) => typeof v === 'boolean' ? v : d;
-    return { consent: flag(raw?.consent, false), showBook: false, showLevel: false, friendRequests: flag(raw?.friendRequests, false) };
+    return { consent: flag(raw?.consent, false), showBook: false, showLevel: false, friendRequests: false };
   }
   function savePrefs(p) { try { localStorage.setItem(PREFS_KEY, JSON.stringify({ v: 1, ...p })) } catch { } }
 
@@ -433,7 +433,7 @@ MA.library = (() => {
       const pr = MA.friends.profileOf(A.progress);
       return { nick: MA.accounts.currentUser()?.nick || pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, level: null, title: A.map.game.titles.includes(A.progress.title) ? A.progress.title : null,
         book: null, chapter: null,
-        friendRequests: L.prefs.friendRequests, paused: !MA.study.session?.running };
+        friendRequests: false, paused: !MA.study.session?.running };
     }
     function soloSeats() {
       const c = myCard(), s = MA.study.session;
@@ -513,10 +513,8 @@ MA.library = (() => {
     }
     // ---- shared room ----
     async function consent() {
-      const box = (key, label) => h('label', { class: 'lib-check' }, h('input', { type: 'checkbox', checked: L.prefs[key], onchange: e => { L.prefs[key] = e.target.checked } }), label);
       const body = h('div', { class: 'lib-consent' },
         h('p', null, t('공동 열람실에서는 같은 방에 앉은 사람들에게 닉네임, 아바타, 장착한 칭호와 이번 자리의 공부 시간이 보여요. 읽는 책과 레벨은 공개하지 않아요.', 'In the shared room, readers see your nickname, avatar, equipped title and time seated. Your book and level are not shared.')),
-        box('friendRequests', t('도서관에서 친구 요청 받기 (요청을 수락하거나 거절할 때까지 보낸 사람의 목록에 내 계정 아이디가 보여요)', 'Accept friend requests in the library (the sender sees my username in their sent requests)')),
         h('small', null, t('이메일, 계정 아이디, 메모, 진도 기록은 보이지 않아요. 나가면 자리 정보는 지워져요.', 'Your email, username, notes and progress history are never shown. Your seat details are removed when you leave.')));
       const ok = await dialog(t('공동 열람실에 앉기', 'Sit in the shared room'), body,
         [{ label: t('혼자 공부하기', 'Study alone'), value: false }, { label: t('공동 열람실 입장', 'Enter shared room'), value: true, primary: true }]);
@@ -649,7 +647,7 @@ MA.library = (() => {
       const box = (key, label) => h('label', { class: 'lib-check' }, h('input', { type: 'checkbox', checked: readPrefs()[key], 'data-pref': key, onchange: e => {
         L.prefs[key] = e.target.checked; savePrefs(L.prefs);
         const c = myCard();
-        push(key === 'showBook' ? { book: c.book, chapter: c.chapter } : key === 'showLevel' ? { level: c.level } : { friendRequests: c.friendRequests });
+        push(key === 'showBook' ? { book: c.book, chapter: c.chapter } : { level: c.level });
         render();
       } }), label);
       const nick = h('input', { type: 'text', maxlength: '20', readOnly:!!MA.accounts.currentUser()?.nick, value: MA.accounts.currentUser()?.nick || MA.friends.profileOf(A.progress).nick, 'aria-label': t('닉네임', 'Nickname'), onchange: e => {
@@ -666,7 +664,6 @@ MA.library = (() => {
         h('label', { class: 'lib-field' }, h('span', null, t('장착 칭호', 'Equipped title')),
           h('select', { 'aria-label': t('장착 칭호', 'Equipped title'), onchange: e => { A.setTitle(e.target.value || null); push({ title: myCard().title }); render() } },
             h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))),
-        box('friendRequests', t('도서관에서 친구 요청 받기', 'Accept friend requests here')),
         h('small', null, t('공동 열람실에서만 다른 사람에게 보여요.', 'Shown only to readers in the shared room.')));
     }
 
@@ -679,16 +676,6 @@ MA.library = (() => {
         h('p', null, t('이번 자리 ', 'Seated for '), h('span', { 'data-time': '' }, MA.study.clock(seatMs(who))), who.running ? '' : t(' · 쉬는 중', ' · on a break')),
         h('small', null, t('앉아 있던 시간이며 집중 여부는 확인하지 않아요.', 'Time seated; focus is not verified.')),
       ];
-      const note = h('p', { class: 'lib-card-status', role: 'status' });
-      if (!meNow && L.mode === 'shared') {
-        if (who.friendRequests) lines.push(h('button', { class: 'px-btn primary', type: 'button', 'data-lib': 'friend', onclick: async e => {
-          e.currentTarget.disabled = true;
-          try { await MA.accounts.api('library/friend', 'POST', { conn: L.conn, pid: who.pid }); note.textContent = t('친구 요청을 보냈어요. 동료 패널의 보낸 요청에서 확인할 수 있어요.', 'Friend request sent. See Sent requests under Friends.') }
-          catch (err) { note.textContent = err.status === 409 ? t('이미 친구이거나 요청이 오가는 중이에요.', 'You are already friends or a request is pending.') : err.message; e.currentTarget.disabled = false }
-        } }, t('친구 요청', 'Add friend')));
-        else lines.push(h('small', null, t('이 사람은 도서관에서 친구 요청을 받지 않아요.', 'This reader does not accept friend requests here.')));
-      }
-      lines.push(note);
       card.replaceChildren(h('div', { class: 'panel-head' }, h('button', { class: 'px-btn close', type: 'button', 'aria-label': t('닫기', 'Close'), onclick: closeCard }, h('i', { class: 'ic ic-close' }))), ...lines);
       card.dataset.pid = who.pid;
       card.setAttribute('aria-label', t('프로필', 'Profile') + ': ' + who.nick);

@@ -16,7 +16,7 @@ while typing whether the username is free (`POST /api/username`, case-insensitiv
 120 checks per address every 15 minutes); the server checks again when the account is created.
 After signup a separate screen asks for a unique nickname. Returning users without one
 resume there. A duplicate does not require registering again. Players send requests by
-exact nickname or username. The recipient can accept
+exact nickname only. The recipient can accept
 under **받은 요청**. To restrict signup, set `ATLAS_REGISTRATION=invite` and restart the server.
 Set it to `public` to reopen registration.
 Existing accounts can sign in under either setting.
@@ -27,12 +27,26 @@ link to the person you want to invite. It opens the signup form directly and exp
 days. Opening the link leaves it usable until one account successfully registers. Anyone who
 receives a forwarded link can use it first. The operator issues links from the server shell.
 
-Visitors can play on the ordinary map URL. Signed-in players add friends by nickname or username at the top
-of **동료**; friend codes stay available below for play without an account. **설정 → 계정** shows
+Visitors can play on the ordinary map URL. Signed-in players add friends by nickname at the top
+of **동료**. **설정 → 계정** shows
 who is signed in and signs out, which returns to the title screen. The session cookie lasts 30
 days, so a reload keeps the player signed in.
-New accounts have an empty friends list. Chapter history and progress backups are stored in the
-player's browser.
+New accounts have an empty friends list.
+
+### Private automatic saves
+
+Authenticated `GET /api/progress` and `PUT /api/progress` store one private game ledger
+per account in `game_saves`. The session chooses the owner. The submitted username
+guards against stale tabs after account switches. Each write must match the previous
+revision unless the same content has already been saved. A different stale write gets
+HTTP 409. Settings lets the player pick a version explicitly. Requests are capped at
+512 KiB. Chapter XP, book starts, boss wins, equipment, title, avatar and tutorial state
+travel between devices. Private saves never appear in the friends or ranking response.
+The browser retains pending saves for retry. Study timers, local cards, personal notes
+and preferences stay on the device. Guests and GitHub Pages keep local autosave.
+If the account is empty, Settings or Data can copy an existing device ledger on the
+same origin into the account. This preserves the device copy. Manual JSON exchange
+is retired.
 
 ### Account nicknames
 
@@ -46,7 +60,8 @@ friendships reference account IDs and survive a rename.
 
 Requests and friends show nickname and username even if level sharing is off.
 The shared reading room shows the nickname without a username. Nickname requests use
-`POST /api/friends/by-nickname` with `nick`. The username endpoint remains available.
+`POST /api/friends/by-nickname` with `nick`. There is no request by username, library seat, card or link.
+Actions on already established or pending relationships still address account IDs.
 
 ### Level sharing and the ranking
 
@@ -152,8 +167,7 @@ Actions → Variables** and set the repository variable `ATLAS_ACCOUNT_ORIGIN` t
 public HTTPS origin, such as `https://atlas.example.org`. Use the same origin as `PUBLIC_ORIGIN`.
 Run **Actions → Publish Math Atlas → Run workflow** to update Pages. The **Online friends**
 panel then links to the account server and shows its host name. Players enter credentials on
-that server. Existing Pages progress is stored under the Pages origin. To carry it over, export
-it from **Data** on Pages and import it under **Data** on the account server.
+that server. Existing Pages progress remains on the Pages origin. Browser storage is
+isolated between origins. The account server cannot automatically read the Pages save.
 
-Leaving the variable empty keeps friend codes available on Pages and explains where account
-features become available. Removing the variable and rerunning the workflow removes the link.
+Leaving the variable empty disables the link. Rerun the workflow after changing it.
