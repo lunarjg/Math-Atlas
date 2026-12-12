@@ -180,6 +180,7 @@ async function online(browser) {
       const status = await page.evaluate(async u => (await fetch('/api/signup', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: u, password: 'synthetic-Library-Pass-77' }) })).status, 'syn_' + name);
       assert.equal(status, 201);
+      await page.evaluate(nick=>MA.accounts.api('nickname','PUT',{nick}),nick);
       await page.evaluate(([n, a]) => MA.app.setProfile({ nick: n, avatar: a }), [nick, avatar]);
       return page;
     }

@@ -5,6 +5,12 @@ MA.accounts = (() => {
   const t = (ko, en) => MA.lang.t(ko, en);
   const inviteToken = () => /^#invite=([0-9a-f]{64})$/.exec(location.hash)?.[1];
   const apiMessages = {
+    "다른 창에서 닉네임을 변경했어요. 새로고침해 주세요.": "Nickname changed in another tab. Refresh this page.",
+    "닉네임은 보이는 글자 1~20자로 입력하세요.": "Use 1–20 visible characters for your nickname.",
+    "닉네임은 변경 후 30일이 지나야 다시 바꿀 수 있어요.": "You can change your nickname once every 30 days.",
+    "닉네임을 설정해 주세요.": "Please choose a nickname.",
+    "이 닉네임은 사용할 수 없습니다.": "This nickname is unavailable.",
+    "해당 닉네임을 찾을 수 없어요.": "Nickname not found.",
     "아이디는 영문, 숫자, 밑줄 3~32자로 입력하세요.": "Use 3–32 English letters, digits or underscores for your username.",
     "요청이 많아요. 잠시 후 다시 시도하세요.": "Too many requests. Please try again later.",
     "로그인이 혼잡해요. 잠시 후 다시 시도하세요.": "Sign-in is busy. Please try again shortly.",
@@ -54,7 +60,11 @@ MA.accounts = (() => {
         throw Error(t("계정 서버에 연결할 수 없어요. 인터넷 연결과 사이트 주소를 확인해 주세요.", "Could not reach the account server. Check your connection and the site address."));
       }
       const result = await res.json();
-      if (res.ok && result && Object.hasOwn(result, 'user')) { known.user = result.user; known.profile = result.profile ?? null }
+      if (res.ok && result && Object.hasOwn(result, 'user')) { const old = known.user;
+        known.user = result.user; known.profile = result.profile ?? null;
+        if (old?.username !== known.user?.username || old?.nick !== known.user?.nick) {
+          if (MA.app?.map && MA.hub && document.getElementById('hub')) MA.hub.render(MA.app);
+        } }
       if (!res.ok) {
         const error = Error(Object.hasOwn(apiMessages, result.error) ? t(result.error, apiMessages[result.error]) : t("요청을 처리하지 못했어요. 다시 시도해 주세요.", "The request could not be completed. Please try again."));
         error.status = res.status;
@@ -91,7 +101,7 @@ MA.accounts = (() => {
   // The study summary that friends (and, if chosen, the ranking) see. Chapter progress never leaves.
   function snapshotOf(A) {
     const profile = MA.friends.profileOf(A.progress), g = A.map.game;
-    return { nick: profile.nick || t("탐험가", "Explorer"), title: g.titles.includes(A.progress.title) ? A.progress.title : '', level: A.map.level.level, totalXP: A.map.level.total };
+    return { nick: known.user?.nick || profile.nick || t("탐험가", "Explorer"), title: g.titles.includes(A.progress.title) ? A.progress.title : '', level: A.map.level.level, totalXP: A.map.level.total };
   }
   const same = (a, b) => a && b && a.nick === b.nick && a.title === b.title && a.level === b.level && a.totalXP === b.totalXP;
   // While a summary is shared, it follows the player's progress automatically, a moment after it changes.
@@ -142,11 +152,16 @@ MA.accounts = (() => {
       const name = input.value.trim(), mine = ++turn;
       say('');
       if (!name) return;
-      if (!/^[A-Za-z0-9_]{3,32}$/.test(name)) return say(t("영문, 숫자, 밑줄 3~32자로 입력하세요.", "Use 3–32 letters, digits or underscores."), 'bad');
+      if (!attrs.nickname && !/^[A-Za-z0-9_]{3,32}$/.test(name)) return say(t("영문, 숫자, 밑줄 3~32자로 입력하세요.", "Use 3–32 letters, digits or underscores."), 'bad');
       timer = setTimeout(async () => {
         say(t("확인 중…", "Checking…"));
         try {
-          const { available } = await checkName(name);
+          const { available } = attrs.nickname ? await api('nickname','POST',{nick:name}) : await checkName(name);
+          if (attrs.nickname) {
+            if (mine === turn) say(available ? t('사용할 수 있는 닉네임이에요.', 'This nickname is available.') :
+              t('이 닉네임은 사용할 수 없습니다.', 'This nickname is unavailable.'), available ? 'ok' : 'taken');
+            return;
+          }
           if (mine === turn) say(available ? t("사용할 수 있는 아이디예요.", "This username is available.") : t("이미 사용 중인 아이디예요.", "That username is already in use."), available ? 'ok' : 'taken');
         } catch (error) { if (mine === turn) say(error.message, 'bad') }
       }, 400);
@@ -165,13 +180,13 @@ MA.accounts = (() => {
       const game = new URL(where.url);
       game.hash = 'account';
       body.append(
-        h('p', null, t('가입하거나 아이디로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by username.')),
+        h('p', null, t('가입하거나 닉네임으로 친구를 추가하려면 계정 서버에서 지도를 여세요.', 'Open the game on the account server to sign up or add friends by nickname.')),
         h('a', { class: 'px-btn', href: game.href, rel: 'noreferrer' }, t('계정 서버에서 열기', 'Open game on account server')),
         h('small', null, game.host));
       return section;
     }
     if (where.kind === 'pages') {
-      body.append(h('p', null, t("이 지도에서는 친구 코드로 학습 기록을 주고받을 수 있어요. 계정 가입과 아이디로 친구 추가는 계정 서버 연결 후 열려요.", "Use friend codes below to exchange study summaries. Account signup and friend requests will be available once a game server is connected.")));
+      body.append(h('p', null, t("이 지도에서는 친구 코드로 학습 기록을 주고받을 수 있어요. 계정 가입과 닉네임으로 친구 추가는 계정 서버 연결 후 열려요.", "Use friend codes below to exchange study summaries. Account signup and friend requests will be available once a game server is connected.")));
       return section;
     }
     if (where.kind === 'local') {
@@ -190,6 +205,39 @@ MA.accounts = (() => {
       }));
     }
 
+    function nickField(label) {
+      const input = h('input', {name:'nick',type:'text',required:true,autocomplete:'nickname',maxlength:'40',
+        autocapitalize:'none',spellcheck:'false',placeholder:t('닉네임을 설정해 주세요','Choose a nickname')});
+      return [h('label',{class:'online-field'},label,input),nameHint(input,{nickname:true})];
+    }
+    function renameForm() {
+      const {nick,nextChange} = session.user;
+      if (nextChange > Date.now()) {
+        const date = new Date(nextChange).toLocaleString(t('ko-KR','en'));
+        return h('small',{id:'nextNickname'},t('다음 닉네임 변경 가능일 · ','Next nickname change · ')+date);
+      }
+      const form=h('form',{class:'online-form',id:'renameForm'},
+        nickField(nick?t('새 닉네임','New nickname'):t('닉네임을 설정해 주세요','Choose a nickname')),
+        h('small',null,t('친구가 이 이름으로 나를 찾을 수 있어요. 변경 후 30일 동안 다시 바꿀 수 없어요.',
+          'Friends can find you by this name. After a change you must wait 30 days to rename again.')),
+        submit(nick?t('닉네임 변경','Change nickname'):t('닉네임 설정','Set nickname')));
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const value=form.elements.nick.value.trim();
+        if (!value || value===nick || form.querySelector('[data-state=taken]')) return;
+        if (nick && !await confirmBox(t('닉네임 변경','Change nickname'),
+          t('“'+value+'”으로 변경할까요? 다음 변경은 30일 후에 가능해요.',
+            'Change to “'+value+'”? You can change it again in 30 days.'),t('변경','Change'))) return;
+        run(async()=>{
+          session=await api('nickname','PUT',{nick:value,previous:nick});
+          everyone=null;
+          board='friends';
+          await showSession();
+          return t('닉네임을 저장했어요.','Nickname saved.');
+        });
+      };
+      return nick ? h('details',{id:'renameDetails'},h('summary',null,t('닉네임 변경','Change nickname')),form) : form;
+    }
     let pending = false;
     async function run(action) {
       if (pending) return;
@@ -217,6 +265,7 @@ MA.accounts = (() => {
     }
     async function showSession() {
       if (!session.user) { auth(Boolean(inviteToken())); return }
+      if (!session.user.nick) { account(); return }
       lists = null;
       account();
       lists = await api('friends');
@@ -227,7 +276,7 @@ MA.accounts = (() => {
       const nameField = usernameInput(t("계정 아이디", "Username"), { autocomplete: 'username' });
       if (!signup && saved.on && saved.username) nameField.querySelector('input').value = saved.username;
       const form = h('form', { class: 'online-form' },
-        signup ? null : h('p', null, t("로그인하면 아이디로 친구를 추가하고 레벨 랭킹을 볼 수 있어요.", "Sign in to add friends by username and see the level ranking.")),
+        signup ? null : h('p', null, t("로그인하면 닉네임으로 친구를 추가하고 레벨 랭킹을 볼 수 있어요.", "Sign in to add friends by nickname and see the level ranking.")),
         nameField,
         signup ? nameHint(nameField.querySelector('input')) : null,
         h('label', { class: 'online-field' }, t("비밀번호", "Password"), h('input', {
@@ -236,7 +285,7 @@ MA.accounts = (() => {
         })),
         h('label', { class: 'toggle online-remember' }, h('input', { type: 'checkbox', name: 'remember', id: 'onlineRemember', checked: saved.on }),
           h('span', null, t("로그인 정보 기억하기", "Remember me"), h('small', null, t("아이디를 이 기기에 기억하고 30일 동안 로그인 상태를 유지해요. 끄면 브라우저를 닫을 때 로그아웃돼요.", "Keeps your username on this device and keeps you signed in for 30 days. Off, you are signed out when the browser closes.")))),
-        signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요. 친구는 이 아이디로 요청을 보낼 수 있어요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password. Friends can send requests to this username.")) : null,
+        signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요. 가입 후 닉네임을 정해 주세요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password. Choose a nickname after signup.")) : null,
         h('div', { class: 'row' }, submit(signup ? t("가입하기", "Sign up") : t("로그인", "Sign in")),
           (publicSignup || inviteToken()) ? button(signup ? t("로그인으로", "Back to sign in") : (publicSignup ? t("새 계정 만들기", "Create an account") : t("초대로 가입", "Join with an invitation")), () => { status.textContent = ''; auth(!signup) })
             : h('small', null, t("새 계정은 운영자에게 받은 초대 링크에서 만들 수 있어요.", "To create an account, open an invitation link from the site operator."))));
@@ -315,26 +364,39 @@ MA.accounts = (() => {
     function account() {
       const id = session.user.username;
       const snapshot = snapshotOf(A);
-      const search = h('form', { class: 'online-form online-add' },
-        usernameInput(t("친구의 계정 아이디", "Friend’s username"), { autocomplete: 'off', placeholder: t("예: math_friend", "e.g. math_friend") }), submit(t("친구 요청 보내기", "Send friend request")));
-      search.addEventListener('submit', e => {
+      const by = h('select',{'aria-label':t('친구 검색 방식','Find friends by')},
+        h('option',{value:'nick'},t('닉네임','Nickname')),h('option',{value:'username'},t('아이디','Username')));
+      const target = h('input',{type:'text',required:true,autocomplete:'off',autocapitalize:'none',spellcheck:'false'});
+      function mode() {
+        target.value='';
+        target.maxLength=by.value==='nick'?40:32;
+        target.placeholder=by.value==='nick'?t('친구의 닉네임','Friend’s nickname'):t('친구의 계정 아이디','Friend’s username');
+        target.setAttribute('aria-label',target.placeholder);
+      }
+      by.onchange=mode;
+      mode();
+      const search=h('form',{class:'online-form online-add'},by,target,submit(t('친구 요청 보내기','Send friend request')));
+      search.onsubmit=e=>{
         e.preventDefault();
-        run(async () => {
-          const name = search.elements.username.value.trim();
-          lists = await api('friends/requests', 'POST', { username: name });
+        run(async()=>{
+          const name=target.value.trim(), useNick=by.value==='nick';
+          lists=await api(useNick?'friends/by-nickname':'friends/requests','POST',useNick?{nick:name}:{username:name});
           account();
-          return t('@' + name.toLowerCase() + ' 님에게 친구 요청을 보냈어요.', 'Friend request sent to @' + name.toLowerCase() + '.');
+          return t(name+' 님에게 친구 요청을 보냈어요.', 'Friend request sent to '+name+'.');
         });
-      });
-      const nodes = [
-        h('div', { class: 'row' }, h('strong', null, '@' + id),
+      };
+      const identity = h('div', { class: 'row' }, h('strong', null, (session.user.nick || t('닉네임 미설정','No nickname'))+' · @' + id),
           button(t("새로고침", "Refresh"), () => run(async () => { everyone = null; await connect(); if (board === 'all') { everyone = await api('ranking'); account() } })),
           button(t("로그아웃", "Sign out"), () => run(async () => {
             await api('logout', 'POST', {}); session = null; lists = null; everyone = null; auth(false);
             return t("로그아웃했어요.", "Signed out.");
-          }))),
-        h('h4', null, t("아이디로 친구 추가", "Add a friend by username")),
-        h('small', null, t('친구에게 내 아이디 @' + id + ' 를 알려 주면 친구도 나를 추가할 수 있어요.', 'Give friends your username @' + id + ' so they can add you too.')),
+          })));
+      if (!session.user.nick) {
+        body.replaceChildren(identity,renameForm());
+        return;
+      }
+      const nodes = [identity,renameForm(),
+        h('h4', null, t('친구 추가','Add a friend')),
         search,
       ];
       if (lists) {
@@ -342,7 +404,7 @@ MA.accounts = (() => {
           nodes.push(h('h4', null, title + ' (' + lists[key].length + ')'));
           for (const entry of lists[key]) {
             const user = entry.username;
-            const row = h('div', { class: 'row online-person' }, h('span', null, '@' + user,
+            const row = h('div', { class: 'row online-person' }, h('span', null, (entry.nick?entry.nick+' · ':'')+'@' + user,
               key === 'friends' ? h('small', null, describe(entry.profile)) : null));
             if (key === 'incoming') row.append(friendAction(t("수락", "Accept"), 'friends/accept', 'POST', user), friendAction(t("거절", "Decline"), 'friends/reject', 'POST', user));
             if (key === 'outgoing') row.append(friendAction(t("요청 취소", "Cancel request"), 'friends/requests', 'DELETE', user));
@@ -362,7 +424,7 @@ MA.accounts = (() => {
       nodes.push(h('h4', null, t("내 레벨 공개", "Sharing my level")),
         h('p', null, t('공개되는 것: ', 'Shared: ') + describe(snapshot)),
         toggle('shareLevel', t("친구에게 내 레벨 공개", "Show my level to friends"),
-          t("닉네임·칭호·레벨·총 XP만 수락한 친구에게 보이고, 레벨이 오르면 자동으로 갱신돼요. 책과 장별 진도는 이 기기에만 있어요.", "Only your nickname, title, level and total XP are shown to accepted friends, and they update as you level up. Book and chapter progress stay on this device."),
+          t("닉네임은 친구 요청에도 보여요. 켜면 수락한 친구에게 칭호·레벨·총 XP를 함께 공개해요. 책과 장별 진도는 이 기기에만 있어요.", "Requests show your nickname. Sharing also shows accepted friends your title, level and XP. Book and chapter progress stay on this device."),
           Boolean(session.profile), on => run(async () => {
             if (on) await api('profile', 'PUT', { ...snapshot, share: true }); else await api('profile', 'DELETE', {});
             session.profile = known.profile; everyone = null;

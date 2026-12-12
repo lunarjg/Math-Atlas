@@ -474,7 +474,7 @@ MA.hub = (() => {
     if(hub.hidden)return;
     const lv=A.map.level, profile=MA.friends.profileOf(A.progress), g=A.map.game;
     const title=g.titles.includes(A.progress.title)?A.progress.title:null;
-    const nick=profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer');
+    const nick=MA.accounts.currentUser()?.nick||profile.nick||t('탐험가','Explorer');
     const badge=title?g.titleLabel(title):t('칭호 없음','No title');
     const go=(id,icon,label,click)=>h('button',{id,type:'button',class:'px-btn',onclick:click},
       h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),h('span',null,label));

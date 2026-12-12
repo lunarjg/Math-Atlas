@@ -152,7 +152,6 @@
       '<feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4" result="n"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>';
     logo.style.filter = 'url(#introRough)';
-    const subtitle = el('p', { class: 'intro-sub' });
     const card = el('div', { class: 'intro-card' });
     const bar = el('progress', { max: '100', value: '0' });
     const barLabel = el('span', { class: 'intro-foot-label' });
@@ -162,14 +161,13 @@
     const root = el('section', { id: 'intro', 'aria-labelledby': 'introLogo' },
       rough, world, fog('back'), symbols, fog('front'),
       el('div', { class: 'intro-corner' }, langButton, themeButton),
-      el('div', { class: 'intro-stage' }, el('header', { class: 'intro-head' }, logo, subtitle), card, foot));
+      el('div', { class: 'intro-stage' }, el('header', { class: 'intro-head' }, logo), card, foot));
     document.body.append(root);
     const loading = document.getElementById('loading');
     if (loading) loading.setAttribute('aria-hidden', 'true');
     const field = symbolField(symbols);
 
     function labels() {
-      subtitle.textContent = t('수학 전공서 지도', 'An atlas of mathematics books');
       langButton.textContent = t('English', '한국어');
       langButton.setAttribute('aria-label', t('Switch to English', '한국어로 보기'));
       const dark = document.documentElement.dataset.theme === 'dark';
@@ -246,7 +244,11 @@
           if (signup && invite) history.replaceState(history.state, '', location.pathname + location.search);
           state.user = session.user;
           state.values = {};
-          proceed();
+          if (!session.user.nick) {
+            f.reset();
+            card.removeAttribute('aria-busy');
+            show('nickname');
+          } else proceed();
         } catch (err) {
           f.inert = false; card.removeAttribute('aria-busy');
           go.textContent = signup ? t('가입', 'Sign up') : t('로그인', 'Sign in');
@@ -270,12 +272,51 @@
       ];
     }
 
+    // The account already exists. A failed claim or reload must never repeat signup.
+    function chooseNickname() {
+      const message=status();
+      const [label,nick]=input('nick',t('닉네임','Nickname'),{type:'text',autocomplete:'nickname',
+        maxlength:'40',required:true,autocapitalize:'none',spellcheck:'false'});
+      const hint=MA.accounts.nameHint(nick,{nickname:true,id:'intro-nick-hint',className:'intro-name-hint'});
+      const form=el('form',{class:'intro-form',novalidate:true},label,nick,hint,
+        el('button',{class:'intro-btn primary intro-go',type:'submit'},t('확인','Save')));
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        if (form.inert) return;
+        if (!nick.value.trim() || hint.dataset.state==='taken') {
+          message.textContent=hint.textContent || t('닉네임을 설정해 주세요.','Please choose a nickname.');
+          nick.focus();
+          return;
+        }
+        form.inert=true;
+        try {
+          const session=await MA.accounts.api('nickname','PUT',{nick:nick.value,previous:null});
+          state.user=session.user;
+          proceed();
+        } catch (err) {
+          form.inert=false;
+          message.textContent=err.message;
+          nick.focus();
+        }
+      };
+      return [
+        el('p',{class:'intro-welcome'},t('닉네임을 설정해 주세요','Choose a nickname')),
+        note(t('1~20자로 입력하세요. 이 이름으로 친구가 나를 찾을 수 있어요.',
+          'Use 1–20 characters. Friends can find you by this name.')),
+        form,message,
+        el('div',{class:'intro-links'},link(t('다른 계정으로 로그인','Use another account'),async()=>{
+          try { await MA.accounts.logout(); state.user=null; show('signin') } catch(err) { message.textContent=err.message }
+        }))
+      ];
+    }
+
     function views() {
       const where = MA.accounts.access();
       switch (state.view) {
         case 'checking': return [el('p', { class: 'intro-note', role: 'status' }, t('계정 서버에 연결하는 중…', 'Connecting to the account server…')), el('div', { class: 'intro-links' }, guest())];
         case 'signin': return form(false);
         case 'signup': return form(true);
+        case 'nickname': return chooseNickname();
         case 'welcome': {
           const message = status();
           return [
@@ -336,7 +377,7 @@
         if (state.entered) return;
         state.publicSignup = session.registrationMode === 'public';
         state.user = session.user || null;
-        show(state.user ? 'welcome' : MA.accounts.inviteToken() ? 'signup' : 'signin');
+        show(state.user ? (state.user.nick ? 'welcome' : 'nickname') : MA.accounts.inviteToken() ? 'signup' : 'signin');
       } catch (err) {
         if (state.entered) return;
         state.error = err.message;

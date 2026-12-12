@@ -388,7 +388,7 @@ MA.ui = (() => {
       MA.accounts.panel(A),
       h('h3', null, tr('내 프로필', 'My profile')),
       h('div', { class: 'row' }, avatar(pr.avatar),
-        h('label', { for: 'nickInput' }, tr('닉네임', 'Nickname')),
+        h('label', { for: 'nickInput' }, MA.accounts.access().kind==='server'?tr('오프라인 카드 이름','Offline card name'):tr('닉네임','Nickname')),
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
       h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
       codes(h('div', { class: 'row' }, h('button', { class: 'px-btn primary', type: 'button', id: 'shareBtn', onclick: () => A.openShare() }, tr('내 카드 공유', 'Share my card'))),

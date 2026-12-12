@@ -14,7 +14,9 @@ Registration is public by default. From the ordinary site URL, visitors sign up 
 screen (or under **동료 → 새 계정 만들기**) with a username and password. The sign-up form says
 while typing whether the username is free (`POST /api/username`, case-insensitive, limited to
 120 checks per address every 15 minutes); the server checks again when the account is created.
-After signup they can enter a friend's username to send a request. The recipient can accept
+After signup a separate screen asks for a unique nickname. Returning users without one
+resume there. A duplicate does not require registering again. Players send requests by
+exact nickname or username. The recipient can accept
 under **받은 요청**. To restrict signup, set `ATLAS_REGISTRATION=invite` and restart the server.
 Set it to `public` to reopen registration.
 Existing accounts can sign in under either setting.
@@ -25,18 +27,32 @@ link to the person you want to invite. It opens the signup form directly and exp
 days. Opening the link leaves it usable until one account successfully registers. Anyone who
 receives a forwarded link can use it first. The operator issues links from the server shell.
 
-Visitors can play on the ordinary map URL. Signed-in players add friends by username at the top
+Visitors can play on the ordinary map URL. Signed-in players add friends by nickname or username at the top
 of **동료**; friend codes stay available below for play without an account. **설정 → 계정** shows
 who is signed in and signs out, which returns to the title screen. The session cookie lasts 30
 days, so a reload keeps the player signed in.
 New accounts have an empty friends list. Chapter history and progress backups are stored in the
 player's browser.
 
+### Account nicknames
+
+The server stores one name per account in SQLite, separately from offline cards and
+level sharing. Availability uses `POST /api/nickname`. Saving uses authenticated
+`PUT /api/nickname` with `nick` and the last seen `previous` name (null on first setup).
+Claims are atomic. Names use 1–20 visible characters, NFKC normalization, collapsed
+spaces and a lowercase lookup key. Initial setup does not consume a change. A successful
+rename releases the old name and starts a 30-day cooldown. Pending requests and existing
+friendships reference account IDs and survive a rename.
+
+Requests and friends show nickname and username even if level sharing is off.
+The shared reading room shows the nickname without a username. Nickname requests use
+`POST /api/friends/by-nickname` with `nick`. The username endpoint remains available.
+
 ### Level sharing and the ranking
 
 Both are opt-in, under **동료 → 내 레벨 공개**:
 
-- **친구에게 내 레벨 공개** shares the nickname, title, level and total XP with accepted friends.
+- **친구에게 내 레벨 공개** shares the title, level and total XP with accepted friends.
   While it is on, the summary follows the player's progress automatically (a moment after each
   change, from the device being played). Turning it off deletes the shared summary.
 - **전체 랭킹에 참여** also lists the player in the ranking that every signed-in player can see

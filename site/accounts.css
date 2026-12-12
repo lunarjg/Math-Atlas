@@ -19,3 +19,7 @@
 .name-hint[data-state="taken"], .name-hint[data-state="bad"] { color: var(--accent) }
 .code-friends { margin-top: 12px; border-top: 2px solid var(--ink); padding-top: 4px }
 .code-friends > summary { min-height: 44px; display: flex; align-items: center }
+#renameDetails summary { cursor:pointer; min-height:44px; display:list-item; padding:10px 0 }
+.online-form :is(input[type=text],select) { width:100%; min-width:0; min-height:44px }
+.online-form { grid-template-columns:minmax(0,1fr) }
+#nextNickname { display:block; overflow-wrap:anywhere }

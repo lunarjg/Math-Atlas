@@ -12,7 +12,7 @@
   let intro = null;
 
   function shellLabels() {
-    document.title = t('Math Atlas · 수학 전공서 지도', 'Math Atlas · Mathematics book map');
+    document.title = 'Math Atlas';
     const tools = [
       ['btnQuests', '퀘스트', 'Quests', ' (Q)'], ['btnShelf', '책장', 'Bookshelf', ' (B)'],
       ['btnList', '목록', 'Fields', ' (L)'], ['btnFriends', '동료', 'Friends', ' (F)'],
@@ -31,7 +31,7 @@
     document.querySelector('label[for="search"]').textContent = t('책, 저자, 장 제목, 분야 검색', 'Search books, authors, chapters, or fields');
     $('map').setAttribute('aria-roledescription', t('지도', 'map'));
     const labels = [
-      ['map', '수학 전공서 지도. 분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다.', 'Mathematics atlas. Fields are regions and books are towns. Explore using the field list.'],
+      ['map', '분야는 지방, 책은 마을입니다. 아래 분야 목록으로도 둘러볼 수 있습니다.', 'Fields are regions and books are towns. Explore using the field list.'],
       ['hud', '레벨', 'Level'], ['xpbar', '다음 레벨까지의 경험치', 'XP toward next level'],
       ['tutorialCard', '튜토리얼', 'Tutorial'], ['tools', '도구', 'Tools'],
       ['zoomIn', '확대 (+)', 'Zoom in (+)'], ['zoomOut', '축소 (−)', 'Zoom out (−)'],

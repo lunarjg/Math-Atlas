@@ -163,9 +163,15 @@ export function openLibrary(store, options = {}) {
     return { studied: 0, active: row.active_since };
   }
 
+  function rename(id, nick) {
+    const row = stmt('UPDATE library_seats SET nick=? WHERE user_id=? RETURNING room').get(nick,id);
+    if (row) changed(row.room);
+  }
   function join(user, data) {
     const room = roomOf(data.room);
     const c = card(data, false);
+    if (!user.nick) throw new HttpError(409, '닉네임을 설정해 주세요.');
+    c.nick = user.nick;
     limit('library-join:' + user.id, 120, 10 * 60000);
     expire();
     const now = Date.now(), conn = randomBytes(16).toString('hex');
@@ -212,6 +218,7 @@ export function openLibrary(store, options = {}) {
     // Every update is pushed to the whole room, so a client cannot make the room busy for others.
     limit('library-update:' + user.id, 120, 60000);
     const c = card(data, true);
+    if ('nick' in c) c.nick = user.nick;
     const now = Date.now();
     const sets = [], args = [];
     for (const [key, column] of [['nick', 'nick'], ['avatar', 'avatar'], ['level', 'level'], ['book', 'book'], ['chapter', 'chapter'], ['title', 'title']]) {
@@ -280,6 +287,6 @@ export function openLibrary(store, options = {}) {
     for (const id of [...streams.keys()]) endStream(id, 'closing');
   }
   store.onClose(() => { closed = true; clearInterval(sweeper); clearInterval(pinger); if (flushing) clearImmediate(flushing); closeAll(); });
-  return { join, heartbeat, update, leave, befriend, events, snapshot, expire, closeAll, revokeInvalidStreams,
+  return { rename, join, heartbeat, update, leave, befriend, events, snapshot, expire, closeAll, revokeInvalidStreams,
     streams: () => streams.size, rooms: Object.keys(rooms), KEYS: PROFILE_KEYS };
 }

@@ -139,6 +139,10 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         res.setHeader('Set-Cookie',cookie(fresh,remember));
         return json(res,route==='POST /api/signup'?201:200,store.session(store.getUser(fresh)));
       }
+      if (route==='POST /api/nickname') {
+        const {nick}=await body(req,['nick']);
+        return json(res,200,{available:store.nicknameFree(nick,clientIp(req))});
+      }
       if (route==='POST /api/username') {
         const data=await body(req,['username']);
         return json(res,200,{available:store.usernameFree(data.username,clientIp(req))});
@@ -151,6 +155,17 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         return json(res,200,store.session(null));
       }
       if (!user) throw new HttpError(401,'로그인해 주세요.');
+      if (route==='PUT /api/nickname') {
+        const {nick,previous}=await body(req,['nick'],['previous']);
+        store.changeNickname(user.id,nick,previous);
+        const session=store.session(user);
+        library.rename(user.id,session.user.nick);
+        return json(res,200,session);
+      }
+      if (route==='POST /api/friends/by-nickname') {
+        const {nick}=await body(req,['nick']);
+        return json(res,200,store.changeTie(user.id,nick,'request',true));
+      }
       if (route==='GET /api/library/events') {
         // EventSource cannot send an Origin header; browsers that label requests must say same-origin.
         const site=req.headers['sec-fetch-site'];

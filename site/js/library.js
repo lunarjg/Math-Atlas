@@ -431,7 +431,7 @@ MA.library = (() => {
     function medal(who) { return h('span', { class: 'atlas-medal', 'data-rarity': rarity(who) }, describe(who)) }
     function myCard() {
       const pr = MA.friends.profileOf(A.progress);
-      return { nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, level: null, title: A.map.game.titles.includes(A.progress.title) ? A.progress.title : null,
+      return { nick: MA.accounts.currentUser()?.nick || pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, level: null, title: A.map.game.titles.includes(A.progress.title) ? A.progress.title : null,
         book: null, chapter: null,
         friendRequests: L.prefs.friendRequests, paused: !MA.study.session?.running };
     }
@@ -652,7 +652,7 @@ MA.library = (() => {
         push(key === 'showBook' ? { book: c.book, chapter: c.chapter } : key === 'showLevel' ? { level: c.level } : { friendRequests: c.friendRequests });
         render();
       } }), label);
-      const nick = h('input', { type: 'text', maxlength: '20', value: MA.friends.profileOf(A.progress).nick, 'aria-label': t('닉네임', 'Nickname'), onchange: e => {
+      const nick = h('input', { type: 'text', maxlength: '20', readOnly:!!MA.accounts.currentUser()?.nick, value: MA.accounts.currentUser()?.nick || MA.friends.profileOf(A.progress).nick, 'aria-label': t('닉네임', 'Nickname'), onchange: e => {
         A.setProfile({ nick: MA.friends.cleanText(e.target.value, 20) });
         push({ nick: myCard().nick }); render();
       } });

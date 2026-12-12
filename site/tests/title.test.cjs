@@ -86,6 +86,7 @@ async function main() {
       await page.getByRole('button', { name: '새 계정 만들기' }).click();
       await page.locator('#intro-confirm').waitFor();
       check(await page.locator('#intro-password').getAttribute('autocomplete') === 'new-password', 'sign-up asks for a new password');
+      check(!await page.locator('#intro-nick').count(), 'signup only asks for credentials');
       await page.fill('#intro-username', 'title_alice');
       await page.waitForFunction(() => document.getElementById('intro-name-hint')?.dataset.state === 'ok');
       check(/사용할 수 있는/.test(await page.locator('#intro-name-hint').textContent()), 'sign-up says a free username is available');
@@ -98,6 +99,14 @@ async function main() {
       await page.click('.intro-go');
       check(/달라/.test(await page.locator('.intro-status').textContent()), 'mismatched passwords are refused');
       await page.fill('#intro-confirm', PASSWORD);
+      await page.click('.intro-go');
+      await page.locator('#intro-nick').waitFor();
+      check(!await page.locator('#intro-password').count(),'nickname follows successful signup');
+      await shot(page,'choose-nickname');
+      await page.reload();
+      await page.locator('#intro-nick').waitFor();
+      await page.fill('#intro-nick','적분여행자');
+      await page.waitForSelector('#intro-nick-hint[data-state=ok]');
       await page.click('.intro-go');
       await gone(page); await ready(page);
       check(!await page.evaluate(() => document.getElementById('game').inert), 'signing up enables the game');
@@ -197,6 +206,8 @@ async function main() {
       await page.fill('#intro-password', PASSWORD);
       await page.fill('#intro-confirm', PASSWORD);
       await page.click('.intro-go');
+      await page.fill('#intro-nick','조합왕');
+      await page.click('.intro-go');
       await gone(page); await ready(page);
       check(!(await page.evaluate(() => location.hash)), 'the invitation is removed from the address after sign-up');
       check(await page.locator('#panel').isHidden(), 'no friends panel opens after an invited sign-up');
@@ -225,7 +236,7 @@ async function main() {
       await page.locator('.intro-card[data-view="start"]').waitFor();
       check(!await page.locator('#intro input').count(), 'an offline copy shows no sign-in fields');
       await page.getByRole('button', { name: 'Switch to English' }).click();
-      check(await page.evaluate(() => document.documentElement.lang) === 'en' && /atlas/i.test(await page.locator('.intro-sub').textContent()), 'the title switches to English');
+      check(await page.evaluate(() => document.documentElement.lang) === 'en' && await page.title()==='Math Atlas' && !await page.locator('.intro-sub').count(), 'the title switches to English');
       await page.getByRole('button', { name: 'Switch to dark mode' }).click();
       check(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'the title switches to dark mode');
       await page.locator('.intro-world.shown').waitFor({ timeout: 90000 });

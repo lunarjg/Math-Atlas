@@ -1,3 +1,17 @@
+## Account nicknames (2026-12-12)
+
+- Registration still takes credentials only. Successful signup opens nickname setup.
+  Existing users without a nickname resume setup after login or reload. The browser
+  tab and sign-in screen show Math Atlas without a subtitle in both languages.
+- The account server creates an additive `account_names` table. Keep the previous
+  persistent SQLite file. Offline names remain local. Initial setup is free, then
+  each successful change starts a 30-day cooldown. See [server notes](server/README.md).
+- Friends accepts nickname or username. Requests and reading-room presence reflect
+  renames. Sharing XP and joining the ranking remain separate choices.
+- Validate with Node 24 server and library tests plus Chromium title, public/invite
+  accounts and library tests. GitHub Pages serves the static game. The Oracle Node
+  service needs the same revision for account changes.
+
 ## Chapter dungeons and boss encounters (2026-12-12)
 
 `feature/atlas-battles` starts at development `8e2489c`. It adapts only the rules and tests

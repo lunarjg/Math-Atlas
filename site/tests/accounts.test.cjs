@@ -47,22 +47,28 @@ async function main() {
       }
       await page.getByLabel('계정 아이디').fill(user);
       await expectText(page, '사용할 수 있는 아이디예요.');
+      assert.equal(await page.locator('.online-form [name=nick]').count(),0);
       await page.getByLabel('비밀번호').fill(password);
       await btn(page, '가입하기').click();
       await expectText(page, '가입했어요.');
+      await page.locator('#renameForm input').fill(user==='test_alice'?'수학앨리스':'수학밥');
+      await expectText(page,'사용할 수 있는 닉네임이에요.');
+      await page.click('#renameForm button');
+      await expectText(page,'닉네임을 저장했어요.');
       assert.equal(new URL(page.url()).hash, '');
     }
     await Promise.all([signup(alice, 'test_alice'), signup(bob, 'test_bob')]);
     // The username check sees the new accounts, whatever the letter case.
     const taken = await alice.evaluate(() => MA.accounts.checkName('TEST_BOB'));
     assert.equal(taken.available, false);
-    const send = async () => {
-      await alice.getByLabel('친구의 계정 아이디').fill('test_bob');
+    const send = async (byId=false) => {
+      if (byId) await alice.locator('.online-add select').selectOption('username');
+      await alice.getByLabel(byId?'친구의 계정 아이디':'친구의 닉네임').fill(byId?'test_bob':'수학밥');
       await btn(alice, '친구 요청 보내기').click();
       await expectText(alice, '보낸 요청 (1)');
     };
     const refresh = page => btn(page, '새로고침').click();
-    await send();
+    await send(true);
     await btn(alice, '요청 취소').click();
     await expectText(alice, '보낸 요청 (0)');
     await send();
@@ -87,12 +93,25 @@ async function main() {
     await refresh(bob);
     await bob.locator('.online-person small', { hasText: '0 XP' }).waitFor();
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
-    // A shared summary follows the player: a new nickname reaches friends without sharing again.
-    await alice.evaluate(() => MA.app.setProfile({ nick: 'Synthetic Alice' }));
-    const auto = await alice.waitForResponse(r => r.url().endsWith('/api/profile') && r.request().method() === 'PUT' && r.request().postDataJSON().nick === 'Synthetic Alice');
-    assert.equal(auto.request().postDataJSON().share, undefined, 'automatic updates cannot create a profile');
+    // The registered name is independent of the offline card and changes via a confirmed operation.
+    await alice.click('#renameDetails summary');
+    await alice.fill('#renameForm input','수학밥');
+    await expectText(alice,'이 닉네임은 사용할 수 없습니다.');
+    await alice.fill('#renameForm input','Synthetic Alice');
+    await expectText(alice,'사용할 수 있는 닉네임이에요.');
+    await alice.click('#renameForm button');
+    await alice.click('#dialogWrap [data-dialog=true]');
+    await alice.locator('#nextNickname').waitFor();
+    await alice.evaluate(()=>MA.app.setProfile({nick:'기기 전용'}));
+    await alice.locator('#nextNickname').waitFor();
+    assert.equal(await alice.evaluate(()=>MA.accounts.currentUser().nick),'Synthetic Alice');
+    const autoPromise=alice.waitForResponse(r=>r.url().endsWith('/api/profile') && r.request().method()==='PUT');
+    await alice.evaluate(()=>MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1)));
+    const auto=await autoPromise;
+    assert.equal(auto.request().postDataJSON().share,undefined);
+    assert.equal(auto.request().postDataJSON().nick,'Synthetic Alice');
     await refresh(bob);
-    await bob.locator('.online-person small', { hasText: 'Synthetic Alice' }).waitFor();
+    await bob.locator('.online-person small',{hasText:'Synthetic Alice'}).waitFor();
     // The ranking for everyone lists only players who joined it.
     await btn(bob, '전체').click();
     await expectText(bob, '아직 전체 랭킹에 참여한 사람이 없어요.');
