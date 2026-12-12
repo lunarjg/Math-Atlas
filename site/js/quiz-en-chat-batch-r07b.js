@@ -1060,5 +1060,387 @@ MA.quizEnglish.register({
       "Yes",
       "It is possible when \\(x\\ne y\\)."
     ]
+  },
+  "next.foundation-set.q08": {
+    "source": [
+      "transitive sets A,B의 union A∪B는 transitive인가?",
+      "원소들의 원소가 원래 집합에 포함된다.",
+      "그렇다",
+      "아니다",
+      "A=B일 때만"
+    ],
+    "en": [
+      "Is the union \\(A\\cup B\\) of two transitive sets A and B transitive?",
+      "The elements of their elements belong to the original sets.",
+      "Yes",
+      "No",
+      "Only if \\(A=B\\)"
+    ]
+  },
+  "next.holomorphic.q01": {
+    "source": [
+      "complex differentiability at z의 정의는?",
+      "모든 complex direction에서 같은 극한이다.",
+      "h→0 complex h에서 (f(z+h)−f(z))/h의 극한 존재",
+      "real h에서만 극한 존재",
+      "f가 continuous면 충분"
+    ],
+    "en": [
+      "What is the definition of complex differentiability at z?",
+      "The limit is the same along every complex direction.",
+      "The limit of \\((f(z+h)-f(z))/h\\) exists as complex h tends to zero.",
+      "The limit exists only for real h.",
+      "Continuity of f is sufficient."
+    ]
+  },
+  "next.holomorphic.q02": {
+    "source": [
+      "holomorphic function on open U의 조건은?",
+      "open domain 전체에서 복소미분가능하다.",
+      "U의 모든 점에서 complex differentiable",
+      "한 점에서만 differentiable",
+      "f가 real-valued"
+    ],
+    "en": [
+      "When is a function holomorphic on an open set U?",
+      "It is complex differentiable throughout the open domain.",
+      "It is complex differentiable at every point of U.",
+      "It is differentiable at only one point.",
+      "It is real-valued."
+    ]
+  },
+  "next.holomorphic.q03": {
+    "source": [
+      "biholomorphism의 조건은?",
+      "complex manifolds의 isomorphism이다.",
+      "bijective holomorphic map with holomorphic inverse",
+      "bijective continuous map만",
+      "항상 linear map"
+    ],
+    "en": [
+      "What are the conditions for a biholomorphism?",
+      "It is an isomorphism of complex manifolds.",
+      "A bijective holomorphic map with a holomorphic inverse",
+      "Only a bijective continuous map",
+      "Always a linear map"
+    ]
+  },
+  "next.holomorphic.q04": {
+    "source": [
+      "open U에서 C¹ real functions u,v에 대해 f=u+iv가 holomorphic이기 위한 조건은?",
+      "Cauchy–Riemann equations이다.",
+      "u_x=v_y, u_y=−v_x",
+      "u_x=−v_y, u_y=v_x",
+      "u=v"
+    ],
+    "en": [
+      "For real-valued \\(C^1\\) functions u and v on an open set U, when is \\(f=u+iv\\) holomorphic?",
+      "These are the Cauchy–Riemann equations.",
+      "\\(u_x=v_y\\), \\(u_y=-v_x\\)",
+      "\\(u_x=-v_y\\), \\(u_y=v_x\\)",
+      "\\(u=v\\)"
+    ]
+  },
+  "next.holomorphic.q05": {
+    "source": [
+      "f(z)=z³−2z의 z=2에서 derivative는?",
+      "3·4−2이다."
+    ],
+    "en": [
+      "What is the derivative of \\(f(z)=z^3-2z\\) at \\(z=2\\)?",
+      "It is \\(3\\cdot4-2\\)."
+    ]
+  },
+  "next.holomorphic.q06": {
+    "source": [
+      "f(z)=conj(z)가 complex differentiable인 점은?",
+      "real과 imaginary 방향 quotient가 1,−1이다.",
+      "없다",
+      "원점만",
+      "모든 점"
+    ],
+    "en": [
+      "At which points is \\(f(z)=\\overline z\\) complex differentiable?",
+      "The difference quotients along the real and imaginary directions are 1 and −1, respectively.",
+      "None",
+      "Only the origin",
+      "Every point"
+    ]
+  },
+  "next.holomorphic.q07": {
+    "source": [
+      "connected domain의 real-valued holomorphic function은?",
+      "Cauchy–Riemann으로 모든 partial derivatives가 0이다.",
+      "constant",
+      "항상 nonconstant",
+      "항상 zero만"
+    ],
+    "en": [
+      "What can be said about a real-valued holomorphic function on a connected domain?",
+      "By the Cauchy–Riemann equations, all partial derivatives vanish.",
+      "It is constant.",
+      "It is always nonconstant.",
+      "It is always identically zero."
+    ]
+  },
+  "next.holomorphic.q08": {
+    "source": [
+      "f(z)=e^z의 derivative가 0인 점이 존재하는가?",
+      "f'=e^z≠0이다.",
+      "아니다",
+      "그렇다",
+      "z=0만"
+    ],
+    "en": [
+      "Is there any point at which the derivative of \\(f(z)=e^z\\) vanishes?",
+      "\\(f'=e^z\\ne0\\).",
+      "No",
+      "Yes",
+      "Only \\(z=0\\)"
+    ]
+  },
+  "next.separation.q01": {
+    "source": [
+      "T₁ space의 표준 정의 중 하나는?",
+      "두 distinct points를 각각 open neighborhood로 구분한다.",
+      "모든 singleton이 closed",
+      "모든 singleton이 open",
+      "모든 subset이 compact"
+    ],
+    "en": [
+      "What is one standard definition of a \\(T_1\\) space?",
+      "Two distinct points can each be distinguished from the other by an open neighborhood.",
+      "Every singleton is closed.",
+      "Every singleton is open.",
+      "Every subset is compact."
+    ]
+  },
+  "next.separation.q02": {
+    "source": [
+      "Hausdorff (T₂) space의 조건은?",
+      "두 점을 open sets로 분리한다.",
+      "distinct points가 disjoint open neighborhoods를 가짐",
+      "각 점이 dense",
+      "모든 open set이 closed"
+    ],
+    "en": [
+      "What is the defining condition for a Hausdorff (\\(T_2\\)) space?",
+      "Two points are separated by open sets.",
+      "Distinct points have disjoint open neighborhoods.",
+      "Every point is dense.",
+      "Every open set is closed."
+    ]
+  },
+  "next.separation.q03": {
+    "source": [
+      "T₀ space의 조건은?",
+      "topological distinguishability이다.",
+      "distinct points 중 한 점만 포함하는 open set 존재",
+      "두 disjoint neighborhoods가 반드시 존재",
+      "모든 singleton이 open"
+    ],
+    "en": [
+      "What is the defining condition for a \\(T_0\\) space?",
+      "It is topological distinguishability.",
+      "For any two distinct points, there is an open set containing exactly one of them.",
+      "There must be two disjoint neighborhoods of any two distinct points.",
+      "Every singleton is open."
+    ]
+  },
+  "next.separation.q04": {
+    "source": [
+      "Hausdorff space에서 수렴하는 수열의 극한은?",
+      "disjoint neighborhoods로 모순을 얻는다.",
+      "유일",
+      "항상 두 개",
+      "항상 모든 점"
+    ],
+    "en": [
+      "What can be said about the limit of a convergent sequence in a Hausdorff space?",
+      "Disjoint neighborhoods yield a contradiction if there are two distinct limits.",
+      "It is unique.",
+      "There are always two limits.",
+      "Every point is always a limit."
+    ]
+  },
+  "next.separation.q05": {
+    "source": [
+      "Sierpiński space X={0,1}, topology {∅,{1},X}는 T₀인가?",
+      "{1}이 두 점을 구분한다.",
+      "그렇다",
+      "아니다",
+      "discrete일 때만"
+    ],
+    "en": [
+      "Is the Sierpiński space \\(X=\\{0,1\\}\\) with topology \\(\\{\\varnothing,\\{1\\},X\\}\\) a \\(T_0\\) space?",
+      "The set \\(\\{1\\}\\) distinguishes the two points.",
+      "Yes",
+      "No",
+      "Only when the topology is discrete"
+    ]
+  },
+  "next.separation.q06": {
+    "source": [
+      "같은 Sierpiński space는 T₁인가?",
+      "{1}이 closed가 아니다.",
+      "아니다",
+      "그렇다",
+      "Hausdorff이면서 T₁"
+    ],
+    "en": [
+      "Is the same Sierpiński space a \\(T_1\\) space?",
+      "\\(\\{1\\}\\) is not closed.",
+      "No",
+      "Yes",
+      "It is both Hausdorff and \\(T_1\\)."
+    ]
+  },
+  "next.separation.q07": {
+    "source": [
+      "무한집합의 cofinite topology는 T₁이면서 Hausdorff가 아닌가?",
+      "nonempty open sets는 항상 intersect한다.",
+      "그렇다",
+      "아니다",
+      "finite set에서도 항상 그렇다"
+    ],
+    "en": [
+      "Is the cofinite topology on an infinite set \\(T_1\\) but not Hausdorff?",
+      "Nonempty open sets always intersect.",
+      "Yes",
+      "No",
+      "This is always true even on finite sets."
+    ]
+  },
+  "next.separation.q08": {
+    "source": [
+      "discrete space에서 distinct points의 disjoint open neighborhoods로 쓸 수 있는 것은?",
+      "모든 singleton이 open이다.",
+      "각 singleton",
+      "전체 X 두 개",
+      "공집합 두 개"
+    ],
+    "en": [
+      "In a discrete space, which disjoint open neighborhoods can be used for two distinct points?",
+      "Every singleton is open.",
+      "The singleton of each point",
+      "Two copies of the entire space X",
+      "Two copies of the empty set"
+    ]
+  },
+  "next.cyclotomic.q01": {
+    "source": [
+      "primitive nth root of unity의 조건은?",
+      "더 작은 positive exponent에서 1이 되지 않는다.",
+      "multiplicative order가 정확히 n",
+      "n제곱이 1이면 모두 primitive",
+      "실수 root만"
+    ],
+    "en": [
+      "What is the defining condition for a primitive nth root of unity?",
+      "No smaller positive power is 1.",
+      "Its multiplicative order is exactly n.",
+      "Every root whose nth power is 1 is primitive.",
+      "Only real roots"
+    ]
+  },
+  "next.cyclotomic.q02": {
+    "source": [
+      "nth cyclotomic polynomial Φ_n의 roots는?",
+      "order가 정확히 n인 roots의 monic product이다.",
+      "primitive nth roots of unity",
+      "모든 nth roots 항상",
+      "모든 roots of x^n+1"
+    ],
+    "en": [
+      "What are the roots of the nth cyclotomic polynomial \\(\\Phi_n\\)?",
+      "It is the monic product over the roots of exact order n.",
+      "The primitive nth roots of unity",
+      "Always all nth roots of unity",
+      "All roots of \\(x^n+1\\)"
+    ]
+  },
+  "next.cyclotomic.q03": {
+    "source": [
+      "cyclotomic field Q(ζ_n)는 무엇인가?",
+      "root of unity가 생성하는 number field이다.",
+      "primitive nth root를 Q에 adjoint한 field",
+      "real numbers 전체",
+      "n원소 finite field"
+    ],
+    "en": [
+      "What is the cyclotomic field \\(\\mathbb Q(\\zeta_n)\\)?",
+      "It is the number field generated by a root of unity.",
+      "The field obtained by adjoining a primitive nth root of unity to \\(\\mathbb Q\\)",
+      "The field of all real numbers",
+      "A finite field with n elements"
+    ]
+  },
+  "next.cyclotomic.q04": {
+    "source": [
+      "cyclotomic extension Q(ζ_n)/Q의 degree 공식은?",
+      "cyclotomic polynomial의 irreducibility이다.",
+      "φ(n)",
+      "n 항상",
+      "n−1 항상"
+    ],
+    "en": [
+      "What is the formula for the degree of the cyclotomic extension \\(\\mathbb Q(\\zeta_n)/\\mathbb Q\\)?",
+      "It follows from the irreducibility of the cyclotomic polynomial.",
+      "\\(\\varphi(n)\\)",
+      "Always n",
+      "Always \\(n-1\\)"
+    ]
+  },
+  "next.cyclotomic.q05": {
+    "source": [
+      "Φ₈(x)는?",
+      "primitive eighth roots는 x⁴=−1의 네 roots이다.",
+      "x⁴+1",
+      "x⁸−1",
+      "x⁴−1"
+    ],
+    "en": [
+      "What is \\(\\Phi_8(x)\\)?",
+      "The primitive eighth roots of unity are the four roots of \\(x^4=-1\\).",
+      "\\(x^4+1\\)",
+      "\\(x^8-1\\)",
+      "\\(x^4-1\\)"
+    ]
+  },
+  "next.cyclotomic.q06": {
+    "source": [
+      "[Q(ζ₁₂):Q]는?",
+      "φ(12)=4이다."
+    ],
+    "en": [
+      "What is \\([\\mathbb Q(\\zeta_{12}):\\mathbb Q]\\)?",
+      "\\(\\varphi(12)=4\\)."
+    ]
+  },
+  "next.cyclotomic.q07": {
+    "source": [
+      "Q(ζ₈)의 maximal real subfield의 degree over Q는?",
+      "complex conjugation의 fixed field index는 2이다."
+    ],
+    "en": [
+      "What is the degree over \\(\\mathbb Q\\) of the maximal real subfield of \\(\\mathbb Q(\\zeta_8)\\)?",
+      "The fixed field of complex conjugation has index 2 in the cyclotomic field."
+    ]
+  },
+  "next.cyclotomic.q08": {
+    "source": [
+      "Φ₆(x)는?",
+      "primitive sixth roots의 sum은 1, product는 1이다.",
+      "x²−x+1",
+      "x²+x+1",
+      "x²−1"
+    ],
+    "en": [
+      "What is \\(\\Phi_6(x)\\)?",
+      "The primitive sixth roots have sum 1 and product 1.",
+      "\\(x^2-x+1\\)",
+      "\\(x^2+x+1\\)",
+      "\\(x^2-1\\)"
+    ]
   }
 });
