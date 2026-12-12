@@ -1520,5 +1520,363 @@ MA.quizEnglish.register({
       "N(0,(t−s)²)",
       "Always 0"
     ]
+  },
+  "next.brownian.q02": {
+    "source": [
+      "Brownian motion의 sample path 조건은?",
+      "continuous modification을 표준으로 취한다.",
+      "거의 확실하게 continuous",
+      "거의 확실하게 differentiable",
+      "항상 piecewise constant"
+    ],
+    "en": [
+      "What is the sample path condition for Brownian motion?",
+      "A continuous modification is taken as standard.",
+      "Almost surely continuous",
+      "Almost surely differentiable",
+      "Always piecewise constant"
+    ]
+  },
+  "next.brownian.q03": {
+    "source": [
+      "Brownian motion의 independent increments란?",
+      "increments에 관한 독립성이다.",
+      "서로 겹치지 않는 시간구간의 increments가 독립",
+      "모든 B_t들이 독립",
+      "B_t가 시간에 무관"
+    ],
+    "en": [
+      "What does it mean for Brownian motion to have independent increments?",
+      "The independence concerns the increments.",
+      "Increments over nonoverlapping time intervals are independent",
+      "All B_t are independent",
+      "B_t is independent of time"
+    ]
+  },
+  "next.brownian.q04": {
+    "source": [
+      "standard Brownian motion의 covariance Cov(B_s,B_t)는?",
+      "공통 increment의 variance이다.",
+      "min(s,t)",
+      "max(s,t)",
+      "st"
+    ],
+    "en": [
+      "What is the covariance Cov(B_s,B_t) of standard Brownian motion?",
+      "It is the variance of the common increment.",
+      "min(s,t)",
+      "max(s,t)",
+      "st"
+    ]
+  },
+  "next.brownian.q05": {
+    "source": [
+      "E[B_3²]는?",
+      "B_3∼N(0,3)이다."
+    ],
+    "en": [
+      "What is E[B_3²]?",
+      "B_3∼N(0,3)."
+    ]
+  },
+  "next.brownian.q06": {
+    "source": [
+      "Var(B_5−B_2)는?",
+      "시간 차이이다."
+    ],
+    "en": [
+      "What is Var(B_5−B_2)?",
+      "It is the difference between the two times."
+    ]
+  },
+  "next.brownian.q07": {
+    "source": [
+      "Brownian scaling에서 c>0일 때 c⁻¹B_(c²t)의 law는?",
+      "Gaussian increments와 continuity를 확인한다.",
+      "standard Brownian motion",
+      "drift c인 Brownian motion",
+      "variance c²t인 과정"
+    ],
+    "en": [
+      "Under Brownian scaling, for c>0, what is the law of c⁻¹B_(c²t)?",
+      "Check the Gaussian increments and continuity.",
+      "Standard Brownian motion",
+      "Brownian motion with drift c",
+      "A process with variance c²t"
+    ]
+  },
+  "next.brownian.q08": {
+    "source": [
+      "E[B_2 B_5]는?",
+      "B_5=B_2+(B_5−B_2)이고 독립 increment이다."
+    ],
+    "en": [
+      "What is E[B_2 B_5]?",
+      "B_5=B_2+(B_5−B_2), and the latter increment is independent of B_2."
+    ]
+  },
+  "next.ito.q01": {
+    "source": [
+      "Itô integral ∫H dB의 L² construction에서 integrand의 기본 조건은?",
+      "현재 정보에 맞는 square integrability이다.",
+      "predictable이고 E∫H²dt<∞",
+      "미분가능 deterministic 함수만",
+      "모든 future-dependent process"
+    ],
+    "en": [
+      "In the L² construction of the Itô integral ∫H dB, what is the basic condition on the integrand?",
+      "It must be square-integrable and compatible with the information available at the current time.",
+      "Predictable, with E∫H²dt<∞",
+      "Only differentiable deterministic functions",
+      "Any process depending on future information"
+    ]
+  },
+  "next.ito.q02": {
+    "source": [
+      "continuous semimartingale의 quadratic variation은 어떻게 정의되는가?",
+      "second-order path fluctuation을 측정한다.",
+      "mesh→0인 partitions에서 increment squares 합의 확률극한",
+      "increments의 단순 합",
+      "path length의 역수"
+    ],
+    "en": [
+      "How is the quadratic variation of a continuous semimartingale defined?",
+      "It measures second-order fluctuations of the path.",
+      "The limit in probability of sums of squared increments over partitions with mesh→0",
+      "The ordinary sum of increments",
+      "The reciprocal of the path length"
+    ]
+  },
+  "next.ito.q03": {
+    "source": [
+      "Brownian motion의 quadratic variation [B]_t는?",
+      "Brownian increments의 제곱합은 t로 수렴한다.",
+      "t",
+      "0",
+      "B_t² 항상"
+    ],
+    "en": [
+      "What is the quadratic variation [B]_t of Brownian motion?",
+      "The sum of squared Brownian increments converges to t.",
+      "t",
+      "0",
+      "Always B_t²"
+    ]
+  },
+  "next.ito.q04": {
+    "source": [
+      "Itô isometry의 형태는?",
+      "square-integrable integrand에 대한 등식이다.",
+      "E[(∫H dB)²]=E∫H²dt",
+      "E∫H dB=E∫H dt",
+      "두 norm은 항상 0"
+    ],
+    "en": [
+      "What is the Itô isometry?",
+      "It is an identity for square-integrable integrands.",
+      "E[(∫H dB)²]=E∫H²dt",
+      "E∫H dB=E∫H dt",
+      "Both norms are always zero"
+    ]
+  },
+  "next.ito.q05": {
+    "source": [
+      "∫₀² 3 dB_t의 variance는?",
+      "9·2이다."
+    ],
+    "en": [
+      "What is the variance of ∫₀² 3 dB_t?",
+      "It is 9·2."
+    ]
+  },
+  "next.ito.q06": {
+    "source": [
+      "Itô formula로 d(B_t²)는?",
+      "quadratic variation term이 dt이다.",
+      "2B_t dB_t+dt",
+      "2B_t dB_t만",
+      "dt만"
+    ],
+    "en": [
+      "By Itô's formula, what is d(B_t²)?",
+      "The quadratic variation term is dt.",
+      "2B_t dB_t+dt",
+      "Only 2B_t dB_t",
+      "Only dt"
+    ]
+  },
+  "next.ito.q07": {
+    "source": [
+      "∫₀ᵗ B_s dB_s의 닫힌 표현은?",
+      "Itô formula를 적분한다.",
+      "(B_t²−t)/2",
+      "B_t²/2",
+      "tB_t"
+    ],
+    "en": [
+      "What is the closed-form expression for ∫₀ᵗ B_s dB_s?",
+      "Integrate Itô's formula.",
+      "(B_t²−t)/2",
+      "B_t²/2",
+      "tB_t"
+    ]
+  },
+  "next.ito.q08": {
+    "source": [
+      "square-integrable predictable H에 대한 ∫₀ᵀH dB의 expectation은?",
+      "Itô integral은 zero-mean martingale이다."
+    ],
+    "en": [
+      "What is the expectation of ∫₀ᵀH dB for a square-integrable predictable H?",
+      "The Itô integral is a zero-mean martingale."
+    ]
+  },
+  "next.markov.q01": {
+    "source": [
+      "time-homogeneous discrete Markov chain의 Markov property는?",
+      "현재 상태가 다음 상태 law를 결정한다.",
+      "현재 상태를 조건으로 미래의 다음 상태가 과거와 독립",
+      "모든 상태가 독립",
+      "transition이 항상 deterministic"
+    ],
+    "en": [
+      "What is the Markov property of a time-homogeneous discrete-time Markov chain?",
+      "The current state determines the law of the next state.",
+      "Given the current state, the next state is independent of the past",
+      "All states are independent",
+      "Transitions are always deterministic"
+    ]
+  },
+  "next.markov.q02": {
+    "source": [
+      "finite Markov transition matrix P의 row 조건은?",
+      "row가 probability distribution이다.",
+      "entries≥0이고 각 row sum=1",
+      "각 column sum만 0",
+      "P²=P 항상"
+    ],
+    "en": [
+      "What conditions must the rows of a finite Markov transition matrix P satisfy?",
+      "Each row is a probability distribution.",
+      "The entries are nonnegative and each row sums to 1",
+      "Only the column sums are zero",
+      "Always P²=P"
+    ]
+  },
+  "next.markov.q03": {
+    "source": [
+      "stationary distribution π의 row-vector 조건은?",
+      "한 step 이후 분포가 유지된다.",
+      "πP=π",
+      "Pπ=0 항상",
+      "πP=0"
+    ],
+    "en": [
+      "What condition must the stationary distribution π satisfy as a row vector?",
+      "The distribution is unchanged after one step.",
+      "πP=π",
+      "Always Pπ=0",
+      "πP=0"
+    ]
+  },
+  "next.markov.q04": {
+    "source": [
+      "finite irreducible Markov chain에서 stationary distribution은?",
+      "finite irreducibility가 유일한 stationary law를 준다.",
+      "유일",
+      "항상 존재하지 않음",
+      "항상 uniform"
+    ],
+    "en": [
+      "What can be said of the stationary distribution of a finite irreducible Markov chain?",
+      "Finite irreducibility gives a unique stationary law.",
+      "It is unique",
+      "It never exists",
+      "It is always uniform"
+    ]
+  },
+  "next.markov.q05": {
+    "source": [
+      "P=[[0,1],[1,0]]인 chain의 state period는?",
+      "짝수 시간에만 돌아온다."
+    ],
+    "en": [
+      "What is the period of a state in the chain with P=[[0,1],[1,0]]?",
+      "Returns occur only at even times."
+    ]
+  },
+  "next.markov.q06": {
+    "source": [
+      "P=[[1/2,1/2],[1/4,3/4]]의 stationary distribution 첫 성분은?",
+      "π₁=π₁/2+(1−π₁)/4이다."
+    ],
+    "en": [
+      "What is the first component of the stationary distribution of P=[[1/2,1/2],[1/4,3/4]]?",
+      "π₁=π₁/2+(1−π₁)/4."
+    ]
+  },
+  "next.markov.q07": {
+    "source": [
+      "finite irreducible aperiodic chain에서 P^n의 각 row는?",
+      "finite ergodic theorem이다.",
+      "stationary distribution으로 수렴",
+      "항상 initial state에 집중",
+      "반드시 oscillate"
+    ],
+    "en": [
+      "For a finite irreducible aperiodic Markov chain, what happens to each row of P^n?",
+      "This is the ergodic theorem for finite Markov chains.",
+      "It converges to the stationary distribution",
+      "It is always concentrated on the initial state",
+      "It must oscillate"
+    ]
+  },
+  "next.markov.q08": {
+    "source": [
+      "P=[[1,0],[1/3,2/3]]에서 absorbing state는?",
+      "첫 번째 row가 자기 자신으로 확률 1이다.",
+      "첫 번째 상태",
+      "두 번째 상태",
+      "둘 다"
+    ],
+    "en": [
+      "Which state is absorbing for P=[[1,0],[1/3,2/3]]?",
+      "The first row gives probability 1 of returning to the same state.",
+      "The first state",
+      "The second state",
+      "Both states"
+    ]
+  },
+  "next.rep-char.q01": {
+    "source": [
+      "finite-dimensional representation ρ of group G over C의 정의는?",
+      "군 곱을 linear automorphism의 합성으로 보존한다.",
+      "group homomorphism G→GL(V)",
+      "arbitrary map G→V",
+      "모든 g가 scalar여야 함"
+    ],
+    "en": [
+      "What is a finite-dimensional representation ρ of a group G over C?",
+      "It respects group multiplication by composition of linear automorphisms.",
+      "A group homomorphism G→GL(V)",
+      "An arbitrary map G→V",
+      "Every g must act as a scalar"
+    ]
+  },
+  "next.rep-char.q02": {
+    "source": [
+      "representation character χ의 정의는?",
+      "trace function이다.",
+      "χ(g)=tr ρ(g)",
+      "χ(g)=det ρ(g)만",
+      "χ(g)=rank ρ(g)"
+    ],
+    "en": [
+      "What is the definition of the character χ of a representation?",
+      "It is the trace function.",
+      "χ(g)=tr ρ(g)",
+      "Only χ(g)=det ρ(g)",
+      "χ(g)=rank ρ(g)"
+    ]
   }
 });
