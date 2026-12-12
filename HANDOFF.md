@@ -6,11 +6,11 @@ The translation integration branch, question content and deployment configuratio
 
 ### Play and storage
 
-- After the title, the [full-screen lodge](docs/lobby/lobby.png) shows the profile avatar,
+- After the title, the [full-screen lodge](docs/field-guide/desktop.png) shows the profile avatar,
   level, XP, title, weapon and cloak. Explore returns to the mounted map. Home returns to
   the lodge. The same tab remembers the current screen. Library, Friends and Settings use
   the existing panels and session logic. Equipment supports title selection and three cosmetic
-  cloaks. The [phone layout](docs/lobby/lobby-phone.png) puts navigation below the character.
+  cloaks. The [phone layout](docs/field-guide/hub.png) puts navigation below the character.
 
 - [Title](docs/lobby/title.png) and [language](docs/lobby/language.png) menus use native
   selects with pixel frames and gold checkmarks in browsers supporting `appearance: base-select`.
@@ -51,6 +51,13 @@ The translation integration branch, question content and deployment configuratio
   [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
 
 ### Lodge notices and review follow-up
+
+- [Equipped lobby](docs/field-guide/new-gear.png) has a left equipment rack, nickname
+  and title over the avatar, level below, and news, friends and settings at top right.
+  Use a slot to jump to the matching control or press the title to choose one. Gear,
+  Explore and Library sit along the bottom edge. The hub test checks control positions
+  and wrapping in Korean at 390px and English at [320px](docs/field-guide/compact.png)
+  and 1240px, plus keyboard and touch shortcuts.
 
 - The [envelope](docs/field-guide/hub.png) opens [Korean](docs/field-guide/notes.png)
   or [English](docs/field-guide/news-dark.png) notes. Prepend a bilingual entry with a new

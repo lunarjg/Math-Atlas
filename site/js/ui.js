@@ -10,6 +10,8 @@ MA.ui = (() => {
   // Wax seal: a red button with a rough, darker rim.
   const SEAL = ['..kkkkkkkk..', '.kllllllllk.', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kspppppppssk', '.kssssssssk.', '..kkkkkkkk..'];
   const ICONS = {
+    blade: ['.........kk.','........kwk.','.......kwbk.','......kwbk..','.....kwbk...','..k.kwbk....','..kkwbk.....','...kgk......','..krkkk.....','.krk..k.....','.kk.........','............'],
+    vest: ['............','..kk....kk..','.kwwkkkkwwk.','kwwbwwwwbwwk','kkkbwbbwbkkk','..kbwbbwbk..','..kbwbbwbk..','..kwwwwwwk..','..kkkggkkk..','..kbbbbbbk..','..kkkkkkkk..','............'],
     mail: ['............','............','kkkkkkkkkkkk','kwwwwwwwwwwk','kkwwwwwwwwkk','kskwwwwwwksk','ksskrrrrkssk','kskkrrrrkksk','kkssskkssskk','kkkkkkkkkkkk','............','............'],
     settings: ['.....kk.....', '..kk.kk.kk..', '.kkkkkkkkkk.', '..kkkppkkk..', '..kkp..pkk..', 'kkkp....pkkk', 'kkkp....pkkk', '..kkp..pkk..', '..kkkppkkk..', '.kkkkkkkkkk.', '..kk.kk.kk..', '.....kk.....'],
     quest: ['.kkkkkkkkk..', 'kpppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', 'kpppppppppk.', '.kkkkkkkkk..'],
@@ -43,6 +45,7 @@ MA.ui = (() => {
     };
     let css = ':root{' + Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
     for (const [name, rows] of Object.entries(ICONS)) css += '.ic-' + name + '{background-image:' + url(rows, icon) + '}';
+    css += '#hubExplore .ic-compass{background-image:' + url(ICONS.compass, PALETTE.day) + '}';
     css += '.px-btn.primary .ic{filter:invert(1)}';
     if (!styleEl) { styleEl = document.createElement('style'); document.head.append(styleEl) }
     styleEl.textContent = css;
@@ -455,5 +458,6 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  return { titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
+  const cloakIcon = tint => MA.art.spriteURL(ICONS.cloak,{...PALETTE.day,r:tint,b:tint},3);
+  return { cloakIcon, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, previewFriend, panels: { book, field, quests, shelf, list, data, friends, share, compare }, tutorial, KIND, STATUS, coverOf };
 })();

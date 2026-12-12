@@ -356,25 +356,64 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 /* Keep the map measured while the lodge covers it. */
 .at-hub #game > :is(#map,#hud,#tools,#tutorialCard,#zoom,#miniWrap) { visibility:hidden }
 #hub { position:fixed; inset:0; z-index:6; overflow:auto; background:#201522 }
-.hub-inner { width:100%; min-height:max(100dvh,calc(450px + 15rem)); position:relative; isolation:isolate; text-align:center }
+.hub-inner { width:100%; min-height:max(100dvh,700px); position:relative; isolation:isolate; text-align:center; --edge:clamp(12px,1.6vw,36px); --top:max(14px,env(safe-area-inset-top)); --bottom:max(12px,env(safe-area-inset-bottom)) }
 .hub-world { position:absolute; inset:0; z-index:-2; width:100%; height:100%; image-rendering:pixelated }
-.hub-inner::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at center,transparent 33%,#160b206e 100%) }
-.hub-header { position:absolute; top:2%; left:50%; transform:translateX(-50%); width:min(46%,560px) }
-.hub-inner h1 { margin:0 0 8px; font:clamp(36px,6.7dvh,70px)/1.12 'Atlas Title',var(--bold); color:#f7db99; text-shadow:0 4px #8b4335,0 7px #100c19; letter-spacing:.04em }
-.hero-card { padding:4px 12px; overflow-wrap:anywhere; text-align:left }
-.hero-name, .hero-meta { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px }
-.hero-name strong { font:1.22rem/1.35 var(--bold); max-width:60% }
+.hub-inner::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at center,transparent 32%,#160b206e 100%) }
+.hub-inner h1 { position:absolute; top:2%; left:0; right:0; margin:0; font:clamp(36px,6.7dvh,70px)/1.12 'Atlas Title',var(--bold); color:#f7db99; text-shadow:0 4px #8b4335,0 7px #100c19; letter-spacing:.04em }
+.hub-header, .hero-level { position:absolute; left:50%; transform:translateX(-50%); width:min(40%,380px); color:#ffedc3 }
+.hub-header { top:12%; display:grid; justify-items:center; gap:6px; grid-template-columns:minmax(0,1fr) }
+.hero-name { font:clamp(18px,1.65rem,3.4dvh)/1.3 var(--bold); color:#fff3c8; text-shadow:2px 2px #170f23,-2px -2px #251227; max-width:100% }
+.hero-name, .hero-title span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.hero-title { position:relative; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0 12px; cursor:pointer; width:88%; height:44px; border:2px solid #efbf68; box-shadow:0 0 0 3px #261624,inset 0 0 0 3px #632438,0 6px #241323; color:#fff1b9; background:linear-gradient(#a33b46 50%,#872e40 50%); font:clamp(14px,1.1rem,19px) var(--bold) }
+.hero-title::before,.hero-title::after { content:""; width:8px; height:8px; background:#ffda7d; transform:rotate(45deg); flex:none }
+.hero-level { top:65%; padding:4px 12px 6px; background:#21192dec; box-shadow:0 0 0 3px #201324,inset 0 0 0 2px #52324a,0 6px #211021; border:2px solid #eab864 }
+.hero-level strong { font:clamp(20px,1.6rem,26px)/1.2 var(--bold); color:#ffdf80; text-shadow:2px 2px #743839 }
+.hero-level small { font-size:clamp(11px,.94rem,15px) }
+.hero-level .xpbar { background:#0e0c1c; border:2px solid #866053; margin:3px 0 0; height:10px }
+.hero-level .xpbar span { background:repeating-linear-gradient(90deg,#49dca0 0 8px,#2ea183 8px 10px) }
 .lodge { width:100%; display:block; image-rendering:pixelated; background:#21172a; border:2px solid var(--ink) }
-.hero-meta { position:absolute; top:66%; max-height:12%; overflow:auto; left:50%; transform:translateX(-50%); padding:6px 12px; width:min(52%,620px); justify-content:space-around }
-.worn-cloak { font-size:.95rem }
-.hub-nav button { position:absolute; width:21%; min-height:max(9%,58px); font:1.24rem/1.25 var(--bold); padding:6px; flex-wrap:wrap; overflow-wrap:anywhere; gap:10px }
-#hubLibrary, #hubFriends { left:5% }
-#hubGear, #hubSettings { right:5% }
-#hubLibrary, #hubGear { top:37% }
-#hubFriends, #hubSettings { top:50% }
-#hubExplore { left:34%; width:32%; top:79%; font-size:1.5rem }
-.hub-nav button:hover { filter:brightness(1.12) }
-.hub-nav button:focus-visible { outline:2px solid #ffe0a4; outline-offset:2px }
+.hero-meta, .hub-side { position:absolute; top:44%; transform:translateY(-50%); display:grid; gap:8px }
+.hero-meta { left:max(var(--edge),env(safe-area-inset-left)); width:min(21%,282px); padding:10px; background:#382236; border:2px solid #ebb86a; box-shadow:0 0 0 3px #211326,inset 0 0 0 3px #784136,0 6px #241323 }
+.hero-meta strong { color:#ffe49a; font:clamp(14px,1.16rem,20px)/1.2 var(--bold) }
+.rack-slot { min-width:0; width:100%; min-height:54px; display:flex; align-items:center; gap:6px; cursor:pointer; border:2px solid #ae7444; box-shadow:inset 0 0 0 2px #100f22; background:#201931; color:#fff0c9; padding:4px; text-align:left; font-size:clamp(12px,1rem,16px) }
+.rack-slot span { overflow-wrap:anywhere }
+.rack-slot :is(.ic,.armor-icon) { flex:none; width:42px; height:42px; background-size:100% 100%; image-rendering:pixelated }
+.rack-slot[data-empty=true] .ic { filter:grayscale(1); opacity:.55 }
+.hub-side { top:calc(var(--top) + 54px); transform:none; right:max(var(--edge),env(safe-area-inset-right)); width:min(16%,176px); gap:8px }
+.hub-side button, .hub-nav button { font:clamp(16px,1.3rem,23px)/1.15 var(--bold); min-width:0; padding:6px; gap:9px; overflow-wrap:anywhere; height:clamp(62px,9dvh,100px) }
+.hub-side .ic, .hub-nav .ic { width:36px; height:36px; background-size:100% }
+.hub-nav { position:absolute; left:max(var(--edge),env(safe-area-inset-left)); right:max(var(--edge),env(safe-area-inset-right)); bottom:var(--bottom); display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:8px }
+#hubGear, #hubLibrary { width:min(100%,23vw,300px); margin-bottom:4px }
+#hubGear { justify-self:start }
+#hubLibrary { justify-self:end }
+#hubExplore { width:clamp(126px,18dvh,180px); height:auto; aspect-ratio:1; border-radius:50%; color:#ffeab0; font:clamp(19px,1.7rem,28px)/1.15 var(--bold); flex-direction:column; gap:4px; text-shadow:2px 2px #632037; border:0; background:radial-gradient(circle,#ba412d 0 48%,#8b2632 49% 52%,#ffdf88 53% 54%,#cb8347 55% 58%,#62313b 59% 61%,#f2bb63 62% 64%,#231429 65% 68%,transparent 69%); filter:drop-shadow(0 5px #211027) }
+#hubExplore .ic { width:33%; height:33%; background-size:100% 100% }
+.hub-inner button:hover { filter:brightness(1.14) }
+.hub-inner button:focus-visible { outline:3px solid #ffdc7c; outline-offset:3px }
+@media(max-width:960px) {
+  .hub-side button, .hub-nav button { flex-direction:column; gap:3px; font-size:clamp(12px,1rem,17px); padding:0; min-height:74px }
+  .rack-slot { justify-content:center }
+  .rack-slot span { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
+  .hero-meta { width:78px; padding:8px }
+  .hub-side { width:90px }
+  .hub-inner #hubNews { width:90px }
+}
+@media(max-width:700px) {
+  .hub-inner { min-height:max(100dvh,640px); --edge:8px }
+  .hub-header { width:58%; top:11% }
+  .hero-meta { top:41% }
+  .hero-meta { width:clamp(60px,16vw,78px); padding:6px; gap:4px }
+  .rack-slot { min-height:44px; padding:0 }
+  .rack-slot :is(.ic,.armor-icon) { width:36px; height:36px }
+  .hub-side { width:clamp(56px,15vw,74px); gap:6px }
+  .hub-side button { font-size:clamp(11px,3.1vw,14px); min-height:52px; padding:0; height:56px }
+  .hub-side .ic { width:24px; height:24px }
+  .hero-level { width:min(72%,310px); top:58% }
+  .hub-nav { gap:6px }
+  #hubGear, #hubLibrary { width:min(100%,25vw,132px) }
+  .hub-nav button { height:clamp(80px,11dvh,116px); font-size:clamp(12px,3.7vw,18px) }
+  #hubExplore { width:clamp(108px,35vw,160px); font-size:clamp(17px,5vw,23px) }
+}
 .at-hub #panel { inset:0; margin:auto; width:min(560px,calc(100vw - 18px)); height:fit-content; max-height:90dvh; box-shadow:0 0 0 100vmax #0e0b20c9 }
 .cloak-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px }
 .cloak-swatch { width:14px; height:14px; flex:none; border:2px solid var(--ink) }
@@ -383,19 +422,8 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .stage .replay { display:block; margin-bottom:3px }
 .stage.done:has(.replay) .name { text-decoration:none }
 @media(max-width:700px) {
-  .hub-inner { min-height:max(100dvh,calc(490px + 15rem)) }
-  .hub-header { width:92%; top:3.5% }
-  .hero-card { padding:4px 6px }
-  .hero-meta { top:55%; max-height:10%; width:92%; font-size:.94rem; padding:3px 5px }
-  .hub-nav { position:absolute; bottom:3%; height:31%; left:4%; width:92%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
-  .hub-nav button, #hubExplore { position:static; width:auto; min-height:52px; font-size:1.06rem; gap:6px }
-  #hubExplore { grid-column:1/-1; font-size:1.32rem }
-}
-
-@media(max-width:700px) {
   .stage:has(.replay) { flex-wrap:wrap }
   .stage:has(.replay) .name { order:1; flex-basis:100% }
-  .hero-meta { gap:2px 8px; overflow-wrap:anywhere }
 }
 
 /* Keep real form controls for native keyboard, touch and assistive technology. */
@@ -497,8 +525,8 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .gear-list .weapon-choice[aria-pressed=true] { border-image-source:var(--btn-down-img); color:var(--accent) }
 
 /* Wax-sealed lodge mail and the offline update log. */
-#hubNews { position:absolute; right:3%; top:max(16px,3.5%); min-height:46px; min-width:46px; gap:6px; font:1.12rem var(--bold) }
-#hubNews[data-unread]::after { content:'!'; position:absolute; right:-8px; top:-9px; color:#fff4c2; background:#b02e24; font:18px/18px var(--bold); width:16px; height:18px; border:2px solid #ffdc7c; box-shadow:0 2px #38172b }
+#hubNews { position:absolute; right:max(var(--edge),env(safe-area-inset-right)); top:var(--top); width:min(16%,176px); height:46px; min-width:46px; gap:6px; font:1.12rem var(--bold) }
+#hubNews[data-unread]::after { content:'!'; position:absolute; right:-5px; top:-8px; color:#fff4c2; background:#b02e24; font:18px/18px var(--bold); width:16px; height:18px; border:2px solid #ffdc7c; box-shadow:0 2px #38172b }
 #hubNews:focus-visible { outline:3px solid #ffdc7c; outline-offset:4px }
 .news-entry { margin-top:1rem; line-height:1.5; word-break:keep-all; overflow-wrap:anywhere }
 .news-entry time { font-size:.9em }
@@ -507,8 +535,12 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .notice-art canvas { width:min(21%,78px); height:auto; image-rendering:pixelated }
 .news-entry .px-btn { width:100%; min-height:44px }
 @media(max-width:700px) {
-  #hubNews { right:4%; top:3%; padding:2px }
+  .hub-inner #hubNews { padding:2px; width:clamp(56px,15vw,74px) }
   #hubNews span { display:none }
+  :lang(en) .hub-side, :lang(en) .hub-inner #hubNews { width:clamp(70px,19vw,88px) }
+  :lang(en) .hub-side button { font-size:clamp(11px,3vw,13px) }
+  :lang(en) .hub-header { width:52% }
+  :lang(en) #hubGear, :lang(en) #hubLibrary { width:min(100%,29vw,140px); font-size:clamp(11px,3.3vw,16px) }
   .hub-inner h1 { font-size:min(10.8vw,44px); line-height:1.3 }
 }
 

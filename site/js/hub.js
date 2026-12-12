@@ -446,37 +446,61 @@ MA.hub = (() => {
     return button;
   }
 
+  function loadoutRack(A) {
+    const weapon=MA.loot.equipped(A.cat,A.progress), armor=MA.bosses.account(A.cat,A.progress).armor;
+    const none=name(cloaks[0]), cloak=worn(A.progress);
+    const slot=(type,label,item,description,fallback)=>{
+      const image=item ? MA.sprites.icon(item) : h('i',{class:'ic ic-'+fallback,'aria-hidden':'true'});
+      if(type==='cloak' && cloak[3]) image.style.backgroundImage='url('+MA.ui.cloakIcon(cloak[3])+')';
+      return h('button',{type:'button',class:'rack-slot worn-'+type,title:label+' · '+description,
+        'aria-label':label+' · '+description, 'data-empty':String(!item && !(type==='cloak' && cloak[3])),
+        onclick:()=>{
+          A.openPanel(()=>equipment(A));
+          const target=type==='cloak' ? '.cloak-options button' : item ?
+            '[data-'+type+'="'+item.id+'"]' : type==='weapon' ? '#gearGuide' : '#gearShop';
+          const control=document.querySelector(target);
+          control?.focus({preventScroll:true});
+          control?.scrollIntoView({block:'nearest'});
+        }},image,h('span',null,description));
+    };
+    return h('section',{class:'hero-meta','aria-label':t('착용 장비','Equipped gear')},
+      h('strong',null,t('장비','Gear')),
+      slot('weapon',t('무기','Weapon'),weapon,weapon?MA.loot.stats(weapon):none,'blade'),
+      slot('armor',t('방어구','Armor'),armor,armor?itemName(armor)+' −'+armor.reduction+'%':none,'vest'),
+      slot('cloak',t('망토','Cloak'),null,name(cloak),'cloak'));
+  }
   function render(A) {
     const hub=document.getElementById('hub');
     if(hub.hidden)return;
     const lv=A.map.level, profile=MA.friends.profileOf(A.progress), g=A.map.game;
     const title=g.titles.includes(A.progress.title)?A.progress.title:null;
-    const go=(id,icon,label,click)=>h('button',{id,type:'button',class:id==='hubExplore'?'px-btn primary':'px-btn',onclick:click},
-      h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),label);
+    const nick=profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer');
+    const badge=title?g.titleLabel(title):t('칭호 없음','No title');
+    const go=(id,icon,label,click)=>h('button',{id,type:'button',class:'px-btn',onclick:click},
+      h('i',{class:'ic ic-'+icon,'aria-hidden':'true'}),h('span',null,label));
     const open=id=>()=>document.getElementById(id).click();
-    const weapon=MA.loot.equipped(A.cat,A.progress), armor=MA.bosses.account(A.cat,A.progress).armor;
     hub.replaceChildren(h('div',{class:'hub-inner'},backdrop(A),
+      h('h1',null,'Math Atlas'),
       h('header',{class:'hub-header'},
-        h('h1',null,'Math Atlas'),
-        h('section',{class:'px-panel hero-card'},
-          h('div',{class:'hero-name'},
-            h('strong',null,profile.nick||MA.accounts.currentUser()?.username||t('탐험가','Explorer')),
-            h('span',{class:title?'atlas-medal':'','data-rarity':title?g.titleRarity(title):'common'},
-              title?g.titleLabel(title):t('칭호 없음','No title')),
-            h('strong',null,'Lv '+lv.level)),
-          h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
-          h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP'))),
-      h('div',{class:'hero-meta px-panel'},
-        h('span',{class:'worn-weapon'},t('무기 · ','Weapon · '),weapon?MA.loot.stats(weapon):name(cloaks[0])),
-        armor?h('span',{class:'worn-armor'},itemName(armor)+' −'+armor.reduction+'%'):null,
-        h('span',{class:'worn-cloak'},t('망토 · ','Cloak · '),name(worn(A.progress)))),
+        h('strong',{class:'hero-name',title:nick},nick),
+        h('button',{type:'button',class:'hero-title','data-rarity':title?g.titleRarity(title):'common',
+          title:badge,onclick:()=>{
+            A.openPanel(()=>equipment(A));
+            document.querySelector('#titleSelect')?.focus();
+          }},h('span',null,badge))),
+      loadoutRack(A),
+      h('section',{class:'hero-level'},
+        h('strong',null,'Lv. '+lv.level),
+        h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
+        h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
       bulletin(A),
-      h('nav',{class:'hub-nav','aria-label':t('메인 메뉴','Main menu')},
-        go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
-        go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')),
+      h('nav',{class:'hub-side','aria-label':t('친구와 설정','Friends and settings')},
         go('hubFriends','friends',t('친구','Friends'),open('btnFriends')),
+        go('hubSettings','settings',t('설정','Settings'),open('btnSettings'))),
+      h('nav',{class:'hub-nav','aria-label':t('메인 메뉴','Main menu')},
         go('hubGear','cloak',t('장비','Equipment'),()=>A.openPanel(()=>equipment(A))),
-        go('hubSettings','settings',t('설정','Settings'),open('btnSettings')))));
+        go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
+        go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')))));
   }
   return {render,cloakColor,trophy};
 })();
