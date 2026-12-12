@@ -173,7 +173,6 @@ MA.ui = (() => {
             : MA.challenge.ready(id, s.n)
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
               : h('small', { class: 'pending-bank' }, 'Update Soon'),
-          h('button', { type: 'button', class: 'chip study', 'data-study': String(s.n), 'aria-label': tr(s.title + ' 공부하기', 'Study: ' + s.title), onclick: () => A.study(id, s.n) }, tr('공부하기', 'Study')),
           h('span', { class: 'name' },
             s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
               onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · ','Replay · ')+MA.bosses.chapterPrize(0,false)) : null,

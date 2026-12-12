@@ -203,6 +203,8 @@ async function main() {
     await alice.locator('#intro-username').waitFor();
     await btn(alice,'게스트 로그인').click();
     await alice.locator('#intro').waitFor({state:'detached'});
+    await alice.locator('#characterEditor').waitFor();
+    await alice.click('#dialogWrap [data-dialog=false]');
     await alice.click('#hubFriends');
     await alice.getByLabel('계정 아이디').waitFor();
     assert.equal(await alice.evaluate(()=>MA.app.map.level.total),0,'logout restores the untouched guest save');

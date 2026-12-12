@@ -19,6 +19,24 @@ const {chromium} = require('playwright');
     await page.locator('#loading').waitFor({state:'hidden'});
     await page.locator('#intro').waitFor({state:'detached'});
     assert.ok(await page.isHidden('#map'));
+    await page.locator('#characterEditor').waitFor();
+    assert.equal(await page.evaluate(()=>{
+      const c=MA.character, ids=new Set();
+      for(let id=12;id<252;id++) {
+        if(c.encode(c.decode(id))!==id || MA.friends.profileOf({profile:{avatar:id}}).avatar!==id)return 0;
+        ids.add(c.sprite(id).toDataURL());
+      }
+      return ids.size;
+    }),240);
+    const choose=(row,index)=>page.locator('.char-row').nth(row).locator('button').nth(index).tap();
+    await choose(0,2);await choose(1,3);await choose(2,1);await choose(3,2);
+    await shot('character');
+    await page.tap('[data-dialog=true]');
+    await page.waitForFunction(()=>MA.app.progress.profile.avatar===166);
+    await page.tap('#hubCharacter');
+    await choose(1,4);
+    await page.tap('[data-dialog=false]');
+    assert.equal(await page.evaluate(()=>MA.app.progress.profile.avatar),166);
     const checkLayout=async()=> {
       const boxes=await page.evaluate(()=>['#hubNews','#hubFriends','#hubSettings','.hero-meta',
         '.hero-title','.hero-level','#hubGear','#hubExplore','#hubLibrary'].map(sel=>{
@@ -52,7 +70,7 @@ const {chromium} = require('playwright');
     assert.equal(await news.getAttribute('data-unread'),'true');
     await news.tap();
     await page.waitForSelector('.news-entry');
-    assert.equal(await page.locator('.news-entry').count(),3);
+    assert.equal(await page.locator('.news-entry').count(),4);
     await shot('notes');
     await page.click('.news-entry button');
     await page.waitForSelector('#folioRegion');
@@ -95,6 +113,7 @@ const {chromium} = require('playwright');
     await page.click('[data-stage="1"]');
     await page.waitForTimeout(600);
     assert.equal(await page.evaluate(()=>MA.hub.cloakColor(MA.app.progress)),'#1b958f');
+    assert.equal(await page.getAttribute('.dungeon','data-avatar'),'166');
     await shot('cloak-dungeon');
     await page.keyboard.press('Escape');
     await page.click('#panelClose');
@@ -105,6 +124,8 @@ const {chromium} = require('playwright');
     await page.locator('#loading').waitFor({state:'hidden'});
     assert.match(await page.textContent('.worn-cloak'),/Lake cloak/);
     await checkLayout();
+    assert.equal(await page.evaluate(()=>MA.app.progress.profile.avatar),166);
+    assert.equal(await page.locator('#characterEditor').count(),0);
     await shot('hub-dark');
     assert.equal(await news.getAttribute('data-unread'),null);
     await news.focus();

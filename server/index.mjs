@@ -93,6 +93,7 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
     ['POST /api/library/join',[['room',...library.KEYS.filter(k => k !== 'title')],['title'],library.join]],
     ['POST /api/library/heartbeat',[['conn'],[],library.heartbeat]],
     ['POST /api/library/update',[['conn'],library.KEYS,library.update]],
+    ['POST /api/library/chat',[['conn','text'],[],library.chat]],
     ['POST /api/library/leave',[['conn'],[],library.leave]],
   ]);
   const cookieName = secure ? '__Host-atlas_session' : 'atlas_session';
@@ -179,7 +180,11 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
       }
       if (LIBRARY.has(route)) {
         const [keys,optional,action]=LIBRARY.get(route);
-        return json(res,200,action(user,await body(req,keys,optional)));
+        const data=await body(req,keys,optional);
+        // A logout or nickname change can occur while reading the request.
+        const current=store.getUser(token);
+        if (!current) throw new HttpError(401,'로그인해 주세요.');
+        return json(res,200,action(current,data));
       }
       if (route==='GET /api/friends') return json(res,200,store.friends(user.id));
       if (ACTIONS.has(route)) {

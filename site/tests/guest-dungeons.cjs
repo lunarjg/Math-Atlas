@@ -19,6 +19,8 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
   const balance = () => page.evaluate(()=>[MA.app.map.bookXP,MA.app.map.wallet.gold]);
   await ready();
   assert.equal(await page.textContent('.hero-name'),'게스트');
+  await page.locator('#characterEditor').waitFor();
+  await page.click('#dialogWrap [data-dialog=true]');
   await page.click('#hubExplore');
   assert.deepEqual(await balance(),[0,0]);
   for (const [id,n,language,expected,replay] of [

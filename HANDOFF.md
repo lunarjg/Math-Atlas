@@ -1,3 +1,22 @@
+## Character creation and library (2026-12-12)
+
+- First entry after the title offers a 48×60 character editor for new players.
+  Reopen it in the lobby. Four hairstyles, five hair colors, three skin tones
+  and four outfits give 240 looks. Existing avatar IDs 0–11 retain their
+  portraits. IDs 12–251 travel in the same account, friend and seat fields.
+  Character choices are cosmetic. Equipment stats remain separate.
+- Enter the library directly from the lobby or map. A free study timer starts
+  before any book selection. Book tracking is optional and stays local.
+  Chapter Study buttons have been removed. Time awards no XP or gold.
+- Open chat in the signed-in shared room. Messages are delivered live via SSE
+  to current room seats only. Closing clears this tab's draft and messages.
+  Guests can study alone. No chat history or offline delivery. See docs/LIBRARY.md.
+  Roll out the Node server and static client together for avatar and chat support.
+- Tested guest and account character saves, all 240 sprite combinations, mobile
+  combat, chat across two isolated local accounts and browser contexts, study
+  recovery, and server validation. All 29 server tests and 63 title checks passed.
+  No production database, live account, or physical device was used.
+
 ## Five coastal regions and dungeon loot (2026-12-12)
 
 - Calculus opens basic analysis, proofs opens point-set topology, introductory

@@ -144,6 +144,7 @@
     } catch (err) { console.error(err) } finally { intro = null }
     MA.accounts.sync(MA.accounts.snapshotOf(A));
     showHub(true);
+    MA.character.welcome(A);
   }
 
   function loadingProgress(percent, label) {
@@ -488,7 +489,7 @@
   function setProfile(patch) {
     const pr = MA.friends.profileOf(A.progress), next = { ...pr, ...patch };
     next.nick = MA.friends.cleanText(next.nick, 20) || t('탐험가', 'Explorer');
-    setProgress({ ...A.progress, profile: next });
+    return setProgress({ ...A.progress, profile: next });
   }
   async function removeFriend(id) {
     const f = MA.friends.list(A.progress).find(x => x.id === id); if (!f) return;
@@ -627,7 +628,8 @@
     }
     window.addEventListener('hashchange', routeFriendLink);
     await nextPaint();
-    let toHub = !!intro;
+    const passedTitle=!!intro;
+    let toHub = passedTitle;
     try { toHub ||= sessionStorage.getItem(hubKey) === '1' } catch {}
     if (intro) {
       intro.ready();
@@ -649,6 +651,7 @@
     routeFriendLink();
     // A study session left open by a refresh or a lost connection continues where it was.
     if (MA.study.peek()) MA.library.enter(A, null, null, { recover: true });
+    else if (passedTitle && !A.stack.length) MA.character.welcome(A);
   }
 
   function wire() {

@@ -104,6 +104,13 @@ MA.hub = (() => {
     }
     fill(101,80,38,3,'#4b2031');
     const profile=MA.friends.profileOf(A.progress), shade=cloakColor(A.progress);
+    if(MA.character.custom(profile.avatar)) {
+      g.drawImage(MA.character.sprite(profile.avatar,shade),96,21);
+      const armor=MA.bosses.account(A.cat,A.progress).armor;
+      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
+      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
+      return canvas;
+    }
     const hero=new Image();
     hero.onload=()=>{
       if (shade) {
@@ -401,10 +408,19 @@ MA.hub = (() => {
 
   // Newest first. Each new entry needs a stable ID for the local unread marker.
   const notices = [
+    {id:'coastal-adventures', date:'2026-12-12', title:['새 항로와 캐릭터 만들기','New routes and character creation'],
+      lines:[
+        ['로비에서 머리 모양과 색, 피부톤, 의상을 바꿔 보세요. 전투 중에도 내 모습이 그대로 보여요.',
+         'Choose a hairstyle, colors, skin tone and outfit in the lobby. Wear the same look in battle.'],
+        ['이산수학 보스를 이기면 조합론 섬이 열려요. 새 5개 지역에서 객관식, 직접입력, 참·거짓으로 연습할 수 있어요.',
+         'Beat the discrete math boss to reach Combinatorics Island. Practice in five regions with multiple choice, written answers and true or false.'],
+        ['도서관에 들어가면 자유 공부가 시작돼요. 공동 열람실에서는 채팅을 열고 닫을 수 있어요.',
+         'Enter the library for free study. Open or close chat in the shared reading room.']
+      ]},
     {id:'guest-dungeons', date:'2026-12-12', title:['대수와 위상수학 던전','Algebra and topology dungeons'],
       lines:[
-        ['461개 챕터에서 한국어와 영어로 문제를 풀 수 있어요. 설정에서 문제 언어를 선택하세요.',
-         'Choose Korean or English in Settings for questions in 461 chapters.'],
+        ['479개 챕터에서 한국어와 영어로 문제를 풀 수 있어요. 설정에서 문제 언어를 선택하세요.',
+         'Choose Korean or English in Settings for questions in 479 chapters.'],
         ['던전을 처음 깨면 장별 XP와 50골드를 받아요. 이전에 깬 던전도 포함돼요. 재도전에는 XP나 골드가 추가되지 않아요.',
          'Earn chapter XP and 50 gold per dungeon. Past clears count too. Replays give no extra XP or gold.'],
         ['게스트로 바로 시작할 수 있어요. 게스트 진도는 이 브라우저에만 저장돼요.',
@@ -414,8 +430,8 @@ MA.hub = (() => {
       lines:[
         ['장비에서 탐험 도감을 열어 지역별 몬스터와 보스가 떨어뜨리는 무기를 확인하세요.',
          'Open the field guide in Equipment to see local monsters and the weapons each boss drops.'],
-        ['한 지역에서 서로 다른 챕터를 1·3·6·10개 깨면 방어구를, 2·4·8·12개 깨면 무기를 얻어요. 이미 깬 챕터도 포함돼요.',
-         'Clear 1, 3, 6 or 10 distinct chapters in one region for armor, and 2, 4, 8 or 12 for weapons. Previous clears count.']
+        ['한 지역에서 서로 다른 챕터를 1·3·6·10개 깨면 방어구를, 2·4·8·12개 깨면 무기를 얻을 기회가 열려요. 재도전에서도 드롭돼요.',
+         'Clear 1, 3, 6 or 10 distinct chapters in one region for armor, and 2, 4, 8 or 12 for weapons. Drops are random and replays also count.']
       ]},
     {id:'conquest', date:'2026-12-12', title:['보스 정복과 장비 상점','Conquest and the equipment shop'],
       lines:[
@@ -503,6 +519,7 @@ MA.hub = (() => {
         h('strong',null,'Lv. '+lv.level),
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
+      h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 꾸미기','Customize')),
       h('button',{id:'hubRanking',type:'button',class:'px-btn',
         'aria-label':t('레벨 랭킹','Level ranking'),title:t('레벨 랭킹','Level ranking'),
         onclick:()=>A.openPanel(()=>MA.accounts.panel(A,true))},

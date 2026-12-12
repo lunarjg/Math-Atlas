@@ -28,6 +28,11 @@ MA.friends = (() => {
   const avatarCache = new Map();
   function avatarURL(i, scale = 3) {
     const k = i + ':' + scale; if (avatarCache.has(k)) return avatarCache.get(k);
+    if(MA.character?.custom(i)) {
+      const url=MA.character.portrait(i,scale);
+      avatarCache.set(k,url);
+      return url;
+    }
     const [, , hat, robe] = HATS[((i % HATS.length) + HATS.length) % HATS.length];
     const colors = { k: 0x3b2412, f: 0xf0d8b0, r: 0xa8321e, o: robe, g: 0xc89a3a, b: 0x8a9aa0, w: 0xf4e6c0 };
     const url = MA.art.spriteURL([...hat, ...FACE], colors, scale); avatarCache.set(k, url); return url;
@@ -42,7 +47,7 @@ MA.friends = (() => {
   const cleanText = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, '').trim().slice(0, max);
   function profileOf(p) {
     const pr = p.profile && typeof p.profile === 'object' ? p.profile : {};
-    return { id: typeof pr.id === 'string' && /^[0-9a-f]{16}$/.test(pr.id) ? pr.id : null, nick: cleanText(pr.nick, 20), avatar: Number.isInteger(pr.avatar) && pr.avatar >= 0 && pr.avatar < HATS.length ? pr.avatar : 0 };
+    return { id: typeof pr.id === 'string' && /^[0-9a-f]{16}$/.test(pr.id) ? pr.id : null, nick: cleanText(pr.nick, 20), avatar: Number.isInteger(pr.avatar) && pr.avatar >= 0 && (pr.avatar < HATS.length || MA.character?.custom(pr.avatar)) ? pr.avatar : 0 };
   }
   function ensureProfile(p) {
     const pr = profileOf(p);
@@ -79,7 +84,7 @@ MA.friends = (() => {
     const reading = [], seen = new Set(cleared);
     for (const r of arr(raw.reading)) if (Array.isArray(r) && known(r[0]) && !seen.has(r[0])) { seen.add(r[0]); const total = cat.byId.get(r[0]).stages.length; reading.push([r[0], int(r[1], 0, total), total]) }
     return {
-      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || t('이름 없음', 'Unnamed'), avatar: int(raw.avatar, 0, HATS.length - 1), title: cleanText(raw.title, 30),
+      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || t('이름 없음', 'Unnamed'), avatar: MA.character?.custom(raw.avatar) ? raw.avatar : int(raw.avatar, 0, HATS.length - 1), title: cleanText(raw.title, 30),
       level: int(raw.level, 1, 999), totalXP: int(raw.totalXP, 0, 1e7), fieldXP, cleared, reading,
       quests: [...new Set(arr(raw.quests).filter(q => typeof q === 'string' && quests.has(q)))],
       updatedAt: new Date(Math.min(updatedAt, Date.now() + 864e5)).toISOString(), books: int(raw.books, 0, 1e5),
