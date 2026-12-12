@@ -1916,5 +1916,195 @@ MA.quizEnglish.register({
       "What is the determinant of the differential of F(x,y)=(x²,y) at (3,2)?",
       "The Jacobian is diag(2x,1)."
     ]
+  },
+  "next.transverse.q01": {
+    "source": [
+      "F:M→N이 submanifold S⊂N에 transverse하다는 조건은?",
+      "image differential과 S tangent가 ambient tangent를 생성한다.",
+      "F(p)∈S일 때 dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N",
+      "두 공간의 교집합이 항상 0",
+      "F(p)가 항상 S에 속함"
+    ],
+    "en": [
+      "What does it mean for F:M→N to be transverse to a submanifold S⊂N?",
+      "The image of the differential and the tangent space to S together span the ambient tangent space.",
+      "Whenever F(p)∈S, dF_p(T_pM)+T_{F(p)}S=T_{F(p)}N.",
+      "The intersection of the two spaces is always zero.",
+      "F(p) always belongs to S."
+    ]
+  },
+  "next.transverse.q02": {
+    "source": [
+      "smooth map F:M→N의 regular value y란?",
+      "모든 preimage에서 full target rank를 요구한다.",
+      "모든 p∈F⁻¹(y)에서 dF_p가 surjective",
+      "한 preimage에서만 surjective",
+      "y가 반드시 image에 속하지 않음"
+    ],
+    "en": [
+      "What is a regular value y of a smooth map F:M→N?",
+      "Full target rank is required at every preimage point.",
+      "dF_p is surjective for every p∈F⁻¹(y).",
+      "It is surjective at just one preimage point.",
+      "y must lie outside the image."
+    ]
+  },
+  "next.transverse.q03": {
+    "source": [
+      "두 submanifold A,B⊂M의 transverse intersection 조건은?",
+      "ambient tangent를 함께 span한다.",
+      "교점 p에서 T_pA+T_pB=T_pM",
+      "모든 교점에서 tangent spaces가 같음",
+      "A와 B가 동일 차원"
+    ],
+    "en": [
+      "What is the condition for two submanifolds A,B⊂M to intersect transversely?",
+      "Their tangent spaces together span the ambient tangent space.",
+      "At each intersection point p, T_pA+T_pB=T_pM.",
+      "Their tangent spaces agree at every intersection point.",
+      "A and B have the same dimension."
+    ]
+  },
+  "next.transverse.q04": {
+    "source": [
+      "경계 없는 smooth m-manifold M에서 smooth F:M^m→R^k의 nonempty regular level set의 dimension은?",
+      "preimage theorem이다.",
+      "m−k",
+      "m+k",
+      "k 항상"
+    ],
+    "en": [
+      "For a smooth map F:M^m→R^k from a smooth m-manifold M without boundary, what is the dimension of a nonempty regular level set?",
+      "This follows from the preimage theorem.",
+      "m−k",
+      "m+k",
+      "Always k"
+    ]
+  },
+  "next.transverse.q05": {
+    "source": [
+      "R⁵에서 transverse한 dimension 3과 4인 submanifold의 교차 dimension은?",
+      "3+4−5=2이다."
+    ],
+    "en": [
+      "In R⁵, what is the dimension of the intersection of transverse submanifolds of dimensions 3 and 4?",
+      "3+4−5=2."
+    ]
+  },
+  "next.transverse.q06": {
+    "source": [
+      "F:R³→R², F(x,y,z)=(x,y)의 모든 regular fiber 차원은?",
+      "rank 2를 domain dimension 3에서 뺀다."
+    ],
+    "en": [
+      "For F:R³→R², F(x,y,z)=(x,y), what is the dimension of every regular fiber?",
+      "Subtract the rank 2 from the domain dimension 3."
+    ]
+  },
+  "next.transverse.q07": {
+    "source": [
+      "F가 S에 transverse하고 S가 codimension 2이면 nonempty F⁻¹(S)의 codimension은?",
+      "transverse preimage theorem으로 codimension이 보존된다."
+    ],
+    "en": [
+      "If F is transverse to S and S has codimension 2, what is the codimension of the nonempty preimage F⁻¹(S)?",
+      "Codimension is preserved by the transverse preimage theorem."
+    ]
+  },
+  "next.transverse.q08": {
+    "source": [
+      "R²에서 x축과 y축은 원점에서 transverse한가?",
+      "두 tangent line의 합은 R²이다.",
+      "그렇다",
+      "아니다",
+      "서로 tangent일 때만"
+    ],
+    "en": [
+      "Do the x-axis and y-axis in R² intersect transversely at the origin?",
+      "The sum of the two tangent lines is R².",
+      "Yes",
+      "No",
+      "Only when they are tangent to each other"
+    ]
+  },
+  "next.forms.q01": {
+    "source": [
+      "differential k-form의 점별 정의는?",
+      "Λ^k T*M의 smooth section이다.",
+      "tangent vectors k개에 대한 alternating multilinear covector",
+      "대칭 bilinear form만",
+      "tangent vector k개의 tuple"
+    ],
+    "en": [
+      "What is the pointwise definition of a differential k-form?",
+      "It is a smooth section of Λ^k T*M.",
+      "An alternating multilinear covector acting on k tangent vectors",
+      "Only a symmetric bilinear form",
+      "A tuple of k tangent vectors"
+    ]
+  },
+  "next.forms.q02": {
+    "source": [
+      "pullback F*α of a k-form은 tangent vectors에 어떻게 작용하는가?",
+      "각 tangent vector를 pushforward하여 α에 넣는다.",
+      "α(dF v₁,…,dF v_k)",
+      "dF(α(v₁,…,v_k))",
+      "α의 역함수"
+    ],
+    "en": [
+      "How does the pullback F*α of a k-form act on tangent vectors?",
+      "Push each tangent vector forward and substitute the results into α.",
+      "α(dF v₁,…,dF v_k)",
+      "dF(α(v₁,…,v_k))",
+      "The inverse function of α"
+    ]
+  },
+  "next.forms.q03": {
+    "source": [
+      "closed differential form α의 조건은?",
+      "closedness는 exterior derivative의 소멸이다.",
+      "dα=0",
+      "α=dβ이어야만 함",
+      "α=0"
+    ],
+    "en": [
+      "What condition characterizes a closed differential form α?",
+      "Closedness means that the exterior derivative vanishes.",
+      "dα=0",
+      "It must be of the form α=dβ.",
+      "α=0"
+    ]
+  },
+  "next.forms.q04": {
+    "source": [
+      "exterior derivative와 pullback의 관계는?",
+      "naturality이다.",
+      "d(F*α)=F*(dα)",
+      "d(F*α)=−F*(dα) 항상",
+      "항상 0"
+    ],
+    "en": [
+      "How are the exterior derivative and pullback related?",
+      "This is naturality.",
+      "d(F*α)=F*(dα)",
+      "Always d(F*α)=−F*(dα)",
+      "Always zero"
+    ]
+  },
+  "next.forms.q05": {
+    "source": [
+      "R³에서 dx∧dy∧dx는?",
+      "반복된 1-form이 있는 wedge는 0이다.",
+      "0",
+      "dx∧dy∧dz",
+      "2dx∧dy∧dx"
+    ],
+    "en": [
+      "What is dx∧dy∧dx in R³?",
+      "A wedge product with a repeated 1-form is zero.",
+      "0",
+      "dx∧dy∧dz",
+      "2dx∧dy∧dx"
+    ]
   }
 });
