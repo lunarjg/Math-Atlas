@@ -1126,5 +1126,399 @@ MA.quizEnglish.register({
       "They are always disjoint",
       "They are the whole of C"
     ]
+  },
+  "next.kan.q01": {
+    "source": [
+      "left Kan extension Lan_K F의 universal natural transformation 방향은?",
+      "precomposition의 left adjoint이다.",
+      "F→(Lan_K F)∘K",
+      "(Lan_K F)∘K→F",
+      "K→F 항상"
+    ],
+    "en": [
+      "What is the direction of the universal natural transformation for the left Kan extension Lan_K F?",
+      "It is left adjoint to precomposition.",
+      "F→(Lan_K F)∘K",
+      "(Lan_K F)∘K→F",
+      "Always K→F"
+    ]
+  },
+  "next.kan.q02": {
+    "source": [
+      "right Kan extension Ran_K F의 universal natural transformation 방향은?",
+      "precomposition의 right adjoint이다.",
+      "(Ran_K F)∘K→F",
+      "F→(Ran_K F)∘K",
+      "K→Ran_K F 항상"
+    ],
+    "en": [
+      "What is the direction of the universal natural transformation for the right Kan extension Ran_K F?",
+      "It is right adjoint to precomposition.",
+      "(Ran_K F)∘K→F",
+      "F→(Ran_K F)∘K",
+      "Always K→Ran_K F"
+    ]
+  },
+  "next.kan.q03": {
+    "source": [
+      "left Kan extension이 점별 colimit으로 주어질 때 (Lan_K F)(b)의 indexing category는?",
+      "K(a)→b인 comma category이다.",
+      "(K↓b)",
+      "(b↓K)",
+      "target category 전체 항상"
+    ],
+    "en": [
+      "When a left Kan extension is given by pointwise colimits, what is the indexing category for (Lan_K F)(b)?",
+      "It is the comma category of arrows K(a)→b.",
+      "(K↓b)",
+      "(b↓K)",
+      "Always the entire target category"
+    ]
+  },
+  "next.kan.q04": {
+    "source": [
+      "terminal category 1로의 functor를 따라 left Kan extension을 취하면 무엇을 회복하는가?",
+      "모든 값을 한 object에 universal cocone으로 모은다.",
+      "colimit",
+      "limit",
+      "kernel만"
+    ],
+    "en": [
+      "What construction is recovered by taking a left Kan extension along the functor to the terminal category 1?",
+      "All values are assembled into a single object by a universal cocone.",
+      "A colimit",
+      "A limit",
+      "Only a kernel"
+    ]
+  },
+  "next.kan.q05": {
+    "source": [
+      "terminal category 1로의 functor를 따라 right Kan extension을 취하면?",
+      "universal cone이다.",
+      "limit",
+      "colimit",
+      "direct sum 항상"
+    ],
+    "en": [
+      "What construction is recovered by taking a right Kan extension along the functor to the terminal category 1?",
+      "It is given by a universal cone.",
+      "A limit",
+      "A colimit",
+      "Always a direct sum"
+    ]
+  },
+  "next.kan.q06": {
+    "source": [
+      "identity functor를 따라 F의 left Kan extension은?",
+      "precomposition이 identity이다.",
+      "F와 자연동형",
+      "zero functor",
+      "F의 dual"
+    ],
+    "en": [
+      "What is the left Kan extension of F along the identity functor?",
+      "Precomposition is the identity.",
+      "Naturally isomorphic to F",
+      "The zero functor",
+      "The dual of F"
+    ]
+  },
+  "next.kan.q07": {
+    "source": [
+      "K가 fully faithful이고 pointwise Lan_K F가 존재하면 unit F→(Lan_K F)K는?",
+      "comma category에 terminal object가 생긴다.",
+      "natural isomorphism",
+      "항상 zero",
+      "항상 noninjective"
+    ],
+    "en": [
+      "If K is fully faithful and the pointwise left Kan extension Lan_K F exists, what can be said of the unit F→(Lan_K F)K?",
+      "The comma category has a terminal object.",
+      "A natural isomorphism",
+      "Always zero",
+      "Always noninjective"
+    ]
+  },
+  "next.kan.q08": {
+    "source": [
+      "left adjoint L이 존재하는 colimits에 대해 갖는 성질은?",
+      "adjunction의 universal property를 적용한다.",
+      "보존한다",
+      "항상 limit만 보존",
+      "모든 colimit을 zero로 보냄"
+    ],
+    "en": [
+      "What property does a left adjoint L have with respect to existing colimits?",
+      "Apply the universal property of the adjunction.",
+      "It preserves them",
+      "It always preserves only limits",
+      "It sends all colimits to zero"
+    ]
+  },
+  "next.poset-adj.q01": {
+    "source": [
+      "poset P,Q의 monotone map f의 조건은?",
+      "order를 보존한다.",
+      "x≤y이면 f(x)≤f(y)",
+      "x≤y이면 f(x)>f(y)",
+      "f가 반드시 injective"
+    ],
+    "en": [
+      "What is the condition for a map f between posets P and Q to be monotone?",
+      "It preserves the order.",
+      "If x≤y, then f(x)≤f(y)",
+      "If x≤y, then f(x)>f(y)",
+      "f must be injective"
+    ]
+  },
+  "next.poset-adj.q02": {
+    "source": [
+      "Galois connection f:P→Q, g:Q→P에서 f left adjoint의 조건은?",
+      "두 order 조건의 동치이다.",
+      "f(p)≤q iff p≤g(q)",
+      "f(p)=g(q) 항상",
+      "f와 g가 반드시 inverse"
+    ],
+    "en": [
+      "In a Galois connection f:P→Q, g:Q→P, what is the condition for f to be left adjoint to g?",
+      "The two order conditions are equivalent.",
+      "f(p)≤q iff p≤g(q)",
+      "Always f(p)=g(q)",
+      "f and g must be inverses"
+    ]
+  },
+  "next.poset-adj.q03": {
+    "source": [
+      "closure operator c on poset의 세 조건은?",
+      "x≤c(x), c²=c이다.",
+      "monotone, extensive, idempotent",
+      "antitone, injective, surjective",
+      "c²=0"
+    ],
+    "en": [
+      "What are the three conditions for a closure operator c on a poset?",
+      "x≤c(x) and c²=c.",
+      "Monotone, extensive, and idempotent",
+      "Antitone, injective, and surjective",
+      "c²=0"
+    ]
+  },
+  "next.poset-adj.q04": {
+    "source": [
+      "Galois connection f⊣g에서 gf의 성질은?",
+      "unit, counit과 monotonicity를 이용한다.",
+      "closure operator",
+      "항상 identity",
+      "항상 antitone"
+    ],
+    "en": [
+      "In a Galois connection f⊣g, what property does gf have?",
+      "Use the unit, counit, and monotonicity.",
+      "It is a closure operator",
+      "It is always the identity",
+      "It is always antitone"
+    ]
+  },
+  "next.poset-adj.q05": {
+    "source": [
+      "ℕ₀={0,1,2,…}에 usual order를 줄 때 f:ℕ₀→ℕ₀, f(n)=2n의 right adjoint g(m)는?",
+      "2n≤m iff n≤floor(m/2).",
+      "floor(m/2)",
+      "2m",
+      "ceil(m/2)"
+    ],
+    "en": [
+      "Equip ℕ₀={0,1,2,…} with its usual order. What is the right adjoint g(m) of f:ℕ₀→ℕ₀, f(n)=2n?",
+      "2n≤m iff n≤floor(m/2).",
+      "floor(m/2)",
+      "2m",
+      "ceil(m/2)"
+    ]
+  },
+  "next.poset-adj.q06": {
+    "source": [
+      "power set에서 A⊆B일 때 intersection with fixed S의 성질은?",
+      "intersection은 monotone이다.",
+      "A∩S⊆B∩S",
+      "A∩S⊇B∩S 항상",
+      "두 intersection은 항상 같음"
+    ],
+    "en": [
+      "In a power set, if A⊆B, what happens when both sets are intersected with a fixed set S?",
+      "Intersection is monotone.",
+      "A∩S⊆B∩S",
+      "Always A∩S⊇B∩S",
+      "The two intersections are always equal"
+    ]
+  },
+  "next.poset-adj.q07": {
+    "source": [
+      "Galois connection에서 left adjoint f는 존재하는 joins를 어떻게 처리하는가?",
+      "f(∨p_i)≤q와 각 f(p_i)≤q가 동치이다.",
+      "보존",
+      "meets만 반드시 보존",
+      "항상 모두 top으로 보냄"
+    ],
+    "en": [
+      "In a Galois connection, how does the left adjoint f act on existing joins?",
+      "The inequality f(∨p_i)≤q is equivalent to f(p_i)≤q for every i.",
+      "It preserves them",
+      "It necessarily preserves only meets",
+      "It always sends everything to the top element"
+    ]
+  },
+  "next.poset-adj.q08": {
+    "source": [
+      "closure c의 fixed points p,q의 meet가 존재하면 c(p∧q)는?",
+      "monotonicity와 extensivity로 등호이다.",
+      "p∧q",
+      "p∨q 항상",
+      "top 항상"
+    ],
+    "en": [
+      "If p and q are fixed points of a closure operator c and their meet exists, what is c(p∧q)?",
+      "Equality follows from monotonicity and extensivity.",
+      "p∧q",
+      "Always p∨q",
+      "Always the top element"
+    ]
+  },
+  "next.martingale.q01": {
+    "source": [
+      "filtration (F_t)의 정의는?",
+      "s≤t이면 F_s⊆F_t이다.",
+      "시간에 따라 증가하는 σ-algebras의 family",
+      "감소하는 실수 수열",
+      "독립 random variables의 모임"
+    ],
+    "en": [
+      "What is the definition of a filtration (F_t)?",
+      "If s≤t, then F_s⊆F_t.",
+      "A family of σ-algebras increasing with time",
+      "A decreasing sequence of real numbers",
+      "A collection of independent random variables"
+    ]
+  },
+  "next.martingale.q02": {
+    "source": [
+      "adapted process X의 조건은?",
+      "현재 정보에 대해 measurable이다.",
+      "각 X_t가 F_t-measurable",
+      "각 X_t가 독립",
+      "항상 continuous"
+    ],
+    "en": [
+      "What is the condition for a process X to be adapted?",
+      "It is measurable with respect to the information currently available.",
+      "Each X_t is F_t-measurable",
+      "The X_t are independent",
+      "It is always continuous"
+    ]
+  },
+  "next.martingale.q03": {
+    "source": [
+      "discrete-time integrable martingale M의 조건은?",
+      "conditional expectation의 fair-game property이다.",
+      "E[M_(n+1)|F_n]=M_n 및 adapted",
+      "E[M_(n+1)]=0만",
+      "M_n이 항상 increasing"
+    ],
+    "en": [
+      "What is the condition for an integrable discrete-time process M to be a martingale?",
+      "It is the fair-game property of conditional expectation.",
+      "E[M_(n+1)|F_n]=M_n and M is adapted",
+      "Only E[M_(n+1)]=0",
+      "M_n is always increasing"
+    ]
+  },
+  "next.martingale.q04": {
+    "source": [
+      "submartingale의 conditional expectation 부등식은?",
+      "조건부 평균이 감소하지 않는다.",
+      "E[X_(n+1)|F_n]≥X_n",
+      "≤X_n",
+      "항상 0"
+    ],
+    "en": [
+      "What conditional expectation inequality defines a submartingale?",
+      "The conditional mean does not decrease.",
+      "E[X_(n+1)|F_n]≥X_n",
+      "≤X_n",
+      "Always 0"
+    ]
+  },
+  "next.martingale.q05": {
+    "source": [
+      "독립인 mean-zero integrable increments Y_i의 partial sums S_n은 natural filtration에서?",
+      "다음 increment의 conditional mean이 0이다.",
+      "martingale",
+      "항상 deterministic",
+      "strict supermartingale"
+    ],
+    "en": [
+      "With respect to the natural filtration, what are the partial sums S_n of independent, mean-zero, integrable increments Y_i?",
+      "The conditional mean of the next increment is zero.",
+      "A martingale",
+      "Always deterministic",
+      "A strict supermartingale"
+    ]
+  },
+  "next.martingale.q06": {
+    "source": [
+      "S₀=0인 fair ±1 increments random walk S_n에서 E[S_n²]는?",
+      "분산이 n이고 평균이 0이다.",
+      "n",
+      "n²",
+      "0"
+    ],
+    "en": [
+      "For a random walk S_n starting at S₀=0 with fair ±1 increments, what is E[S_n²]?",
+      "The variance is n and the mean is zero.",
+      "n",
+      "n²",
+      "0"
+    ]
+  },
+  "next.martingale.q07": {
+    "source": [
+      "S₀=0인 fair ±1 increments random walk에서 S_n²−n은?",
+      "E[(S_n+Y)²|F_n]=S_n²+1이다.",
+      "martingale",
+      "항상 strictly increasing",
+      "deterministic"
+    ],
+    "en": [
+      "For a random walk starting at S₀=0 with fair ±1 increments, what is S_n²−n?",
+      "E[(S_n+Y)²|F_n]=S_n²+1.",
+      "A martingale",
+      "Always strictly increasing",
+      "Deterministic"
+    ]
+  },
+  "next.martingale.q08": {
+    "source": [
+      "martingale M이 integrable이고 M₀=5라면 E[M_n]은?",
+      "tower property로 expectation이 일정하다."
+    ],
+    "en": [
+      "If M is an integrable martingale with M₀=5, what is E[M_n]?",
+      "The expectation is constant by the tower property."
+    ]
+  },
+  "next.brownian.q01": {
+    "source": [
+      "standard Brownian motion B_t의 increment B_t−B_s의 분포는?",
+      "s≤t에서 stationary Gaussian increments이다.",
+      "N(0,t−s)",
+      "N(0,(t−s)²)",
+      "항상 0"
+    ],
+    "en": [
+      "For standard Brownian motion B_t, what is the distribution of the increment B_t−B_s?",
+      "For s≤t, the increments are stationary and Gaussian.",
+      "N(0,t−s)",
+      "N(0,(t−s)²)",
+      "Always 0"
+    ]
   }
 });
