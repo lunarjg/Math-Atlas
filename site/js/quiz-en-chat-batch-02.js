@@ -2400,5 +2400,645 @@ MA.quizEnglish.register({
       "\\(e^{tA}b(t)\\)",
       "\\(\\int_0^t Ab(t)\\,ds\\)"
     ]
+  },
+  "ode-numeric.legacy-1": {
+    "source": [
+      "y′=t+y, y(0)=1에서 보폭 0.1로 전진 오일러 한 걸음을 하면?",
+      "왼쪽 끝 기울기 1에 보폭 0.1을 곱해 더한다.",
+      "1.1",
+      "1.2",
+      "1.01"
+    ],
+    "en": [
+      "Starting from \\(y'=t+y,\\ y(0)=1\\), what does one forward Euler step of size 0.1 give?",
+      "Multiply the slope 1 at the left endpoint by the step size 0.1 and add it.",
+      "\\(1.1\\)",
+      "\\(1.2\\)",
+      "\\(1.01\\)"
+    ]
+  },
+  "ode-numeric.legacy-2": {
+    "source": [
+      "전진 오일러법으로 y′=−4y를 적분할 때 크기가 매 걸음 줄어드는 양의 보폭 범위는?",
+      "증폭인자 1−4h가 −1과 1 사이여야 한다.",
+      "0<h<1/2",
+      "0<h<1",
+      "h>1/2"
+    ],
+    "en": [
+      "When integrating \\(y'=-4y\\) by forward Euler, which positive step sizes make the magnitude decrease at every step?",
+      "The amplification factor \\(1-4h\\) must lie strictly between \\(-1\\) and 1.",
+      "\\(0<h<1/2\\)",
+      "\\(0<h<1\\)",
+      "\\(h>1/2\\)"
+    ]
+  },
+  "ode-numeric.legacy-3": {
+    "source": [
+      "충분히 매끄러운 비강성 문제에서 고전적 RK4의 보폭을 절반으로 줄이면 고정 시간의 주도 오차는 약 몇 배인가?",
+      "전역 오차의 주도항은 h⁴에 비례한다.",
+      "1/16배",
+      "1/4배",
+      "1/2배"
+    ],
+    "en": [
+      "For a sufficiently smooth nonstiff problem, by approximately what factor does the leading error at a fixed time change when the classical RK4 step size is halved?",
+      "The leading term in the global error is proportional to \\(h^4\\).",
+      "A factor of 1/16",
+      "A factor of 1/4",
+      "A factor of 1/2"
+    ]
+  },
+  "ode-numeric.legacy-4": {
+    "source": [
+      "후진 오일러법을 y′=−ay에 쓸 때(a>0) 한 걸음의 증폭인자는?",
+      "새 시점의 y로 기울기를 계산해 방정식을 푼다.",
+      "1/(1+ah)",
+      "1−ah",
+      "1/(1−ah)"
+    ],
+    "en": [
+      "What is the amplification factor of one backward Euler step applied to \\(y'=-ay\\), where \\(a>0\\)?",
+      "Compute the slope using the new value of \\(y\\) and solve the resulting equation.",
+      "\\(1/(1+ah)\\)",
+      "\\(1-ah\\)",
+      "\\(1/(1-ah)\\)"
+    ]
+  },
+  "ode-numeric.legacy-5": {
+    "source": [
+      "적응형 적분에서 추정 오차가 허용 한도를 넘은 걸음은 어떻게 하는가?",
+      "보폭을 줄이면 국소 절단 오차를 줄일 수 있다.",
+      "보폭을 줄여 다시 계산한다",
+      "그 결과를 그대로 확정한다",
+      "초기값을 바꾼다"
+    ],
+    "en": [
+      "In adaptive integration, what is done with a step whose estimated error exceeds the tolerance?",
+      "Reducing the step size can reduce the local truncation error.",
+      "Reduce the step size and recompute.",
+      "Accept the result unchanged.",
+      "Change the initial value."
+    ]
+  },
+  "ode-equilibria.legacy-1": {
+    "source": [
+      "x′=x(1−x), y′=−y에서 (1,0)의 선형화 고유값은?",
+      "x 성분의 도함수 1−2x를 x=1에서 계산한다.",
+      "−1, −1",
+      "1, −1",
+      "0, −1"
+    ],
+    "en": [
+      "What are the eigenvalues of the linearization at \\((1,0)\\) for \\(x'=x(1-x),\\ y'=-y\\)?",
+      "Evaluate the derivative \\(1-2x\\) of the first component at \\(x=1\\).",
+      "\\(-1,-1\\)",
+      "\\(1,-1\\)",
+      "\\(0,-1\\)"
+    ]
+  },
+  "ode-equilibria.legacy-2": {
+    "source": [
+      "평형점의 야코비안에 실수 고유값 −2와 1이 있다. 이 평형점은?",
+      "한 방향은 수축하고 다른 방향은 팽창한다.",
+      "안장점",
+      "흡인 나선점",
+      "중심점"
+    ],
+    "en": [
+      "The Jacobian at an equilibrium has real eigenvalues \\(-2\\) and 1. What type of equilibrium is it?",
+      "One direction contracts and the other expands.",
+      "A saddle point",
+      "An attracting spiral",
+      "A center"
+    ]
+  },
+  "ode-equilibria.legacy-3": {
+    "source": [
+      "x′=−x³에서 원점 안정성을 선형화만으로 판정할 수 있는가?",
+      "쌍곡성이 없어서 고차항을 직접 살펴야 한다.",
+      "고유값이 0이라 결론을 낼 수 없다",
+      "항상 불안정이다",
+      "항상 중심이다"
+    ],
+    "en": [
+      "Can the stability of the origin for \\(x'=-x^3\\) be determined by linearization alone?",
+      "Hyperbolicity fails, so the higher-order terms must be examined directly.",
+      "No conclusion can be drawn because the eigenvalue is zero.",
+      "It is always unstable.",
+      "It is always a center."
+    ]
+  },
+  "ode-equilibria.legacy-4": {
+    "source": [
+      "x′=y, y′=−sin x에서 (0,0)의 야코비안 아래 왼쪽 항은?",
+      "−sin x를 x로 미분하여 0에서 평가한다.",
+      "−1",
+      "0",
+      "1"
+    ],
+    "en": [
+      "For \\(x'=y,\\ y'=-\\sin x\\), what is the lower-left entry of the Jacobian at \\((0,0)\\)?",
+      "Differentiate \\(-\\sin x\\) with respect to \\(x\\) and evaluate at 0.",
+      "\\(-1\\)",
+      "\\(0\\)",
+      "\\(1\\)"
+    ]
+  },
+  "ode-equilibria.legacy-5": {
+    "source": [
+      "평형 근방에서 양의 정부호 V에 대해 궤도를 따른 V′가 음의 정부호라면 무엇을 보장하는가?",
+      "리아푸노프 함수가 평형 밖에서 엄격히 감소한다.",
+      "국소 점근안정",
+      "모든 궤도가 주기적",
+      "반드시 유한 시간에 도달"
+    ],
+    "en": [
+      "Near an equilibrium, suppose a positive definite function \\(V\\) has negative definite derivative \\(V'\\) along trajectories. What does this guarantee?",
+      "The Lyapunov function decreases strictly away from the equilibrium.",
+      "Local asymptotic stability",
+      "All trajectories are periodic.",
+      "The equilibrium is necessarily reached in finite time."
+    ]
+  },
+  "ode-pde.legacy-1": {
+    "source": [
+      "구간 (0,L)에서 양 끝 온도가 0인 열방정식의 분리해 공간 고유함수는?",
+      "사인은 양 끝의 동차 디리클레 조건을 만족한다.",
+      "sin(nπx/L), n≥1",
+      "cos(nπx/L), n≥0",
+      "상수함수만 가능"
+    ],
+    "en": [
+      "For the heat equation on \\((0,L)\\) with temperature zero at both endpoints, what are the spatial eigenfunctions of separated solutions?",
+      "Sine functions satisfy the homogeneous Dirichlet conditions at both endpoints.",
+      "\\(\\sin(n\\pi x/L),\\ n\\ge1\\)",
+      "\\(\\cos(n\\pi x/L),\\ n\\ge0\\)",
+      "Only constant functions are possible."
+    ]
+  },
+  "ode-pde.legacy-2": {
+    "source": [
+      "uₜ=κuₓₓ의 초기 모드 sin(kx)의 시간 인자는?",
+      "공간 두 번 미분은 −k²를 곱한다.",
+      "e^(−κk²t)",
+      "e^(κkt)",
+      "cos(κkt)"
+    ],
+    "en": [
+      "For \\(u_t=\\kappa u_{xx}\\), what is the time factor corresponding to the initial mode \\(\\sin(kx)\\)?",
+      "Taking two spatial derivatives multiplies the mode by \\(-k^2\\).",
+      "\\(e^{-\\kappa k^2t}\\)",
+      "\\(e^{\\kappa kt}\\)",
+      "\\(\\cos(\\kappa kt)\\)"
+    ]
+  },
+  "ode-pde.legacy-3": {
+    "source": [
+      "uₜₜ=c²uₓₓ에서 공간모드 sin(kx)의 시간 각진동수는?(c,k>0)",
+      "시간 계수는 T″+(ck)²T=0을 만족한다.",
+      "ck",
+      "ck²",
+      "c/k"
+    ],
+    "en": [
+      "For \\(u_{tt}=c^2u_{xx}\\), what is the angular frequency in time of the spatial mode \\(\\sin(kx)\\), where \\(c,k>0\\)?",
+      "The time coefficient satisfies \\(T''+(ck)^2T=0\\).",
+      "\\(ck\\)",
+      "\\(ck^2\\)",
+      "\\(c/k\\)"
+    ]
+  },
+  "ode-pde.legacy-4": {
+    "source": [
+      "초기 온도를 고유함수 급수로 펼칠 때 각 계수를 분리하는 성질은?",
+      "다른 모드끼리의 내적이 0이어서 한 계수를 추출할 수 있다.",
+      "직교성",
+      "양의성",
+      "모든 항의 주기가 같음"
+    ],
+    "en": [
+      "When expanding the initial temperature in an eigenfunction series, which property allows individual coefficients to be isolated?",
+      "Distinct modes have zero inner product, allowing one coefficient to be extracted.",
+      "Orthogonality",
+      "Positivity",
+      "All terms have the same period."
+    ]
+  },
+  "ode-pde.legacy-5": {
+    "source": [
+      "단열된 끝점에서 열방정식의 경계조건은?",
+      "열유속은 온도의 법선 방향 기울기에 비례한다.",
+      "공간 법선 도함수가 0",
+      "온도가 0",
+      "시간 도함수가 항상 양수"
+    ],
+    "en": [
+      "What boundary condition is imposed at an insulated endpoint for the heat equation?",
+      "Heat flux is proportional to the normal derivative of temperature.",
+      "The spatial normal derivative is zero.",
+      "The temperature is zero.",
+      "The time derivative is always positive."
+    ]
+  },
+  "ode-boundary.legacy-1": {
+    "source": [
+      "−y″=λy, y(0)=y(π)=0의 가장 작은 고유값은?",
+      "sin(nx)가 고유함수이고 고유값은 n² (n≥1)이다.",
+      "1",
+      "0",
+      "π"
+    ],
+    "en": [
+      "What is the smallest eigenvalue of \\(-y''=\\lambda y,\\ y(0)=y(\\pi)=0\\)?",
+      "The eigenfunctions are \\(\\sin(nx)\\), with eigenvalues \\(n^2\\) for \\(n\\ge1\\).",
+      "\\(1\\)",
+      "\\(0\\)",
+      "\\(\\pi\\)"
+    ]
+  },
+  "ode-boundary.legacy-2": {
+    "source": [
+      "y″=0, y(0)=1, y(2)=5의 해는?",
+      "직선이므로 끝점 두 개가 기울기 2를 결정한다.",
+      "1+2x",
+      "1+4x",
+      "5−2x"
+    ],
+    "en": [
+      "What is the solution of \\(y''=0,\\ y(0)=1,\\ y(2)=5\\)?",
+      "The solution is a straight line, and the two endpoint values determine its slope to be 2.",
+      "\\(1+2x\\)",
+      "\\(1+4x\\)",
+      "\\(5-2x\\)"
+    ]
+  },
+  "ode-boundary.legacy-3": {
+    "source": [
+      "−y″=λy에서 양 끝에 y′=0을 주면 λ=0의 고유함수 예시는?",
+      "상수함수는 방정식과 노이만 조건을 동시에 만족한다.",
+      "y=1",
+      "y=x",
+      "y=sin x"
+    ],
+    "en": [
+      "For \\(-y''=\\lambda y\\) with \\(y'=0\\) at both endpoints, what is an example of an eigenfunction for \\(\\lambda=0\\)?",
+      "A constant function satisfies both the equation and the Neumann conditions.",
+      "\\(y=1\\)",
+      "\\(y=x\\)",
+      "\\(y=\\sin x\\)"
+    ]
+  },
+  "ode-boundary.legacy-4": {
+    "source": [
+      "자기수반 정칙 슈투름–리우빌 문제의 서로 다른 고유값에 속한 고유함수들은?",
+      "그린 항등식에서 경계항이 사라져 가중내적이 0이 된다.",
+      "가중내적에서 직교한다",
+      "항상 같은 부호이다",
+      "동일한 영점을 가진다"
+    ],
+    "en": [
+      "How are eigenfunctions belonging to distinct eigenvalues of a regular self-adjoint Sturm–Liouville problem related?",
+      "The boundary terms in Green's identity vanish, making their weighted inner product zero.",
+      "They are orthogonal in the weighted inner product.",
+      "They always have the same sign.",
+      "They have identical zeros."
+    ]
+  },
+  "ode-boundary.legacy-5": {
+    "source": [
+      "사격법으로 y(a), y(b)가 주어진 2차식을 풀 때 보통 조절하는 양은?",
+      "초기값 문제를 반복해 오른쪽 경계 오차가 0이 되도록 한다.",
+      "초기 기울기 y′(a)",
+      "고정된 끝점 b",
+      "독립변수의 단위"
+    ],
+    "en": [
+      "When solving a second-order equation with prescribed \\(y(a),y(b)\\) using the shooting method, which quantity is usually adjusted?",
+      "Repeatedly solve an initial value problem until the right boundary error is zero.",
+      "The initial slope \\(y'(a)\\)",
+      "The fixed endpoint \\(b\\)",
+      "The units of the independent variable"
+    ]
+  },
+  "ode-plane.legacy-1": {
+    "source": [
+      "실수 2×2 행렬 A에서 det A<0이면 x′=Ax의 원점은?",
+      "두 고유값은 실수이고 부호가 반대이다.",
+      "안장점",
+      "중심점",
+      "안정 결절점"
+    ],
+    "en": [
+      "For a real \\(2\\times2\\) matrix \\(A\\) with \\(\\det A<0\\), what type of equilibrium is the origin of \\(x'=Ax\\)?",
+      "The two eigenvalues are real and have opposite signs.",
+      "A saddle point",
+      "A center",
+      "A stable node"
+    ]
+  },
+  "ode-plane.legacy-2": {
+    "source": [
+      "tr A=−3, det A=2인 2차원 선형계의 고유값은?",
+      "특성다항식은 λ²+3λ+2이다.",
+      "−1, −2",
+      "1, 2",
+      "−3, 2"
+    ],
+    "en": [
+      "What are the eigenvalues of a two-dimensional linear system with \\(\\operatorname{tr}A=-3,\\ \\det A=2\\)?",
+      "The characteristic polynomial is \\(\\lambda^2+3\\lambda+2\\).",
+      "\\(-1,-2\\)",
+      "\\(1,2\\)",
+      "\\(-3,2\\)"
+    ]
+  },
+  "ode-plane.legacy-3": {
+    "source": [
+      "x′=−y, y′=x에서 (1,0)을 지나는 궤도는?",
+      "반지름 제곱은 일정하고 (1,0)에서 속도는 위쪽이다.",
+      "반시계 방향 단위원",
+      "시계 방향 단위원",
+      "원점으로 가는 직선"
+    ],
+    "en": [
+      "For \\(x'=-y,\\ y'=x\\), what is the trajectory through \\((1,0)\\)?",
+      "The squared radius is constant, and the velocity at \\((1,0)\\) points upward.",
+      "The counterclockwise unit circle",
+      "The clockwise unit circle",
+      "A straight line toward the origin"
+    ]
+  },
+  "ode-plane.legacy-4": {
+    "source": [
+      "tr A=2, det A=5인 평면 선형계의 원점은?",
+      "고유값은 1±2i라서 회전하면서 멀어진다.",
+      "불안정 나선점",
+      "안정 나선점",
+      "안장점"
+    ],
+    "en": [
+      "For a planar linear system with \\(\\operatorname{tr}A=2,\\ \\det A=5\\), what type of equilibrium is the origin?",
+      "The eigenvalues are \\(1\\pm2i\\), so solutions rotate while moving away.",
+      "An unstable spiral",
+      "A stable spiral",
+      "A saddle point"
+    ]
+  },
+  "ode-plane.legacy-5": {
+    "source": [
+      "서로 다른 실수 고유값을 갖는 평면 선형계에서 각 고유벡터가 만드는 직선은?",
+      "그 직선 위 해는 고유벡터의 스칼라배로 남는다.",
+      "흐름에 대해 불변이다",
+      "시간마다 수직이 된다",
+      "항상 평형점만 담는다"
+    ],
+    "en": [
+      "In a planar linear system with distinct real eigenvalues, what property does the line spanned by each eigenvector have?",
+      "Solutions on that line remain scalar multiples of the eigenvector.",
+      "It is invariant under the flow.",
+      "The lines become perpendicular at each time.",
+      "It always contains only equilibria."
+    ]
+  },
+  "ode-planar-system.legacy-1": {
+    "source": [
+      "두 1차식 x′=2x+y, y′=−x+3y를 벡터식으로 쓸 때 계수행렬의 둘째 행은?",
+      "둘째 도함수 식에서 x와 y의 계수를 순서대로 읽는다.",
+      "(−1,3)",
+      "(1,3)",
+      "(2,1)"
+    ],
+    "en": [
+      "When writing \\(x'=2x+y,\\ y'=-x+3y\\) as a vector equation, what is the second row of the coefficient matrix?",
+      "Read the coefficients of \\(x\\) and \\(y\\) in order from the second derivative equation.",
+      "\\((-1,3)\\)",
+      "\\((1,3)\\)",
+      "\\((2,1)\\)"
+    ]
+  },
+  "ode-planar-system.legacy-2": {
+    "source": [
+      "X′=AX에서 A=diag(−1,2), X(0)=(2,3)이면 X(t)는?",
+      "서로 결합되지 않은 두 스칼라 초기값 문제를 푼다.",
+      "(2e^(−t),3e^(2t))",
+      "(2e^t,3e^(−2t))",
+      "(2−t,3+2t)"
+    ],
+    "en": [
+      "For \\(X'=AX\\) with \\(A=\\operatorname{diag}(-1,2)\\) and \\(X(0)=(2,3)\\), what is \\(X(t)\\)?",
+      "Solve the two uncoupled scalar initial value problems.",
+      "\\((2e^{-t},3e^{2t})\\)",
+      "\\((2e^t,3e^{-2t})\\)",
+      "\\((2-t,3+2t)\\)"
+    ]
+  },
+  "ode-planar-system.legacy-3": {
+    "source": [
+      "x′=y, y′=−4x에서 두 식을 하나로 합친 x의 방정식은?",
+      "첫 식을 미분하고 둘째 식으로 y′를 대체한다.",
+      "x″+4x=0",
+      "x″−4x=0",
+      "x′+4x=0"
+    ],
+    "en": [
+      "Combining \\(x'=y,\\ y'=-4x\\), what single equation does \\(x\\) satisfy?",
+      "Differentiate the first equation and substitute for \\(y'\\) using the second.",
+      "\\(x''+4x=0\\)",
+      "\\(x''-4x=0\\)",
+      "\\(x'+4x=0\\)"
+    ]
+  },
+  "ode-planar-system.legacy-4": {
+    "source": [
+      "x′=Ax에서 서로 독립인 두 해 X₁, X₂를 알 때 평면계의 일반해는?",
+      "선형 동차식의 중첩과 해공간의 차원 2를 쓴다.",
+      "c₁X₁+c₂X₂",
+      "c₁X₁X₂",
+      "X₁∘X₂"
+    ],
+    "en": [
+      "Given two linearly independent solutions \\(X_1,X_2\\) of \\(x'=Ax\\), what is the general solution of the planar system?",
+      "Use superposition for homogeneous linear equations and the fact that the solution space has dimension 2.",
+      "\\(c_1X_1+c_2X_2\\)",
+      "\\(c_1X_1X_2\\)",
+      "\\(X_1\\circ X_2\\)"
+    ]
+  },
+  "ode-planar-system.legacy-5": {
+    "source": [
+      "A의 두 고유값이 1,2이고 대응 고유벡터가 v,w이다. 초기 벡터 v−w의 해는?",
+      "초기 벡터를 고유방향 성분으로 나누어 각각 전파한다.",
+      "e^t v−e^(2t) w",
+      "e^t(v−w)",
+      "e^(2t)(v−w)"
+    ],
+    "en": [
+      "The eigenvalues of \\(A\\) are 1 and 2, with corresponding eigenvectors \\(v,w\\). What solution starts at \\(v-w\\)?",
+      "Decompose the initial vector into eigenvector components and propagate each separately.",
+      "\\(e^tv-e^{2t}w\\)",
+      "\\(e^t(v-w)\\)",
+      "\\(e^{2t}(v-w)\\)"
+    ]
+  },
+  "ode-phase.legacy-1": {
+    "source": [
+      "x′=y, y′=x−y의 x-널클라인은 어디인가?",
+      "x-널클라인은 첫째 성분이 0인 점의 집합이다.",
+      "y=0",
+      "x=y",
+      "x=0"
+    ],
+    "en": [
+      "Where is the \\(x\\)-nullcline for \\(x'=y,\\ y'=x-y\\)?",
+      "The \\(x\\)-nullcline is the set of points where the first component vanishes.",
+      "\\(y=0\\)",
+      "\\(x=y\\)",
+      "\\(x=0\\)"
+    ]
+  },
+  "ode-phase.legacy-2": {
+    "source": [
+      "x′=y, y′=−x에서 (0,2)의 속도 방향은?",
+      "속도 벡터는 (2,0)이다.",
+      "오른쪽",
+      "왼쪽",
+      "아래쪽"
+    ],
+    "en": [
+      "For \\(x'=y,\\ y'=-x\\), in which direction does the velocity point at \\((0,2)\\)?",
+      "The velocity vector is \\((2,0)\\).",
+      "Right",
+      "Left",
+      "Down"
+    ]
+  },
+  "ode-phase.legacy-3": {
+    "source": [
+      "평면 자율계의 해가 유일하면 서로 다른 두 궤적이 정칙점에서 만날 수 있는가?",
+      "교점을 초기조건으로 한 해의 유일성을 적용한다.",
+      "만나면 같은 궤적이다",
+      "직각으로만 만난다",
+      "언제나 교차한다"
+    ],
+    "en": [
+      "If solutions of a planar autonomous system are unique, can two distinct trajectories meet at a regular point?",
+      "Apply uniqueness to the solution with the intersection as initial condition.",
+      "If they meet, they are the same trajectory.",
+      "They meet only at right angles.",
+      "They always cross."
+    ]
+  },
+  "ode-phase.legacy-4": {
+    "source": [
+      "x′=x, y′=−y에서 (1,1)을 지나는 궤도 위에 일정한 값은?",
+      "(xy)′=xy−xy=0이다.",
+      "xy",
+      "x+y",
+      "x²+y²"
+    ],
+    "en": [
+      "For \\(x'=x,\\ y'=-y\\), which quantity is constant along the trajectory through \\((1,1)\\)?",
+      "\\((xy)'=xy-xy=0\\).",
+      "\\(xy\\)",
+      "\\(x+y\\)",
+      "\\(x^2+y^2\\)"
+    ]
+  },
+  "ode-phase.legacy-5": {
+    "source": [
+      "안장점으로 정방향 시간에 접근하는 궤도들이 이루는 집합은?",
+      "안정 다양체의 점은 시간이 지날수록 평형점에 접근한다.",
+      "안정 다양체",
+      "불안정 다양체",
+      "널클라인 전체"
+    ],
+    "en": [
+      "What is the set formed by trajectories approaching a saddle point in forward time?",
+      "Points of the stable manifold approach the equilibrium as time increases.",
+      "The stable manifold",
+      "The unstable manifold",
+      "The entire nullcline"
+    ]
+  },
+  "ode-linalg.legacy-1": {
+    "source": [
+      "행렬 diag(2,2,−1)의 고유값 2에 대한 고유공간 차원은?",
+      "첫째와 둘째 좌표축이 그 고유공간을 생성한다.",
+      "2",
+      "1",
+      "3"
+    ],
+    "en": [
+      "What is the dimension of the eigenspace corresponding to eigenvalue 2 of \\(\\operatorname{diag}(2,2,-1)\\)?",
+      "The first and second coordinate axes span that eigenspace.",
+      "\\(2\\)",
+      "\\(1\\)",
+      "\\(3\\)"
+    ]
+  },
+  "ode-linalg.legacy-2": {
+    "source": [
+      "3×3 실수행렬에 서로 다른 실수 고유값이 세 개 있으면 무엇이 가능한가?",
+      "서로 다른 고유값의 고유벡터는 선형독립이다.",
+      "실수 기저에서 대각화",
+      "반드시 직교행렬이다",
+      "A²=I이다"
+    ],
+    "en": [
+      "What is possible if a real \\(3\\times3\\) matrix has three distinct real eigenvalues?",
+      "Eigenvectors corresponding to distinct eigenvalues are linearly independent.",
+      "Diagonalization over a real basis",
+      "The matrix must be orthogonal.",
+      "\\(A^2=I\\)."
+    ]
+  },
+  "ode-linalg.legacy-3": {
+    "source": [
+      "고유값 λ의 조르당 사슬에서 (A−λI)w=v, v≠0, (A−λI)v=0이면 w는?",
+      "w는 첫 작용에서는 사라지지 않지만 두 번째 작용에서 사라진다.",
+      "일반화 고유벡터",
+      "영벡터",
+      "λ의 고유벡터"
+    ],
+    "en": [
+      "In a Jordan chain for eigenvalue \\(\\lambda\\), suppose \\((A-\\lambda I)w=v,\\ v\\ne0,\\ (A-\\lambda I)v=0\\). What is \\(w\\)?",
+      "\\(w\\) is not annihilated by the first application but is annihilated by the second.",
+      "A generalized eigenvector",
+      "The zero vector",
+      "An eigenvector for \\(\\lambda\\)"
+    ]
+  },
+  "ode-linalg.legacy-4": {
+    "source": [
+      "실수행렬의 고유값에 1+3i가 있으면 함께 존재하는 값은?",
+      "실수계수 특성다항식의 비실근은 켤레쌍이다.",
+      "1−3i",
+      "−1+3i",
+      "3+i"
+    ],
+    "en": [
+      "If \\(1+3i\\) is an eigenvalue of a real matrix, which other eigenvalue must occur?",
+      "Nonreal roots of a characteristic polynomial with real coefficients occur in conjugate pairs.",
+      "\\(1-3i\\)",
+      "\\(-1+3i\\)",
+      "\\(3+i\\)"
+    ]
+  },
+  "ode-linalg.legacy-5": {
+    "source": [
+      "A와 B=P⁻¹AP가 반드시 공유하는 값은?",
+      "닮음변환은 같은 선형사상의 기저만 바꾼다.",
+      "특성다항식",
+      "모든 성분",
+      "각 열의 길이"
+    ],
+    "en": [
+      "What must \\(A\\) and \\(B=P^{-1}AP\\) share?",
+      "A similarity transformation changes only the basis of the same linear map.",
+      "The characteristic polynomial",
+      "All entries",
+      "The length of each column"
+    ]
   }
 });
