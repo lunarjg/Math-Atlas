@@ -458,7 +458,11 @@
     document.documentElement.style.setProperty('--hud-bottom', Math.ceil((hud?.bottom || 0) + 8) + 'px');
     A.view.v.blocked = ['hud', 'tools', 'tutorialCard', 'zoom', 'miniWrap', 'panel'].map(r).filter(x => x && x.width).map(x => ({ x: x.left, y: x.top, w: x.width, h: x.height }));
     A.view.redraw();
+    // On a wide screen an open route card turns the HUD into a full left column: keep the
+    // whole-map view to its right instead of drawing western regions underneath it.
+    const card = phone ? null : r('tutorialCard'), column = card && card.width && card.bottom > innerHeight / 2;
     A.view.v.insets = phone ? { top: hud ? hud.bottom + 4 : 0, bottom: tools ? innerHeight - tools.top + 4 : 0, left: 0, right: 0 }
+      : column ? { top: (tools ? tools.bottom : 0) + 4, bottom: 0, left: Math.max(card.right, hud ? hud.right : 0) + 4, right: 0 }
       : { top: Math.max(hud ? hud.bottom : 0, tools ? tools.bottom : 0) + 4, bottom: 0, left: 0, right: 0 };
   }
   // Camera framing a map rectangle inside the free area, at a whole-pixel zoom when zoomed in.
@@ -660,7 +664,7 @@
   function wire() {
     $('zoomIn').onclick = () => A.view.zoomBy(1.5);
     $('zoomOut').onclick = () => A.view.zoomBy(1 / 1.5);
-    $('zoomFit').onclick = () => A.view.fit();
+    $('zoomFit').onclick = () => { measureInsets(); A.view.fit() };
     $('btnHub').onclick = () => showHub(true);
     $('btnLibrary').onclick = () => { closePanel(); study(null, null) };
     $('btnQuests').onclick = () => openPanel(() => ui.panels.quests(A));

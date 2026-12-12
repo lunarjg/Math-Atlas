@@ -100,11 +100,14 @@ assert.ok(api.grade(int,' +012 '));assert.ok(!api.grade(int,'12.0'));assert.ok(!
 assert.ok(api.grade(frac,'2/12'));assert.ok(api.grade(frac,'-1/-6'));
 assert.ok(!api.grade(frac,'0.1666667'));assert.ok(!api.grade(frac,'1/0'));assert.ok(!api.grade(frac,'1/6;alert(1)'));
 assert.ok(!api.grade(frac,'1'.repeat(129)));assert.ok(!api.grade(frac,''));
+// Full-width digits and signs from mobile IMEs grade like ASCII input.
+assert.ok(api.grade(int,'１２'));assert.ok(api.grade(frac,'２／１２'));assert.ok(api.grade(frac,'－１/－６'));
 const setQ=api.bank('hatcher',3).find(q=>q.id==='at.cohomology.sphere');
 const vectorQ=api.bank('df',12).find(q=>q.id==='module.pid.smithvec');
 assert.ok(api.grade(setQ,'{4,0}'));assert.ok(api.grade(setQ,'{0,4,4}'));assert.ok(!api.grade(setQ,'{0,3}'));assert.ok(!api.grade(setQ,'[0,4]'));
 assert.ok(api.grade(vectorQ,'[1,30,30]'));assert.ok(api.grade(vectorQ,'(01, +30, 30)'));assert.ok(!api.grade(vectorQ,'(30,1,30)'));assert.ok(!api.grade(vectorQ,'(1,30)'));
 assert.ok(!api.grade(vectorQ,'(1,30,30,0)'));assert.ok(!api.grade(vectorQ,'(1,30,30);alert(1)'));
+assert.ok(api.grade(vectorQ,'（1，30，30）'));
 const emptySet={written:{type:'integer-set'},answer:'{}'};assert.ok(api.grade(emptySet,'∅'));assert.ok(api.grade(emptySet,'{}'));assert.ok(!api.grade(emptySet,''));
 api.registerTopic('test.duplicate',[1,2,3,4,5,6].map(i=>({id:'test.duplicate.q'+i,language:'en',difficulty:1,prompt:i===1?literal+'1':'other '+i,choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
 api.assignTopics('fixture',4,['test.duplicate']);

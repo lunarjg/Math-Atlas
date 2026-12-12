@@ -10,10 +10,12 @@ MA.challenge = (() => {
   const exposureById=new Map(), firstIdByPrompt=new Map();
   const text = s => typeof s === 'string' && s.trim().length > 0;
   const validId = s => typeof s === 'string' && /^[a-z0-9][a-z0-9._-]*$/.test(s);
+  // Mobile IMEs may send full-width digits or signs (１２６, ３／４, －２); fold them to ASCII.
+  const plain=value=>value.normalize('NFKC').trim().replace(/[−–]/g,'-');
   // Strict, bounded exact arithmetic. No evaluation of user-supplied expressions.
   function numberAnswer(value,type) {
     if(typeof value!=='string'||value.length>128)return null;
-    const s=value.trim().replace(/−/g,'-');
+    const s=plain(value);
     if(type==='integer')return /^[+-]?\d{1,60}$/.test(s)?[BigInt(s),1n]:null;
     if(type!=='rational')return null;
     const f=/^([+-]?\d{1,60})\s*\/\s*([+-]?\d{1,60})$/.exec(s);
@@ -25,7 +27,7 @@ MA.challenge = (() => {
   }
   function collectionAnswer(value,type) {
     if(typeof value!=='string'||value.length>128)return null;
-    const s=value.trim().replace(/−/g,'-');
+    const s=plain(value);
     if(type==='integer-set'&&s==='∅')return [];
     const set=type==='integer-set', vector=type==='integer-vector';
     if(!set&&!vector)return null;
