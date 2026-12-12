@@ -730,5 +730,359 @@ MA.quizEnglish.register({
       "In H*(CP²;Z)=Z[x]/(x³), with deg x=2, what is the degree of x²?",
       "Degrees add under the cup product."
     ]
+  },
+  "fill.duality.q01": {
+    "source": [
+      "closed connected oriented n-manifold M의 fundamental class는 어느 군에 속하는가?",
+      "orientation을 나타내는 top-degree homology class이다.",
+      "H_n(M;Z)",
+      "H^0(M;Z)",
+      "H_1(M;Z) 항상"
+    ],
+    "en": [
+      "To which group does the fundamental class of a closed connected oriented n-manifold M belong?",
+      "It is the top-degree homology class representing the orientation.",
+      "H_n(M;Z)",
+      "H^0(M;Z)",
+      "Always H_1(M;Z)"
+    ]
+  },
+  "fill.duality.q02": {
+    "source": [
+      "cap product의 degree convention은?",
+      "cohomology degree만큼 homology degree를 낮춘다.",
+      "H^k×H_n→H_(n−k)",
+      "H^k×H_n→H_(n+k)",
+      "항상 H_0"
+    ],
+    "en": [
+      "What is the degree convention for the cap product?",
+      "It lowers the homological degree by the cohomological degree.",
+      "H^k×H_n→H_(n−k)",
+      "H^k×H_n→H_(n+k)",
+      "Always H_0"
+    ]
+  },
+  "fill.duality.q03": {
+    "source": [
+      "closed oriented n-manifold M에서 fundamental class와 cap product가 주는 Poincaré duality isomorphism은?",
+      "closed oriented n-manifold에서 성립한다.",
+      "H^k(M;Z)→H_(n−k)(M;Z)",
+      "H^k(M)→H_k(M) 항상",
+      "H^k(M)→H^{k+1}(M)"
+    ],
+    "en": [
+      "For a closed oriented n-manifold M, what Poincaré duality isomorphism is given by taking the cap product with the fundamental class?",
+      "This holds for closed oriented n-manifolds.",
+      "H^k(M;Z)→H_(n−k)(M;Z)",
+      "Always H^k(M)→H_k(M)",
+      "H^k(M)→H^{k+1}(M)"
+    ]
+  },
+  "fill.duality.q04": {
+    "source": [
+      "closed oriented connected manifold의 rational Betti numbers 대칭성은?",
+      "Poincaré duality와 UCT이다.",
+      "b_k=b_(n−k)",
+      "b_k=−b_(n−k)",
+      "모든 b_k=1"
+    ],
+    "en": [
+      "What symmetry do the rational Betti numbers of a closed oriented connected manifold satisfy?",
+      "This follows from Poincaré duality and the universal coefficient theorem.",
+      "b_k=b_(n−k)",
+      "b_k=−b_(n−k)",
+      "Every b_k=1"
+    ]
+  },
+  "fill.duality.q05": {
+    "source": [
+      "closed orientable connected 4-manifold의 b₀=1이면 b₄는?",
+      "duality이다."
+    ],
+    "en": [
+      "For a closed orientable connected 4-manifold with b₀=1, what is b₄?",
+      "This follows from duality."
+    ]
+  },
+  "fill.duality.q06": {
+    "source": [
+      "closed oriented odd-dimensional manifold의 Euler characteristic은?",
+      "대칭인 Betti numbers가 alternating sum에서 상쇄된다."
+    ],
+    "en": [
+      "What is the Euler characteristic of a closed oriented odd-dimensional manifold?",
+      "Symmetric Betti numbers cancel in the alternating sum."
+    ]
+  },
+  "fill.uniformization.q01": {
+    "source": [
+      "Riemann surface의 universal covering surface에 유도되는 구조는?",
+      "base의 holomorphic charts를 lift한다.",
+      "covering projection이 locally biholomorphic인 complex structure",
+      "항상 real 1-manifold 구조",
+      "항상 algebraic variety over Q"
+    ],
+    "en": [
+      "What structure is induced on the universal covering surface of a Riemann surface?",
+      "Lift the holomorphic charts of the base.",
+      "A complex structure for which the covering projection is locally biholomorphic",
+      "Always a real 1-manifold structure",
+      "Always an algebraic variety over Q"
+    ]
+  },
+  "fill.uniformization.q02": {
+    "source": [
+      "uniformization theorem이 분류하는 connected simply connected Riemann surfaces의 conformal types는?",
+      "세 가지 conformal types이다.",
+      "Riemann sphere, C, unit disk",
+      "S¹, R, torus",
+      "모든 compact surfaces"
+    ],
+    "en": [
+      "What are the conformal types of connected simply connected Riemann surfaces in the uniformization theorem?",
+      "There are three conformal types.",
+      "The Riemann sphere, C, and the unit disk",
+      "S¹, R, and the torus",
+      "All compact surfaces"
+    ]
+  },
+  "fill.uniformization.q03": {
+    "source": [
+      "biholomorphic equivalence of domains란?",
+      "complex analytic isomorphism이다.",
+      "holomorphic inverse를 갖는 bijective holomorphic map의 존재",
+      "같은 area",
+      "같은 boundary length"
+    ],
+    "en": [
+      "What does it mean for domains to be biholomorphically equivalent?",
+      "It means they are complex-analytically isomorphic.",
+      "There exists a bijective holomorphic map with a holomorphic inverse",
+      "They have the same area",
+      "They have the same boundary length"
+    ]
+  },
+  "fill.uniformization.q04": {
+    "source": [
+      "genus g≥2 compact connected Riemann surface의 universal cover는?",
+      "uniformization과 genus 분류이다.",
+      "unit disk",
+      "C",
+      "Riemann sphere"
+    ],
+    "en": [
+      "What is the universal cover of a compact connected Riemann surface of genus g≥2?",
+      "This follows from uniformization and the classification by genus.",
+      "The unit disk",
+      "C",
+      "The Riemann sphere"
+    ]
+  },
+  "fill.uniformization.q05": {
+    "source": [
+      "rank two lattice Λ에 대한 complex torus C/Λ의 universal covering space는?",
+      "lattice translations로 quotient한다.",
+      "C",
+      "unit disk",
+      "S²"
+    ],
+    "en": [
+      "What is the universal covering space of the complex torus C/Λ for a rank-two lattice Λ?",
+      "The torus is obtained by quotienting by lattice translations.",
+      "C",
+      "The unit disk",
+      "S²"
+    ]
+  },
+  "fill.uniformization.q06": {
+    "source": [
+      "C와 unit disk가 biholomorphic일 수 없는 이유는?",
+      "C에서 disk로 가는 holomorphic map은 bounded entire이다.",
+      "bounded entire nonconstant function은 Liouville에 위배",
+      "두 공간의 real dimension이 다름",
+      "둘 중 하나가 simply connected가 아님"
+    ],
+    "en": [
+      "Why can C and the unit disk not be biholomorphic?",
+      "A holomorphic map from C to the disk is a bounded entire function.",
+      "A bounded nonconstant entire function contradicts Liouville's theorem",
+      "The two spaces have different real dimensions",
+      "One of them is not simply connected"
+    ]
+  },
+  "fill.rr.q01": {
+    "source": [
+      "compact connected Riemann surface의 divisor D에 대한 L(D)는?",
+      "D가 허용하는 poles를 갖는 함수공간이다.",
+      "{f meromorphic nonzero: div(f)+D≥0}와 zero",
+      "D에 속한 점들의 집합",
+      "모든 holomorphic 1-forms"
+    ],
+    "en": [
+      "For a divisor D on a compact connected Riemann surface, what is L(D)?",
+      "It is the space of functions with poles permitted by D.",
+      "{f meromorphic nonzero: div(f)+D≥0}, together with zero",
+      "The set of points in D",
+      "All holomorphic 1-forms"
+    ]
+  },
+  "fill.rr.q02": {
+    "source": [
+      "Riemann–Roch notation l(D)의 정의는?",
+      "meromorphic function space의 dimension이다.",
+      "dim_C L(D)",
+      "deg D 항상",
+      "D의 support 크기"
+    ],
+    "en": [
+      "How is l(D) defined in Riemann–Roch notation?",
+      "It is the dimension of the corresponding space of meromorphic functions.",
+      "dim_C L(D)",
+      "Always deg D",
+      "The cardinality of the support of D"
+    ]
+  },
+  "fill.rr.q03": {
+    "source": [
+      "canonical divisor K는 어떤 divisor인가?",
+      "meromorphic 1-form의 zeros와 poles로 주어진다.",
+      "nonzero meromorphic differential의 divisor",
+      "항상 zero divisor",
+      "모든 effective divisor"
+    ],
+    "en": [
+      "What kind of divisor is a canonical divisor K?",
+      "It is given by the zeros and poles of a meromorphic 1-form.",
+      "The divisor of a nonzero meromorphic differential",
+      "Always the zero divisor",
+      "Any effective divisor"
+    ]
+  },
+  "fill.rr.q04": {
+    "source": [
+      "compact connected genus g Riemann surface의 Riemann–Roch formula는?",
+      "speciality correction이 canonical divisor에 나타난다.",
+      "l(D)−l(K−D)=deg D+1−g",
+      "l(D)+l(K−D)=deg D",
+      "l(D)=g 항상"
+    ],
+    "en": [
+      "What is the Riemann–Roch formula for a compact connected Riemann surface of genus g?",
+      "The correction term for speciality involves the canonical divisor.",
+      "l(D)−l(K−D)=deg D+1−g",
+      "l(D)+l(K−D)=deg D",
+      "Always l(D)=g"
+    ]
+  },
+  "fill.rr.q05": {
+    "source": [
+      "genus 0 surface에서 degree 3 divisor D의 l(D)는?",
+      "deg(K−D)=−5이므로 l(K−D)=0이다."
+    ],
+    "en": [
+      "On a genus-0 surface, what is l(D) for a divisor D of degree 3?",
+      "Since deg(K−D)=−5, we have l(K−D)=0."
+    ]
+  },
+  "fill.rr.q06": {
+    "source": [
+      "genus 2 surface에서 deg D=5이면 l(D)는?",
+      "deg(K−D)=2−5<0이므로 RR로 5+1−2이다."
+    ],
+    "en": [
+      "On a genus-2 surface, what is l(D) if deg D=5?",
+      "Since deg(K−D)=2−5<0, Riemann–Roch gives 5+1−2."
+    ]
+  },
+  "fill.elliptic-functions.q01": {
+    "source": [
+      "lattice Λ⊂C에 대한 elliptic function의 정의는?",
+      "complex doubly periodic meromorphic function이다.",
+      "Λ-periodic meromorphic function on C",
+      "임의 periodic real function",
+      "모든 entire functions"
+    ],
+    "en": [
+      "How is an elliptic function defined for a lattice Λ⊂C?",
+      "It is a doubly periodic meromorphic function of a complex variable.",
+      "A Λ-periodic meromorphic function on C",
+      "An arbitrary periodic real function",
+      "All entire functions"
+    ]
+  },
+  "fill.elliptic-functions.q02": {
+    "source": [
+      "complex lattice Λ의 standard form은?",
+      "rank two discrete subgroup이다.",
+      "Zω₁+Zω₂ with ω₁,ω₂ R-linearly independent",
+      "Q 전체",
+      "한 복소수의 모든 complex multiples"
+    ],
+    "en": [
+      "What is the standard form of a complex lattice Λ?",
+      "It is a discrete subgroup of rank two.",
+      "Zω₁+Zω₂ with ω₁,ω₂ linearly independent over R",
+      "All of Q",
+      "All complex multiples of a single complex number"
+    ]
+  },
+  "fill.elliptic-functions.q03": {
+    "source": [
+      "complex torus C/Λ의 complex dimension은?",
+      "quotient by translations이다."
+    ],
+    "en": [
+      "What is the complex dimension of the complex torus C/Λ?",
+      "It is a quotient by translations."
+    ]
+  },
+  "fill.elliptic-functions.q04": {
+    "source": [
+      "entire elliptic function은?",
+      "fundamental parallelogram에서 bounded하고 periodic이므로 Liouville이다.",
+      "constant",
+      "항상 polynomial of positive degree",
+      "항상 unbounded"
+    ],
+    "en": [
+      "What can be said about an entire elliptic function?",
+      "It is bounded on a fundamental parallelogram and periodic, so Liouville's theorem applies.",
+      "Constant",
+      "Always a polynomial of positive degree",
+      "Always unbounded"
+    ]
+  },
+  "fill.elliptic-functions.q05": {
+    "source": [
+      "Λ=Z+iZ에서 z와 z+2−3i가 같은 torus point인가?",
+      "2−3i∈Λ이다.",
+      "그렇다",
+      "아니다",
+      "z=0일 때만"
+    ],
+    "en": [
+      "For Λ=Z+iZ, do z and z+2−3i represent the same point of the torus?",
+      "We have 2−3i∈Λ.",
+      "Yes",
+      "No",
+      "Only when z=0"
+    ]
+  },
+  "fill.elliptic-functions.q06": {
+    "source": [
+      "nonconstant elliptic function의 torus에서 zeros와 poles의 multiplicities 총합은?",
+      "principal divisor degree는 0이다.",
+      "서로 같다",
+      "항상 zeros가 하나 더 많음",
+      "poles가 없어도 됨"
+    ],
+    "en": [
+      "How do the total multiplicities of the zeros and poles of a nonconstant elliptic function on the torus compare?",
+      "A principal divisor has degree zero.",
+      "They are equal",
+      "There is always one more zero than pole",
+      "There need not be any poles"
+    ]
   }
 });
