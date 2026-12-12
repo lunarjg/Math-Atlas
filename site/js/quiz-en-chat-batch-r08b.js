@@ -1828,5 +1828,355 @@ MA.quizEnglish.register({
       "Always f(z)=z²",
       "Always f(z)=−z"
     ]
+  },
+  "fill.residue.q01": {
+    "source": [
+      "isolated singularity에서 Laurent expansion의 residue는?",
+      "residue theorem에 기여하는 항이다.",
+      "(z−a)⁻¹의 coefficient",
+      "constant coefficient",
+      "highest positive coefficient"
+    ],
+    "en": [
+      "What is the residue in the Laurent expansion at an isolated singularity?",
+      "It is the term that contributes to the residue theorem.",
+      "The coefficient of (z−a)⁻¹",
+      "The constant coefficient",
+      "The coefficient of the highest positive power"
+    ]
+  },
+  "fill.residue.q02": {
+    "source": [
+      "pole of order m≥1의 Laurent 조건은?",
+      "finite nonzero principal part이다.",
+      "lowest exponent가 −m",
+      "모든 negative coefficients가 0",
+      "infinitely many negative coefficients"
+    ],
+    "en": [
+      "What condition on the Laurent expansion characterizes a pole of order m≥1?",
+      "The principal part is finite and nonzero.",
+      "The lowest exponent is −m",
+      "All coefficients of negative powers are zero",
+      "Infinitely many coefficients of negative powers are nonzero"
+    ]
+  },
+  "fill.residue.q03": {
+    "source": [
+      "isolated essential singularity의 Laurent 특징은?",
+      "removable도 pole도 아니다.",
+      "infinitely many nonzero negative-power coefficients",
+      "negative coefficients가 없음",
+      "simple pole만"
+    ],
+    "en": [
+      "What feature of the Laurent expansion characterizes an isolated essential singularity?",
+      "It is neither removable nor a pole.",
+      "Infinitely many nonzero coefficients of negative powers",
+      "No coefficients of negative powers",
+      "Only a simple pole"
+    ]
+  },
+  "fill.residue.q04": {
+    "source": [
+      "simple pole a에서 residue를 구하는 limit formula는?",
+      "Laurent series의 leading coefficient이다.",
+      "lim_{z→a}(z−a)f(z)",
+      "lim f(z) 항상",
+      "f'(a) 항상"
+    ],
+    "en": [
+      "What is the limit formula for the residue at a simple pole a?",
+      "It is the leading coefficient of the Laurent series.",
+      "lim_{z→a}(z−a)f(z)",
+      "Always lim f(z)",
+      "Always f'(a)"
+    ]
+  },
+  "fill.residue.q05": {
+    "source": [
+      "z=0에서 e^z/z³의 residue는?",
+      "e^z의 z² coefficient이다."
+    ],
+    "en": [
+      "What is the residue of e^z/z³ at z=0?",
+      "It is the coefficient of z² in e^z."
+    ]
+  },
+  "fill.residue.q06": {
+    "source": [
+      "positive circle |z|=2에서 ∮ dz/(z²−1)은?",
+      "poles ±1의 residues 1/2와 −1/2가 상쇄된다."
+    ],
+    "en": [
+      "What is ∮ dz/(z²−1) along the positively oriented circle |z|=2?",
+      "The residues 1/2 and −1/2 at the poles ±1 cancel."
+    ]
+  },
+  "fill.affine-morphism.q01": {
+    "source": [
+      "affine schemes의 morphism Spec B→Spec A에 대응하는 ring map 방향은?",
+      "Spec은 contravariant이다.",
+      "A→B",
+      "B→A",
+      "A→A 항상"
+    ],
+    "en": [
+      "Which direction does the ring map corresponding to a morphism of affine schemes Spec B→Spec A have?",
+      "Spec is contravariant.",
+      "A→B",
+      "B→A",
+      "Always A→A"
+    ]
+  },
+  "fill.affine-morphism.q02": {
+    "source": [
+      "affine closed immersion의 ring-theoretic 조건은?",
+      "closed subscheme은 quotient ring으로 표현된다.",
+      "대응하는 ring homomorphism이 surjective",
+      "injective만",
+      "항상 isomorphism"
+    ],
+    "en": [
+      "What ring-theoretic condition characterizes a closed immersion of affine schemes?",
+      "A closed subscheme is represented by a quotient ring.",
+      "The corresponding ring homomorphism is surjective",
+      "Only injectivity is required",
+      "It is always an isomorphism"
+    ]
+  },
+  "fill.affine-morphism.q03": {
+    "source": [
+      "basic open immersion D(f)→Spec A의 ring map은?",
+      "localization map이다.",
+      "A→A_f",
+      "A→A/(f)",
+      "A_f→A 항상"
+    ],
+    "en": [
+      "What is the ring map corresponding to the basic open immersion D(f)→Spec A?",
+      "It is the localization map.",
+      "A→A_f",
+      "A→A/(f)",
+      "Always A_f→A"
+    ]
+  },
+  "fill.affine-morphism.q04": {
+    "source": [
+      "closed immersion의 underlying topological map은?",
+      "closed subspace topology를 보존한다.",
+      "closed subset으로의 homeomorphism",
+      "항상 open surjection",
+      "항상 constant"
+    ],
+    "en": [
+      "What is the underlying topological map of a closed immersion?",
+      "It preserves the closed subspace topology.",
+      "A homeomorphism onto a closed subset",
+      "Always an open surjection",
+      "Always constant"
+    ]
+  },
+  "fill.affine-morphism.q05": {
+    "source": [
+      "Spec(k[x]/(x))→Spec k[x]의 image는?",
+      "quotient map의 image는 V(kernel)이다.",
+      "V(x)",
+      "D(x)",
+      "Spec k[x] 전체"
+    ],
+    "en": [
+      "What is the image of Spec(k[x]/(x))→Spec k[x]?",
+      "The image of the map induced by a quotient map is V(kernel).",
+      "V(x)",
+      "D(x)",
+      "All of Spec k[x]"
+    ]
+  },
+  "fill.affine-morphism.q06": {
+    "source": [
+      "자연 quotient ring map k[x]/(x²)→k[x]/(x)가 유도하는 closed immersion의 방향은?",
+      "Spec은 반대 방향으로 작용한다.",
+      "Spec k[x]/(x)→Spec k[x]/(x²)",
+      "Spec k[x]/(x²)→Spec k[x]/(x)",
+      "두 방향 모두"
+    ],
+    "en": [
+      "In which direction does the closed immersion induced by the natural quotient ring map k[x]/(x²)→k[x]/(x) go?",
+      "Spec acts contravariantly.",
+      "Spec k[x]/(x)→Spec k[x]/(x²)",
+      "Spec k[x]/(x²)→Spec k[x]/(x)",
+      "In both directions"
+    ]
+  },
+  "fill.dimension.q01": {
+    "source": [
+      "Krull dimension of commutative ring R의 정의는?",
+      "chain의 길이는 strict inclusions 수이다.",
+      "strict prime ideal chains의 길이 supremum",
+      "R의 vector space dimension",
+      "모든 ideals의 cardinality"
+    ],
+    "en": [
+      "How is the Krull dimension of a commutative ring R defined?",
+      "The length of a chain is the number of strict inclusions.",
+      "The supremum of the lengths of strict chains of prime ideals",
+      "The vector space dimension of R",
+      "The cardinality of the set of all ideals"
+    ]
+  },
+  "fill.dimension.q02": {
+    "source": [
+      "prime ideal p의 height는?",
+      "local ring R_p의 dimension이다.",
+      "p에서 끝나는 strict prime chains의 길이 supremum",
+      "p의 generators 수 항상",
+      "R/p의 cardinality"
+    ],
+    "en": [
+      "What is the height of a prime ideal p?",
+      "It is the dimension of the local ring R_p.",
+      "The supremum of the lengths of strict chains of prime ideals ending at p",
+      "Always the number of generators of p",
+      "The cardinality of R/p"
+    ]
+  },
+  "fill.dimension.q03": {
+    "source": [
+      "Noetherian local ring (R,m)의 embedding dimension은?",
+      "maximal ideal의 minimal number of generators이다.",
+      "dim_{R/m} m/m²",
+      "dim R 항상",
+      "m의 cardinality"
+    ],
+    "en": [
+      "What is the embedding dimension of a Noetherian local ring (R,m)?",
+      "It is the minimal number of generators of the maximal ideal.",
+      "dim_{R/m} m/m²",
+      "Always dim R",
+      "The cardinality of m"
+    ]
+  },
+  "fill.dimension.q04": {
+    "source": [
+      "field k 위 polynomial ring k[x₁,…,x_n]의 Krull dimension은?",
+      "polynomial ring dimension theorem이다.",
+      "n",
+      "2n",
+      "무한 항상"
+    ],
+    "en": [
+      "What is the Krull dimension of the polynomial ring k[x₁,…,x_n] over a field k?",
+      "This follows from the dimension theorem for polynomial rings.",
+      "n",
+      "2n",
+      "Always infinite"
+    ]
+  },
+  "fill.dimension.q05": {
+    "source": [
+      "k[x,y,z]/(z)의 Krull dimension은?",
+      "k[x,y]와 동형이다."
+    ],
+    "en": [
+      "What is the Krull dimension of k[x,y,z]/(z)?",
+      "It is isomorphic to k[x,y]."
+    ]
+  },
+  "fill.fiber-product.q01": {
+    "source": [
+      "fiber product X×_S Y의 universal property는?",
+      "pullback universal property이다.",
+      "S로의 composites가 같은 maps T→X,T→Y에 대해 unique T→X×_S Y",
+      "모든 T→X,Y에 compatibility 없이 unique map",
+      "항상 X⊔Y"
+    ],
+    "en": [
+      "What is the universal property of the fiber product X×_S Y?",
+      "It is the universal property of a pullback.",
+      "For maps T→X,T→Y with equal composites to S, there is a unique induced map T→X×_S Y",
+      "For all maps T→X,Y, there is a unique induced map without any compatibility condition",
+      "Always X⊔Y"
+    ]
+  },
+  "fill.fiber-product.q02": {
+    "source": [
+      "affine schemes Spec A,Spec B over Spec R의 fiber product는?",
+      "rings의 pushout이 tensor product이다.",
+      "Spec(A⊗_R B)",
+      "Spec(A×B) 항상",
+      "Spec(A∩B)"
+    ],
+    "en": [
+      "What is the fiber product of affine schemes Spec A,Spec B over Spec R?",
+      "The pushout of rings is their tensor product.",
+      "Spec(A⊗_R B)",
+      "Always Spec(A×B)",
+      "Spec(A∩B)"
+    ]
+  },
+  "fill.fiber-product.q03": {
+    "source": [
+      "base change of X→S along S'→S의 source는?",
+      "fiber product로 pull back한다.",
+      "X×_S S'",
+      "X⊔S'",
+      "X∩S' 항상"
+    ],
+    "en": [
+      "What is the source of the base change of X→S along S'→S?",
+      "It is obtained by pulling back via the fiber product.",
+      "X×_S S'",
+      "X⊔S'",
+      "Always X∩S'"
+    ]
+  },
+  "fill.fiber-product.q04": {
+    "source": [
+      "fiber product X×_S S with identity S→S는?",
+      "pullback of identity이다.",
+      "X와 canonically isomorphic",
+      "S 항상",
+      "empty"
+    ],
+    "en": [
+      "What is the fiber product X×_S S formed using the identity S→S?",
+      "It is the pullback of the identity.",
+      "Canonically isomorphic to X",
+      "Always S",
+      "Empty"
+    ]
+  },
+  "fill.fiber-product.q05": {
+    "source": [
+      "k[x]⊗_k k[y]는?",
+      "두 indeterminates를 독립적으로 adjoin한다.",
+      "k[x,y]",
+      "k[x]/(y)",
+      "k[x]×k[y]"
+    ],
+    "en": [
+      "What is k[x]⊗_k k[y]?",
+      "The two indeterminates are adjoined independently.",
+      "k[x,y]",
+      "k[x]/(y)",
+      "k[x]×k[y]"
+    ]
+  },
+  "fill.fiber-product.q06": {
+    "source": [
+      "k[x]/(x)와 k[x]/(x−1)의 tensor over k[x]는?",
+      "ideals (x)+(x−1)=(1)이다.",
+      "zero ring",
+      "k×k",
+      "k[x]"
+    ],
+    "en": [
+      "What is the tensor product of k[x]/(x) and k[x]/(x−1) over k[x]?",
+      "The ideals satisfy (x)+(x−1)=(1).",
+      "The zero ring",
+      "k×k",
+      "k[x]"
+    ]
   }
 });
