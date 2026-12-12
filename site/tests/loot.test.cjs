@@ -72,6 +72,7 @@ const answer=require('./answer-turn.cjs');
     await answer(page);
     assert.match(await page.innerText('[data-hp=enemy]'),/77|65/);
     await page.keyboard.press('Escape');
+    await page.click('.retreat button:last-child');
     assert.deepEqual(errors,[]);
     console.log('PASS forced loot, replay XP, equip, reload, lobby and real boss damage');
   }finally{await browser.close()}

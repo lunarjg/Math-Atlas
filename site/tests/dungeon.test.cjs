@@ -36,6 +36,8 @@ const skipTitle = require('./skip-title.cjs');
     await page.waitForTimeout(550);
     await shot('chapter');
     const missed = await answer(page,false);
+    await page.keyboard.press('Enter');
+    assert.equal(await dialog.locator('.quiz-review').count(),1);
     assert.equal(await hp('player'),'나 HP 2');
     assert.equal(await dialog.locator('.dungeon').getAttribute('data-attack'),'enemy');
     await page.waitForTimeout(490);
@@ -71,6 +73,10 @@ const skipTitle = require('./skip-title.cjs');
     await page.waitForTimeout(350);
     await shot('boss');
     assert.match(await dialog.locator('[role=timer]').textContent(),/^(59|60)초/);
+    const firstQuestion = await dialog.locator('.quiz').getAttribute('data-question');
+    await page.keyboard.press('Escape');
+    await page.click('.retreat button:first-of-type');
+    assert.equal(await dialog.locator('.quiz').getAttribute('data-question'),firstQuestion);
     // Advance the monotonic clock once. Reading the explanation costs no extra HP.
     await page.evaluate(() => {
       const initial = performance.now.bind(performance);
@@ -81,6 +87,7 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await hp('player'),'나 HP 80');
     await page.evaluate(() => { delete performance.now });
     await page.keyboard.press('Escape');
+    await page.click('.retreat button:last-child');
     assert.equal(await total(),xp);
     await page.click('#panelClose');
     await page.click('#btnSettings');

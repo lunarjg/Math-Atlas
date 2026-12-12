@@ -307,16 +307,59 @@
   }
 
   // ---- progress ----
-  function setProgress(next) {
+  let savedText, unsaved = false;
+  function currentSave() {
+    try { return localStorage.getItem(game.STORE_KEY) } catch { return undefined }
+  }
+  // A suspended tab may not have received its storage event when it resumes.
+  // Never overwrite an intervening reset/import or resurrect a removed chapter.
+  function refreshSave() {
+    const raw = currentSave();
+    if (raw === undefined || raw === savedText) return false;
+    if (unsaved) {
+      ui.toast(t('다른 탭에서도 기록이 바뀌었어요.', 'Progress also changed in another tab.'),
+        t('이 탭의 기록을 내보낸 뒤 새로고침하세요.', 'Export this tab’s progress before reloading.'));
+      return true;
+    }
+    savedText = raw;
+    setProgress(tidy(game.load()), true);
+    return true;
+  }
+  function setProgress(next, external = false) {
+    if (!external && refreshSave()) {
+      if (!unsaved) ui.toast(t('다른 탭의 변경을 불러왔어요. 다시 시도하세요.', 'Loaded changes from another tab. Please try again.'));
+      return false;
+    }
+    const prev = A.progress;
     const before = A.map.level.level;
     A.progress = next; A.map = game.summarize(A.cat, next);
     const a = game.announce(A.progress, A.map); A.progress = a.progress;
-    game.save(A.progress);
-    MA.accounts.sync(MA.accounts.snapshotOf(A));
-    paint(); hud(); tutorialCard();
+    if (!external) {
+      try {
+        game.save(A.progress);
+        savedText = JSON.stringify(A.progress);
+        unsaved = false;
+      } catch {
+        unsaved = true;
+        ui.toast(t('저장 실패 · 현재 탭에서만 유지돼요.', 'Save failed. Changes are only in this tab.'),
+          t('닫기 전에 기록을 내보내세요.', 'Export your progress before closing.'), 9000);
+      }
+      MA.accounts.sync(MA.accounts.snapshotOf(A));
+    }
+    if (!A.view || !A.canvas) return true;
+    const terrain = ['cleared','started','tutorial','bossWins'];
+    if (terrain.some(key => prev[key] !== next[key] && JSON.stringify(prev[key]) !== JSON.stringify(next[key]))) paint();
+    else {
+      A.view.v.map = A.map;
+      A.view.v.friendMarks = MA.friends.marks(A.progress);
+      A.view.redraw();
+    }
+    hud(); tutorialCard();
     if (A.stack.length) renderPanel(false);
+    if (external) return true;
     if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
     for (const x of a.fresh) ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
+    return true;
   }
   // Soft locks: studying in a locked field is allowed; the first time, say what is recommended first.
   function warnLocked(id) {
@@ -336,7 +379,8 @@
         if (first) warnLocked(id);
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
-        if (drop.progress !== A.progress) setProgress(drop.progress);
+        if (drop.progress !== A.progress && !setProgress(drop.progress))
+          return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         if (first) ui.toast('+' + stage.xp + ' XP', stage.label + '. ' + stage.title, 2600);
         const prize = first && MA.relics.reward(A.cat,earned,b.primary);
         return [first ? '+' + stage.xp + ' XP' : t('재도전 · 0 XP', 'Replay · 0 XP'), MA.loot.announce(drop),
@@ -345,7 +389,8 @@
       }, replay);
       return;
     }
-    if (!MA.challenge.ready(id, n) && !await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+    if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
+      MA.challenge.ready(id,n) ? t('획득한 XP가 차감되고 지역 장비가 다시 잠길 수 있어요.', 'This removes the XP and may relock regional equipment.') :
       t('획득한 XP가 차감됩니다. 이 장은 문제가 준비된 뒤에 다시 클리어할 수 있습니다.', 'Your XP will be deducted. You can clear this chapter again when its questions are ready.'), t('완료 취소', 'Undo completion'))) return;
     if (!(n in (A.progress.cleared[id] || {}))) return;
     warnLocked(id);
@@ -400,7 +445,7 @@
     let p; try { p = JSON.parse(text) } catch { p = null }
     if (!game.validProgress(p)) { ui.toast(t('가져오기 실패', 'Import failed'), t('올바른 Math Atlas 진행 데이터가 아닙니다.', 'This file does not contain valid Math Atlas progress.')); return false }
     if (!await ui.confirmBox(t('가져오기', 'Import'), t('가져온 데이터로 현재 진행, 프로필, 친구 목록을 덮어쓸까요?', 'Replace your progress, profile, and friends with the imported data?'), t('덮어쓰기', 'Replace'))) return false;
-    setProgress(tidy(p));
+    if (!setProgress(tidy(p))) return false;
     ui.toast(t('가져오기 완료', 'Import complete'), 'Lv ' + A.map.level.level + ' · ' + A.map.level.total + ' XP');
     return true;
   }
@@ -408,7 +453,7 @@
   async function resetProgress() {
     if (!await ui.confirmBox(t('초기화', 'Reset'), t('진행, 프로필, 친구 목록을 모두 지울까요? 먼저 내보내기나 복사를 해 두면 되돌릴 수 있습니다.', 'Erase your progress, profile, and friends? Export or copy a backup first if you want to restore them.'), t('모두 지우기', 'Erase all'))) return;
     try { localStorage.removeItem(visitKey); } catch {}
-    setProgress(MA.friends.ensureProfile(game.empty()));
+    if (!setProgress(MA.friends.ensureProfile(game.empty()))) return;
     ui.toast(t('초기화했습니다', 'Progress reset'));
   }
   // Clipboard copy from a click; if the host refuses, select the text so it can be copied by hand.
@@ -544,10 +589,17 @@
     await nextPaint();
     A.cat = game.prepare(window.CATALOG);
     MA.covers.init(A.cat, () => A.view && A.view.redraw());
+    savedText = currentSave();
     const loaded = tidy(game.load());
     A.map = game.summarize(A.cat, loaded);
     const first = game.announce(loaded, A.map); A.progress = first.progress;
-    try { game.save(A.progress) } catch { }
+    // Preserve the original ledger on startup. Only a new profile needs an initial write.
+    if (savedText === null) {
+      try { game.save(A.progress); savedText = JSON.stringify(A.progress) } catch {}
+    }
+    window.addEventListener('storage', e => {
+      if (e.key === game.STORE_KEY || e.key === null) refreshSave();
+    });
     loadingProgress(8, t('육지와 바닷길을 그리는 중…', 'Charting the land and sea…'));
     A.world = await MA.world.generateAsync(A.cat, fraction => loadingProgress(8 + Math.floor(72 * fraction)));
     loadingProgress(80, t('지도 글꼴을 준비하는 중…', 'Preparing map labels…'));
@@ -646,7 +698,11 @@
     MA.settings.media.addEventListener('change', updatePalette);
     updatePalette();
     still.addEventListener('change', () => { A.view.v.reduce = still.matches });
-    window.addEventListener('resize', () => { measureInsets(); scaleBar(); MA.hub.render(A) });
+    let resizeFrame;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame=requestAnimationFrame(()=>{ measureInsets(); scaleBar(); MA.hub.render(A) });
+    });
   }
 
   boot().catch(err => { console.error(err); fail(t('지도를 그리지 못했습니다: ', 'Could not draw the map: ') + err.message) });

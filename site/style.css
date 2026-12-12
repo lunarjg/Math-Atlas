@@ -511,3 +511,9 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   #hubNews span { display:none }
   .hub-inner h1 { font-size:min(10.8vw,44px); line-height:1.3 }
 }
+
+.quiz-dialog:has(.dungeon) > .row { position:sticky; bottom:-10px; background:var(--paper); padding:6px 0; z-index:2 }
+.quiz-dialog .retreat:not([hidden]) { width:100%; display:flex; flex-wrap:wrap; align-items:center; gap:6px; justify-content:space-between }
+.quiz-dialog .retreat strong { flex:1 1 8em }
+.quiz-dialog .row [hidden] { display:none }
+.quiz-dialog:has(.dungeon) { scroll-padding-bottom:76px }

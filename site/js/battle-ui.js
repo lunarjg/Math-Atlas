@@ -19,6 +19,38 @@ MA.battleUI = (() => {
       boss ? h('span', {class:'seals'}, tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length) : null);
   }
 
+  // Keep the original dialog, answers and deadline alive while confirming a retreat.
+  function guardRetreat(box, close) {
+    const row = box.querySelector('.row');
+    const controls = [...row.children];
+    const back = h('button',{type:'button', class:'px-btn primary',onclick:resume},tr('계속하기','Continue'));
+    const confirm = h('div',{class:'retreat',hidden:true},h('strong',null,tr('전투를 포기할까요?', 'Forfeit this battle?')),
+      back,h('button',{type:'button',class:'px-btn',onclick:()=>close(false)},tr('포기','Forfeit')));
+    row.append(confirm);
+    function resume() {
+      confirm.hidden = true;
+      controls.forEach(b => b.hidden = false);
+      controls[0].focus({preventScroll:true});
+    }
+    function show() {
+      controls.forEach(b => b.hidden = true);
+      confirm.hidden = false;
+      back.focus();
+    }
+    controls[0].addEventListener('click', e => { e.stopImmediatePropagation(); show() }, true);
+    box.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!e.repeat) confirm.hidden ? show() : resume();
+      } else if (!confirm.hidden && !confirm.contains(e.target) && e.key === 'Enter') {
+        e.preventDefault();
+        e.stopPropagation();
+        back.focus();
+      }
+    },true);
+  }
+
   async function ask(title, state, q, i, english, shown, source, arena) {
     const group = h('fieldset', { class: 'quiz-question' },
       h('legend', { 'data-raw-prompt': q.prompt }, (i + 1) + '. ', MA.mathText.render(shown(q,'prompt',q.prompt)), english && !MA.quizEnglish.has(q) ? h('small', {class:'setting-help'}, ' (Original: Korean)') : null),
@@ -44,6 +76,7 @@ MA.battleUI = (() => {
       group.querySelector('input').focus({preventScroll:true});
       box.scrollTop = 0;
       if (timer) {
+        guardRetreat(box,close);
         const update = () => {
           const left = Math.ceil((state.deadline - now()) / 1000);
           if (left <= 0) close('timeout');
@@ -81,7 +114,21 @@ MA.battleUI = (() => {
         h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(shown(g.q,'why',g.q.why)))));
     return dialog(title, body, won ? [action(tr('확인','OK'))] :
       [leave(), action(active ? tr('다음 문제','Next question') : tr('다시 도전','Try again'))],
-      box => { box.scrollTop = 0 });
+      (box, close) => {
+        box.scrollTop = 0;
+        const controls = box.querySelectorAll('[data-dialog]');
+        const primary = box.querySelector('[data-dialog=true]');
+        // Hold both actions through the second tap of a double-click or Enter pair.
+        box.tabIndex = -1;
+        box.focus({preventScroll:true});
+        controls.forEach(button => button.disabled = true);
+        if (state.bossId && active) guardRetreat(box,close);
+        setTimeout(() => {
+          if (!box.isConnected) return;
+          controls.forEach(button => button.disabled = false);
+          if (document.activeElement === box && !primary.hidden) primary.focus({preventScroll:true});
+        }, 350);
+      });
   }
 
   async function fight({title, start, source, victory, enemy}) {
@@ -144,7 +191,8 @@ MA.battleUI = (() => {
         const next = MA.bosses.claim(A.progress, state);
         const first = next !== A.progress;
         const drop = MA.loot.roll(A.cat, next, state.bossId);
-        if (drop.progress !== A.progress) A.setProgress(drop.progress);
+        if (drop.progress !== A.progress && !A.setProgress(drop.progress))
+          return tr('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const area = first && state.kind==='field' && MA.world.areasFor(A.cat).find(a=>a.fields.includes(info.key));
         const mastery = area && MA.bosses.mastery(area,next);
         return [first ? '+' + rewardText(MA.combat.reward(state.kind)) :

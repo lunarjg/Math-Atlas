@@ -249,7 +249,7 @@ MA.hub = (() => {
       if (!ok) return;
       const next=B.buy(A.cat,A.progress,item.id);
       if (next===A.progress) return;
-      A.setProgress(next);
+      if (!A.setProgress(next)) return;
       document.querySelector('[data-armor="'+item.id+'"]')?.focus();
       MA.ui.toast(t('구매 완료','Purchased'),itemName(item)+' · '+mitigation(item));
     }

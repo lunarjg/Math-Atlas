@@ -66,6 +66,7 @@ const answer=require('./answer-turn.cjs');
     assert.match(await page.innerText('[data-hp=player]'),/82/);
     await shot('defense');
     await page.keyboard.press('Escape');
+    await page.click('.retreat button:last-child');
     await page.tap('#panelClose');
     assert.equal(await page.evaluate(()=>MA.app.map.level.total),100);
     await page.tap('#btnList');

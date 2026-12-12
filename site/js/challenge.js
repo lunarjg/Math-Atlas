@@ -174,7 +174,19 @@ MA.challenge = (() => {
     if (state.status !== 'active' || turn !== state.turn || typeof input !== 'string' || !input.trim()) return state;
     const [question, ...queue] = state.queue;
     const hit = grade(question, input);
-    if (!hit) queue.push(question);
+    if (!hit) {
+      // Keep the same question and answer, but never reward memorizing a button position.
+      if (question.written) queue.push(question);
+      else {
+        const choices = shuffled(question.choices, Math.random);
+        const slot = choices.indexOf(question.answer);
+        if (slot === question.choices.indexOf(question.answer)) {
+          const other = (slot + 1 + Math.floor(Math.random() * (choices.length - 1))) % choices.length;
+          [choices[slot], choices[other]] = [choices[other], choices[slot]];
+        }
+        queue.push({...question, choices});
+      }
+    }
     const monsterHP = state.monsterHP - Number(hit), playerHP = state.playerHP - Number(!hit);
     return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome: hit ? 'correct' : 'wrong',
       status: playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active' };

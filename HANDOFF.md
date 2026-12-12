@@ -50,6 +50,29 @@ The translation integration branch, question content and deployment configuratio
   [Spell](docs/dungeon/magic.png) · [Boss](docs/dungeon/boss.png) ·
   [Island unlock](docs/dungeon/unlocked.png) · [Victory](docs/dungeon/victory.png)
 
+### Lodge notices and review follow-up
+
+- The [envelope](docs/field-guide/hub.png) opens [Korean](docs/field-guide/notes.png)
+  or [English](docs/field-guide/news-dark.png) notes. Prepend a bilingual entry with a new
+  stable ID to `notices` in `site/js/hub.js`. The newest ID becomes the read marker in
+  `math-atlas-notice-read-v1` on this browser. No external feed or progress migration.
+- The battle explanation holds actions for 350 ms. Wrong chapter answers return at the
+  back of the queue with the same question ID and a new correct choice position.
+  Boss retreat requires confirmation and keeps the deadline. Completion removal warns
+  about XP and regional items. Combat buttons stay in view on short screens.
+- Cross-tab storage events refresh progress. A pre-write check refuses a stale change
+  when a storage event is still pending. This is localStorage, without a transactional
+  guarantee for simultaneous writes. Storage failures keep the session in memory and
+  prompt export. No automatic rewrite of existing saves on boot. Invalid purchases are
+  skipped individually. Cosmetic changes skip terrain painting.
+- Verified the new paths in Chromium with `hub`, `dungeon`, `loot`, `armory`, `pickers`,
+  `written-quiz`, `field-guide` and `progress-tabs` (two tabs, simulated quota failure,
+  undo cancellation and the 360×640 submit button). Reran `combat`, `questions`,
+  `battles` and `relics`. Browser profiles are synthetic. No physical device test.
+- Follow-up work includes checking imported victory claims against progress, stronger
+  distractors, chapter-specific coverage and synthesis review. Local backups and rankings
+  remain self-reported. No cooldown, XP penalty, extra question content or relaxed boss gate.
+
 ### Regional equipment and enemies
 
 - **Equipment → Field guide** shows [regional rewards](docs/field-guide/guide.png)

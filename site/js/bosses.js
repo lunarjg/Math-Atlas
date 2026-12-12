@@ -28,14 +28,13 @@ MA.bosses = (() => {
     mid:item.tint,dark:item.shadow,light:'#fffce2',accent:'#fd9c37'}));
   const affordable = (funds, item) => funds.gold >= item.gold && funds.diamonds >= item.diamonds;
   // Replay distinct purchases against first victories. A forged balance or armor slot
-  // never grants a free item. Reject an invalid ledger as a whole, not just its tail.
+  // never grants a free item. Skip unsupported or unfunded entries independently.
   function account(cat, p) {
     const unlocked=MA.relics.owned(cat,p,'armor');
     const wallet = earnings(cat,p), owned = [];
     for (const id of new Set(Array.isArray(p.purchases) ? p.purchases : [])) {
       const item = offers.find(o => o.id === id);
-      if (!item) continue;
-      if (!affordable(wallet,item)) return {wallet:earnings(cat,p),owned:unlocked,armor:unlocked.find(o=>o.id===p.armor)};
+      if (!item || !affordable(wallet,item)) continue;
       owned.push(item);
       wallet.gold -= item.gold;
       wallet.diamonds -= item.diamonds;
