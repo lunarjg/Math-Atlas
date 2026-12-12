@@ -292,14 +292,16 @@ export function openStore(filename, registrationMode = 'public') {
   function unshare(id) { stmt('DELETE FROM profiles WHERE user_id=?').run(id); }
   function friends(id) {
     const out = { friends: [], incoming: [], outgoing: [] };
-    for (const row of stmt(`SELECT u.username, n.nick AS accountNick, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
+    for (const row of stmt(`SELECT u.username, n.nick AS accountNick,
+      COALESCE(json_extract(g.progress,'$.avatar'),0) AS avatar, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
       FROM ties t JOIN users u ON u.id=CASE WHEN t.a=? THEN t.b ELSE t.a END
       LEFT JOIN account_names n ON u.id=n.user_id
+      LEFT JOIN game_saves g ON t.accepted=1 AND g.user_id=u.id
       LEFT JOIN profiles p ON t.accepted=1 AND p.user_id=u.id
       WHERE t.a=? OR t.b=? ORDER BY u.username`).all(id,id,id)) {
       const {username,nick,title,level,totalXP} = row;
       const person = {username, nick:row.accountNick};
-      if (row.accepted) out.friends.push({ ...person, profile: nick===null ? null : {nick,title,level,totalXP} });
+      if (row.accepted) out.friends.push({ ...person, avatar:row.avatar, profile: nick===null ? null : {nick,title,level,totalXP} });
       else out[row.sender===id?'outgoing':'incoming'].push(person);
     }
     return out;

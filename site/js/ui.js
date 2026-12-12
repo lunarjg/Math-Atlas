@@ -10,6 +10,7 @@ MA.ui = (() => {
   // Wax seal: a red button with a rough, darker rim.
   const SEAL = ['..kkkkkkkk..', '.kllllllllk.', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'klppppppppsk', 'kspppppppssk', '.kssssssssk.', '..kkkkkkkk..'];
   const ICONS = {
+    trophy: ['..kkkkkkkk..','..kgwwgggk..','kkkgwggggkkk','kpkgwggggkpk','kpkggrrggkpk','.kkkggggkkk.','....kggk....','.....kk.....','....kggk....','...kkkkkk...','..krggggrk..','..kkkkkkkk..'],
     blade: ['.........kk.','........kwk.','.......kwbk.','......kwbk..','.....kwbk...','..k.kwbk....','..kkwbk.....','...kgk......','..krkkk.....','.krk..k.....','.kk.........','............'],
     vest: ['............','..kk....kk..','.kwwkkkkwwk.','kwwbwwwwbwwk','kkkbwbbwbkkk','..kbwbbwbk..','..kbwbbwbk..','..kwwwwwwk..','..kkkggkkk..','..kbbbbbbk..','..kkkkkkkk..','............'],
     mail: ['............','............','kkkkkkkkkkkk','kwwwwwwwwwwk','kkwwwwwwwwkk','kskwwwwwwksk','ksskrrrrkssk','kskkrrrrkksk','kkssskkssskk','kkkkkkkkkkkk','............','............'],
@@ -45,6 +46,7 @@ MA.ui = (() => {
     };
     let css = ':root{' + Object.entries(vars).map(([k, v]) => k + ':' + v).join(';') + '}';
     for (const [name, rows] of Object.entries(ICONS)) css += '.ic-' + name + '{background-image:' + url(rows, icon) + '}';
+    css += '#hubRanking .ic-trophy{background-image:' + url(ICONS.trophy, PALETTE.day) + '}';
     css += '#hubExplore .ic-compass{background-image:' + url(ICONS.compass, PALETTE.day) + '}';
     css += '.px-btn.primary .ic{filter:invert(1)}';
     if (!styleEl) { styleEl = document.createElement('style'); document.head.append(styleEl) }
@@ -333,7 +335,7 @@ MA.ui = (() => {
   function friends(A) {
     const pr = MA.friends.profileOf(A.progress), fs = MA.friends.list(A.progress);
     return [
-      heading(tr('동료 · Friends', 'Friends')),
+      heading(tr('친구', 'Friends')),
       MA.accounts.panel(A),
       h('h3', null, tr('내 프로필', 'My profile')),
       MA.accounts.access().kind === 'server' ? null : h('div', { class: 'row' }, avatar(pr.avatar),

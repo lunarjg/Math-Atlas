@@ -176,13 +176,27 @@ MA.accounts = (() => {
     return hint;
   }
 
-  function panel(A) {
+  function panel(A, rankOnly=false) {
     const { h, confirmBox } = MA.ui;
-    const section = h('section', { 'aria-label': t("온라인 친구", "Online friends") });
+    const heading=rankOnly?t('레벨 랭킹','Level ranking'):t("온라인 친구","Online friends");
+    const section=h('section',{'aria-label':heading,class:rankOnly?'level-board':'friend-panel'});
     const body = h('div', { class: 'online-body' });
     const status = h('p', { role: 'status', 'aria-live': 'polite', class: 'online-status' });
-    section.append(h('h3', null, t("온라인 친구", "Online friends")), body, status);
+    section.append(rankOnly ? h('h2',{tabindex:'-1'},h('i',{class:'ic ic-trophy','aria-hidden':'true'}),heading)
+      : h('h3', null, heading), body, status);
     const where = access();
+    function personal() {
+      const me=snapshotOf(A);
+      return h('div',{class:'rank-player'},MA.ui.avatar(MA.friends.profileOf(A.progress).avatar,2),
+        h('strong',null,me.nick),h('span',null,'Lv. '+me.level,h('small',null,me.totalXP.toLocaleString()+' XP')));
+    }
+    if (rankOnly && where.kind!=='server') {
+      body.append(personal(),h('p',null,t('계정 서버에 로그인하면 전체 순위와 친구 순위를 볼 수 있어요.',
+        'Sign in on the game server for global and friend rankings.')));
+      if (where.kind==='linked') body.append(h('a',{class:'px-btn',href:where.url,rel:'noreferrer'},
+        t('계정 서버에서 열기','Open game on account server')));
+      return section;
+    }
     if (where.kind === 'linked') {
       const game = new URL(where.url);
       game.hash = 'account';
@@ -198,7 +212,7 @@ MA.accounts = (() => {
       return section;
     }
 
-    let session = null, lists = null;
+    let session = null, lists = null, tab='friends';
     let publicSignup = false;
     const button = (label, onClick) => h('button', { type: 'button', class: 'px-btn', onclick: onClick }, label);
     const submit = label => h('button', { type: 'submit', class: 'px-btn primary' }, label);
@@ -252,7 +266,11 @@ MA.accounts = (() => {
       try {
         status.textContent = await action() || '';
       } catch (error) {
-        if (error.status === 401 && session?.user) { session = null; lists = null; auth(false) }
+        if (error.status === 401 && session?.user) {
+          session = null; lists = null;
+          if (rankOnly) body.replaceChildren(button(t('다시 연결','Reconnect'),()=>run(connect)));
+          else auth(false);
+        } else if (rankOnly && !lists) body.replaceChildren(button(t('다시 연결','Reconnect'),()=>run(connect)));
         status.textContent = error.message;
       } finally {
         body.inert = false;
@@ -268,11 +286,18 @@ MA.accounts = (() => {
       return showSession();
     }
     async function showSession() {
+      if (rankOnly && !session.user?.nick) {
+        body.replaceChildren(personal(),h('p',null,t('로그인하고 닉네임을 설정하면 랭킹을 볼 수 있어요.',
+          'Sign in and choose a nickname to see the rankings.')),
+          button(t('계정 열기','Open account'),()=>document.getElementById('btnFriends').click()));
+        return;
+      }
       if (!session.user) { auth(Boolean(inviteToken())); return }
       if (!session.user.nick) { account(); return }
       lists = null;
       account();
       lists = await api('friends');
+      if (rankOnly) everyone=await api('ranking');
       account();
     }
     function auth(signup) {
@@ -315,6 +340,7 @@ MA.accounts = (() => {
       return button(label, () => run(async () => {
         if (confirmRemove && !await confirmBox(t("친구 삭제", "Remove friend"), t('@' + username + ' 님을 온라인 친구에서 삭제할까요?', 'Remove @' + username + ' from your friends?'), t("삭제", "Remove"))) return '';
         lists = await api(path, method, { username });
+        if (path==='friends/accept') tab='friends';
         account();
         return t('@' + username + ' · ' + label + ' 완료', '@' + username + ' · ' + label + ' ✓');
       }));
@@ -326,15 +352,17 @@ MA.accounts = (() => {
     }
 
     // ---- level ranking: accepted friends who share their level, or everyone who joined ----
-    let board = 'friends', everyone = null;
-    const rankRow = (rank, r) => h('li', { class: 'rank-row' + (r.me ? ' me' : '') },
-      h('strong', { class: 'rank-n' }, rank + t('위', '.')),
-      h('span', null, '@' + r.username + (r.me ? t(' (나)', ' (me)') : ''), h('small', null, describe(r))));
+    let board = rankOnly?'all':'friends', everyone = null;
+    const rankRow = (rank, r) => h('li',{class:'rank-row'+(r.me?' me':''),'data-place':rank},
+      h('strong',{class:'rank-n'},rank+t('위','.')),
+      h('span',null,h('strong',null,r.nick+(r.me?t(' (나)',' (me)'):'')),
+        h('small',null,'@'+r.username+(r.title?' · '+A.map.game.titleLabel(r.title):''))),
+      h('span',{class:'rank-score'},'Lv. '+r.level,h('small',null,r.totalXP.toLocaleString()+' XP')));
     // Scores are what each player's browser reports; the server does not check them (MA-01).
     const unverified = () => h('small', { class: 'rank-unverified', 'data-rank': 'unverified' },
       t("순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.", "Levels and XP in this ranking are reported by each player and are not verified by the server."));
     function ranking() {
-      return [unverified(), ...rankingRows()];
+      return [...rankingRows(),unverified()];
     }
     function rankingRows() {
       if (board === 'friends') {
@@ -359,15 +387,62 @@ MA.accounts = (() => {
     function boardTab(key, label) {
       return h('button', { type: 'button', class: 'px-btn', 'data-board': key, 'aria-pressed': String(board === key), onclick: () => {
         board = key;
-        if (key === 'all') run(async () => { everyone = await api('ranking'); account(); body.querySelector('[data-board=all]')?.focus(); return '' });
+        if (key === 'all' && !everyone) run(async () => { everyone = await api('ranking'); account(); return '' });
         account();
         body.querySelector('[data-board=' + key + ']')?.focus();
       } }, label);
     }
 
-    function account() {
-      const id = session.user.username;
-      const snapshot = snapshotOf(A);
+    function friendsView(search) {
+      const options=[['friends',t('친구 목록','Friends')],['outgoing',t('친구 추가','Add friend')],['incoming',t('받은 신청','Inbox')]];
+      function switchTo(key) {
+        tab=key;
+        status.textContent='';
+        account();
+        body.querySelector('[aria-selected=true]')?.focus({preventScroll:true});
+      }
+      const tabs=h('div',{class:'friend-tabs',role:'tablist','aria-label':t('친구 메뉴','Friends menu')},
+        options.map(([key,label],i)=>h('button',{type:'button',class:'px-btn',role:'tab',id:'tab-'+key,
+          'aria-selected':String(tab===key),'aria-controls':'friendContent',tabindex:tab===key?'0':'-1',
+          onclick:()=>switchTo(key),onkeydown:e=>{
+            const idx={ArrowLeft:(i+2)%3,ArrowRight:(i+1)%3,Home:0,End:2}[e.key];
+            if (idx!=null) { e.preventDefault(); switchTo(options[idx][0]) }
+          }},label,key==='incoming' && lists?.incoming.length ? h('span',{class:'friend-badge'},String(lists.incoming.length)) : null)));
+      const content=h('section',{id:'friendContent',role:'tabpanel','aria-labelledby':'tab-'+tab});
+      if (!lists) return [tabs,content];
+      if (tab==='outgoing') content.append(search);
+      const label={friends:t('친구','Friends'),incoming:t('받은 신청','Incoming requests'),outgoing:t('보낸 요청','Sent requests')}[tab];
+      const empty={friends:t('친구 추가 탭에서 닉네임으로 친구를 찾아보세요.','Find someone by nickname in Add friend.'),
+        incoming:t('새로 받은 신청이 없어요.','No new requests.'),outgoing:t('보낸 요청이 없어요.','No pending requests.')}[tab];
+      const people=lists[tab];
+      const cards=h('ul',{class:'friend-scroll',tabindex:'0','aria-label':label});
+      for (const person of people) {
+        const {username,nick,profile}=person;
+        const detail=tab!=='friends'?'@'+username:profile?
+          'Lv. '+profile.level+' · '+profile.totalXP.toLocaleString()+' XP':t('레벨 비공개','Level private');
+        const row=h('li',{class:'online-person'},
+          h('div',{class:'friend-portrait'},MA.ui.avatar(person.avatar??0,3)),
+          h('div',{class:'friend-info'},h('strong',null,nick||'@'+username),h('small',null,detail)));
+        const controls=h('div',{class:'friend-actions'});
+        if (tab==='incoming') controls.append(friendAction(t('수락','Accept'),'friends/accept','POST',username),
+          friendAction(t('거절','Decline'),'friends/reject','POST',username));
+        if (tab==='outgoing') controls.append(friendAction(t('요청 취소','Cancel request'),'friends/requests','DELETE',username));
+        if (tab==='friends') {
+          const remove=friendAction(t('친구 삭제','Remove friend'),'friends','DELETE',username,true);
+          remove.title=t('친구 삭제','Remove friend');
+          remove.setAttribute('aria-label',remove.title);
+          remove.replaceChildren(h('i',{class:'ic ic-close','aria-hidden':'true'}));
+          controls.append(remove);
+        }
+        row.append(controls);
+        cards.append(row);
+      }
+      content.append(h('div',{class:'friends-heading'},h('strong',null,label+' ('+people.length+')'),
+        button(t('새로고침','Refresh'),()=>run(connect))),people.length ? cards : h('p',{class:'friend-empty'},empty));
+      return [tabs,content];
+    }
+
+    function friendSearch() {
       const label=t('친구의 닉네임','Friend’s nickname');
       const target=h('input',{type:'text',required:true,autocomplete:'off',autocapitalize:'none',
         maxlength:'40',spellcheck:'false',placeholder:label,'aria-label':label});
@@ -381,37 +456,32 @@ MA.accounts = (() => {
           return t(name+' 님에게 친구 요청을 보냈어요.', 'Friend request sent to '+name+'.');
         });
       };
-      const identity = h('div', { class: 'row' }, h('strong', null, (session.user.nick || t('닉네임 미설정','No nickname'))+' · @' + id),
-          button(t("새로고침", "Refresh"), () => run(async () => { everyone = null; await connect(); if (board === 'all') { everyone = await api('ranking'); account() } })),
-          button(t("로그아웃", "Sign out"), () => run(async () => {
-            await logout(); session = null; lists = null; everyone = null; auth(false);
-            return t("로그아웃했어요.", "Signed out.");
-          })));
-      if (!session.user.nick) {
-        body.replaceChildren(identity,renameForm());
+      return search;
+    }
+
+    function account() {
+      if (!rankOnly) {
+        const {nick,username}=session.user;
+        const identity=h('strong',null,(nick||t('닉네임 미설정','No nickname'))+' · @'+username);
+        const signOut=button(t('로그아웃','Sign out'),()=>run(async()=>{
+          await logout();
+          session=null; lists=null; tab='friends'; auth(false);
+          return t('로그아웃했어요.','Signed out.');
+        }));
+        if (!nick) {
+          body.replaceChildren(h('div',{class:'row'},identity,signOut),renameForm());
+          return;
+        }
+        body.replaceChildren(...friendsView(friendSearch()),
+          h('div',{class:'friend-tools'},
+            button(t('레벨 랭킹','Level ranking'),()=>A.openPanel(()=>panel(A,true),true)),signOut),
+          h('div',{class:'friend-self'},identity,renameForm()));
         return;
       }
-      const nodes = [identity,renameForm(),
-        h('h4', null, t('친구 추가','Add a friend')),
-        search,
-      ];
-      if (lists) {
-        for (const [key, title] of [['incoming', t("받은 요청", "Incoming requests")], ['outgoing', t("보낸 요청", "Sent requests")], ['friends', t("온라인 친구 목록", "Friends")]]) {
-          nodes.push(h('h4', null, title + ' (' + lists[key].length + ')'));
-          for (const entry of lists[key]) {
-            const user = entry.username;
-            const row = h('div', { class: 'row online-person' }, h('span', null, (entry.nick?entry.nick+' · ':'')+'@' + user,
-              key === 'friends' ? h('small', null, describe(entry.profile)) : null));
-            if (key === 'incoming') row.append(friendAction(t("수락", "Accept"), 'friends/accept', 'POST', user), friendAction(t("거절", "Decline"), 'friends/reject', 'POST', user));
-            if (key === 'outgoing') row.append(friendAction(t("요청 취소", "Cancel request"), 'friends/requests', 'DELETE', user));
-            if (key === 'friends') row.append(friendAction(t("친구 삭제", "Remove friend"), 'friends', 'DELETE', user, true));
-            nodes.push(row);
-          }
-        }
-      }
-      nodes.push(h('h4', null, t("레벨 랭킹", "Level ranking")),
-        h('div', { class: 'row', role: 'group', 'aria-label': t("랭킹 범위", "Ranking scope") }, boardTab('friends', t("친구", "Friends")), boardTab('all', t("전체", "Everyone"))),
-        ...ranking());
+      const snapshot=snapshotOf(A);
+      const nodes=[personal(),h('div',{class:'rank-tabs',role:'group','aria-label':t('랭킹 범위','Ranking scope')},
+        boardTab('all',t('전체','Everyone')),boardTab('friends',t('친구','Friends')),
+        button(t('새로고침','Refresh'),()=>run(connect))),...ranking()];
 
       // Sharing is opt-in. Once on, the summary follows progress automatically (see sync()).
       const toggle = (id, label, note, checked, change) => h('label', { class: 'toggle online-toggle' },
@@ -420,7 +490,7 @@ MA.accounts = (() => {
       nodes.push(h('h4', null, t("내 레벨 공개", "Sharing my level")),
         h('p', null, t('공개되는 것: ', 'Shared: ') + describe(snapshot)),
         toggle('shareLevel', t("친구에게 내 레벨 공개", "Show my level to friends"),
-          t("닉네임은 친구 요청에도 보여요. 켜면 수락한 친구에게 칭호·레벨·총 XP를 함께 공개해요. 책과 장별 진도는 친구에게 보이지 않아요.", "Requests show your nickname. Sharing also shows accepted friends your title, level and XP. Book and chapter progress stay private."),
+          t("닉네임은 친구 요청에, 아바타는 친구 목록에 보여요. 켜면 수락한 친구에게 칭호·레벨·총 XP를 함께 공개해요. 책과 장별 진도는 친구에게 보이지 않아요.", "Requests show your nickname. Friends see your avatar. Sharing also shows accepted friends your title, level and XP. Book and chapter progress stay private."),
           Boolean(session.profile), on => run(async () => {
             if (on) await api('profile', 'PUT', { ...snapshot, share: true }); else await api('profile', 'DELETE', {});
             session.profile = known.profile; everyone = null;

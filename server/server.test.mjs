@@ -108,14 +108,14 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.equal((await to('POST','/accept','aaa',c)).status,409);
   assert.deepEqual(await peers(c),{friends:[],incoming:[],outgoing:[]});
   assert.equal((await to('POST','/accept','aaa',b)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,profile:null}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
   // Without `share: true` an update cannot create a profile.
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,profile:null}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
   assert.equal((await send('PUT','/api/profile',{...profile,share:true},a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,profile}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile}]);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   assert.equal((await send('DELETE','/api/profile',{},a)).status,200);
   assert.equal((await peers(b)).friends[0].profile,null);
@@ -310,7 +310,11 @@ test('unique nicknames, pending requests survive a rename, profile writes cannot
   assert.equal((await send('POST','/api/friends/accept',{username:'blue1'},a.cookie)).status,200);
   await send('PUT','/api/profile',{...profile,share:true,ranked:true},a.cookie);
   assert.equal((await send('GET','/api/ranking',undefined,b.cookie)).data.top[0].nick,'빨강');
+  const game={format:'math-atlas-progress',version:1,started:{},cleared:{},avatar:7};
+  assert.equal((await send('PUT','/api/progress',{username:'red1',revision:0,progress:game},a.cookie)).status,200);
   const friend=(await send('GET','/api/friends',undefined,b.cookie)).data.friends[0];
+  assert.equal(friend.avatar,7);
+  assert.deepEqual(Object.keys(friend).sort(),['avatar','nick','profile','username']);
   assert.equal(friend.nick,'빨강');
   assert.equal(friend.profile.nick,'빨강');
   await send('DELETE','/api/profile',{},a.cookie);

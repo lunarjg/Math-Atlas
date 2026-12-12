@@ -8,6 +8,9 @@
   each successful change starts a 30-day cooldown. See [server notes](server/README.md).
 - New requests require a nickname. Old card links and seat/ID requests are retired. Requests and reading-room presence reflect
   renames. Sharing XP and joining the ranking remain separate choices.
+- The upper-left trophy opens the global and friends leaderboards. Friends now has
+  separate list, add and inbox tabs. Accepted friends see an avatar and nickname.
+  Levels are opt-in. Requests are accepted, declined or cancelled by stable identity.
 - Private game progress is persisted in `game_saves`. Device-only saves remain in place.
   Use Settings to copy an existing local game into an empty account on the same origin.
   The Data panel no longer exports or imports JSON. A stale device cannot overwrite a
