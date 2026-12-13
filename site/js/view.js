@@ -108,6 +108,11 @@ MA.view = (() => {
     // 'title' (big Korean with spaced English capitals). Labels that collide are skipped.
     const crown = ['.....k.....','....kgk....','k..kwggk..k','kgkkgggkkgk','kwgggrgggwk','.kgggggggk.','.kkkkkkkkk.','.kwwgggggk.','.kkkkkkkkk.'];
     const enamel = {k:'#37192b',g:'#ffc133',w:'#fffbd0',r:'#ae2544'};
+    // A label that would overlap another moves a little up or down before it gives up its place.
+    function nudged(text, x, y, opt, step = 14) {
+      for (const k of [0, -1, 1, -2, 2]) if (plaque(text, x, y + k * step, opt)) return true;
+      return false;
+    }
     function plaque(text, x, y, opt = {}) {
       const scope = opt.hit?.fieldLabel ? 'field.'+opt.hit.fieldLabel :
         opt.hit?.continentLabel ? 'continent.'+opt.hit.continentLabel : null;
@@ -282,7 +287,7 @@ MA.view = (() => {
             plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft, hit: { continentLabel: c.key } });
           }
         }
-        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) plaque(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.unexploredLand(p.key) ? '#45392e' : undefined, halo: map.unexploredLand(p.key) ? '#fff' : undefined, hit: { fieldLabel: p.key } }) }
+        if (!compact || !overview) for (const p of world.provinces) { const [x, y] = at(p.x + p.w / 2, p.y + 8); if (p.area !== v.focusContinent && inView(x, y)) nudged(fieldName(map.region(p.key)), x, y, { size: 11, style: 'halo', fg: map.unexploredLand(p.key) ? '#45392e' : undefined, halo: map.unexploredLand(p.key) ? '#fff' : undefined, hit: { fieldLabel: p.key } }) }
       } else {
         for (const p of world.provinces) {
           const r = map.region(p.key), hidden = map.unexploredLand(p.key), [x, y] = at(p.x + p.w / 2, p.y + 4);
@@ -291,7 +296,7 @@ MA.view = (() => {
           const label = (level ? 'Lv '+level+' · ' : '')+fieldName(r);
           const name = hidden ? [label, map.game.fields.get(p.key).soon?t('준비 중','Coming soon'):t('항로 잠김','Route locked')]
             : z >= 1.6 && fieldName(r) !== r.en ? [label, spaced(r.en)] : [label];
-          plaque(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } });
+          nudged(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } }, 18);
           if (!hidden && !p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }
           if (hidden && z >= 1.4 && !map.game.fields.get(p.key).soon) {
             const [lx, ly] = at(p.x + p.w / 2, p.y + p.h / 2 + 12), req = map.game.fields.get(p.key).requirement;

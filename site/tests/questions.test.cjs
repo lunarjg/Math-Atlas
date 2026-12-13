@@ -21,6 +21,18 @@ const shippedFiles = fs.readdirSync(path.join(__dirname, '..', 'questions')).fil
 assert.deepEqual([...listed].sort(), [...shippedFiles].sort(), 'index.html must list every question file exactly once');
 assert.equal(new Set(listed).size, listed.length);
 assert.equal(listed.at(-1), 'boss-classification', 'the boss manifest loads after every bank');
+// Chapter banks sit in a sorted block, so banks added at the same time land on different lines.
+// Each file there registers only its own topics and chapters, so the order changes nothing.
+for (const [open, close, prefix] of [['<!-- Chapter banks:', '<!-- /chapter banks -->', 'questions/'],
+  ['<!-- English for the chapter banks:', '<!-- /english chapter banks -->', 'js/quiz-en-']]) {
+  const start = html.indexOf(open), end = html.indexOf(close);
+  assert.ok(start >= 0 && end > start, 'index.html keeps the block ' + open);
+  const names = [...html.slice(start, end).matchAll(/<script src="([\w/.-]+)\.js"><\/script>/g)].map(m => m[1]);
+  assert.ok(names.length && names.every(n => n.startsWith(prefix)), open);
+  assert.deepEqual(names, [...names].sort(), 'keep the block sorted: ' + open);
+  if (prefix === 'questions/') for (const n of names)
+    assert.ok(!/\bsupplement\(/.test(fs.readFileSync(path.join(__dirname, '..', n + '.js'), 'utf8')), n + ' may not extend another bank');
+}
 for (const name of listed.filter(n => n !== 'boss-classification')) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;
