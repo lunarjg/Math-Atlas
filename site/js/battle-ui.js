@@ -10,29 +10,19 @@ MA.battleUI = (() => {
 
   function stats(state) {
     const boss = !!state.bossId;
-    const needed = [];
-    if (state.guarded && state.status === 'active') {
-      const answers = state.minimum - state.correctCount;
-      const seals = state.requiredBooks.length - state.sealedBooks.length;
-      if (answers > 0) needed.push(tr('정답 '+answers+'개', answers+' correct'));
-      if (seals > 0) needed.push(tr('인장 '+seals+'개', seals+' seal'+(seals===1?'':'s')));
-    }
     // Two gauges face each other like the duellists on the canvas; goals sit between them as tokens.
     const hp = (side, name, value, max) => h('strong', {'data-hp':side, class:'gauge'},
       h('span', {class:'gauge-name'}, name + ' HP '), h('span', {class:'gauge-value'}, String(value)),
       h('span', {class:'hp-track', 'aria-hidden':'true', 'data-low':value > 0 && value / max <= .25},
         h('span', {style:'width:' + value / max * 100 + '%' + (value ? ';min-width:2px' : '')})));
     const goal = (cls, text, done) => h('strong', {class:'goal ' + cls, 'data-done':done}, text);
-    const goals = [
-      state.minimum ? goal('field-score', tr('정답 ','Correct ')+state.correctCount+'/'+state.minimum, state.correctCount >= state.minimum) : null,
-      boss ? goal('seals', tr('인장 ', 'Seals ') + state.sealedBooks.length + '/' + state.requiredBooks.length, state.sealedBooks.length >= state.requiredBooks.length) : null
-    ].filter(Boolean);
+    const goals = boss ? [goal('attack', tr('공격력 ','ATK ')+state.attack, false),
+      goal('field-score', tr('정답 ','Correct ')+state.correctCount, false)] : [];
     return h('div', {class:'battle-stats', 'aria-live':'polite'},
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
       h('small',{class:'enemy-name'},MA.bestiary.name(state.enemy)),
-      goals.length ? h('div', {class:'battle-goals'}, goals) : null,
-      needed.length ? h('strong',{class:'battle-guard'},tr('보호막 해제까지 ', 'Shield remaining · ')+needed.join(' · ')) : null);
+      goals.length ? h('div', {class:'battle-goals'}, goals) : null);
   }
 
   // Keep the original dialog, answers and deadline alive while confirming a retreat.
@@ -139,9 +129,7 @@ MA.battleUI = (() => {
     const body = h('div', {class:'quiz-review', 'data-result':state.status}, stats(state), reveal(arena.canvas,prize?.items),
       h('p', {role:'status'}, result + ' · ' + damage, state.last?.critical ? tr(' · 치명타!', ' · Critical!') : null),
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
-      state.bossId && !won && (state.guarded || !active) && state.sealedBooks.length < state.requiredBooks.length
-        ? h('details', null, h('summary', null, tr('남은 책의 인장이 필요해요.', 'Collect the remaining book seals.')),
-          state.requiredBooks.filter(id => !state.sealedBooks.includes(id)).map(id => MA.app.cat.byId.get(id).title).join(', ')) : null,
+      state.bossId && active && !g.correct ? tr('틀린 문제는 덱이 한 바퀴 돈 뒤 다시 나와요.', 'Missed questions return after the deck comes round.') : null,
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
       h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
         h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
@@ -180,12 +168,15 @@ MA.battleUI = (() => {
       const round = start();
       if (!round) return null;
       const boss = !!round.bossId;
+      const byId = boss ? new Map(round.questions.map(q => [q.id, q])) : null;
       const arena = MA.dungeon.create(enemy);
       let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round);
       state = {...state, enemy, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
       while (state.status === 'active') {
         const i = state.index ?? state.turn;
-        const q = boss ? round.questions[i] : state.queue[0];
+        // A repeated boss question comes back with its choices in a new order.
+        const base = boss ? byId.get(state.questions[i].id) : state.queue[0];
+        const q = boss && state.lap > 1 && !base.written ? {...base, choices:MA.challenge.shuffled(base.choices, Math.random)} : base;
         // Feedback is untimed. Arm a single fresh deadline on the next explicit advance.
         if (boss) { state = {...state, deadline:now() + q.seconds * 1000}; MA.challenge.markSeen?.([q.id]); }
         const answer = await ask(title, state, q, i, english, shown, source(q), arena);
@@ -233,13 +224,12 @@ MA.battleUI = (() => {
 
   async function battle(A, info, title) {
     if (!info.ready || (info.kind==='field' && A.map.unexploredLand(info.key)) || document.getElementById('dialogWrap')) return;
-    const {attack,loss} = MA.bosses.loadout(A.cat,A.progress);
+    const stats = MA.bosses.power(A.cat,A.progress,info.kind,info.key), {attack,loss} = stats;
+    const hp = MA.combat.bossHP[info.kind], hits = Math.ceil(hp/attack);
     const extra=h('input',{type:'checkbox',id:'bossExtraTime',autocomplete:'off'});
-    const rules=(info.kind==='field' ? tr('최소 '+info.minimum+'문제 정답과 모든 인장이 필요해요. ',
-      'At least '+info.minimum+' correct answers and every seal are required. ') : '')+tr(
-      '문제당 60초. 오답·시간 초과 시 HP −' + loss + '. 공격력 ' + attack + '. 모든 책의 인장을 모으고 보스 HP를 0으로 만드세요. 문항 소진, 나가기, 새로고침 시 처음부터 다시 도전합니다.',
-      '60s per question. Wrong answers and timeouts cost ' + loss + ' HP. Attack ' + attack + '. Collect every book seal and reduce boss HP to zero. Running out of questions, leaving or reloading forfeits the attempt.');
-    const details=h('div',null,h('p',null,rules),h('label',{class:'toggle'},extra,
+    const rules=tr('보스 HP '+hp+' · 내 공격력 '+attack+' → 정답 약 '+hits+'개면 이겨요. 문제당 60초, 오답·시간 초과 시 내 HP −'+loss+'. 틀린 문제는 다시 나와요. 나가거나 새로고침하면 처음부터 다시 도전합니다.',
+      'Boss HP '+hp+' · your attack '+attack+' → about '+hits+' correct answers to win. 60s per question; a wrong answer or timeout costs '+loss+' HP. Missed questions come back. Leaving or reloading restarts the fight.');
+    const details=h('div',null,h('p',null,rules),attackBreakdown(stats),h('label',{class:'toggle'},extra,
       tr('접근성 · 이번 전투만 문제당 120초','Accessibility · 120s per question for this battle only')));
     const ok=await dialog(title,details,[{label:tr('취소','Cancel'),value:false},action(tr('전투 시작','Start battle'))]);
     if (!ok) return;
@@ -266,7 +256,7 @@ MA.battleUI = (() => {
 
   function scopeList(A, info) {
     const list = h('details', {class:'boss-scope'},
-      h('summary', null, tr('인장이 나오는 책과 남은 장', 'Seal books and remaining chapters') + ' · ' + info.books.length));
+      h('summary', null, tr('이 범위의 책과 남은 장', 'Books in scope and remaining chapters') + ' · ' + info.books.length));
     list.addEventListener('toggle', () => {
       if (!list.open || list.childElementCount > 1) return;
       list.append(h('ol', null, info.books.map(b => {
@@ -282,30 +272,37 @@ MA.battleUI = (() => {
     return list;
   }
 
+  // Where attack comes from: base, this field's understanding, level, prerequisites, weapon.
+  function attackBreakdown(stats) {
+    const u = stats.understanding, part = (label, value, note) => h('li', null, h('span', null, label, note ? h('small', null, ' ' + note) : null), h('strong', null, '+' + value));
+    return h('details', {class:'attack-breakdown'},
+      h('summary', null, tr('공격력 ', 'Attack ') + stats.attack + tr(' 구성', ' breakdown')),
+      h('ul', null,
+        part(tr('기본', 'Base'), u.base),
+        part(tr('분야 이해도', 'Field understanding'), u.field, u.chapters !== null ? tr('깬 장 ' + u.chapters + '개 × 2, 최대 40', u.chapters + ' chapters × 2, up to 40') : tr('분야 평균', 'average of fields')),
+        part(tr('레벨', 'Level'), u.level, tr('최대 20', 'up to 20')),
+        u.prerequisites.length ? part(tr('선수 분야', 'Prerequisites'), u.synergy, u.prerequisites.map(k => MA.lang.field(MA.app.map.region(k))).join(', ') + tr(' 이해도의 절반', ', half their understanding')) : null,
+        part(tr('무기', 'Weapon'), stats.weapon)),
+      h('p', {class:'setting-help'}, tr('이 지역 몬스터(장)를 잡을수록 분야 이해도가 올라요.', 'Clearing chapters (monsters) here raises field understanding.')));
+  }
   function card(A, info, title) {
-    const {kind, ready, won, books, missing, empty, pendingFields, incomplete} = info;
+    const {kind, ready, won, books, pendingFields, incomplete} = info;
     const label = won ? tr('처치 완료','Defeated') : ready ? tr('도전 가능','Ready') : !info.covered ? tr('준비 중','Coming soon') : tr('잠김','Locked');
     const what = kind==='field' ? tr('이 지역 책 '+books.length+'권에서 문제가 나와요.','Questions come from the '+books.length+' books in this region.')
       : kind==='continent' ? tr('이 대륙의 분야 보스를 모두 이기면 열려요.','Opens once every field boss on this continent is defeated.')
       : tr('모든 책의 모든 장을 깨면 열려요.','Opens once every chapter of every book is cleared.');
-    const names = ids => ids.map(id => A.cat.byId.get(id).title + ' (' + id + ')').join(', ');
-    const conflicts = missing.filter(id => !empty.includes(id));
+    const stats = MA.bosses.power(A.cat, A.progress, kind, info.key), hp = MA.combat.bossHP[kind];
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
       MA.hub.trophy(A,MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),MA.loot.catalog(A.cat).get(info.bossId)),
       h('p', {class:'boss-what'}, what),
-      h('p',{class:'boss-target'},kind==='field'
-        ? tr('이기는 법 · '+info.minimum+'문제 이상 맞혀 보스 HP를 0으로 만들고, 인장 '+books.length+'개를 모두 모으기',
-          'To win · answer '+info.minimum+'+ correctly to bring the boss to 0 HP, and collect all '+books.length+' seals')
-        : tr('이기는 법 · 보스 HP를 0으로 만들고 인장 '+books.length+'개를 모두 모으기','To win · bring the boss to 0 HP and collect all '+books.length+' seals')),
-      h('p', null, tr('인장 · 책마다 인장 문제가 하나씩 섞여 나와요. 맞히면 그 책의 인장을 얻어요.',
-        'Seals · each book contributes one seal question. Answer it to earn that book’s seal.')),
+      h('p',{class:'boss-target'},tr('이기는 법 · 보스 HP '+hp+'을 0으로. 지금 공격력 '+stats.attack+'이면 정답 약 '+Math.ceil(hp/stats.attack)+'개',
+        'To win · bring '+hp+' boss HP to 0. At your attack of '+stats.attack+', that is about '+Math.ceil(hp/stats.attack)+' correct answers')),
+      attackBreakdown(stats),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
       kind === 'final' ? h('p', null, tr('모든 책 완주 필요 · 미완주 ', 'Clear every book · Remaining ') + incomplete.length + '/' + books.length) : null,
       info.count < info.minimum ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/' + info.minimum) : null,
-      empty.length ? h('p', null, tr('보스 문제 없음 ', 'No boss question for ') + names(empty)) : null,
-      conflicts.length ? h('p', null, tr('중복 없는 배정 불가 ', 'No distinct allocation for ') + names(conflicts)) : null,
 
       ready ? h('button', {class:'px-btn primary', type:'button', onclick:() => battle(A, info, title)},
         won ? tr('재도전 · 무기 드롭 가능','Rematch · weapon drop possible') : tr('도전 · ','Challenge · ') + rewardText(MA.combat.reward(kind))) : null,

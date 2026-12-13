@@ -138,18 +138,20 @@ async function lookAt(page, key, z) {
     check(!await quiz.count() && await total(page) === xp0, 'leaving a challenge preserves progress');
     await page.click('[data-stage="3"]');
     const answerTurn = require('./answer-turn.cjs');
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 4; i++) {
       await answerTurn(page, false);
-      if (i < 2) await quiz.locator('[data-dialog=true]').click();
+      if (i < 3) await quiz.locator('[data-dialog=true]').click();
     }
     check(await quiz.locator('[data-result=dead]').isVisible() && await total(page) === xp0,
-      'three wrong answers end the battle without changing XP');
+      'four wrong answers end the battle without changing XP');
     await quiz.getByRole('button', { name: '다시 도전' }).click();
-    for (let i = 0; i < 5; i++) {
+    let turns = 0;
+    for (; turns < 10; turns++) {
       await answerTurn(page);
-      if (i < 4) await quiz.locator('[data-dialog=true]').click();
+      if (await quiz.locator('[data-result=victory]').count()) { turns++; break }
+      await quiz.locator('[data-dialog=true]').click();
     }
-    check(await quiz.locator('[data-result=victory]').isVisible(), 'five correct answers clear the chapter');
+    check(await quiz.locator('[data-result=victory]').isVisible() && turns >= 5, 'answering every monster question clears the chapter', turns + ' turns');
     check(!await page.locator('#toasts .toast').filter({hasText:'새 지역 개방'}).count(), 'unlock waits for chapter exit');
     await quiz.getByRole('button', { name: '확인' }).click();
     await wait(300);

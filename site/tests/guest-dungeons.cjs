@@ -32,14 +32,15 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
     },[id,language]);
     await page.click('[data-'+(replay?'replay':'stage')+'="'+n+'"]');
     const ids=new Set();
-    for (let i=0;i<5;i++) {
+    for (let i=0,won=false;!won;i++) {
       const legend=page.locator('.quiz legend');
       await legend.waitFor();
       if (language==='en') assert.doesNotMatch(await legend.textContent(),/[가-힣]/);
       if (!i && !replay) { await page.waitForTimeout(650); await shot(page,id+'-battle') }
       const q=await answer(page);
       ids.add(q.id);
-      if (i===4) {
+      won=await page.locator('.quiz-review').getAttribute('data-result')==='victory';
+      if (won) {
         const review=page.locator('.quiz-review[data-result=victory]');
         assert.match(await review.innerText(),replay?/0 XP · 0 골드/:/\+50 골드/);
         await page.waitForTimeout(500);
@@ -47,7 +48,7 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
       }
       await page.click('#dialogWrap [data-dialog=true]');
     }
-    assert.equal(ids.size,5);
+    assert.ok(ids.size>=5 && ids.size<=10);
     assert.deepEqual(await balance(),expected);
     await page.locator('#travel-glint').waitFor({state:'detached'});
   }

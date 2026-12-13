@@ -22,7 +22,7 @@ function audit() {
   }
   const describe = (kind, key) => {
     const x = MA.bosses.inspect(cat, MA.game.empty(), kind, key);
-    return {id:x.bossId, books:x.books.length, candidates:x.count, covered:x.covered, missing:x.missing,
+    return {id:x.bossId, books:x.books.length, candidates:x.count, covered:x.covered,
       empty:x.empty, requiredFields:x.pendingFields};
   };
   return {assigned, ready, short:assigned-ready, shortPools:[...pools.values()],

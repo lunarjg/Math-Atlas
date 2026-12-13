@@ -8,26 +8,25 @@ const q=[{id:'q.a',bookId:'a',seconds:30},{id:'q.b',bookId:'b',seconds:30},{id:'
 const cfg={bossId:'geometry',kind:'continent',requiredBooks:['a','b'],questions:q,bossHP:20};
 const noCrit=()=>0.99;
 let s=C.start(cfg,0);
+assert.equal(C.bossHP.field,300);
+assert.equal(C.bossHP.continent,600);
+assert.equal(C.bossHP.final,1000);
+assert.equal(C.start({...cfg,bossHP:undefined},0).bossHP,600,'boss HP defaults by kind');
+// No seals and no answer floor: damage alone defeats the boss.
 let x=C.resolve(s,'q.a',true,1000,noCrit);
-assert.equal(x.bossHP,1);
-assert.equal(x.guarded,true);
-assert.equal(x.last.damage,19);
-assert.equal(x.status,'active','damage alone cannot skip required book');
+assert.equal(x.bossHP,0);
+assert.equal(x.last.damage,20);
+assert.equal(x.status,'victory');
 assert.equal(x.playerHP,100);
 assert.equal(C.resolve(x,'q.a',true,1500,noCrit),x,'duplicate submission ignored');
-x=C.resolve(x,'q.b',true,2000,noCrit);
-assert.equal(x.status,'victory');
-assert.equal(x.bossHP,0);
-assert.equal(x.guarded,false);
 assert.deepEqual(C.victoryReward(x,[]),{gold:2500,bonusXP:1000,diamonds:10});
 assert.equal(C.victoryReward(x,['geometry']),null);
-assert.equal(C.resolve(x,'q.c',true,3000,noCrit),x);
+assert.equal(C.resolve(x,'q.b',true,3000,noCrit),x);
 assert.equal(s.bossHP,20,'prior state remains unchanged');
 assert.equal(C.tick(s,29999),s);
 x=C.resolve(s,'q.a',true,30000,noCrit);
 assert.equal(x.last.outcome,'timeout');
 assert.equal(x.playerHP,80);
-assert.equal(x.sealedBooks.length,0);
 assert.equal(x.deadline,60000);
 x=C.tick(s,99999);
 assert.equal(x.playerHP,80,'long background delay causes only one timeout');
@@ -48,26 +47,28 @@ crit=C.resolve(crit,'q.a',true,1000,()=>0);
 assert.equal(crit.last.damage,50);
 assert.equal(crit.last.critical,true);
 assert.equal(crit.bossHP,50);
-let retry=C.start({...cfg,bossHP:1000},0);
-for(const item of q)retry=C.resolve(retry,item.id,true,retry.lastAt+1000,noCrit);
-assert.equal(retry.status,'retry');
-assert.equal(C.victoryReward(retry,[]),null);
-// A field deck with no spare question ends at the first miss instead of asking 14 hopeless questions.
-const tight=Array.from({length:15},(_,i)=>({id:'t.'+i,bookId:i%2?'a':'b',seconds:30}));
-let field=C.start({...cfg,kind:'field',questions:tight,bossHP:100},0);
-field=C.resolve(field,'t.0',false,1000,noCrit);
-assert.equal(field.status,'retry');
-assert.equal(field.deadline,null);
-// One spare question still allows one miss.
-let spareField=C.start({...cfg,kind:'field',questions:[...tight,{id:'t.15',bookId:'a',seconds:30}],bossHP:100},0);
-spareField=C.resolve(spareField,"t.0",false,1000,noCrit);
-assert.equal(spareField.status,"active");
-for(const item of spareField.questions.slice(1))spareField=C.resolve(spareField,item.id,true,spareField.lastAt+1000,noCrit);
-assert.equal(spareField.status,"victory");
-// The last question of a book that has no seal yet cannot be missed either.
-let seal=C.start({...cfg,questions:[{id:'s.b',bookId:'b',seconds:30},{id:'s.a1',bookId:'a',seconds:30},{id:'s.a2',bookId:'a',seconds:30}],bossHP:1000},0);
-seal=C.resolve(seal,'s.b',false,1000,noCrit);
-assert.equal(seal.status,'retry');
+// A deck that runs out starts another lap instead of ending the fight.
+let lap=C.start({...cfg,bossHP:1000},0);
+for(const item of q)lap=C.resolve(lap,item.id,true,lap.lastAt+1000,noCrit);
+assert.equal(lap.status,'active');
+assert.equal(lap.lap,2);
+assert.equal(lap.questions.length,6);
+assert.equal(lap.correctCount,3);
+assert.equal(lap.bossHP,940);
+// Questions missed in a lap lead the next one.
+let missed=C.start({...cfg,bossHP:1000},0);
+missed=C.resolve(missed,'q.a',true,1000,noCrit);
+missed=C.resolve(missed,'q.b',false,2000,noCrit);
+missed=C.resolve(missed,'q.c',true,3000,noCrit);
+assert.deepEqual(missed.questions.slice(3).map(x=>x.id),['q.b','q.a','q.c']);
+assert.deepEqual(missed.missed,[]);
+// The question just asked is never asked again immediately.
+let last=C.start({...cfg,bossHP:1000},0);
+last=C.resolve(last,'q.a',true,1000,noCrit);
+last=C.resolve(last,'q.b',true,2000,noCrit);
+last=C.resolve(last,'q.c',false,3000,noCrit);
+assert.notEqual(last.questions[last.index].id,'q.c');
+assert.equal(last.questions.at(-1).id,'q.c');
 assert.equal(C.continentReady(['x','y'],['x']),false);
 assert.equal(C.continentReady(['x','y'],['y','x']),true);
 assert.equal(C.continentReady([],[]),false);
@@ -75,7 +76,7 @@ assert.equal(C.weapon('geometry',['x','x']).attack,22);
 assert.equal(C.weapon('analysis',['x','y']).critChance,0.09);
 assert.equal(C.weapon('analysis',Array.from({length:40},(_,i)=>'f'+i)).critChance,0.35);
 assert.equal(C.weapon('analysis',Array.from({length:40},(_,i)=>'f'+i)).critMultiplier,2.5);
-assert.throws(()=>C.start({...cfg,questions:[q[0]]},0));
+assert.equal(C.start({...cfg,questions:[q[0]]},0).questions.length,1,'a deck need not cover every book');
 assert.throws(()=>C.start({...cfg,questions:[q[0],q[0],q[1]]},0));
 assert.throws(()=>C.start({...cfg,questions:[...q,{id:'q.d',bookId:'c',seconds:30}]},0));
 assert.throws(()=>C.start({...cfg,critChance:0.99},0));
@@ -83,35 +84,17 @@ assert.throws(()=>C.start({...cfg,armor:1},0));
 assert.throws(()=>C.start({...cfg,requiredBooks:['a','a']},0));
 assert.throws(()=>C.resolve(s,'q.a',true,1000,()=>NaN));
 assert.throws(()=>C.resolve(x,'q.b',true,0,noCrit));
-const trial={...cfg,kind:'field',requiredBooks:['a'],bossHP:1,attack:1000,
+// Attack decides how many correct answers a field boss takes.
+const trial={...cfg,kind:'field',requiredBooks:['a'],bossHP:300,
   questions:Array.from({length:17},(_,i)=>({id:'f.'+i,bookId:'a',seconds:30}))};
-assert.throws(()=>C.start({...trial,questions:trial.questions.slice(0,14)},0));
-let win=C.start(trial,0);
-win=C.tick(win,30000);
-win=C.resolve(win,'f.1',false,30001);
-for(let i=2;i<17;i++) {
-  assert.equal(win.status,'active');
-  win=C.resolve(win,'f.'+i,true,30000+i,()=>0);
-  assert.equal(win.correctCount,i-1);
-  assert.equal(win.bossHP,i===16?0:1);
-  assert.equal(win.guarded,i!==16);
+for (const [attack,answers] of [[11,28],[40,8],[60,5],[100,3]]) {
+  let fight=C.start({...trial,attack},0);
+  while(fight.status==='active')fight=C.resolve(fight,fight.questions[fight.index].id,true,fight.lastAt+1,noCrit);
+  assert.equal(fight.status,'victory');
+  assert.equal(fight.correctCount,answers,'attack '+attack);
 }
+let win=C.start({...trial,bossHP:1,attack:1000},0);
+win=C.resolve(win,'f.0',true,1,()=>0);
 assert.equal(win.status,'victory');
 assert.deepEqual(C.victoryReward(win,[]),{gold:300,bonusXP:100,diamonds:1});
-let spare=C.start({...cfg,questions:[q[0],q[1],q[2],{id:'q.d',bookId:'b',seconds:30}]},0);
-spare=C.resolve(spare,'q.a',true,1,noCrit);
-spare=C.tick(spare,30001);
-assert.equal(spare.index,3,'skip a spare for an already sealed book during shield');
-spare=C.resolve(spare,'q.d',true,30002,noCrit);
-assert.equal(spare.last.damage,1);
-assert.equal(spare.bossHP,0);
-assert.equal(spare.status,'victory');
-let strong=C.start({...trial,bossHP:300,attack:40},0);
-for(let i=0;i<15;i++) {
-  const previous=strong.bossHP;
-  strong=C.resolve(strong,'f.'+i,true,i+1,noCrit);
-  assert.equal(strong.bossHP,Math.max(300-40*(i+1),14-i));
-  assert.equal(strong.last.damage,previous-strong.bossHP);
-  assert.equal(strong.status,strong.bossHP===0?'victory':'active');
-}
-console.log('PASS conquest combat rules, seals, HP, timeout, mastery, claim checks');
+console.log('PASS conquest combat rules, laps, HP, timeout, mastery, claim checks');

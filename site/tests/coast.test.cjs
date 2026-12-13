@@ -62,7 +62,12 @@ for (const [key,{size,topics,anchors}] of coast.fields) {
     for (const seed of [0,.33,.99]) {
       const cfg=bosses.encounter(cat,game.empty(),'field',key,60,()=>seed);
       assert(cfg.questions.slice(0,15).filter(q=>q.difficulty===3).length>=6,key);
-      assert.equal(new Set(cfg.questions.map(q=>q.bookId)).size,info.books.length);
+      // Every book that has reviewed boss questions is represented, directly or through a shared question.
+      const dealt=new Set(cfg.questions.map(q=>MA.bossQuestions.eligibility(q.id).canonicalId));
+      for (const b of info.books) {
+        const pool=MA.bossQuestions.bookPool(b);
+        if (pool.length) assert(pool.some(q=>dealt.has(MA.bossQuestions.eligibility(q.id).canonicalId)),b.id);
+      }
     }
   }
   console.log('PASS',key,size,stats);

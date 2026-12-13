@@ -33,35 +33,44 @@ MA.combat = (() => {
     if (kind==='final') return {gold:5000,bonusXP:2000,diamonds:20};
     throw Error('Invalid boss kind');
   }
-  const fieldMinimum = 15;
-  function start({bossId,kind,requiredBooks,questions,playerHP=100,bossHP=120,attack=20,critChance=0.05,critMultiplier=1.5,armor=0,penalty=20},now) {
+  // A field boss opens once its books offer this many distinct reviewed questions.
+  const fieldMinimum = 10;
+  // Boss HP is fixed; attack (understanding) decides how many correct answers a victory takes.
+  const bossHP = Object.freeze({field:300, continent:600, final:1000});
+  function start({bossId,kind,requiredBooks,questions,playerHP=100,bossHP:hp=bossHP[kind],attack=20,critChance=0.05,critMultiplier=1.5,armor=0,penalty=20},now) {
     clock(now);
     if (!id(bossId) || !['field','continent','final'].includes(kind) ||
         !Array.isArray(requiredBooks) || !requiredBooks.length || !requiredBooks.every(id) ||
         new Set(requiredBooks).size!==requiredBooks.length ||
         !Array.isArray(questions) || !questions.length || questions.length>2000 ||
-        !integer(playerHP,1,10000) || !integer(bossHP,1,100000) ||
+        !integer(playerHP,1,10000) || !integer(hp,1,100000) ||
         !integer(attack,1,10000) || !integer(penalty,1,10000) ||
         !Number.isFinite(critChance) || critChance<0 || critChance>0.35 ||
         !Number.isFinite(critMultiplier) || critMultiplier<1 || critMultiplier>2.5 ||
         !Number.isFinite(armor) || armor<0 || armor>0.4)
       throw Error('Invalid encounter');
-    const minimum = kind==='field' ? fieldMinimum : 0;
-    if (questions.length < minimum) throw Error('Insufficient distinct field questions');
-    const books = new Set(requiredBooks), seen=new Set(), covered=new Set();
+    const books = new Set(requiredBooks), seen=new Set();
     const deck = questions.map(q=>{
       if (!q || !id(q.id) || !books.has(q.bookId) || seen.has(q.id) ||
           !integer(q.seconds,1,120)) throw Error('Invalid or repeated question');
-      seen.add(q.id); covered.add(q.bookId);
+      seen.add(q.id);
       return Object.freeze({id:q.id,bookId:q.bookId,seconds:q.seconds});
     });
-    if (requiredBooks.some(b=>!covered.has(b))) throw Error('Missing required book coverage');
     return Object.freeze({bossId,kind,requiredBooks:Object.freeze(requiredBooks.slice()),
-      questions:Object.freeze(deck),sealedBooks:Object.freeze([]),playerHP,bossHP,
-      attack,critChance,critMultiplier,armor,penalty,minimum,guarded:false,correctCount:0,index:0,status:'active',
+      deck:Object.freeze(deck),questions:Object.freeze(deck),missed:Object.freeze([]),playerHP,bossHP:hp,
+      attack,critChance,critMultiplier,armor,penalty,correctCount:0,index:0,lap:1,status:'active',
       deadline:now+deck[0].seconds*1000,lastAt:now,last:null});
   }
   const damageTaken = (penalty,armor) => Math.max(1,Math.ceil(penalty*(1-armor)));
+  // When the deck runs out, start another lap: questions missed in the last lap come first,
+  // then the rest, never repeating the question just asked. A fight ends by HP alone.
+  function nextLap(s,missed,lastId) {
+    const first = s.deck.filter(q=>missed.includes(q.id));
+    const rest = s.deck.filter(q=>!missed.includes(q.id));
+    const lap = [...first,...rest];
+    if (lap.length>1 && lap[0].id===lastId) lap.push(lap.shift());
+    return lap;
+  }
   function resolve(s, questionId, correct, now, random=Math.random) {
     clock(now);
     if (s.status!=='active' || questionId!==s.questions[s.index]?.id) return s;
@@ -70,36 +79,26 @@ MA.combat = (() => {
     const timeout=now>=s.deadline;
     const hit=correct&&!timeout;
     let critical=false,damage=0,loss=0;
-    const sealed=new Set(s.sealedBooks);
     if(hit) {
       const roll=random();
       if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid random draw');
       critical=roll<s.critChance;
       damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)));
-      sealed.add(s.questions[s.index].bookId);
     } else {
       loss=damageTaken(s.penalty,s.armor);
     }
     const correctCount=s.correctCount+Number(hit);
-    const enough=correctCount>=s.minimum;
-    // A correct answer can also earn a seal. Reserve one HP per remaining
-    // mandatory hit, never healing a boss whose starting HP was smaller.
-    const remaining=Math.max(s.minimum-correctCount,s.requiredBooks.length-sealed.size);
-    const floor=Math.min(s.bossHP,remaining);
-    const guarded=remaining>0 && s.bossHP-damage<=floor;
-    damage=Math.min(damage,s.bossHP-floor);
     const playerHP=Math.max(0,s.playerHP-loss),bossHP=s.bossHP-damage;
-    let index=s.index+1;
-    // With only the seal reserve left, skip books already sealed.
-    while (guarded && enough && index<s.questions.length && sealed.has(s.questions[index].bookId)) index++;
-    // Stop as soon as the questions left cannot supply the missing correct answers or seals,
-    // instead of asking questions that can no longer lead to a victory.
-    const left=s.questions.slice(index);
-    const reachable=remaining===0 || (left.length>=remaining &&
-      s.requiredBooks.every(id=>sealed.has(id)||left.some(q=>q.bookId===id)));
-    const status=playerHP===0?'dead':bossHP===0?'victory':!left.length||!reachable?'retry':'active';
-    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,guarded,sealedBooks:Object.freeze([...sealed]),
-      deadline:status==='active'?now+s.questions[index].seconds*1000:null,lastAt:now,
+    let missed=hit ? s.missed : Object.freeze([...s.missed,questionId]);
+    let questions=s.questions, lap=s.lap;
+    const index=s.index+1;
+    const status=playerHP===0?'dead':bossHP===0?'victory':'active';
+    if (status==='active' && index>=questions.length) {
+      questions=Object.freeze([...questions,...nextLap(s,missed,questionId)]);
+      missed=Object.freeze([]); lap++;
+    }
+    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,questions,missed,lap,
+      deadline:status==='active'?now+questions[index].seconds*1000:null,lastAt:now,
       last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss})});
   }
   function tick(s,now) {
@@ -112,5 +111,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {fieldMinimum,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
+  return {fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
 })();

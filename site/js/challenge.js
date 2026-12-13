@@ -174,10 +174,12 @@ MA.challenge = (() => {
     }
     return result;
   }
-  const chapterRules = Object.freeze({ monsterHP: 5, playerHP: 3 });
-  const roundSize = Math.max(5, chapterRules.monsterHP);
+  // A monster takes up to ten correct answers. A chapter with fewer questions uses all of them,
+  // so any chapter with at least five questions stays playable. Practice rounds stay at five.
+  const chapterRules = Object.freeze({ monsterHP: 10, playerHP: 4 });
+  const roundSize = 5;
   const ready = (id,n) => (bank(id,n)?.length || 0) >= roundSize;
-  function startChapter(questions, { monsterHP, playerHP } = chapterRules) {
+  function startChapter(questions, { monsterHP = Math.min(chapterRules.monsterHP, questions.length), playerHP = chapterRules.playerHP } = {}) {
     if (![monsterHP, playerHP].every(n => Number.isSafeInteger(n) && n > 0) ||
         questions.length < Math.max(5, monsterHP) ||
         new Set(questions.map(q => q.id)).size !== questions.length ||
@@ -218,7 +220,8 @@ MA.challenge = (() => {
   function drawPool(m,random,history,practice=false) {
     const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
     const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
-    const count=roundSize;
+    const distinct=new Set(m.pool.map(q=>exposureById.get(q.id)??q.id)).size;
+    const count=practice ? roundSize : Math.max(roundSize,Math.min(chapterRules.monsterHP,distinct));
     const leaders=ordered(m.groups.map(group=>ordered(group)[0]));
     // When many families compete for five slots, mix formats among equally fresh questions.
     const chosen=[];

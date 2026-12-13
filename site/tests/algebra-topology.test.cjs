@@ -22,9 +22,11 @@ for (const book of cat.books.filter(b=>fields.has(b.primary))) {
     ready++;
     for (const q of pool) questions.add(q);
     const deck=C.draw(...args,()=>0.73);
-    assert.equal(new Set(deck.map(q=>q.id)).size,5);
-    assert.equal(new Set(deck.map(q=>q.prompt)).size,5);
-    assert.equal(new Set(deck.map(q=>en.get(q,'prompt',q.prompt,true))).size,5,args.join('/'));
+    // A monster asks up to ten distinct questions; smaller chapters use all of theirs.
+    assert.ok(deck.length>=5 && deck.length<=10,args.join('/'));
+    assert.equal(new Set(deck.map(q=>q.id)).size,deck.length);
+    assert.equal(new Set(deck.map(q=>q.prompt)).size,deck.length);
+    assert.equal(new Set(deck.map(q=>en.get(q,'prompt',q.prompt,true))).size,deck.length,args.join('/'));
     let battle=C.startChapter(deck);
     for (const q of deck) battle=C.submitChapter(battle,battle.turn,q.answer);
     assert.equal(battle.status,'victory');

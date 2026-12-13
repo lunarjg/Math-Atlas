@@ -717,3 +717,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .field-view .boss-panel { margin-top:0 }
 /* Keep the phone sheet the same height across region tabs so it does not jump. */
 @media (max-width: 700px) { body:not(.at-hub) #panel:has(.field-tabs) { height: 62dvh } }
+.attack-breakdown > summary { cursor:pointer; padding:8px 2px; min-height:44px; font-family:var(--bold) }
+.attack-breakdown ul { list-style:none; margin:0; padding:0 }
+.attack-breakdown li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dotted var(--shade) }
+.attack-breakdown li small { opacity:.8 }
