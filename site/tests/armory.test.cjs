@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
+const {watch, forfeit} = require('./forfeit.cjs');
 const {chromium}=require('playwright');
 const answer=require('./answer-turn.cjs');
 (async()=>{
@@ -21,6 +22,7 @@ const answer=require('./answer-turn.cjs');
     const next=()=>page.click('#dialogWrap [data-dialog=true]');
     const open=async()=>{
       await page.waitForSelector('#hubGear',{timeout:90000});
+      await watch(page);
       await page.locator('#loading').waitFor({state:'hidden'});
       await page.tap('#hubGear');
     };
@@ -66,8 +68,7 @@ const answer=require('./answer-turn.cjs');
     await answer(page,false);
     assert.match(await page.innerText('[data-hp=player]'),/82/);
     await shot('defense');
-    await page.keyboard.press('Escape');
-    await page.click('.retreat button:last-child');
+    await forfeit(page);
     await page.tap('#panelClose');
     assert.equal(await page.evaluate(()=>MA.app.map.level.total),100);
     await page.tap('#btnList');

@@ -96,7 +96,21 @@ MA.bosses = (() => {
   // field's understanding; the overall level stands for general mathematical maturity; and the
   // understanding of a field's prerequisite fields (from the unlock rules) carries over at half
   // value. Weapons add their bonus on top. Continent and final bosses average their fields.
-  const UNDERSTANDING = Object.freeze({base:10, perChapter:2, fieldCap:40, levelCap:20, synergyCap:20});
+  // A field's understanding is full (+40) after 20 cleared chapters, or after every playable
+  // chapter when the field has fewer, so small fields are not capped below large ones.
+  const UNDERSTANDING = Object.freeze({base:10, fieldCap:40, fullAt:20, levelCap:20, synergyCap:20});
+  const playable = new WeakMap();
+  function playableChapters(cat,key) {
+    if (!playable.has(cat)) {
+      const counts = new Map();
+      for (const b of cat.books) if (b.primary) for (const s of b.stages)
+        if (MA.challenge.ready(b.id,s.n)) counts.set(b.primary,(counts.get(b.primary) || 0) + 1);
+      playable.set(cat,counts);
+    }
+    return playable.get(cat).get(key) || 0;
+  }
+  // Chapters to clear in a field for full understanding.
+  const fullAt = (cat,key) => Math.min(UNDERSTANDING.fullAt, playableChapters(cat,key));
   function chapterCounts(cat,p) {
     const counts = new Map();
     for (const b of cat.books) {
@@ -113,15 +127,16 @@ MA.bosses = (() => {
   }
   function understanding(cat,p,kind,key) {
     const U = UNDERSTANDING, counts = chapterCounts(cat,p);
-    const bonus = k => Math.min(U.fieldCap, U.perChapter * (counts.get(k) || 0));
-    const fields = kind==='field' ? [key] : kind==='continent'
-      ? MA.world.areasFor(cat).find(a => a.key === key).fields : cat.categories.map(c => c.key);
-    const field = Math.round(fields.reduce((n,k) => n + bonus(k), 0) / fields.length);
+    const bonus = k => { const goal = fullAt(cat,k); return goal ? Math.min(U.fieldCap, Math.round(U.fieldCap * (counts.get(k) || 0) / goal)) : 0 };
+    // Fields without playable chapters cannot be studied yet, so they stay out of the average.
+    const area = kind==='continent' ? MA.world.areasFor(cat).find(a => a.key === key).fields : cat.categories.map(c => c.key);
+    const fields = kind==='field' ? [key] : area.filter(k => fullAt(cat,k));
+    const field = fields.length ? Math.round(fields.reduce((n,k) => n + bonus(k), 0) / fields.length) : 0;
     const xp = Object.values(p.cleared || {}).reduce((n,got) => n + Object.values(got).reduce((a,b) => a + (Number(b) || 0), 0), 0);
     const level = Math.min(U.levelCap, MA.game.level(xp + earnings(cat,p).bonusXP).level);
     const prereq = kind==='field' ? prerequisites(cat,key) : [];
     const synergy = Math.min(U.synergyCap, Math.floor(prereq.reduce((n,k) => n + bonus(k), 0) / 2));
-    return {base:U.base, field, chapters:kind==='field' ? counts.get(key) || 0 : null, level, synergy, prerequisites:prereq,
+    return {base:U.base, field, chapters:kind==='field' ? counts.get(key) || 0 : null, fullAt:kind==='field' ? fullAt(cat,key) : null, level, synergy, prerequisites:prereq,
       total:U.base + field + level + synergy};
   }
   function power(cat,p,kind,key) {
@@ -182,5 +197,5 @@ MA.bosses = (() => {
     return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck,
       ...power(cat, progress, kind, key)};
   }
-  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout, understanding, power, prerequisites, UNDERSTANDING};
+  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout, understanding, power, prerequisites, fullAt, UNDERSTANDING};
 })();

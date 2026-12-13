@@ -171,7 +171,7 @@ MA.ui = (() => {
             ? h('button', { type: 'button', class: 'chip', 'aria-label': tr(s.title + ' 완료 취소', 'Undo completion of ' + s.title), onclick: () => A.toggleStage(id, s.n, false) }, tr('완료 ✓', 'Cleared ✓'))
             : MA.challenge.ready(id, s.n)
               ? h('button', { type: 'button', class: 'chip', 'data-stage': String(s.n), 'aria-label': tr(s.title + ' 던전 입장', 'Enter dungeon: ' + s.title), onclick: () => A.toggleStage(id, s.n, true) }, tr('던전 입장', 'Enter dungeon'))
-              : h('small', { class: 'pending-bank' }, 'Update Soon'),
+              : h('small', { class: 'pending-bank' }, tr('문제 준비 중', 'Questions coming soon')),
           h('span', { class: 'name' },
             s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
               onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · ','Replay · ')+MA.bosses.chapterPrize(0,false)) : null,
@@ -187,7 +187,7 @@ MA.ui = (() => {
     const r=A.map.region(key), f=A.map.game.fields.get(key);
     return [heading(MA.lang.field(r)),h('section',{class:'route-gate','data-locked':key},
       h('div',{class:'gate-lock','aria-hidden':'true'}),
-      h('h3',null,f.soon?'Update Soon':tr('항로 잠김','Route locked')),
+      h('h3',null,f.soon?tr('준비 중인 지역','Coming soon'):tr('항로 잠김','Route locked')),
       f.soon ? h('p',null,tr('다음 탐험을 준비 중이에요.','This region is in preparation.')) :
         [requirement(A,f.requirement),f.requirement.groups.flat().filter(x=>!x.met).map(x=>{
           const target=x.atom.field;

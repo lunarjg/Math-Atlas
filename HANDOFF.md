@@ -1,3 +1,18 @@
+## Balance pass, rare weapons, labels (2026-12-13)
+
+- Field understanding is scaled to the field: full (+40) after 20 cleared chapters, or after
+  every playable chapter of a smaller field. Before, a 5-chapter field could never pass +10.
+  A fully cleared field now needs 5–6 answers everywhere. Continent and final bosses average
+  only fields that have playable chapters (applied had four without any).
+  Numerical, optimization, math-phys and info-theory still have no playable chapters.
+- Weapons are rarer. Chapter weapons drop at 5/4/3/2/1% by tier (were 24/18/12/8/5), field
+  and continent boss weapons at double that, regional weapons at 2/1/0.5/0.1% (were 9/4/2/0.5).
+  Armor is unchanged.
+- "Update Soon" is now "문제 준비 중" on chapters and "준비 중" on regions and map labels.
+- Boss forfeits in tests go through `tests/forfeit.cjs`, which reports dialog openings,
+  closings and keys if the confirmation is missing. A CI run once found no confirmation at
+  all after Escape; ~100 throttled local attempts did not reproduce it.
+
 ## Monsters as lessons, bosses by understanding (2026-12-13)
 
 - Every monster has 10 HP: ten correct answers clear a chapter. The deck holds up to
@@ -6,9 +21,12 @@
   Practice rounds stay at five questions.
 - Seals are gone. A field boss is ready when its books hold ten distinct questions;
   55 of 56 field bosses qualify (general algebra groups has eight). Boss HP is
-  300/600/1000. Attack = 10 + field understanding (2 per cleared chapter, max 40)
+  300/600/1000. Attack = 10 + field understanding (max 40, full after 20 cleared chapters
+  or every playable chapter of a smaller field)
   + level (max 20) + half the prerequisites' understanding (max 20) + weapon bonus.
-  Continent and final bosses average their fields' understanding.
+  Continent and final bosses average the understanding of fields that have chapters.
+  A fully cleared field needs 5–6 answers; numerical, optimization, math-phys and
+  info-theory have no playable chapters yet, so only prerequisites help there.
   An unprepared calculus boss needs about 28 correct answers.
 - Boss decks recycle: missed questions come back first after each lap, never the
   question just answered. The battle intro and boss card show the attack breakdown.

@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
+const {watch, forfeit} = require('./forfeit.cjs');
 const {chromium} = require('playwright');
 const answer = require('./answer-turn.cjs');
 const skipTitle = require('./skip-title.cjs');
@@ -16,6 +17,7 @@ const skipTitle = require('./skip-title.cjs');
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname,'../index.html')).href);
     await page.locator('body[data-ready]').waitFor({timeout:90000});
+    await watch(page);
     await page.locator('#loading').waitFor({state:'hidden'});
     const shot = async name => {
       if (process.env.SHOTS) await page.screenshot({path:path.join(process.env.SHOTS, name+'.png')});
@@ -68,7 +70,7 @@ const skipTitle = require('./skip-title.cjs');
     await page.locator('[data-locked]').waitFor();
     await page.evaluate(() => MA.app.openBook('leon'));
     assert.equal(await page.locator('[data-study]').count(),0);
-    assert.match(await page.locator('.stage').first().innerText(),/Update Soon/);
+    assert.match(await page.locator('.stage').first().innerText(),/문제 준비 중/);
     await page.evaluate(() => MA.app.openField('calculus'));
     await page.click('[data-field-tab=boss]');
     const card = id => page.locator('[data-boss="'+id+'"]');
@@ -88,8 +90,7 @@ const skipTitle = require('./skip-title.cjs');
     await shot('boss');
     assert.match(await dialog.locator('[role=timer]').textContent(),/^(59|60)초/);
     const firstQuestion = await dialog.locator('.quiz').getAttribute('data-question');
-    await page.keyboard.press('Escape');
-    await page.click('.retreat button:first-of-type');
+    await forfeit(page,'continue');
     assert.equal(await dialog.locator('.quiz').getAttribute('data-question'),firstQuestion);
     // Advance the monotonic clock once. Reading the explanation costs no extra HP.
     await page.evaluate(() => {
@@ -100,8 +101,7 @@ const skipTitle = require('./skip-title.cjs');
     assert.match(await dialog.innerText(),/시간 초과/);
     assert.equal(await hp('player'),'나 HP 80');
     await page.evaluate(() => { delete performance.now });
-    await page.keyboard.press('Escape');
-    await page.click('.retreat button:last-child');
+    await forfeit(page);
     assert.equal(await total(),xp);
     await page.click('#panelClose');
     await page.click('#btnSettings');

@@ -2,7 +2,8 @@
 'use strict';
 MA.loot = (() => {
   const levels = [1, 3, 6, 10, 15];
-  const chances = [24, 18, 12, 8, 5];
+  // Weapons are rare: about one chapter win in twenty at the first tier. Bosses double it.
+  const chances = [5, 4, 3, 2, 1];
   const colors = ['#90ebad', '#56daff', '#cd89ff', '#ff9763', '#ffe161'];
   const cache = new WeakMap();
   function catalog(cat) {

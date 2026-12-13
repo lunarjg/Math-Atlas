@@ -43,7 +43,8 @@ Open a field and choose the **보스** tab to inspect bosses. Defeat all its con
 bosses to unlock the continent challenge. The final boss requires every catalog book cleared.
 A field boss opens once its books hold at least ten distinct questions. Boss HP is 300, 600
 and 1,000 for field, continent and final bosses. Each correct answer deals your attack for
-that region: base 10, plus 2 per chapter cleared in the field (up to 40), plus your level
+that region: base 10, plus field understanding (up to 40, full after 20 cleared chapters or
+every playable chapter in a smaller field), plus your level
 (up to 20), plus half the understanding of its prerequisite fields (up to 20), plus the
 weapon bonus. Clearing monsters first therefore shortens the fight; skipping them is allowed
 but takes more answers. Missed questions return after the deck goes round once. A failed

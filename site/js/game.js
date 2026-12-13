@@ -266,7 +266,7 @@ MA.game = (() => {
           names.get(route.intro)+t(' 서로 다른 3장',' · 3 distinct chapters'))]);
       }
       const met=!soon && groups.every(([x])=>x.met);
-      const text=soon?'Update Soon':groups.flat().filter(x=>!x.met).map(x=>x.text).join(' · ');
+      const text=soon?t('준비 중','Coming soon'):groups.flat().filter(x=>!x.met).map(x=>x.text).join(' · ');
       fields.set(r.key,{key:r.key,soon,route,state:tutorial?'open':met?'unlocked':'locked',
         requirement:{groups,met,text},why:''});
     }
