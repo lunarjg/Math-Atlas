@@ -40,6 +40,8 @@ const EXPECTED_CHAPTERS = [
   ['dieck', 14],
   ['stein-c', 5],
   ['stein-c', 7],
+  ['folland', 3],
+  ['folland', 10],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],

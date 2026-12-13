@@ -19,6 +19,9 @@
     "registeredIds": 7232,
     "distinctPrompts": 7085,
     "rolesById": {
+    "registeredIds": 7232,
+    "distinctPrompts": 7085,
+    "rolesById": {
       "chapter": 5628,
       "shared": 1321,
       "synthesis": 283
@@ -294,7 +297,7 @@
       "id": "folland",
       "field": "measure",
       "totalChapters": 12,
-      "coveredChapters": 8,
+      "coveredChapters": 10,
       "candidates": 9,
       "synthesis": 2
     },
