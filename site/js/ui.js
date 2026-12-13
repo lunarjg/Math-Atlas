@@ -196,33 +196,86 @@ MA.ui = (() => {
             MA.lang.field(A.map.region(target))+'  ›');
         })])];
   }
+  // What to do here, in order: chapter dungeons, the field boss, then the region it opens.
+  function fieldSteps(A, key, r) {
+    const names = keys => keys.map(k => MA.lang.field(A.map.region(k))).join(', ');
+    const books = r.settled.map(id => A.map.books.get(id)).filter(b => b.scored);
+    const done = books.reduce((n, b) => n + b.done, 0), total = books.reduce((n, b) => n + b.chapters, 0);
+    const boss = MA.bosses.inspect(A.cat, A.progress, 'field', key);
+    const bossState = boss.won ? tr('처치 완료', 'Defeated') : boss.ready ? tr('도전 가능', 'Ready')
+      : !boss.covered ? tr('준비 중', 'Coming soon') : tr('잠김', 'Locked');
+    const routes = A.map.game.routes, intro = routes.find(x => x.intro === key && x.open && x.next.length);
+    const opens = routes.filter(x => x.bosses.includes(key));
+    const field = k => MA.lang.field(A.map.region(k));
+    const unlocks = [
+      intro ? tr('서로 다른 장 3개를 깨면 ' + names(intro.next) + ' 지역이 열려요. (' + Math.min(intro.clears, 3) + '/3)',
+        'Clear 3 different chapters to open ' + names(intro.next) + '. (' + Math.min(intro.clears, 3) + '/3)') : null,
+      ...opens.map(x => {
+        const others = x.bosses.filter(k => k !== key);
+        return tr('분야 보스를 이기면 ' + field(x.intro) + ' 지역이 열려요.' + (others.length ? ' (' + names(others) + ' 보스도 필요)' : ''),
+          'Defeat the field boss to open ' + field(x.intro) + '.' + (others.length ? ' (' + names(others) + ' boss also required)' : ''));
+      })].filter(Boolean);
+    const unlocked = (!intro || intro.clears >= 3) && opens.every(x => x.open);
+    const step = (n, title, text, status, extra) => h('li', { class: 'field-step', 'data-step': String(n) },
+      h('div', { class: 'field-step-head' }, h('strong', null, title), status ? h('span', { class: 'field-step-status' }, status) : null),
+      h('p', null, text), extra || null);
+    const showBoss = () => {
+      const card = document.querySelector('[data-boss="field.' + key + '"]'); if (!card) return;
+      card.open = true; card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    };
+    return h('section', { class: 'field-steps' },
+      h('h3', null, tr('이 지역 공략 순서', 'How this region works')),
+      h('ol', null,
+        step(1, tr('책 던전', 'Book dungeons'),
+          tr('책을 하나 골라요. 책의 장마다 던전이 있고, 던전 몬스터를 5문제로 쓰러뜨리면 그 장을 깬 거예요.',
+            'Pick a book. Each chapter is a dungeon: defeat its monster with five questions to clear the chapter.'),
+          tr('깬 장 ', 'Chapters ') + done + '/' + total),
+        step(2, tr('분야 보스', 'Field boss'),
+          tr('이 지역 책들에서 문제가 나오는 보스전이에요. 책마다 인장 문제가 하나씩 섞여 있어요.',
+            'A boss battle drawn from this region’s books, with one seal question per book.'),
+          bossState,
+          h('button', { type: 'button', class: 'px-link', onclick: showBoss }, tr('보스 보기', 'View boss'))),
+        step(3, tr('다음 지역', 'Next region'),
+          unlocks.length ? unlocks.join(' ') : tr('분야 보스를 이기면 대륙 보스에 한 걸음 가까워져요.', 'Defeating the field boss brings you closer to the continent boss.'),
+          unlocks.length && unlocked ? tr('열림 ✓', 'Opened ✓') : null)));
+  }
   function field(A, key) {
     if (A.map.unexploredLand(key)) return gate(A,key);
     const r = A.map.region(key), f = A.map.game.fields.get(key), era = r.era;
     const eraText = era && MA.fieldText.eras[era.key];
     const others = r.members.filter(id => !r.settled.includes(id) && A.map.canRead(id));
+    const rank = fieldRanks(A, key);
     return [
       heading(MA.lang.field(r), tr(r.en, null)),
-      h('p',{class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+key)),
+      h('p', null, h('strong', { class: f.state === 'locked' ? 'ahead' : '' }, (f.state === 'locked' ? '🔒 ' : '') + STATE[f.state]),
+        tr(' · 책 ' + r.settled.length + '권', ' · ' + r.settled.length + ' books')),
+      f.state === 'locked' && f.requirement.groups.length ? [h('h3', null, tr('여는 조건', 'How to open')), requirement(A, f.requirement)] : null,
+      r.members.length ? fieldSteps(A, key, r) : h('p', { class: 'notice' }, tr('곧 도착: 이 분야의 책을 고르는 중입니다.', 'Books for this field are being selected.')),
       MA.coast.fields.has(key) ? h('button',{type:'button',class:'px-btn primary','data-practice':key,
         onclick:()=>MA.battleUI.practice(A,key)},tr('연습 전투 · 5문제 / ','Practice · 5 of ')+MA.coast.fields.get(key).size) : null,
-      routeGuide(A,key),
       MA.battleUI.panel(A, key),
-      era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
-      r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
-      h('p', null, h('strong', { class: f.state === 'locked' ? 'ahead' : '' }, (f.state === 'locked' ? '🔒 ' : '') + STATE[f.state]), f.why ? ' — ' + f.why : ''),
-      f.requirement.groups.length ? [h('h3', null, tr('도전 조건 · Requirement', 'Requirements')), requirement(A, f.requirement)] : null,
-      h('h3', null, tr('진행 · Progress', 'Progress')),
-      h('p', null, tr(`정착 ${r.settled.length}권 · 완주 ${r.cleared} · 진행 ${r.inProgress}`, `Books here: ${r.settled.length} · Cleared: ${r.cleared} · In progress: ${r.inProgress}`) + ' · ' + r.xp + ' XP'),
-      h('div', { class: 'req' }, bar(Math.round(r.progress * 1000), 1000, tr('장 진행률', 'Chapter progress'))),
-      (() => { const fr = fieldRanks(A, key); if (!fr) return null; return [h('h3', null, tr('등급 · Rank', 'Rank')), h('p', null, tr('현재 ', 'Current: ') + fr.label + ' (' + fr.got + '/' + fr.total + ')'),
-        fr.next ? h('div', null, h('small', null, tr('다음 등급: ', 'Next rank: ') + fr.next.name), requirement(A, fr.next.requirement)) : null,
-        fr.special ? h('p', null, tr("특별 칭호 '", "Special title '") + fr.special.displayTitle + "'" + (fr.special.done ? tr(' — 획득', ' — earned') : ' — ' + fr.special.requirement.text)) : null] })(),
-      r.members.length ? null : h('p', { class: 'notice' }, tr('곧 도착: 이 분야의 책을 고르는 중입니다.', 'Books for this field are being selected.')),
-      h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToField(key) }, tr('지도에서 보기', 'Show on map'))),
-      r.suggestions.length ? [h('h3', null, r.suggestedByRoad ? tr('앞길의 추천 · Suggested', 'Recommended next books') : tr('추천 출발점 · Suggested', 'Suggested starting points')), r.suggestions.map(id => bookLine(A, id, tr('추천', 'Recommended')))] : null,
-      h('h3', null, tr('이 지역의 책 · Books', 'Books in this region')), r.settled.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status])),
-      others.length ? [h('h3', null, tr('다른 지역에서 걸쳐 온 책', 'Books shared with other regions')), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
+      h('h3', null, tr('책 던전', 'Book dungeons')),
+      h('p',{class:'drop-hint'}, tr('던전 몬스터 보상 · ', 'Dungeon monster loot · '), MA.loot.hint(A.cat,'chapter.'+key)),
+      r.suggestions.length ? [h('h4', null, r.suggestedByRoad ? tr('다음 추천', 'Recommended next') : tr('여기서 시작하세요', 'Start here')), r.suggestions.map(id => bookLine(A, id, tr('추천', 'Recommended')))] : null,
+      (() => {
+        const rest = r.settled.filter(id => !r.suggestions.includes(id));
+        if (!rest.length) return null;
+        const lines = rest.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]));
+        if (!r.suggestions.length) return [h('h4', null, tr('이 지역의 책 ', 'Books here ') + rest.length), lines];
+        return h('details', { class: 'field-books' }, h('summary', null, tr('다른 책 ' + rest.length + '권 보기', 'Show ' + rest.length + ' more books')), lines);
+      })(),
+      others.length ? [h('h4', null, tr('다른 지역에서 걸쳐 온 책', 'Books shared with other regions')), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
+      h('details', { class: 'field-info' },
+        h('summary', null, tr('지역 정보 · 시대, 진행률, 등급', 'About this region · era, progress, rank')),
+        era ? h('div', { class: 'era' }, h('strong', null, tr(era.ko + ' · ' + era.en, era.en)), h('small', null, tr(era.years, eraText?.years || era.years)), era.style ? h('small', null, tr(era.style, eraText?.style || era.style)) : null) : null,
+        r.origin ? h('p', null, tr(r.origin, MA.fieldText.origins[key] || r.origin)) : null,
+        f.why ? h('p', null, f.why) : null,
+        h('p', null, tr(`완주 ${r.cleared}권 · 진행 ${r.inProgress}권`, `Cleared: ${r.cleared} · In progress: ${r.inProgress}`) + ' · ' + r.xp + ' XP'),
+        h('div', { class: 'req' }, bar(Math.round(r.progress * 1000), 1000, tr('장 진행률', 'Chapter progress'))),
+        rank ? [h('p', null, h('strong', null, tr('등급 ', 'Rank ')), rank.label + ' (' + rank.got + '/' + rank.total + ')'),
+          rank.next ? h('div', null, h('small', null, tr('다음 등급: ', 'Next rank: ') + rank.next.name), requirement(A, rank.next.requirement)) : null,
+          rank.special ? h('p', null, tr("특별 칭호 '", "Special title '") + rank.special.displayTitle + "'" + (rank.special.done ? tr(' — 획득', ' — earned') : ' — ' + rank.special.requirement.text)) : null] : null,
+        h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToField(key) }, tr('지도에서 보기', 'Show on map')))),
     ];
   }
   const RANKS = [

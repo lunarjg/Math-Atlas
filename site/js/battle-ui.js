@@ -266,7 +266,7 @@ MA.battleUI = (() => {
 
   function scopeList(A, info) {
     const list = h('details', {class:'boss-scope'},
-      h('summary', null, tr('필수 도서와 미완료 장', 'Required books and incomplete chapters') + ' · ' + info.books.length));
+      h('summary', null, tr('인장이 나오는 책과 남은 장', 'Seal books and remaining chapters') + ' · ' + info.books.length));
     list.addEventListener('toggle', () => {
       if (!list.open || list.childElementCount > 1) return;
       list.append(h('ol', null, info.books.map(b => {
@@ -284,15 +284,22 @@ MA.battleUI = (() => {
 
   function card(A, info, title) {
     const {kind, ready, won, books, missing, empty, pendingFields, incomplete} = info;
-    const label = won ? tr('처치 완료','Defeated') : ready ? tr('도전 가능','Ready') : !info.covered ? 'Update Soon' : tr('잠김','Locked');
+    const label = won ? tr('처치 완료','Defeated') : ready ? tr('도전 가능','Ready') : !info.covered ? tr('준비 중','Coming soon') : tr('잠김','Locked');
+    const what = kind==='field' ? tr('이 지역 책 '+books.length+'권에서 문제가 나와요.','Questions come from the '+books.length+' books in this region.')
+      : kind==='continent' ? tr('이 대륙의 분야 보스를 모두 이기면 열려요.','Opens once every field boss on this continent is defeated.')
+      : tr('모든 책의 모든 장을 깨면 열려요.','Opens once every chapter of every book is cleared.');
     const names = ids => ids.map(id => A.cat.byId.get(id).title + ' (' + id + ')').join(', ');
     const conflicts = missing.filter(id => !empty.includes(id));
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
       MA.hub.trophy(A,MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),MA.loot.catalog(A.cat).get(info.bossId)),
-      kind==='field' ? h('p',{class:'boss-target'},tr('승리 조건 · 최소 '+info.minimum+'문제 정답, 보스 HP 0, 모든 인장',
-        'Victory · '+info.minimum+'+ correct answers, zero boss HP and all seals')) : null,
-      h('p', null, tr('필수 인장 ', 'Required seals ') + books.length + tr('개 · 책마다 지정 문제 1개 정답', ' · Answer a distinct assigned question per book')),
+      h('p', {class:'boss-what'}, what),
+      h('p',{class:'boss-target'},kind==='field'
+        ? tr('이기는 법 · '+info.minimum+'문제 이상 맞혀 보스 HP를 0으로 만들고, 인장 '+books.length+'개를 모두 모으기',
+          'To win · answer '+info.minimum+'+ correctly to bring the boss to 0 HP, and collect all '+books.length+' seals')
+        : tr('이기는 법 · 보스 HP를 0으로 만들고 인장 '+books.length+'개를 모두 모으기','To win · bring the boss to 0 HP and collect all '+books.length+' seals')),
+      h('p', null, tr('인장 · 책마다 인장 문제가 하나씩 섞여 나와요. 맞히면 그 책의 인장을 얻어요.',
+        'Seals · each book contributes one seal question. Answer it to earn that book’s seal.')),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
       kind === 'final' ? h('p', null, tr('모든 책 완주 필요 · 미완주 ', 'Clear every book · Remaining ') + incomplete.length + '/' + books.length) : null,
@@ -308,11 +315,11 @@ MA.battleUI = (() => {
   function panel(A, key) {
     const area = MA.world.areasFor(A.cat).find(a => a.fields.includes(key));
     const info = (kind, id) => MA.bosses.inspect(A.cat, A.progress, kind, id);
-    return h('section', {class:'boss-panel'},
-      h('small', null, tr('보스 XP와 보유 재화 ', 'Boss XP and balance ') + rewardText(A.map.wallet)),
-      h('small', {class:'setting-help'}, tr('주 분야 기준 · 보스 후보 분류 v', 'Primary fields · Candidate pool v') + MA.bossQuestions.version),
+    return h('section', {class:'boss-panel', id:'fieldBosses'},
+      h('h3', null, tr('보스', 'Bosses')),
+      h('p', {class:'setting-help'}, tr('분야 보스 → 대륙 보스 → 최종 보스 순서로 열려요. 보유 ', 'Field boss → continent boss → final boss. Balance ') + rewardText(A.map.wallet)),
       card(A, info('field', key), tr('분야 보스', 'Field boss')),
-      card(A, info('continent', area.key), tr(area.ko, area.en) + tr(' 보스',' boss')),
+      card(A, info('continent', area.key), tr('대륙 보스 · ', 'Continent boss · ') + tr(area.ko, area.en)),
       card(A, info('final'), tr('최종 보스', 'Final boss')));
   }
   return {chapter, panel, practice};
