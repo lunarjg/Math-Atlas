@@ -7,6 +7,10 @@
   merges them into the device history as older than its own; merging two saves joins them.
   The server accepts `seen` as at most 1,000 strings. It keeps question history out of
   game progress. History only travels when progress is saved (chapter or boss wins).
+- A defeat (chapter or boss) dims the screen to a large **패배** that drops in and shakes,
+  with retry on the left and leave on the right. The last question folds under
+  "마지막 문제 보기". Both buttons hold for 700 ms against a double tap. Reduced motion
+  turns the animation off.
 
 ## Balance pass, rare weapons, labels (2026-12-13)
 

@@ -35,7 +35,7 @@ monster in a turn-based encounter. Every monster has 10 HP. The deck holds up to
 questions (at least five); a smaller deck is dealt again in a new order until the monster
 falls. Choices are shuffled. A correct answer costs the monster 1 HP. A mistake costs you
 1 HP and sends the question to the back. Defeat the monster before losing your 4 HP to earn
-the listed XP
+the listed XP. A defeat dims the screen to **패배** with **다시 도전** (retry) and **나가기** (leave)
 once. There is no chapter clock. Study is available even where a bank has fewer than five
 questions. Earlier clears retain their recorded XP. Question data lives in `questions/`.
 
