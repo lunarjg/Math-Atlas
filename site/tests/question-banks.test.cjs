@@ -19,12 +19,65 @@ function check(ok, name, detail = '') {
 
 // Chapters from different batches: a tutorial book, the core banks, a written answer, the
 // applied batch and the standard-definition batches. Picked by what they contain, not by ID.
+const EXPECTED_CHAPTERS = [
+  ['ahlfors', 1],
+  ['ahlfors', 3],
+  ['ahlfors', 7],
+  ['ahlfors', 8],
+  ['am', 1],
+  ['am', 2],
+  ['bartle', 8],
+  ['bartle', 9],
+  ['bartle', 11],
+  ['bartle', 12],
+  ['bartle', 14],
+  ['bartle', 15],
+  ['bartle', 16],
+  ['bartle', 17],
+  ['conway', 6],
+  ['conway', 8],
+  ['conway', 9],
+  ['conway', 11],
+  ['eisenbud', 3],
+  ['eisenbud', 7],
+  ['eisenbud', 10],
+  ['eisenbud', 12],
+  ['eisenbud', 15],
+  ['eisenbud', 17],
+  ['folland', 7],
+  ['folland', 8],
+  ['folland', 9],
+  ['folland', 11],
+  ['lee-top', 6],
+  ['lee-top', 7],
+  ['lee-top', 10],
+  ['lee-top', 11],
+  ['lee-top', 12],
+  ['lee-top', 13],
+  ['marshall', 7],
+  ['marshall', 8],
+  ['marshall', 10],
+  ['marshall', 12],
+  ['marshall', 13],
+  ['marshall', 16],
+  ['munk-at', 2],
+  ['munk-at', 3],
+  ['munk-at', 6],
+  ['munk-at', 8],
+  ['rotman', 2],
+  ['rotman', 7],
+  ['rotman', 8],
+  ['rotman', 9]
+];
 const PICKS = [
   { kind: 'tutorial', why: 'tutorial calculus' },
   { kind: 'written', why: 'a chapter with a written answer' },
   { kind: 'definition', why: 'a standard-definition chapter' },
   { kind: 'generalAlgebraChapter', why: 'new general algebra chapter' },
   { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
+  ...EXPECTED_CHAPTERS.map(([book, stage]) => ({
+    kind: 'approvedBank', why: `${book} chapter ${stage} bilingual bank`, book, stage,
+  })),
   { kind: 'pointSetA', why: 'new point-set topology A chapter' },
   { kind: 'pointSetB', why: 'new point-set topology B chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
@@ -52,10 +105,16 @@ const PICKS = [
     check(stats.chapters >= 2012 && stats.books >= 432, 'every bank file loads in the page', JSON.stringify(stats));
     check(stats.classified === stats.questions && stats.kinds >= 900, 'every loaded question is classified and authored kinds are loaded', JSON.stringify(stats));
 
-    for (const pick of PICKS) {
-      const target = await page.evaluate(kind => {
+    const shards = Number(process.env.ATLAS_BANK_TEST_SHARDS || 1);
+    const shard = Number(process.env.ATLAS_BANK_TEST_SHARD || 0);
+    if (!Number.isInteger(shards) || shards < 1 || !Number.isInteger(shard) || shard < 0 || shard >= shards)
+      throw new Error('Invalid question bank test shard');
+    for (const [index, pick] of PICKS.entries()) {
+      if (index % shards !== shard) continue;
+      const target = await page.evaluate(({kind, book, stage}) => {
         const A = MA.app, C = MA.challenge, bank = (b, s) => C.bank(b.id, s.n);
         const ok = {
+          approvedBank: (b, s) => b.id === book && s.n === stage && bank(b,s).length === 9,
           tutorial: b => b.id === 'stewart',
           written: (b, s) => bank(b, s).some(q => q.written),
           definition: (b, s) => bank(b, s).some(q => q.topic.startsWith('def.')),
@@ -69,7 +128,7 @@ const PICKS = [
         for (const b of A.cat.books) for (const s of b.stages)
           if ((kind!=='tutorial' && kind!=='written' || A.map.canRead(b.id)) && C.ready(b.id, s.n) && !(s.n in (A.progress.cleared[b.id] || {})) && ok(b, s)) return { book: b.id, n: s.n, xp: s.xp };
         return null;
-      }, pick.kind);
+      }, pick);
       if (!target) { check(false, pick.why + ': a playable chapter exists'); continue }
       const before = await page.evaluate(() => MA.app.map.level.total);
       await page.evaluate(t => MA.app.openBook(t.book), target);
