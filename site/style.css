@@ -721,3 +721,5 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .attack-breakdown ul { list-style:none; margin:0; padding:0 }
 .attack-breakdown li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dotted var(--shade) }
 .attack-breakdown li small { opacity:.8 }
+/* Defeat ends the battle: a plain notice in the accent ink, not a retry prompt. */
+.battle-defeat { font-family:var(--bold); color:var(--paper); background:var(--accent); padding:6px 8px; margin:6px 0 }

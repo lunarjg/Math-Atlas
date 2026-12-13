@@ -120,7 +120,8 @@ MA.battleUI = (() => {
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
-    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over')
+    const dead = state.status === 'dead';
+    const title = won ? tr('승리!', 'Victory!') : active ? result : dead ? tr('패배', 'Defeated')
       : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
@@ -131,17 +132,20 @@ MA.battleUI = (() => {
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
       state.bossId && active && !g.correct ? tr('틀린 문제는 덱이 한 바퀴 돈 뒤 다시 나와요.', 'Missed questions return after the deck comes round.') : null,
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
+      // A defeat ends the battle; the player re-enters from the map to try again.
+      dead ? h('p', {class:'battle-defeat', role:'alert'}, tr('전투에서 졌어요. 내 HP가 0이 되었어요. 다시 도전하려면 던전에 다시 들어가세요. 이전에 얻은 진도와 보상은 그대로예요.',
+        'You lost this battle: your HP reached 0. Enter the dungeon again to retry. Earlier progress and rewards are kept.')) : null,
       h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
         h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
         g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.q.written ? g.given.trim() || '—' : MA.mathText.render(shown(g.q,'choice',g.given || '—')))),
         h('p', null, tr('정답: ', 'Answer: '), h('strong', { 'data-raw-answer': g.q.answer }, g.q.written ? MA.mathText.renderAnswer(g.q) : MA.mathText.render(shown(g.q,'choice',g.q.answer)))),
         h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(shown(g.q,'why',g.q.why)))));
     return dialog(title, body, won ? [action(tr('확인','OK'))] :
-      [leave(), action(active ? tr('다음 문제','Next question') : tr('다시 도전','Try again'))],
+      active ? [leave(), action(tr('다음 문제','Next question'))] : [{label:tr('나가기','Leave'), value:false, primary:true}],
       (box, close) => {
         box.scrollTop = 0;
         const controls = box.querySelectorAll('[data-dialog]');
-        const primary = box.querySelector('[data-dialog=true]');
+        const primary = box.querySelector('.px-btn.primary');
         // Hold both actions through the second tap of a double-click or Enter pair.
         box.tabIndex = -1;
         box.focus({preventScroll:true});

@@ -82,7 +82,12 @@ const skipTitle=require('./skip-title.cjs');
     await answerTurn(page,false); await grade.click();
     await answerTurn(page,false); await grade.click();
     await answerTurn(page,false);
-    await dialog.getByRole('button',{name:'다시 도전'}).click();
+    // A defeat ends the battle; retrying starts it again from the map.
+    assert.match(await dialog.locator('.battle-defeat').innerText(),/전투에서 졌어요/);
+    assert.equal(await dialog.getByRole('button',{name:'다시 도전'}).count(),0);
+    await dialog.getByRole('button',{name:'나가기'}).click();
+    await page.waitForFunction(()=>window.quizResult===false);
+    await mixed();
     async function finish(from) {
       for(let i=from;i<10;i++){await answerTurn(page);await grade.click()}
       await page.waitForFunction(()=>window.quizResult===true);
