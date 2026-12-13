@@ -30,6 +30,8 @@ const EXPECTED_CHAPTERS = [
   ['gamelin', 10],
   ['eisenbud', 14],
   ['eisenbud', 16],
+  ['may', 4],
+  ['may', 11],
   ['rca', 2],
   ['rca', 6],
   ['massey', 3],
