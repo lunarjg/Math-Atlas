@@ -31,16 +31,22 @@ service in [server/README.md](../server/README.md). The offline file supports co
 ## Chapter challenges
 
 Open a book and choose **던전 입장** (Enter dungeon) beside a chapter. Your avatar faces a
-monster in a turn-based encounter. Each round draws five distinct questions and shuffles
-the choices. A correct answer costs the monster 1 HP. A mistake costs you 1 HP and sends
-the question to the back. Defeat the monster before losing your 3 HP to earn the listed XP
+monster in a turn-based encounter. Every monster has 10 HP. The deck holds up to ten distinct
+questions (at least five); a smaller deck is dealt again in a new order until the monster
+falls. Choices are shuffled. A correct answer costs the monster 1 HP. A mistake costs you
+1 HP and sends the question to the back. Defeat the monster before losing your 4 HP to earn
+the listed XP
 once. There is no chapter clock. Study is available even where a bank has fewer than five
 questions. Earlier clears retain their recorded XP. Question data lives in `questions/`.
 
-Open a field to inspect boss requirements. Defeat all its continent's field bosses to unlock
-the continent challenge. The final boss requires every catalog book cleared. Each boss also
-requires distinct question coverage across its books. Answer an assigned question per book
-to seal it and bring boss HP to zero. Extend the per-question clock in Settings. A failed
+Open a field and choose the **보스** tab to inspect bosses. Defeat all its continent's field
+bosses to unlock the continent challenge. The final boss requires every catalog book cleared.
+A field boss opens once its books hold at least ten distinct questions. Boss HP is 300, 600
+and 1,000 for field, continent and final bosses. Each correct answer deals your attack for
+that region: base 10, plus 2 per chapter cleared in the field (up to 40), plus your level
+(up to 20), plus half the understanding of its prerequisite fields (up to 20), plus the
+weapon bonus. Clearing monsters first therefore shortens the fight; skipping them is allowed
+but takes more answers. Missed questions return after the deck goes round once. A failed
 attempt leaves all prior rewards intact. See [the handoff](../HANDOFF.md) for coverage.
 
 Structured topic banks (`registerTopic`, `assignTopics`) include stable question IDs, difficulty 1–3 and original explanations. Core algebra and topology banks cover foundational objectives in explicitly mapped chapters, not every theorem. The quiz records recent question IDs locally (up to 4,000) and prioritizes unseen or least-recently-used questions across books, while sampling distinct required topics. History is separate from XP and is not synced/exported yet. Small pools will eventually repeat; larger pools and distinct conceptual objectives are needed for wider coverage.

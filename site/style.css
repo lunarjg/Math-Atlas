@@ -697,3 +697,27 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 /* Wide HUD: the XP line gets its own row, so growing numbers never push the Library button to a second line. */
 @media (min-width:701px) { #xptext { display:block; margin-bottom:2px } }
 #tutorialCard { word-break:keep-all; overflow-wrap:anywhere }
+
+/* Region panel: the three steps of a region, in play order. */
+.field-steps ol { list-style:none; margin:4px 0 8px; padding:0; counter-reset:step }
+.field-step { counter-increment:step; position:relative; padding:6px 0 8px 34px; border-bottom:1px dotted var(--shade) }
+.field-step::before { content:counter(step); position:absolute; left:0; top:6px; width:24px; height:24px; display:grid; place-items:center;
+  background:var(--ink); color:var(--paper); font:.9rem/1 var(--bold) }
+.field-step-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:2px 8px }
+.field-step-status { font-family:var(--bold); font-size:.9rem; color:var(--ok) }
+.field-step p { margin:2px 0 0; font-size:.94rem; line-height:1.45 }
+.field-step small { display:block; margin-top:2px; opacity:.85 }
+.field-step .px-link { padding:6px 0 0; font:inherit; font-size:.94rem; text-decoration:underline; min-height:32px }
+#panel h4 { font: .94rem/1.4 var(--bold); margin: 10px 0 2px }
+.boss-what { margin:4px 0 }
+.field-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:10px 0 4px }
+.field-tabs button { min-height:44px; padding:4px 2px; font-size:clamp(13px,3.6vw,16px) }
+.field-tabs [aria-selected=true] { background:var(--ink); color:var(--paper); border-image:none }
+.field-view > :first-child { margin-top:8px }
+.field-view .boss-panel { margin-top:0 }
+/* Keep the phone sheet the same height across region tabs so it does not jump. */
+@media (max-width: 700px) { body:not(.at-hub) #panel:has(.field-tabs) { height: 62dvh } }
+.attack-breakdown > summary { cursor:pointer; padding:8px 2px; min-height:44px; font-family:var(--bold) }
+.attack-breakdown ul { list-style:none; margin:0; padding:0 }
+.attack-breakdown li { display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dotted var(--shade) }
+.attack-breakdown li small { opacity:.8 }

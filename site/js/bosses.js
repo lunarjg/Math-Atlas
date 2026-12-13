@@ -1,5 +1,5 @@
 // Encounter scope follows the map's primary placements. Books with no chapters cannot be
-// played, so they need no seal and do not hold back the final boss.
+// played, so they are left out of boss scopes and do not hold back the final boss.
 'use strict';
 MA.bosses = (() => {
   const fieldId = key => 'field.' + key;
@@ -92,6 +92,44 @@ MA.bosses = (() => {
       loss:MA.combat.damageTaken(penalty,reduction)};
   }
 
+  // Boss attack measures understanding. Clearing chapters (monsters) in a field raises that
+  // field's understanding; the overall level stands for general mathematical maturity; and the
+  // understanding of a field's prerequisite fields (from the unlock rules) carries over at half
+  // value. Weapons add their bonus on top. Continent and final bosses average their fields.
+  const UNDERSTANDING = Object.freeze({base:10, perChapter:2, fieldCap:40, levelCap:20, synergyCap:20});
+  function chapterCounts(cat,p) {
+    const counts = new Map();
+    for (const b of cat.books) {
+      const got = p.cleared?.[b.id];
+      if (!got || !b.primary) continue;
+      const n = b.stages.filter(s => Object.hasOwn(got,s.n)).length;
+      if (n) counts.set(b.primary,(counts.get(b.primary) || 0) + n);
+    }
+    return counts;
+  }
+  function prerequisites(cat,key) {
+    const rule = (cat.raw?.unlocks || []).find(u => u.field === key);
+    return [...new Set((rule?.requires || []).flat().map(a => a?.field).filter(f => f && f !== key))];
+  }
+  function understanding(cat,p,kind,key) {
+    const U = UNDERSTANDING, counts = chapterCounts(cat,p);
+    const bonus = k => Math.min(U.fieldCap, U.perChapter * (counts.get(k) || 0));
+    const fields = kind==='field' ? [key] : kind==='continent'
+      ? MA.world.areasFor(cat).find(a => a.key === key).fields : cat.categories.map(c => c.key);
+    const field = Math.round(fields.reduce((n,k) => n + bonus(k), 0) / fields.length);
+    const xp = Object.values(p.cleared || {}).reduce((n,got) => n + Object.values(got).reduce((a,b) => a + (Number(b) || 0), 0), 0);
+    const level = Math.min(U.levelCap, MA.game.level(xp + earnings(cat,p).bonusXP).level);
+    const prereq = kind==='field' ? prerequisites(cat,key) : [];
+    const synergy = Math.min(U.synergyCap, Math.floor(prereq.reduce((n,k) => n + bonus(k), 0) / 2));
+    return {base:U.base, field, chapters:kind==='field' ? counts.get(key) || 0 : null, level, synergy, prerequisites:prereq,
+      total:U.base + field + level + synergy};
+  }
+  function power(cat,p,kind,key) {
+    const gear = loadout(cat,p), u = understanding(cat,p,kind,key);
+    const weapon = gear.attack - 20;
+    return {...gear, understanding:u, weapon, attack:Math.max(1,u.total + weapon)};
+  }
+
   function claim(progress, state) {
     const wins = progress.bossWins || [];
     if (!MA.combat.victoryReward(state, wins)) return progress;
@@ -107,13 +145,13 @@ MA.bosses = (() => {
     const wins = progress.bossWins || [];
     const pendingFields = kind === 'continent' ? fields.filter(f => !wins.includes(fieldId(f))) : [];
     const incomplete = books.filter(b => b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
-    const {missing, empty} = MA.bossQuestions.allocate(books);
+    const empty = books.filter(b => !MA.bossQuestions.bookPool(b).length).map(b => b.id);
     const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
     const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;
-    const covered = books.length > 0 && !missing.length && count >= minimum;
+    const covered = books.length > 0 && count >= minimum;
     const ready = covered && (kind !== 'continent' || MA.combat.continentReady(fields.map(fieldId), wins))
       && (kind !== 'final' || !incomplete.length);
-    return {kind, key, bossId, books, fields, pendingFields, missing, empty, count, minimum, incomplete, covered, ready,
+    return {kind, key, bossId, books, fields, pendingFields, empty, count, minimum, incomplete, covered, ready,
       won: wins.includes(bossId)};
   }
 
@@ -121,58 +159,28 @@ MA.bosses = (() => {
     const info = inspect(cat, progress, kind, key);
     if (!info.ready) return null;
     const shuffle = list => MA.challenge.shuffled(list, random);
-    // Least recently seen first; ties stay random. Sorting is stable, so the
-    // difficulty ordering below keeps this order within each difficulty rank.
+    // Least recently seen first; ties stay random. Field bosses then lead each book with its
+    // hardest reviewed questions (sorting is stable, so recency still breaks ties).
     const seen = MA.challenge.recency?.() ?? (() => -1);
-    const fresh = list => shuffle(list).sort((a, b) => seen(a.q ?? a) - seen(b.q ?? b));
-    // Rank inside each book before matching. A difficult item may never evict
-    // another book's only possible seal or bypass the reviewed candidate list.
-    const rank=q=>q.difficulty===3 ? 3 : MA.bossQuestions.eligibility(q.id).role==='synthesis' ? 2 : 1;
-    const order=list=>kind==='field' ? fresh(list).sort((a,b)=>rank(b)-rank(a)) : fresh(list);
-    const {allocated, missing} = MA.bossQuestions.allocate(info.books, order);
-    if (missing.length) return null;
-    const used = new Set(), deck = [], extras = [];
-    function add({bookId, q}) {
-      const canonical = MA.bossQuestions.eligibility(q.id).canonicalId;
-      if (used.has(canonical)) return;
-      used.add(canonical);
-      deck.push({...q, choices: shuffle(q.choices), bookId, seconds});
-    }
-    // Reserve a full matching before drawing any spare questions from shared pools.
-    for (const {bookId, questionId} of shuffle(allocated)) {
-      const pool = MA.bossQuestions.bookPool(cat.byId.get(bookId));
-      add({bookId, q: pool.find(q => q.id === questionId)});
-      for (const q of pool) if (q.id !== questionId) extras.push({bookId, q});
-    }
-    const spare = fresh(extras);
-    if (kind==='field') {
-      // Interleave six advanced problems in the first fifteen where possible.
-      // Sparse legacy pools use their strongest available synthesis items.
-      spare.sort((a,b)=>rank(b.q)-rank(a.q));
-      const target=Math.min(6,info.minimum);
-      for (const item of spare) {
-        const strength=rank(item.q);
-        if (strength<2 || deck.filter(q=>rank(q)>=strength).length>=target) break;
-        add(item);
+    const fresh = list => shuffle(list).sort((a, b) => seen(a) - seen(b));
+    const rank = q => q.difficulty===3 ? 3 : MA.bossQuestions.eligibility(q.id).role==='synthesis' ? 2 : 1;
+    const order = list => kind==='field' ? fresh(list).sort((a,b) => rank(b)-rank(a)) : fresh(list);
+    const pools = shuffle(info.books.map(b => ({bookId:b.id, items:order(MA.bossQuestions.bookPool(b))})).filter(p => p.items.length));
+    // Deal one question per book in turn so every book is represented early in the deck.
+    const used = new Set(), deck = [], limit = kind==='field' ? 60 : 80;
+    for (let round = 0; deck.length < limit && pools.some(p => p.items.length > round); round++) {
+      for (const {bookId, items} of pools) {
+        const q = items[round];
+        if (!q || deck.length >= limit) continue;
+        const canonical = MA.bossQuestions.eligibility(q.id).canonicalId;
+        if (used.has(canonical)) continue;
+        used.add(canonical);
+        deck.push({...q, choices: shuffle(q.choices), bookId, seconds});
       }
-      const core=deck.filter(q=>rank(q)>=2).sort((a,b)=>rank(b)-rank(a)).slice(0,target);
-      const others=deck.filter(q=>!core.includes(q));
-      for (const [i,q] of core.entries()) others.splice(2*i,0,q);
-      deck.splice(0,deck.length,...others);
     }
-    const backed = new Set();
-    for (const item of spare) {
-      if (backed.has(item.bookId)) continue;
-      const before = deck.length;
-      add(item);
-      if (deck.length > before) backed.add(item.bookId);
-    }
-    for (const item of spare) {
-      if (deck.length >= (kind==='field' ? info.minimum+6 : 8)) break;
-      add(item);
-    }
-    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck, bossHP: kind==='field' ? 20*info.minimum : 100,
-      ...loadout(cat,progress)};
+    if (!deck.length) return null;
+    return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck,
+      ...power(cat, progress, kind, key)};
   }
-  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout};
+  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout, understanding, power, prerequisites, UNDERSTANDING};
 })();

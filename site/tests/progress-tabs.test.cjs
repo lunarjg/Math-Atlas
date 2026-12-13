@@ -63,6 +63,7 @@ const {pathToFileURL}=require('node:url');
     assert.equal(await second.evaluate(()=>MA.game.load().cloak),'ember');
     assert.equal(await second.evaluate(()=>MA.app.progress.cloak),'lake');
     await first.evaluate(()=>MA.app.openField('calculus'));
+    await first.click('[data-field-tab=boss]');
     await first.click('[data-boss="field.calculus"] > summary');
     await first.click('[data-boss="field.calculus"] > button');
     await first.click('#dialogWrap [data-dialog=true]');

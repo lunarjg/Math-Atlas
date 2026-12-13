@@ -32,7 +32,11 @@ const answer=require('./answer-turn.cjs');
       },key);
       const practice=p.locator('[data-practice="'+key+'"]');
       await practice.waitFor();
-      if(key==='basic-analysis') assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/도전 가능/);
+      if(key==='basic-analysis') {
+        await p.click('[data-field-tab=boss]');
+        assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/도전 가능/);
+        await p.click('[data-field-tab=guide]');
+      }
       await practice.click();
       const formats=new Set(),topics=new Set();
       for (let i=0;i<5;i++) {
@@ -60,8 +64,11 @@ const answer=require('./answer-turn.cjs');
       const roll=MA.loot.roll;
       MA.loot.roll=(cat,p,source)=>roll(cat,p,source,()=>0);
     });
+    await p.click('[data-field-tab=boss]');
     const card=p.locator('[data-boss="field.combinatorics"]');
     await card.locator('summary').first().click();
+    const need=await p.evaluate(()=>Math.ceil(MA.combat.bossHP.field/MA.bosses.power(MA.app.cat,MA.app.progress,'field','combinatorics').attack));
+    // Every hit deals the attack (more on a critical), so the fight lasts at most HP / attack answers.
     await card.locator('button').click();
     await next();
     await p.locator('.quiz [role=timer]').waitFor();
@@ -75,7 +82,8 @@ const answer=require('./answer-turn.cjs');
       if (++turns<=15 && q.difficulty===3) hard++;
     }
     assert.equal(await p.locator('.quiz-review').getAttribute('data-result'),'victory');
-    assert(turns>=15 && hard>=6);
+    assert(turns<=need && turns>=Math.ceil(need/2.5));
+    assert(hard>=Math.min(6,Math.floor(turns*0.4)));
     assert(await p.evaluate(()=>MA.app.progress.bossWins.includes('field.combinatorics')));
     assert.equal(await p.locator('.drop-items canvas').count(),1);
     assert.equal(await p.locator('.drop-light').evaluate(e=>e.getAnimations({subtree:true}).length),0);

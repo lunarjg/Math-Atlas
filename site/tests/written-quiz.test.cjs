@@ -78,11 +78,13 @@ const skipTitle=require('./skip-title.cjs');
     assert.ok(reviewText.includes('내 답: 1/0')&&reviewText.includes('해설: '),'the review shows the answer given and the explanation');
     await grade.click();
     assert.equal(await dialog.getByRole('radio').count(),3);
+    // Four misses empty the player's 4 HP.
+    await answerTurn(page,false); await grade.click();
     await answerTurn(page,false); await grade.click();
     await answerTurn(page,false);
     await dialog.getByRole('button',{name:'다시 도전'}).click();
     async function finish(from) {
-      for(let i=from;i<5;i++){await answerTurn(page);await grade.click()}
+      for(let i=from;i<10;i++){await answerTurn(page);await grade.click()}
       await page.waitForFunction(()=>window.quizResult===true);
     }
     await answerTurn(page,true,'2/12');await grade.click();

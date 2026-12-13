@@ -24,31 +24,51 @@ assert.throws(()=>C.startChapter([...questions,{...questions[0],id:'alias'}]));
 const start = C.startChapter(questions);
 assert.equal(C.submitChapter(start,0,'  '),start);
 assert.equal(C.submitChapter(start,0,null),start);
+// Every monster has ten HP; the player has four.
+assert.equal(start.monsterHP,10);
+assert.equal(start.playerHP,4);
 const miss = C.submitChapter(start,0,'incorrect');
-assert.equal(miss.playerHP,2);
-assert.equal(miss.monsterHP,5);
+assert.equal(miss.playerHP,3);
+assert.equal(miss.monsterHP,10);
 assert.equal(miss.queue.at(-1).id,questions[0].id);
 const mc=C.bank('stewart',1).find(q=>!q.written);
-const retry=C.submitChapter({...start,queue:[mc]},0,'wrong').queue[0];
+const retry=C.submitChapter({...start,queue:[mc,questions[1]]},0,'wrong').queue.at(-1);
 assert.notEqual(retry.choices.indexOf(mc.answer),mc.choices.indexOf(mc.answer));
 assert.deepEqual([...retry.choices].sort(),[...mc.choices].sort());
 assert.ok(C.grade(retry,mc.answer));
 assert.equal(C.submitChapter(miss,0,'incorrect'),miss);
-let battle = miss;
-for (const q of [...questions.slice(1),questions[0]]) {
-  const before = battle;
+// A five-question deck is dealt again until ten correct answers fell the monster.
+let battle = miss, hits = 0;
+const asked = [];
+while (battle.status === 'active') {
+  const before = battle, q = before.queue[0];
   battle = C.submitChapter(before,before.turn,q.answer);
+  asked.push(q.id);
+  hits++;
   assert.equal(battle.monsterHP,before.monsterHP-1);
   assert.equal(C.submitChapter(battle,before.turn,q.answer),battle);
-  assert.ok(!battle.queue.includes(q));
+  if (battle.lap > before.lap) {
+    assert.notEqual(battle.queue[0].id,q.id,'a new lap never opens with the question just answered');
+    assert.deepEqual(battle.queue.map(x=>x.id).sort(),questions.map(x=>x.id).sort());
+  }
 }
+assert.equal(hits,10);
 assert.equal(battle.status,'victory');
-assert.equal(battle.playerHP,2);
-const dead = C.submitChapter(C.submitChapter(miss,1,'x'),2,'x');
+assert.equal(battle.playerHP,3);
+assert.ok(battle.lap>=2);
+assert.deepEqual(asked.slice(0,5),[...questions.slice(1),questions[0]].map(q=>q.id));
+const dead = C.submitChapter(C.submitChapter(C.submitChapter(miss,1,'x'),2,'x'),3,'x');
 assert.equal(dead.status,'dead');
 assert.equal(dead.playerHP,0);
-assert.equal(C.submitChapter(dead,3,'x'),dead);
+assert.equal(C.submitChapter(dead,4,'x'),dead);
 assert.deepEqual(C.startChapter(questions),start);
+// Practice rounds ask five questions.
+assert.equal(C.startChapter(questions,{monsterHP:C.roundSize}).monsterHP,5);
+// A chapter with ten or more questions deals ten distinct ones.
+const large = cat.books.flatMap(b=>b.stages.map(s=>[b.id,s.n])).find(([id,n])=>new Set((C.bank(id,n)||[]).map(q=>q.prompt)).size>=12);
+const tenRound = C.draw(...large);
+assert.equal(tenRound.length,10);
+assert.equal(C.startChapter(tenRound).monsterHP,10);
 const old = game.empty();
 delete old.bossWins;
 assert.ok(game.validProgress(old));
@@ -72,9 +92,11 @@ function play(scope,progress,catalog=cat) {
   assert.equal(new Set(cfg.questions.map(q=>q.prompt)).size,cfg.questions.length);
   let state = combat.start(cfg,0);
   assert.equal(state.deadline,120000);
-  for (const q of cfg.questions) state = combat.resolve(state,q.id,true,state.lastAt+1);
+  assert.equal(state.bossHP,combat.bossHP[kind]);
+  assert.equal(cfg.attack,B.power(catalog,progress,kind,key).attack);
+  while (state.status==='active') state = combat.resolve(state,state.questions[state.index].id,true,state.lastAt+1,()=>0.5);
   assert.equal(state.status,'victory');
-  assert.equal(state.sealedBooks.length,scope.books);
+  assert.equal(state.correctCount,Math.ceil(combat.bossHP[kind]/cfg.attack));
   const won = B.claim(progress,state);
   assert.equal(B.claim(won,state),won);
   assert.deepEqual(won.cleared,progress.cleared);
@@ -101,8 +123,7 @@ assert.equal(map.wallet.diamonds,1);
 
 const final = B.inspect(cat,p,'final');
 assert.equal(final.books.length,432);
-assert.equal(final.missing.length,20);
-// Books with no chapters cannot be played, so they need no seal and never block a boss.
+// Books with no chapters cannot be played, so they are outside every boss scope.
 for (const id of ['silver','weil','cartan']) {
   assert.equal(cat.byId.get(id).stages.length,0);
   assert.ok(!final.books.some(b=>b.id===id));
@@ -139,7 +160,8 @@ for (const item of items) {
   assert.equal(loot.equipped(cat,{...original,weapon:item.id}),undefined);
   const equipped=game.normalize({...drop.progress,weapon:item.id});
   assert.equal(loot.equipped(cat,equipped),item);
-  assert.equal(B.encounter(cat,equipped,'field','combinatorics',60).attack,20+item.attack);
+  // Base 10 + level 1, plus the weapon's bonus; no field understanding yet.
+  assert.equal(B.encounter(cat,equipped,'field','combinatorics',60).attack,11+item.attack);
 }
 console.log('PASS loot thresholds, level scaling, weapon ownership, duplicate drops and boss attack');
 
@@ -176,10 +198,10 @@ for (const item of B.offers) {
   assert.equal(combat.resolve(state,cfg.questions[0].id,false,1).last.loss,expected);
   assert.equal(combat.tick(state,60000).last.loss,expected);
 }
-assert.deepEqual(B.wallet(cat,wealthy),{gold:6600,diamonds:28,bonusXP:4100});
+assert.deepEqual(B.wallet(cat,wealthy),{gold:10800,diamonds:42,bonusXP:5500});
 const armorFreeChapter=C.startChapter(C.draw('stewart',1));
-assert.equal(armorFreeChapter.playerHP,3);
-assert.equal(C.submitChapter(armorFreeChapter,0,'x').playerHP,2);
+assert.equal(armorFreeChapter.playerHP,4);
+assert.equal(C.submitChapter(armorFreeChapter,0,'x').playerHP,3);
 for (const area of MA.world.areasFor(cat)) {
   const victories=area.fields.map(k=>'field.'+k);
   const allWins=[...victories,...victories,'continent.'+area.key,'field.unknown','final'];
@@ -198,13 +220,78 @@ assert.equal(B.loadout(cat,{...first,weapon:combo}).mastery,0);
 assert.equal(B.loadout(cat,{...first,weapons:['chapter.calculus'],weapon:'chapter.calculus'}).mastery,0);
 assert.equal(B.encounter(cat,{...first,weapons:[combo],weapon:combo},'field','combinatorics',60).critChance,0.08);
 console.log('PASS shop spending, save replay, armor cap, timeout and regional mastery for all weapon types');
+
+// Understanding: chapters cleared in a field raise that field's attack (2 each, up to 40),
+// the level adds up to 20, and prerequisite fields add half their understanding (up to 20).
+const U=B.UNDERSTANDING;
+const clearIn=(progress,field,count)=>{
+  for (const b of cat.books.filter(x=>x.primary===field)) for (const s of b.stages) {
+    if (count<=0) return progress;
+    if (s.n in (progress.cleared[b.id]||{})) continue;
+    progress=game.clearStage(progress,b,s.n); count--;
+  }
+  return progress;
+};
+const blank=B.understanding(cat,free,'field','calculus');
+assert.deepEqual([blank.base,blank.field,blank.level,blank.synergy,blank.total],[10,0,1,0,11]);
+const studied=clearIn(free,'calculus',5);
+const five=B.understanding(cat,studied,'field','calculus');
+assert.equal(five.chapters,5);
+assert.equal(five.field,10);
+assert.ok(five.level>blank.level);
+const mastered=B.understanding(cat,clearIn(free,'calculus',40),'field','calculus');
+assert.equal(mastered.field,U.fieldCap);
+assert.ok(mastered.level<=U.levelCap);
+// Algebraic topology builds on point-set topology and general algebra.
+assert.deepEqual(B.prerequisites(cat,'alg-top').sort(),['general-algebra','point-set']);
+const both=clearIn(clearIn(free,'point-set',6),'general-algebra',4);
+const synergy=B.understanding(cat,both,'field','alg-top');
+assert.equal(synergy.field,0);
+assert.equal(synergy.synergy,Math.floor((12+8)/2));
+assert.equal(B.understanding(cat,clearIn(clearIn(free,'point-set',40),'general-algebra',40),'field','alg-top').synergy,U.synergyCap);
+// More understanding means fewer correct answers to defeat the same boss.
+const need=progress=>Math.ceil(combat.bossHP.field/B.power(cat,progress,'field','calculus').attack);
+assert.ok(need(free)>=25);
+assert.ok(need(clearIn(free,'calculus',20))<=need(studied));
+assert.ok(need(clearIn(free,'calculus',20))<=8);
+// Continent and final bosses average their fields' understanding.
+const island=MA.world.areasFor(cat).find(a=>a.key==='tutorial');
+const oneField=B.understanding(cat,clearIn(free,island.fields[0],20),'continent','tutorial');
+assert.equal(oneField.field,Math.round(40/island.fields.length));
+assert.equal(oneField.synergy,0);
+console.log('PASS understanding: field chapters, level, prerequisite synergy, caps, fewer answers');
+
+// No seals and no answer floor: a fight ends by HP alone. When the deck runs out,
+// questions missed in the last lap come back first.
+const smallDeck={bossId:'field.calculus',kind:'field',requiredBooks:['stewart'],attack:10,bossHP:50,
+  questions:['a','b','c'].map(id=>({id:'q-'+id,bookId:'stewart',seconds:60}))};
+let lapState=combat.start(smallDeck,0);
+lapState=combat.resolve(lapState,'q-a',false,1);
+lapState=combat.resolve(lapState,'q-b',true,2,()=>0.5);
+lapState=combat.resolve(lapState,'q-c',true,3,()=>0.5);
+assert.equal(lapState.status,'active');
+assert.equal(lapState.lap,2);
+assert.equal(lapState.questions[lapState.index].id,'q-a');
+while (lapState.status==='active') lapState=combat.resolve(lapState,lapState.questions[lapState.index].id,true,lapState.lastAt+1,()=>0.5);
+assert.equal(lapState.status,'victory');
+assert.equal(lapState.correctCount,5);
+assert.equal(lapState.playerHP,80);
+// A missed final question is not asked twice in a row.
+let repeat=combat.start({...smallDeck,questions:smallDeck.questions.slice(0,2)},0);
+repeat=combat.resolve(repeat,'q-a',true,1,()=>0.5);
+repeat=combat.resolve(repeat,'q-b',false,2);
+assert.notEqual(repeat.questions[repeat.index].id,'q-b');
+let doomed=combat.start(smallDeck,0);
+for (let i=0;i<5;i++) doomed=combat.resolve(doomed,doomed.questions[doomed.index].id,false,doomed.lastAt+1);
+assert.equal(doomed.status,'dead');
+console.log('PASS boss decks recycle, missed questions return first, HP alone decides the fight');
 const clean=B.restore(cat,forged);
 assert.deepEqual(clean.purchases,[]);
 assert.equal(clean.armor,undefined);
 assert.equal(B.restore(cat,free),free);
 assert.deepEqual(B.restore(cat,{...worn,purchases:['infinity','induction','vector']}),worn);
 assert.deepEqual(B.restore(cat,worn),worn);
-assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,12300);
+assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,16500);
 const before=game.summarize(cat,free), after=game.summarize(cat,first);
 assert.ok(before.unexploredLand('combinatorics'));
 assert.ok(after.unexploredLand('combinatorics'));

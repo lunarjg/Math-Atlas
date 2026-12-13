@@ -24,6 +24,11 @@ const skipTitle = require('./skip-title.cjs');
     const next = () => page.locator('#dialogWrap [data-dialog=true]').click();
     const dialog = page.getByRole('dialog');
     const hp = side => dialog.locator('[data-hp='+side+']').textContent();
+    const power = (kind,key) => page.evaluate(([kind,key])=>MA.bosses.power(MA.app.cat,MA.app.progress,kind,key),[kind,key]);
+    const enemyHP = async () => Number((await hp('enemy')).replace(/\D+/g,''));
+    // A correct answer deals the attack, or attack × crit multiplier on a critical hit.
+    const assertHit = (before,after,{attack,critMultiplier}) =>
+      assert.ok([attack,Math.round(attack*critMultiplier)].some(d=>after===Math.max(0,before-d)),before+' → '+after+' with attack '+attack);
     await page.evaluate(() => MA.app.flyToField('calculus'));
     const glint = page.locator('#travel-glint');
     await page.waitForFunction(() => document.querySelector('[data-travel=arrival]'));
@@ -39,15 +44,17 @@ const skipTitle = require('./skip-title.cjs');
     const missed = await answer(page,false);
     await page.keyboard.press('Enter');
     assert.equal(await dialog.locator('.quiz-review').count(),1);
-    assert.equal(await hp('player'),'나 HP 2');
+    assert.equal(await hp('player'),'나 HP 3');
     assert.equal(await dialog.locator('.dungeon').getAttribute('data-attack'),'enemy');
     await page.waitForTimeout(490);
     await shot('counter');
     await next();
-    for (let i=0; i<5; i++) {
+    // Ten correct answers fell the monster; the five-question deck is dealt again.
+    for (let i=0; i<10; i++) {
       const q = await answer(page);
-      assert.equal(q.id === missed.id, i===4);
-      assert.equal(await hp('enemy'),'몬스터 HP '+(4-i));
+      if (i<5) assert.equal(q.id === missed.id, i===4);
+      assert.equal(await hp('enemy'),'몬스터 HP '+(9-i));
+      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===9?'victory':'active');
       if (!i) { await page.waitForTimeout(300); await shot('magic') }
       await next();
     }
@@ -63,6 +70,7 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await page.locator('[data-study]').count(),0);
     assert.match(await page.locator('.stage').first().innerText(),/Update Soon/);
     await page.evaluate(() => MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     const card = id => page.locator('[data-boss="'+id+'"]');
     const field = 'field.calculus', area = 'continent.tutorial';
     assert.equal(await card(area).locator('button').count(),0);
@@ -103,25 +111,30 @@ const skipTitle = require('./skip-title.cjs');
       return Object.hasOwn(MA.settings.prefs,'bossSeconds');
     }),false);
     await page.evaluate(() => MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     const unlock=page.locator('#toasts .toast').filter({hasText:'새 지역 개방'});
     let firstField=true;
     for (const [id, bonus] of [[field,100],[field,100]]) {
       await enter(id,firstField);
       assert.match(await dialog.locator('[role=timer]').textContent(),firstField?/^(119|120)초/:/^(59|60)초/);
-      // Advanced questions can revisit a book before all 13 seals appear.
+      // Each correct answer deals the attack this region's understanding gives.
+      const stats = await power('field','calculus');
       const seen = new Set(), books = new Set();
+      let left = 300;
       for (let i=0; ; i++) {
         const book=await dialog.locator('.quiz').getAttribute('data-book');
         assert.ok(book);
         books.add(book);
-        const won=i+1>=15 && books.size===13;
         const q = await answer(page);
         assert.ok(!seen.has(q.prompt));
         seen.add(q.prompt);
-        assert.equal(await dialog.locator('.seals').textContent(),'인장 '+books.size+'/13');
-        assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1)+'/15');
+        assert.equal(await dialog.locator('.goal.attack').textContent(),'공격력 '+stats.attack);
+        assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1));
+        const now = await enemyHP();
+        assertHit(left,now,stats);
+        left = now;
+        const won = now===0;
         assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),won?'victory':'active');
-        assert.equal((await hp('enemy'))==='보스 HP 0',won);
         if (won) {
           assert.equal(await unlock.count(),0,'no region toast behind victory');
           if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
@@ -140,8 +153,8 @@ const skipTitle = require('./skip-title.cjs');
         await shot('unlock-exit');
       } else assert.equal(await unlock.count(),0,'no repeat on rematch');
       firstField=false;
-      assert.ok(seen.size>=15);
-      assert.equal(books.size,13);
+      assert.ok(seen.size<=Math.ceil(300/stats.attack));
+      assert.ok(books.size>1,'the boss draws from several books');
       assert.equal(await total(),xp+bonus);
       assert.equal(await card(area).locator('button').count(),0);
       await page.waitForFunction(()=>MA.app.world.books.has('pugh'));
@@ -161,32 +174,33 @@ const skipTitle = require('./skip-title.cjs');
     await page.keyboard.press('Escape');
     assert.equal(await glint.count(),0);
     assert.equal(await total(),xp+100);
-    // Seed the other five victories on this disposable profile. The island
-    // still requires its own distinct answer for each of the 39 resident books.
+    // Seed the other five victories on this disposable profile. The island boss
+    // then needs HP / attack distinct correct answers.
     await page.evaluate(()=>{
       const A=MA.app;
       const fields=MA.world.areasFor(A.cat).find(a=>a.key==='tutorial').fields;
       A.setProgress({...A.progress,bossWins:fields.map(k=>'field.'+k)});
       A.openField('calculus');
     });
+    await page.click('[data-field-tab=boss]');
     await enter(area);
+    const island=await power('continent','tutorial');
     const islandPrompts=new Set();
-    for(let i=1;i<=39;i++) {
+    let islandHP=600, turns=0;
+    while(islandHP>0) {
       islandPrompts.add((await answer(page)).prompt);
-      assert.equal(await dialog.locator('.seals').textContent(),'인장 '+i+'/39');
-      assert.equal((await hp('enemy'))==='보스 HP 0',i===39);
-      if(i===38) {
-        assert.equal(await hp('enemy'),'보스 HP 1');
-        assert.match(await dialog.locator('.battle-guard').innerText(),/인장 1개/);
-        await shot('seal-guard');
-      }
-      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===39?'victory':'active');
+      turns++;
+      const now=await enemyHP();
+      assertHit(islandHP,now,island);
+      islandHP=now;
+      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),now===0?'victory':'active');
       await next();
     }
-    assert.equal(islandPrompts.size,39);
+    assert.equal(islandPrompts.size,turns);
+    assert.ok(turns<=Math.ceil(600/island.attack));
     assert.equal(await total(),xp+600+1000);
     assert.equal(await page.evaluate(()=>MA.app.map.bookXP),xp);
     assert.deepEqual(errors,[]);
-    console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, 15 answers, analysis, rematch, reload, 39 island seals');
+    console.log('PASS mobile dungeon, requeue, study-only chapter, timeout, extended timer, attack-based boss HP, analysis, rematch, reload, island boss');
   } finally { await browser.close() }
 })().catch(e=>{ console.error(e); process.exitCode=1 });

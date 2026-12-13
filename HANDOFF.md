@@ -1,3 +1,18 @@
+## Monsters as lessons, bosses by understanding (2026-12-13)
+
+- Every monster has 10 HP: ten correct answers clear a chapter. The deck holds up to
+  ten distinct questions (at least five); a smaller deck is dealt again in a new order,
+  never opening with the question just answered. The player has 4 HP.
+  Practice rounds stay at five questions.
+- Seals are gone. A field boss is ready when its books hold ten distinct questions;
+  55 of 56 field bosses qualify (general algebra groups has eight). Boss HP is
+  300/600/1000. Attack = 10 + field understanding (2 per cleared chapter, max 40)
+  + level (max 20) + half the prerequisites' understanding (max 20) + weapon bonus.
+  Continent and final bosses average their fields' understanding.
+  An unprepared calculus boss needs about 28 correct answers.
+- Boss decks recycle: missed questions come back first after each lap, never the
+  question just answered. The battle intro and boss card show the attack breakdown.
+
 ## Character creation and library (2026-12-12)
 
 - First entry after the title offers a 48×60 character editor for new players.

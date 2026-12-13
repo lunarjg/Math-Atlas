@@ -33,9 +33,10 @@ const answer=require('./answer-turn.cjs');
     assert.equal(await page.evaluate(()=>MA.app.progress.weapons),undefined);
     for (let i=0;i<2;i++) {
       await page.click(i?'[data-replay="1"]':'[data-stage="1"]');
-      for(let j=0;j<5;j++) {
+      for(;;) {
         await answer(page);
-        if(j<4)await next();
+        if(await page.getAttribute('.quiz-review','data-result')==='victory') break;
+        await next();
       }
       assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
       assert.equal(await page.locator('.drop-items canvas').count(),i?0:2);
@@ -74,11 +75,15 @@ const answer=require('./answer-turn.cjs');
     await shot('lobby');
     await page.click('#hubExplore');
     await page.evaluate(()=>MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     await page.click('[data-boss="field.calculus"] > summary');
     await page.click('[data-boss="field.calculus"] > button');
+    const stats=await page.evaluate(()=>MA.bosses.power(MA.app.cat,MA.app.progress,'field','calculus'));
     await next();
     await answer(page);
-    assert.match(await page.innerText('[data-hp=enemy]'),/277|265/);
+    const left=Number((await page.innerText('[data-hp=enemy]')).replace(/\D+/g,''));
+    assert.ok([stats.attack,Math.round(stats.attack*stats.critMultiplier)].map(d=>300-d).includes(left),'boss took '+(300-left)+' with attack '+stats.attack);
+    assert.ok(stats.weapon>0,'the equipped weapon adds to boss attack');
     await page.keyboard.press('Escape');
     await page.click('.retreat button:last-child');
     assert.deepEqual(errors,[]);
