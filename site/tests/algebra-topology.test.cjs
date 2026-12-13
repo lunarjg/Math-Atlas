@@ -48,5 +48,5 @@ for (const q of questions) {
 const after=game.summarize(cat,game.load({getItem:()=>JSON.stringify(progress)}));
 assert.equal(after.bookXP,xp);
 assert.equal(after.wallet.gold,50*ready);
-assert.deepEqual([fields.size,ready,pending,questions.size],[14,587,579,2572]);
+assert.deepEqual([fields.size,ready,pending,questions.size],[14,589,577,2590]);
 console.log('PASS algebra and topology', {ready,pending,bilingual:questions.size,xp,gold:after.wallet.gold});
