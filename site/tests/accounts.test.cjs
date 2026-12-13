@@ -137,6 +137,8 @@ async function main() {
     assert.equal(await alice.evaluate(()=>MA.accounts.currentUser().nick),'Synthetic Alice');
     const autoPromise=alice.waitForResponse(r=>r.url().endsWith('/api/profile') && r.request().method()==='PUT');
     // Drawing a round records the questions as seen, as a real battle does.
+    // Ten minutes of library time on this device, recorded before the save.
+    await alice.evaluate(()=>localStorage.setItem(MA.study.LOG_KEY,JSON.stringify({v:1,days:{'2026-12-01':600000},books:{stewart:600000},sessions:[],credited:{}})));
     await alice.evaluate(()=>{MA.challenge.drawForPlayer('stewart',1);MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1))});
     const auto=await autoPromise;
     assert.equal(auto.request().postDataJSON().share,undefined);
@@ -180,6 +182,10 @@ async function main() {
       const phoneSeen=await phone.evaluate(()=>MA.challenge.history());
       assert.ok(saved.progress.seen.every(id=>phoneSeen.includes(id)),'question history follows the account');
       assert.equal(await phone.evaluate(()=>'seen' in MA.app.progress),false,'history stays out of game progress');
+      // Library study time follows the account too, and stays out of game progress.
+      assert.deepEqual(saved.progress.studyTime,{days:{'2026-12-01':600000},books:{stewart:600000}});
+      assert.equal(await phone.evaluate(()=>MA.study.totals('stewart').book),600000,'study time follows the account');
+      assert.equal(await phone.evaluate(()=>'studyTime' in MA.app.progress),false);
       const equip=async(page,cloak)=>page.evaluate(async cloak=>{
         MA.app.setProgress({...MA.app.progress,cloak});
         await MA.saves.flush();
@@ -221,6 +227,9 @@ async function main() {
       assert.deepEqual([merged.cleared.stewart['2'],merged.cleared.stewart['3'],merged.cloak],[7,9,'lake'],'merge keeps both clears');
       // Merged history: questions seen only on the server come first (older), this device's last.
       assert.deepEqual(await phone.evaluate(()=>MA.saves.merge({cleared:{},seen:['b','c']},{cleared:{},seen:['a','b']}).seen),['a','b','c']);
+      // Study time joins per day and per book, keeping the larger value, so a repeated sync adds nothing.
+      assert.deepEqual(await phone.evaluate(()=>MA.saves.merge({cleared:{},studyTime:{days:{a:1},books:{x:5}}},{cleared:{},studyTime:{days:{a:3,b:2},books:{}}}).studyTime),
+        {days:{a:3,b:2},books:{x:5}});
       await phone.close();
     }
     await alice.click('#panelClose');

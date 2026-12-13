@@ -57,6 +57,26 @@
     }
     // Everything recorded so far counts as credited: after a reset or an import, only new time adds.
     function creditAll() { const log = readLog(); log.credited = { ...log.days }; write(LOG_KEY, log) }
+    // Day and book totals travel with an account save, so another device shows the same time.
+    // Joining keeps the larger value per day and per book: time studied on two devices on the
+    // same day counts once, the larger of the two, but a repeated sync never adds time twice.
+    function totalsSnapshot() { const log = readLog(); return { days: { ...log.days }, books: { ...log.books } } }
+    function mergeTotals(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      const log = readLog();
+      let changed = false;
+      for (const [part, valid] of [['days', k => /^\d{4}-\d\d-\d\d$/.test(k)], ['books', k => BOOK.test(k)]])
+        for (const [k, v] of Object.entries(remote[part] || {}))
+          if (valid(k) && num(v) > (log[part][k] || 0)) {
+            // Time studied elsewhere was credited there; it never counts as new time here.
+            if (part === 'days') log.credited[k] = (log.credited[k] || 0) + num(v) - (log.days[k] || 0);
+            log[part][k] = num(v); changed = true;
+          }
+      if (!changed) return;
+      const keys = Object.keys(log.days).sort();
+      for (const k of keys.slice(0, Math.max(0, keys.length - MAX_DAYS))) { delete log.days[k]; delete log.credited[k] }
+      write(LOG_KEY, log);
+    }
 
     // Each page owns the open session it is timing. If another window of the same browser takes
     // it over (by recovering it), this page stops timing so no time is counted twice.
@@ -137,7 +157,7 @@
         const totals = api.totals(done.book);
         return { ...done, today: totals.today, bookTotal: totals.book };
       },
-      uncredited, markCredited, creditAll,
+      uncredited, markCredited, creditAll, totalsSnapshot, mergeTotals,
       totals(book) { const log = readLog(); return { today: log.days[dayKey(now())] || 0, book: book ? log.books[book] || 0 : 0 } },
       log: readLog,
     };

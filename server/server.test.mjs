@@ -373,6 +373,10 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   // Recently seen question IDs are optional, strings only and at most 1000.
   assert.equal((await put({...data,progress:{...progress,seen:[1]}})).status,400);
   assert.equal((await put({...data,progress:{...progress,seen:Array.from({length:1001},(_,i)=>'q'+i)}})).status,400);
+  // Library study time is optional: days and books in ms, within bounds.
+  for (const studyTime of [[],{days:{'2026-1-1':5}},{days:{'2026-12-01':-1}},{days:{'2026-12-01':86400001}},
+    {books:{'Bad Book':5}},{weeks:{}},{days:Object.fromEntries(Array.from({length:401},(_,i)=>['2025-'+String(1+i%12).padStart(2,'0')+'-'+String(1+Math.floor(i/12)).padStart(2,'0'),1]))}])
+    assert.equal((await put({...data,progress:{...progress,studyTime}})).status,400,JSON.stringify(studyTime).slice(0,80));
   assert.equal((await put(data)).data.revision,1);
   assert.equal((await put(data)).data.revision,1);
   assert.equal((await read(b.cookie)).data.progress,null);
@@ -385,7 +389,8 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   // A long-running save (hundreds of cleared chapters) is far above the 4 KB limit of other requests.
   // A save with 900 cleared books and the full 1000 recently seen question IDs.
   const big={...progress,cleared:Object.fromEntries(Array.from({length:900},(_,i)=>['book'+i,{1:20,2:20}])),
-    seen:Array.from({length:1000},(_,i)=>'calc.limits.question-'+i)};
+    seen:Array.from({length:1000},(_,i)=>'calc.limits.question-'+i),
+    studyTime:{days:{'2026-12-01':3600000},books:Object.fromEntries(Array.from({length:2000},(_,i)=>['book-'+i,60000]))}};
   assert.ok(JSON.stringify(big).length>16384);
   const large=await put({...data,revision:2,progress:big});
   assert.equal(large.status,200);
@@ -393,6 +398,7 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   const savedLarge=(await read(a.cookie)).data;
   assert.deepEqual(savedLarge.progress.cleared,big.cleared);
   assert.deepEqual(savedLarge.progress.seen,big.seen);
+  assert.deepEqual(savedLarge.progress.studyTime,big.studyTime);
   assert.ok(saved.revision<savedLarge.revision);
   await f.stop();
   f=await fixture(t,database);
