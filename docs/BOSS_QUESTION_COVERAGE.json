@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 7322,
-    "distinctPrompts": 7175,
+    "registeredIds": 7340,
+    "distinctPrompts": 7193,
     "rolesById": {
-      "chapter": 5718,
+      "chapter": 5736,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 5602,
+      "chapter": 5620,
       "shared": 1292,
       "synthesis": 281
     },
@@ -432,7 +432,7 @@
       "id": "stein-r",
       "field": "measure",
       "totalChapters": 7,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 8,
       "synthesis": 1
     },
