@@ -7,11 +7,16 @@
     "distinctPrompts": 7175,
     "rolesById": {
       "chapter": 5718,
+    "registeredIds": 7232,
+    "distinctPrompts": 7085,
+    "rolesById": {
+      "chapter": 5628,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
       "chapter": 5602,
+      "chapter": 5512,
       "shared": 1292,
       "synthesis": 281
     },

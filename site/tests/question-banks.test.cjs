@@ -32,6 +32,8 @@ const EXPECTED_CHAPTERS = [
   ['stein-c', 6],
   ['cartan-af', 1],
   ['cartan-af', 4],
+  ['cartan-af', 5],
+  ['cartan-af', 6],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],
