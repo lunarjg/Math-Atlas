@@ -16,7 +16,7 @@
     const tools = [
       ['btnQuests', '퀘스트', 'Quests', ' (Q)'], ['btnShelf', '책장', 'Bookshelf', ' (B)'],
       ['btnList', '목록', 'Fields', ' (L)'], ['btnFriends', '동료', 'Friends', ' (F)'],
-      ['btnData', '데이터', 'Data', ''], ['btnSettings', '설정', 'Settings', ''],
+      ['btnSettings', '설정', 'Settings', ''],
     ];
     for (const [id, ko, en, shortcut] of tools) {
       const button = $(id);
@@ -106,13 +106,23 @@
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
       ], theme => { set('theme', theme); updatePalette(); }),
       accountSettings(),
+      // Progress saves automatically, so the former Data panel's reset and notes live here.
+      h('h3', null, t('진행 초기화', 'Reset progress')),
+      h('p', {class:'setting-help'}, t('게임 진도와 장비를 모두 지웁니다. 되돌릴 수 없어요.', 'Erases game progress and gear. This cannot be undone.')),
+      h('div', { class: 'row' },
+        h('button', { class: 'px-btn', type: 'button', id: 'resetBtn', onclick: () => resetProgress() }, t('초기화', 'Reset'))),
+      h('h3', null, t('단축키', 'Keyboard shortcuts')),
+      h('p', null, t('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
+      h('h3', null, t('표지와 글꼴', 'Covers and font')),
+      h('p', null, t('표지 그림이 있는 책은 그 그림을 픽셀화해 쓰고, 없는 책은 시리즈 색조와 분야 문양으로 만든 원본 표지를 씁니다. 출판사 로고는 그리지 않습니다.', 'Where available, books use pixel versions of their covers. Other covers use the series colors and field patterns.')),
+      h('p', null, 'Galmuri (SIL Open Font License 1.1) — fonts/LICENSE.txt'),
     ];
   }
 
   // Account: who is signed in, with sign-out, on pages served by the account server.
   function accountSettings() {
-    if (MA.accounts.access().kind !== 'server') return MA.accounts.isGuest()
-      ? [h('h3',null,t('게스트','Guest')),MA.saves.panel()] : null;
+    if (MA.accounts.access().kind !== 'server')
+      return [h('h3',null,MA.accounts.isGuest() ? t('게스트','Guest') : t('저장','Saving')),MA.saves.panel()];
     const user = MA.accounts.currentUser();
     return [
       h('h3', null, t('계정', 'Account')),
@@ -675,7 +685,6 @@
     $('btnShelf').onclick = () => openPanel(() => ui.panels.shelf(A));
     $('btnList').onclick = () => openPanel(() => ui.panels.list(A));
     $('btnSettings').onclick = () => openPanel(settingsPanel);
-    $('btnData').onclick = () => openPanel(() => ui.panels.data(A));
     $('btnFriends').onclick = () => openPanel(() => ui.panels.friends(A));
     $('panelClose').onclick = closePanel;
     $('panelBack').onclick = () => { A.stack.pop(); renderPanel(true) };

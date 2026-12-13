@@ -181,9 +181,11 @@ async function lookAt(page, key, z) {
     check(await page.locator('#panelBody .line').count() >= 30, 'field list fallback lists the fields');
     await page.keyboard.press('Escape');
 
-    await page.click('#btnData');
+    check(!await page.locator('#btnData').count(), 'no separate data button: progress saves automatically');
+    await page.click('#btnSettings');
     check(!await page.locator('#importFile,#importText,#exportBtn,#copyBtn').count(), 'no manual JSON transfer controls');
-    check(await page.locator('[data-save-state]').isVisible(), 'device autosave status is visible');
+    check(await page.locator('[data-save-state]').isVisible(), 'device autosave status is visible in settings');
+    check(await page.locator('#panelBody #resetBtn').isVisible(), 'progress reset lives in settings');
     await page.reload(); await page.waitForSelector('body[data-ready]');
     { const t = await total(page); const dbg = await app(page, k => [(localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
     await ctx.close();
