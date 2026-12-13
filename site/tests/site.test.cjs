@@ -96,6 +96,13 @@ async function lookAt(page, key, z) {
     await page.keyboard.press('0'); await settle(page);
     const fit = await app(page, () => { const v = MA.app.view.v; return v.cam.z <= Math.min(v.w / MA.app.world.W, v.h / MA.app.world.H) + 1e-6 });
     check(fit, 'key 0 fits the whole map');
+    // Zooming out stops at the whole map, with the map centred.
+    await page.click('#zoomOut'); await settle(page);
+    await page.mouse.move(700, 500);
+    for (let i = 0; i < 6; i++) await page.mouse.wheel(0, 400);
+    await settle(page); await page.waitForTimeout(400); await settle(page);
+    const limit = await app(page, () => { const view = MA.app.view, f = view.fitView(); return { z: view.v.cam.z, fit: view.fitZoom(), dx: Math.abs(view.v.cam.x - f.x), dy: Math.abs(view.v.cam.y - f.y) } });
+    check(Math.abs(limit.z - limit.fit) < 1e-6 && limit.dx < 1 && limit.dy < 1, 'zoom-out stops at the whole map', JSON.stringify(limit));
     await shot(page, 'desktop-light-far.png');
 
     // Locked region close up.

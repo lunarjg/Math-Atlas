@@ -1,4 +1,4 @@
-## Question counts computed, not hand-edited (2026-12-13)
+## Question counts computed, map zoom-out limit (2026-12-13)
 
 - PRs #87–#92 (six banks) conflicted with each other only because each hand-edited the same
   counts. They were merged together as #94.
@@ -7,6 +7,8 @@
   longer compare against fixed counts: they check invariants and keep the current totals as
   floors. A question-bank PR still adds its files to `site/index.html`,
   `boss-classification.js` and `question-banks.test.cjs`; those are simple line additions.
+- Map zoom-out now stops when the whole map fits the free area (was down to 0.25×), and the
+  map is centred there. `site.test` checks the wheel and the − button stop at the fit.
 
 ## Final boss gate, question history sync (2026-12-13)
 
