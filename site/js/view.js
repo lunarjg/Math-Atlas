@@ -17,11 +17,13 @@ MA.view = (() => {
       v.dpr = Math.max(1, Math.round(window.devicePixelRatio || 1));
       v.w = canvas.clientWidth; v.h = canvas.clientHeight;
       canvas.width = Math.round(v.w * v.dpr); canvas.height = Math.round(v.h * v.dpr);
+      if (v.world && v.cam.z < minZoom()) v.cam.z = minZoom();
       clampCam(true); v.dirty = true;
     }
     // Fit inside the area the HUD and toolbars leave free.
     const fitZoom = () => v.world ? Math.min((v.w - v.insets.left - v.insets.right) / v.world.W, (v.h - v.insets.top - v.insets.bottom) / v.world.H) : 1;
-    const minZoom = () => Math.min(fitZoom(), 0.25);
+    // Zooming out stops once the whole map fits; there is nothing more to see past that.
+    const minZoom = () => fitZoom();
     const maxZoom = 8;
     function clampCam(framing = false) {
       if (!v.world) return;
@@ -61,7 +63,9 @@ MA.view = (() => {
     }
     function settleZoom(ax, ay) {
       const d = v.cam.z * v.dpr, z = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : v.cam.z;
-      animateTo({ z, ax, ay, explore: true });
+      // At the zoom-out limit the whole map is centred in the free area.
+      if (z <= minZoom()) animateTo({ ...fitView(), explore: true });
+      else animateTo({ z, ax, ay, explore: true });
     }
     // Smooth moves: interpolate the camera; anchored zooms keep the anchor point fixed.
     // Only an explicitly user-initiated animation commits an exploration location.
@@ -494,7 +498,8 @@ MA.view = (() => {
     function zoomBy(k) {
       const z = v.cam.z * k, d = z * v.dpr, snapped = d >= 1 ? Math.max(1, Math.round(d)) / v.dpr : z;
       const target = clamp(snapped, minZoom(), maxZoom);
-      if (target !== v.cam.z) animateTo({ z: target, ax: v.w / 2, ay: v.h / 2, explore: true });
+      if (target === minZoom()) animateTo({ ...fitView(), explore: true });
+      else if (target !== v.cam.z) animateTo({ z: target, ax: v.w / 2, ay: v.h / 2, explore: true });
     }
     function panBy(dx, dy) { animateTo({ x: v.cam.x + dx, y: v.cam.y + dy, explore: true }) }
     function fitView() { const z = fitZoom(), I = v.insets; return { z, x: v.world.W / 2 - (I.left - I.right) / 2 / z, y: v.world.H / 2 - (I.top - I.bottom) / 2 / z } }
