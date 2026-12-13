@@ -26,6 +26,8 @@ const EXPECTED_CHAPTERS = [
   ['stein-r', 7],
   ['botttu', 2],
   ['botttu', 3],
+  ['gamelin', 9],
+  ['gamelin', 10],
   ['rca', 2],
   ['rca', 6],
   ['massey', 3],
