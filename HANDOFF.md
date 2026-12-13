@@ -1,3 +1,23 @@
+## Bank PRs without conflicts, boss lead question, map labels (2026-12-13)
+
+- Banks #102–#107 merged together (counts recomputed: 7538 registered IDs).
+- Chapter banks now sit in two sorted blocks in `site/index.html` (42 question files, 42
+  English files). Reordering was checked to change nothing: every chapter's pool, the first ID
+  per prompt (exposure), boss roles and all English text hash the same before and after.
+  `questions.test` keeps the blocks sorted and forbids `supplement(` inside them.
+- A bank file may declare its own boss roles: `(MA.bossRoles ||= []).push({chapterOnly:[...]})`,
+  read by `boss-classification.js`. `measure-chapters-09.js` was moved over as the example.
+- `question-banks.test` no longer has a hand list of bank chapters: it plays the first chapter of
+  every file in the block (42).
+- So a bank PR now touches only its two files and two sorted lines in `index.html`. Two PRs of the
+  same field with consecutive numbers still meet in `index.html`; others merge cleanly.
+- Flaky CI: `coast-play` failed twice today (`first.difficulty` null). A field boss deck started
+  with a random book; 3 of 8 combinatorics books have no difficulty-3 question, so 103/300
+  sampled decks opened with an easier question. Pools led by harder questions now deal first
+  (0/300). The `site.test` reload flake noted below did not appear in the last 100 CI runs.
+- Province labels that collide try ±1–2 rows before they are dropped. Remaining unlabelled
+  provinces in a 5-position sample sit under HUD panels.
+
 ## Banks #95–#100, study time sync, night map (2026-12-13)
 
 - Six more bank PRs (#95–#100) merged on one branch. Conflicts were line additions; the union

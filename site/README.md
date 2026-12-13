@@ -47,8 +47,24 @@ that region: base 10, plus field understanding (up to 40, full after 20 cleared 
 every playable chapter in a smaller field), plus your level
 (up to 20), plus half the understanding of its prerequisite fields (up to 20), plus the
 weapon bonus. Clearing monsters first therefore shortens the fight; skipping them is allowed
-but takes more answers. Missed questions return after the deck goes round once. A failed
+but takes more answers. A field boss opens with a book that has a difficulty-3 question, so the
+first question is one of the hardest. Missed questions return after the deck goes round once. A failed
 attempt leaves all prior rewards intact. See [the handoff](../HANDOFF.md) for coverage.
+
+### Adding a chapter bank
+
+A self-contained chapter bank (`questions/<field>-chapters-NN.js` with its English in
+`js/quiz-en-<field>-chapters-NN.js`) needs exactly these changes:
+
+1. the two files;
+2. one line each in the sorted *Chapter banks* and *English for the chapter banks* blocks of
+   `index.html` (keep them sorted; `questions.test` checks);
+3. the boss roles of its questions at the end of the bank file:
+   `(MA.bossRoles ||= []).push({ chapterOnly: [...], sharedBoss: [...], synthesis: [...] });`
+
+No counts, test lists or `boss-classification.js` edits: the tests derive counts, the browser
+bank test plays the first chapter of every bank in the block, and `node tools/question-counts.cjs`
+refreshes `docs/BOSS_QUESTION_COVERAGE.json` after merging.
 
 Structured topic banks (`registerTopic`, `assignTopics`) include stable question IDs, difficulty 1–3 and original explanations. Core algebra and topology banks cover foundational objectives in explicitly mapped chapters, not every theorem. The quiz records recent question IDs locally (up to 4,000) and prioritizes unseen or least-recently-used questions across books, while sampling distinct required topics. History is separate from XP. With an account, the newest 1,000 entries travel with each save (`seen`), and another device merges them as older than its own history. Small pools will eventually repeat; larger pools and distinct conceptual objectives are needed for wider coverage.
 
