@@ -36,6 +36,8 @@ const EXPECTED_CHAPTERS = [
   ['cartan-af', 6],
   ['matsumura', 6],
   ['matsumura', 7],
+  ['dieck', 8],
+  ['dieck', 14],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],
