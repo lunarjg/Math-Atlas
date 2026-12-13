@@ -32,7 +32,7 @@ const answer=require('./answer-turn.cjs');
       },key);
       const practice=p.locator('[data-practice="'+key+'"]');
       await practice.waitFor();
-      if(key==='basic-analysis') assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/Update Soon/);
+      if(key==='basic-analysis') assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/도전 가능/);
       await practice.click();
       const formats=new Set(),topics=new Set();
       for (let i=0;i<5;i++) {

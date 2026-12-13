@@ -56,10 +56,9 @@ for (const [key,{size,topics,anchors}] of coast.fields) {
   const candidates=cat.books.filter(b=>b.primary===key).flatMap(MA.bossQuestions.bookPool);
   assert.equal(new Set(candidates.filter(q=>q.topic.startsWith('coast.'+key+'.mastery')).map(q=>q.id)).size,6);
   const info=bosses.inspect(cat,game.empty(),'field',key);
-  if(key==='basic-analysis') {
-    assert(info.empty.includes('cartan'));
-    assert.equal(bosses.encounter(cat,game.empty(),'field',key,60),null);
-  } else {
+  // cartan has no chapters, so it is outside the boss scope and does not block basic analysis.
+  assert(!info.books.some(b=>b.id==='cartan'));
+  {
     for (const seed of [0,.33,.99]) {
       const cfg=bosses.encounter(cat,game.empty(),'field',key,60,()=>seed);
       assert(cfg.questions.slice(0,15).filter(q=>q.difficulty===3).length>=6,key);

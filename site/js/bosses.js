@@ -1,4 +1,5 @@
-// Encounter scope follows the map's primary placements, including books with no stages.
+// Encounter scope follows the map's primary placements. Books with no chapters cannot be
+// played, so they need no seal and do not hold back the final boss.
 'use strict';
 MA.bosses = (() => {
   const fieldId = key => 'field.' + key;
@@ -100,12 +101,12 @@ MA.bosses = (() => {
   function inspect(cat, progress, kind, key) {
     const area = MA.world.areasFor(cat).find(a => a.key === key);
     const scope = kind === 'field' ? [key] : kind === 'continent' ? area.fields : null;
-    const books = cat.books.filter(b => !scope || scope.includes(b.primary));
+    const books = cat.books.filter(b => b.scored && (!scope || scope.includes(b.primary)));
     const bossId = kind === 'final' ? kind : kind + '.' + key;
     const fields = [...new Set(books.map(b => b.primary))];
     const wins = progress.bossWins || [];
     const pendingFields = kind === 'continent' ? fields.filter(f => !wins.includes(fieldId(f))) : [];
-    const incomplete = books.filter(b => !b.scored || b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
+    const incomplete = books.filter(b => b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
     const {missing, empty} = MA.bossQuestions.allocate(books);
     const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
     const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;

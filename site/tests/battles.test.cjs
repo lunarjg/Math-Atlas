@@ -100,12 +100,16 @@ assert.equal(B.wallet(cat,{...p,cleared:{missing:{1:999},stewart:{999:200}}}).go
 assert.equal(map.wallet.diamonds,1);
 
 const final = B.inspect(cat,p,'final');
-assert.equal(final.books.length,435);
-assert.equal(final.missing.length,23);
+assert.equal(final.books.length,432);
+assert.equal(final.missing.length,20);
+// Books with no chapters cannot be played, so they need no seal and never block a boss.
 for (const id of ['silver','weil','cartan']) {
-  assert.ok(final.incomplete.some(b=>b.id===id));
-  assert.ok(final.empty.includes(id));
+  assert.equal(cat.byId.get(id).stages.length,0);
+  assert.ok(!final.books.some(b=>b.id===id));
 }
+for (const field of ['basic-analysis','complex','elem-nt'])
+  assert.ok(report.fields.find(f=>f.id==='field.'+field).covered);
+assert.ok(report.continents.find(a=>a.id==='continent.numbers').covered);
 assert.equal(B.encounter(cat,p,'final',null,60),null);
 // Isolated, fully banked scope to exercise a future final without weakening production locks.
 const sample = game.prepare({...cat.raw,books:cat.raw.books.filter(b=>b.id==='diestel-graph')});
@@ -172,7 +176,7 @@ for (const item of B.offers) {
   assert.equal(combat.resolve(state,cfg.questions[0].id,false,1).last.loss,expected);
   assert.equal(combat.tick(state,60000).last.loss,expected);
 }
-assert.deepEqual(B.wallet(cat,wealthy),{gold:5700,diamonds:25,bonusXP:3800});
+assert.deepEqual(B.wallet(cat,wealthy),{gold:6600,diamonds:28,bonusXP:4100});
 const armorFreeChapter=C.startChapter(C.draw('stewart',1));
 assert.equal(armorFreeChapter.playerHP,3);
 assert.equal(C.submitChapter(armorFreeChapter,0,'x').playerHP,2);
@@ -200,7 +204,7 @@ assert.equal(clean.armor,undefined);
 assert.equal(B.restore(cat,free),free);
 assert.deepEqual(B.restore(cat,{...worn,purchases:['infinity','induction','vector']}),worn);
 assert.deepEqual(B.restore(cat,worn),worn);
-assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,11400);
+assert.equal(B.wallet(cat,{...clean,bossWins:wealthy.bossWins}).gold,12300);
 const before=game.summarize(cat,free), after=game.summarize(cat,first);
 assert.ok(before.unexploredLand('combinatorics'));
 assert.ok(after.unexploredLand('combinatorics'));
