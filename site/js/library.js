@@ -708,6 +708,8 @@ MA.library = (() => {
       if (L.closing) return;
       L.closing = true;
       const done = MA.study.finish();
+      // New study time goes to the account save, like a cleared chapter.
+      if (done?.ms > 0 && MA.saves?.active()) { try { MA.saves.put(A.progress) } catch { /* the device keeps the log */ } }
       leaveServer();
       if (summary && done) {
         await dialog(t('공부 기록', 'Study record'), h('div', { class: 'lib-summary' },

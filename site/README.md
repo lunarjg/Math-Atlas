@@ -184,7 +184,8 @@ the map and a cover gallery.
 Each chapter of a scored book has a **공부하기 / Study** button. It opens a reading room with a study
 timer (pause, resume, finish, today's and per-book totals). Signed in on the account server, players
 share one room with live seats; otherwise the room is personal and shows only the player. Study time
-records the session, not verified focus, and grants no XP. Details: `docs/LIBRARY.md`.
+records the session, not verified focus, and grants no XP. Signed in, the day and book totals travel
+with the account save (the larger value per day and per book wins). Details: `docs/LIBRARY.md`.
 
 Run `node site/tests/library.test.cjs` (Node 24 for its server part; `ATLAS_LIBRARY_SKIP_SERVER=1`
 runs only the offline part). It checks the offline room from `file://`, the timer, refresh recovery,

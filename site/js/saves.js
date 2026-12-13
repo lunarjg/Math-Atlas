@@ -7,9 +7,11 @@ MA.saves = (() => {
   // Recently seen questions travel with the save (the newest SEEN of them) so another device
   // avoids repeating them. They live in the question history, not in the game progress.
   const SEEN=1000;
+  // Library study time (per day and per book) travels the same way; it lives in the study log.
   const snapshot=p=>({...Object.fromEntries(keys.filter(k=>k in p).map(k=>[k,p[k]])),avatar:MA.friends.profileOf(p).avatar,
-    seen:MA.challenge.history().slice(-SEEN)});
-  const restore=({seen,...p})=>{ MA.challenge.mergeHistory(seen); return {...p,profile:{avatar:p.avatar}} };
+    seen:MA.challenge.history().slice(-SEEN),studyTime:MA.study.totalsSnapshot()});
+  const restore=({seen,studyTime,...p})=>{ MA.challenge.mergeHistory(seen); MA.study.mergeTotals(studyTime); return {...p,profile:{avatar:p.avatar}} };
+  const joinTime=(a={},b={})=>{ const out={...b}; for (const [k,v] of Object.entries(a)) out[k]=Math.max(out[k]??0,v); return out };
   // Server-only questions are older than this device's; keep the newest SEEN.
   const joinSeen=(device=[],server=[])=>{
     const mine=new Set(device);
@@ -35,6 +37,8 @@ MA.saves = (() => {
       out[k]=[...new Set([...(device[k]||[]),...(server[k]||[])])];
     }
     if (server.seen || device.seen) out.seen=joinSeen(device.seen,server.seen);
+    if (server.studyTime || device.studyTime) out.studyTime={days:joinTime(device.studyTime?.days,server.studyTime?.days),
+      books:joinTime(device.studyTime?.books,server.studyTime?.books)};
     return out;
   }
   const status=s=>({

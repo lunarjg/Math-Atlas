@@ -1,3 +1,20 @@
+## Banks #95–#100, study time sync, night map (2026-12-13)
+
+- Six more bank PRs (#95–#100) merged on one branch. Conflicts were line additions; the union
+  merge also brought back the old fixed counts and broke the coverage JSON, so the counts were
+  dropped again and the report regenerated with `tools/question-counts.cjs`, which now says to
+  take one side of a broken report and rerun.
+- Library study totals (`days`, `books` in ms) travel with the account save as `studyTime`;
+  joining keeps the larger value per key (two devices on one day count once, the larger).
+  Merged time is marked credited, so it can never become study XP here. The server accepts at
+  most 400 days (≤ 24 h each) and 2000 books. Finishing a library session saves to the account.
+  There is no manual export/import any more (removed when account saves arrived), so nothing else
+  needed the log.
+- Night map paper lightened (~15 %) so the far view reads better.
+- Base map caching was measured, not built: load to ready is about 2.7 s in Chromium, of which
+  world generation is ~0.7 s and the base paint ~0.8 s. The base layer is 2942×2090 (24 MB RGBA
+  per day/night), too large to cache in browser storage for a ~0.5 s gain.
+
 ## Question counts computed, map zoom-out limit (2026-12-13)
 
 - PRs #87–#92 (six banks) conflicted with each other only because each hand-edited the same
