@@ -75,8 +75,7 @@ jobs:
             node "site/tests/$suite.test.cjs"
           done
       - name: Map browser tests
-        # loading.test.cjs is left out: it fails intermittently on development too (see
-        # docs/SITE_UPDATE_INDEPENDENT_REVIEW.md); run it locally.
         run: |
+          node site/tests/loading.test.cjs
           node site/tests/world.test.cjs
           node site/tests/site.test.cjs

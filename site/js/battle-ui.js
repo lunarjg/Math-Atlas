@@ -274,7 +274,6 @@ MA.battleUI = (() => {
         const pending = left.filter(s => !MA.challenge.ready(b.id, s.n));
         const available = left.filter(s => MA.challenge.ready(b.id, s.n));
         return h('li', null, b.title + ' (' + b.id + ')',
-          !b.scored ? h('small', null, tr('장 정보 없음','No chapters')) :
           !left.length ? ' ✓' : null,
           available.length ? h('small', null, tr('미완료 ', 'Incomplete ') + available.map(s => s.n).join(', ')) : null,
           pending.length ? h('small', null, tr('5문제 미만 ', 'Fewer than five questions ') + pending.map(s => s.n).join(', ')) : null);
