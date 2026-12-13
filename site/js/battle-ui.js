@@ -155,13 +155,13 @@ MA.battleUI = (() => {
       });
   }
 
-  async function fight({title, start, source, victory, enemy}) {
+  async function fight({title, start, source, victory, enemy, monsterHP}) {
     if (document.getElementById('dialogWrap')) return false;
-    const result = await runRounds({title, start, source, victory, enemy});
+    const result = await runRounds({title, start, source, victory, enemy, monsterHP});
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
   }
-  async function runRounds({title, start, source, victory, enemy}) {
+  async function runRounds({title, start, source, victory, enemy, monsterHP}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
     for (;;) {
@@ -170,7 +170,7 @@ MA.battleUI = (() => {
       const boss = !!round.bossId;
       const byId = boss ? new Map(round.questions.map(q => [q.id, q])) : null;
       const arena = MA.dungeon.create(enemy);
-      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round);
+      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, monsterHP ? {monsterHP} : undefined);
       state = {...state, enemy, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
       while (state.status === 'active') {
         const i = state.index ?? state.turn;
@@ -208,6 +208,7 @@ MA.battleUI = (() => {
       enemy:MA.bestiary.resident(A.cat,{primary:key},0),
       title:name+tr(' · 연습 전투',' · Practice'),
       start:()=>MA.coast.draw(key),
+      monsterHP:MA.challenge.roundSize,
       source:()=>tr('5문제 · 보상과 진도에 영향 없음','5 questions · No rewards or progress'),
       victory:()=>tr('연습 완료!','Practice complete!')
     });

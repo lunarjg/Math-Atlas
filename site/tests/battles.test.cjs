@@ -24,35 +24,47 @@ assert.throws(()=>C.startChapter([...questions,{...questions[0],id:'alias'}]));
 const start = C.startChapter(questions);
 assert.equal(C.submitChapter(start,0,'  '),start);
 assert.equal(C.submitChapter(start,0,null),start);
-// A chapter with five questions makes a five-HP monster; the player has four HP.
-assert.equal(start.monsterHP,5);
+// Every monster has ten HP; the player has four.
+assert.equal(start.monsterHP,10);
 assert.equal(start.playerHP,4);
 const miss = C.submitChapter(start,0,'incorrect');
 assert.equal(miss.playerHP,3);
-assert.equal(miss.monsterHP,5);
+assert.equal(miss.monsterHP,10);
 assert.equal(miss.queue.at(-1).id,questions[0].id);
 const mc=C.bank('stewart',1).find(q=>!q.written);
-const retry=C.submitChapter({...start,queue:[mc]},0,'wrong').queue[0];
+const retry=C.submitChapter({...start,queue:[mc,questions[1]]},0,'wrong').queue.at(-1);
 assert.notEqual(retry.choices.indexOf(mc.answer),mc.choices.indexOf(mc.answer));
 assert.deepEqual([...retry.choices].sort(),[...mc.choices].sort());
 assert.ok(C.grade(retry,mc.answer));
 assert.equal(C.submitChapter(miss,0,'incorrect'),miss);
-let battle = miss;
-for (const q of [...questions.slice(1),questions[0]]) {
-  const before = battle;
+// A five-question deck is dealt again until ten correct answers fell the monster.
+let battle = miss, hits = 0;
+const asked = [];
+while (battle.status === 'active') {
+  const before = battle, q = before.queue[0];
   battle = C.submitChapter(before,before.turn,q.answer);
+  asked.push(q.id);
+  hits++;
   assert.equal(battle.monsterHP,before.monsterHP-1);
   assert.equal(C.submitChapter(battle,before.turn,q.answer),battle);
-  assert.ok(!battle.queue.includes(q));
+  if (battle.lap > before.lap) {
+    assert.notEqual(battle.queue[0].id,q.id,'a new lap never opens with the question just answered');
+    assert.deepEqual(battle.queue.map(x=>x.id).sort(),questions.map(x=>x.id).sort());
+  }
 }
+assert.equal(hits,10);
 assert.equal(battle.status,'victory');
 assert.equal(battle.playerHP,3);
+assert.ok(battle.lap>=2);
+assert.deepEqual(asked.slice(0,5),[...questions.slice(1),questions[0]].map(q=>q.id));
 const dead = C.submitChapter(C.submitChapter(C.submitChapter(miss,1,'x'),2,'x'),3,'x');
 assert.equal(dead.status,'dead');
 assert.equal(dead.playerHP,0);
 assert.equal(C.submitChapter(dead,4,'x'),dead);
 assert.deepEqual(C.startChapter(questions),start);
-// A chapter with ten or more questions makes a ten-HP monster.
+// Practice rounds ask five questions.
+assert.equal(C.startChapter(questions,{monsterHP:C.roundSize}).monsterHP,5);
+// A chapter with ten or more questions deals ten distinct ones.
 const large = cat.books.flatMap(b=>b.stages.map(s=>[b.id,s.n])).find(([id,n])=>new Set((C.bank(id,n)||[]).map(q=>q.prompt)).size>=12);
 const tenRound = C.draw(...large);
 assert.equal(tenRound.length,10);

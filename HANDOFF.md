@@ -1,7 +1,9 @@
 ## Monsters as lessons, bosses by understanding (2026-12-13)
 
-- A monster draws up to ten distinct questions (at least five) and has that many HP.
-  The player has 4 HP. Practice rounds stay at five questions.
+- Every monster has 10 HP: ten correct answers clear a chapter. The deck holds up to
+  ten distinct questions (at least five); a smaller deck is dealt again in a new order,
+  never opening with the question just answered. The player has 4 HP.
+  Practice rounds stay at five questions.
 - Seals are gone. A field boss is ready when its books hold ten distinct questions;
   55 of 56 field bosses qualify (general algebra groups has eight). Boss HP is
   300/600/1000. Attack = 10 + field understanding (2 per cleared chapter, max 40)

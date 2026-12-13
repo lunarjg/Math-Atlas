@@ -174,39 +174,48 @@ MA.challenge = (() => {
     }
     return result;
   }
-  // A monster takes up to ten correct answers. A chapter with fewer questions uses all of them,
-  // so any chapter with at least five questions stays playable. Practice rounds stay at five.
+  // A monster always takes ten correct answers. The deck holds up to ten distinct questions;
+  // a chapter with fewer (at least five) deals its deck again until the monster falls.
+  // Practice rounds pass monsterHP 5.
   const chapterRules = Object.freeze({ monsterHP: 10, playerHP: 4 });
   const roundSize = 5;
   const ready = (id,n) => (bank(id,n)?.length || 0) >= roundSize;
-  function startChapter(questions, { monsterHP = Math.min(chapterRules.monsterHP, questions.length), playerHP = chapterRules.playerHP } = {}) {
+  function startChapter(questions, { monsterHP = chapterRules.monsterHP, playerHP = chapterRules.playerHP } = {}) {
     if (![monsterHP, playerHP].every(n => Number.isSafeInteger(n) && n > 0) ||
-        questions.length < Math.max(5, monsterHP) ||
+        questions.length < Math.min(roundSize, monsterHP) ||
         new Set(questions.map(q => q.id)).size !== questions.length ||
         new Set(questions.map(q => q.prompt)).size !== questions.length) throw Error('Invalid chapter deck');
-    return { monsterHP, playerHP, queue: questions.slice(), turn: 0, status: 'active' };
+    return { monsterHP, playerHP, deck: questions.slice(), queue: questions.slice(), lap: 1, turn: 0, status: 'active' };
+  }
+  // Never reward memorizing a button position: move the answer to another slot.
+  function reshuffle(question) {
+    if (question.written) return question;
+    const choices = shuffled(question.choices, Math.random);
+    const slot = choices.indexOf(question.answer);
+    if (slot === question.choices.indexOf(question.answer)) {
+      const other = (slot + 1 + Math.floor(Math.random() * (choices.length - 1))) % choices.length;
+      [choices[slot], choices[other]] = [choices[other], choices[slot]];
+    }
+    return {...question, choices};
+  }
+  // Deal the deck again in a new order that does not open with the question just answered.
+  function nextLap(deck, lastId) {
+    const lap = shuffled(deck, Math.random).map(reshuffle);
+    if (lap.length > 1 && lap[0].id === lastId) lap.push(lap.shift());
+    return lap;
   }
   // Turn numbers distinguish a stale click from a later legitimate retry of the same ID.
   function submitChapter(state, turn, input) {
     if (state.status !== 'active' || turn !== state.turn || typeof input !== 'string' || !input.trim()) return state;
-    const [question, ...queue] = state.queue;
+    let [question, ...queue] = state.queue;
     const hit = grade(question, input);
-    if (!hit) {
-      // Keep the same question and answer, but never reward memorizing a button position.
-      if (question.written) queue.push(question);
-      else {
-        const choices = shuffled(question.choices, Math.random);
-        const slot = choices.indexOf(question.answer);
-        if (slot === question.choices.indexOf(question.answer)) {
-          const other = (slot + 1 + Math.floor(Math.random() * (choices.length - 1))) % choices.length;
-          [choices[slot], choices[other]] = [choices[other], choices[slot]];
-        }
-        queue.push({...question, choices});
-      }
-    }
+    // A missed question goes to the back of the queue.
+    if (!hit) queue.push(reshuffle(question));
     const monsterHP = state.monsterHP - Number(hit), playerHP = state.playerHP - Number(!hit);
-    return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome: hit ? 'correct' : 'wrong',
-      status: playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active' };
+    const status = playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active';
+    let lap = state.lap ?? 1;
+    if (status === 'active' && !queue.length) { queue = nextLap(state.deck ?? [question], question.id); lap++ }
+    return { ...state, monsterHP, playerHP, queue, lap, turn: turn + 1, outcome: hit ? 'correct' : 'wrong', status };
   }
   // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
   // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.

@@ -49,10 +49,12 @@ const skipTitle = require('./skip-title.cjs');
     await page.waitForTimeout(490);
     await shot('counter');
     await next();
-    for (let i=0; i<5; i++) {
+    // Ten correct answers fell the monster; the five-question deck is dealt again.
+    for (let i=0; i<10; i++) {
       const q = await answer(page);
-      assert.equal(q.id === missed.id, i===4);
-      assert.equal(await hp('enemy'),'몬스터 HP '+(4-i));
+      if (i<5) assert.equal(q.id === missed.id, i===4);
+      assert.equal(await hp('enemy'),'몬스터 HP '+(9-i));
+      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===9?'victory':'active');
       if (!i) { await page.waitForTimeout(300); await shot('magic') }
       await next();
     }

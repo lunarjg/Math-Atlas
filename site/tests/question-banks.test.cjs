@@ -88,7 +88,7 @@ const PICKS = [
       const dialog = page.getByRole('dialog');
       let why = 0, shuffledSeen = false;
       const prompts = new Set();
-      // A monster has one HP per distinct question, between 5 and 10.
+      // A monster takes ten correct answers from a deck of five to ten distinct questions.
       let turns = 0;
       for (; turns < 10; turns++) {
         const q = await answerTurn(page);
@@ -104,8 +104,8 @@ const PICKS = [
       await dialog.getByRole('button', { name: '확인' }).click();
       if (open) await page.waitForFunction(b => MA.app.map.level.total > b, before);
       const after = await page.evaluate(() => MA.app.map.level.total);
-      check(count === turns && count >= 5 && count <= 10 && why === count && after === before + (open ? target.xp : 0),
-        `${pick.why} (${target.book}/${target.n}): ${count} questions, ${why} explanations, +${after-before} XP`, JSON.stringify({ count, why, before, after }));
+      check(turns === 10 && count >= 5 && count <= 10 && why === turns && after === before + (open ? target.xp : 0),
+        `${pick.why} (${target.book}/${target.n}): ${turns} answers from ${count} questions, ${why} explanations, +${after-before} XP`, JSON.stringify({ count, why, before, after }));
       if (shuffledSeen) results.shuffled = true;
       await page.keyboard.press('Escape');
     }
