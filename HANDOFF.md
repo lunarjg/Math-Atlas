@@ -1,3 +1,12 @@
+## English for prob-intro and combinatorics (2026-12-13)
+
+- Draft PRs #40 (prob-intro, 175) and #41 (combinatorics, 140) merged together. Both were
+  drafts because native tests had not run; here `questions`, `katex`, `math-text`, `english`,
+  `algebra-topology` and the full CI list ran. `katex.test` now loads every English file from
+  `index.html`, so only the two script lines were needed.
+- Every chapter question now has English except one in general-math.
+  `tools/reports/translation-stage0-inventory.json` (from #41) is that PR's snapshot, not live.
+
 ## Bank PRs without conflicts, boss lead question, map labels (2026-12-13)
 
 - Banks #102–#107 merged together (counts recomputed: 7538 registered IDs).
