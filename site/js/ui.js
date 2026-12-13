@@ -18,7 +18,6 @@ MA.ui = (() => {
     quest: ['.kkkkkkkkk..', 'kpppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kpppkkpppk.', '.kppppppppk.', '.kpppkkpppk.', '.kpppkkpppk.', 'kpppppppppk.', '.kkkkkkkkk..'],
     shelf: ['.kkk........', '.krk.kkk....', '.krk.kbk..kk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kwk.kgk', '.krk.kbk.kgk', '.kgk.kbk.kgk', '.krk.kbk.kgk', '.krk.kbk.kgk', 'kkkkkkkkkkkk', 'ks........sk'],
     list: ['............', 'kk.kkkkkkkk.', 'kk.kkkkkkkk.', '............', 'kk.kkkkkk...', 'kk.kkkkkk...', '............', 'kk.kkkkkkkk.', 'kk.kkkkkkkk.', '............', 'kk.kkkkk....', 'kk.kkkkk....'],
-    data: ['kkkkkkkkkkk.', 'kbkwwwwwkbkk', 'kbkwwwkwkbbk', 'kbkwwwkwkbbk', 'kbkkkkkkkbbk', 'kbbbbbbbbbbk', 'kbkkkkkkkkbk', 'kbkwwwwwwkbk', 'kbkwkkkkwkbk', 'kbkwwwwwwkbk', 'kbkwwwwwwkbk', 'kkkkkkkkkkkk'],
     plus: ['............', '.....kk.....', '.....kk.....', '.....kk.....', '.....kk.....', '.kkkkkkkkkk.', '.kkkkkkkkkk.', '.....kk.....', '.....kk.....', '.....kk.....', '.....kk.....', '............'],
     minus: ['............', '............', '............', '............', '............', '.kkkkkkkkkk.', '.kkkkkkkkkk.', '............', '............', '............', '............', '............'],
     fit: ['kkkk....kkkk', 'k..........k', 'k..........k', 'k..........k', '............', '....kkkk....', '....kkkk....', '............', 'k..........k', 'k..........k', 'k..........k', 'kkkk....kkkk'],
@@ -339,22 +338,6 @@ MA.ui = (() => {
         })]),
     ];
   }
-  function data(A) {
-    const lv = A.map.level, cleared = [...A.map.books.values()].filter(b => b.status === 'cleared').length;
-    return [
-      heading(tr('데이터 · Data', 'Data')),
-      A.saveStatus(),
-      h('p', null, tr(`Lv ${lv.level} · 총 ${lv.total} XP · 완주 ${cleared}권`, `Lv ${lv.level} · ${lv.total} XP total · Cleared: ${cleared}`)),
-      h('div', { class: 'row' },
-        h('button', { class: 'px-btn', type: 'button', id: 'resetBtn', onclick: () => A.resetProgress() }, tr('초기화', 'Reset'))),
-      h('h3', null, tr('단축키 · Keys', 'Keyboard shortcuts')),
-      h('p', null, tr('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
-      h('h3', null, tr('표지 · Covers', 'Book covers')),
-      h('p', null, tr('표지 그림이 있는 책은 그 그림을 픽셀화해 쓰고, 없는 책은 시리즈 색조와 분야 문양으로 만든 원본 표지를 씁니다. 출판사 로고는 그리지 않습니다.', 'Where available, books use pixel versions of their covers. Other covers use the series colors and field patterns.')),
-      h('h3', null, tr('글꼴 · Font', 'Font')),
-      h('p', null, 'Galmuri (SIL Open Font License 1.1) — fonts/LICENSE.txt'),
-    ];
-  }
   // ---- friends ----
   const avatarName = a => tr(a.ko, a.key[0].toUpperCase() + a.key.slice(1));
   const avatar = (i, scale = 3) => h('img', { class: 'avatar', src: MA.friends.avatarURL(i, scale), width: String(12 * scale), height: String(14 * scale), alt: '' });
@@ -411,5 +394,5 @@ MA.ui = (() => {
     ];
   }
   const cloakIcon = tint => MA.art.spriteURL(ICONS.cloak,{...PALETTE.day,r:tint,b:tint},3);
-  return { cloakIcon, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, data, friends, compare }, tutorial, KIND, STATUS, coverOf };
+  return { cloakIcon, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, friends, compare }, tutorial, KIND, STATUS, coverOf };
 })();

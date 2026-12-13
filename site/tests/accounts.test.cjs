@@ -180,7 +180,7 @@ async function main() {
       },cloak);
       await equip(alice,'iris');
       await equip(phone,'ember');
-      await phone.click('#btnData');
+      await phone.click('#btnSettings');
       await phone.locator('[data-save-state="conflict"]').waitFor();
       assert.equal((await read(phone)).progress.cloak,'iris','stale phone did not overwrite the desktop');
       await phone.getByRole('button',{name:'기록 선택'}).click();
@@ -205,7 +205,7 @@ async function main() {
         MA.app.setProgress({...p,cleared:{...p.cleared,stewart:{...p.cleared.stewart,'3':9}}});
         await MA.saves.flush();
       });
-      await phone.click('#btnData');
+      await phone.click('#btnSettings');
       await phone.locator('[data-save-state="conflict"]').waitFor();
       await phone.getByRole('button',{name:'기록 선택'}).click();
       await phone.getByRole('button',{name:/둘 다 합치기 ·/}).click();
