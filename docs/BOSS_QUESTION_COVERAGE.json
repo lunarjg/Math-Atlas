@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 6782,
-    "distinctPrompts": 6635,
+    "registeredIds": 6800,
+    "distinctPrompts": 6653,
     "rolesById": {
-      "chapter": 5178,
+      "chapter": 5196,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 5062,
+      "chapter": 5080,
       "shared": 1292,
       "synthesis": 281
     },
@@ -408,7 +408,7 @@
       "id": "ahlfors",
       "field": "complex",
       "totalChapters": 8,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 24,
       "synthesis": 4
     },
