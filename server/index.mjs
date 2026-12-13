@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { createReadStream, existsSync, mkdirSync, realpathSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
@@ -40,6 +41,34 @@ async function body(req, keys, optional = [], maxBytes = 4096) {
   return data;
 }
 
+// Content hashes let a returning browser revalidate with If-None-Match and get a
+// 304 instead of downloading every unchanged file again. Files are immutable within
+// one release, so a tag is kept per path, size and modification time.
+const etags = new Map();
+function etag(key, data) {
+  let tag = etags.get(key);
+  if (!tag) {
+    tag = '"' + createHash('sha256').update(data).digest('base64url').slice(0, 27) + '"';
+    if (etags.size > 2000) etags.clear();
+    etags.set(key, tag);
+  }
+  return tag;
+}
+// A compressing proxy may weaken the tag (W/) or add an encoding suffix; both still name this content.
+function fresh(req, tag) {
+  const wanted = req.headers['if-none-match'];
+  if (typeof wanted !== 'string') return false;
+  const core = tag.slice(1, -1);
+  return wanted.split(',').some(t => {
+    t = t.trim().replace(/^W\//, '').replace(/^"|"$/g, '').replace(/-(?:gzip|zstd|br)$/, '');
+    return t === '*' || t === core;
+  });
+}
+function notModified(res, headers) {
+  res.writeHead(304, headers);
+  res.end();
+}
+
 async function staticPage(req,res,path) {
   if (path === '/') path='/index.html';
   if (!STATIC.test(path) || !['GET','HEAD'].includes(req.method)) throw new HttpError(404, '페이지를 찾을 수 없어요.');
@@ -50,14 +79,18 @@ async function staticPage(req,res,path) {
     info=await stat(filename);
   } catch { throw new HttpError(404,'페이지를 찾을 수 없어요.'); }
   if (!info.isFile()) throw new HttpError(404,'페이지를 찾을 수 없어요.');
+  const key = filename + '|' + info.size + '|' + info.mtimeMs;
   // The page says it came from the account server, so only such pages check sessions on their own.
   if (path === '/index.html') {
     const page = Buffer.from((await readFile(filename,'utf8')).replace(/<html\b/,'<html data-host="server"'));
-    res.writeHead(200, {'Content-Type': TYPES['.html'], 'Content-Length': page.length, 'Cache-Control': 'no-cache'});
+    const headers = {'Cache-Control': 'no-cache', 'ETag': etag(key, page)};
+    if (fresh(req, headers.ETag)) return notModified(res, headers);
+    res.writeHead(200, {...headers, 'Content-Type': TYPES['.html'], 'Content-Length': page.length});
     return res.end(req.method==='HEAD' ? undefined : page);
   }
-  res.writeHead(200, {'Content-Type': TYPES[extname(filename)], 'Content-Length': info.size,
-    'Cache-Control': 'no-cache' });
+  const headers = {'Cache-Control': 'no-cache', 'ETag': etags.get(key) ?? etag(key, await readFile(filename))};
+  if (fresh(req, headers.ETag)) return notModified(res, headers);
+  res.writeHead(200, {...headers, 'Content-Type': TYPES[extname(filename)], 'Content-Length': info.size});
   if (req.method==='HEAD') return res.end();
   await pipeline(createReadStream(filename),res);
 }

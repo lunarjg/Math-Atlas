@@ -422,3 +422,25 @@ test('nicknames that only look alike cannot be reserved twice',async t=>{
   assert.equal((await send('POST','/api/nickname',{nick:'πfan'})).data.available,true);
   assert.equal((await claim('수학 ACE 2')).status,200);
 });
+
+test('static files carry content tags so returning browsers get 304 instead of the whole file',async t=>{
+  const {send}=await fixture(t);
+  for (const path of ['/js/main.js','/','/style.css']) {
+    const first=await send('GET',path);
+    assert.equal(first.status,200);
+    const tag=first.headers.etag;
+    assert.match(tag,/^"[\w-]{27}"$/,path);
+    assert.equal(first.headers['cache-control'],'no-cache');
+    const again=await send('GET',path,undefined,'',{'if-none-match':tag});
+    assert.equal(again.status,304,path);
+    assert.equal(again.raw,'');
+    assert.equal(again.headers.etag,tag);
+    // A compressing proxy may forward a weakened or suffixed tag.
+    assert.equal((await send('GET',path,undefined,'',{'if-none-match':'W/'+tag.slice(0,-1)+'-gzip"'})).status,304);
+    assert.equal((await send('HEAD',path,undefined,'',{'if-none-match':tag})).status,304);
+    assert.equal((await send('GET',path,undefined,'',{'if-none-match':'"stale"'})).status,200);
+  }
+  const page=await send('GET','/');
+  assert.match(page.raw,/data-host="server"/);
+  assert.notEqual(page.headers.etag,(await send('GET','/js/main.js')).headers.etag);
+});

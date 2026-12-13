@@ -13,13 +13,20 @@ for (const file of listed) require('../js/'+file);
 const E=MA.quizEnglish;
 assert.deepEqual(E.problems(),[],'stale or invalid English rows:\n'+E.problems().slice(0,20).map(x=>x.id+' '+x.reason).join('\n'));
 const {total,english}=E.counts();
-// A stale row is skipped without hiding the rows after it.
-const [a,b]=MA.challenge.allQuestions().filter(q=>!E.has(q)&&q.choices.length===0);
-E.register({
+// Test the same registry implementation in isolation so this check still works
+// when fewer than two real written questions remain untranslated.
+const vm=require('node:vm');
+const a={id:'fixture.stale',prompt:'Original prompt',why:'Original reason',choices:[]};
+const b={id:'fixture.fresh',prompt:'Original prompt',why:'Original reason',choices:[]};
+const fixture={challenge:{allQuestions:()=>[a,b]}};
+const registryPath=path.join(__dirname,'../js/quiz-english.js');
+vm.runInNewContext(fs.readFileSync(registryPath,'utf8'),{MA:fixture,console},{filename:registryPath});
+const F=fixture.quizEnglish;
+F.register({
   [a.id]:{source:[a.prompt+' (edited)',a.why],en:['Stale prompt','Stale reason']},
   [b.id]:{source:[b.prompt,b.why],en:['Fresh prompt','Fresh reason']}
 });
-assert.equal(E.has(a),false);
-assert.equal(E.get(b,'prompt',b.prompt,true),'Fresh prompt');
-assert.deepEqual(E.problems().map(x=>x.reason),['stale source text']);
+assert.equal(F.has(a),false);
+assert.equal(F.get(b,'prompt',b.prompt,true),'Fresh prompt');
+assert.deepEqual(Array.from(F.problems(),x=>x.reason),['stale source text']);
 console.log('PASS english files',listed.length-1,{total,english});
