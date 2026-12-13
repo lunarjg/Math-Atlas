@@ -20,6 +20,18 @@ function check(ok, name, detail = '') {
 // Chapters from different batches: a tutorial book, the core banks, a written answer, the
 // applied batch and the standard-definition batches. Picked by what they contain, not by ID.
 const EXPECTED_CHAPTERS = [
+  ['rca', 2],
+  ['rca', 6],
+  ['massey', 3],
+  ['massey', 10],
+  ['dieck', 5],
+  ['dieck', 6],
+  ['matsumura', 3],
+  ['matsumura', 4],
+  ['stein-c', 4],
+  ['stein-c', 6],
+  ['cartan-af', 1],
+  ['cartan-af', 4],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],
