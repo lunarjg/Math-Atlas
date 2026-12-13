@@ -710,6 +710,10 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .field-step .px-link { padding:6px 0 0; font:inherit; font-size:.94rem; text-decoration:underline; min-height:32px }
 #panel h4 { font: .94rem/1.4 var(--bold); margin: 10px 0 2px }
 .boss-what { margin:4px 0 }
-.field-info { margin-top:14px; border-top:2px solid var(--ink) }
-.field-info > summary { cursor:pointer; padding:12px 2px; min-height:44px; font-family:var(--bold) }
-.field-books > summary { cursor:pointer; padding:12px 2px; min-height:44px; font-family:var(--bold) }
+.field-tabs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:10px 0 4px }
+.field-tabs button { min-height:44px; padding:4px 2px; font-size:clamp(13px,3.6vw,16px) }
+.field-tabs [aria-selected=true] { background:var(--ink); color:var(--paper); border-image:none }
+.field-view > :first-child { margin-top:8px }
+.field-view .boss-panel { margin-top:0 }
+/* Keep the phone sheet the same height across region tabs so it does not jump. */
+@media (max-width: 700px) { body:not(.at-hub) #panel:has(.field-tabs) { height: 62dvh } }

@@ -63,6 +63,7 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await page.locator('[data-study]').count(),0);
     assert.match(await page.locator('.stage').first().innerText(),/Update Soon/);
     await page.evaluate(() => MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     const card = id => page.locator('[data-boss="'+id+'"]');
     const field = 'field.calculus', area = 'continent.tutorial';
     assert.equal(await card(area).locator('button').count(),0);
@@ -103,6 +104,7 @@ const skipTitle = require('./skip-title.cjs');
       return Object.hasOwn(MA.settings.prefs,'bossSeconds');
     }),false);
     await page.evaluate(() => MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     const unlock=page.locator('#toasts .toast').filter({hasText:'새 지역 개방'});
     let firstField=true;
     for (const [id, bonus] of [[field,100],[field,100]]) {
@@ -169,6 +171,7 @@ const skipTitle = require('./skip-title.cjs');
       A.setProgress({...A.progress,bossWins:fields.map(k=>'field.'+k)});
       A.openField('calculus');
     });
+    await page.click('[data-field-tab=boss]');
     await enter(area);
     const islandPrompts=new Set();
     for(let i=1;i<=39;i++) {

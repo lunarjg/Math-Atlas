@@ -316,7 +316,6 @@ MA.battleUI = (() => {
     const area = MA.world.areasFor(A.cat).find(a => a.fields.includes(key));
     const info = (kind, id) => MA.bosses.inspect(A.cat, A.progress, kind, id);
     return h('section', {class:'boss-panel', id:'fieldBosses'},
-      h('h3', null, tr('보스', 'Bosses')),
       h('p', {class:'setting-help'}, tr('분야 보스 → 대륙 보스 → 최종 보스 순서로 열려요. 보유 ', 'Field boss → continent boss → final boss. Balance ') + rewardText(A.map.wallet)),
       card(A, info('field', key), tr('분야 보스', 'Field boss')),
       card(A, info('continent', area.key), tr('대륙 보스 · ', 'Continent boss · ') + tr(area.ko, area.en)),

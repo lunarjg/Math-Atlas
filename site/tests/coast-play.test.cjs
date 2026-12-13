@@ -32,7 +32,11 @@ const answer=require('./answer-turn.cjs');
       },key);
       const practice=p.locator('[data-practice="'+key+'"]');
       await practice.waitFor();
-      if(key==='basic-analysis') assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/도전 가능/);
+      if(key==='basic-analysis') {
+        await p.click('[data-field-tab=boss]');
+        assert.match(await p.locator('[data-boss="field.basic-analysis"] summary').first().innerText(),/도전 가능/);
+        await p.click('[data-field-tab=guide]');
+      }
       await practice.click();
       const formats=new Set(),topics=new Set();
       for (let i=0;i<5;i++) {
@@ -60,6 +64,7 @@ const answer=require('./answer-turn.cjs');
       const roll=MA.loot.roll;
       MA.loot.roll=(cat,p,source)=>roll(cat,p,source,()=>0);
     });
+    await p.click('[data-field-tab=boss]');
     const card=p.locator('[data-boss="field.combinatorics"]');
     await card.locator('summary').first().click();
     await card.locator('button').click();

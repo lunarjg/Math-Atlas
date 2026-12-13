@@ -74,6 +74,7 @@ const answer=require('./answer-turn.cjs');
     await shot('lobby');
     await page.click('#hubExplore');
     await page.evaluate(()=>MA.app.openField('calculus'));
+    await page.click('[data-field-tab=boss]');
     await page.click('[data-boss="field.calculus"] > summary');
     await page.click('[data-boss="field.calculus"] > button');
     await next();
