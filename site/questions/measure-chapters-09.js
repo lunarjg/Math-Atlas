@@ -238,3 +238,24 @@ MA.challenge.registerTopic("me09.steinr.ch07",[
   }
 ]);
 MA.challenge.assignTopics("stein-r",7,["me09.steinr.ch07"]);
+// Boss roles for this bank's questions (see boss-classification.js).
+(MA.bossRoles ||= []).push({ chapterOnly: [
+    "me09.steinr.ch05.q01",
+    "me09.steinr.ch05.q02",
+    "me09.steinr.ch05.q03",
+    "me09.steinr.ch05.q04",
+    "me09.steinr.ch05.q05",
+    "me09.steinr.ch05.q06",
+    "me09.steinr.ch05.q07",
+    "me09.steinr.ch05.q08",
+    "me09.steinr.ch05.q09",
+    "me09.steinr.ch07.q01",
+    "me09.steinr.ch07.q02",
+    "me09.steinr.ch07.q03",
+    "me09.steinr.ch07.q04",
+    "me09.steinr.ch07.q05",
+    "me09.steinr.ch07.q06",
+    "me09.steinr.ch07.q07",
+    "me09.steinr.ch07.q08",
+    "me09.steinr.ch07.q09"
+  ] });

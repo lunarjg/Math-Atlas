@@ -185,6 +185,8 @@ MA.bosses = (() => {
     const rank = q => q.difficulty===3 ? 3 : MA.bossQuestions.eligibility(q.id).role==='synthesis' ? 2 : 1;
     const order = list => kind==='field' ? fresh(list).sort((a,b) => rank(b)-rank(a)) : fresh(list);
     const pools = shuffle(info.books.map(b => ({bookId:b.id, items:order(MA.bossQuestions.bookPool(b))})).filter(p => p.items.length));
+    // A field boss opens with its hardest question: books led by a harder one deal first.
+    if (kind==='field') pools.sort((a,b) => rank(b.items[0])-rank(a.items[0]));
     // Deal one question per book in turn so every book is represented early in the deck.
     const used = new Set(), deck = [], limit = kind==='field' ? 60 : 80;
     for (let round = 0; deck.length < limit && pools.some(p => p.items.length > round); round++) {

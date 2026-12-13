@@ -673,24 +673,6 @@ const M={
     "cx13.brown.ch12.q07",
     "cx13.brown.ch12.q08",
     "cx13.brown.ch12.q09",
-    "me09.steinr.ch05.q01",
-    "me09.steinr.ch05.q02",
-    "me09.steinr.ch05.q03",
-    "me09.steinr.ch05.q04",
-    "me09.steinr.ch05.q05",
-    "me09.steinr.ch05.q06",
-    "me09.steinr.ch05.q07",
-    "me09.steinr.ch05.q08",
-    "me09.steinr.ch05.q09",
-    "me09.steinr.ch07.q01",
-    "me09.steinr.ch07.q02",
-    "me09.steinr.ch07.q03",
-    "me09.steinr.ch07.q04",
-    "me09.steinr.ch07.q05",
-    "me09.steinr.ch07.q06",
-    "me09.steinr.ch07.q07",
-    "me09.steinr.ch07.q08",
-    "me09.steinr.ch07.q09",
     "at13.botttu.ch02.q01",
     "at13.botttu.ch02.q02",
     "at13.botttu.ch02.q03",
@@ -7702,7 +7684,10 @@ const M={
   "heldAliases": []
 };
 const roles=new Map();
-for(const [role,ids] of [['chapter',M.chapterOnly],['shared',M.sharedBoss],['synthesis',M.synthesis]]) for(const id of ids){if(roles.has(id))throw Error('Repeated role '+id);roles.set(id,role);}
+// A bank file may declare the roles of its own questions instead of listing them here:
+// (MA.bossRoles ||= []).push({ chapterOnly: [...], sharedBoss: [...], synthesis: [...] }).
+const declared=(MA.bossRoles||[]).map(r=>({chapterOnly:[],sharedBoss:[],synthesis:[],...r}));
+for(const [role,key] of [['chapter','chapterOnly'],['shared','sharedBoss'],['synthesis','synthesis']]) for(const ids of [M[key],...declared.map(r=>r[key])]) for(const id of ids){if(roles.has(id))throw Error('Repeated role '+id);roles.set(id,role);}
 const eligibility=id=>{const role=roles.get(id)??'unclassified';return Object.freeze({role,eligibleFor:Object.freeze(role==='shared'||role==='synthesis'?['chapter','fieldBoss','continentBoss']:['chapter']),reviewStatus:role==='unclassified'?'unclassified':role==='chapter'?'chapter-only-provisional':'candidate-self-screened',canonicalId:Object.hasOwn(M.alias,id)?M.alias[id]:id});};
 const isCandidate=q=>['shared','synthesis'].includes(eligibility(q.id).role);
 function bookPool(book){const m=new Map();for(const s of book.stages??[])for(const q of MA.challenge.bank(book.id,s.n)??[]){if(isCandidate(q)){const key=eligibility(q.id).canonicalId;if(!m.has(key))m.set(key,q);}}return [...m.values()];}

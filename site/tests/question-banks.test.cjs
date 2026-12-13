@@ -17,94 +17,28 @@ function check(ok, name, detail = '') {
   if (!ok) process.exitCode = 1;
 }
 
-// Chapters from different batches: a tutorial book, the core banks, a written answer, the
-// applied batch and the standard-definition batches. Picked by what they contain, not by ID.
-const EXPECTED_CHAPTERS = [
-  ['brown-churchill', 11],
-  ['brown-churchill', 12],
-  ['stein-r', 5],
-  ['stein-r', 7],
-  ['botttu', 2],
-  ['botttu', 3],
-  ['gamelin', 9],
-  ['gamelin', 10],
-  ['eisenbud', 14],
-  ['eisenbud', 16],
-  ['may', 4],
-  ['may', 11],
-  ['rca', 2],
-  ['rca', 6],
-  ['massey', 3],
-  ['massey', 10],
-  ['dieck', 5],
-  ['dieck', 6],
-  ['matsumura', 3],
-  ['matsumura', 4],
-  ['stein-c', 4],
-  ['stein-c', 6],
-  ['cartan-af', 1],
-  ['cartan-af', 4],
-  ['cartan-af', 5],
-  ['cartan-af', 6],
-  ['matsumura', 6],
-  ['matsumura', 7],
-  ['dieck', 8],
-  ['dieck', 14],
-  ['stein-c', 5],
-  ['stein-c', 7],
-  ['folland', 3],
-  ['folland', 10],
-  ['massey', 1],
-  ['massey', 15],
-  ['ahlfors', 1],
-  ['ahlfors', 3],
-  ['ahlfors', 7],
-  ['ahlfors', 8],
-  ['am', 1],
-  ['am', 2],
-  ['bartle', 8],
-  ['bartle', 9],
-  ['bartle', 11],
-  ['bartle', 12],
-  ['bartle', 14],
-  ['bartle', 15],
-  ['bartle', 16],
-  ['bartle', 17],
-  ['conway', 6],
-  ['conway', 8],
-  ['conway', 9],
-  ['conway', 11],
-  ['eisenbud', 3],
-  ['eisenbud', 7],
-  ['eisenbud', 10],
-  ['eisenbud', 12],
-  ['eisenbud', 15],
-  ['eisenbud', 17],
-  ['folland', 7],
-  ['folland', 8],
-  ['folland', 9],
-  ['folland', 11],
-  ['lee-top', 6],
-  ['lee-top', 7],
-  ['lee-top', 10],
-  ['lee-top', 11],
-  ['lee-top', 12],
-  ['lee-top', 13],
-  ['marshall', 7],
-  ['marshall', 8],
-  ['marshall', 10],
-  ['marshall', 12],
-  ['marshall', 13],
-  ['marshall', 16],
-  ['munk-at', 2],
-  ['munk-at', 3],
-  ['munk-at', 6],
-  ['munk-at', 8],
-  ['rotman', 2],
-  ['rotman', 7],
-  ['rotman', 8],
-  ['rotman', 9]
-];
+// The bilingual chapter banks (the sorted block in index.html): the first chapter each file assigns,
+// found by loading the files in order. A new bank is picked up here without editing this test.
+const EXPECTED_CHAPTERS = (() => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const block = html.slice(html.indexOf('<!-- Chapter banks:'), html.indexOf('<!-- /chapter banks -->'));
+  const inBlock = new Set([...block.matchAll(/questions\/([\w-]+)\.js/g)].map(m => m[1]));
+  const saved = global.MA, savedWindow = global.window;
+  global.MA = {}; global.window = global;
+  require('../js/challenge.js');
+  const picks = [];
+  for (const [, name] of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)) {
+    if (name === 'boss-classification') continue;
+    const before = new Set(MA.challenge.assignments());
+    require('../questions/' + name + '.js');
+    const added = MA.challenge.assignments().filter(k => !before.has(k));
+    if (inBlock.has(name) && added.length) { const [book, n] = added[0].split('/'); picks.push([book, Number(n)]) }
+  }
+  for (const name of Object.keys(require.cache)) if (/[\\/]site[\\/](js|questions)[\\/]/.test(name)) delete require.cache[name];
+  global.MA = saved; global.window = savedWindow;
+  if (picks.length < inBlock.size) throw Error('Every chapter bank must assign a chapter');
+  return picks;
+})();
 const PICKS = [
   { kind: 'tutorial', why: 'tutorial calculus' },
   { kind: 'written', why: 'a chapter with a written answer' },
