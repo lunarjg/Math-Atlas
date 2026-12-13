@@ -22,6 +22,8 @@ function check(ok, name, detail = '') {
 const EXPECTED_CHAPTERS = [
   ['rca', 2],
   ['rca', 6],
+  ['massey', 3],
+  ['massey', 10],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],
