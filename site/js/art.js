@@ -12,7 +12,7 @@ MA.art = (() => {
     ink: 0x3b2412, inkSoft: 0x6e4a2a, inkFaint: 0xa8875a, red: 0xa8321e, redSoft: 0xc8644a, gold: 0xc89a3a, lake: 0x6a7a80, green: 0x5f7f3a, tree: 0xc9c58e,
   };
   const NIGHT = {
-    paper: 0x5e442a, paperSea: 0x4a331e, light: 0x6c4e32, grainDark: 0x4a3420, grainLight: 0x684a2e, stain: 0x3e2a18, burn: 0x1a1008, desk: 0x120b06,
+    paper: 0x725436, paperSea: 0x553b23, light: 0x82623f, grainDark: 0x5a412a, grainLight: 0x7c5c3a, stain: 0x4a3420, burn: 0x1a1008, desk: 0x120b06,
     ink: 0xf0dcb0, inkSoft: 0xc8a878, inkFaint: 0x8a6e4a, red: 0xe0644a, redSoft: 0xb85a40, gold: 0xe8c060, lake: 0x9aa8a8, green: 0xa8c080, tree: 0x6a6038,
   };
   // Era identity: border tint for the hand-coloured province edges and the settlement roof accent.
