@@ -120,28 +120,48 @@ MA.battleUI = (() => {
     const g = {q, given, correct:outcome === 'correct'};
     const won = state.status === 'victory', active = state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
-    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('게임 오버', 'Game over')
+    const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('패배', 'Defeat')
       : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
       : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
+    const review = h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
+        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
+        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.q.written ? g.given.trim() || '—' : MA.mathText.render(shown(g.q,'choice',g.given || '—')))),
+        h('p', null, tr('정답: ', 'Answer: '), h('strong', { 'data-raw-answer': g.q.answer }, g.q.written ? MA.mathText.renderAnswer(g.q) : MA.mathText.render(shown(g.q,'choice',g.q.answer)))),
+        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(shown(g.q,'why',g.q.why))));
+    // A defeat dims the screen to a single word. The last question stays one tap away.
+    if (state.status === 'dead') return dialog(tr('패배', 'Defeat'),
+      h('div', {class:'quiz-review defeat-screen', 'data-result':'dead'},
+        h('p', {class:'defeat-title', 'aria-hidden':'true'}, tr('패배', 'Defeat')),
+        h('p', {class:'defeat-note', role:'status'}, tr('내 HP가 0이 되었어요. 이전에 얻은 진도와 보상은 그대로예요.', 'Your HP reached 0. Earlier progress and rewards are kept.')),
+        h('details', {class:'defeat-review'}, h('summary', null, tr('마지막 문제 보기', 'Show the last question')), review)),
+      [action(tr('다시 도전','Try again')), leave()],
+      (box) => {
+        // Hold both choices briefly so a double tap on the last answer cannot pick one.
+        const controls = box.querySelectorAll('[data-dialog]');
+        box.tabIndex = -1;
+        box.focus({preventScroll:true});
+        controls.forEach(button => button.disabled = true);
+        setTimeout(() => {
+          if (!box.isConnected) return;
+          controls.forEach(button => button.disabled = false);
+          if (document.activeElement === box) controls[0].focus({preventScroll:true});
+        }, 700);
+      });
     const body = h('div', {class:'quiz-review', 'data-result':state.status}, stats(state), reveal(arena.canvas,prize?.items),
       h('p', {role:'status'}, result + ' · ' + damage, state.last?.critical ? tr(' · 치명타!', ' · Critical!') : null),
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
       state.bossId && active && !g.correct ? tr('틀린 문제는 덱이 한 바퀴 돈 뒤 다시 나와요.', 'Missed questions return after the deck comes round.') : null,
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
-      h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
-        h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
-        g.correct ? null : h('p', null, tr('내 답: ', 'Your answer: '), h('span', null, g.q.written ? g.given.trim() || '—' : MA.mathText.render(shown(g.q,'choice',g.given || '—')))),
-        h('p', null, tr('정답: ', 'Answer: '), h('strong', { 'data-raw-answer': g.q.answer }, g.q.written ? MA.mathText.renderAnswer(g.q) : MA.mathText.render(shown(g.q,'choice',g.q.answer)))),
-        h('p', { class: 'quiz-why' }, tr('해설: ', 'Why: '), MA.mathText.render(shown(g.q,'why',g.q.why)))));
+      review);
     return dialog(title, body, won ? [action(tr('확인','OK'))] :
       [leave(), action(active ? tr('다음 문제','Next question') : tr('다시 도전','Try again'))],
       (box, close) => {
         box.scrollTop = 0;
         const controls = box.querySelectorAll('[data-dialog]');
-        const primary = box.querySelector('[data-dialog=true]');
+        const primary = box.querySelector('.px-btn.primary');
         // Hold both actions through the second tap of a double-click or Enter pair.
         box.tabIndex = -1;
         box.focus({preventScroll:true});
@@ -289,11 +309,11 @@ MA.battleUI = (() => {
       h('p', {class:'setting-help'}, tr('이 지역 몬스터(장)를 잡을수록 분야 이해도가 올라요.', 'Clearing chapters (monsters) here raises field understanding.')));
   }
   function card(A, info, title) {
-    const {kind, ready, won, books, pendingFields, incomplete} = info;
+    const {kind, ready, won, books, pendingFields, pendingContinents} = info;
     const label = won ? tr('처치 완료','Defeated') : ready ? tr('도전 가능','Ready') : !info.covered ? tr('준비 중','Coming soon') : tr('잠김','Locked');
     const what = kind==='field' ? tr('이 지역 책 '+books.length+'권에서 문제가 나와요.','Questions come from the '+books.length+' books in this region.')
       : kind==='continent' ? tr('이 대륙의 분야 보스를 모두 이기면 열려요.','Opens once every field boss on this continent is defeated.')
-      : tr('모든 책의 모든 장을 깨면 열려요.','Opens once every chapter of every book is cleared.');
+      : tr('모든 대륙 보스를 이기면 열려요.','Opens once every continent boss is defeated.');
     const stats = MA.bosses.power(A.cat, A.progress, kind, info.key), hp = MA.combat.bossHP[kind];
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
@@ -304,7 +324,7 @@ MA.battleUI = (() => {
       attackBreakdown(stats),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
-      kind === 'final' ? h('p', null, tr('모든 책 완주 필요 · 미완주 ', 'Clear every book · Remaining ') + incomplete.length + '/' + books.length) : null,
+      kind === 'final' && pendingContinents.length ? h('p', null, tr('미처치 대륙 ', 'Undefeated continents ') + pendingContinents.map(a => tr(a.ko, a.en)).join(', ')) : null,
       info.count < info.minimum ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/' + info.minimum) : null,
 
       ready ? h('button', {class:'px-btn primary', type:'button', onclick:() => battle(A, info, title)},

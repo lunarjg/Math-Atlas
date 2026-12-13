@@ -136,11 +136,13 @@ assert.equal(B.encounter(cat,p,'final',null,60),null);
 const sample = game.prepare({...cat.raw,books:cat.raw.books.filter(b=>b.id==='diestel-graph')});
 const one = sample.books[0];
 let reading = game.empty();
-for (const stage of one.stages) {
-  assert.equal(B.inspect(sample,reading,'final').ready,false);
-  reading = game.clearStage(reading,one,stage.n);
-}
+// The final boss waits for every continent boss, not for every chapter.
+const sampleFinal=B.inspect(sample,reading,'final');
+assert.equal(sampleFinal.ready,false);
+assert.deepEqual(sampleFinal.pendingContinents.map(a=>a.key),MA.world.areasFor(sample).filter(a=>a.fields.includes(one.primary)).map(a=>a.key));
+reading={...reading,bossWins:sampleFinal.pendingContinents.map(a=>'continent.'+a.key)};
 assert.equal(B.inspect(sample,reading,'final').ready,true);
+assert.ok(B.inspect(sample,reading,'final').incomplete.length>0,'unplayed chapters do not block the final boss');
 play({id:'final',books:1,covered:true},reading,sample);
 console.log('PASS short pools, chapter HP, retries, duplicate inputs, all boss scopes, final gate, persisted first wins');
 

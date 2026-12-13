@@ -370,6 +370,9 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   assert.equal((await put(data,b.cookie)).status,403);
   assert.equal((await put({...data,progress:{...progress,friends:[]}})).status,400);
   assert.equal((await put({...data,progress:{...progress,cleared:{leon:{1:-1}}}})).status,400);
+  // Recently seen question IDs are optional, strings only and at most 1000.
+  assert.equal((await put({...data,progress:{...progress,seen:[1]}})).status,400);
+  assert.equal((await put({...data,progress:{...progress,seen:Array.from({length:1001},(_,i)=>'q'+i)}})).status,400);
   assert.equal((await put(data)).data.revision,1);
   assert.equal((await put(data)).data.revision,1);
   assert.equal((await read(b.cookie)).data.progress,null);
@@ -380,13 +383,16 @@ test('private saves survive restart, reject stale revisions, mixed accounts and 
   assert.equal((await put(data)).status,409);
   assert.equal((await put({...data,progress:{...progress,title:'x'.repeat(524288)}})).status,413);
   // A long-running save (hundreds of cleared chapters) is far above the 4 KB limit of other requests.
-  const big={...progress,cleared:Object.fromEntries(Array.from({length:900},(_,i)=>['book'+i,{1:20,2:20}]))};
+  // A save with 900 cleared books and the full 1000 recently seen question IDs.
+  const big={...progress,cleared:Object.fromEntries(Array.from({length:900},(_,i)=>['book'+i,{1:20,2:20}])),
+    seen:Array.from({length:1000},(_,i)=>'calc.limits.question-'+i)};
   assert.ok(JSON.stringify(big).length>16384);
   const large=await put({...data,revision:2,progress:big});
   assert.equal(large.status,200);
   assert.equal(large.data.revision,3);
   const savedLarge=(await read(a.cookie)).data;
   assert.deepEqual(savedLarge.progress.cleared,big.cleared);
+  assert.deepEqual(savedLarge.progress.seen,big.seen);
   assert.ok(saved.revision<savedLarge.revision);
   await f.stop();
   f=await fixture(t,database);

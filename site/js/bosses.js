@@ -160,13 +160,17 @@ MA.bosses = (() => {
     const wins = progress.bossWins || [];
     const pendingFields = kind === 'continent' ? fields.filter(f => !wins.includes(fieldId(f))) : [];
     const incomplete = books.filter(b => b.stages.some(s => !(s.n in (progress.cleared[b.id] || {}))));
+    // The final boss opens once every continent with books has fallen. Chapters still
+    // waiting for questions do not block it.
+    const continents = kind === 'final' ? MA.world.areasFor(cat).filter(a => books.some(b => a.fields.includes(b.primary))) : [];
+    const pendingContinents = continents.filter(a => !wins.includes('continent.' + a.key));
     const empty = books.filter(b => !MA.bossQuestions.bookPool(b).length).map(b => b.id);
     const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
     const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;
     const covered = books.length > 0 && count >= minimum;
     const ready = covered && (kind !== 'continent' || MA.combat.continentReady(fields.map(fieldId), wins))
-      && (kind !== 'final' || !incomplete.length);
-    return {kind, key, bossId, books, fields, pendingFields, empty, count, minimum, incomplete, covered, ready,
+      && (kind !== 'final' || (continents.length > 0 && !pendingContinents.length));
+    return {kind, key, bossId, books, fields, pendingFields, pendingContinents, empty, count, minimum, incomplete, covered, ready,
       won: wins.includes(bossId)};
   }
 

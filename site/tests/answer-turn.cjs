@@ -17,7 +17,8 @@ module.exports = async function answerTurn(page, correct = true, override) {
     await radios.nth(values.findIndex(v => (v === q.answer) === correct)).check();
   }
   await submit.click();
-  await page.locator('.quiz-review .quiz-why').waitFor();
+  // On the defeat screen the explanation is folded away, so wait for it to exist.
+  await page.locator('.quiz-review .quiz-why').waitFor({state:'attached'});
   assert.equal(await page.locator('.quiz-result').getAttribute('data-correct'), String(correct));
   return q;
 };

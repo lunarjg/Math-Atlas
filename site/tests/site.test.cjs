@@ -144,7 +144,11 @@ async function lookAt(page, key, z) {
     }
     check(await quiz.locator('[data-result=dead]').isVisible() && await total(page) === xp0,
       'four wrong answers end the battle without changing XP');
-    await quiz.getByRole('button', { name: '다시 도전' }).click();
+    check(await quiz.locator('.defeat-title').isVisible() && JSON.stringify(await quiz.locator('.row button').allInnerTexts()) === JSON.stringify(['다시 도전', '나가기']),
+      'a defeat dims the screen and offers retry on the left, leave on the right');
+    await quiz.getByRole('button', { name: '나가기' }).click();
+    check(!await quiz.count() && await total(page) === xp0, 'leaving after a defeat returns to the map');
+    await page.click('[data-stage="3"]');
     let turns = 0;
     for (; turns < 10; turns++) {
       await answerTurn(page);

@@ -136,7 +136,8 @@ async function main() {
     await alice.locator('#nextNickname').waitFor();
     assert.equal(await alice.evaluate(()=>MA.accounts.currentUser().nick),'Synthetic Alice');
     const autoPromise=alice.waitForResponse(r=>r.url().endsWith('/api/profile') && r.request().method()==='PUT');
-    await alice.evaluate(()=>MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1)));
+    // Drawing a round records the questions as seen, as a real battle does.
+    await alice.evaluate(()=>{MA.challenge.drawForPlayer('stewart',1);MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1))});
     const auto=await autoPromise;
     assert.equal(auto.request().postDataJSON().share,undefined);
     assert.equal(auto.request().postDataJSON().nick,'Synthetic Alice');
@@ -174,6 +175,11 @@ async function main() {
       await phone.goto(origin);
       await phone.locator('body[data-ready]').waitFor({timeout:90000});
       assert.deepEqual(await phone.evaluate(()=>MA.app.progress.cleared),saved.progress.cleared);
+      // Questions seen on the desktop count as recently seen on the phone too.
+      assert.ok(saved.progress.seen.length>0);
+      const phoneSeen=await phone.evaluate(()=>MA.challenge.history());
+      assert.ok(saved.progress.seen.every(id=>phoneSeen.includes(id)),'question history follows the account');
+      assert.equal(await phone.evaluate(()=>'seen' in MA.app.progress),false,'history stays out of game progress');
       const equip=async(page,cloak)=>page.evaluate(async cloak=>{
         MA.app.setProgress({...MA.app.progress,cloak});
         await MA.saves.flush();
@@ -213,6 +219,8 @@ async function main() {
       await phone.evaluate(()=>MA.saves.flush());
       const merged=(await read(phone)).progress;
       assert.deepEqual([merged.cleared.stewart['2'],merged.cleared.stewart['3'],merged.cloak],[7,9,'lake'],'merge keeps both clears');
+      // Merged history: questions seen only on the server come first (older), this device's last.
+      assert.deepEqual(await phone.evaluate(()=>MA.saves.merge({cleared:{},seen:['b','c']},{cleared:{},seen:['a','b']}).seen),['a','b','c']);
       await phone.close();
     }
     await alice.click('#panelClose');

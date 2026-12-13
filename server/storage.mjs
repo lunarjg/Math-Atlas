@@ -204,7 +204,7 @@ export function openStore(filename, registrationMode = 'public') {
     const record=o=>o && typeof o==='object' && !Array.isArray(o);
     const strings=a=>Array.isArray(a) && a.every(s=>typeof s==='string' && s.length<=200);
     const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
-      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar'];
+      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar','seen'];
     if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
         Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
         !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
@@ -212,7 +212,9 @@ export function openStore(filename, registrationMode = 'public') {
         !record(p.started) || !Object.values(p.started).every(v=>typeof v==='boolean') ||
         ['announced','warned','bossWins','relics','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
         ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
-        (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255) {
+        (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255 ||
+        // Recently seen question IDs, so another device avoids repeating them.
+        (p.seen!=null && (!strings(p.seen) || p.seen.length>1000))) {
       throw new HttpError(400,'진행 기록을 확인해 주세요.');
     }
     const encoded=JSON.stringify(p);

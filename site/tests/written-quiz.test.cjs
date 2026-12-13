@@ -82,6 +82,11 @@ const skipTitle=require('./skip-title.cjs');
     await answerTurn(page,false); await grade.click();
     await answerTurn(page,false); await grade.click();
     await answerTurn(page,false);
+    // The defeat screen offers a retry; the last question is folded away.
+    await dialog.locator('.defeat-title').waitFor();
+    assert.equal(await dialog.locator('.defeat-review .quiz-why').isVisible(),false);
+    await dialog.locator('.defeat-review summary').click();
+    assert.ok(await dialog.locator('.defeat-review .quiz-why').isVisible());
     await dialog.getByRole('button',{name:'다시 도전'}).click();
     async function finish(from) {
       for(let i=from;i<10;i++){await answerTurn(page);await grade.click()}
