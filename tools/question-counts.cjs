@@ -34,7 +34,14 @@ function compute() {
   return { summary: { registeredIds: shipped.length, distinctPrompts: prompts.size, rolesById, distinctRole }, ...coverage };
 }
 
-const raw = fs.readFileSync(file, 'utf8'), report = JSON.parse(raw), fresh = compute();
+const raw = fs.readFileSync(file, 'utf8');
+let report;
+try { report = JSON.parse(raw) } catch {
+  // A merge that kept both sides of a conflict: take either side's file, then run this again.
+  console.error('docs/BOSS_QUESTION_COVERAGE.json is not valid JSON. Take one side of the merge (git checkout --ours or --theirs) and run this again.');
+  process.exit(1);
+}
+const fresh = compute();
 Object.assign(report.summary, fresh.summary);
 for (const key of ['byBook', 'fields', 'areas']) report[key] = fresh[key];
 const next = JSON.stringify(report, null, 2) + '\n';

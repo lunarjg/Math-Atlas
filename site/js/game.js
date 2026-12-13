@@ -88,6 +88,7 @@ MA.game = (() => {
     if (p.showFriends != null && (typeof p.showFriends !== 'object' || Array.isArray(p.showFriends))) return false;
     if (p.study != null && (typeof p.study !== 'object' || Array.isArray(p.study))) return false;
     if (p.seen != null && (!Array.isArray(p.seen) || !p.seen.every(x => typeof x === 'string'))) return false;
+    if (p.studyTime != null && (typeof p.studyTime !== 'object' || Array.isArray(p.studyTime))) return false;
     return true;
   }
   function normalize(p) {

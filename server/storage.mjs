@@ -203,8 +203,13 @@ export function openStore(filename, registrationMode = 'public') {
     limit('save:'+user.id,240,60000);
     const record=o=>o && typeof o==='object' && !Array.isArray(o);
     const strings=a=>Array.isArray(a) && a.every(s=>typeof s==='string' && s.length<=200);
+    // Library study time in ms: at most 400 days (a day holds at most 24 hours) and 2000 books.
+    const times=(o,key,most,cap)=>record(o) && Object.keys(o).length<=most &&
+      Object.entries(o).every(([k,v])=>key.test(k) && Number.isFinite(v) && v>=0 && v<=cap);
+    const studyTime=t=>record(t) && Object.keys(t).every(k=>k==='days'||k==='books') &&
+      times(t.days??{},/^\d{4}-\d\d-\d\d$/,400,86400000) && times(t.books??{},/^[a-z0-9][a-z0-9-]{0,63}$/,2000,1e12);
     const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
-      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar','seen'];
+      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar','seen','studyTime'];
     if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
         Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
         !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
@@ -214,7 +219,8 @@ export function openStore(filename, registrationMode = 'public') {
         ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
         (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255 ||
         // Recently seen question IDs, so another device avoids repeating them.
-        (p.seen!=null && (!strings(p.seen) || p.seen.length>1000))) {
+        (p.seen!=null && (!strings(p.seen) || p.seen.length>1000)) ||
+        (p.studyTime!=null && !studyTime(p.studyTime))) {
       throw new HttpError(400,'진행 기록을 확인해 주세요.');
     }
     const encoded=JSON.stringify(p);
