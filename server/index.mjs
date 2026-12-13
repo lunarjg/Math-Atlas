@@ -188,6 +188,13 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         return json(res,200,store.session(null));
       }
       if (!user) throw new HttpError(401,'로그인해 주세요.');
+      if (route==='POST /api/account/delete') {
+        const {password}=await body(req,['password']);
+        await store.deleteAccount(user,password,clientIp(req));
+        library.revokeInvalidStreams();
+        res.setHeader('Set-Cookie',cookie(''));
+        return json(res,200,store.session(null));
+      }
       if (route==='GET /api/progress') return json(res,200,store.progress(user));
       if (route==='PUT /api/progress') {
         const save=await body(req,['username','revision','progress'],[],512*1024);

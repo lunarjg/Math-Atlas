@@ -33,6 +33,9 @@ MA.accounts = (() => {
     "사이트 주소를 확인하세요.": "Check the site address.",
     "이 사이트에서 다시 시도하세요.": "Open the game and try again.",
     "로그인해 주세요.": "Please sign in.",
+    "비밀번호를 입력하세요.": "Enter your password.",
+    "비밀번호가 맞지 않아요.": "That password is not correct.",
+    "라틴 문자와 비슷하게 생긴 키릴·그리스 문자는 함께 쓸 수 없어요.": "Cyrillic or Greek letters that look like Latin ones cannot be mixed with Latin letters.",
     "요청 경로를 찾을 수 없어요.": "Request not found.",
     "요청 처리에 실패했어요.": "The server could not complete the request.",
     "도서관이 가득 찼어요. 잠시 후 다시 시도하세요.": "The library is full. Please try again later.",
@@ -528,6 +531,15 @@ MA.accounts = (() => {
   }
   const currentUser = () => known.user;
   async function logout() { await MA.saves?.flush(); clearTimeout(syncTimer); syncNext = null; await api('logout', 'POST', {}) }
-  return { isGuest:()=>guest, setGuest, panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, checkName, nameHint, nicknameGuide, remembered, remember };
+  // The server deletes the account and everything tied to it; this device then forgets
+  // its copy of that account's save and a remembered username.
+  async function deleteAccount(password) {
+    const username = known.user?.username, key = MA.saves?.storageKey?.();
+    clearTimeout(syncTimer); syncNext = null;
+    await api('account/delete', 'POST', { password });
+    try { if (key) localStorage.removeItem(key) } catch { }
+    if (remembered().username === username) remember(remembered().on, '');
+  }
+  return { isGuest:()=>guest, setGuest, panel, inviteToken, api, access, snapshotOf, sync, start, signedIn, currentUser, logout, deleteAccount, checkName, nameHint, nicknameGuide, remembered, remember };
 
 })();

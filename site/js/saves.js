@@ -199,5 +199,5 @@ MA.saves = (() => {
     window.addEventListener('pagehide',()=>flush());
     document.addEventListener('visibilitychange',()=>{if (document.hidden) flush()});
   }
-  return {init,select,put,refresh,panel,flush,merge,active:()=>!!slot,busy:()=>!!slot?.loading};
+  return {init,select,put,refresh,panel,flush,merge,storageKey:()=>slot?.key,active:()=>!!slot,busy:()=>!!slot?.loading};
 })();
