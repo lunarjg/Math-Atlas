@@ -289,11 +289,11 @@ MA.battleUI = (() => {
       h('p', {class:'setting-help'}, tr('이 지역 몬스터(장)를 잡을수록 분야 이해도가 올라요.', 'Clearing chapters (monsters) here raises field understanding.')));
   }
   function card(A, info, title) {
-    const {kind, ready, won, books, pendingFields, incomplete} = info;
+    const {kind, ready, won, books, pendingFields, pendingContinents} = info;
     const label = won ? tr('처치 완료','Defeated') : ready ? tr('도전 가능','Ready') : !info.covered ? tr('준비 중','Coming soon') : tr('잠김','Locked');
     const what = kind==='field' ? tr('이 지역 책 '+books.length+'권에서 문제가 나와요.','Questions come from the '+books.length+' books in this region.')
       : kind==='continent' ? tr('이 대륙의 분야 보스를 모두 이기면 열려요.','Opens once every field boss on this continent is defeated.')
-      : tr('모든 책의 모든 장을 깨면 열려요.','Opens once every chapter of every book is cleared.');
+      : tr('모든 대륙 보스를 이기면 열려요.','Opens once every continent boss is defeated.');
     const stats = MA.bosses.power(A.cat, A.progress, kind, info.key), hp = MA.combat.bossHP[kind];
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
@@ -304,7 +304,7 @@ MA.battleUI = (() => {
       attackBreakdown(stats),
       !books.length ? tr('배정된 책 없음','No books assigned') : null,
       pendingFields.length ? h('p', null, tr('미처치 분야 ', 'Undefeated fields ') + pendingFields.map(k => MA.lang.field(A.map.region(k))).join(', ')) : null,
-      kind === 'final' ? h('p', null, tr('모든 책 완주 필요 · 미완주 ', 'Clear every book · Remaining ') + incomplete.length + '/' + books.length) : null,
+      kind === 'final' && pendingContinents.length ? h('p', null, tr('미처치 대륙 ', 'Undefeated continents ') + pendingContinents.map(a => tr(a.ko, a.en)).join(', ')) : null,
       info.count < info.minimum ? h('p', null, tr('보스 문제 부족 ', 'Insufficient questions ') + info.count + '/' + info.minimum) : null,
 
       ready ? h('button', {class:'px-btn primary', type:'button', onclick:() => battle(A, info, title)},

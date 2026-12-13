@@ -1,3 +1,13 @@
+## Final boss gate, question history sync (2026-12-13)
+
+- The final boss opens once every continent boss with books has fallen. Chapters still
+  waiting for questions no longer block it. The applied continent is on hold, so for now
+  the final boss stays locked until applied opens.
+- Account saves carry `seen`: the newest 1,000 recently seen question IDs. Loading a save
+  merges them into the device history as older than its own; merging two saves joins them.
+  The server accepts `seen` as at most 1,000 strings. It keeps question history out of
+  game progress. History only travels when progress is saved (chapter or boss wins).
+
 ## Balance pass, rare weapons, labels (2026-12-13)
 
 - Field understanding is scaled to the field: full (+40) after 20 cleared chapters, or after

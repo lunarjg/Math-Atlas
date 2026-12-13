@@ -300,6 +300,19 @@ MA.challenge = (() => {
     return q=>rank.get(exposureById.get(q.id)??q.id)??-1;
   }
   const markSeen=questionIds=>remember(loadHistory(),questionIds.filter(id=>ids.has(id)));
+  // The account save carries the most recent part of this history to other devices.
+  const history=()=>loadHistory().map(x=>exposureById.get(x)??x);
+  // Questions seen only on another device count as older than this device's own history.
+  function mergeHistory(remote) {
+    if (!Array.isArray(remote) || !remote.length) return;
+    const local=history(), have=new Set(local), older=[];
+    for (const x of remote) {
+      if (typeof x!=='string' || !ids.has(x)) continue;
+      const id=exposureById.get(x)??x;
+      if (!have.has(id)) { have.add(id); older.push(id) }
+    }
+    if (older.length) remember([...older,...local],[]);
+  }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,grade,allQuestions};
+  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions};
 })();

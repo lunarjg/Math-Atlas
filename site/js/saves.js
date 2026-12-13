@@ -4,8 +4,17 @@ MA.saves = (() => {
   const {game,ui,lang:{t}}=MA, {h}=ui;
   const keys=['format','version','cleared','started','announced','warned','title','last','tutorial',
     'bossWins','relics','weapons','weapon','purchases','armor','cloak'];
-  const snapshot=p=>({...Object.fromEntries(keys.filter(k=>k in p).map(k=>[k,p[k]])),avatar:MA.friends.profileOf(p).avatar});
-  const restore=p=>({...p,profile:{avatar:p.avatar}});
+  // Recently seen questions travel with the save (the newest SEEN of them) so another device
+  // avoids repeating them. They live in the question history, not in the game progress.
+  const SEEN=1000;
+  const snapshot=p=>({...Object.fromEntries(keys.filter(k=>k in p).map(k=>[k,p[k]])),avatar:MA.friends.profileOf(p).avatar,
+    seen:MA.challenge.history().slice(-SEEN)});
+  const restore=({seen,...p})=>{ MA.challenge.mergeHistory(seen); return {...p,profile:{avatar:p.avatar}} };
+  // Server-only questions are older than this device's; keep the newest SEEN.
+  const joinSeen=(device=[],server=[])=>{
+    const mine=new Set(device);
+    return [...server.filter(x=>!mine.has(x)),...device].slice(-SEEN);
+  };
   let slot=null, apply, timer, generation=0;
   // Combine two saves without losing a clear: chapters keep the higher XP, lists are joined,
   // and equipped or last-used choices come from this device. Purchases are replayed against
@@ -25,6 +34,7 @@ MA.saves = (() => {
       if (server[k]==null && device[k]==null) continue;
       out[k]=[...new Set([...(device[k]||[]),...(server[k]||[])])];
     }
+    if (server.seen || device.seen) out.seen=joinSeen(device.seen,server.seen);
     return out;
   }
   const status=s=>({
