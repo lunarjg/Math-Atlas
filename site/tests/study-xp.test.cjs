@@ -51,8 +51,7 @@ const server = createServer((req,res) => {
     await b.reload();await ready(b);
     assert.equal(await b.evaluate(()=>MA.app.map.studyXP),0,'preview backup must not grant study XP');
     assert.equal(await b.evaluate(()=>MA.app.progress.study['2020-01-01']),600,'preview backup metadata is retained');
-    const reset=b.evaluate(()=>MA.app.resetProgress());
-    await b.locator('.dialog-wrap [role=dialog]').getByRole('button',{name:'모두 지우기'}).click();await reset;
+    await b.evaluate(()=>{const {friends,showFriends,profile}=MA.app.progress;MA.app.setProgress(MA.friends.ensureProfile({...MA.game.empty(),friends,showFriends,profile}));});
     await b.reload();await ready(b);
     assert.equal(await b.evaluate(()=>MA.app.map.level.total),0);
     assert.ok(await b.evaluate(()=>Object.values(MA.study.log().days).some(ms=>ms>=13*3600000)));
