@@ -24,6 +24,8 @@ const EXPECTED_CHAPTERS = [
   ['rca', 6],
   ['massey', 3],
   ['massey', 10],
+  ['dieck', 5],
+  ['dieck', 6],
   ['ahlfors', 1],
   ['ahlfors', 3],
   ['ahlfors', 7],
