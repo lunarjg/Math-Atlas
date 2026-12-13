@@ -3,6 +3,7 @@
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const {pathToFileURL}=require('node:url');
+const {watch, forfeit} = require('./forfeit.cjs');
 const {chromium}=require('playwright');
 const answer=require('./answer-turn.cjs');
 (async()=>{
@@ -20,6 +21,7 @@ const answer=require('./answer-turn.cjs');
     const next=()=>page.locator('#dialogWrap [data-dialog=true]').click();
     await page.goto(process.env.ATLAS_TEST_URL||pathToFileURL(path.resolve(__dirname,'../index.html')).href);
     await page.waitForSelector('body[data-ready]',{timeout:90000});
+    await watch(page);
     await page.locator('#loading').waitFor({state:'hidden'});
     await page.evaluate(()=>{
       const roll=MA.loot.roll;
@@ -84,8 +86,7 @@ const answer=require('./answer-turn.cjs');
     const left=Number((await page.innerText('[data-hp=enemy]')).replace(/\D+/g,''));
     assert.ok([stats.attack,Math.round(stats.attack*stats.critMultiplier)].map(d=>300-d).includes(left),'boss took '+(300-left)+' with attack '+stats.attack);
     assert.ok(stats.weapon>0,'the equipped weapon adds to boss attack');
-    await page.keyboard.press('Escape');
-    await page.click('.retreat button:last-child');
+    await forfeit(page);
     assert.deepEqual(errors,[]);
     console.log('PASS forced loot, replay XP, equip, reload, lobby and real boss damage');
   }finally{await browser.close()}

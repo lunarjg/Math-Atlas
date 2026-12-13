@@ -61,7 +61,7 @@ MA.relics = (() => {
       const rewards=[];
       for (let rank=0;rank<4;rank++) {
         const make=(kind,shape,need)=>({kind,need,
-          chance:(kind==='armor'?[12,6,3,1]:[9,4,2,0.5])[rank],region:area,id:kind+'.'+area.key+'.'+rank,
+          chance:(kind==='armor'?[12,6,3,1]:[2,1,0.5,0.1])[rank],region:area,id:kind+'.'+area.key+'.'+rank,
           ...style(area.key,shape,rank,seed)});
         rewards.push({...make('armor',theme(area.key)[6],[1,3,6,10][rank]),reduction:5*(rank+1)});
         rewards.push({...make('weapon',localWeapons[area.key][rank],[2,4,8,12][rank]),

@@ -274,7 +274,7 @@ MA.view = (() => {
             }
           } else {
             const name = fieldName(c), upcoming=c.provinces.every(p=>map.game.fields.get(p.key).soon);
-            const lines = upcoming?[name,'Update Soon']:name === c.en ? [name] : [name, spaced(c.en)];
+            const lines = upcoming?[name,t('준비 중','Coming soon')]:name === c.en ? [name] : [name, spaced(c.en)];
             plaque(lines, x, Math.max(4, y - 22), { size: 22, sub: 11, bold: true, force: true, style: 'title', subFg: INK().soft, hit: { continentLabel: c.key } });
           }
         }
@@ -285,7 +285,7 @@ MA.view = (() => {
           if (!inView(x, y, 300)) continue;
           const level=hidden ? null : MA.loot.catalog(MA.app.cat).get('chapter.'+p.key)?.level;
           const label = (level ? 'Lv '+level+' · ' : '')+fieldName(r);
-          const name = hidden ? [label, map.game.fields.get(p.key).soon?'Update Soon':t('항로 잠김','Route locked')]
+          const name = hidden ? [label, map.game.fields.get(p.key).soon?t('준비 중','Coming soon'):t('항로 잠김','Route locked')]
             : z >= 1.6 && fieldName(r) !== r.en ? [label, spaced(r.en)] : [label];
           plaque(name, x, y, { bold: true, size:map.conquered.has('field.'+p.key)?15:11, sub: 11, fg: hidden ? INK().soft : undefined, hit: { fieldLabel: p.key } });
           if (!hidden && !p.books.length && z >= 1.2) { const [cx, cy] = at(p.x + p.w / 2, p.y + p.h / 2 + 14); plaque(t('곧 도착', 'Coming soon'), cx, cy, { size: 11, style: 'halo', fg: INK().red }) }

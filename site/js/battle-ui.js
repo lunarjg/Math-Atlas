@@ -280,7 +280,9 @@ MA.battleUI = (() => {
       h('summary', null, tr('공격력 ', 'Attack ') + stats.attack + tr(' 구성', ' breakdown')),
       h('ul', null,
         part(tr('기본', 'Base'), u.base),
-        part(tr('분야 이해도', 'Field understanding'), u.field, u.chapters !== null ? tr('깬 장 ' + u.chapters + '개 × 2, 최대 40', u.chapters + ' chapters × 2, up to 40') : tr('분야 평균', 'average of fields')),
+        part(tr('분야 이해도', 'Field understanding'), u.field, u.chapters === null ? tr('분야 평균', 'average of fields')
+          : u.fullAt ? tr('깬 장 ' + Math.min(u.chapters, u.fullAt) + '/' + u.fullAt + ', 다 깨면 +40', Math.min(u.chapters, u.fullAt) + '/' + u.fullAt + ' chapters, +40 when done')
+          : tr('아직 몬스터가 없는 지역', 'No monsters here yet')),
         part(tr('레벨', 'Level'), u.level, tr('최대 20', 'up to 20')),
         u.prerequisites.length ? part(tr('선수 분야', 'Prerequisites'), u.synergy, u.prerequisites.map(k => MA.lang.field(MA.app.map.region(k))).join(', ') + tr(' 이해도의 절반', ', half their understanding')) : null,
         part(tr('무기', 'Weapon'), stats.weapon)),

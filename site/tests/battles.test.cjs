@@ -242,6 +242,19 @@ assert.ok(five.level>blank.level);
 const mastered=B.understanding(cat,clearIn(free,'calculus',40),'field','calculus');
 assert.equal(mastered.field,U.fieldCap);
 assert.ok(mastered.level<=U.levelCap);
+assert.equal(B.fullAt(cat,'calculus'),U.fullAt);
+// A small field reaches full understanding once all its playable chapters are cleared.
+const small=cat.categories.map(c=>c.key).find(k=>B.fullAt(cat,k)>0 && B.fullAt(cat,k)<U.fullAt);
+let smallDone=free;
+for (const b of cat.books.filter(x=>x.primary===small)) for (const s of b.stages) if (C.ready(b.id,s.n)) smallDone=game.clearStage(smallDone,b,s.n);
+assert.equal(B.understanding(cat,smallDone,'field',small).field,U.fieldCap);
+// Fields without playable chapters stay out of a continent's average.
+const applied=MA.world.areasFor(cat).find(a=>a.fields.some(k=>!B.fullAt(cat,k)));
+const studiable=applied.fields.filter(k=>B.fullAt(cat,k));
+assert.ok(studiable.length);
+let appliedDone=free;
+for (const k of studiable) appliedDone=clearIn(appliedDone,k,U.fullAt);
+assert.equal(B.understanding(cat,appliedDone,'continent',applied.key).field,U.fieldCap);
 // Algebraic topology builds on point-set topology and general algebra.
 assert.deepEqual(B.prerequisites(cat,'alg-top').sort(),['general-algebra','point-set']);
 const both=clearIn(clearIn(free,'point-set',6),'general-algebra',4);
