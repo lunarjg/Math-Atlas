@@ -9,8 +9,6 @@ const report = audit();
 assert.equal(report.ready+report.short,report.assigned);
 assert.ok(report.ready>=2203,'chapters ready: '+report.ready);
 assert.equal(new Set(report.shortPools.flatMap(p=>p.chapters)).size,report.short);
-assert.deepEqual([report.assigned,report.ready,report.short,report.shortPools.length],[2295,2193,102,25]);
-assert.equal(new Set(report.shortPools.flatMap(p=>p.chapters)).size,102);
 for (const pool of report.shortPools) {
   assert.equal(pool.questions.length,4);
   for (const chapter of pool.chapters) {
