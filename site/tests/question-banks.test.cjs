@@ -27,6 +27,8 @@ const PICKS = [
   { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
   { kind: 'pointSetA', why: 'new point-set topology A chapter' },
   { kind: 'pointSetB', why: 'new point-set topology B chapter' },
+  { kind: 'conway6', why: 'Conway maximum-modulus chapter' },
+  { kind: 'conway8', why: 'Conway Runge chapter' },
   { kind: 'applied', why: 'an applied-mathematics chapter' },
   { kind: 'depth', why: 'a chapter-depth chapter' },
 ];
@@ -64,6 +66,8 @@ const PICKS = [
           differentialGeometry: (b, s) => b.primary === 'diff-geom' && bank(b,s).some(q => /^dg01[abc]\./.test(q.id)),
           pointSetA: (b, s) => b.id === 'munkres' && s.n === 7 && bank(b,s).some(q => q.id.startsWith('ps01a.')),
           pointSetB: (b, s) => b.id === 'engelking' && s.n === 0 && bank(b,s).some(q => q.id.startsWith('ps01b.')),
+          conway6: (b, s) => b.id === 'conway' && s.n === 6 && bank(b,s).some(q => q.id.startsWith('ca-conway-01.')),
+          conway8: (b, s) => b.id === 'conway' && s.n === 8 && bank(b,s).some(q => q.id.startsWith('ca-conway-01.')),
           depth: (b, s) => bank(b, s).some(q => q.id.startsWith('depth.')),
         }[kind];
         for (const b of A.cat.books) for (const s of b.stages)
