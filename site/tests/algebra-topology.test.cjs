@@ -48,5 +48,8 @@ for (const q of questions) {
 const after=game.summarize(cat,game.load({getItem:()=>JSON.stringify(progress)}));
 assert.equal(after.bookXP,xp);
 assert.equal(after.wallet.gold,50*ready);
-assert.deepEqual([fields.size,ready,pending,questions.size],[14,587,579,2572]);
+// Counts follow the shipped banks; the floors only catch banks that stop loading.
+const stages=cat.books.filter(b=>fields.has(b.primary)).reduce((n,b)=>n+b.stages.length,0);
+assert.deepEqual([fields.size,ready+pending],[14,stages]);
+assert.ok(ready>=587&&questions.size>=2572,JSON.stringify({ready,questions:questions.size}));
 console.log('PASS algebra and topology', {ready,pending,bilingual:questions.size,xp,gold:after.wallet.gold});

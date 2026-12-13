@@ -34,7 +34,9 @@ practice until their chapters have enough distinct families. Run
 | 응용수학 | 36 | 36 | 83 | 36 | 0 |
 | 튜토리얼 섬 | 39 | 39 | 133 | 39 | 0 |
 
-Full data: `docs/BOSS_QUESTION_COVERAGE.json`.
+Full data: `docs/BOSS_QUESTION_COVERAGE.json`. It is a snapshot: after banks merge, refresh it with
+`node tools/question-counts.cjs` (`--check` reports whether it is out of date). Question-bank PRs
+need not edit it, and the tests derive their question counts from the shipped banks.
 
 ## 300-question chapter-depth expansion
 
