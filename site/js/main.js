@@ -106,11 +106,7 @@
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
       ], theme => { set('theme', theme); updatePalette(); }),
       accountSettings(),
-      // Progress saves automatically, so the former Data panel's reset and notes live here.
-      h('h3', null, t('진행 초기화', 'Reset progress')),
-      h('p', {class:'setting-help'}, t('게임 진도와 장비를 모두 지웁니다. 되돌릴 수 없어요.', 'Erases game progress and gear. This cannot be undone.')),
-      h('div', { class: 'row' },
-        h('button', { class: 'px-btn', type: 'button', id: 'resetBtn', onclick: () => resetProgress() }, t('초기화', 'Reset'))),
+      // Progress saves automatically, so the former Data panel's notes live here.
       h('h3', null, t('단축키', 'Keyboard shortcuts')),
       h('p', null, t('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
       h('h3', null, t('표지와 글꼴', 'Covers and font')),
@@ -130,7 +126,8 @@
       user ? h('p', null, t('로그인 중 · ', 'Signed in · '), h('strong', null, '@' + user.username))
         : h('p', null, t('게스트 · 진행 상황은 이 기기에 저장돼요.', 'Guest · Progress is saved on this device.')),
       h('div', { class: 'row' }, user
-        ? h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out'))
+        ? [h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignOut', onclick: signOut }, t('로그아웃', 'Sign out')),
+          h('button', { class: 'px-btn', type: 'button', id: 'settingsDelete', onclick: deleteAccount }, t('탈퇴', 'Delete account'))]
         : h('button', { class: 'px-btn primary', type: 'button', id: 'settingsSignIn', onclick: () => backToTitle() }, t('로그인', 'Sign in'))),
     ];
   }
@@ -139,6 +136,28 @@
     try { await MA.accounts.logout() } catch (err) { ui.toast(err.message); return }
     ui.toast(t('로그아웃했어요.', 'Signed out.'));
     backToTitle();
+  }
+  // Deleting the account cannot be undone, so the password is asked again.
+  async function deleteAccount() {
+    const user = MA.accounts.currentUser();
+    if (!user) return;
+    const password = h('input', { type: 'password', id: 'deletePassword', autocomplete: 'current-password', maxlength: '128' });
+    const status = h('p', { class: 'online-status', role: 'alert' });
+    for (;;) {
+      const body = h('div', null,
+        h('p', null, t('탈퇴하면 @' + user.username + ' 계정의 진행 기록, 장비, 닉네임, 친구, 랭킹 기록이 모두 지워지고 되돌릴 수 없어요.',
+          'Deleting @' + user.username + ' erases its progress, gear, nickname, friends and ranking. This cannot be undone.')),
+        h('label', { class: 'online-field' }, t('비밀번호 확인', 'Confirm password'), password), status);
+      const answer = await ui.dialog(t('계정 탈퇴', 'Delete account'), body, [
+        { label: t('취소', 'Cancel'), value: false },
+        { label: t('탈퇴하기', 'Delete account'), value: true, primary: true }], () => password.focus());
+      if (!answer) return;
+      if (!password.value) { status.textContent = t('비밀번호를 입력하세요.', 'Enter your password.'); continue; }
+      try { await MA.accounts.deleteAccount(password.value) }
+      catch (err) { status.textContent = err.message; password.value = ''; continue }
+      ui.toast(t('탈퇴했어요. 계정 정보를 모두 지웠어요.', 'Account deleted. All of its data has been erased.'));
+      return backToTitle();
+    }
   }
   // The title screen over the loaded map: the faint world is the map itself and it opens at once.
   async function backToTitle() {
@@ -499,13 +518,6 @@
   }
 
   const tidy = p => MA.friends.ensureProfile(MA.friends.normalize(MA.bosses.restore(A.cat,game.normalize(p)), A.cat));
-  async function resetProgress() {
-    if (!await ui.confirmBox(t('초기화', 'Reset'), t('현재 게임 진도와 장비를 모두 지울까요? 초기화하면 되돌릴 수 없어요.', 'Erase game progress and gear? This cannot be undone.'), t('모두 지우기', 'Erase all'))) return;
-    try { localStorage.removeItem(visitKey); } catch {}
-    const {friends,showFriends,profile}=A.progress;
-    if (!setProgress(MA.friends.ensureProfile({...game.empty(),friends,showFriends,profile}))) return;
-    ui.toast(t('초기화했습니다', 'Progress reset'));
-  }
   // ---- friends ----
   function setProfile(patch) {
     const pr = MA.friends.profileOf(A.progress), next = { ...pr, ...patch };
@@ -520,7 +532,7 @@
   const showFriend = (id, on) => setProgress({ ...A.progress, showFriends: { ...(A.progress.showFriends || {}), [id]: !!on } });
   // Study: record session time only; never write chapter progress or award study XP.
   const study = (id, n) => { if ((!id || A.map.canRead(id)) && !MA.library.open()) MA.library.enter(A, id, n) };
-  Object.assign(A, { saveStatus: MA.saves.panel, study, showHub, openPanel, setProfile, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, resetProgress, setProgress });
+  Object.assign(A, { saveStatus: MA.saves.panel, study, showHub, openPanel, setProfile, removeFriend, showFriend, skipTutorial, openBook, openField, flyToBook, flyToField, closePanel, toggleStage, clearNext, start, setTitle, setProgress });
 
   // ---- search ----
   function search() {

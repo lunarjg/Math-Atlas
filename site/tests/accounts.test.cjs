@@ -250,6 +250,19 @@ async function main() {
     await expectText(bob, '친구 (0)');
     await refresh(alice);
     await expectText(alice, '친구 (0)');
+    // Deleting an account asks for the password, then erases the account and this device's copy.
+    await bob.click('#panelClose');
+    await bob.click('#hubSettings');
+    await bob.locator('#settingsDelete').click();
+    await bob.locator('#deletePassword').fill('wrong password 123');
+    await bob.locator('[role=dialog]').getByRole('button', { name: '탈퇴하기' }).click();
+    await bob.locator('[role=dialog] [role=alert]', { hasText: '비밀번호가 맞지 않아요.' }).waitFor();
+    await bob.locator('#deletePassword').fill(password);
+    await bob.locator('[role=dialog]').getByRole('button', { name: '탈퇴하기' }).click();
+    await bob.locator('#intro-username').waitFor();
+    assert.deepEqual(await bob.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith(MA.game.STORE_KEY + '.'))), [], 'the account copy is removed from this device');
+    const relogin = await bob.evaluate(async pw => (await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'test_bob', password: pw }) })).status, password);
+    assert.equal(relogin, 401, 'the deleted account cannot sign in');
     await alice.route('**/api/session', route => route.abort());
     await refresh(alice);
     await expectText(alice, '계정 서버가 응답하지 않아요. 연결을 확인하고 다시 시도해 주세요.');

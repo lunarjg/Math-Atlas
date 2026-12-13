@@ -181,6 +181,18 @@ export function openStore(filename, registrationMode = 'public') {
     }
     return transaction(() => { logout(previous); return issueSession(row.id, remember); });
   }
+  // Deleting the user row removes saves, names, sessions, profile, friendships and
+  // library seats through ON DELETE CASCADE. The password is checked again first.
+  async function deleteAccount(user, password, ip) {
+    limit('delete:' + user.id, 10, 15 * 60000);
+    limit('auth-ip:' + ip, 60, 15 * 60000);
+    if (typeof password !== 'string' || [...password].length > 128) throw new HttpError(400, '비밀번호를 입력하세요.');
+    const row = stmt('SELECT salt,password_hash FROM users WHERE id=?').get(user.id);
+    if (!row) throw new HttpError(401, '로그인해 주세요.');
+    const supplied = await passwordKey(password, row.salt);
+    if (!timingSafeEqual(supplied, row.password_hash)) throw new HttpError(403, '비밀번호가 맞지 않아요.');
+    transaction(() => { stmt('DELETE FROM users WHERE id=?').run(user.id); });
+  }
   function progress(user) {
     const row=stmt('SELECT revision,progress FROM game_saves WHERE user_id=?').get(user.id);
     return {username:user.username,revision:row?.revision ?? 0,progress:row ? JSON.parse(row.progress) : null};
@@ -360,7 +372,7 @@ export function openStore(filename, registrationMode = 'public') {
     });
   }
   const closing = [];
-  return { progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
+  return { deleteAccount, progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, unshare, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
     // Shared with server/library.mjs, which keeps its seats in the same database.
     db, stmt, transaction, limit, onClose: fn => closing.push(fn),
     close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };

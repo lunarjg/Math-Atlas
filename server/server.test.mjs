@@ -444,3 +444,30 @@ test('static files carry content tags so returning browsers get 304 instead of t
   assert.match(page.raw,/data-host="server"/);
   assert.notEqual(page.headers.etag,(await send('GET','/js/main.js')).headers.etag);
 });
+
+test('deleting an account needs the password and removes every trace of it',async t=>{
+  const {send,signup}=await fixture(t);
+  const {cookie:a}=await signup('leaver','떠나는 탐험가'), {cookie:b}=await signup('stayer');
+  const peers=async cookie=>(await send('GET','/api/friends',undefined,cookie)).data;
+  assert.equal((await send('POST','/api/friends/by-nickname',{nick:'stayer'},a)).status,200);
+  assert.equal((await send('POST','/api/friends/accept',{username:'leaver'},b)).status,200);
+  assert.equal((await send('PUT','/api/profile',{...profile,nick:'떠나는 탐험가',share:true,ranked:true},a)).status,200);
+  assert.equal((await send('PUT','/api/progress',{username:'leaver',revision:0,progress:{format:'math-atlas-progress',version:1,cleared:{stewart:{1:25}},started:{},avatar:0}},a)).status,200);
+  assert.equal((await peers(b)).friends.length,1);
+  // Not signed in, wrong password, or another site: nothing is deleted.
+  assert.equal((await send('POST','/api/account/delete',{password})).status,401);
+  assert.equal((await send('POST','/api/account/delete',{password:'wrong password 123'},a)).status,403);
+  assert.equal((await send('POST','/api/account/delete',{password},a,{origin:'https://other.example'})).status,403);
+  assert.equal((await send('GET','/api/session',undefined,a)).data.user.username,'leaver');
+  const gone=await send('POST','/api/account/delete',{password},a);
+  assert.equal(gone.status,200,gone.raw);
+  assert.equal(gone.data.user,null);
+  assert.match(gone.headers['set-cookie'][0],/Max-Age=0|Expires=Thu, 01 Jan 1970/i);
+  assert.equal((await send('GET','/api/session',undefined,a)).data.user,null,'the old session no longer works');
+  assert.equal((await send('GET','/api/progress',undefined,a)).status,401);
+  assert.equal((await send('POST','/api/login',{username:'leaver',password})).status,401);
+  assert.deepEqual(await peers(b),{friends:[],incoming:[],outgoing:[]},'friendships are removed');
+  assert.equal((await send('GET','/api/ranking',undefined,b)).data.top.some(r=>r.nick==='떠나는 탐험가'),false);
+  assert.deepEqual((await send('POST','/api/username',{username:'leaver'})).data,{available:true});
+  assert.deepEqual((await send('POST','/api/nickname',{nick:'떠나는 탐험가'})).data,{available:true});
+});

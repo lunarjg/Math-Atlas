@@ -185,7 +185,7 @@ async function lookAt(page, key, z) {
     await page.click('#btnSettings');
     check(!await page.locator('#importFile,#importText,#exportBtn,#copyBtn').count(), 'no manual JSON transfer controls');
     check(await page.locator('[data-save-state]').isVisible(), 'device autosave status is visible in settings');
-    check(await page.locator('#panelBody #resetBtn').isVisible(), 'progress reset lives in settings');
+    check(!await page.locator('#resetBtn').count(), 'no progress reset button; signed-in players delete their account instead');
     await page.reload(); await page.waitForSelector('body[data-ready]');
     { const t = await total(page); const dbg = await app(page, k => [(localStorage.getItem(k) || '').length], KEY); check(t === xp1, 'progress survives a reload', t + ' vs ' + xp1 + ' ' + JSON.stringify(dbg)) }
     await ctx.close();
