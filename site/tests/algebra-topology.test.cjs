@@ -52,4 +52,5 @@ assert.equal(after.wallet.gold,50*ready);
 const stages=cat.books.filter(b=>fields.has(b.primary)).reduce((n,b)=>n+b.stages.length,0);
 assert.deepEqual([fields.size,ready+pending],[14,stages]);
 assert.ok(ready>=587&&questions.size>=2572,JSON.stringify({ready,questions:questions.size}));
+assert.deepEqual([fields.size,ready,pending,questions.size],[14,589,577,2590]);
 console.log('PASS algebra and topology', {ready,pending,bilingual:questions.size,xp,gold:after.wallet.gold});
