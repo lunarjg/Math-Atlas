@@ -369,11 +369,6 @@ MA.accounts = (() => {
       }));
     }
 
-    function describe(profile) {
-      if (!profile) return t("아직 레벨 기록이 없어요.", "No level yet.");
-      return [profile.nick, profile.title && A.map.game.titleLabel(profile.title), 'Lv ' + profile.level, profile.totalXP + ' XP'].filter(Boolean).join(' · ');
-    }
-
     // ---- level ranking: accepted friends, or every signed-in player ----
     let board = rankOnly?'all':'friends', everyone = null;
     const rankRow = (rank, r) => h('li',{class:'rank-row'+(r.me?' me':''),'data-place':rank},
@@ -381,13 +376,7 @@ MA.accounts = (() => {
       h('span',null,h('strong',null,r.nick+(r.me?t(' (나)',' (me)'):'')),
         h('small',null,'@'+r.username+(r.title?' · '+A.map.game.titleLabel(r.title):''))),
       h('span',{class:'rank-score'},'Lv. '+r.level,h('small',null,r.totalXP.toLocaleString()+' XP')));
-    // Scores are what each player's browser reports; the server does not check them (MA-01).
-    const unverified = () => h('small', { class: 'rank-unverified', 'data-rank': 'unverified' },
-      t("순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.", "Levels and XP in this ranking are reported by each player and are not verified by the server."));
     function ranking() {
-      return [...rankingRows(),unverified()];
-    }
-    function rankingRows() {
       if (board === 'friends') {
         const friends = lists ? lists.friends : [];
         const rows = [{ username: session.user.username, ...snapshotOf(A), me: true },
@@ -403,7 +392,6 @@ MA.accounts = (() => {
         ? h('ol', { class: 'online-ranking', 'aria-label': t("전체 레벨 순위", "Everyone by level") }, everyone.top.map(r => rankRow(r.rank, { ...r, me: r.username === me })))
         : h('p', null, t("아직 순위에 오른 사람이 없어요.", "Nobody is ranked yet."))];
       if (everyone.me && everyone.me.rank > everyone.top.length) nodes.push(h('ol', { class: 'online-ranking' }, rankRow(everyone.me.rank, { ...everyone.me, me: true })));
-      nodes.push(h('small', null, t('전체 ' + everyone.total + '명', everyone.total + ' players')));
       return nodes;
     }
     function boardTab(key, label) {
@@ -493,17 +481,10 @@ MA.accounts = (() => {
           h('div',{class:'friend-self'},identity,renameForm()));
         return;
       }
-      const snapshot=snapshotOf(A);
-      const nodes=[personal(),h('div',{class:'rank-tabs',role:'group','aria-label':t('랭킹 범위','Ranking scope')},
-        boardTab('all',t('전체','Everyone')),boardTab('friends',t('친구','Friends')),
-        button(t('새로고침','Refresh'),()=>run(connect))),...ranking()];
-
       // Everyone signed in sees each other's summary; it follows progress automatically (see sync()).
-      nodes.push(h('h4', null, t("내 레벨", "My level")),
-        h('p', null, t('보이는 것: ', 'Shown: ') + describe(snapshot)),
-        h('small', null, t("로그인한 모든 플레이어가 전체 랭킹에서, 친구는 친구 순위에서 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 책과 장별 진도는 보이지 않아요.",
-          "Every signed-in player sees your username, nickname, title, level and total XP in the ranking, and friends see them in the friends ranking. Book and chapter progress stay private.")));
-      body.replaceChildren(...nodes);
+      // Opening the panel loads the ranking afresh.
+      body.replaceChildren(personal(),h('div',{class:'rank-tabs',role:'group','aria-label':t('랭킹 범위','Ranking scope')},
+        boardTab('all',t('전체','Everyone')),boardTab('friends',t('친구','Friends'))),...ranking());
     }
 
     // On a page served by the account server the panel connects at once: signed-in players see
