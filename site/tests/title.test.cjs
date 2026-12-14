@@ -54,7 +54,7 @@ async function main() {
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()) });
       let release;
       const held = new Promise(resolve => { release = resolve });
-      await page.route('**/catalog.js', async route => { await held; await route.continue() });
+      await page.route('**/catalog.js*', async route => { await held; await route.continue() });
       await page.goto(open.origin, { waitUntil: 'commit' });
       await page.locator('#intro .intro-form').waitFor({ timeout: 10000 });
       check(await page.evaluate(() => !window.CATALOG && !document.body.dataset.ready), 'sign-in form is shown before the catalog has loaded');

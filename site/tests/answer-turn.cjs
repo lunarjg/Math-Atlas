@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 module.exports = async function answerTurn(page, correct = true, override) {
   const quiz = page.locator('#dialogWrap .quiz');
   const id = await quiz.getAttribute('data-question');
-  const q = await page.evaluate(id => MA.challenge.allQuestions().find(q => q.id === id), id);
+  const q = await page.evaluate(id => MA.challenge.question(id), id);
   assert.equal(await quiz.locator('fieldset').count(), 1);
   assert.equal(await quiz.locator('legend').getAttribute('data-raw-prompt'), q.prompt);
   const submit = page.locator('#dialogWrap [data-dialog=true]');

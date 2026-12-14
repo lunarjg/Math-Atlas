@@ -7,13 +7,14 @@ import { dirname, extname, join, resolve, sep } from 'node:path';
 import { homedir } from 'node:os';
 import { isIP } from 'node:net';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module';
 import { HttpError, openStore, SESSION_DAYS } from './storage.mjs';
 import { openLibrary } from './library.mjs';
 
 const SITE = realpathSync(fileURLToPath(new URL('../site/', import.meta.url)));
 const TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
   '.js':'application/javascript; charset=utf-8', '.png':'image/png', '.woff2':'font/woff2', '.woff':'font/woff', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8' };
-const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|title\.css|catalog\.js|(?:js|questions)\/[\w-]+\.js|vendor\/katex\/(?:katex\.min\.(?:js|css)|LICENSE\.txt|fonts\/KaTeX_[\w-]+\.(?:woff2|woff|ttf))|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE(?:-\w+)?\.txt))$/;
+const STATIC = /^\/(?:index\.html|style\.css|accounts\.css|library\.css|title\.css|catalog\.js|js\/[\w-]+\.js|vendor\/katex\/(?:katex\.min\.(?:js|css)|LICENSE\.txt|fonts\/KaTeX_[\w-]+\.(?:woff2|woff|ttf))|covers\/[\w-]+\.png|fonts\/(?:[\w-]+\.woff2|LICENSE(?:-\w+)?\.txt))$/;
 const ACTIONS = new Map([
   ['DELETE /api/friends/requests','cancel'],
   ['POST /api/friends/accept','accept'],['POST /api/friends/reject','reject'],['DELETE /api/friends','remove'],
@@ -69,8 +70,56 @@ function notModified(res, headers) {
   res.end();
 }
 
+// Question banks are built from the sources in site/ once per process and kept in memory: the
+// release directory is read-only to the service (tools/build-banks.cjs, same output as site/banks).
+const BANKS = /^\/banks\/(manifest\.js|(?:ko|en)\/[\w-]+\.[0-9a-f]{10}\.js)$/;
+let banks = null;
+export function bankFiles() {
+  if (!banks) {
+    banks = new Map();
+    try {
+      const { files } = createRequire(import.meta.url)('../tools/build-banks.cjs').build(SITE);
+      for (const [file, text] of files) {
+        const data = Buffer.from(text);
+        banks.set(file, { data, tag: '"' + createHash('sha256').update(data).digest('base64url').slice(0, 27) + '"' });
+      }
+    } catch (error) { console.error('Question bank build failed:', error) }
+  }
+  return banks;
+}
+// A hashed chunk name or a ?v= that matches the content never changes: the browser keeps it.
+const IMMUTABLE = 'public, max-age=31536000, immutable';
+const versionOf = tag => tag.slice(1, 13);
+async function fileTag(filename) {
+  const info = await stat(filename);
+  const key = filename + '|' + info.size + '|' + info.mtimeMs;
+  return etags.get(key) ?? etag(key, await readFile(filename));
+}
+// The page names every script and style with ?v=<content version>, as the GitHub Pages build does.
+async function versioned(page) {
+  const names = [...new Set([...page.matchAll(/\b(?:src|href)="([\w/.-]+\.(?:js|css))"/g)].map(m => m[1]))];
+  const versions = new Map(await Promise.all(names.map(async name => {
+    try {
+      const bank = name.startsWith('banks/') ? bankFiles().get(name.slice(6)) : null;
+      return [name, versionOf(bank ? bank.tag : await fileTag(join(SITE, name)))];
+    } catch { return [name, null] }
+  })));
+  return page.replace(/\b(src|href)="([\w/.-]+\.(?:js|css))"/g, (all, attr, name) =>
+    versions.get(name) ? attr + '="' + name + '?v=' + versions.get(name) + '"' : all);
+}
+
 async function staticPage(req,res,path) {
   if (path === '/') path='/index.html';
+  const wanted = new URL(req.url, 'http://local').searchParams.get('v');
+  if (BANKS.test(path) && ['GET','HEAD'].includes(req.method)) {
+    const file = bankFiles().get(path.slice(7));
+    if (!file) throw new HttpError(404, '페이지를 찾을 수 없어요.');
+    const lasting = path !== '/banks/manifest.js' || wanted === versionOf(file.tag);
+    const headers = {'Cache-Control': lasting ? IMMUTABLE : 'no-cache', 'ETag': file.tag};
+    if (fresh(req, headers.ETag)) return notModified(res, headers);
+    res.writeHead(200, {...headers, 'Content-Type': TYPES['.js'], 'Content-Length': file.data.length});
+    return res.end(req.method==='HEAD' ? undefined : file.data);
+  }
   if (!STATIC.test(path) || !['GET','HEAD'].includes(req.method)) throw new HttpError(404, '페이지를 찾을 수 없어요.');
   const filename = join(SITE,path.slice(1));
   let info;
@@ -82,13 +131,14 @@ async function staticPage(req,res,path) {
   const key = filename + '|' + info.size + '|' + info.mtimeMs;
   // The page says it came from the account server, so only such pages check sessions on their own.
   if (path === '/index.html') {
-    const page = Buffer.from((await readFile(filename,'utf8')).replace(/<html\b/,'<html data-host="server"'));
+    const page = Buffer.from(await versioned((await readFile(filename,'utf8')).replace(/<html\b/,'<html data-host="server"')));
     const headers = {'Cache-Control': 'no-cache', 'ETag': etag(key, page)};
     if (fresh(req, headers.ETag)) return notModified(res, headers);
     res.writeHead(200, {...headers, 'Content-Type': TYPES['.html'], 'Content-Length': page.length});
     return res.end(req.method==='HEAD' ? undefined : page);
   }
-  const headers = {'Cache-Control': 'no-cache', 'ETag': etags.get(key) ?? etag(key, await readFile(filename))};
+  const tag = etags.get(key) ?? etag(key, await readFile(filename));
+  const headers = {'Cache-Control': wanted && wanted === versionOf(tag) ? IMMUTABLE : 'no-cache', 'ETag': tag};
   if (fresh(req, headers.ETag)) return notModified(res, headers);
   res.writeHead(200, {...headers, 'Content-Type': TYPES[extname(filename)], 'Content-Length': info.size});
   if (req.method==='HEAD') return res.end();
@@ -276,6 +326,8 @@ if (process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1]))
     server.close();
     throw Error('Usage: node server/index.mjs [invite]');
   } else {
+    const started = Date.now(), built = bankFiles().size;
+    console.log(built ? 'Built ' + built + ' question bank files in ' + (Date.now() - started) + ' ms.' : 'Question banks are unavailable: see the build error above.');
     server.listen(port,host,()=>console.log('Math Atlas listening at '+host+':'+port+' for '+origin));
     for (const signal of ['SIGTERM','SIGINT']) process.once(signal,()=>server.close());
   }

@@ -28,6 +28,15 @@ MA.quizEnglish = (() => {
         choices:new Map(q.choices.map((s,i)=>[s,row.en[i+2]]))}));
     }
   }
+  // Built mode: an English chunk from tools/build-banks.cjs, already checked against its questions.
+  // Its Korean chunk is ingested first, so each choice can be keyed by its raw text.
+  function ingest(records) {
+    for (const [id, en] of Object.entries(records)) {
+      const q=MA.challenge.question(id);
+      if (!q || translations.has(id)) continue;
+      translations.set(id,Object.freeze({prompt:en[0],why:en[1],choices:new Map(q.choices.map((s,i)=>[s,en[i+2]]))}));
+    }
+  }
   const problems = () => rejected.map(x => ({...x}));
   if (MA.frontierEnglish) register(MA.frontierEnglish);
   const has = q => q.language==='en' || translations.has(q.id);
@@ -38,6 +47,7 @@ MA.quizEnglish = (() => {
     const t=translations.get(q.id);
     return (field==='choice'?t?.choices.get(raw):t?.[field]) ?? raw;
   };
-  const counts = () => ({total:MA.challenge.allQuestions().length,english:MA.challenge.allQuestions().filter(has).length});
-  return {register,has,get,mode,counts,problems};
+  const counts = () => MA.bankManifest ? {...MA.bankManifest.english} :
+    {total:MA.challenge.allQuestions().length,english:MA.challenge.allQuestions().filter(has).length};
+  return {register,ingest,has,get,mode,counts,problems};
 })();

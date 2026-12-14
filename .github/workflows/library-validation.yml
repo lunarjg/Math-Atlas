@@ -7,6 +7,8 @@ on:
       - 'site/**'
       - 'tools/vendor_katex.mjs'
       - 'tools/audit-battles.cjs'
+      - 'tools/bank-sources.cjs'
+      - 'tools/build-banks.cjs'
       - 'catalog.json'
       - '.github/workflows/library-validation.yml'
 permissions:
@@ -19,16 +21,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # The merge commit and its base: the bank test plays the banks this pull request changes.
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Bundle pinned KaTeX
-        run: node tools/vendor_katex.mjs
+      - name: Bundle pinned KaTeX and build the question banks
+        run: |
+          node tools/vendor_katex.mjs
+          node tools/build-banks.cjs
       - name: Server and timer tests
         run: |
           node --test server/server.test.mjs server/library.test.mjs
           node site/tests/study.test.cjs
           node site/tests/questions.test.cjs
+          node site/tests/banks.test.cjs
           node site/tests/combat.test.cjs
           node site/tests/battles.test.cjs
           node site/tests/coast.test.cjs
@@ -55,7 +62,7 @@ jobs:
           node site/tests/library.test.cjs
           node site/tests/library-chat.test.cjs
           node site/tests/written-quiz.test.cjs
-          node site/tests/question-banks.test.cjs
+          ATLAS_BANK_BASE=HEAD^1 node site/tests/question-banks.test.cjs
           node site/tests/study-xp.test.cjs
       - name: Accounts, title and settings browser tests
         run: |

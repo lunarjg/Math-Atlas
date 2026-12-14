@@ -1,13 +1,21 @@
-// Real-browser check of the shipped question banks in the game: every bank file loads without an
-// error, chapters from several batches can be played through the book panel with the real draw
-// and grader, the review explains every answer, XP is added once, and chapters without a bank
-// offer no challenge. Progress is synthetic (a fresh browser profile).
+// Real-browser check of the shipped question banks in the game: the page starts with no question
+// text and loads a chapter's chunk when its battle opens; every chunk then loads without an error;
+// chapters from several batches can be played through the book panel with the real draw and
+// grader; the review explains every answer; XP is added once; and chapters without a bank offer no
+// challenge. Progress is synthetic (a fresh browser profile).
+//
+// Every chapter bank is checked in Node below (its first chapter holds nine questions that draw and
+// grade). The browser plays the banks a change touches (ATLAS_BANK_BASE: a git revision to compare
+// with) plus a fixed sample, so the run does not grow with the number of banks.
+// ATLAS_BANK_ALL=1 plays every bank.
 'use strict';
 const answerTurn = require('./answer-turn.cjs');
 const { chromium } = require('playwright');
 const { pathToFileURL } = require('node:url');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
+const { execFileSync } = require('node:child_process');
 const skipTitle = require('./skip-title.cjs');
+const sourcesList = require('../../tools/bank-sources.cjs');
 
 const OUT = process.env.ATLAS_TEST_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-banks-'));
 const results = [];
@@ -17,36 +25,54 @@ function check(ok, name, detail = '') {
   if (!ok) process.exitCode = 1;
 }
 
-// The bilingual chapter banks (the sorted block in index.html): the first chapter each file assigns,
-// found by loading the files in order. A new bank is picked up here without editing this test.
-const EXPECTED_CHAPTERS = (() => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const block = html.slice(html.indexOf('<!-- Chapter banks:'), html.indexOf('<!-- /chapter banks -->'));
-  const inBlock = new Set([...block.matchAll(/questions\/([\w-]+)\.js/g)].map(m => m[1]));
+// The first chapter each chapter bank assigns, found by loading the sources in order.
+const LEGACY = new Set(['diff-geom-chapters-01', 'diff-geom-chapters-02', 'general-algebra-chapters-01', 'general-algebra-chapters-02', 'point-set-chapters-01']);
+const FIRST_CHAPTERS = (() => {
   const saved = global.MA, savedWindow = global.window;
   global.MA = {}; global.window = global;
   require('../js/challenge.js');
-  const picks = [];
-  for (const [, name] of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)) {
+  const banks = new Set(sourcesList.chapterBanks()), picks = [];
+  for (const file of sourcesList.questionFiles()) {
+    const name = path.basename(file, '.js');
     if (name === 'boss-classification') continue;
     const before = new Set(MA.challenge.assignments());
-    require('../questions/' + name + '.js');
+    require('../' + file);
     const added = MA.challenge.assignments().filter(k => !before.has(k));
-    if (inBlock.has(name) && added.length) { const [book, n] = added[0].split('/'); picks.push([book, Number(n)]) }
+    if (banks.has(name)) {
+      if (!added.length) throw Error(name + ' must assign a chapter');
+      const [book, n] = added[0].split('/');
+      // Node check of every bank: nine questions that draw as one deck and grade. The five first
+      // banks extend core chapters and have their own picks below.
+      const bank = MA.challenge.bank(book, Number(n)), round = MA.challenge.draw(book, Number(n), Math.random, []);
+      const legacy = LEGACY.has(name), size = legacy ? round.length : 9;
+      check((legacy || bank.length === 9) && round.length === size && size >= 5 && new Set(round.map(q => q.id)).size === size &&
+        round.every(q => q.why.trim() && MA.challenge.grade(q, q.answer)), name + ' first chapter ' + added[0] + ' draws ' + size + ' graded questions');
+      if (!legacy) picks.push({ name, book, stage: Number(n) });
+    }
   }
-  for (const name of Object.keys(require.cache)) if (/[\\/]site[\\/](js|questions)[\\/]/.test(name)) delete require.cache[name];
+  for (const key of Object.keys(require.cache)) if (/[\\/]site[\\/](js|questions)[\\/]/.test(key)) delete require.cache[key];
   global.MA = saved; global.window = savedWindow;
-  if (picks.length < inBlock.size) throw Error('Every chapter bank must assign a chapter');
   return picks;
 })();
+// Banks this change touches, by their question or English file.
+const CHANGED = (() => {
+  const base = process.env.ATLAS_BANK_BASE;
+  if (!base) return new Set();
+  const files = execFileSync('git', ['diff', '--name-only', base, '--', 'site/questions', 'site/js'], { cwd: path.join(__dirname, '../..'), encoding: 'utf8' });
+  return new Set(files.split('\n').map(f => /^site\/(?:questions\/|js\/quiz-en-)([a-z0-9-]+-chapters-\d+)\.js$/.exec(f)?.[1]).filter(Boolean));
+})();
+const SAMPLE = 6;
+const PLAYED = process.env.ATLAS_BANK_ALL ? FIRST_CHAPTERS : FIRST_CHAPTERS.filter((p, i, all) =>
+  CHANGED.has(p.name) || Array.from({ length: SAMPLE }, (_, k) => Math.round(k * (all.length - 1) / (SAMPLE - 1))).includes(i));
+console.log('Playing ' + PLAYED.length + ' of ' + FIRST_CHAPTERS.length + ' chapter banks' + (CHANGED.size ? ' (changed: ' + [...CHANGED].join(', ') + ')' : ''));
 const PICKS = [
   { kind: 'tutorial', why: 'tutorial calculus' },
   { kind: 'written', why: 'a chapter with a written answer' },
   { kind: 'definition', why: 'a standard-definition chapter' },
   { kind: 'generalAlgebraChapter', why: 'new general algebra chapter' },
   { kind: 'differentialGeometry', why: 'new differential geometry chapter' },
-  ...EXPECTED_CHAPTERS.map(([book, stage]) => ({
-    kind: 'approvedBank', why: `${book} chapter ${stage} bilingual bank`, book, stage,
+  ...PLAYED.map(({ name, book, stage }) => ({
+    kind: 'approvedBank', why: `${name}: ${book} chapter ${stage} bilingual bank`, book, stage,
   })),
   { kind: 'pointSetA', why: 'new point-set topology A chapter' },
   { kind: 'pointSetB', why: 'new point-set topology B chapter' },
@@ -66,6 +92,20 @@ const PICKS = [
     await page.goto(process.env.ATLAS_TEST_URL || pathToFileURL(path.resolve(__dirname, '../index.html')).href);
     await page.locator('body[data-ready]').waitFor({ timeout: 90000 });
     await page.locator('#loading').waitFor({ state: 'hidden' });
+
+    // The page starts from the manifest alone; opening a chapter loads just the chunks it needs.
+    const lazy = await page.evaluate(async () => {
+      const before = MA.banks.loaded(), b = MA.app.cat.byId.get('stewart'), s = b.stages.find(x => MA.challenge.ready(b.id, x.n));
+      const done = MA.ui.chapterChallenge(b, s);
+      await new Promise(r => { const t = setInterval(() => { if (document.querySelector('#dialogWrap .quiz')) { clearInterval(t); r() } }, 20) });
+      return { before, after: MA.banks.loaded(), total: MA.banks.total, done: !!done };
+    });
+    check(lazy.before === 0 && lazy.after > 0 && lazy.after < lazy.total / 4, 'a battle loads only the question chunks it needs', JSON.stringify(lazy));
+    await page.keyboard.press('Escape');
+    const leave = page.getByRole('dialog').getByRole('button', { name: '나가기' });
+    if (await leave.count()) await leave.click();
+    await page.locator('#dialogWrap').waitFor({ state: 'detached' });
+    await page.evaluate(() => MA.banks.all());
 
     const stats = await page.evaluate(() => {
       const C = MA.challenge, keys = C.assignments(), books = new Set(keys.map(k => k.split('/')[0]));

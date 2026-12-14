@@ -35,8 +35,9 @@ const skipTitle=require('./skip-title.cjs');
 
     const answerTurn = require('./answer-turn.cjs');
     async function start(id,n,ids) {
-      await page.evaluate(({id,n,ids})=>{
+      await page.evaluate(async({id,n,ids})=>{
         const book=MA.app.cat.byId.get(id),stage=book.stages.find(s=>s.n===n);
+        await MA.banks.chapter(id,n);
         const bank=MA.challenge.bank(id,n);
         const questions=ids.map(key=>bank.find(q=>q.id===key)).concat(bank.filter(q=>!ids.includes(q.id))).slice(0,5);
         MA.challenge.drawForPlayer=()=>questions;

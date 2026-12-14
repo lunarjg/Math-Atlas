@@ -3,8 +3,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {cat} = require('../../tools/audit-battles.cjs');
-const html = fs.readFileSync(require.resolve('../index.html'),'utf8');
-for (const [,file] of html.matchAll(/src="(js\/quiz-en[\w-]+\.js)"/g)) require('../'+file);
+for (const file of require('../../tools/bank-sources.cjs').englishFiles()) require('../'+file);
 const {challenge:C, game, quizEnglish:en} = MA;
 const fields = new Set([...MA.world.areasFor(cat).find(a=>a.key==='algebra').fields,
   'intro-linear','point-set','alg-top','geom-top','diff-top']);

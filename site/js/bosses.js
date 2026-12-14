@@ -164,8 +164,8 @@ MA.bosses = (() => {
     // waiting for questions do not block it.
     const continents = kind === 'final' ? MA.world.areasFor(cat).filter(a => books.some(b => a.fields.includes(b.primary))) : [];
     const pendingContinents = continents.filter(a => !wins.includes('continent.' + a.key));
-    const empty = books.filter(b => !MA.bossQuestions.bookPool(b).length).map(b => b.id);
-    const count = new Set(books.flatMap(b => MA.bossQuestions.bookPool(b).map(q => MA.bossQuestions.eligibility(q.id).canonicalId))).size;
+    // From the bank manifest in the page, so the gate needs no question text.
+    const {empty, count} = MA.bossQuestions.scope(books);
     const minimum = kind==='field' ? MA.combat.fieldMinimum : 5;
     const covered = books.length > 0 && count >= minimum;
     const ready = covered && (kind !== 'continent' || MA.combat.continentReady(fields.map(fieldId), wins))

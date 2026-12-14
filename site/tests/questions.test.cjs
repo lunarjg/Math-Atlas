@@ -12,27 +12,25 @@ MA.challenge.assign = (book, first, topics) => {
   }
   assign(book, first, topics);
 };
-// Banks load in the order index.html lists them, and every file in site/questions must be listed:
-// a new bank is added by dropping its data file in and listing it, with no change to game logic.
+// Banks load in the order tools/bank-sources.cjs gives: the core banks it lists, then every chapter
+// bank by name. A new bank is added by dropping its data file in, with no other file to edit; the
+// page gets it from the bank build (tools/build-banks.cjs) and never lists question files itself.
 const fs = require('node:fs'), path = require('node:path');
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const listed = [...html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)].map(m => m[1]);
+const sourcesList = require('../../tools/bank-sources.cjs');
+const listed = sourcesList.questionFiles().map(f => path.basename(f, '.js'));
 const shippedFiles = fs.readdirSync(path.join(__dirname, '..', 'questions')).filter(f => f.endsWith('.js')).map(f => f.slice(0, -3));
-assert.deepEqual([...listed].sort(), [...shippedFiles].sort(), 'index.html must list every question file exactly once');
+assert.deepEqual([...listed].sort(), [...shippedFiles].sort(), 'every question file loads exactly once');
 assert.equal(new Set(listed).size, listed.length);
 assert.equal(listed.at(-1), 'boss-classification', 'the boss manifest loads after every bank');
-// Chapter banks sit in a sorted block, so banks added at the same time land on different lines.
-// Each file there registers only its own topics and chapters, so the order changes nothing.
-for (const [open, close, prefix] of [['<!-- Chapter banks:', '<!-- /chapter banks -->', 'questions/'],
-  ['<!-- English for the chapter banks:', '<!-- /english chapter banks -->', 'js/quiz-en-']]) {
-  const start = html.indexOf(open), end = html.indexOf(close);
-  assert.ok(start >= 0 && end > start, 'index.html keeps the block ' + open);
-  const names = [...html.slice(start, end).matchAll(/<script src="([\w/.-]+)\.js"><\/script>/g)].map(m => m[1]);
-  assert.ok(names.length && names.every(n => n.startsWith(prefix)), open);
-  assert.deepEqual(names, [...names].sort(), 'keep the block sorted: ' + open);
-  if (prefix === 'questions/') for (const n of names)
-    assert.ok(!/\bsupplement\(/.test(fs.readFileSync(path.join(__dirname, '..', n + '.js'), 'utf8')), n + ' may not extend another bank');
-}
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+assert.ok(!/<script src="(?:questions\/|js\/quiz-en-)/.test(html), 'the page loads question text through the bank build, not script tags');
+assert.ok(html.indexOf('banks/manifest.js') > html.indexOf('js/challenge.js') && html.indexOf('js/banks.js') > html.indexOf('banks/manifest.js'),
+  'the bank manifest and loader follow the question engine');
+// Each chapter bank registers only its own topics and chapters, so their order changes nothing.
+// The first five banks extend core chapters and stay as they are; no other bank may.
+const extending = new Set(['diff-geom-chapters-01', 'diff-geom-chapters-02', 'general-algebra-chapters-01', 'general-algebra-chapters-02', 'point-set-chapters-01']);
+for (const n of sourcesList.chapterBanks().filter(n => !extending.has(n)))
+  assert.ok(!/\bsupplement\(/.test(fs.readFileSync(path.join(__dirname, '..', 'questions', n + '.js'), 'utf8')), n + ' may not extend another bank');
 for (const name of listed.filter(n => n !== 'boss-classification')) require('../questions/' + name + '.js');
 const tutorial = new Set(cat.categories.filter(field => field.tutorial).map(field => field.key));
 let covered = 0, tutorialStages = 0, tutorialBooks = 0, playableBooks = 0;

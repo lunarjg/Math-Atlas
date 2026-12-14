@@ -72,13 +72,14 @@ async function checkSettings(browser, origin, phone) {
     assert.ok(bounds.x>=0 && bounds.x+bounds.width<= (phone?390:1440)+1);
     await page.selectOption('#atlasUiScale','150');
     // Real question and KaTeX in both desktop and phone viewports.
-    await page.evaluate(()=>{
+    await page.evaluate(async()=>{
       const book=MA.app.cat.byId.get('conway'), stage=book.stages.find(s=>s.n===4);
+      await MA.banks.chapter(book.id,stage.n);
       const question=MA.challenge.bank(book.id,stage.n).find(q=>q.id==='cx.cauchy.derivative');
       const original=MA.challenge.drawForPlayer;
-      MA.challenge.drawForPlayer=()=>[question,...MA.challenge.bank(book.id,stage.n).filter(q=>q!==question).slice(0,4)];
+      // The battle draws after its banks load: deal this round once, then restore the real draw.
+      MA.challenge.drawForPlayer=()=>{MA.challenge.drawForPlayer=original;return [question,...MA.challenge.bank(book.id,stage.n).filter(q=>q!==question).slice(0,4)]};
       MA.ui.chapterChallenge(book,stage);
-      MA.challenge.drawForPlayer=original;
     });
     const quiz=page.getByRole('dialog');
     await quiz.waitFor();

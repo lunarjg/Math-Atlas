@@ -139,7 +139,7 @@ async function main() {
     // Drawing a round records the questions as seen, as a real battle does.
     // Ten minutes of library time on this device, recorded before the save.
     await alice.evaluate(()=>localStorage.setItem(MA.study.LOG_KEY,JSON.stringify({v:1,days:{'2026-12-01':600000},books:{stewart:600000},sessions:[],credited:{}})));
-    await alice.evaluate(()=>{MA.challenge.drawForPlayer('stewart',1);MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1))});
+    await alice.evaluate(async()=>{await MA.banks.chapter('stewart',1);MA.challenge.drawForPlayer('stewart',1);MA.app.setProgress(MA.game.clearStage(MA.app.progress,MA.app.cat.byId.get('stewart'),1))});
     const auto=await autoPromise;
     assert.equal(auto.request().postDataJSON().share,undefined);
     assert.equal(auto.request().postDataJSON().nick,'Synthetic Alice');

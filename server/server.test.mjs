@@ -457,6 +457,36 @@ test('static files carry content tags so returning browsers get 304 instead of t
   assert.notEqual(page.headers.etag,(await send('GET','/js/main.js')).headers.etag);
 });
 
+test('question banks are built in memory, and hashed or versioned files are kept by the browser',async t=>{
+  const {send}=await fixture(t);
+  const page=(await send('GET','/')).raw;
+  // Every script and style is named with its content version.
+  const manifestUrl=/src="(banks\/manifest\.js\?v=[\w-]{12})"/.exec(page)?.[1];
+  assert.ok(manifestUrl,'the page names the bank manifest with a version');
+  assert.match(page,/src="js\/main\.js\?v=[\w-]{12}"/);
+  assert.match(page,/href="style\.css\?v=[\w-]{12}"/);
+  const manifest=await send('GET','/'+manifestUrl);
+  assert.equal(manifest.status,200);
+  assert.equal(manifest.headers['cache-control'],'public, max-age=31536000, immutable');
+  assert.match(manifest.headers['content-type'],/javascript/);
+  // Without its version the manifest is revalidated like any other file.
+  const plain=await send('GET','/banks/manifest.js');
+  assert.equal(plain.headers['cache-control'],'no-cache');
+  assert.equal((await send('GET','/banks/manifest.js',undefined,'',{'if-none-match':plain.headers.etag})).status,304);
+  const chunk=/"(ko\/[\w-]+\.[0-9a-f]{10}\.js)"/.exec(manifest.raw)[1];
+  const ko=await send('GET','/banks/'+chunk);
+  assert.equal(ko.status,200);
+  assert.equal(ko.headers['cache-control'],'public, max-age=31536000, immutable');
+  assert.match(ko.raw,/^'use strict';MA\.banks\.chunk\(/);
+  const script=await send('GET','/js/main.js?v='+/js\/main\.js\?v=([\w-]{12})/.exec(page)[1]);
+  assert.equal(script.headers['cache-control'],'public, max-age=31536000, immutable');
+  // A stale version gets the current file, revalidated.
+  assert.equal((await send('GET','/js/main.js?v=000000000000')).headers['cache-control'],'no-cache');
+  for (const path of ['/banks/ko/missing.0123456789.js','/banks/x/manifest.js','/questions/calculus.js','/banks/ko/'+chunk.slice(3).toUpperCase()])
+    assert.equal((await send('GET',path)).status,404,path);
+  assert.equal((await send('POST','/banks/manifest.js')).status,404);
+});
+
 test('deleting an account needs the password and removes every trace of it',async t=>{
   const {send,signup}=await fixture(t);
   const {cookie:a}=await signup('leaver','떠나는 탐험가'), {cookie:b}=await signup('stayer');

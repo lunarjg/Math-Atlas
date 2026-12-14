@@ -13,9 +13,7 @@ function compute() {
   global.MA = {};
   global.window = global;
   require(path.join(root, 'site/js/challenge.js'));
-  const html = fs.readFileSync(path.join(root, 'site/index.html'), 'utf8');
-  for (const [, name] of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g))
-    require(path.join(root, 'site/questions', name + '.js'));
+  for (const file of require('./bank-sources.cjs').questionFiles()) require(path.join(root, 'site', file));
   const api = MA.challenge, boss = MA.bossQuestions;
   const shipped = api.allQuestions().filter(q => !q.topic.startsWith('test.'));
   const rolesById = { chapter: 0, shared: 0, synthesis: 0 }, prompts = new Map();
