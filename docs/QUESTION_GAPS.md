@@ -8,8 +8,8 @@
 |---|---|--:|--:|--:|--:|
 | 1 | 처음부터 열린 분야 (튜토리얼) | 508 | 12 | 0 | 477 |
 | 2 | 보스를 잡으면 열리는 분야 | 580 | 30 | 0 | 188 |
-| 3 | 그다음에 열리는 분야 | 571 | 82 | 0 | 56 |
-| 4 | 준비 중인 분야 (아직 지도에서 열리지 않음) | 3792 | 2698 | 102 | 350 |
+| 3 | 그다음에 열리는 분야 | 571 | 34 | 0 | 56 |
+| 4 | 준비 중인 분야 (아직 지도에서 열리지 않음) | 3792 | 2410 | 102 | 350 |
 
 ## 1. 처음부터 열린 분야 (튜토리얼)
 
@@ -124,33 +124,29 @@
 
 ## 3. 그다음에 열리는 분야
 
-### 복소해석 (`complex`) — 153장 중 문제 없음 21, 전투 불가 0, 5~8개 19
+### 복소해석 (`complex`) — 153장 중 문제 없음 7, 전투 불가 0, 5~8개 19
 - `conway` Functions of One Complex Variable I (Conway): 2장 0개
 - `stein-c` Complex Analysis (Stein, Shakarchi): 1장 0개
 - `cartan-af` Elementary Theory of Analytic Functions of One or Several Complex Variables (Cartan): VII장 0개
-- `lang-ca` Complex Analysis (Serge Lang): 14장 0개, 16장 0개
-- `remmert` Theory of Complex Functions (Reinhold Remmert (trans. Robert B. Burckel)): 0장 5개, 1장 8개, 2장 8개, 4장 5개, 6장 8개, 7장 8개, 8장 0개, 9장 0개, 10장 6개, 12장 6개, 13장 6개
-- `brown-churchill` Complex Variables and Applications (James Ward Brown, Ruel V. Churchill): 1장 0개, 3장 0개, 10장 0개
-- `gamelin` Complex Analysis (Theodore W. Gamelin): I장 0개, VIII장 0개, XII장 0개, XIV장 0개, XVI장 0개
+- `remmert` Theory of Complex Functions (Reinhold Remmert (trans. Robert B. Burckel)): 0장 5개, 1장 8개, 2장 8개, 4장 5개, 6장 8개, 7장 8개, 10장 6개, 12장 6개, 13장 6개
+- `brown-churchill` Complex Variables and Applications (James Ward Brown, Ruel V. Churchill): 10장 0개
+- `gamelin` Complex Analysis (Theodore W. Gamelin): XVI장 0개
 - `marshall` Complex Analysis (Donald E. Marshall): 1장 0개
-- `narasimhan` Complex Analysis in One Variable (Raghavan Narasimhan, Yves Nievergelt): 10장 0개, 11장 0개
 - `needham` Visual Complex Analysis (Tristan Needham): 1장 5개, 3장 8개, 4장 8개, 7장 8개, 8장 8개, 9장 8개
-- `simon-bca` Basic Complex Analysis: A Comprehensive Course in Analysis, Part 2A (Barry Simon): 1장 0개, 2장 8개, 3장 8개, 5장 0개, 7장 8개, 10장 6개, 11장 0개
+- `simon-bca` Basic Complex Analysis: A Comprehensive Course in Analysis, Part 2A (Barry Simon): 2장 8개, 3장 8개, 7장 8개, 10장 6개, 11장 0개
 
-### 측도론·실해석 (`measure`) — 131장 중 문제 없음 31, 전투 불가 0, 5~8개 0
-- `bartle` The Elements of Integration and Lebesgue Measure (Bartle): 1장 0개, 13장 0개
+### 측도론·실해석 (`measure`) — 131장 중 문제 없음 13, 전투 불가 0, 5~8개 0
 - `folland` Real Analysis: Modern Techniques and Their Applications (Folland): 0장 0개, 4장 0개
-- `rca` Real and Complex Analysis (Rudin): 0장 0개, 10장 0개, 11장 0개, 12장 0개, 13장 0개, 14장 0개, 15장 0개, 16장 0개, 17장 0개, 18장 0개, 19장 0개, 20장 0개
-- `royden` Real Analysis (Royden, Fitzpatrick): 0장 0개, 11장 0개, 12장 0개, 15장 0개, 16장 0개
+- `rca` Real and Complex Analysis (Rudin): 0장 0개, 20장 0개
+- `royden` Real Analysis (Royden, Fitzpatrick): 0장 0개
 - `bress` A Radical Approach to Lebesgue’s Theory of Integration (Bressoud): 1장 0개, 3장 0개, 5장 0개
 - `stein-r` Real Analysis (Stein, Shakarchi): 3장 0개
 - `axler-mira` Measure, Integration & Real Analysis (Sheldon Axler): 12장 0개
-- `tao-mt` An Introduction to Measure Theory (Terence Tao): 1.1장 0개, 1.6장 0개, 2.1장 0개
+- `tao-mt` An Introduction to Measure Theory (Terence Tao): 1.1장 0개
 - `bogachev` Measure Theory (Vols. I–II) (Vladimir I. Bogachev): 6장 0개
 - `cohn-measure` Measure Theory (Donald L. Cohn): 6장 0개
 
-### 대수적 위상수학 (`alg-top`) — 171장 중 문제 없음 8, 전투 불가 0, 5~8개 27
-- `lee-top` Introduction to Topological Manifolds (Lee): 1장 0개, 9장 0개
+### 대수적 위상수학 (`alg-top`) — 171장 중 문제 없음 6, 전투 불가 0, 5~8개 27
 - `rotman` An Introduction to Algebraic Topology (Rotman): 0장 0개, 1장 0개
 - `massey` A Basic Course in Algebraic Topology (Massey): VI장 0개
 - `botttu` Differential Forms in Algebraic Topology (Raoul Bott, Loring W. Tu): I장 8개
@@ -160,30 +156,29 @@
 - `mccleary` A User's Guide to Spectral Sequences (John McCleary): 1장 8개, 2장 8개, 3장 8개, 5장 8개, 6장 8개
 - `switzer` Algebraic Topology – Homotopy and Homology (Robert M. Switzer): 0장 0개, 2장 8개, 3장 8개, 4장 8개, 5장 8개, 6장 8개, 11장 8개, 13장 6개, 14장 6개, 15장 8개, 16장 6개, 19장 0개
 
-### 가환대수 (`commutative`) — 116장 중 문제 없음 22, 전투 불가 0, 5~8개 10
+### 가환대수 (`commutative`) — 116장 중 문제 없음 8, 전투 불가 0, 5~8개 10
 - `am` Introduction to Commutative Algebra (Atiyah, Macdonald): 4장 8개, 9장 8개
-- `reid` Undergraduate Commutative Algebra (Reid): 0장 0개, 1장 0개, 2장 0개, 7장 8개, 8장 8개, 9장 0개
+- `reid` Undergraduate Commutative Algebra (Reid): 0장 0개, 7장 8개, 8장 8개, 9장 0개
 - `bh` Cohen-Macaulay Rings (Winfried Bruns, Jürgen Herzog): 1장 8개, 2장 8개, 10장 0개
 - `eisenbud` Commutative Algebra with a View Toward Algebraic Geometry (David Eisenbud): 0장 0개, 1장 0개
-- `matsumura` Commutative Ring Theory (Hideyuki Matsumura (trans. Miles Reid)): 1장 0개, 2장 0개, 10장 0개
-- `altman-kleiman` A Term of Commutative Algebra (Allen Altman, Steven Kleiman): 1장 0개, 2장 0개, 3장 0개, 4장 0개, 10장 0개, 18장 8개, 23장 8개, 24장 8개
-- `bosch` Algebraic Geometry and Commutative Algebra (Siegfried Bosch): 1장 0개, 7장 0개
-- `sharp` Steps in Commutative Algebra (R. Y. Sharp): 1장 0개, 4장 8개, 6장 0개, 9장 0개, 12장 0개, 16장 0개
+- `matsumura` Commutative Ring Theory (Hideyuki Matsumura (trans. Miles Reid)): 10장 0개
+- `altman-kleiman` A Term of Commutative Algebra (Allen Altman, Steven Kleiman): 1장 0개, 18장 8개, 23장 8개, 24장 8개
+- `sharp` Steps in Commutative Algebra (R. Y. Sharp): 4장 8개, 12장 0개
 
 ## 4. 준비 중인 분야 (아직 지도에서 열리지 않음)
 
-### 대수기하 (`alg-geom`) — 147장 중 문제 없음 91, 전투 불가 0, 5~8개 22
+### 대수기하 (`alg-geom`) — 147장 중 문제 없음 75, 전투 불가 0, 5~8개 22
 - `hartshorne` Algebraic Geometry (Robin Hartshorne): 1/5장 부족
 - `reid-uag` Undergraduate Algebraic Geometry (Miles Reid): 7/8장 부족
 - `shaf` Basic Algebraic Geometry 1: Varieties in Projective Space (Igor R. Shafarevich (trans. Miles Reid)): 4/4장 부족
-- `clo` Ideals, Varieties, and Algorithms (David A. Cox, John Little, Donal O'Shea): 8/10장 부족
+- `clo` Ideals, Varieties, and Algorithms (David A. Cox, John Little, Donal O'Shea): 6/10장 부족
 - `fulton-curves` Algebraic Curves: An Introduction to Algebraic Geometry (William Fulton): 3/8장 부족
-- `gortz-wedhorn` Algebraic Geometry I: Schemes (Ulrich Görtz, Torsten Wedhorn): 12/16장 부족
-- `griffiths-harris` Principles of Algebraic Geometry (Phillip Griffiths, Joseph Harris): 7/7장 부족
-- `harris-ag` Algebraic Geometry: A First Course (Joe Harris): 18/22장 부족
-- `liu` Algebraic Geometry and Arithmetic Curves (Qing Liu (tr. Reinie Erné)): 9/10장 부족
-- `mumford-red` The Red Book of Varieties and Schemes (David Mumford): 24/28장 부족
-- `vakil` The Rising Sea: Foundations of Algebraic Geometry (Ravi Vakil): 20/29장 부족
+- `gortz-wedhorn` Algebraic Geometry I: Schemes (Ulrich Görtz, Torsten Wedhorn): 10/16장 부족
+- `griffiths-harris` Principles of Algebraic Geometry (Phillip Griffiths, Joseph Harris): 5/7장 부족
+- `harris-ag` Algebraic Geometry: A First Course (Joe Harris): 16/22장 부족
+- `liu` Algebraic Geometry and Arithmetic Curves (Qing Liu (tr. Reinie Erné)): 5/10장 부족
+- `mumford-red` The Red Book of Varieties and Schemes (David Mumford): 22/28장 부족
+- `vakil` The Rising Sea: Foundations of Algebraic Geometry (Ravi Vakil): 18/29장 부족
 
 ### 대수군 (`alg-groups`) — 60장 중 문제 없음 50, 전투 불가 0, 5~8개 6
 - `springer-lag` Linear Algebraic Groups (Springer): 16/17장 부족
@@ -232,35 +227,35 @@
 - `maclane-moerdijk` Sheaves in Geometry and Logic: A First Introduction to Topos Theory (Saunders Mac Lane, Ieke Moerdijk): 10/11장 부족
 - `riehl-cht` Categorical Homotopy Theory (Emily Riehl): 14/18장 부족
 
-### 고전해석·상미분방정식 (`classical-ode`) — 120장 중 문제 없음 90, 전투 불가 0, 5~8개 7
-- `aar-special` Special Functions (George E. Andrews, Richard Askey, Ranjan Roy): 11/12장 부족
+### 고전해석·상미분방정식 (`classical-ode`) — 120장 중 문제 없음 78, 전투 불가 0, 5~8개 7
+- `aar-special` Special Functions (George E. Andrews, Richard Askey, Ranjan Roy): 9/12장 부족
 - `arnold-ode` Ordinary Differential Equations (Vladimir I. Arnold (tr. Roger Cooke)): 5/5장 부족
 - `bender-orszag` Advanced Mathematical Methods for Scientists and Engineers I: Asymptotic Methods and Perturbation Theory (Carl M. Bender, Steven A. Orszag): 10/11장 부족
-- `coddington-levinson` Theory of Ordinary Differential Equations (Earl A. Coddington, Norman Levinson): 13/17장 부족
-- `hartman-ode` Ordinary Differential Equations (Philip Hartman): 7/14장 부족
+- `coddington-levinson` Theory of Ordinary Differential Equations (Earl A. Coddington, Norman Levinson): 7/17장 부족
+- `hartman-ode` Ordinary Differential Equations (Philip Hartman): 5/14장 부족
 - `olver-asym` Asymptotics and Special Functions (Frank W. J. Olver): 14/14장 부족
-- `teschl-ode` Ordinary Differential Equations and Dynamical Systems (Gerald Teschl): 9/13장 부족
+- `teschl-ode` Ordinary Differential Equations and Dynamical Systems (Gerald Teschl): 7/13장 부족
 - `whittaker-watson` A Course of Modern Analysis (E. T. Whittaker, G. N. Watson): 21/23장 부족
 - `hale-ode` Ordinary Differential Equations (Jack K. Hale): 7/11장 부족
 
-### 미분위상수학 (`diff-top`) — 83장 중 문제 없음 36, 전투 불가 0, 5~8개 22
-- `lee-smooth` Introduction to Smooth Manifolds (Lee): 14/22장 부족
+### 미분위상수학 (`diff-top`) — 83장 중 문제 없음 20, 전투 불가 0, 5~8개 22
+- `lee-smooth` Introduction to Smooth Manifolds (Lee): 6/22장 부족
 - `marg` Differential Topology (Margalef-Roig, Domínguez): 11/11장 부족
 - `gp` Differential Topology (Guillemin, Pollack): 4/4장 부족
-- `hirsch` Differential Topology (Morris W. Hirsch): 5/9장 부족
+- `hirsch` Differential Topology (Morris W. Hirsch): 3/9장 부족
 - `milnor-mt` Morse Theory (John Milnor (based on lecture notes by M. Spivak and R. Wells)): 3/4장 부족
-- `milnor-tdv` Topology from the Differentiable Viewpoint (John W. Milnor): 4/7장 부족
-- `ms` Characteristic Classes (John W. Milnor, James D. Stasheff): 11/20장 부족
-- `warner` Foundations of Differentiable Manifolds and Lie Groups (Frank W. Warner): 6/6장 부족
+- `milnor-tdv` Topology from the Differentiable Viewpoint (John W. Milnor): 2/7장 부족
+- `ms` Characteristic Classes (John W. Milnor, James D. Stasheff): 9/20장 부족
+- `warner` Foundations of Differentiable Manifolds and Lie Groups (Frank W. Warner): 4/6장 부족
 
-### 동역학계 (`dynamical`) — 115장 중 문제 없음 102, 전투 불가 0, 5~8개 0
-- `brin-stuck` Introduction to Dynamical Systems (Michael Brin, Garrett Stuck): 6/9장 부족
-- `devaney-chaos` An Introduction to Chaotic Dynamical Systems (Robert L. Devaney): 35/37장 부족
+### 동역학계 (`dynamical`) — 115장 중 문제 없음 96, 전투 불가 0, 5~8개 0
+- `brin-stuck` Introduction to Dynamical Systems (Michael Brin, Garrett Stuck): 4/9장 부족
+- `devaney-chaos` An Introduction to Chaotic Dynamical Systems (Robert L. Devaney): 33/37장 부족
 - `einsiedler-ward` Ergodic Theory with a View towards Number Theory (Manfred Einsiedler, Thomas Ward): 10/11장 부족
 - `guckenheimer-holmes` Nonlinear Oscillations, Dynamical Systems, and Bifurcations of Vector Fields (John Guckenheimer, Philip Holmes): 5/7장 부족
 - `katok-hasselblatt` Introduction to the Modern Theory of Dynamical Systems (Anatole Katok, Boris Hasselblatt): 20/21장 부족
 - `milnor-dyn` Dynamics in One Complex Variable (John Milnor): 18/19장 부족
-- `walters-ergodic` An Introduction to Ergodic Theory (Peter Walters): 8/11장 부족
+- `walters-ergodic` An Introduction to Ergodic Theory (Peter Walters): 6/11장 부족
 
 ### 초등 정수론 (`elem-nt`) — 99장 중 문제 없음 76, 전투 불가 0, 5~8개 15
 - `burton` Elementary Number Theory (Burton): 14/16장 부족
@@ -271,36 +266,33 @@
 - `serre-ca` A Course in Arithmetic (Jean-Pierre Serre): 6/7장 부족
 - `silverman-tate` Rational Points on Elliptic Curves (Joseph H. Silverman, John T. Tate): 6/6장 부족
 
-### 체론 (`fields`) — 30장 중 문제 없음 6, 전투 불가 0, 5~8개 3
-- `roman-ft` Field Theory (Roman): 6/16장 부족
+### 체론 (`fields`) — 30장 중 문제 없음 2, 전투 불가 0, 5~8개 3
+- `roman-ft` Field Theory (Roman): 2/16장 부족
 - `milne-ft` Fields and Galois Theory (J. S. Milne): 2/9장 부족
 - `morandi` Field and Galois Theory (Patrick Morandi): 1/5장 부족
 
-### 유한군론 (`finite-groups`) — 51장 중 문제 없음 37, 전투 불가 0, 5~8개 3
-- `isaacs-fgt` Finite Group Theory (Isaacs): 6/10장 부족
-- `aschbacher` Finite Group Theory (Michael Aschbacher): 13/16장 부족
-- `kurzweil` The Theory of Finite Groups: An Introduction (Hans Kurzweil, Bernd Stellmacher): 9/12장 부족
-- `wilson-fsg` The Finite Simple Groups (Robert A. Wilson): 4/4장 부족
-- `dixon-mortimer` Permutation Groups (John D. Dixon, Brian Mortimer): 8/9장 부족
+### 유한군론 (`finite-groups`) — 51장 중 문제 없음 17, 전투 불가 0, 5~8개 3
+- `aschbacher` Finite Group Theory (Michael Aschbacher): 9/16장 부족
+- `kurzweil` The Theory of Finite Groups: An Introduction (Hans Kurzweil, Bernd Stellmacher): 7/12장 부족
+- `wilson-fsg` The Finite Simple Groups (Robert A. Wilson): 2/4장 부족
+- `dixon-mortimer` Permutation Groups (John D. Dixon, Brian Mortimer): 2/9장 부족
 
-### 푸리에·조화해석 (`fourier`) — 52장 중 문제 없음 17, 전투 불가 0, 5~8개 6
-- `stein-h` Harmonic Analysis (Stein): 9/13장 부족
-- `katz` An Introduction to Harmonic Analysis (Katznelson): 4/8장 부족
-- `duo` Fourier Analysis (Javier Duoandikoetxea (trans. David Cruz-Uribe)): 4/9장 부족
+### 푸리에·조화해석 (`fourier`) — 52장 중 문제 없음 11, 전투 불가 0, 5~8개 6
+- `stein-h` Harmonic Analysis (Stein): 7/13장 부족
+- `katz` An Introduction to Harmonic Analysis (Katznelson): 2/8장 부족
+- `duo` Fourier Analysis (Javier Duoandikoetxea (trans. David Cruz-Uribe)): 2/9장 부족
 - `grafakos` Classical Fourier Analysis (Loukas Grafakos): 1/7장 부족
 - `ss-fourier` Fourier Analysis: An Introduction (Elias M. Stein, Rami Shakarchi): 2/8장 부족
 - `stein-weiss` Introduction to Fourier Analysis on Euclidean Spaces (Elias M. Stein, Guido Weiss): 3/7장 부족
 
-### 함수해석 (`functional`) — 117장 중 문제 없음 74, 전투 불가 0, 5~8개 8
-- `brezis` Functional Analysis, Sobolev Spaces and Partial Differential Equations (Haim Brezis): 4/11장 부족
-- `conway-fa` A Course in Functional Analysis (John B. Conway): 6/11장 부족
+### 함수해석 (`functional`) — 117장 중 문제 없음 56, 전투 불가 0, 5~8개 8
+- `brezis` Functional Analysis, Sobolev Spaces and Partial Differential Equations (Haim Brezis): 2/11장 부족
 - `kreyszig-fa` Introductory Functional Analysis with Applications (Erwin Kreyszig): 7/11장 부족
-- `lax-fa` Functional Analysis (Peter D. Lax): 30/38장 부족
-- `maccluer` Elementary Functional Analysis (Barbara D. MacCluer): 4/6장 부족
-- `megginson` An Introduction to Banach Space Theory (Robert E. Megginson): 4/5장 부족
+- `lax-fa` Functional Analysis (Peter D. Lax): 28/38장 부족
+- `megginson` An Introduction to Banach Space Theory (Robert E. Megginson): 2/5장 부족
 - `rudin-fa` Functional Analysis (Walter Rudin): 10/13장 부족
 - `schaefer` Topological Vector Spaces (Helmut H. Schaefer, Manfred P. Wolff): 6/7장 부족
-- `yosida` Functional Analysis (Kôsaku Yosida): 11/15장 부족
+- `yosida` Functional Analysis (Kôsaku Yosida): 9/15장 부족
 
 ### 수학 일반 (`general-math`) — 55장 중 문제 없음 45, 전투 불가 0, 5~8개 10
 - `courant-robbins` What Is Mathematics? An Elementary Approach to Ideas and Methods (Richard Courant, Herbert Robbins (2판 개정 Ian Stewart)): 9/9장 부족
@@ -310,22 +302,21 @@
 - `gowers-pcm` The Princeton Companion to Mathematics (Timothy Gowers (ed.), June Barrow-Green, Imre Leader (assoc. eds.)): 8/8장 부족
 - `zeitz-acps` The Art and Craft of Problem Solving (Paul Zeitz): 8/8장 부족
 
-### 기하적 위상수학 (`geom-top`) — 83장 중 문제 없음 52, 전투 불가 0, 5~8개 10
-- `benedetti-petronio` Lectures on Hyperbolic Geometry (Riccardo Benedetti, Carlo Petronio): 6/6장 부족
+### 기하적 위상수학 (`geom-top`) — 83장 중 문제 없음 20, 전투 불가 0, 5~8개 10
+- `benedetti-petronio` Lectures on Hyperbolic Geometry (Riccardo Benedetti, Carlo Petronio): 4/6장 부족
 - `gompf-stipsicz` 4-Manifolds and Kirby Calculus (Robert E. Gompf, András I. Stipsicz): 10/11장 부족
-- `hempel-3m` 3-Manifolds (John Hempel): 13/15장 부족
-- `lickorish-kt` An Introduction to Knot Theory (W. B. Raymond Lickorish): 4/16장 부족
-- `ratcliffe-fhm` Foundations of Hyperbolic Manifolds (John G. Ratcliffe): 13/13장 부족
-- `rolfsen-kl` Knots and Links (Dale Rolfsen): 5/11장 부족
-- `rourke-sanderson` Introduction to Piecewise-Linear Topology (Colin P. Rourke, Brian J. Sanderson): 7/7장 부족
-- `thurston-3dgt` Three-Dimensional Geometry and Topology, Volume 1 (William P. Thurston (ed. Silvio Levy)): 4/4장 부족
+- `hempel-3m` 3-Manifolds (John Hempel): 5/15장 부족
+- `ratcliffe-fhm` Foundations of Hyperbolic Manifolds (John G. Ratcliffe): 5/13장 부족
+- `rolfsen-kl` Knots and Links (Dale Rolfsen): 1/11장 부족
+- `rourke-sanderson` Introduction to Piecewise-Linear Topology (Colin P. Rourke, Brian J. Sanderson): 3/7장 부족
+- `thurston-3dgt` Three-Dimensional Geometry and Topology, Volume 1 (William P. Thurston (ed. Silvio Levy)): 2/4장 부족
 
-### 군론 일반 (`group-theory`) — 60장 중 문제 없음 44, 전투 불가 0, 5~8개 1
-- `loh` Geometric Group Theory: An Introduction (Clara Löh): 5/8장 부족
-- `lyndon` Combinatorial Group Theory (Roger C. Lyndon, Paul E. Schupp): 3/5장 부족
-- `robinson` A Course in the Theory of Groups (Derek J. S. Robinson): 11/15장 부족
-- `rotman-gt` An Introduction to the Theory of Groups (Joseph J. Rotman): 9/12장 부족
-- `clay-margalit` Office Hours with a Geometric Group Theorist (Matt Clay, Dan Margalit (eds.)): 16/18장 부족
+### 군론 일반 (`group-theory`) — 60장 중 문제 없음 32, 전투 불가 0, 5~8개 1
+- `loh` Geometric Group Theory: An Introduction (Clara Löh): 3/8장 부족
+- `lyndon` Combinatorial Group Theory (Roger C. Lyndon, Paul E. Schupp): 1/5장 부족
+- `robinson` A Course in the Theory of Groups (Derek J. S. Robinson): 7/15장 부족
+- `rotman-gt` An Introduction to the Theory of Groups (Joseph J. Rotman): 7/12장 부족
+- `clay-margalit` Office Hours with a Geometric Group Theorist (Matt Clay, Dan Margalit (eds.)): 14/18장 부족
 - `serre-trees` Trees (Jean-Pierre Serre (tr. John Stillwell)): 1/2장 부족
 
 ### 수학사·개관 (`history`) — 94장 중 문제 없음 89, 전투 불가 0, 5~8개 5
@@ -333,14 +324,12 @@
 - `kline-mt` Mathematical Thought from Ancient to Modern Times (Morris Kline): 51/51장 부족
 - `stillwell-history` Mathematics and Its History (John Stillwell): 25/25장 부족
 
-### 호몰로지 대수 (`homological`) — 74장 중 문제 없음 40, 전투 불가 0, 5~8개 3
-- `weibel` An Introduction to Homological Algebra (Weibel): 2/10장 부족
-- `rotman-ha` An Introduction to Homological Algebra (Rotman): 6/10장 부족
-- `vermani` An Elementary Approach to Homological Algebra (Vermani): 4/12장 부족
-- `gm` Methods of Homological Algebra (Sergei I. Gelfand, Yuri I. Manin): 4/5장 부족
-- `hs` A Course in Homological Algebra (Peter J. Hilton, Urs Stammbach): 6/10장 부족
-- `brown-coh` Cohomology of Groups (Kenneth S. Brown): 10/10장 부족
-- `cartan-eilenberg` Homological Algebra (Henri Cartan, Samuel Eilenberg): 11/17장 부족
+### 호몰로지 대수 (`homological`) — 74장 중 문제 없음 14, 전투 불가 0, 5~8개 3
+- `rotman-ha` An Introduction to Homological Algebra (Rotman): 4/10장 부족
+- `gm` Methods of Homological Algebra (Sergei I. Gelfand, Yuri I. Manin): 2/5장 부족
+- `hs` A Course in Homological Algebra (Peter J. Hilton, Urs Stammbach): 4/10장 부족
+- `brown-coh` Cohomology of Groups (Kenneth S. Brown): 4/10장 부족
+- `cartan-eilenberg` Homological Algebra (Henri Cartan, Samuel Eilenberg): 3/17장 부족
 
 ### 정보이론 (`info-theory`) — 138장 중 문제 없음 122, 전투 불가 16, 5~8개 0
 - `cover-thomas` Elements of Information Theory (Thomas M. Cover, Joy A. Thomas): 17/17장 부족
@@ -349,21 +338,21 @@
 - `polyanskiy-wu` Information Theory: From Coding to Learning (Yury Polyanskiy, Yihong Wu): 33/33장 부족
 - `yeung-itnc` Information Theory and Network Coding (Raymond W. Yeung): 21/21장 부족
 
-### 대수적 K이론 (`k-theory`) — 65장 중 문제 없음 37, 전투 불가 0, 5~8개 17
-- `swan` Algebraic K-Theory (Swan): 13/19장 부족
-- `kbook` The K-book: An Introduction to Algebraic K-theory (Charles A. Weibel): 6/6장 부족
-- `rosenberg` Algebraic K-Theory and Its Applications (Jonathan Rosenberg): 5/6장 부족
+### 대수적 K이론 (`k-theory`) — 65장 중 문제 없음 27, 전투 불가 0, 5~8개 17
+- `swan` Algebraic K-Theory (Swan): 11/19장 부족
+- `kbook` The K-book: An Introduction to Algebraic K-theory (Charles A. Weibel): 4/6장 부족
+- `rosenberg` Algebraic K-Theory and Its Applications (Jonathan Rosenberg): 3/6장 부족
 - `hatcher-vbkt` Vector Bundles and K-Theory (Allen Hatcher): 1/4장 부족
 - `karoubi` K-Theory: An Introduction (Max Karoubi): 5/5장 부족
-- `milnor-k` Introduction to Algebraic K-Theory (John Milnor): 15/16장 부족
-- `srinivas` Algebraic K-Theory (V. Srinivas): 9/9장 부족
+- `milnor-k` Introduction to Algebraic K-Theory (John Milnor): 13/16장 부족
+- `srinivas` Algebraic K-Theory (V. Srinivas): 7/9장 부족
 
-### 선형대수 (`linear-algebra`) — 93장 중 문제 없음 40, 전투 불가 0, 5~8개 3
+### 선형대수 (`linear-algebra`) — 93장 중 문제 없음 32, 전투 불가 0, 5~8개 3
 - `hoffman` Linear Algebra (Hoffman, Kunze): 1/10장 부족
 - `insuk` 선형대수와 군 (이인석): 10/16장 부족
 - `fried` Linear Algebra (Friedberg, Insel, Spence): 2/7장 부족
-- `roman-ala` Advanced Linear Algebra (Roman): 13/19장 부족
-- `golan` The Linear Algebra a Beginning Graduate Student Ought to Know (Golan): 9/19장 부족
+- `roman-ala` Advanced Linear Algebra (Roman): 7/19장 부족
+- `golan` The Linear Algebra a Beginning Graduate Student Ought to Know (Golan): 7/19장 부족
 - `axler-ladr` Linear Algebra Done Right (Sheldon Axler): 2/9장 부족
 - `halmos-fdvs` Finite-Dimensional Vector Spaces (Paul R. Halmos): 1/4장 부족
 - `horn-johnson` Matrix Analysis (Roger A. Horn, Charles R. Johnson): 5/9장 부족
@@ -387,12 +376,12 @@
 - `nakahara-gtp` Geometry, Topology and Physics (Mikio Nakahara): 14/14장 부족
 - `takhtajan-qm` Quantum Mechanics for Mathematicians (Leon A. Takhtajan): 8/8장 부족
 
-### 거리기하 (`metric-geom`) — 85장 중 문제 없음 70, 전투 불가 0, 5~8개 0
-- `bbi-metric` A Course in Metric Geometry (Dmitri Burago, Yuri Burago, Sergei Ivanov): 6/10장 부족
-- `bridson-haefliger` Metric Spaces of Non-Positive Curvature (Martin R. Bridson, André Haefliger): 33/39장 부족
+### 거리기하 (`metric-geom`) — 85장 중 문제 없음 62, 전투 불가 0, 5~8개 0
+- `bbi-metric` A Course in Metric Geometry (Dmitri Burago, Yuri Burago, Sergei Ivanov): 4/10장 부족
+- `bridson-haefliger` Metric Spaces of Non-Positive Curvature (Martin R. Bridson, André Haefliger): 31/39장 부족
 - `gromov-metric` Metric Structures for Riemannian and Non-Riemannian Spaces (Misha Gromov (부록 M. Katz, P. Pansu, S. Semmes)): 8/9장 부족
-- `heinonen-metric` Lectures on Analysis on Metric Spaces (Juha Heinonen): 13/15장 부족
-- `papadopoulos-metric` Metric Spaces, Convexity and Nonpositive Curvature (Athanase Papadopoulos): 10/12장 부족
+- `heinonen-metric` Lectures on Analysis on Metric Spaces (Juha Heinonen): 11/15장 부족
+- `papadopoulos-metric` Metric Spaces, Convexity and Nonpositive Curvature (Athanase Papadopoulos): 8/12장 부족
 
 ### 모듈러 형식 (`modular`) — 30장 중 문제 없음 23, 전투 불가 0, 5~8개 2
 - `ds` A First Course in Modular Forms (Diamond, Shurman): 8/9장 부족
@@ -410,12 +399,11 @@
 - `suli-mayers` An Introduction to Numerical Analysis (Endre Süli, David F. Mayers): 14/14장 부족
 - `trefethen-bau` Numerical Linear Algebra (Lloyd N. Trefethen, David Bau III): 40/40장 부족
 
-### 작용소 대수 (`operator-alg`) — 69장 중 문제 없음 45, 전투 불가 0, 5~8개 0
+### 작용소 대수 (`operator-alg`) — 69장 중 문제 없음 39, 전투 불가 0, 5~8개 0
 - `arveson-invitation` An Invitation to C*-Algebras (William Arveson): 3/4장 부족
 - `blackadar-oa` Operator Algebras: Theory of C*-Algebras and von Neumann Algebras (Bruce Blackadar): 3/5장 부족
 - `brown-ozawa` C*-Algebras and Finite-Dimensional Approximations (Nathanial P. Brown, Narutaka Ozawa): 16/17장 부족
-- `conway-cot` A Course in Operator Theory (John B. Conway): 4/8장 부족
-- `davidson-cstar` C*-Algebras by Example (Kenneth R. Davidson): 5/9장 부족
+- `davidson-cstar` C*-Algebras by Example (Kenneth R. Davidson): 3/9장 부족
 - `kadison-ringrose-1` Fundamentals of the Theory of Operator Algebras, Volume I: Elementary Theory (Richard V. Kadison, John R. Ringrose): 3/5장 부족
 - `kadison-ringrose-2` Fundamentals of the Theory of Operator Algebras, Volume II: Advanced Theory (Richard V. Kadison, John R. Ringrose): 8/9장 부족
 - `takesaki-toa1` Theory of Operator Algebras I (Masamichi Takesaki): 3/5장 부족
@@ -431,24 +419,24 @@
 - `nesterov-lco` Lectures on Convex Optimization (Yurii Nesterov): 7/7장 부족
 - `nocedal-wright` Numerical Optimization (Jorge Nocedal, Stephen J. Wright): 19/19장 부족
 
-### 편미분방정식 (`pde`) — 60장 중 문제 없음 25, 전투 불가 0, 5~8개 1
+### 편미분방정식 (`pde`) — 60장 중 문제 없음 19, 전투 불가 0, 5~8개 1
 - `evans` Partial Differential Equations (Lawrence C. Evans): 2/11장 부족
 - `folland-pde` Introduction to Partial Differential Equations (Gerald B. Folland): 2/9장 부족
-- `gilbarg-trudinger` Elliptic Partial Differential Equations of Second Order (David Gilbarg, Neil S. Trudinger): 12/17장 부족
-- `hormander-alpdo1` The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis (Lars Hörmander): 6/9장 부족
-- `john-pde` Partial Differential Equations (Fritz John): 3/8장 부족
+- `gilbarg-trudinger` Elliptic Partial Differential Equations of Second Order (David Gilbarg, Neil S. Trudinger): 10/17장 부족
+- `hormander-alpdo1` The Analysis of Linear Partial Differential Operators I: Distribution Theory and Fourier Analysis (Lars Hörmander): 4/9장 부족
+- `john-pde` Partial Differential Equations (Fritz John): 1/8장 부족
 - `taylor-pde1` Partial Differential Equations I: Basic Theory (Michael E. Taylor): 1/6장 부족
 
-### 확률론 (`probability`) — 195장 중 문제 없음 118, 전투 불가 0, 5~8개 57
+### 확률론 (`probability`) — 195장 중 문제 없음 108, 전투 불가 0, 5~8개 57
 - `durrett` Probability: Theory and Examples (Rick Durrett): 8/9장 부족
-- `williams` Probability with Martingales (David Williams): 18/19장 부족
+- `williams` Probability with Martingales (David Williams): 16/19장 부족
 - `billingsley` Probability and Measure (Patrick Billingsley): 3/7장 부족
 - `feller2` An Introduction to Probability Theory and Its Applications, Volume II (William Feller): 19/19장 부족
 - `grimmett-stirzaker` Probability and Random Processes (Geoffrey Grimmett, David Stirzaker): 13/13장 부족
-- `kallenberg` Foundations of Modern Probability (Olav Kallenberg): 33/35장 부족
+- `kallenberg` Foundations of Modern Probability (Olav Kallenberg): 31/35장 부족
 - `karatzas-shreve` Brownian Motion and Stochastic Calculus (Ioannis Karatzas, Steven E. Shreve): 6/6장 부족
-- `klenke` Probability Theory: A Comprehensive Course (Achim Klenke): 22/26장 부족
-- `legall` Brownian Motion, Martingales, and Stochastic Calculus (Jean-François Le Gall): 8/9장 부족
+- `klenke` Probability Theory: A Comprehensive Course (Achim Klenke): 18/26장 부족
+- `legall` Brownian Motion, Martingales, and Stochastic Calculus (Jean-François Le Gall): 6/9장 부족
 - `levin-peres` Markov Chains and Mixing Times (David A. Levin, Yuval Peres (with Elizabeth L. Wilmer)): 21/26장 부족
 - `oksendal` Stochastic Differential Equations: An Introduction with Applications (Bernt Øksendal): 12/12장 부족
 - `revuz-yor` Continuous Martingales and Brownian Motion (Daniel Revuz, Marc Yor): 12/14장 부족
@@ -491,29 +479,28 @@
 - `knapp-beyond` Lie Groups Beyond an Introduction (Anthony W. Knapp): 7/8장 부족
 - `knapp-rtsg` Representation Theory of Semisimple Groups: An Overview Based on Examples (Anthony W. Knapp): 16/16장 부족
 
-### 리만 곡면 (`riemann-surfaces`) — 85장 중 문제 없음 33, 전투 불가 0, 5~8개 31
-- `varolin` Riemann Surfaces by Way of Complex Analytic Geometry (Varolin): 10/14장 부족
-- `freitag2` Complex Analysis 2: Riemann Surfaces, Several Complex Variables, Abelian Functions, Higher Modular Functions (Freitag): 5/7장 부족
-- `donaldson` Riemann Surfaces (Donaldson): 13/15장 부족
-- `fk` Riemann Surfaces (Hershel M. Farkas, Irwin Kra): 7/7장 부족
-- `forster` Lectures on Riemann Surfaces (Otto Forster): 22/31장 부족
-- `miranda` Algebraic Curves and Riemann Surfaces (Rick Miranda): 7/11장 부족
+### 리만 곡면 (`riemann-surfaces`) — 85장 중 문제 없음 9, 전투 불가 0, 5~8개 31
+- `varolin` Riemann Surfaces by Way of Complex Analytic Geometry (Varolin): 8/14장 부족
+- `freitag2` Complex Analysis 2: Riemann Surfaces, Several Complex Variables, Abelian Functions, Higher Modular Functions (Freitag): 3/7장 부족
+- `donaldson` Riemann Surfaces (Donaldson): 9/15장 부족
+- `fk` Riemann Surfaces (Hershel M. Farkas, Irwin Kra): 5/7장 부족
+- `forster` Lectures on Riemann Surfaces (Otto Forster): 14/31장 부족
+- `miranda` Algebraic Curves and Riemann Surfaces (Rick Miranda): 1/11장 부족
 
-### 환론 (`rings`) — 94장 중 문제 없음 75, 전투 불가 0, 5~8개 6
-- `lam1` A First Course in Noncommutative Rings (Lam): 4/8장 부족
-- `af` Rings and Categories of Modules (Frank W. Anderson, Kent R. Fuller): 8/9장 부족
-- `gw` An Introduction to Noncommutative Noetherian Rings (K. R. Goodearl, R. B. Warfield Jr.): 17/17장 부족
-- `lam2` Lectures on Modules and Rings (T. Y. Lam): 5/7장 부족
-- `farb-dennis` Noncommutative Algebra (Benson Farb, R. Keith Dennis): 7/9장 부족
-- `herstein-ncr` Noncommutative Rings (I. N. Herstein): 6/8장 부족
+### 환론 (`rings`) — 94장 중 문제 없음 57, 전투 불가 0, 5~8개 6
+- `af` Rings and Categories of Modules (Frank W. Anderson, Kent R. Fuller): 6/9장 부족
+- `gw` An Introduction to Noncommutative Noetherian Rings (K. R. Goodearl, R. B. Warfield Jr.): 15/17장 부족
+- `lam2` Lectures on Modules and Rings (T. Y. Lam): 3/7장 부족
+- `farb-dennis` Noncommutative Algebra (Benson Farb, R. Keith Dennis): 5/9장 부족
+- `herstein-ncr` Noncommutative Rings (I. N. Herstein): 4/8장 부족
 - `mcconnell-robson` Noncommutative Noetherian Rings (J. C. McConnell, J. C. Robson): 16/16장 부족
-- `pierce` Associative Algebras (Richard S. Pierce): 18/20장 부족
+- `pierce` Associative Algebras (Richard S. Pierce): 14/20장 부족
 
-### 다변수 복소해석 (`scv`) — 33장 중 문제 없음 25, 전투 불가 0, 5~8개 4
-- `gunning` Analytic Functions of Several Complex Variables (Gunning, Rossi): 8/9장 부족
+### 다변수 복소해석 (`scv`) — 33장 중 문제 없음 17, 전투 불가 0, 5~8개 4
+- `gunning` Analytic Functions of Several Complex Variables (Gunning, Rossi): 4/9장 부족
 - `ebeling` Functions of Several Complex Variables and Their Singularities (Ebeling): 4/5장 부족
 - `krantz` Function Theory of Several Complex Variables (Steven G. Krantz): 11/12장 부족
-- `range` Holomorphic Functions and Integral Representations in Several Complex Variables (R. Michael Range): 6/7장 부족
+- `range` Holomorphic Functions and Integral Representations in Several Complex Variables (R. Michael Range): 2/7장 부족
 
 ### 집합론 (`set-theory`) — 112장 중 문제 없음 82, 전투 불가 0, 5~8개 9
 - `hr` Introduction to Set Theory (Hrbacek, Jech): 10/14장 부족
@@ -524,10 +511,10 @@
 - `kunen` Set Theory: An Introduction to Independence Proofs (Kenneth Kunen): 8/8장 부족
 - `devlin-joy` The Joy of Sets: Fundamentals of Contemporary Set Theory (Keith Devlin): 6/7장 부족
 
-### 스펙트럼 이론 (`spectral`) — 70장 중 문제 없음 47, 전투 불가 0, 5~8개 0
-- `davies-stdo` Spectral Theory and Differential Operators (E. B. Davies): 5/8장 부족
-- `hislop-sigal` Introduction to Spectral Theory: With Applications to Schrödinger Operators (P. D. Hislop, I. M. Sigal): 18/23장 부족
-- `kato-ptlo` Perturbation Theory for Linear Operators (Tosio Kato): 7/10장 부족
+### 스펙트럼 이론 (`spectral`) — 70장 중 문제 없음 39, 전투 불가 0, 5~8개 0
+- `davies-stdo` Spectral Theory and Differential Operators (E. B. Davies): 3/8장 부족
+- `hislop-sigal` Introduction to Spectral Theory: With Applications to Schrödinger Operators (P. D. Hislop, I. M. Sigal): 16/23장 부족
+- `kato-ptlo` Perturbation Theory for Linear Operators (Tosio Kato): 3/10장 부족
 - `reed-simon-1` Methods of Modern Mathematical Physics I: Functional Analysis (Michael Reed, Barry Simon): 5/8장 부족
 - `reed-simon-4` Methods of Modern Mathematical Physics IV: Analysis of Operators (Michael Reed, Barry Simon): 1/2장 부족
 - `schmudgen-usa` Unbounded Self-adjoint Operators on Hilbert Space (Konrad Schmüdgen): 11/16장 부족
@@ -541,10 +528,10 @@
 - `shao-ms` Mathematical Statistics (Jun Shao): 7/7장 부족
 - `tsybakov-ine` Introduction to Nonparametric Estimation (Alexandre B. Tsybakov): 3/3장 부족
 
-### 사교기하 (`symplectic`) — 73장 중 문제 없음 43, 전투 불가 0, 5~8개 9
-- `cannas-lsg` Lectures on Symplectic Geometry (Ana Cannas da Silva): 21/30장 부족
+### 사교기하 (`symplectic`) — 73장 중 문제 없음 29, 전투 불가 0, 5~8개 9
+- `cannas-lsg` Lectures on Symplectic Geometry (Ana Cannas da Silva): 17/30장 부족
 - `guillemin-sternberg-stp` Symplectic Techniques in Physics (Victor Guillemin, Shlomo Sternberg): 4/5장 부족
-- `audin-damian` Morse Theory and Floer Homology (Michèle Audin, Mihai Damian (trans. Reinie Erné)): 11/14장 부족
-- `hofer-zehnder` Symplectic Invariants and Hamiltonian Dynamics (Helmut Hofer, Eduard Zehnder): 4/6장 부족
-- `libermann-marle` Symplectic Geometry and Analytical Mechanics (Paulette Libermann, Charles-Michel Marle): 3/5장 부족
-- `mcduff-salamon` Introduction to Symplectic Topology (Dusa McDuff, Dietmar Salamon): 9/13장 부족
+- `audin-damian` Morse Theory and Floer Homology (Michèle Audin, Mihai Damian (trans. Reinie Erné)): 9/14장 부족
+- `hofer-zehnder` Symplectic Invariants and Hamiltonian Dynamics (Helmut Hofer, Eduard Zehnder): 2/6장 부족
+- `libermann-marle` Symplectic Geometry and Analytical Mechanics (Paulette Libermann, Charles-Michel Marle): 1/5장 부족
+- `mcduff-salamon` Introduction to Symplectic Topology (Dusa McDuff, Dietmar Salamon): 5/13장 부족
