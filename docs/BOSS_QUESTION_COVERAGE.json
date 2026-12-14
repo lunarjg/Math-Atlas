@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 9482,
-    "distinctPrompts": 9335,
+    "registeredIds": 9914,
+    "distinctPrompts": 9767,
     "rolesById": {
-      "chapter": 7878,
+      "chapter": 8310,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 7762,
+      "chapter": 8194,
       "shared": 1292,
       "synthesis": 281
     },
@@ -352,7 +352,7 @@
       "id": "weibel",
       "field": "homological",
       "totalChapters": 10,
-      "coveredChapters": 6,
+      "coveredChapters": 8,
       "candidates": 16,
       "synthesis": 3
     },
@@ -536,7 +536,7 @@
       "id": "isaacs-fgt",
       "field": "finite-groups",
       "totalChapters": 10,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 16,
       "synthesis": 2
     },
@@ -544,7 +544,7 @@
       "id": "lam1",
       "field": "rings",
       "totalChapters": 8,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 16,
       "synthesis": 2
     },
@@ -568,7 +568,7 @@
       "id": "vermani",
       "field": "homological",
       "totalChapters": 12,
-      "coveredChapters": 6,
+      "coveredChapters": 8,
       "candidates": 20,
       "synthesis": 3
     },
@@ -608,7 +608,7 @@
       "id": "roman-ft",
       "field": "fields",
       "totalChapters": 16,
-      "coveredChapters": 7,
+      "coveredChapters": 11,
       "candidates": 16,
       "synthesis": 2
     },
@@ -904,7 +904,7 @@
       "id": "conway-fa",
       "field": "functional",
       "totalChapters": 11,
-      "coveredChapters": 3,
+      "coveredChapters": 5,
       "candidates": 8,
       "synthesis": 1
     },
@@ -960,7 +960,7 @@
       "id": "evans",
       "field": "pde",
       "totalChapters": 11,
-      "coveredChapters": 8,
+      "coveredChapters": 10,
       "candidates": 35,
       "synthesis": 5
     },
@@ -984,7 +984,7 @@
       "id": "forster",
       "field": "riemann-surfaces",
       "totalChapters": 31,
-      "coveredChapters": 19,
+      "coveredChapters": 21,
       "candidates": 51,
       "synthesis": 11
     },
@@ -1008,7 +1008,7 @@
       "id": "grafakos",
       "field": "fourier",
       "totalChapters": 7,
-      "coveredChapters": 5,
+      "coveredChapters": 7,
       "candidates": 32,
       "synthesis": 4
     },
@@ -1056,7 +1056,7 @@
       "id": "hs",
       "field": "homological",
       "totalChapters": 10,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 11,
       "synthesis": 2
     },
@@ -1240,7 +1240,7 @@
       "id": "morandi",
       "field": "fields",
       "totalChapters": 5,
-      "coveredChapters": 3,
+      "coveredChapters": 5,
       "candidates": 8,
       "synthesis": 1
     },
@@ -1248,7 +1248,7 @@
       "id": "ms",
       "field": "diff-top",
       "totalChapters": 20,
-      "coveredChapters": 9,
+      "coveredChapters": 11,
       "candidates": 14,
       "synthesis": 2
     },
@@ -1552,7 +1552,7 @@
       "id": "bbi-metric",
       "field": "metric-geom",
       "totalChapters": 10,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 16,
       "synthesis": 2
     },
@@ -1584,7 +1584,7 @@
       "id": "billingsley",
       "field": "probability",
       "totalChapters": 7,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 4,
       "synthesis": 1
     },
@@ -1704,7 +1704,7 @@
       "id": "cannas-lsg",
       "field": "symplectic",
       "totalChapters": 30,
-      "coveredChapters": 11,
+      "coveredChapters": 13,
       "candidates": 15,
       "synthesis": 2
     },
@@ -2048,7 +2048,7 @@
       "id": "fulton-curves",
       "field": "alg-geom",
       "totalChapters": 8,
-      "coveredChapters": 6,
+      "coveredChapters": 8,
       "candidates": 18,
       "synthesis": 2
     },
@@ -2408,7 +2408,7 @@
       "id": "lax-fa",
       "field": "functional",
       "totalChapters": 38,
-      "coveredChapters": 6,
+      "coveredChapters": 8,
       "candidates": 17,
       "synthesis": 3
     },
@@ -2992,7 +2992,7 @@
       "id": "walters-ergodic",
       "field": "dynamical",
       "totalChapters": 11,
-      "coveredChapters": 1,
+      "coveredChapters": 3,
       "candidates": 8,
       "synthesis": 1
     },
@@ -3080,7 +3080,7 @@
       "id": "audin-damian",
       "field": "symplectic",
       "totalChapters": 14,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 11,
       "synthesis": 2
     },
@@ -3168,7 +3168,7 @@
       "id": "hempel-3m",
       "field": "geom-top",
       "totalChapters": 15,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 0,
       "synthesis": 0
     },
@@ -3280,7 +3280,7 @@
       "id": "lickorish-kt",
       "field": "geom-top",
       "totalChapters": 16,
-      "coveredChapters": 10,
+      "coveredChapters": 12,
       "candidates": 26,
       "synthesis": 4
     },
@@ -3304,7 +3304,7 @@
       "id": "murphy-cstar",
       "field": "operator-alg",
       "totalChapters": 7,
-      "coveredChapters": 3,
+      "coveredChapters": 7,
       "candidates": 24,
       "synthesis": 3
     },
