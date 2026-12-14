@@ -88,6 +88,8 @@ const answer=require('./answer-turn.cjs');
     await shot('new-gear');
     await page.evaluate(()=>MA.app.openBook('stewart'));
     await page.click('[data-stage="3"]');
+    // The battle opens once its questions have loaded.
+    await page.getByRole('dialog').waitFor();
     await shot('bat');
     await page.keyboard.press('Escape');
     await page.evaluate(()=>MA.app.openField('calculus'));

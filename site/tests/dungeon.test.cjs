@@ -171,6 +171,8 @@ const skipTitle = require('./skip-title.cjs');
     assert.equal(await glint.count(),0);
     await page.evaluate(()=>MA.app.openBook('stewart'));
     await page.locator('[data-stage="2"]').click();
+    // The battle opens once its questions have loaded.
+    await page.getByRole('dialog').waitFor();
     await page.keyboard.press('Escape');
     assert.equal(await glint.count(),0);
     assert.equal(await total(),xp+100);

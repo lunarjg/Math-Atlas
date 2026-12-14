@@ -31,6 +31,8 @@ const answer=require('./answer-turn.cjs');
       MA.app.openBook('stewart');
     });
     await page.click('[data-stage="1"]');
+    // The battle opens once its questions have loaded.
+    await page.getByRole('dialog').waitFor();
     await page.keyboard.press('Escape');
     assert.equal(await page.evaluate(()=>MA.app.progress.weapons),undefined);
     for (let i=0;i<2;i++) {
