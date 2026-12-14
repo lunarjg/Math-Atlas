@@ -12,7 +12,7 @@ Read this file to continue the review work. It records the independent review (r
 
 | ID | Priority | Topic | Status |
 |---|---|---|---|
-| MA-01 | P0 | Ranking scores are unverified self-reports | Open: the UI notice was removed at the owner's request; server-verified ranking not started |
+| MA-01 | P0 | Ranking scores are unverified self-reports | Partly fixed: the server computes levels from the save; the save itself is still client-written |
 | MA-03 | P0 | Study log vs `progress.study` after reset / import | Fixed (see below) |
 | MA-06 | P0 | "Remember me" differs between title and friends panel | Fixed (see below) |
 | MA-07 | P0 | Revoking the profile can be undone by a late auto-update | Fixed (see below) |
@@ -34,6 +34,9 @@ Read this file to continue the review work. It records the independent review (r
   against any study record, so any score can be submitted to the public ranking.
 - Decision for now: no server-authoritative XP. The rankings first carried a self-report notice;
   the owner removed it (December 2026), so the scores are again shown without a caveat.
+- December 2026: the server now computes level, XP and title from the player's saved progress
+  (`server/levels.mjs`), using catalog XP per chapter, and ignores the numbers a page sends.
+  A forged level or XP no longer reaches the ranking; a forged save (clears, boss wins) still can.
 - Later: a server-verified ranking needs server-side attempts and answer checks or an XP ledger
   (see `docs/AGENT_TASKS.md` Task 07). Until then the ranking is for fun only.
 

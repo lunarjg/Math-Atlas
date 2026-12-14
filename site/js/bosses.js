@@ -132,7 +132,7 @@ MA.bosses = (() => {
     const area = kind==='continent' ? MA.world.areasFor(cat).find(a => a.key === key).fields : cat.categories.map(c => c.key);
     const fields = kind==='field' ? [key] : area.filter(k => fullAt(cat,k));
     const field = fields.length ? Math.round(fields.reduce((n,k) => n + bonus(k), 0) / fields.length) : 0;
-    const xp = Object.values(p.cleared || {}).reduce((n,got) => n + Object.values(got).reduce((a,b) => a + (Number(b) || 0), 0), 0);
+    const xp = cat.books.reduce((n,b) => { const got = p.cleared?.[b.id]; return got ? n + b.stages.reduce((a,s) => a + (Object.hasOwn(got,s.n) ? s.xp : 0), 0) : n }, 0);
     const level = Math.min(U.levelCap, MA.game.level(xp + earnings(cat,p).bonusXP).level);
     const prereq = kind==='field' ? prerequisites(cat,key) : [];
     const synergy = Math.min(U.synergyCap, Math.floor(prereq.reduce((n,k) => n + bonus(k), 0) / 2));

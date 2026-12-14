@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
 import { HttpError, openStore, SESSION_DAYS } from './storage.mjs';
 import { openLibrary } from './library.mjs';
+import { openLevels } from './levels.mjs';
 
 const SITE = realpathSync(fileURLToPath(new URL('../site/', import.meta.url)));
 const TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8',
@@ -170,7 +171,8 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
       throw Error('ATLAS_DB must be outside the website.');
     }
   }
-  const store = openStore(database, registrationMode);
+  const store = openStore(database, registrationMode, openLevels(SITE));
+  store.refreshProfiles();
   const library = openLibrary(store, libraryOptions);
   const LIBRARY = new Map([
     ['POST /api/library/join',[['room',...library.KEYS.filter(k => k !== 'title')],['title'],library.join]],
