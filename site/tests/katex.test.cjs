@@ -2465,8 +2465,9 @@ for(const q of MA.challenge.allQuestions().filter(MA.quizEnglish.has)){
  assert.equal(MA.challenge.grade(q,q.answer),true);
  for(const choice of q.choices.filter(s=>s!==q.answer))assert.equal(MA.challenge.grade(q,choice),false);
 }
-const untranslated=MA.challenge.allQuestions().find(q=>!MA.quizEnglish.has(q));
-assert.ok(untranslated);
+// Every bank may be translated, so an id with no English stands in for an untranslated question.
+const untranslated=MA.challenge.allQuestions().find(q=>!MA.quizEnglish.has(q))||{id:'test.untranslated.1',prompt:'번역 없는 문제',choices:['가','나'],answer:'가'};
+assert.equal(MA.quizEnglish.has(untranslated),false);
 assert.equal(MA.quizEnglish.get(untranslated,'prompt',untranslated.prompt,true),untranslated.prompt);
 MA.settings={prefs:{language:'ko',quizLanguage:'en'}};
 assert.equal(MA.quizEnglish.mode(),true);
