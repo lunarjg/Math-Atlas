@@ -104,15 +104,16 @@ async function main() {
     assert.equal(await page.evaluate(() => MA.offline.checkUpdate(true)), false, 'offline, no update is claimed');
     await ctx.setOffline(false);
 
-    // A newer manifest on the server: the page offers a reload.
+    // Back online, a page running an older version than the server's offers a reload.
+    await page.waitForFunction(() => fetch('banks/manifest.js', { cache: 'no-store' }).then(r => r.ok, () => false), null, { polling: 250, timeout: 15000 });
     assert.equal(await page.evaluate(() => MA.offline.checkUpdate(true)), false, 'the same version is not an update');
-    await ctx.route('**/banks/manifest.js*', async route => {
-      const body = (await (await route.fetch()).text()).replace(/"ko\/([\w-]+)\.[0-9a-f]{10}\.js"/, '"ko/$1.0123456789.js"');
-      await route.fulfill({ body, contentType: 'application/javascript' });
+    const older = await page.evaluate(() => {
+      const first = MA.bankManifest.chunks[0];
+      first[1] = first[1].replace(/\.[0-9a-f]{10}\.js$/, '.0123456789.js');
+      return MA.offline.checkUpdate(true);
     });
-    assert.equal(await page.evaluate(() => MA.offline.checkUpdate(true)), true);
+    assert.equal(older, true, 'a page with an older manifest sees the update');
     await page.locator('#updateReady').getByRole('button', { name: '새로고침' }).waitFor();
-    await ctx.unroute('**/banks/manifest.js*');
     assert.deepEqual(errors, []);
 
     // Turned off in Settings, nothing downloads in the background.
