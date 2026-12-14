@@ -51,7 +51,7 @@ async function run(browser, url, { phone = false, missingCatalog = false } = {})
     await context.addInitScript(recordLoading);
     let releaseCatalog;
     const held = new Promise(resolve => { releaseCatalog = resolve });
-    await context.route('**/catalog.js', async route => {
+    await context.route('**/catalog.js*', async route => {
       await held;
       if (missingCatalog) await route.fulfill({ contentType: 'text/javascript', body: '' });
       else await route.continue();
