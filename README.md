@@ -25,7 +25,14 @@ the load order, and `tools/build-banks.cjs` turns the sources into `site/banks/`
 page loads at start (chapter sizes, boss gates, coast fields) and one hashed chunk per source file
 that a battle loads when it starts, with English chunks only in English mode. The account server
 builds the same files in memory when it starts; GitHub Pages and CI run the build. `site/banks/` is
-not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage report.
+not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage
+reports, including `docs/QUESTION_GAPS.md`: the chapters that still need questions, in the order
+players meet them.
+
+A bank PR that adds exactly those two files merges itself once a maintainer labels it
+**문제은행 승인** and the validation workflow has passed (`.github/workflows/bank-automerge.yml`);
+a new push to the PR removes the label. The merge then republishes GitHub Pages, and the account
+server picks it up with its next update.
 
 ## Install and offline play
 

@@ -159,6 +159,12 @@ sudo readlink -f /opt/math-atlas-current
 To pause automatic deployments: `sudo systemctl disable --now math-atlas-auto-update.timer`.
 This leaves the running release and data untouched. To update the installed updater
 itself, download and inspect the newer script and run the install command again.
+To see whether the installed updater still matches the repository (it does not update itself):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/lunarjg/Math-Atlas/development/deploy/oracle/auto-update.sh | diff -q - /usr/local/sbin/math-atlas-auto-update && echo "updater is current"
+```
+
 Rollback is code-only: a future incompatible schema migration requires a separate
 database migration/restore plan. Pre-deployment backups are retained for 14 days;
 do not restore one over newer user data without reviewing the data loss impact.

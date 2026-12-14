@@ -358,5 +358,5 @@ MA.game = (() => {
     }
     return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
   }
-  return { prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
+  return { paths, prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
 })();

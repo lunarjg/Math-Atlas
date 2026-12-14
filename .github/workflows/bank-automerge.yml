@@ -1,0 +1,78 @@
+# Merges a question-bank PR once a maintainer has reviewed it: label it "문제은행 승인" and it merges
+# when "Validate shared library" has passed on its latest commit. Only a PR from this repository
+# that adds exactly one bank, site/questions/<name>-chapters-NN.js and its English
+# site/js/quiz-en-<name>-chapters-NN.js, is merged. A new push removes the label, so what merges is
+# what was reviewed. No code from the PR is checked out or run here.
+name: Merge approved question banks
+on:
+  pull_request_target:
+    types: [labeled, synchronize, reopened]
+    branches: [development]
+  workflow_run:
+    workflows: [Validate shared library]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  checks: read
+concurrency:
+  group: bank-automerge
+  cancel-in-progress: false
+jobs:
+  merge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Merge approved bank PRs whose checks passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          ACTION: ${{ github.event.action }}
+          PR: ${{ github.event.pull_request.number }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          LABEL: 문제은행 승인
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = pull_request_target ] && [ "$ACTION" = synchronize ]; then
+            if gh api "repos/$REPO/issues/$PR/labels" --jq '.[].name' | grep -qxF "$LABEL"; then
+              gh api -X DELETE "repos/$REPO/issues/$PR/labels/$(jq -rn --arg l "$LABEL" '$l|@uri')" >/dev/null
+              echo "#$PR changed after approval: label removed."
+            fi
+            exit 0
+          fi
+          if [ "$EVENT" = workflow_run ]; then
+            prs=$(gh api "repos/$REPO/commits/$RUN_SHA/pulls" --jq '.[] | select(.state=="open") | .number')
+          else
+            prs=$PR
+          fi
+          merged=0
+          for n in $prs; do
+            pr=$(gh api "repos/$REPO/pulls/$n")
+            sha=$(jq -r .head.sha <<<"$pr")
+            if ! jq -e --arg repo "$REPO" --arg label "$LABEL" '.state=="open" and .base.ref=="development"
+                and .head.repo.full_name==$repo and any(.labels[]; .name==$label)' <<<"$pr" >/dev/null; then
+              echo "#$n: not an approved PR from this repository; skipped."; continue
+            fi
+            files=$(gh api "repos/$REPO/pulls/$n/files?per_page=100" --jq '.[] | .status + " " + .filename' | sort)
+            name=$(sed -nE 's#^added site/questions/([a-z0-9-]+-chapters-[0-9]+)\.js$#\1#p' <<<"$files")
+            if [ -z "$name" ] || [ "$files" != "$(printf 'added site/js/quiz-en-%s.js\nadded site/questions/%s.js' "$name" "$name")" ]; then
+              echo "#$n: must add exactly site/questions/<name>-chapters-NN.js and site/js/quiz-en-<name>-chapters-NN.js; skipped."
+              echo "$files"; continue
+            fi
+            ci=$(gh api "repos/$REPO/commits/$sha/check-runs?check_name=library&per_page=100" \
+              --jq '[.check_runs[] | select(.app.slug=="github-actions")] | sort_by(.started_at) | last | (.status + " " + (.conclusion // ""))')
+            if [ "$ci" != "completed success" ]; then
+              echo "#$n: checks on $sha are '${ci:-missing}'; waiting."; continue
+            fi
+            if gh api -X PUT "repos/$REPO/pulls/$n/merge" -f merge_method=merge -f sha="$sha" >/dev/null; then
+              echo "#$n merged ($name)."; merged=1
+            else
+              echo "#$n could not be merged (conflict or a newer commit)."
+            fi
+          done
+          # A merge by this workflow starts no push workflows, so publish the site explicitly.
+          if [ "$merged" = 1 ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/pages.yml/dispatches" -f ref=development
+          fi
