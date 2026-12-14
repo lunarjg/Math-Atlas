@@ -12,6 +12,10 @@ const origin = 'https://atlas.example.test';
 const canonicalHost = new URL(origin).host;
 const password = '테스트 전용 합성 비밀번호 12';
 const profile = { nick:'합성 탐험가', title:'수학 입문', level:3, totalXP:250 };
+// A save that clears the first `n` chapters of Stewart (15, 20, 22, 22, 22, 18, 22, 18 XP in the catalog).
+// The XP numbers inside the save are deliberately wrong: the server uses the catalog's.
+const stewart = (n, extra={}) => ({format:'math-atlas-progress',version:1,started:{},avatar:0,
+  cleared:{stewart:Object.fromEntries(Array.from({length:n},(_,i)=>[i+1,99999]))},...extra});
 
 async function fixture(t, database=':memory:', registrationMode, options={}) {
   const server = createAtlasServer({ database, origin, registrationMode, ...options });
@@ -111,16 +115,25 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
   // Every player's summary is shown to friends: the first update creates it, with no choice to make.
+  // The server computes it from the saved progress; the level, XP and title the page sends are ignored.
+  const fresh={nick:profile.nick,title:'',level:1,totalXP:0};
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile}]);
+  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:fresh}]);
   // Older pages still send `share: true`; it is accepted and changes nothing.
   assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
   assert.equal((await send('PUT','/api/profile',{...profile,share:true,level:9,totalXP:999},a)).status,200);
-  assert.deepEqual((await peers(b)).friends[0].profile,{...profile,level:9,totalXP:999});
+  assert.deepEqual((await peers(b)).friends[0].profile,fresh);
+  // Saving progress updates the summary at once. A title counts only once its quest is done.
+  const save=(revision,progress)=>send('PUT','/api/progress',{username:'aaa',revision,progress},a);
+  assert.equal((await save(0,stewart(2,{title:'견습 탐험가'}))).status,200);
+  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,totalXP:35});
+  assert.equal((await save(1,stewart(6,{title:'견습 탐험가'}))).status,200);
+  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,title:'견습 탐험가',level:2,totalXP:119});
+  assert.equal((await send('PUT','/api/profile',{...profile,level:9,totalXP:999},a)).data.profile.totalXP,119);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   // The level cannot be hidden again.
   assert.equal((await send('DELETE','/api/profile',{},a)).status,410);
-  assert.equal((await peers(b)).friends[0].profile.level,9);
+  assert.equal((await peers(b)).friends[0].profile.level,2);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
   await request('bbb');
@@ -234,22 +247,25 @@ test('sign-up can check whether a username is free, case-insensitively and rate-
 test('the level ranking lists every player with a level, in XP order, with the caller\'s place',async t=>{
   const f=await fixture(t);
   const players={};
-  // `ranked` from older pages is accepted and ignored.
-  for (const [name,level,totalXP,ranked] of [['rank_a',5,900,true],['rank_b',7,1500,true],['rank_c',9,3000,false],['rank_d',5,900,true],['rank_e',2,50,undefined]]) {
+  // Levels come from each player's save. `ranked` from older pages is accepted and ignored.
+  for (const [name,chapters,ranked] of [['rank_a',2,true],['rank_b',3,true],['rank_c',6,false],['rank_d',2,true],['rank_e',1,undefined]]) {
     players[name]=(await f.signup(name)).cookie;
-    const data={nick:name.toUpperCase(),title:'',level,totalXP,...(ranked===undefined?{}:{ranked})};
+    assert.equal((await f.send('PUT','/api/progress',{username:name,revision:0,progress:stewart(chapters)},players[name])).status,200);
+    const data={nick:name.toUpperCase(),title:'',level:99,totalXP:99999,...(ranked===undefined?{}:{ranked})};
     assert.equal((await f.send('PUT','/api/profile',data,players[name])).status,200);
   }
   const quiet=(await f.signup('rank_f')).cookie;
   assert.equal((await f.send('GET','/api/ranking')).status,401);
   const view=(await f.send('GET','/api/ranking',undefined,players.rank_d)).data;
   assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),
-    [[1,'rank_c',9,3000],[2,'rank_b',7,1500],[3,'rank_a',5,900],[4,'rank_d',5,900],[5,'rank_e',2,50]]);
+    [[1,'rank_c',2,119],[2,'rank_b',1,57],[3,'rank_a',1,35],[4,'rank_d',1,35],[5,'rank_e',1,15]]);
   assert.equal(view.total,5);
   assert.deepEqual([view.me.rank,view.me.username],[4,'rank_d']);
   assert.equal((await f.send('GET','/api/ranking',undefined,quiet)).data.me,null,'a player whose page has not sent a level yet has no place');
-  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_a);
-  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me.rank,1);
+  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_e);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_e)).data.me.rank,5,'numbers a page sends do not move it');
+  await f.send('PUT','/api/progress',{username:'rank_a',revision:1,progress:stewart(8)},players.rank_a);
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me,{rank:1,username:'rank_a',nick:'rank_a',title:'',level:2,totalXP:159});
   assert.deepEqual(Object.keys((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile).sort(),['level','nick','title','totalXP']);
   assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
   assert.equal((await f.send('DELETE','/api/profile',{},players.rank_b)).status,410);
@@ -270,6 +286,8 @@ test('databases made before the ranking gain its column and rank their existing 
   const s=await f.signup('new_user');
   const view=(await f.send('GET','/api/ranking',undefined,s.cookie)).data;
   assert.deepEqual([view.top.map(r=>r.username),view.total,view.me],[['old_user'],1,null]);
+  // A level stored before the server computed levels is recomputed from the save (here: none).
+  assert.deepEqual([view.top[0].nick,view.top[0].level,view.top[0].totalXP],['Old',1,0]);
 });
 
 test('unique nicknames, pending requests survive a rename, profile writes cannot bypass 30 days',async t=>{

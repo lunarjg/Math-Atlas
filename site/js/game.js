@@ -164,7 +164,8 @@ MA.game = (() => {
     let xp = 0;
     for (const b of cat.books) {
       const got = p.cleared[b.id] || {};
-      const done = b.stages.filter(s => s.n in got).length, earned = sum(Object.values(got));
+      // A cleared chapter is worth its catalog XP; the number kept in the save is only a record.
+      const won = b.stages.filter(s => s.n in got), done = won.length, earned = sum(won.map(s => s.xp));
       const status = b.scored && done === b.stages.length ? 'cleared' : done > 0 || p.started[b.id] ? 'in-progress' : 'unexplored';
       const next = status === 'cleared' ? null : b.stages.find(s => !(s.n in got)) || null;
       books.set(b.id, { id: b.id, title: b.title, author: b.author || '', edition: b.edition || '', categories: b.categories || [], primary: b.primary,

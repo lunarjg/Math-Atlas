@@ -72,13 +72,17 @@ setting to hide it. Book and chapter progress stay private.
 - Accepted friends see it in the friends list and the friends ranking.
 - Every signed-in player sees it in the ranking (username, nickname, title, level, total XP; top 50
   plus the caller's own place, `GET /api/ranking`), under **레벨 랭킹** (top-left trophy in the lobby).
-- The page sends the summary once the player has a nickname and then follows their progress
-  automatically (a moment after each change, from the device being played) with `PUT /api/profile`.
-  A player appears once their page has sent it. `share` and `ranked` from older pages are accepted
-  and ignored; `DELETE /api/profile` answers 410.
+- The server computes the summary from the player's saved progress (`server/levels.mjs` runs the
+  page's own rules from `site/js`): each cleared chapter is worth its catalog XP, whatever number the
+  save holds, plus boss bonus XP, and the title must be one the player has earned. It is recomputed
+  whenever `PUT /api/progress` saves, when the page calls `PUT /api/profile`, and for every player
+  when the server starts (so a catalog change reaches the ranking). The level, XP and title a page
+  sends to `PUT /api/profile` are checked for shape and ignored. `share` and `ranked` from older
+  pages are ignored too; `DELETE /api/profile` answers 410.
+- Limit: the save itself is written by the page, so a player who edits it (clears, boss wins) can
+  still raise their level. Stopping that needs the server to run and grade battles.
 
-Progress is kept per device, so a player who uses two devices shows the level of whichever device
-changed last. The `ranked` column of databases from the opt-in era is no longer read.
+The `ranked` column of databases from the opt-in era is no longer read.
 
 Levels and XP are self-reported by each player's browser; the server does not check them, and the
 rankings say so. Sign-in and sign-up take an optional

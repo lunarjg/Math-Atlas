@@ -43,7 +43,9 @@ function nickname(value) {
   return {nick, key};
 }
 
-export function openStore(filename, registrationMode = 'public') {
+// `summary` turns a saved progress JSON text (or null) into {level, totalXP, title}; see levels.mjs.
+// The ranking and friends see only what it computes, never numbers a page sends.
+export function openStore(filename, registrationMode = 'public', summary = () => ({ level: 1, totalXP: 0, title: '' })) {
   const db = new DatabaseSync(filename);
   db.exec(`
     PRAGMA journal_mode=WAL;
@@ -232,6 +234,7 @@ export function openStore(filename, registrationMode = 'public') {
       if ((current?.revision ?? 0)!==revision) throw new HttpError(409,'다른 기기에서 진행 기록이 바뀌었어요.');
       stmt(`INSERT INTO game_saves VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET
         revision=excluded.revision,progress=excluded.progress`).run(user.id,revision+1,encoded);
+      refreshProfile(user.id);
       return {revision:revision+1};
     });
   }
@@ -277,8 +280,30 @@ export function openStore(filename, registrationMode = 'public') {
     return {user:{username:user.username,nick:row?.nick ?? null,nextChange:row?.nextChange ?? 0},profile:profile(user.id)};
   }
   // Every player's study summary (nickname, title, level, total XP) is visible to their friends and in
-  // the ranking; the page keeps it up to date. `ranked` and `share` from older pages are accepted and
-  // ignored. Book and chapter progress stay private.
+  // the ranking. The server computes it from the player's saved progress whenever the save changes;
+  // the level, XP and title a page sends are checked for shape and otherwise ignored, as are `ranked`
+  // and `share` from older pages. Book and chapter progress stay private.
+  function refreshProfile(id) {
+    // Accounts from before nicknames keep the name their summary already shows.
+    const nick = stmt('SELECT nick FROM account_names WHERE user_id=?').get(id)?.nick ??
+      stmt('SELECT nick FROM profiles WHERE user_id=?').get(id)?.nick;
+    if (!nick) return;
+    const save = stmt('SELECT progress FROM game_saves WHERE user_id=?').get(id)?.progress ?? null;
+    let computed;
+    // A fault in the rules must not cost the player their save; the old summary stays until the next one.
+    try { computed = summary(save) } catch (error) { console.error('Level summary failed', error?.message); return }
+    const { level, totalXP, title } = computed;
+    stmt(`INSERT INTO profiles VALUES (?,?,?,?,?,1) ON CONFLICT(user_id) DO UPDATE SET
+      nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp,ranked=1`)
+      .run(id,nick,title,level,totalXP);
+  }
+  // Recomputes every summary, for summaries from before this check and after a catalog change.
+  function refreshProfiles() {
+    const ids = stmt(`SELECT user_id AS id FROM profiles UNION
+      SELECT user_id FROM account_names WHERE user_id IN (SELECT user_id FROM game_saves)`).all();
+    transaction(() => { for (const { id } of ids) refreshProfile(id) });
+    return ids.length;
+  }
   function saveProfile(id, data) {
     const { nick, title, level, totalXP, ranked, share } = data;
     const valid = (s,min,max) => typeof s === 'string' && [...s.trim()].length >= min &&
@@ -291,9 +316,7 @@ export function openStore(filename, registrationMode = 'public') {
     const accountNick = stmt('SELECT nick FROM account_names WHERE user_id=?').get(id)?.nick;
     if (!accountNick) throw new HttpError(409, '닉네임을 설정해 주세요.');
     limit('profile:' + id, 240, 60 * 60000);
-    stmt(`INSERT INTO profiles VALUES (?,?,?,?,?,1) ON CONFLICT(user_id) DO UPDATE SET
-      nick=excluded.nick,title=excluded.title,level=excluded.level,total_xp=excluded.total_xp,ranked=1`)
-      .run(id,accountNick,title.trim(),level,totalXP);
+    refreshProfile(id);
   }
   // Whether a username is free, for the sign-up form. Rate-limited per address, like sign-in.
   function usernameFree(name, ip) {
@@ -372,7 +395,7 @@ export function openStore(filename, registrationMode = 'public') {
     });
   }
   const closing = [];
-  return { deleteAccount, progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
+  return { deleteAccount, progress, saveProgress, issueInvite, authenticate, getUser, logout, session, saveProfile, refreshProfiles, friends, changeTie, usernameFree, nicknameFree, changeNickname, ranking,
     // Shared with server/library.mjs, which keeps its seats in the same database.
     db, stmt, transaction, limit, onClose: fn => closing.push(fn),
     close() { clearInterval(maintenance); for (const fn of closing) fn(); db.close(); } };
