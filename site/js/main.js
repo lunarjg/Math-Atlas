@@ -194,11 +194,44 @@
     });
   }
 
+  // The reading notes a book page shows (each chapter's and road's reason, the book's scope) come
+  // from catalog-details.js once the map is up; the page names it in a prefetch link.
+  let details = null;
+  function loadDetails() {
+    if (!details) details = new Promise(resolve => {
+      if (window.CATALOG_DETAILS) return resolve(window.CATALOG_DETAILS);
+      const tag = document.createElement('script');
+      tag.src = document.getElementById('catalogDetails')?.getAttribute('href') || 'catalog-details.js';
+      tag.onload = () => resolve(window.CATALOG_DETAILS || null);
+      tag.onerror = () => { tag.remove(); resolve(null) };
+      document.head.append(tag);
+    }).then(found => {
+      if (!found) { details = null; return false }
+      applyDetails(found);
+      return true;
+    });
+    return details;
+  }
+  function applyDetails(found) {
+    for (const b of A.cat.books) {
+      const [scope, why] = found.books[b.id] || [];
+      if (scope) b.scope = scope;
+      if (why) for (const s of b.stages) if (why[s.n]) s.why = why[s.n];
+    }
+    for (const r of [...A.cat.roads, ...(A.map?.roads || []), ...(A.world?.roads || [])]) {
+      const why = found.roads[r.from + '>' + r.to + '>' + r.kind];
+      if (why) r.why = why;
+    }
+    if (!$('panel').hidden && A.stack.length) renderPanel(false);
+  }
+  A.details = loadDetails;
+
   function revealMap() {
     const overlay = $('loading');
     $('game').inert = false;
     document.body.dataset.ready = '1';
     MA.offline?.start();
+    loadDetails();
     loadingProgress(100, t('지도 준비 완료', 'Map ready'));
     if (still.matches) { overlay.hidden = true; return; }
     function dismiss(event) {

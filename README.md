@@ -51,6 +51,9 @@ cached. Browser tests run without the worker unless they set `localStorage['math
 
 Everything the site and apps show comes from the text files in `data/`, compiled by `build.py`.
 Edit the text files, run `python3 build.py`, commit both the inputs and the regenerated outputs.
+The game loads `site/catalog.js` at start (books, chapters, roads, quests) and, once the map is up,
+`site/catalog-details.js` with the reading notes a book page shows (each chapter's and road's reason
+and the book's scope). Source links and editorial notes stay in `catalog.json`.
 
 ## XP rule
 

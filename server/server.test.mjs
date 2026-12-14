@@ -499,6 +499,12 @@ test('the installable app: worker, app manifest and icons are served and never k
     assert.equal(response.headers['cache-control'],'no-cache',path);
   }
   assert.equal(JSON.parse((await send('GET','/app.webmanifest')).raw).start_url,'./');
+  // The book notes arrive after the map, from a prefetched file named with its version.
+  const details=/href="(catalog-details\.js\?v=[\w-]{12})" id="catalogDetails"/.exec(page)?.[1];
+  assert.ok(details,'the page prefetches the catalog details with a version');
+  const got=await send('GET','/'+details);
+  assert.equal(got.headers['cache-control'],'public, max-age=31536000, immutable');
+  assert.match(got.raw,/^window\.CATALOG_DETAILS=\{"books":/);
   for (const path of ['/icons/missing.png','/icons/../sw.js.png','/sw.json']) assert.equal((await send('GET',path)).status,404,path);
 });
 
