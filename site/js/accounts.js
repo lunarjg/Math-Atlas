@@ -19,6 +19,7 @@ MA.accounts = (() => {
     "이미 사용 중인 아이디예요.": "That username is already in use.",
     "아이디 또는 비밀번호를 확인하세요.": "Check your username and password.",
     "공유할 프로필 값을 확인하세요.": "Check the details in your shared profile.",
+    "레벨은 이제 친구와 전체 랭킹에 항상 보여요.": "Levels are now always shown to friends and in the ranking.",
     "해당 아이디를 찾을 수 없어요.": "That username was not found.",
     "다른 사용자의 닉네임을 입력하세요.": "Enter someone else’s nickname.",
     "친구 목록과 받은 요청을 확인하세요.": "Check your friends and incoming requests.",
@@ -47,7 +48,7 @@ MA.accounts = (() => {
     "그 자리에 아무도 없어요.": "Nobody is sitting there now.",
     "계정을 확인해 주세요.": "Please check your account."
   };
-  // The latest account state any reply has shown: who is signed in and what they share.
+  // The latest account state any reply has shown: who is signed in and their study summary.
   const known = { user: null, profile: null, checked: false };
   // A guest is a tab-local choice. Never attach a late session response to that game.
   const guestKey='math-atlas-guest-v1';
@@ -87,6 +88,7 @@ MA.accounts = (() => {
           clearTimeout(syncTimer); syncNext=null;
           await MA.saves?.select(known.user);
           if (MA.app?.map && MA.hub && document.getElementById('hub')) MA.hub.render(MA.app);
+          if (MA.app?.map) sync(snapshotOf(MA.app));
         } }
       if (!res.ok) {
         const error = Error(Object.hasOwn(apiMessages, result.error) ? t(result.error, apiMessages[result.error]) : t("요청을 처리하지 못했어요. 다시 시도해 주세요.", "The request could not be completed. Please try again."));
@@ -121,21 +123,21 @@ MA.accounts = (() => {
     if (document.documentElement.dataset.host !== 'server' || !['https:', 'http:'].includes(location.protocol) || !window.isSecureContext) return { kind: 'local' };
     return { kind: 'server' };
   }
-  // The study summary that friends (and, if chosen, the ranking) see. Chapter progress stays private.
+  // The study summary that friends and the ranking see. Chapter progress stays private.
   function snapshotOf(A) {
     const profile = MA.friends.profileOf(A.progress), g = A.map.game;
     return { nick: known.user?.nick || profile.nick || t("탐험가", "Explorer"), title: g.titles.includes(A.progress.title) ? A.progress.title : '', level: A.map.level.level, totalXP: A.map.level.total };
   }
   const same = (a, b) => a && b && a.nick === b.nick && a.title === b.title && a.level === b.level && a.totalXP === b.totalXP;
-  // While a summary is shared, it follows the player's progress automatically, a moment after it changes.
+  // A signed-in player's summary follows their progress automatically, a moment after it changes.
   let syncTimer = 0, syncNext = null;
   function sync(snapshot) {
-    if (!known.user || !known.profile || same(known.profile, snapshot)) return;
+    if (!known.user?.nick || same(known.profile, snapshot)) return;
     syncNext = snapshot;
     clearTimeout(syncTimer);
     syncTimer = setTimeout(() => {
       const next = syncNext; syncNext = null;
-      if (known.profile && !same(known.profile, next)) api('profile', 'PUT', next).catch(() => { /* retried on the next change */ });
+      if (known.user?.nick && !same(known.profile, next)) api('profile', 'PUT', next).catch(() => { /* retried on the next change */ });
     }, 1500);
   }
   // After the map opens: learn the session if the title screen did not, then bring the summary up to date.
@@ -368,11 +370,11 @@ MA.accounts = (() => {
     }
 
     function describe(profile) {
-      if (!profile) return t("공유한 학습 요약이 없어요.", "No study summary shared.");
+      if (!profile) return t("아직 레벨 기록이 없어요.", "No level yet.");
       return [profile.nick, profile.title && A.map.game.titleLabel(profile.title), 'Lv ' + profile.level, profile.totalXP + ' XP'].filter(Boolean).join(' · ');
     }
 
-    // ---- level ranking: accepted friends who share their level, or everyone who joined ----
+    // ---- level ranking: accepted friends, or every signed-in player ----
     let board = rankOnly?'all':'friends', everyone = null;
     const rankRow = (rank, r) => h('li',{class:'rank-row'+(r.me?' me':''),'data-place':rank},
       h('strong',{class:'rank-n'},rank+t('위','.')),
@@ -391,18 +393,17 @@ MA.accounts = (() => {
         const rows = [{ username: session.user.username, ...snapshotOf(A), me: true },
           ...friends.filter(f => f.profile).map(f => ({ username: f.username, ...f.profile }))]
           .sort((a, b) => b.totalXP - a.totalXP || b.level - a.level || a.username.localeCompare(b.username));
-        const hidden = friends.filter(f => !f.profile).length;
+        const waiting = friends.filter(f => !f.profile).length;
         return [h('ol', { class: 'online-ranking', 'aria-label': t("친구 레벨 순위", "Friends by level") }, rows.map((r, i) => rankRow(i + 1, r))),
-          hidden ? h('small', null, t('레벨을 공개하지 않은 친구 ' + hidden + '명은 순위에 없어요.', hidden + ' friend(s) who do not share their level are not ranked.')) : null,
-          session.profile ? null : h('small', null, t("내 레벨은 아직 공개하지 않아서 친구에게는 보이지 않아요.", "Your level is not shared yet, so friends do not see it."))];
+          waiting ? h('small', null, t('아직 레벨 기록이 없는 친구 ' + waiting + '명은 게임을 열면 순위에 나와요.', waiting + ' friend(s) appear once they open the game.')) : null];
       }
       if (!everyone) return [h('p', null, t("불러오는 중…", "Loading…"))];
       const me = session.user.username;
       const nodes = [everyone.top.length
         ? h('ol', { class: 'online-ranking', 'aria-label': t("전체 레벨 순위", "Everyone by level") }, everyone.top.map(r => rankRow(r.rank, { ...r, me: r.username === me })))
-        : h('p', null, t("아직 전체 랭킹에 참여한 사람이 없어요.", "Nobody has joined the ranking yet."))];
+        : h('p', null, t("아직 순위에 오른 사람이 없어요.", "Nobody is ranked yet."))];
       if (everyone.me && everyone.me.rank > everyone.top.length) nodes.push(h('ol', { class: 'online-ranking' }, rankRow(everyone.me.rank, { ...everyone.me, me: true })));
-      nodes.push(h('small', null, (everyone.me ? '' : t("전체 랭킹에 참여하면 내 순위도 보여요. ", "Join the ranking to see your place. ")) + t('참여 ' + everyone.total + '명', everyone.total + ' players')));
+      nodes.push(h('small', null, t('전체 ' + everyone.total + '명', everyone.total + ' players')));
       return nodes;
     }
     function boardTab(key, label) {
@@ -440,7 +441,7 @@ MA.accounts = (() => {
       for (const person of people) {
         const {username,nick,profile}=person;
         const detail=tab!=='friends'?'@'+username:profile?
-          'Lv. '+profile.level+' · '+profile.totalXP.toLocaleString()+' XP':t('레벨 비공개','Level private');
+          'Lv. '+profile.level+' · '+profile.totalXP.toLocaleString()+' XP':t('아직 레벨 기록 없음','No level yet');
         const row=h('li',{class:'online-person'},
           h('div',{class:'friend-portrait'},MA.ui.avatar(person.avatar??0,3)),
           h('div',{class:'friend-info'},h('strong',null,nick||'@'+username),h('small',null,detail)));
@@ -497,30 +498,11 @@ MA.accounts = (() => {
         boardTab('all',t('전체','Everyone')),boardTab('friends',t('친구','Friends')),
         button(t('새로고침','Refresh'),()=>run(connect))),...ranking()];
 
-      // Sharing is opt-in. Once on, the summary follows progress automatically (see sync()).
-      const toggle = (id, label, note, checked, change) => h('label', { class: 'toggle online-toggle' },
-        h('input', { type: 'checkbox', id, checked, onchange: e => change(e.target.checked) }),
-        h('span', null, label, h('small', null, note)));
-      nodes.push(h('h4', null, t("내 레벨 공개", "Sharing my level")),
-        h('p', null, t('공개되는 것: ', 'Shared: ') + describe(snapshot)),
-        toggle('shareLevel', t("친구에게 내 레벨 공개", "Show my level to friends"),
-          t("닉네임은 친구 요청에, 아바타는 친구 목록에 보여요. 켜면 수락한 친구에게 칭호·레벨·총 XP를 함께 공개해요. 책과 장별 진도는 친구에게 보이지 않아요.", "Requests show your nickname. Friends see your avatar. Sharing also shows accepted friends your title, level and XP. Book and chapter progress stay private."),
-          Boolean(session.profile), on => run(async () => {
-            if (on) await api('profile', 'PUT', { ...snapshot, share: true }); else await api('profile', 'DELETE', {});
-            session.profile = known.profile; everyone = null;
-            if (board === 'all') everyone = await api('ranking');
-            account();
-            return on ? t("친구에게 내 레벨을 공개했어요.", "Your level is now shown to friends.") : t("레벨 공개를 중단했어요.", "Your level is no longer shared.");
-          })),
-        toggle('joinRanking', t("전체 랭킹에 참여", "Join the ranking for everyone"),
-          t("로그인한 모든 플레이어가 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 켜면 친구 공개도 함께 켜져요.", "Every signed-in player can see your username, nickname, title, level and total XP. Turning this on also shares your level with friends."),
-          Boolean(session.profile?.ranked), on => run(async () => {
-            if (on || session.profile) await api('profile', 'PUT', { ...snapshot, ranked: on, ...(on ? { share: true } : {}) });
-            session.profile = known.profile;
-            everyone = await api('ranking');
-            account();
-            return on ? t("전체 랭킹에 참여했어요.", "You joined the ranking.") : t("전체 랭킹에서 빠졌어요.", "You left the ranking.");
-          })));
+      // Everyone signed in sees each other's summary; it follows progress automatically (see sync()).
+      nodes.push(h('h4', null, t("내 레벨", "My level")),
+        h('p', null, t('보이는 것: ', 'Shown: ') + describe(snapshot)),
+        h('small', null, t("로그인한 모든 플레이어가 전체 랭킹에서, 친구는 친구 순위에서 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 책과 장별 진도는 보이지 않아요.",
+          "Every signed-in player sees your username, nickname, title, level and total XP in the ranking, and friends see them in the friends ranking. Book and chapter progress stay private.")));
       body.replaceChildren(...nodes);
     }
 
