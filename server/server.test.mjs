@@ -487,6 +487,21 @@ test('question banks are built in memory, and hashed or versioned files are kept
   assert.equal((await send('POST','/banks/manifest.js')).status,404);
 });
 
+test('the installable app: worker, app manifest and icons are served and never kept as immutable',async t=>{
+  const {send}=await fixture(t);
+  const page=(await send('GET','/')).raw;
+  assert.match(page,/<link rel="manifest" href="app\.webmanifest">/);
+  for (const [path,type] of [['/sw.js',/^application\/javascript/],['/app.webmanifest',/^application\/manifest\+json/],
+    ['/icons/icon-192.png',/^image\/png$/],['/icons/icon-512.png',/^image\/png$/],['/icons/icon-maskable-512.png',/^image\/png$/],['/icons/apple-touch-icon.png',/^image\/png$/]]) {
+    const response=await send('GET',path);
+    assert.equal(response.status,200,path);
+    assert.match(response.headers['content-type'],type,path);
+    assert.equal(response.headers['cache-control'],'no-cache',path);
+  }
+  assert.equal(JSON.parse((await send('GET','/app.webmanifest')).raw).start_url,'./');
+  for (const path of ['/icons/missing.png','/icons/../sw.js.png','/sw.json']) assert.equal((await send('GET',path)).status,404,path);
+});
+
 test('deleting an account needs the password and removes every trace of it',async t=>{
   const {send,signup}=await fixture(t);
   const {cookie:a}=await signup('leaver','떠나는 탐험가'), {cookie:b}=await signup('stayer');

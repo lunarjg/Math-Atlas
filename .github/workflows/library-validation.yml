@@ -70,6 +70,7 @@ jobs:
           ATLAS_REGISTRATION=invite node site/tests/accounts.test.cjs
           node site/tests/title.test.cjs
           node site/tests/settings.test.cjs
+          node site/tests/pwa.test.cjs
           node site/tests/friend-links.test.cjs
       - name: Dungeon, equipment, lodge and cross-tab browser tests
         run: |
