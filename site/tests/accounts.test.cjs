@@ -104,6 +104,8 @@ async function main() {
       await page.click('#hubRanking');
       await page.locator('.level-board:not([aria-busy]) [data-board=all]').waitFor();
       assert.equal(await page.locator('.online-add').count(),0);
+      assert.equal(await online(page).getByRole('button',{name:'새로고침'}).count(),0,'the ranking has no refresh button');
+      assert.equal(await page.locator('.level-board h4, .rank-unverified').count(),0,'no level summary or disclaimer');
     };
     const back=async page=>{
       await page.click('#panelClose');
@@ -112,7 +114,6 @@ async function main() {
     };
     await ranks(bob); await ranks(alice);
     assert.equal(await alice.locator('#shareLevel, #joinRanking').count(), 0, 'no opt-in switches');
-    await expectText(alice, '로그인한 모든 플레이어가 전체 랭킹에서, 친구는 친구 순위에서 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 책과 장별 진도는 보이지 않아요.');
     await online(bob).getByRole('button',{name:'친구',exact:true}).click();
     await bob.locator('.level-board:not([aria-busy]) [data-board=friends][aria-pressed=true]').waitFor();
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
@@ -145,10 +146,8 @@ async function main() {
     // The ranking for everyone lists every player with a level.
     await ranks(bob); await ranks(alice);
     await online(alice).locator('.online-ranking .rank-row.me', { hasText: '@test_alice' }).waitFor();
-    await expectText(alice, '순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.');
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
     await online(bob).locator('.online-ranking .rank-row.me', { hasText: '@test_bob' }).waitFor();
-    await expectText(bob, '전체 2명');
     // A page from before this change cannot hide the level again.
     assert.equal(await alice.evaluate(()=>MA.accounts.api('profile','DELETE',{}).then(()=>'ok',e=>e.status)),410);
     await back(bob); await back(alice);
@@ -275,7 +274,7 @@ async function main() {
     await refresh(alice);
     await expectText(alice, '계정 서버가 응답하지 않아요. 연결을 확인하고 다시 시도해 주세요.');
     assert.equal(await alice.locator('#friendCode,#shareBtn,.code-friends').count(),0);
-    console.log('PASS real signup/login, session reload, pending/rejected/accepted/removed friendships, username checks, opt-in level sharing that follows progress, friend and global rankings, and network failure in two Chromium sessions.');
+    console.log('PASS real signup/login, session reload, pending/rejected/accepted/removed friendships, username checks, levels that follow progress, friend and global rankings without notices or a refresh button, and network failure in two Chromium sessions.');
   } finally {
     if (browser) await browser.close();
     await new Promise(resolve => server.close(resolve));

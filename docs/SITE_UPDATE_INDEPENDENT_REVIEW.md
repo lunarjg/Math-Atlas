@@ -12,7 +12,7 @@ Read this file to continue the review work. It records the independent review (r
 
 | ID | Priority | Topic | Status |
 |---|---|---|---|
-| MA-01 | P0 | Ranking scores are unverified self-reports | Labelled in the UI (see below); server-verified ranking not started |
+| MA-01 | P0 | Ranking scores are unverified self-reports | Open: the UI notice was removed at the owner's request; server-verified ranking not started |
 | MA-03 | P0 | Study log vs `progress.study` after reset / import | Fixed (see below) |
 | MA-06 | P0 | "Remember me" differs between title and friends panel | Fixed (see below) |
 | MA-07 | P0 | Revoking the profile can be undone by a late auto-update | Fixed (see below) |
@@ -32,8 +32,8 @@ Read this file to continue the review work. It records the independent review (r
 - Where: `server/storage.mjs:163–175` (saveProfile), `184–199` (ranking).
 - Finding: the server stores the `level` and `totalXP` the client sends and does not check them
   against any study record, so any score can be submitted to the public ranking.
-- Decision for now: no server-authoritative XP. The friends and everyone rankings say in Korean
-  and English that the scores are self-reported by each player and not verified by the server.
+- Decision for now: no server-authoritative XP. The rankings first carried a self-report notice;
+  the owner removed it (December 2026), so the scores are again shown without a caveat.
 - Later: a server-verified ranking needs server-side attempts and answer checks or an XP ledger
   (see `docs/AGENT_TASKS.md` Task 07). Until then the ranking is for fun only.
 
@@ -124,8 +124,8 @@ Read this file to continue the review work. It records the independent review (r
 ## Second independent review — 2026-12-11, ec09fea
 
 **Disposition: request changes; no merge or deployment.** The P0 fixes are present.
-- MA-01: Korean and English self-report notices appear in both rankings (accounts.js 280–285).
-  Mitigation accepted for a casual ranking only; server-side verification remains open.
+- MA-01: Korean and English self-report notices appeared in both rankings; the owner later
+  removed them. Server-side verification remains open.
 - MA-06: both forms use the shared remember preference and submit a Boolean; omitted means
   false on the server (index.mjs 133–139). Code review passed; native browser/server tests not rerun independently.
 - MA-07: ordinary PUT now UPDATEs only existing rows; explicit share:true creates rows
