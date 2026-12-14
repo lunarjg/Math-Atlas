@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 9374,
-    "distinctPrompts": 9227,
+    "registeredIds": 9482,
+    "distinctPrompts": 9335,
     "rolesById": {
-      "chapter": 7770,
+      "chapter": 7878,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 7654,
+      "chapter": 7762,
       "shared": 1292,
       "synthesis": 281
     },
@@ -920,7 +920,7 @@
       "id": "duo",
       "field": "fourier",
       "totalChapters": 9,
-      "coveredChapters": 5,
+      "coveredChapters": 7,
       "candidates": 24,
       "synthesis": 3
     },
@@ -1040,7 +1040,7 @@
       "id": "hartshorne",
       "field": "alg-geom",
       "totalChapters": 5,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 10,
       "synthesis": 1
     },
@@ -1200,7 +1200,7 @@
       "id": "milne-ft",
       "field": "fields",
       "totalChapters": 9,
-      "coveredChapters": 6,
+      "coveredChapters": 8,
       "candidates": 8,
       "synthesis": 1
     },
@@ -1712,7 +1712,7 @@
       "id": "cartan-eilenberg",
       "field": "homological",
       "totalChapters": 17,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 16,
       "synthesis": 3
     },
@@ -2072,7 +2072,7 @@
       "id": "gilbarg-trudinger",
       "field": "pde",
       "totalChapters": 17,
-      "coveredChapters": 3,
+      "coveredChapters": 5,
       "candidates": 21,
       "synthesis": 3
     },
@@ -3280,7 +3280,7 @@
       "id": "lickorish-kt",
       "field": "geom-top",
       "totalChapters": 16,
-      "coveredChapters": 8,
+      "coveredChapters": 10,
       "candidates": 26,
       "synthesis": 4
     },
