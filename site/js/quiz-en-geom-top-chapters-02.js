@@ -1,0 +1,272 @@
+// English presentation for the new chapter battles.
+'use strict';
+MA.quizEnglish.register({
+  "gt02.lickorish.ch07.q01": {
+    "source": [
+      "연결된 3겹 비분기 덮개에서 기저 공간의 한 점의 원상은 무엇인가?",
+      "덮개의 정의에 따라 세 점이다.",
+      "한 점",
+      "서로 다른 세 점",
+      "원 하나",
+      "공집합"
+    ],
+    "en": [
+      "What is the fiber over a point in a connected three-sheeted unbranched cover?",
+      "By definition of the covering degree, the fiber has three points.",
+      "One point",
+      "Three distinct points",
+      "A circle",
+      "The empty set"
+    ]
+  },
+  "gt02.lickorish.ch07.q02": {
+    "source": [
+      "원에서 원으로 가는 비분기 덮개 \\(z\\mapsto z^7\\)의 덱 변환군의 위수를 구하라. 답은 정수로 입력하라.",
+      "덱 변환은 7차 단위근을 곱하는 회전들이다."
+    ],
+    "en": [
+      "Find the order of the deck transformation group of the unbranched circle cover \\(z\\mapsto z^7\\). Enter an integer.",
+      "The deck transformations are rotations given by multiplication by seventh roots of unity."
+    ]
+  },
+  "gt02.lickorish.ch07.q03": {
+    "source": [
+      "복소 원판의 4겹 분기 덮개 \\(z\\mapsto z^4\\)에서 분기값 집합은?",
+      "원점에서만 국소 차수가 4이고 나머지 점에서는 1이다.",
+      "\\(\\{|z|=1\\}\\)",
+      "\\(\\{1\\}\\)",
+      "\\(\\{0\\}\\)",
+      "\\(\\varnothing\\)"
+    ],
+    "en": [
+      "What is the branch-value set of the four-sheeted branched cover \\(z\\mapsto z^4\\) of the complex unit disk?",
+      "The local degree is four at the origin and one elsewhere.",
+      "\\(\\{|z|=1\\}\\)",
+      "\\(\\{1\\}\\)",
+      "\\(\\{0\\}\\)",
+      "\\(\\varnothing\\)"
+    ]
+  },
+  "gt02.lickorish.ch07.q04": {
+    "source": [
+      "경로 연결 국소 경로 연결 공간의 연결 비분기 덮개에서 덱 변환이 한 점을 고정하면 항등 사상이다.",
+      "고정점에서 출발하는 경로를 들어 올리면 덱 변환 전후의 두 올림은 시작점이 같다. 경로 올림의 유일성으로 두 올림은 같고, 덮개가 경로 연결이므로 모든 점이 고정된다.",
+      "참",
+      "거짓"
+    ],
+    "en": [
+      "A deck transformation of a connected unbranched covering of a path-connected, locally path-connected space is the identity if it fixes one point.",
+      "Two lifts with a common starting point agree by uniqueness of path lifting. The connected covering space is locally path-connected, hence path-connected, so comparison of lifts starting at the fixed point proves that all points are fixed.",
+      "True",
+      "False"
+    ]
+  },
+  "gt02.lickorish.ch07.q05": {
+    "source": [
+      "매듭 외부의 기본군에서 연결 2겹 순환 비분기 덮개를 정의하는 준동형은?",
+      "연결수의 홀짝을 취하면 자오선이 비자명 원소로 가는 전사가 된다.",
+      "연결수 mod 2",
+      "항상 0인 사상",
+      "경도만 1로 보내는 사상",
+      "항상 1인 사상"
+    ],
+    "en": [
+      "Which homomorphism defines the connected two-sheeted cyclic unbranched cover of a knot exterior?",
+      "Linking number modulo two gives a surjection sending a meridian to the nonidentity element.",
+      "Linking number mod 2",
+      "The zero map",
+      "A map sending only the longitude to 1",
+      "The constant map with value 1"
+    ]
+  },
+  "gt02.lickorish.ch07.q06": {
+    "source": [
+      "구면의 연결 2겹 분기 덮개가 서로 다른 8개 점에서 단순 분기한다. 덮개 곡면의 종수는? 답은 정수로 입력하라.",
+      "Riemann–Hurwitz 공식으로 \\(2-2g=4-8=-4\\)이다."
+    ],
+    "en": [
+      "A connected double branched cover of the sphere is simply branched at eight distinct points. Find the genus of the covering surface. Enter an integer.",
+      "Riemann–Hurwitz gives \\(2-2g=4-8=-4\\)."
+    ]
+  },
+  "gt02.lickorish.ch07.q07": {
+    "source": [
+      "두 원의 쐐기합의 3겹 비분기 덮개의 모노드로미 생성원이 \\((12),(23)\\)이다. 덮개의 성질은?",
+      "모노드로미 군은 추이적으로 작용하는 \\(S_3\\)이다. 따라서 연결이지만 한 겹을 고정하는 안정자가 정규가 아니므로 정규 덮개가 아니다.",
+      "비연결",
+      "연결이지만 비정규",
+      "연결 정규",
+      "자명 덮개"
+    ],
+    "en": [
+      "A three-sheeted unbranched cover of a wedge of two circles has monodromy generators \\((12),(23)\\). Which property holds?",
+      "The monodromy group is \\(S_3\\), hence transitive. The cover is connected, but the subgroup stabilizing one sheet is not normal in \\(S_3\\), so the cover is not regular.",
+      "Disconnected",
+      "Connected but not regular",
+      "Connected and regular",
+      "Trivial cover"
+    ]
+  },
+  "gt02.lickorish.ch07.q08": {
+    "source": [
+      "세 성분 유향 링크 \\(K_1,K_2,K_3\\)의 외부에서 각 자오선을 차례로 \\(5,1,1\\in\\mathbb Z/15\\)로 보내는 전사가 연결 순환 덮개를 정의한다. \\(K_1\\)과 다른 두 성분의 연결수가 각각 4와 6일 때 \\(K_1\\) 쪽 경계 토러스의 원상은 몇 개의 연결 성분을 갖는가? 답은 정수로 입력하라.",
+      "\\(K_1\\)의 표준 경도는 외부의 아벨화에서 다른 자오선을 연결수만큼 더한 것이므로 그 상은 \\(4+6=10\\)이다. 경계군의 상은 5와 10이 생성하는 위수 3의 부분군이고, 경계 원상의 성분 수는 그 지수 5이다."
+    ],
+    "en": [
+      "A connected cyclic cover of an oriented three-component link exterior is defined by sending the three meridians to \\(5,1,1\\in\\mathbb Z/15\\), respectively. If the linking numbers of \\(K_1\\) with \\(K_2,K_3\\) are 4 and 6, how many connected components lie over the boundary torus of \\(K_1\\)? Enter an integer.",
+      "The preferred longitude of \\(K_1\\) represents the linking-number combination of the other meridians in the exterior abelianization, so its image is \\(4+6=10\\). The peripheral image generated by 5 and 10 has order 3, and its index 5 counts the components above the torus."
+    ]
+  },
+  "gt02.lickorish.ch07.q09": {
+    "source": [
+      "닫힌 연결 지향 곡면 사이의 3겹 분기 덮개에서 기저는 토러스이다. 분기값이 정확히 하나이고 그 위의 국소 차수는 2와 1이라고 주장한다. 무엇이 문제인가?",
+      "Riemann–Hurwitz 공식은 덮개 곡면의 Euler 지표를 \\(-1\\)로 강제하지만 닫힌 지향 곡면의 Euler 지표는 짝수이다.",
+      "토러스는 분기 덮개를 허용하지 않는다",
+      "차수 3은 항상 불가능하다",
+      "국소 차수의 합이 4이다",
+      "Euler 지표의 홀짝이 모순이다"
+    ],
+    "en": [
+      "A proposed three-sheeted branched cover between closed connected oriented surfaces has a torus as its base and exactly one branch value, with local degrees 2 and 1 above it. What is wrong?",
+      "Riemann–Hurwitz forces Euler characteristic \\(-1\\), whereas a closed oriented surface has even Euler characteristic.",
+      "A torus admits no branched covers",
+      "Degree three is always impossible",
+      "The local degrees sum to four",
+      "The parity of the Euler characteristic is contradictory"
+    ]
+  },
+  "gt02.lickorish.ch10.q01": {
+    "source": [
+      "\\(\\mathbb F_2\\) 위의 비퇴화 이차형식의 심플렉틱 기저가 \\(a,b\\)이고 \\(q(a)=q(b)=1\\)이다. Arf 불변량은?",
+      "정의에 따라 \\(q(a)q(b)=1\\)이다.",
+      "0",
+      "2",
+      "1",
+      "정의되지 않음"
+    ],
+    "en": [
+      "A nonsingular quadratic form over \\(\\mathbb F_2\\) has symplectic basis \\(a,b\\) with \\(q(a)=q(b)=1\\). What is its Arf invariant?",
+      "By definition, \\(q(a)q(b)=1\\).",
+      "0",
+      "2",
+      "1",
+      "Undefined"
+    ]
+  },
+  "gt02.lickorish.ch10.q02": {
+    "source": [
+      "매듭의 정규화된 Jones 다항식 \\(V(t)\\)에서 \\(V(i)=-1\\)이다. Arf 불변량의 정수 대표 0 또는 1을 구하라. 관례는 \\(V_U=1\\), \\(t=A^{-4}\\)이다.",
+      "매듭에 대해 \\(V(i)=(-1)^{\\operatorname{Arf}(K)}\\)이다."
+    ],
+    "en": [
+      "For a knot, the normalized Jones polynomial satisfies \\(V(i)=-1\\). Find the integer representative 0 or 1 of its Arf invariant. Use \\(V_U=1\\) and \\(t=A^{-4}\\).",
+      "For knots, \\(V(i)=(-1)^{\\operatorname{Arf}(K)}\\)."
+    ]
+  },
+  "gt02.lickorish.ch10.q03": {
+    "source": [
+      "매듭의 Seifert 형식이 정수 행렬 \\(S\\)로 주어질 때 \\(\\mathbb F_2\\) 위의 관련 이차형식은?",
+      "자기 연결수의 홀짝은 \\(x^TSx\\)를 2로 줄인 값이다.",
+      "\\(x^TSx\\bmod 2\\)",
+      "\\(x^T(S-S^T)x\\bmod 2\\)",
+      "\\(\\det S\\bmod 2\\)",
+      "\\(\\operatorname{tr}S\\bmod 2\\)"
+    ],
+    "en": [
+      "Given an integral Seifert matrix \\(S\\) of a knot, which is the associated quadratic form over \\(\\mathbb F_2\\)?",
+      "The parity of the self-linking number is \\(x^TSx\\) reduced modulo two.",
+      "\\(x^TSx\\bmod 2\\)",
+      "\\(x^T(S-S^T)x\\bmod 2\\)",
+      "\\(\\det S\\bmod 2\\)",
+      "\\(\\operatorname{tr}S\\bmod 2\\)"
+    ]
+  },
+  "gt02.lickorish.ch10.q04": {
+    "source": [
+      "Arf 불변량이 0인 모든 매듭은 자명 매듭이다.",
+      "삼엽매듭 두 개의 연결합은 Arf 불변량의 가법성으로 0이지만 행렬식은 9이므로 자명하지 않다.",
+      "참",
+      "거짓"
+    ],
+    "en": [
+      "Every knot with Arf invariant zero is the unknot.",
+      "The connected sum of two trefoils has Arf invariant zero by additivity, but its determinant is nine, so it is nontrivial.",
+      "True",
+      "False"
+    ]
+  },
+  "gt02.lickorish.ch10.q05": {
+    "source": [
+      "행렬식이 7인 매듭의 Arf 불변량은?",
+      "행렬식이 \\(\\pm1\\pmod8\\)이면 Arf 불변량은 0이다.",
+      "1",
+      "0",
+      "7",
+      "결정 불가"
+    ],
+    "en": [
+      "What is the Arf invariant of a knot of determinant seven?",
+      "A determinant congruent to \\(\\pm1\\pmod8\\) gives Arf invariant zero.",
+      "1",
+      "0",
+      "7",
+      "Cannot be determined"
+    ]
+  },
+  "gt02.lickorish.ch10.q06": {
+    "source": [
+      "\\(\\mathbb F_2\\) 위의 6차원 비퇴화 이차형식의 심플렉틱 기저에서 세 쌍의 q 값이 \\((1,1),(1,0),(0,1)\\)이다. \\(q(x)=0\\)인 벡터 수를 구하라. 답은 정수로 입력하라.",
+      "Arf 값은 1이다. 영점 수 공식은 \\(2^{5}-2^{2}=28\\)이다."
+    ],
+    "en": [
+      "A nonsingular six-dimensional quadratic form over \\(\\mathbb F_2\\) has q-values \\((1,1),(1,0),(0,1)\\) on its three symplectic basis pairs. Count the vectors satisfying \\(q(x)=0\\). Enter an integer.",
+      "The Arf invariant is one. The zero-count formula gives \\(2^{5}-2^{2}=28\\)."
+    ]
+  },
+  "gt02.lickorish.ch10.q07": {
+    "source": [
+      "매듭의 Seifert 행렬이 \\(S=\\begin{pmatrix}3&2\\\\1&4\\end{pmatrix}\\)이다. Arf 불변량과 행렬식의 쌍은?",
+      "\\(S-S^T\\)가 표준 심플렉틱 행렬이고 대각 성분의 곱은 짝수이다. \\(\\det(S+S^T)=48-9=39\\)이다.",
+      "(1,39)",
+      "(0,10)",
+      "(0,39)",
+      "(1,10)"
+    ],
+    "en": [
+      "A knot has Seifert matrix \\(S=\\begin{pmatrix}3&2\\\\1&4\\end{pmatrix}\\). What is the pair consisting of its Arf invariant and determinant?",
+      "The matrix \\(S-S^T\\) is standard symplectic and the product of the diagonal entries is even. Also \\(\\det(S+S^T)=48-9=39\\).",
+      "(1,39)",
+      "(0,10)",
+      "(0,39)",
+      "(1,10)"
+    ]
+  },
+  "gt02.lickorish.ch10.q08": {
+    "source": [
+      "매듭 \\(K,L\\)의 연결합 \\(J\\)에 대해 Jones 다항식의 값이 \\(V_J(i)=1\\)이다. \\(L\\)과 거울상 \\(\\overline K\\)의 연결합에 또 다른 행렬식 5인 매듭을 연결합한 결과의 Arf 불변량(0 또는 1)은? \\(V_U=1,t=A^{-4}\\)로 정규화한다. 답은 정수로 입력하라.",
+      "\\(V_J(i)=1\\)이면 두 Arf 값은 같다. 거울상을 취해도 행렬식과 Arf 값은 보존되므로 \\(L\\)과 \\(\\overline K\\)의 Arf 값은 합하면 0이다. 행렬식 5는 \\(-3\\pmod8\\)이어서 세 번째 매듭의 Arf 값이 1이다."
+    ],
+    "en": [
+      "The connected sum \\(J=K\\#L\\) satisfies \\(V_J(i)=1\\). Form the connected sum of \\(L\\), the mirror \\(\\overline K\\), and a third knot of determinant 5. What is its Arf invariant as 0 or 1? Normalize by \\(V_U=1,t=A^{-4}\\). Enter an integer.",
+      "The Jones value of \\(J\\) gives Arf invariant zero, so \\(K\\) and \\(L\\) have equal Arf invariants. Mirroring preserves the determinant and hence the Arf invariant; the first two summands therefore cancel mod two. The third determinant satisfies \\(5\\equiv-3\\pmod 8\\), giving invariant 1."
+    ]
+  },
+  "gt02.lickorish.ch10.q09": {
+    "source": [
+      "2성분 자명 링크에 매듭 공식 \\(V_L(i)=(-1)^{\\operatorname{Arf}(L)}\\)을 그대로 적용하려 한다. \\(V_U=1,t=A^{-4}\\)이고 분리된 자명 성분 추가 인자는 \\(-t^{1/2}-t^{-1/2}\\)이다. 올바른 판단은?",
+      "\\(t^{1/2}=e^{i\\pi/4}\\)를 택하면 값은 \\(-\\sqrt2\\)이다. 매듭 공식은 그대로 적용되지 않는다.",
+      "값은 반드시 1이다",
+      "값은 반드시 -1이다",
+      "값은 0이다",
+      "값의 절댓값은 1이 아니므로 매듭 공식을 그대로 쓸 수 없다"
+    ],
+    "en": [
+      "One attempts to apply the knot formula \\(V_L(i)=(-1)^{\\operatorname{Arf}(L)}\\) unchanged to the two-component unlink. Use \\(V_U=1,t=A^{-4}\\), with split unknot factor \\(-t^{1/2}-t^{-1/2}\\). Which conclusion is correct?",
+      "Choosing \\(t^{1/2}=e^{i\\pi/4}\\) gives \\(-\\sqrt2\\). The knot formula does not apply unchanged.",
+      "The value must be 1",
+      "The value must be -1",
+      "The value is zero",
+      "The absolute value is not one, so the knot formula cannot be used unchanged"
+    ]
+  }
+});
