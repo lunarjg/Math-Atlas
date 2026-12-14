@@ -27,6 +27,19 @@ that a battle loads when it starts, with English chunks only in English mode. Th
 builds the same files in memory when it starts; GitHub Pages and CI run the build. `site/banks/` is
 not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage report.
 
+## Install and offline play
+
+Served over HTTPS (or from localhost), the game is an installable web app: `site/app.webmanifest`
+names it and its icons in `site/icons/`, and the service worker `site/sw.js` keeps the page, its
+scripts, styles and fonts on the device. `site/js/offline.js` downloads every question chunk in the
+background a few seconds after the map opens, unless Settings → App and offline play says to load
+them only when a battle needs them; then battles open at once and the game plays with no network.
+The page itself is fetched from the network first, so an online visit always runs the newest version.
+Versioned files and hashed chunks are kept until a newer page names new ones, so an update downloads
+only what changed; a long-open page offers a reload when it sees a newer version. `/api/` is never
+cached. Browser tests run without the worker unless they set `localStorage['math-atlas-test-offline']`
+(see `site/tests/pwa.test.cjs`).
+
 ## Catalog build
 
 Everything the site and apps show comes from the text files in `data/`, compiled by `build.py`.

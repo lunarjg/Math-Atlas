@@ -106,6 +106,7 @@
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
       ], theme => { set('theme', theme); updatePalette(); }),
       accountSettings(),
+      MA.offline ? MA.offline.panel() : null,
       // Progress saves automatically, so the former Data panel's notes live here.
       h('h3', null, t('단축키', 'Keyboard shortcuts')),
       h('p', null, t('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
@@ -197,6 +198,7 @@
     const overlay = $('loading');
     $('game').inert = false;
     document.body.dataset.ready = '1';
+    MA.offline?.start();
     loadingProgress(100, t('지도 준비 완료', 'Map ready'));
     if (still.matches) { overlay.hidden = true; return; }
     function dismiss(event) {

@@ -80,7 +80,8 @@ function build(site = SITE) {
       enPath = 'en/' + name + '.' + hash(enText) + '.js';
       files.set(enPath, enText);
     }
-    chunks.push([name, koPath, enPath]);
+    // [name, Korean file, English file or null, their sizes in bytes]
+    chunks.push([name, koPath, enPath, Buffer.byteLength(koText), enPath ? Buffer.byteLength(files.get(enPath)) : 0]);
   });
   const chapters = {}, bossChapters = {}, canon = [], canonIndex = new Map();
   for (const [key, count, ...spec] of C.chapterSpecs()) {

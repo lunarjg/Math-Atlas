@@ -172,6 +172,13 @@ details summary { cursor: pointer; min-height: 32px; font-family: var(--bold) }
   .toast { font-size:1.25rem; line-height:1.45; text-align:center; padding:5px 10px }
 }
 .toast small { display: block; font: 1.00000rem/1.4 var(--font) }
+/* The new-version notice stays until the player reloads. */
+.toast.update-ready { pointer-events: auto; display: flex; align-items: center; gap: 12px }
+#offlineProgress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 12px; border: 2px solid var(--ink); background: var(--paper2); margin: 4px 0 8px }
+#offlineProgress::-webkit-progress-bar { background: var(--paper2) }
+#offlineProgress::-webkit-progress-value { background: repeating-linear-gradient(90deg, var(--accent) 0 6px, #7a2414 6px 8px) }
+#offlineProgress::-moz-progress-bar { background: repeating-linear-gradient(90deg, var(--accent) 0 6px, #7a2414 6px 8px) }
+#offlineProgress[hidden] { display: none }
 @keyframes drop { from { translate: 0 -20px; opacity: 0 } }
 #tip { position: fixed; z-index: 25; max-width: 320px; pointer-events: none; padding: 2px 6px }
 #tip b { font-family: var(--bold); font-weight: normal }

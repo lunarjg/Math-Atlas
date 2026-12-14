@@ -183,6 +183,13 @@ MA.battleUI = (() => {
     const slow = setTimeout(() => { notice = MA.ui.toast(tr('문제를 불러오는 중…', 'Loading questions…'), null, 60000) }, 250);
     try { await load(); return true }
     catch {
+      // After a release the old question files are gone: a reload brings the new ones.
+      if (await MA.offline?.checkUpdate(true)) {
+        if (await dialog(tr('새 버전이 나왔어요', 'A new version is out'),
+          h('p', null, tr('문제 파일이 바뀌었어요. 새로고침하면 바로 이어서 할 수 있어요. 진행 상황은 그대로예요.', 'The question files have changed. Reload to carry on. Your progress is unchanged.')),
+          [leave(), action(tr('새로고침', 'Reload'))])) location.reload();
+        return false;
+      }
       await dialog(tr('문제를 불러오지 못했어요', 'Questions did not load'),
         h('p', null, tr('연결을 확인한 뒤 다시 시도해 주세요. 진행 상황은 그대로예요.', 'Check your connection and try again. Your progress is unchanged.')),
         [action(tr('확인', 'OK'))]);
