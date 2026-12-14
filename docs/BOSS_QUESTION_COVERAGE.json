@@ -3,15 +3,15 @@
   "sourceCommit": "5ab82aa87fb3c4c00442fb7c21712567e1a6255c",
   "note": "Candidate roles are provisional author screening, not independent mathematical approval or combat readiness. Matching counts are distinct canonical allocations per book.",
   "summary": {
-    "registeredIds": 9914,
-    "distinctPrompts": 9767,
+    "registeredIds": 10238,
+    "distinctPrompts": 10091,
     "rolesById": {
-      "chapter": 8310,
+      "chapter": 8634,
       "shared": 1321,
       "synthesis": 283
     },
     "distinctRole": {
-      "chapter": 8194,
+      "chapter": 8518,
       "shared": 1292,
       "synthesis": 281
     },
@@ -296,7 +296,7 @@
       "id": "royden",
       "field": "measure",
       "totalChapters": 23,
-      "coveredChapters": 16,
+      "coveredChapters": 18,
       "candidates": 17,
       "synthesis": 2
     },
@@ -344,7 +344,7 @@
       "id": "swan",
       "field": "k-theory",
       "totalChapters": 19,
-      "coveredChapters": 7,
+      "coveredChapters": 9,
       "candidates": 17,
       "synthesis": 4
     },
@@ -440,7 +440,7 @@
       "id": "stein-h",
       "field": "fourier",
       "totalChapters": 13,
-      "coveredChapters": 5,
+      "coveredChapters": 7,
       "candidates": 8,
       "synthesis": 1
     },
@@ -600,7 +600,7 @@
       "id": "golan",
       "field": "linear-algebra",
       "totalChapters": 19,
-      "coveredChapters": 8,
+      "coveredChapters": 10,
       "candidates": 20,
       "synthesis": 2
     },
@@ -640,7 +640,7 @@
       "id": "donaldson",
       "field": "riemann-surfaces",
       "totalChapters": 15,
-      "coveredChapters": 7,
+      "coveredChapters": 9,
       "candidates": 16,
       "synthesis": 5
     },
@@ -1152,7 +1152,7 @@
       "id": "lam2",
       "field": "rings",
       "totalChapters": 7,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 0,
       "synthesis": 0
     },
@@ -1312,7 +1312,7 @@
       "id": "robinson",
       "field": "group-theory",
       "totalChapters": 15,
-      "coveredChapters": 3,
+      "coveredChapters": 5,
       "candidates": 7,
       "synthesis": 1
     },
@@ -1488,7 +1488,7 @@
       "id": "altman-kleiman",
       "field": "commutative",
       "totalChapters": 26,
-      "coveredChapters": 19,
+      "coveredChapters": 21,
       "candidates": 38,
       "synthesis": 6
     },
@@ -1664,7 +1664,7 @@
       "id": "bridson-haefliger",
       "field": "metric-geom",
       "totalChapters": 39,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 16,
       "synthesis": 2
     },
@@ -1704,7 +1704,7 @@
       "id": "cannas-lsg",
       "field": "symplectic",
       "totalChapters": 30,
-      "coveredChapters": 13,
+      "coveredChapters": 15,
       "candidates": 15,
       "synthesis": 2
     },
@@ -1896,7 +1896,7 @@
       "id": "davies-stdo",
       "field": "spectral",
       "totalChapters": 8,
-      "coveredChapters": 1,
+      "coveredChapters": 3,
       "candidates": 7,
       "synthesis": 0
     },
@@ -2016,7 +2016,7 @@
       "id": "folland-pde",
       "field": "pde",
       "totalChapters": 9,
-      "coveredChapters": 5,
+      "coveredChapters": 7,
       "candidates": 36,
       "synthesis": 5
     },
@@ -2096,7 +2096,7 @@
       "id": "gortz-wedhorn",
       "field": "alg-geom",
       "totalChapters": 16,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 9,
       "synthesis": 1
     },
@@ -2168,7 +2168,7 @@
       "id": "harris-ag",
       "field": "alg-geom",
       "totalChapters": 22,
-      "coveredChapters": 5,
+      "coveredChapters": 7,
       "candidates": 18,
       "synthesis": 1
     },
@@ -2184,7 +2184,7 @@
       "id": "hatcher-vbkt",
       "field": "k-theory",
       "totalChapters": 4,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 14,
       "synthesis": 2
     },
@@ -2336,7 +2336,7 @@
       "id": "klenke",
       "field": "probability",
       "totalChapters": 26,
-      "coveredChapters": 2,
+      "coveredChapters": 4,
       "candidates": 4,
       "synthesis": 1
     },
@@ -3184,7 +3184,7 @@
       "id": "hislop-sigal",
       "field": "spectral",
       "totalChapters": 23,
-      "coveredChapters": 3,
+      "coveredChapters": 5,
       "candidates": 23,
       "synthesis": 2
     },
@@ -3392,7 +3392,7 @@
       "id": "rolfsen-kl",
       "field": "geom-top",
       "totalChapters": 11,
-      "coveredChapters": 4,
+      "coveredChapters": 6,
       "candidates": 19,
       "synthesis": 2
     },
