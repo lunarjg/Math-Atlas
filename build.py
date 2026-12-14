@@ -424,12 +424,26 @@ def main():
     (ROOT / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")),
                                        encoding="utf-8")
 
-    # The game site loads the catalog as a script so it also works from file://.
+    # The game site loads the catalog as a script so it also works from file://. The map starts from
+    # catalog.js alone; the reading notes a book page shows (each chapter's and road's "why" and the
+    # book's scope) come later from catalog-details.js. Source links, notes and status stay in
+    # catalog.json for the catalog page and tools.
     site = ROOT / "site"
     site.mkdir(exist_ok=True)
-    (site / "catalog.js").write_text(
-        "window.CATALOG=" + json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + ";\n",
-        encoding="utf-8")
+    road_key = lambda r: r["from"] + ">" + r["to"] + ">" + r["kind"]
+    game = dict(catalog)
+    game["books"] = [{**{k: v for k, v in b.items() if k not in ("notes", "source", "status", "scope")},
+                      "stages": [{k: v for k, v in s.items() if k != "why"} for s in b["stages"]]}
+                     for b in catalog["books"]]
+    game["roads"] = [{k: v for k, v in r.items() if k != "why"} for r in roads]
+    details = {
+        "books": {b["id"]: [b.get("scope", ""), {str(s["n"]): s["why"] for s in b["stages"] if s.get("why")}]
+                  for b in catalog["books"]},
+        "roads": {road_key(r): r["why"] for r in roads if r.get("why")},
+    }
+    compact = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    (site / "catalog.js").write_text("window.CATALOG=" + compact(game) + ";\n", encoding="utf-8")
+    (site / "catalog-details.js").write_text("window.CATALOG_DETAILS=" + compact(details) + ";\n", encoding="utf-8")
 
     if held_quests:
         print("보류된 도전 과제(분야 책이 아직 부족):", ", ".join(held_quests))

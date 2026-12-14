@@ -110,7 +110,9 @@ async function lookAt(page, key, z) {
     await lookAt(page, locked, 2);
     await shot(page, 'desktop-light-locked.png');
 
-    // Hovering a road shows why it exists.
+    // Hovering a road shows why it exists; the reasons arrive after the map, from catalog-details.js.
+    check(await page.evaluate(async () => await MA.app.details() === true && !window.CATALOG.books.some(b => 'notes' in b || 'source' in b)),
+      'book and road notes load after the map from their own file');
     await lookAt(page, 'basic-analysis', 3);
     const roadPt = await app(page, () => {
       const A = MA.app, r = A.world.roads.find(r => r.why && A.world.books.get(r.from).province === 'basic-analysis' && r.pts.length > 4);
@@ -131,6 +133,8 @@ async function lookAt(page, key, z) {
 
     // Book panel, then clear a chapter: XP, unlock toast and quest progress.
     await app(page, () => MA.app.openBook('pugh', { fly: true })); await settle(page);
+    const pughWhy = await page.evaluate(() => Object.values(window.CATALOG_DETAILS.books.pugh[1])[0]);
+    check(!!pughWhy && (await page.textContent('#panel')).includes(pughWhy), 'the book page shows each chapter\'s reason');
     await shot(page, 'desktop-light-book-panel.png');
     const xp0 = await total(page);
     const stageXP = await app(page, () => MA.app.map.books.get('pugh').next.xp);

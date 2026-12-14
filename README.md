@@ -25,7 +25,14 @@ the load order, and `tools/build-banks.cjs` turns the sources into `site/banks/`
 page loads at start (chapter sizes, boss gates, coast fields) and one hashed chunk per source file
 that a battle loads when it starts, with English chunks only in English mode. The account server
 builds the same files in memory when it starts; GitHub Pages and CI run the build. `site/banks/` is
-not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage report.
+not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage
+reports, including `docs/QUESTION_GAPS.md`: the chapters that still need questions, in the order
+players meet them.
+
+A bank PR that adds exactly those two files merges itself once a maintainer labels it
+**문제은행 승인** and the validation workflow has passed (`.github/workflows/bank-automerge.yml`);
+a new push to the PR removes the label. The merge then republishes GitHub Pages, and the account
+server picks it up with its next update.
 
 ## Install and offline play
 
@@ -44,6 +51,9 @@ cached. Browser tests run without the worker unless they set `localStorage['math
 
 Everything the site and apps show comes from the text files in `data/`, compiled by `build.py`.
 Edit the text files, run `python3 build.py`, commit both the inputs and the regenerated outputs.
+The game loads `site/catalog.js` at start (books, chapters, roads, quests) and, once the map is up,
+`site/catalog-details.js` with the reading notes a book page shows (each chapter's and road's reason
+and the book's scope). Source links and editorial notes stay in `catalog.json`.
 
 ## XP rule
 
