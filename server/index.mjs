@@ -282,11 +282,12 @@ export function createAtlasServer({ database, origin, trustedProxy='', registrat
         return json(res,200,store.changeTie(user.id,data.username,ACTIONS.get(route)));
       }
       if (route==='GET /api/ranking') return json(res,200,store.ranking(user.id));
-      if (route==='PUT /api/profile' || route==='DELETE /api/profile') {
-        if (req.method==='PUT') store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked','share']));
-        else { await body(req,[]); store.unshare(user.id); }
+      if (route==='PUT /api/profile') {
+        store.saveProfile(user.id,await body(req,['nick','title','level','totalXP'],['ranked','share']));
         return json(res,200,store.session(user));
       }
+      // Levels are always shown to friends and in the ranking; an older page may still ask to hide them.
+      if (route==='DELETE /api/profile') throw new HttpError(410,'레벨은 이제 친구와 전체 랭킹에 항상 보여요.');
       throw new HttpError(404,'요청 경로를 찾을 수 없어요.');
     } catch(error) {
       if (res.destroyed) return;

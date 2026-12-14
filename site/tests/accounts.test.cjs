@@ -92,8 +92,11 @@ async function main() {
     await tab(bob,'incoming');
     await btn(bob, '수락').click();
     await expectText(bob, '친구 (1)');
-    await expectText(bob, '레벨 비공개');
-    assert.equal(requests.filter(r => r.url().endsWith('/api/profile')).length, 0);
+    // Every signed-in player's level is shown: the page sends the summary on its own, with no choice to make.
+    const profilePut = () => requests.find(r => r.method() === 'PUT' && r.url().endsWith('/api/profile'));
+    for (let i = 0; i < 100 && !profilePut(); i++) await alice.waitForTimeout(100);
+    assert.ok(profilePut(), 'the summary is sent once the nickname is set');
+    assert.deepEqual(Object.keys(profilePut().postDataJSON()).sort(), ['level', 'nick', 'title', 'totalXP']);
     const ranks=async page=>{
       assert.equal(await online(page).getByRole('button',{name:/레벨 랭킹|로그아웃/}).count(),0);
       await page.click('#panelClose');
@@ -107,17 +110,11 @@ async function main() {
       await page.click('#hubFriends');
       await page.locator('.friend-panel .friends-heading').waitFor();
     };
-    await ranks(bob);
+    await ranks(bob); await ranks(alice);
+    assert.equal(await alice.locator('#shareLevel, #joinRanking').count(), 0, 'no opt-in switches');
+    await expectText(alice, '로그인한 모든 플레이어가 전체 랭킹에서, 친구는 친구 순위에서 내 아이디·닉네임·칭호·레벨·총 XP를 볼 수 있어요. 책과 장별 진도는 보이지 않아요.');
     await online(bob).getByRole('button',{name:'친구',exact:true}).click();
-    await expectText(bob, '레벨을 공개하지 않은 친구 1명은 순위에 없어요.');
-    await ranks(alice);
-    await alice.locator('#shareLevel').check();
-    await expectText(alice, '친구에게 내 레벨을 공개했어요.');
-    const shared = requests.find(r => r.method() === 'PUT' && r.url().endsWith('/api/profile')).postDataJSON();
-    assert.deepEqual(Object.keys(shared).sort(), ['level', 'nick', 'share', 'title', 'totalXP']);
-    assert.equal(shared.share, true, 'only the explicit choice creates the shared profile');
-    await refresh(bob);
-
+    await bob.locator('.level-board:not([aria-busy]) [data-board=friends][aria-pressed=true]').waitFor();
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
     assert.equal(await bob.locator('.rank-row + .rank-row').first().evaluate(row=>getComputedStyle(row,'::before').height),'2px');
     await back(bob); await back(alice);
@@ -145,24 +142,18 @@ async function main() {
     assert.equal(auto.request().postDataJSON().nick,'Synthetic Alice');
     await refresh(bob);
     await bob.locator('.online-person strong',{hasText:'Synthetic Alice'}).waitFor();
-    // The ranking for everyone lists only players who joined it.
+    // The ranking for everyone lists every player with a level.
     await ranks(bob); await ranks(alice);
-    await expectText(bob, '아직 전체 랭킹에 참여한 사람이 없어요.');
-    await alice.locator('#joinRanking').check();
-    await expectText(alice, '전체 랭킹에 참여했어요.');
     await online(alice).locator('.online-ranking .rank-row.me', { hasText: '@test_alice' }).waitFor();
     await expectText(alice, '순위의 레벨과 XP는 각 플레이어가 직접 보고한 값이며 서버가 검증하지 않아요.');
-    await refresh(bob);
     await online(bob).locator('.online-ranking .rank-row', { hasText: '@test_alice' }).waitFor();
-    await expectText(bob, '전체 랭킹에 참여하면 내 순위도 보여요. 참여 1명');
-    await alice.locator('#joinRanking').uncheck();
-    await expectText(alice, '전체 랭킹에서 빠졌어요.');
-    assert.ok(await alice.locator('#shareLevel').isChecked(), 'leaving the ranking keeps sharing with friends');
-    await alice.locator('#shareLevel').uncheck();
-    await expectText(alice, '레벨 공개를 중단했어요.');
+    await online(bob).locator('.online-ranking .rank-row.me', { hasText: '@test_bob' }).waitFor();
+    await expectText(bob, '전체 2명');
+    // A page from before this change cannot hide the level again.
+    assert.equal(await alice.evaluate(()=>MA.accounts.api('profile','DELETE',{}).then(()=>'ok',e=>e.status)),410);
     await back(bob); await back(alice);
     await refresh(bob);
-    await expectText(bob, '레벨 비공개');
+    await bob.locator('.online-person small', { hasText: /^Lv\. \d+ · [\d,]+ XP$/ }).waitFor();
     if (registrationMode !== 'invite') {
       // A second device starts with the same account but no browser storage.
       await alice.evaluate(()=>MA.saves.flush());

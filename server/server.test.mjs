@@ -110,20 +110,17 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   assert.equal((await to('POST','/accept','aaa',b)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
   assert.equal((await send('PUT','/api/profile',{...profile,cleared:{private:true}},a)).status,400);
-  // Without `share: true` an update cannot create a profile.
+  // Every player's summary is shown to friends: the first update creates it, with no choice to make.
   assert.equal((await send('PUT','/api/profile',profile,a)).status,200);
-  assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile:null}]);
-  assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
-  assert.equal((await send('PUT','/api/profile',{...profile,share:true},a)).status,200);
   assert.deepEqual((await peers(b)).friends,[{username:'aaa',nick:profile.nick,avatar:0,profile}]);
+  // Older pages still send `share: true`; it is accepted and changes nothing.
+  assert.equal((await send('PUT','/api/profile',{...profile,share:'yes'},a)).status,400);
+  assert.equal((await send('PUT','/api/profile',{...profile,share:true,level:9,totalXP:999},a)).status,200);
+  assert.deepEqual((await peers(b)).friends[0].profile,{...profile,level:9,totalXP:999});
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
-  assert.equal((await send('DELETE','/api/profile',{},a)).status,200);
-  assert.equal((await peers(b)).friends[0].profile,null);
-  // An automatic update that arrives after the revoke (a late request, another tab) changes nothing.
-  const late=await send('PUT','/api/profile',{...profile,level:9,totalXP:999},a);
-  assert.equal(late.status,200);
-  assert.equal(late.data.profile,null);
-  assert.equal((await peers(b)).friends[0].profile,null);
+  // The level cannot be hidden again.
+  assert.equal((await send('DELETE','/api/profile',{},a)).status,410);
+  assert.equal((await peers(b)).friends[0].profile.level,9);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
   await request('bbb');
@@ -234,36 +231,32 @@ test('sign-up can check whether a username is free, case-insensitively and rate-
   assert.ok(limited>=110,'name checks are limited per address, after '+limited);
 });
 
-test('the level ranking lists only players who opted in, in XP order, with the caller\'s place',async t=>{
+test('the level ranking lists every player with a level, in XP order, with the caller\'s place',async t=>{
   const f=await fixture(t);
   const players={};
+  // `ranked` from older pages is accepted and ignored.
   for (const [name,level,totalXP,ranked] of [['rank_a',5,900,true],['rank_b',7,1500,true],['rank_c',9,3000,false],['rank_d',5,900,true],['rank_e',2,50,undefined]]) {
     players[name]=(await f.signup(name)).cookie;
-    const data={nick:name.toUpperCase(),title:'',level,totalXP,share:true,...(ranked===undefined?{}:{ranked})};
+    const data={nick:name.toUpperCase(),title:'',level,totalXP,...(ranked===undefined?{}:{ranked})};
     assert.equal((await f.send('PUT','/api/profile',data,players[name])).status,200);
   }
+  const quiet=(await f.signup('rank_f')).cookie;
   assert.equal((await f.send('GET','/api/ranking')).status,401);
   const view=(await f.send('GET','/api/ranking',undefined,players.rank_d)).data;
-  assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),[[1,'rank_b',7,1500],[2,'rank_a',5,900],[3,'rank_d',5,900]]);
-  assert.equal(view.total,3);
-  assert.deepEqual([view.me.rank,view.me.username],[3,'rank_d']);
-  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_c)).data.me,null,'an unranked player has no place');
-  // Updating the summary without `ranked` keeps the choice; leaving the ranking takes effect at once.
-  await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000},players.rank_a);
-  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me.rank,1);
-  assert.equal((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile.ranked,true);
+  assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),
+    [[1,'rank_c',9,3000],[2,'rank_b',7,1500],[3,'rank_a',5,900],[4,'rank_d',5,900],[5,'rank_e',2,50]]);
+  assert.equal(view.total,5);
+  assert.deepEqual([view.me.rank,view.me.username],[4,'rank_d']);
+  assert.equal((await f.send('GET','/api/ranking',undefined,quiet)).data.me,null,'a player whose page has not sent a level yet has no place');
   await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_a);
-  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_b)).data.top.map(r=>r.username),['rank_b','rank_d']);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me.rank,1);
+  assert.deepEqual(Object.keys((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile).sort(),['level','nick','title','totalXP']);
   assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
-  // Stopping sharing removes the player from the ranking too.
-  await f.send('DELETE','/api/profile',{},players.rank_b);
-  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
-  // A late automatic update with `ranked` cannot put a revoked player back into the ranking.
-  await f.send('PUT','/api/profile',{nick:'B',title:'',level:99,totalXP:99999,ranked:true},players.rank_b);
-  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.top.map(r=>r.username),['rank_d']);
+  assert.equal((await f.send('DELETE','/api/profile',{},players.rank_b)).status,410);
+  assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_d)).data.total,5);
 });
 
-test('databases made before the ranking gain the opt-in column with nobody ranked',async t=>{
+test('databases made before the ranking gain its column and rank their existing profiles',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'atlas-migrate-'));
   t.after(()=>rm(dir,{recursive:true,force:true}));
   const database=join(dir,'old.sqlite');
@@ -275,7 +268,8 @@ test('databases made before the ranking gain the opt-in column with nobody ranke
   old.close();
   const f=await fixture(t,database);
   const s=await f.signup('new_user');
-  assert.deepEqual((await f.send('GET','/api/ranking',undefined,s.cookie)).data,{top:[],total:0,me:null});
+  const view=(await f.send('GET','/api/ranking',undefined,s.cookie)).data;
+  assert.deepEqual([view.top.map(r=>r.username),view.total,view.me],[['old_user'],1,null]);
 });
 
 test('unique nicknames, pending requests survive a rename, profile writes cannot bypass 30 days',async t=>{
@@ -317,7 +311,7 @@ test('unique nicknames, pending requests survive a rename, profile writes cannot
   assert.deepEqual(Object.keys(friend).sort(),['avatar','nick','profile','username']);
   assert.equal(friend.nick,'빨강');
   assert.equal(friend.profile.nick,'빨강');
-  await send('DELETE','/api/profile',{},a.cookie);
+  assert.equal((await send('DELETE','/api/profile',{},a.cookie)).status,410);
   assert.equal((await change('우회')).status,409);
   const pair=await Promise.all(['race1','race2'].map(async username=>{
     const {cookie}=await send('POST','/api/signup',{username,password});

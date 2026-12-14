@@ -59,31 +59,29 @@ spaces and a lowercase lookup key. Initial setup does not consume a change. A su
 rename releases the old name and starts a 30-day cooldown. Pending requests and existing
 friendships reference account IDs and survive a rename.
 
-Requests and friends show nickname and username even if level sharing is off.
+Requests and friends show nickname and username.
 The shared reading room shows the nickname without a username. Nickname requests use
 `POST /api/friends/by-nickname` with `nick`. There is no request by username, library seat, card or link.
 Actions on already established or pending relationships still address account IDs.
 
-### Level sharing and the ranking
+### Levels and the ranking
 
-Both are opt-in, under **레벨 랭킹 → 내 레벨 공개** (top-left trophy in the lobby):
+Every signed-in player's study summary (nickname, title, level, total XP) is visible; there is no
+setting to hide it. Book and chapter progress stay private.
 
-- **친구에게 내 레벨 공개** shares the title, level and total XP with accepted friends.
-  While it is on, the summary follows the player's progress automatically (a moment after each
-  change, from the device being played). Turning it off deletes the shared summary.
-- **전체 랭킹에 참여** also lists the player in the ranking that every signed-in player can see
-  (username, nickname, title, level, total XP; top 50 plus the caller's own place,
-  `GET /api/ranking`). Leaving it keeps sharing with friends.
-- The friends tab ranks the player and accepted friends who share their level.
+- Accepted friends see it in the friends list and the friends ranking.
+- Every signed-in player sees it in the ranking (username, nickname, title, level, total XP; top 50
+  plus the caller's own place, `GET /api/ranking`), under **레벨 랭킹** (top-left trophy in the lobby).
+- The page sends the summary once the player has a nickname and then follows their progress
+  automatically (a moment after each change, from the device being played) with `PUT /api/profile`.
+  A player appears once their page has sent it. `share` and `ranked` from older pages are accepted
+  and ignored; `DELETE /api/profile` answers 410.
 
-Progress is kept per device, so a player who uses two devices shares the level of whichever device
-changed last. Databases created before the ranking gain its `ranked` column on start, with nobody
-ranked.
+Progress is kept per device, so a player who uses two devices shows the level of whichever device
+changed last. The `ranked` column of databases from the opt-in era is no longer read.
 
 Levels and XP are self-reported by each player's browser; the server does not check them, and the
-rankings say so. `PUT /api/profile` creates a shared summary only with `share: true` (sent by the
-two explicit choices above); automatic updates omit it and only change a summary that still
-exists, so a late update cannot undo turning sharing off. Sign-in and sign-up take an optional
+rankings say so. Sign-in and sign-up take an optional
 boolean `remember`: `true` gives the 30-day cookie, anything else a browser-session cookie that
 the server drops after 24 hours. Both sign-in forms send the player's choice.
 
