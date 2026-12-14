@@ -261,8 +261,6 @@ MA.hub = (() => {
       MA.ui.toast(t('구매 완료','Purchased'),itemName(item)+' · '+mitigation(item));
     }
     return [h('h2',{tabindex:'-1'},t('장비 상점','Equipment shop')),balance(wallet),
-      h('p',null,t('보스 첫 승리로 재화를 얻어요. 방어구는 한 벌만 착용하며 보스전에서만 피해를 줄여요.',
-        'Earn currency on first boss victories. Wear one armor piece to reduce damage in boss battles only.')),
       h('div',{class:'offer-list'},B.offers.map(item=>{
         if (owned.includes(item)) return armorButton(A,item);
         const canBuy=B.affordable(wallet,item);
@@ -271,14 +269,11 @@ MA.hub = (() => {
           h('button',{type:'button',class:'px-btn'+(canBuy?' primary':''),'data-buy':item.id,
             'aria-label':itemName(item)+' · '+money(item),disabled:!canBuy,onclick:()=>buy(item)},
             canBuy?t('구매','Buy'):t('부족','Need more')));
-      })),
-      h('small',null,t('무기는 던전과 보스전 승리 시 확률적으로 획득해요.','Weapons can drop after a dungeon or boss victory.'))];
+      }))];
   }
   const crit = stats => t('치명타 ','Crit ')+Math.round(stats.critChance*100)+'% ×'+Number(stats.critMultiplier.toFixed(2));
   function masteryList(A) {
     return h('details',{class:'mastery-list'},h('summary',null,t('대륙별 무기 숙련도','Weapon mastery by region')),
-      h('p',null,t('분야 보스를 처음 처치하면 그 대륙의 무기가 강해져요. 무기의 출신지에 따라 한 가지 숙련도만 적용돼요.',
-        'First field victories power up weapons from that region. Only the equipped weapon’s home region counts.')),
       MA.world.areasFor(A.cat).map(area=>{
         const stats=MA.bosses.mastery(area,A.progress);
         return h('div',{'data-area':area.key},h('strong',null,itemName(area)+' '+stats.mastery+'/'+area.fields.length),
@@ -360,9 +355,7 @@ MA.hub = (() => {
                 (owned.has(info.bossId)?t(' · 무기 보유',' · Weapon owned'):'')),
               trophy(A,enemy,items.get(info.bossId)));
           }
-          body.replaceChildren(residents,h('p',null,t('일반 몬스터의 드롭은 분야별로 같아요. 보스의 해금 조건은 지도에서 확인하세요.',
-            'Chapter monsters share a field drop. See the map for boss requirements.')),
-            ...rows,bossRow('continent',key),bossRow('final'));
+          body.replaceChildren(residents,...rows,bossRow('continent',key),bossRow('final'));
         }
       }
       render();
@@ -383,12 +376,10 @@ MA.hub = (() => {
         t('탐험 도감','Field guide'),h('small',null,t('몬스터 · 장비  ›','Monsters · gear  ›')))),
       h('h3',null,t('보스전 능력치','Boss stats')),
       h('p',{id:'gearStats'},t('무기 보너스 +','Weapon bonus +')+(stats.attack-20)+' · '+crit(stats)+' · '+t('받는 피해 ','Damage taken ')+stats.loss),
-      h('small',{class:'setting-help'},t('보스 공격력은 지역마다 달라요: 기본 10 + 그 분야 이해도(깬 장) + 레벨 + 선수 분야 + 무기 보너스.',
-        'Boss attack differs by region: base 10 + understanding of that field (chapters cleared) + level + prerequisites + weapon bonus.')),
       stats.area?h('small',null,itemName(stats.area)+t(' 숙련도 ',' mastery ')+stats.mastery+'/'+stats.area.fields.length):null,
       masteryList(A),
       h('h3',null,t('방어구','Armor')),
-      owned.length?h('div',{class:'gear-list'},owned.map(item=>armorButton(A,item))):h('small',null,t('지역 보상이나 상점에서 방어구를 얻어요.','Earn regional armor or buy it in the shop.')),
+      owned.length?h('div',{class:'gear-list'},owned.map(item=>armorButton(A,item))):h('small',null,t('아직 없어요.','None yet.')),
       h('h3',null,t('무기','Weapons')),
       weapons.length ? h('div',{class:'gear-list'},weapons.map(item=>h('button',{type:'button',class:'px-btn weapon-choice',
         'data-weapon':item.id,'aria-pressed':String(item===active),onclick:()=>{
@@ -396,9 +387,8 @@ MA.hub = (() => {
           document.querySelector('[data-weapon="'+item.id+'"]')?.focus();
         }},MA.sprites.icon(item),MA.loot.stats(item),
         item===active?t(' · 해제',' · Remove'):t(' · 장착',' · Equip')))) :
-        h('p',null,t('던전과 보스전에서 승리하면 무기를 얻을 수 있어요.','Win dungeon or boss battles for a chance at a weapon.')),
+        h('small',null,t('아직 없어요.','None yet.')),
       h('h3',null,t('망토','Cloak') + ' · ' + name(worn(A.progress))),
-      h('p',null,t('망토는 외형만 바꿔요. 전투 능력치는 그대로예요.','Cloaks change appearance only. Combat stats stay the same.')),
       h('div',{class:'cloak-options'},cloaks.map(c=>h('button',{type:'button',class:'px-btn',
         'data-cloak':c[0], 'aria-pressed':String(worn(A.progress)===c), onclick:event=>{
           A.setProgress({...A.progress,cloak:c[0]});

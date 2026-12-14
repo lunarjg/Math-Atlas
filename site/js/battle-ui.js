@@ -334,8 +334,7 @@ MA.battleUI = (() => {
           : tr('아직 몬스터가 없는 지역', 'No monsters here yet')),
         part(tr('레벨', 'Level'), u.level, tr('최대 20', 'up to 20')),
         u.prerequisites.length ? part(tr('선수 분야', 'Prerequisites'), u.synergy, u.prerequisites.map(k => MA.lang.field(MA.app.map.region(k))).join(', ') + tr(' 이해도의 절반', ', half their understanding')) : null,
-        part(tr('무기', 'Weapon'), stats.weapon)),
-      h('p', {class:'setting-help'}, tr('이 지역 몬스터(장)를 잡을수록 분야 이해도가 올라요.', 'Clearing chapters (monsters) here raises field understanding.')));
+        part(tr('무기', 'Weapon'), stats.weapon)));
   }
   function card(A, info, title) {
     const {kind, ready, won, books, pendingFields, pendingContinents} = info;
@@ -365,7 +364,7 @@ MA.battleUI = (() => {
     const area = MA.world.areasFor(A.cat).find(a => a.fields.includes(key));
     const info = (kind, id) => MA.bosses.inspect(A.cat, A.progress, kind, id);
     return h('section', {class:'boss-panel', id:'fieldBosses'},
-      h('p', {class:'setting-help'}, tr('분야 보스 → 대륙 보스 → 최종 보스 순서로 열려요. 보유 ', 'Field boss → continent boss → final boss. Balance ') + rewardText(A.map.wallet)),
+      h('p', {class:'setting-help'}, tr('보유 ', 'Balance ') + rewardText(A.map.wallet)),
       card(A, info('field', key), tr('분야 보스', 'Field boss')),
       card(A, info('continent', area.key), tr('대륙 보스 · ', 'Continent boss · ') + tr(area.ko, area.en)),
       card(A, info('final'), tr('최종 보스', 'Final boss')));

@@ -158,8 +158,7 @@ MA.character=(()=>{
     const body=h('div',{id:'characterEditor'},preview,groups,
       h('button',{class:'px-link shuffle-look',type:'button',onclick:()=>{
         sizes.forEach((n,i)=>{options[i]=Math.floor(Math.random()*n)});paint();
-      }},t('무작위 조합','Randomize')),
-      h('small',null,t('로비에서 언제든 다시 꾸밀 수 있어요.','You can change your look in the lobby.')));
+      }},t('무작위 조합','Randomize')));
     paint();
     const ok=await dialog(first?t('캐릭터 만들기','Create your character'):t('캐릭터 꾸미기','Customize'),
       body,[{value:false,label:first?t('나중에','Later'):t('취소','Cancel')},
