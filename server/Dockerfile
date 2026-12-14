@@ -2,6 +2,8 @@ FROM node:24-bookworm-slim
 WORKDIR /opt/math-atlas
 COPY --chown=node:node site/ ./site/
 COPY tools/vendor_katex.mjs ./tools/vendor_katex.mjs
+# The server builds the question banks from site/ in memory when it starts.
+COPY tools/bank-sources.cjs tools/build-banks.cjs ./tools/
 RUN node tools/vendor_katex.mjs
 COPY --chown=node:node server/index.mjs server/storage.mjs server/library.mjs ./server/
 RUN mkdir -p /var/lib/math-atlas && chown node:node /var/lib/math-atlas

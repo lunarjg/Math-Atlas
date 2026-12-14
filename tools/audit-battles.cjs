@@ -1,12 +1,11 @@
-// Run from any directory. Use the exact same loaders and unlock rules as site/index.html.
+// Run from any directory. Use the same banks (tools/bank-sources.cjs) and unlock rules as the page.
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 global.window = global;
 global.MA = {};
 for (const name of ['util','challenge','world','game','combat','relics','sprites','loot','bosses']) require('../site/js/' + name + '.js');
-const html = fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8');
-for (const match of html.matchAll(/<script src="(questions\/[\w-]+\.js)"><\/script>/g)) require('../site/' + match[1]);
+for (const file of require('./bank-sources.cjs').questionFiles()) require('../site/' + file);
 const cat = MA.game.prepare(require('../catalog.json'));
 function audit() {
   const pools = new Map();

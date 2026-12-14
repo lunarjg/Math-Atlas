@@ -175,8 +175,27 @@ MA.battleUI = (() => {
       });
   }
 
-  async function fight({title, start, source, victory, enemy, monsterHP}) {
-    if (document.getElementById('dialogWrap')) return false;
+  // Question text arrives on demand (MA.banks). A quick load shows nothing; a slow one shows a
+  // notice, and a failed one says so and leaves the player where they were.
+  async function prepare(load) {
+    if (!load) return true;
+    let notice = null;
+    const slow = setTimeout(() => { notice = MA.ui.toast(tr('문제를 불러오는 중…', 'Loading questions…'), null, 60000) }, 250);
+    try { await load(); return true }
+    catch {
+      await dialog(tr('문제를 불러오지 못했어요', 'Questions did not load'),
+        h('p', null, tr('연결을 확인한 뒤 다시 시도해 주세요. 진행 상황은 그대로예요.', 'Check your connection and try again. Your progress is unchanged.')),
+        [action(tr('확인', 'OK'))]);
+      return false;
+    } finally { clearTimeout(slow); notice?.remove() }
+  }
+  let starting = false;
+  async function fight({title, load, start, source, victory, enemy, monsterHP}) {
+    if (starting || document.getElementById('dialogWrap')) return false;
+    starting = true;
+    let ok;
+    try { ok = await prepare(load) } finally { starting = false }
+    if (!ok) return false;
     const result = await runRounds({title, start, source, victory, enemy, monsterHP});
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
@@ -227,6 +246,7 @@ MA.battleUI = (() => {
     return fight({
       enemy:MA.bestiary.resident(A.cat,{primary:key},0),
       title:name+tr(' · 연습 전투',' · Practice'),
+      load:()=>MA.banks?.coast(key),
       start:()=>MA.coast.draw(key),
       monsterHP:MA.challenge.roundSize,
       source:()=>tr('5문제 · 보상과 진도에 영향 없음','5 questions · No rewards or progress'),
@@ -237,6 +257,7 @@ MA.battleUI = (() => {
     return fight({
       enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
+      load: () => MA.challenge.ready(book.id, stage.n) && MA.banks?.chapter(book.id, stage.n),
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
       source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
       victory: (_, battleUnlocks) => clear?.(battleUnlocks) ?? ('+' + stage.xp + ' XP')
@@ -257,6 +278,7 @@ MA.battleUI = (() => {
     const seconds=extra.checked?120:60;
     return fight({
       title, enemy:MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),
+      load: () => MA.banks?.books(info.books),
       start: () => MA.bosses.encounter(A.cat, A.progress, info.kind, info.key, seconds),
       source: q => A.cat.byId.get(q.bookId).title,
       victory: (state, battleUnlocks) => {

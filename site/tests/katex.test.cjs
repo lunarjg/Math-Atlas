@@ -2297,10 +2297,9 @@ for(const [raw,expected] of reviewedResiduals){const spans=tex.migratedParts(raw
 const exponentFixtures=[["eˣ²","e^{x^2}"],["e²ˣ","e^{2x}"],["(e²ˣy)′","(e^{2x}y)'"],["exp(∫2dx)","\\exp\\left(\\int2\\,dx\\right)"]];
 for(const [raw,expected] of exponentFixtures){const spans=tex.migratedParts(raw,true);assert.equal(spans.length,1,raw);assert.equal(spans[0].tex,expected,raw);assert.match(katex.renderToString(expected,tex.options(false)),/katex-mathml/);}
 require('../js/challenge.js');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-for(const m of html.matchAll(/<script src="questions\/([\w-]+)\.js"><\/script>/g)){
- if(m[1]==='boss-classification'||m[1]==='question-kinds')continue;
- require('../questions/'+m[1]+'.js');
+for(const file of require('../../tools/bank-sources.cjs').questionFiles()){
+ if(/boss-classification|question-kinds/.test(file))continue;
+ require('../'+file);
 }
 let count=0,converted=0,legacy=0;const failures=[];
 // Collect residual notation separately from syntax errors: prose-only questions are valid.
@@ -2441,8 +2440,8 @@ require('../js/quiz-en-general-algebra-chapters-01.js');
 require('../js/quiz-en-general-algebra-chapters-02.js');
 require('../js/quiz-en-diff-geom-chapters-01.js');
 require('../js/quiz-en-diff-geom-chapters-02.js');
-// Later translation files are picked up from the page, so each new batch is TeX-checked too.
-for (const m of require('node:fs').readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8').matchAll(/<script src="js\/(quiz-en-[\w-]+\.js)"><\/script>/g)) require('../js/'+m[1]);
+// Later translation files come from the bank build's list, so each new batch is TeX-checked too.
+for (const file of require('../../tools/bank-sources.cjs').englishFiles()) require('../'+file);
 assert.deepEqual(MA.quizEnglish.problems(),[]);
 const translatedAnalysis=MA.challenge.allQuestions().filter(q=>/^(?:la\.(?:basis|maps|det|eigen|inner)|ra\.(?:sequence|continuity|uniform)|measure\.(?:basic|integration|lp)|fa\.banach)\./.test(q.id));
 assert.equal(translatedAnalysis.length,192);

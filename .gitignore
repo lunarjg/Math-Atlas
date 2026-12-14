@@ -1,3 +1,5 @@
 __pycache__/
 
 site/vendor/katex/
+# Built by tools/build-banks.cjs.
+site/banks/

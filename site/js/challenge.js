@@ -1,7 +1,7 @@
 // Topic-based question banks. Existing five-row banks remain compatible.
 'use strict';
 MA.challenge = (() => {
-  const banks = new Map(), chapters = new Map(), ids = new Set(), authoredKinds = new Map();
+  const banks = new Map(), chapters = new Map(), ids = new Set(), byId = new Map(), authoredKinds = new Map();
   // Kinds a chapter round tries to mix: definition, theorem or property, calculation, application,
   // counterexample. Authored kinds come from question-kinds.js (generated from the review files);
   // other questions get a kind inferred from their wording. Both only steer the mix of a round:
@@ -52,15 +52,17 @@ MA.challenge = (() => {
     if(type==='integer-set'||type==='integer-vector')return a.length===b.length&&a.every((x,i)=>x===b[i]);
     return a[0]*b[1]===a[1]*b[0];
   }
-  function store(topic, questions) {
+  // A built chunk names each question's exposure ID (the first ID with its prompt across all
+  // banks), so history stays the same whatever order the chunks arrive in.
+  function store(topic, questions, exposure = {}) {
     if (!validId(topic) || banks.has(topic) || questions.length < 3 ||
         new Set(questions.map(q => q.prompt)).size !== questions.length ||
         new Set(questions.map(q => q.id)).size !== questions.length ||
         questions.some(q => ids.has(q.id))) throw Error('Invalid question bank: ' + topic);
     for (const q of questions) {
-      ids.add(q.id);
+      ids.add(q.id); byId.set(q.id,q);
       if(!firstIdByPrompt.has(q.prompt))firstIdByPrompt.set(q.prompt,q.id);
-      exposureById.set(q.id,firstIdByPrompt.get(q.prompt));
+      exposureById.set(q.id,exposure[q.id] ?? firstIdByPrompt.get(q.prompt));
       Object.freeze(q.choices);Object.freeze(q);
     }
     banks.set(topic, Object.freeze(questions));
@@ -121,7 +123,7 @@ MA.challenge = (() => {
     if (!validId(book) || !Number.isSafeInteger(n) || n < 0) throw Error('Invalid chapter: ' + book + '/' + n);
     return book + '/' + n;
   }
-  function mapping(key, topics, options = {}) {
+  function mapping(key, topics, options = {}, part = false) {
     if (chapters.has(key) || !Array.isArray(topics) || !topics.length ||
         new Set(topics).size !== topics.length) throw Error('Invalid chapter bank: ' + key);
     const {minDifficulty,maxDifficulty} = options;
@@ -130,16 +132,18 @@ MA.challenge = (() => {
     if (!Number.isInteger(lo) || !Number.isInteger(hi) || lo<1 || hi>3 || lo>hi)
       throw Error('Invalid difficulty range: ' + key);
     const groups=topics.map(topic => {
-      if (!banks.has(topic)) throw Error('Unknown topic: ' + key + ' ' + topic);
+      if (!banks.has(topic)) throw Error('Unknown topic: ' + key + ' ' + topic + (manifest ? ' (bank not loaded)' : ''));
       const pool=banks.get(topic).filter(q=>!constrained || (q.difficulty!==null && q.difficulty>=lo && q.difficulty<=hi));
       if (!pool.length) throw Error('Empty topic at difficulty range: ' + key + ' ' + topic);
       return Object.freeze(pool);
     });
     const pool=groups.flat();
     // Reject duplicate prompts across selected topics so every sampled question is distinct.
-    if (pool.length<3 || new Set(pool.map(q=>q.prompt)).size!==pool.length)
+    if ((!part && pool.length<3) || new Set(pool.map(q=>q.prompt)).size!==pool.length)
       throw Error('Too few questions or repeated prompts across topics: ' + key);
-    return Object.freeze({topics:Object.freeze(topics.slice()),groups:Object.freeze(groups),pool:Object.freeze(pool)});
+    // The spec is how the build writes the chapter: a topic, or [topic, lo, hi] for a difficulty range.
+    const spec=topics.map(topic => constrained ? [topic,lo,hi] : topic);
+    return Object.freeze({topics:Object.freeze(topics.slice()),groups:Object.freeze(groups),pool:Object.freeze(pool),spec:Object.freeze(spec)});
   }
   function assignTopics(book,n,topics,options) {
     const key=keyFor(book,n); chapters.set(key,mapping(key,topics,options));
@@ -154,7 +158,7 @@ MA.challenge = (() => {
     const pool=base.pool.concat(extra.pool);
     if (new Set(pool.map(q=>q.prompt)).size!==pool.length) throw Error('Repeated prompt: '+key);
     chapters.set(key,Object.freeze({topics:Object.freeze(base.topics.concat(topics)),
-      groups:Object.freeze(base.groups.concat(extra.groups)),pool:Object.freeze(pool)}));
+      groups:Object.freeze(base.groups.concat(extra.groups)),pool:Object.freeze(pool),spec:Object.freeze(base.spec.concat(extra.spec))}));
   }
   function assign(book,first,topics) {
     const pending=[];
@@ -164,9 +168,60 @@ MA.challenge = (() => {
     }
     for (const [key,value] of pending) chapters.set(key,value);
   }
-  const bank=(id,n)=>chapters.get(id+'/'+n)?.pool;
-  const chapterTopics=(id,n)=>chapters.get(id+'/'+n)?.topics;
+  // Built mode: the page starts from the bank manifest, which gives every chapter's spec and size,
+  // and question chunks arrive later (MA.banks). A chapter's pool is assembled from its loaded
+  // topics the first time it is needed, with the same checks as a source registration.
+  let manifest=null;
+  function useManifest(specs) {
+    if (manifest || banks.size || chapters.size) throw Error('The bank manifest must come first');
+    manifest=specs;
+    for (const [key,[count,...spec]] of Object.entries(specs)) chapters.set(key,Object.freeze({spec,count}));
+  }
+  const specTopics=spec=>spec.map(s=>typeof s==='string'?s:s[0]);
+  function chapter(key) {
+    const c=chapters.get(key);
+    if (!c || c.pool) return c;
+    const parts=[];
+    for (const s of c.spec) {
+      const [topic,lo,hi]=typeof s==='string'?[s]:s;
+      if (!banks.has(topic)) throw Error('Question bank not loaded: ' + key + ' ' + topic);
+      parts.push([topic,lo===undefined?{}:{minDifficulty:lo,maxDifficulty:hi}]);
+    }
+    // Specs from supplement() are a base mapping plus extra topics; one mapping per difficulty range
+    // keeps the same groups, pool order and checks.
+    const groups=[], pool=[];
+    for (const [topic,options] of parts) {
+      const m=mapping('built:'+key+':'+topic,[topic],options,true);
+      groups.push(...m.groups); pool.push(...m.pool);
+    }
+    if (pool.length!==c.count || new Set(pool.map(q=>q.prompt)).size!==pool.length) throw Error('Built chapter does not match: ' + key);
+    const built=Object.freeze({topics:Object.freeze(specTopics(c.spec)),groups:Object.freeze(groups),pool:Object.freeze(pool),spec:c.spec});
+    chapters.set(key,built);
+    return built;
+  }
+  const bank=(id,n)=>chapter(id+'/'+n)?.pool;
+  const chapterTopics=(id,n)=>{const c=chapters.get(id+'/'+n);return c && (c.topics ?? Object.freeze(specTopics(c.spec)))};
   const assignments=()=>[...chapters.keys()];
+  const chapterSpecs=()=>[...chapters].map(([key,c])=>[key,(c.pool?.length ?? c.count),...c.spec]);
+  // A built chunk: topic -> question records already checked by the build (bossRole and other
+  // fields for other modules are ignored here).
+  function ingest(topics) {
+    for (const [topic,records] of Object.entries(topics)) {
+      if (banks.has(topic)) continue;
+      const exposure={};
+      store(topic,records.map(r=>{
+        if (r.kind) authoredKinds.set(r.id,r.kind);
+        if (r.exposure) exposure[r.id]=r.exposure;
+        return {id:r.id,topic,difficulty:r.difficulty ?? null,language:r.language,prompt:r.prompt,why:r.why,
+          ...(r.written?{choices:[],answer:r.answer,written:Object.freeze({type:r.written})}:{choices:r.choices.slice(),answer:r.answer})};
+      }),exposure);
+    }
+  }
+  const hasTopic=topic=>banks.has(topic);
+  const question=id=>byId.get(id);
+  const exposureOf=id=>exposureById.get(id) ?? id;
+  // In built mode not every question is loaded: a history entry only has to be a well-formed ID.
+  const known=id=>manifest ? validId(id) : ids.has(id);
   function shuffled(list,random) {
     const result=list.slice();
     for(let i=result.length-1;i>0;i--) {
@@ -179,7 +234,7 @@ MA.challenge = (() => {
   // Practice rounds pass monsterHP 5.
   const chapterRules = Object.freeze({ monsterHP: 10, playerHP: 4 });
   const roundSize = 5;
-  const ready = (id,n) => (bank(id,n)?.length || 0) >= roundSize;
+  const ready = (id,n) => { const c=chapters.get(id+'/'+n); return (c?.pool?.length ?? c?.count ?? 0) >= roundSize };
   function startChapter(questions, { monsterHP = chapterRules.monsterHP, playerHP = chapterRules.playerHP } = {}) {
     if (![monsterHP, playerHP].every(n => Number.isSafeInteger(n) && n > 0) ||
         questions.length < Math.min(roundSize, monsterHP) ||
@@ -222,8 +277,8 @@ MA.challenge = (() => {
   // A round first takes one question from each mapped topic, then fills the remaining slots so that
   // kinds differ, with a standard definition included whenever the chapter has an unseen one.
   function draw(id,n,random=Math.random,history=[]) {
-    const m=chapters.get(id+'/'+n);
     if(!ready(id,n)) return [];
+    const m=chapter(id+'/'+n);
     return drawPool(m,random,history);
   }
   function drawPool(m,random,history,practice=false) {
@@ -278,7 +333,7 @@ MA.challenge = (() => {
     let history=fallbackHistory;
     try {
       const raw=JSON.parse(window.localStorage.getItem(HISTORY_KEY)||'[]');
-      if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&ids.has(x)).slice(-4000);
+      if(Array.isArray(raw))history=raw.filter(x=>typeof x==='string'&&known(x)).slice(-4000);
     } catch {}
     return history;
   }
@@ -299,7 +354,7 @@ MA.challenge = (() => {
     const rank=new Map(loadHistory().map((id,i)=>[exposureById.get(id)??id,i]));
     return q=>rank.get(exposureById.get(q.id)??q.id)??-1;
   }
-  const markSeen=questionIds=>remember(loadHistory(),questionIds.filter(id=>ids.has(id)));
+  const markSeen=questionIds=>remember(loadHistory(),questionIds.filter(id=>known(id)));
   // The account save carries the most recent part of this history to other devices.
   const history=()=>loadHistory().map(x=>exposureById.get(x)??x);
   // Questions seen only on another device count as older than this device's own history.
@@ -307,12 +362,13 @@ MA.challenge = (() => {
     if (!Array.isArray(remote) || !remote.length) return;
     const local=history(), have=new Set(local), older=[];
     for (const x of remote) {
-      if (typeof x!=='string' || !ids.has(x)) continue;
+      if (typeof x!=='string' || !known(x)) continue;
       const id=exposureById.get(x)??x;
       if (!have.has(id)) { have.add(id); older.push(id) }
     }
     if (older.length) remember([...older,...local],[]);
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions};
+  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions,
+    useManifest,ingest,chapterSpecs,hasTopic,question,exposureOf};
 })();

@@ -5,7 +5,9 @@
 
 ## Play and deploy
 
-Run `node tools/vendor_katex.mjs` once while online to prepare the pinned local math assets, then open `site/index.html` to play locally (including offline). The root `index.html` is the searchable catalog.
+Run `node tools/vendor_katex.mjs` once while online to prepare the pinned local math assets and
+`node tools/build-banks.cjs` to build the question banks (again after any bank changes), then open
+`site/index.html` to play locally (including offline). The root `index.html` is the searchable catalog.
 For GitHub Pages, select **Settings → Pages → Source → GitHub Actions**.
 The **Publish Math Atlas** workflow publishes the game when site files change on
 `development`. Use **Run workflow** for the first deployment if Pages was enabled after the push.
@@ -13,6 +15,17 @@ The Pages edition saves progress in the browser and supports sharing friend code
 
 For public registration and mutual friend requests, run the Node.js 24 service with persistent
 SQLite storage and HTTPS. See [server setup](server/README.md).
+
+## Question banks
+
+Question sources live in `site/questions/` (Korean) and `site/js/quiz-en-*.js` (English). A new
+chapter bank is one file, `site/questions/<field>-chapters-NN.js`, with its English in
+`site/js/quiz-en-<field>-chapters-NN.js`; nothing else needs editing. `tools/bank-sources.cjs` gives
+the load order, and `tools/build-banks.cjs` turns the sources into `site/banks/`: a small manifest the
+page loads at start (chapter sizes, boss gates, coast fields) and one hashed chunk per source file
+that a battle loads when it starts, with English chunks only in English mode. The account server
+builds the same files in memory when it starts; GitHub Pages and CI run the build. `site/banks/` is
+not committed. After merging banks, run `node tools/question-counts.cjs` to refresh the coverage report.
 
 ## Catalog build
 
