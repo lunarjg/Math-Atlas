@@ -227,13 +227,11 @@ MA.ui = (() => {
       h('h3', null, tr('이 지역 공략 순서', 'How this region works')),
       h('ol', null,
         step(1, tr('책 던전', 'Book dungeons'),
-          tr('책을 하나 골라요. 책의 장마다 던전이 있고, 던전 몬스터를 10번 맞혀 쓰러뜨리면 그 장을 깬 거예요.',
-            'Pick a book. Each chapter is a dungeon: answer ten questions correctly to defeat its monster and clear the chapter.'),
+          tr('책의 각 장이 던전이에요.', 'Each chapter of a book is a dungeon.'),
           tr('깬 장 ', 'Chapters ') + done + '/' + total,
           h('button', { type: 'button', class: 'px-link', onclick: () => showFieldTab(key, 'books') }, tr('책 고르기', 'Choose a book'))),
         step(2, tr('분야 보스', 'Field boss'),
-          tr('이 지역 책들에서 문제가 나오는 보스전이에요. 몬스터를 많이 잡을수록 공격력이 올라 더 적은 문제로 이겨요.',
-            'A boss battle drawn from this region’s books. The more monsters you defeat, the higher your attack and the fewer answers you need.'),
+          tr('몬스터를 많이 잡을수록 공격력이 올라요.', 'Defeating more monsters raises your attack.'),
           bossState + (boss.ready && !boss.won ? tr(' · 정답 약 ', ' · about ') + Math.ceil(MA.combat.bossHP.field / MA.bosses.power(A.cat, A.progress, 'field', key).attack) + tr('개', ' answers') : ''),
           h('button', { type: 'button', class: 'px-link', onclick: showBoss }, tr('보스 보기', 'View boss'))),
         step(3, tr('다음 지역', 'Next region'),
@@ -402,7 +400,6 @@ MA.ui = (() => {
     const fields = areas.flatMap(a=>a.fields);
     return [
       heading(tr('분야 목록 · Fields', 'Fields'), tr('지도 대신 목록으로 둘러보기', 'Browse the fields as a list')),
-      h('p',{class:'conquest'},tr('왕관은 보스 정복 표시예요.','Crowns mark boss victories.')),
       h('p',{id:'conquestTotals'},tr('분야 ','Fields ')+fields.filter(k=>won('field.'+k)).length+'/'+fields.length+
         tr(' · 대륙과 섬 ',' · Continents and islands ')+areas.filter(a=>won('continent.'+a.key)).length+'/'+areas.length),
       areas.map(a => [h('h3', null, tr(a.ko + ' · ' + a.en, a.en), conquest('continent.'+a.key)),

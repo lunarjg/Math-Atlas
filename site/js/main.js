@@ -90,8 +90,7 @@
           $('atlasQuizLanguage').focus({ preventScroll: true });
         }),
       h('p', {class:'setting-help'}, t('영어 번역: ', 'English translations: ') +
-        MA.quizEnglish.counts().english + ' / ' + MA.quizEnglish.counts().total +
-        t('문제 · 미번역 문제는 원문으로 표시됩니다.', ' questions. Untranslated questions use the original text.')),
+        MA.quizEnglish.counts().english + ' / ' + MA.quizEnglish.counts().total),
       choice('atlasUiScale', t('UI 크기', 'Interface size'), prefs.uiScale,
         MA.settings.scales.map(size => [size, size + '%']), size => {
           set('uiScale', size);
@@ -100,7 +99,6 @@
         }),
       choice('atlasQuizScale', t('문제 글자·수식 크기', 'Question and math size'), prefs.quizScale,
         MA.settings.scales.map(size => [size, size + '%']), size => set('quizScale', size)),
-      h('p', {class:'setting-help'}, t('문제 크기는 풀이 중에도 바꿀 수 있어요. 지도 확대는 별도입니다.', 'Change question size during a quiz, too. Map zoom is separate.')),
       choice('atlasTheme', t('화면 테마', 'Theme'), prefs.theme, [
         ['system', t('기기 설정 따르기', 'System default')],
         ['light', t('라이트 모드', 'Light')], ['dark', t('다크 모드', 'Dark')],
@@ -110,8 +108,7 @@
       // Progress saves automatically, so the former Data panel's notes live here.
       h('h3', null, t('단축키', 'Keyboard shortcuts')),
       h('p', null, t('+ / − 확대·축소 · 0 전체 지도 · 화살표 이동 · / 검색 · Q 퀘스트 · B 책장 · L 목록 · Esc 닫기', '+ / − zoom · 0 fit map · arrows pan · / search · Q quests · B bookshelf · L fields · Esc close')),
-      h('h3', null, t('표지와 글꼴', 'Covers and font')),
-      h('p', null, t('표지 그림이 있는 책은 그 그림을 픽셀화해 쓰고, 없는 책은 시리즈 색조와 분야 문양으로 만든 원본 표지를 씁니다. 출판사 로고는 그리지 않습니다.', 'Where available, books use pixel versions of their covers. Other covers use the series colors and field patterns.')),
+      h('h3', null, t('글꼴', 'Font')),
       h('p', null, 'Galmuri (SIL Open Font License 1.1) — fonts/LICENSE.txt'),
     ];
   }

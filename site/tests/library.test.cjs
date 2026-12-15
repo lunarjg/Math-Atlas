@@ -93,7 +93,7 @@ async function offline(browser) {
   await summary.waitFor();
   const text = await summary.textContent(), m = /이번 공부 (\d+):(\d\d):(\d\d)/.exec(text);
   check(m && +m[3] + 60 * +m[2] >= 3 && text.includes('자유 공부') && !text.includes('이 책 합계'), 'finishing shows free study summary without book totals', text);
-  check(text.includes('집중도를 확인한 기록은 아니며 경험치는 주지 않아요'), 'summary explains study time is not verified focus and grants no XP');
+  check(!text.includes('경험치'), 'the summary carries no explanatory note');
   check(await summary.locator('[data-lib=gained]').count() === 0, 'study XP reward UI is not released');
   await summary.locator('.px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
@@ -120,7 +120,7 @@ async function offline(browser) {
   check((await progressOf(page)).total === after.total, 'timer tick grants no XP');
   await page.click('[data-lib=finish]');
   await page.locator('.dialog-wrap').waitFor();
-  check((await page.locator('.dialog-wrap').textContent()).includes('경험치는 주지 않아요'), 'summary explains no study XP');
+  check((await page.locator('.dialog-wrap').textContent()).includes('이번 공부'), 'finishing shows the study summary');
   await page.locator('.dialog-wrap .px-btn.primary').click();
   await page.locator('#library').waitFor({ state: 'detached' });
   check(api.length === 0, 'the offline library makes no network requests', api.join());
