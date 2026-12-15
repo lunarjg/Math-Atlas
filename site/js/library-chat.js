@@ -16,7 +16,6 @@ MA.libraryChat = () => {
   const send = h('button', { type: 'submit', class: 'px-btn primary', disabled: true }, t('전송', 'Send'));
   const error = h('small', { role: 'status' });
   const panel = h('section', { id: 'libChat', hidden: true, 'aria-label': t('열람실 채팅', 'Room chat') },
-    h('small', null, t('이 방에 공개돼요. 닫으면 대화가 지워져요.', 'Visible to readers in this room. Closing clears your chat.')),
     log, h('form', { onsubmit: submit }, input, send), error);
   let stream = null, connection = null, pending = false, version = 0;
   const tooLong = () => [...input.value.trim()].length > 200;

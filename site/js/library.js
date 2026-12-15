@@ -397,7 +397,6 @@ MA.library = (() => {
       h('div', { class: 'row lib-controls' }, pauseBtn, chat.toggle, finishBtn),
       chat.hint, chat.panel,
       totalsEl,
-      h('small', { class: 'lib-note' }, t('공부 시간은 이 기기에 기록돼요. 경험치와 챕터 진도에는 반영되지 않아요.', 'Study time is saved on this device. It does not affect XP or chapter progress.')),
       status, actions,
       h('details', { class: 'lib-more' }, h('summary', null, t('열람실 사람들', 'Readers in this room')), peopleEl),
       sharingBox());
@@ -499,12 +498,12 @@ MA.library = (() => {
       MA.study.setMode('solo', MA.study.session?.seat ?? 0);
       const retry = [t('공동 열람실 다시 시도', 'Try the shared room again'), () => goShared()];
       const texts = {
-        file: [t('오프라인 개인 열람실이에요. 다른 사람은 보이지 않아요.', 'This is an offline personal room. No other readers are shown.')],
-        pages: [t('이 주소에는 계정 서버가 없어 개인 열람실로 열었어요. 다른 사람은 보이지 않아요.', 'This address has no account server, so this is a personal room. No other readers are shown.')],
-        'signed-out': [t('로그인하면 같은 시간에 공부하는 사람들과 공동 열람실에 앉을 수 있어요. 지금은 개인 열람실이에요.', 'Sign in to share a room with other readers. This is your personal room.'), retry],
+        file: [t('오프라인 개인 열람실이에요.', 'Offline personal room.')],
+        pages: [t('이 주소에는 계정 서버가 없어 개인 열람실로 열었어요.', 'This address has no account server, so this is a personal room.')],
+        'signed-out': [t('로그인하면 공동 열람실에 앉을 수 있어요.', 'Sign in to use the shared room.'), retry],
         full: [t('공동 열람실이 가득 차서 개인 열람실에 앉았어요.', 'The shared room is full, so you are in a personal room.'), retry],
-        unreachable: [t('계정 서버에 연결할 수 없어 개인 열람실로 열었어요. 공부 시간은 계속 기록돼요.', 'The account server could not be reached, so this is a personal room. Your study time is still recorded.'), retry],
-        chosen: [t('혼자 공부하는 중이에요. 다른 사람은 보이지 않아요.', 'You are studying on your own. No other readers are shown.'), [t('공동 열람실로 옮기기', 'Move to the shared room'), () => goShared()]],
+        unreachable: [t('계정 서버에 연결할 수 없어 개인 열람실로 열었어요.', 'The account server could not be reached, so this is a personal room.'), retry],
+        chosen: [t('혼자 공부하는 중이에요.', 'Studying alone.'), [t('공동 열람실로 옮기기', 'Move to the shared room'), () => goShared()]],
       };
       const [text, ...buttons] = texts[reason] || texts.file;
       setStatus(reason, text, buttons);
@@ -553,7 +552,7 @@ MA.library = (() => {
       if (!active) { MA.accounts.api('library/leave', 'POST', { conn: r.conn }).catch(() => { }); return }
       L.mode = 'shared'; L.conn = r.conn; L.me = r.you; L.capacity = r.capacity; L.online = r.online; L.seats = r.seats; L.recvAt = Date.now(); L.retry = 0;
       MA.study.setMode('shared', r.seat);
-      setStatus('connected', t('공동 열람실이에요. 같은 방 사람들에게 닉네임과 공개를 고른 정보가 보여요.', 'You are in the shared room. Readers here see your nickname and what you chose to show.'),
+      setStatus('connected', t('공동 열람실이에요.', 'Shared room.'),
         [[t('혼자 공부로 바꾸기', 'Switch to studying alone'), () => { leaveServer(); solo('chosen') }]]);
       if (!L.moved) { sc.focusSeat(r.seat); L.moved = true }
       listen();
@@ -671,8 +670,7 @@ MA.library = (() => {
         }, 'aria-pressed': String(i === MA.friends.profileOf(A.progress).avatar) }, avatar(i, 2)))),
         h('label', { class: 'lib-field' }, h('span', null, t('장착 칭호', 'Equipped title')),
           h('select', { 'aria-label': t('장착 칭호', 'Equipped title'), onchange: e => { A.setTitle(e.target.value || null); push({ title: myCard().title }); render() } },
-            h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))),
-        h('small', null, t('공동 열람실에서만 다른 사람에게 보여요.', 'Shown only to readers in the shared room.')));
+            h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))));
     }
 
     // ---- profile card ----
@@ -682,7 +680,6 @@ MA.library = (() => {
         h('div', { class: 'row' }, avatar(who.avatar, 3), h('div', null, h('strong', { class: 'lib-nick' }, who.nick + (meNow ? t(' (나)', ' (me)') : '')),
           medal(who))),
         h('p', null, t('이번 자리 ', 'Seated for '), h('span', { 'data-time': '' }, MA.study.clock(seatMs(who))), who.running ? '' : t(' · 쉬는 중', ' · on a break')),
-        h('small', null, t('앉아 있던 시간이며 집중 여부는 확인하지 않아요.', 'Time seated; focus is not verified.')),
       ];
       card.replaceChildren(h('div', { class: 'panel-head' }, h('button', { class: 'px-btn close', type: 'button', 'aria-label': t('닫기', 'Close'), onclick: closeCard }, h('i', { class: 'ic ic-close' }))), ...lines);
       card.dataset.pid = who.pid;
@@ -715,8 +712,7 @@ MA.library = (() => {
         await dialog(t('공부 기록', 'Study record'), h('div', { class: 'lib-summary' },
           h('p', null, done.book ? A.cat.byId.get(done.book)?.title : t('자유 공부', 'Free study'), done.chapter !== null ? ' · ' + chapterShort(done.book, done.chapter) : ''),
           h('p', null, t('이번 공부 ', 'This session ') + MA.study.clock(done.ms)),
-          h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + (done.book ? t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal) : '')),
-          h('small', null, t('도서관에 머문 시간을 기록했어요. 집중도를 확인한 기록은 아니며 경험치는 주지 않아요.', 'This records the time the session was open. It does not verify focus and gives no XP.'))),
+          h('p', null, t('오늘 합계 ', 'Today ') + MA.study.clock(done.today) + (done.book ? t(' · 이 책 합계 ', ' · This book ') + MA.study.clock(done.bookTotal) : ''))),
           [{ label: direct || !done.book ? (document.getElementById('hub').hidden ? t('지도로 돌아가기', 'Back to map') : t('메인으로 돌아가기', 'Back to home')) : t('책으로 돌아가기', 'Back to the book'), value: true, primary: true }]);
       } else if (done) toast(t('공부 기록 ', 'Study recorded ') + MA.study.clock(done.ms), done.book ? A.cat.byId.get(done.book)?.title : t('자유 공부', 'Free study'), 2600);
       close();

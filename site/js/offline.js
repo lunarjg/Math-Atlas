@@ -171,8 +171,6 @@ MA.offline = (() => {
     refresh();
     return [
       h('h3', null, t('앱 · 오프라인', 'App and offline play')),
-      h('p', { class: 'setting-help' }, t('문제 파일을 기기에 받아 두면 전투가 바로 열리고 인터넷 없이도 할 수 있어요. 새 버전이 나오면 바뀐 파일만 다시 받아요.',
-        'With the question files on this device, battles open at once and work offline. A new version downloads only the files that changed.')),
       h('label', { class: 'setting-row' }, t('문제 파일 받기', 'Question files'), auto),
       line, bar, h('div', { class: 'row' }, now), installRow,
     ];

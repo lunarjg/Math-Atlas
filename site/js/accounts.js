@@ -336,8 +336,8 @@ MA.accounts = (() => {
           autocomplete: signup ? 'new-password' : 'current-password',
         })),
         h('label', { class: 'toggle online-remember' }, h('input', { type: 'checkbox', name: 'remember', id: 'onlineRemember', checked: saved.on }),
-          h('span', null, t("로그인 정보 기억하기", "Remember me"), h('small', null, t("아이디를 이 기기에 기억하고 30일 동안 로그인 상태를 유지해요. 끄면 브라우저를 닫을 때 로그아웃돼요.", "Keeps your username on this device and keeps you signed in for 30 days. Off, you are signed out when the browser closes.")))),
-        signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요. 가입 후 닉네임을 정해 주세요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password. Choose a nickname after signup.")) : null,
+          h('span', null, t("로그인 정보 기억하기", "Remember me"))),
+        signup ? h('small', null, t("아이디는 영문·숫자·밑줄 3~32자, 비밀번호는 10~128자예요.", "Use 3–32 English letters, digits or underscores for your username and 10–128 characters for your password.")) : null,
         h('div', { class: 'row' }, submit(signup ? t("가입하기", "Sign up") : t("로그인", "Sign in")),
           (publicSignup || inviteToken()) ? button(signup ? t("로그인으로", "Back to sign in") : (publicSignup ? t("새 계정 만들기", "Create an account") : t("초대로 가입", "Join with an invitation")), () => { status.textContent = ''; auth(!signup) })
             : h('small', null, t("새 계정은 운영자에게 받은 초대 링크에서 만들 수 있어요.", "To create an account, open an invitation link from the site operator."))));
