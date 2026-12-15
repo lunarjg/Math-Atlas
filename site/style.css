@@ -751,12 +751,12 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 @media (prefers-reduced-motion: reduce) {
   .dialog-wrap:has(.defeat-screen), .defeat-title, .defeat-note, .defeat-review, .dialog:has(.defeat-screen) > .row { animation:none }
 }
-/* Regional collection in Equipment: owned icons in colour, missing ones as silhouettes. */
+/* Regional collection in Equipment: owned icons in colour, missing ones faded and grey. */
 .collection-area { border-bottom:1px solid var(--shade); padding:4px 0 }
 .collection-area summary { display:flex; justify-content:space-between; gap:8px; cursor:pointer; font-family:var(--bold); padding:4px 0 }
 .collection-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:4px; padding:4px 0 }
 .collection-cell { padding:2px; background:transparent; border:2px solid var(--shade); cursor:pointer; display:grid; place-items:center }
 .collection-cell .armor-icon { width:48px; height:48px }
-.collection-cell[data-owned=false] .armor-icon { filter:brightness(0) opacity(.45) }
+.collection-cell[data-owned=false] .armor-icon { filter:grayscale(1) opacity(.4) }
 .collection-cell:focus-visible { outline:3px solid var(--accent); outline-offset:1px }
 .collection-detail { min-height:1.4em; margin:6px 0 }
