@@ -210,7 +210,7 @@ MA.accounts = (() => {
     const where = access();
     function personal() {
       const me=snapshotOf(A);
-      return h('div',{class:'rank-player'},MA.ui.avatar(MA.friends.profileOf(A.progress).avatar,2),
+      return h('div',{class:'rank-player'},MA.character.picture(MA.character.look(A.progress),MA.friends.profileOf(A.progress).avatar),
         h('strong',null,me.nick),h('span',null,'Lv. '+me.level,h('small',null,me.totalXP.toLocaleString()+' XP')));
     }
     if (rankOnly && where.kind!=='server') {
@@ -431,7 +431,7 @@ MA.accounts = (() => {
         const detail=tab!=='friends'?'@'+username:profile?
           'Lv. '+profile.level+' · '+profile.totalXP.toLocaleString()+' XP':t('아직 레벨 기록 없음','No level yet');
         const row=h('li',{class:'online-person'},
-          h('div',{class:'friend-portrait'},MA.ui.avatar(person.avatar??0,3)),
+          h('div',{class:'friend-portrait'},MA.pixelArt.validLook(person.look) ? MA.character.picture(person.look,person.avatar??0) : MA.ui.avatar(person.avatar??0,3)),
           h('div',{class:'friend-info'},h('strong',null,nick||'@'+username),h('small',null,detail)));
         const controls=h('div',{class:'friend-actions'});
         if (tab==='incoming') controls.append(friendAction(t('수락','Accept'),'friends/accept','POST',username),

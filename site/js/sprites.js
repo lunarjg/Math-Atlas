@@ -244,10 +244,20 @@ MA.sprites = (() => {
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(img,x,y,w,h);
   }
+  // Inventory icon: the item's 24×24 pixel art when it has one and it has loaded, else the
+  // drawn icon. Worn gear and battle overlays keep using weapon() and armor() above.
   function icon(item) {
-    const img=item.kind==='armor'?armor(item):weapon(item);
-    const el=MA.ui.h('canvas',{width:24,height:24,class:'armor-icon','aria-hidden':'true'});
-    el.getContext('2d').drawImage(img,(24-img.width)/2,(24-img.height)/2);
+    const el=MA.ui.h('canvas',{width:24,height:24,class:'armor-icon','aria-hidden':'true','data-item':item.id});
+    const g=el.getContext('2d');
+    g.imageSmoothingEnabled=false;
+    const draw=(img,pixel)=>{
+      g.clearRect(0,0,24,24);
+      g.drawImage(img,Math.floor((24-img.width)/2),Math.floor((24-img.height)/2));
+      el.dataset.pixel=String(pixel);
+    };
+    const png=MA.pixelArt.gear(item.id,img=>draw(img,true));
+    if (png) draw(png,true);
+    else draw(item.kind==='armor'?armor(item):weapon(item),false);
     return el;
   }
   return {paint,armor,weapon,icon,blit};

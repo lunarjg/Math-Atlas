@@ -212,7 +212,7 @@ export function openStore(filename, registrationMode = 'public', summary = () =>
     const studyTime=t=>record(t) && Object.keys(t).every(k=>k==='days'||k==='books') &&
       times(t.days??{},/^\d{4}-\d\d-\d\d$/,400,86400000) && times(t.books??{},/^[a-z0-9][a-z0-9-]{0,63}$/,2000,1e12);
     const allowed=['format','version','cleared','started','announced','warned','title','last','tutorial',
-      'bossWins','relics','weapons','weapon','purchases','armor','cloak','avatar','seen','studyTime'];
+      'bossWins','relics','weapons','weapon','purchases','armor','cloak','look','avatar','seen','studyTime'];
     if (!Number.isSafeInteger(revision) || revision<0 || !record(p) ||
         Object.keys(p).some(k=>!allowed.includes(k)) || p.format!=='math-atlas-progress' || p.version!==1 ||
         !record(p.cleared) || !Object.values(p.cleared).every(chapters=>record(chapters) &&
@@ -220,6 +220,8 @@ export function openStore(filename, registrationMode = 'public', summary = () =>
         !record(p.started) || !Object.values(p.started).every(v=>typeof v==='boolean') ||
         ['announced','warned','bossWins','relics','weapons','purchases'].some(k=>p[k]!=null && !strings(p[k])) ||
         ['title','last','weapon','armor','cloak'].some(k=>p[k]!=null && typeof p[k]!=='string') ||
+        // The chosen pixel character (site/js/pixel-art.js), by its art ID.
+        (p.look!=null && (typeof p.look!=='string' || !/^[a-z0-9-]{1,40}$/.test(p.look))) ||
         (p.tutorial!=null && p.tutorial!=='skipped') || !Number.isInteger(p.avatar) || p.avatar<0 || p.avatar>255 ||
         // Recently seen question IDs, so another device avoids repeating them.
         (p.seen!=null && (!strings(p.seen) || p.seen.length>1000)) ||
@@ -345,7 +347,7 @@ export function openStore(filename, registrationMode = 'public', summary = () =>
   function friends(id) {
     const out = { friends: [], incoming: [], outgoing: [] };
     for (const row of stmt(`SELECT u.username, n.nick AS accountNick,
-      COALESCE(json_extract(g.progress,'$.avatar'),0) AS avatar, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
+      COALESCE(json_extract(g.progress,'$.avatar'),0) AS avatar, json_extract(g.progress,'$.look') AS look, t.accepted, t.sender, p.nick,p.title,p.level,p.total_xp AS totalXP
       FROM ties t JOIN users u ON u.id=CASE WHEN t.a=? THEN t.b ELSE t.a END
       LEFT JOIN account_names n ON u.id=n.user_id
       LEFT JOIN game_saves g ON t.accepted=1 AND g.user_id=u.id
@@ -353,7 +355,8 @@ export function openStore(filename, registrationMode = 'public', summary = () =>
       WHERE t.a=? OR t.b=? ORDER BY u.username`).all(id,id,id)) {
       const {username,nick,title,level,totalXP} = row;
       const person = {username, nick:row.accountNick};
-      if (row.accepted) out.friends.push({ ...person, avatar:row.avatar, profile: nick===null ? null : {nick,title,level,totalXP} });
+      // `look` is the friend's chosen pixel character, when they have picked one.
+      if (row.accepted) out.friends.push({ ...person, avatar:row.avatar, ...(row.look ? {look:row.look} : {}), profile: nick===null ? null : {nick,title,level,totalXP} });
       else out[row.sender===id?'outgoing':'incoming'].push(person);
     }
     return out;

@@ -631,7 +631,7 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 .dialog:has(#characterEditor) h2 { text-align:center; font:1.35rem var(--bold); margin:2px 0 10px }
 .char-preview {
   position:relative; display:grid; justify-items:center; align-items:center; overflow:hidden;
-  height:clamp(116px,26dvh,228px); margin-bottom:10px; border:3px solid #392135;
+  height:clamp(140px,26dvh,228px); margin-bottom:10px; border:3px solid #392135;
   box-shadow:0 0 0 2px #b78250,inset 0 0 0 3px #84604c;
   background:radial-gradient(ellipse 26% 6% at 50% 92%,#100f22 0 86%,#86719e 89% 94%,transparent 98%),
     radial-gradient(circle at 50% 45%,#9280b7,#36315d 42%,#16132c 82%);
@@ -642,17 +642,15 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 }
 .char-preview::after { transform:rotate(-27deg) scaleY(.38); z-index:0 }
 .char-preview canvas { height:94%; width:auto; position:absolute; image-rendering:pixelated; z-index:1; filter:drop-shadow(0 3px 0 #140f25) }
-.char-row { display:grid; grid-template-columns:25% 1fr; align-items:center; gap:4px; padding:6px 0; border-bottom:1px solid var(--shade); font:clamp(13px,1rem,17px) var(--bold) }
-.char-row div { display:flex; gap:4px }
-.char-row button { min-width:0; flex:1; height:46px; background:var(--paper2); padding:1px; border:2px solid var(--shade); cursor:pointer }
-.char-row canvas { display:block; width:100%; height:100%; object-fit:contain; image-rendering:pixelated }
-.char-row .swatch { background:linear-gradient(var(--tone) 70%,var(--edge-tone) 70%); box-shadow:inset 0 0 0 2px #ffffff45 }
-.char-row button[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:-2px; box-shadow:inset 0 0 0 3px #ffdf7d }
-.char-row .swatch[aria-pressed=true]::before { content:"✓"; color:white; font:bold 20px var(--bold); text-shadow:1px 2px 2px #171022,-1px -1px 2px #171022 }
-.char-row button:focus-visible { outline:3px solid var(--accent); outline-offset:1px }
-#characterEditor { text-align:center }
-#characterEditor small { display:block; margin-bottom:6px }
-.shuffle-look { min-height:44px }
+/* Character picker: the chosen look large, then every look at an integer scale. */
+.look-img { image-rendering:pixelated; display:block }
+.char-preview .look-img { position:absolute; bottom:8px; height:128px; width:128px; z-index:1; filter:drop-shadow(0 3px 0 #140f25) }
+.look-name { display:block; margin:6px 0 8px; font:1.05rem var(--bold) }
+.look-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; margin-bottom:8px }
+.look-choice { aspect-ratio:1; min-width:0; background:var(--paper2); padding:2px; border:2px solid var(--shade); cursor:pointer; display:grid; place-items:center }
+.look-choice .look-img { width:64px; height:64px; max-width:100% }
+.look-choice[aria-pressed=true] { outline:2px solid var(--ink); outline-offset:-2px; box-shadow:inset 0 0 0 3px #ffdf7d }
+.look-choice:focus-visible { outline:3px solid var(--accent); outline-offset:1px }
 .dialog:has(#characterEditor)>.row { display:grid; grid-template-columns:1fr 2fr; gap:6px }
 .dialog:has(#characterEditor)>.row button { min-height:46px }
 
@@ -753,3 +751,12 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
 @media (prefers-reduced-motion: reduce) {
   .dialog-wrap:has(.defeat-screen), .defeat-title, .defeat-note, .defeat-review, .dialog:has(.defeat-screen) > .row { animation:none }
 }
+/* Regional collection in Equipment: owned icons in colour, missing ones faded and grey. */
+.collection-area { border-bottom:1px solid var(--shade); padding:4px 0 }
+.collection-area summary { display:flex; justify-content:space-between; gap:8px; cursor:pointer; font-family:var(--bold); padding:4px 0 }
+.collection-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:4px; padding:4px 0 }
+.collection-cell { padding:2px; background:transparent; border:2px solid var(--shade); cursor:pointer; display:grid; place-items:center }
+.collection-cell .armor-icon { width:48px; height:48px }
+.collection-cell[data-owned=false] .armor-icon { filter:grayscale(1) opacity(.4) }
+.collection-cell:focus-visible { outline:3px solid var(--accent); outline-offset:1px }
+.collection-detail { min-height:1.4em; margin:6px 0 }

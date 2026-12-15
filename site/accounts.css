@@ -64,3 +64,5 @@
   [aria-labelledby=tab-incoming] .friend-actions { grid-column:1/-1 }
   [aria-labelledby=tab-incoming] .friend-actions button { flex:1; max-width:none }
 }
+.rank-player .look-img { width:64px; height:64px; flex:none }
+.friend-portrait .look-img { width:48px; height:48px }
