@@ -1,5 +1,6 @@
-// IDs 0..11 retain the original portraits. Four independent choices fit in
-// the remaining space of the same byte shared by friends and account saves.
+// The player picks one of the pixel characters (progress.look). The avatar byte from before
+// (IDs 0..11 the original portraits, 12..251 the retired hair/skin/outfit builder) is kept in
+// saves and still draws the earlier portrait wherever a picture is missing.
 'use strict';
 MA.character=(()=>{
   const base=12, sizes=[4,5,3,4];
@@ -122,58 +123,56 @@ MA.character=(()=>{
     g.drawImage(sprite(id),4,0,40,46,0,0,c.width,c.height);
     return c.toDataURL();
   }
+  // The player's look: one of the pixel characters. Saves from before keep their avatar
+  // number, which still draws their earlier portrait wherever a picture cannot load.
+  const look=p=>MA.pixelArt.validLook(p?.look) ? p.look : MA.pixelArt.DEFAULT_LOOK;
+  // A look's standing picture for an <img>: the PNG, or the earlier portrait if it fails.
+  function picture(id,avatar,alt='') {
+    const {h}=MA.ui;
+    const img=h('img',{class:'look-img',alt,width:'32',height:'32',draggable:'false',decoding:'async'});
+    const fallback=()=>{
+      if(img.dataset.fallback) return;
+      img.dataset.fallback='true';
+      img.src=MA.friends.avatarURL(avatar,4);
+    };
+    img.onerror=fallback;
+    const ready=MA.pixelArt.player(id,'south',loaded=>{ if(!img.dataset.fallback) img.src=loaded.src });
+    if(ready) img.src=ready.src;
+    else if(MA.pixelArt.failed(id)) fallback();
+    // A picture still loading shows the earlier portrait in the meantime.
+    else img.src=MA.friends.avatarURL(avatar,4);
+    return img;
+  }
   async function edit(A,first=false) {
     if(document.getElementById('dialogWrap') || MA.saves.busy()) return;
     const {h,dialog}=MA.ui,t=MA.lang.t;
     const original=MA.friends.profileOf(A.progress), owner=MA.accounts.currentUser()?.username;
-    const options=decode(original.avatar);
-    const preview=h('div',{class:'char-preview'});
-    const styles=[t('가르마','Sweep'),t('헝클머리','Tousled'),t('웨이브','Waves'),t('묶음머리','Ponytail')];
-    const labels=[
-      [t('머리 모양','Hairstyle'),styles],
-      [t('머리색','Hair'),[t('흑갈색','Espresso'),t('구리빛','Copper'),t('금빛','Gold'),t('은빛','Silver'),t('청록','Teal')],hairColors],
-      [t('피부톤','Skin'),[t('복숭아','Peach'),t('꿀빛','Honey'),t('밤색','Chestnut')],skinColors],
-      [t('의상','Outfit'),[t('남색','Indigo'),t('석류','Crimson'),t('비취','Jade'),t('자수정','Amethyst')],robes]
-    ];
-    const groups=labels.map(([label,names,palette],i)=>h('div',{class:'char-row'},
-      h('span',null,label),
-      h('div',{role:'group','aria-label':label},names.map((name,j)=>h('button',{
-        type:'button',class:palette?'swatch':'hair-style','aria-label':name,title:name,
-        style:palette?'--tone:'+palette[j][2]+';--edge-tone:'+palette[j][1]:null,
-        onclick:()=>{options[i]=j;paint()}
-      })))));
+    let chosen=look(A.progress);
+    const name=id=>{ const l=MA.pixelArt.looks().find(x=>x.id===id); return t(l.ko,l.en) };
+    const preview=h('div',{class:'char-preview'}), caption=h('strong',{class:'look-name'});
+    const buttons=MA.pixelArt.looks().map(l=>h('button',{type:'button',class:'look-choice','data-look':l.id,
+      'aria-label':t(l.ko,l.en),title:t(l.ko,l.en),onclick:()=>{chosen=l.id;paint()}},picture(l.id,original.avatar)));
+    const grid=h('div',{class:'look-grid',role:'group','aria-label':t('캐릭터','Character')},buttons);
     function paint(){
-      const hero=sprite(encode(options));
-      hero.setAttribute('aria-hidden','true');
-      preview.replaceChildren(hero);
-      groups.forEach((row,i)=>row.querySelectorAll('button').forEach((btn,j)=>{
-        btn.setAttribute('aria-pressed',String(j===options[i]));
-        if(!i) {
-          const thumb=h('canvas',{width:44,height:36,'aria-hidden':'true'});
-          thumb.getContext('2d').drawImage(sprite(encode([j,...options.slice(1)])),-2,0);
-          btn.replaceChildren(thumb);
-        }
-      }));
+      preview.replaceChildren(picture(chosen,original.avatar,name(chosen)));
+      caption.textContent=name(chosen);
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.look===chosen)));
     }
-    const body=h('div',{id:'characterEditor'},preview,groups,
-      h('button',{class:'px-link shuffle-look',type:'button',onclick:()=>{
-        sizes.forEach((n,i)=>{options[i]=Math.floor(Math.random()*n)});paint();
-      }},t('무작위 조합','Randomize')),
-      h('small',null,t('로비에서 언제든 다시 꾸밀 수 있어요.','You can change your look in the lobby.')));
+    const body=h('div',{id:'characterEditor'},preview,caption,grid);
     paint();
-    const ok=await dialog(first?t('캐릭터 만들기','Create your character'):t('캐릭터 꾸미기','Customize'),
+    const ok=await dialog(first?t('캐릭터 고르기','Choose your character'):t('캐릭터 선택','Character'),
       body,[{value:false,label:first?t('나중에','Later'):t('취소','Cancel')},
         {value:true,primary:true,label:first?t('모험 시작','Begin adventure'):t('저장','Save')}]);
     if(!ok || owner!==MA.accounts.currentUser()?.username || original.id!==MA.friends.profileOf(A.progress).id) return;
-    if(A.setProfile({avatar:encode(options)})) {
+    if(chosen===A.progress.look || A.setProgress({...A.progress,look:chosen})) {
       document.getElementById(first?'hubExplore':'hubCharacter')?.focus({preventScroll:true});
       if(MA.saves.active()) await MA.saves.flush();
     }
   }
   function welcome(A) {
     const p=A.progress;
-    if(MA.friends.profileOf(p).avatar===0 && !Object.keys(p.cleared).length &&
+    if(!p.look && MA.friends.profileOf(p).avatar===0 && !Object.keys(p.cleared).length &&
        !Object.keys(p.started).length && !p.bossWins?.length) return edit(A,true);
   }
-  return {custom,encode,decode,sprite,portrait,edit,welcome};
+  return {custom,encode,decode,sprite,portrait,look,picture,edit,welcome};
 })();

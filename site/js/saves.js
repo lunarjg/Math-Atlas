@@ -3,7 +3,7 @@
 MA.saves = (() => {
   const {game,ui,lang:{t}}=MA, {h}=ui;
   const keys=['format','version','cleared','started','announced','warned','title','last','tutorial',
-    'bossWins','relics','weapons','weapon','purchases','armor','cloak'];
+    'bossWins','relics','weapons','weapon','purchases','armor','cloak','look'];
   // Recently seen questions travel with the save (the newest SEEN of them) so another device
   // avoids repeating them. They live in the question history, not in the game progress.
   const SEEN=1000;

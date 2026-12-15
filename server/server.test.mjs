@@ -327,6 +327,10 @@ test('unique nicknames, pending requests survive a rename, profile writes cannot
   const friend=(await send('GET','/api/friends',undefined,b.cookie)).data.friends[0];
   assert.equal(friend.avatar,7);
   assert.deepEqual(Object.keys(friend).sort(),['avatar','nick','profile','username']);
+  // A chosen pixel character travels to friends; a malformed one is refused.
+  assert.equal((await send('PUT','/api/progress',{username:'red1',revision:1,progress:{...game,look:'../x.png'}},a.cookie)).status,400);
+  assert.equal((await send('PUT','/api/progress',{username:'red1',revision:1,progress:{...game,look:'curve-diver'}},a.cookie)).status,200);
+  assert.equal((await send('GET','/api/friends',undefined,b.cookie)).data.friends[0].look,'curve-diver');
   assert.equal(friend.nick,'빨강');
   assert.equal(friend.profile.nick,'빨강');
   assert.equal((await send('DELETE','/api/profile',{},a.cookie)).status,410);

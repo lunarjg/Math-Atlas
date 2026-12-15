@@ -35,6 +35,9 @@ MA.bestiary = (() => {
     function add(area,kind,key,shape,seed,title) {
       const [,,light,mid,dark,accent]=MA.relics.theme(area);
       const id=kind==='final'?'final':kind+'.'+key;
+      // Encounters with pixel art take its name; a field guardian keeps its field in the name.
+      const named=MA.pixelArt?.enemyName(id);
+      if (named) title=kind==='field' ? [cat.catByKey.get(key).ko+'의 '+named[0],cat.catByKey.get(key).en+' '+named[1]] : named;
       out.push({area,kind,id,shape,seed,title,light,mid,dark,accent});
     }
     for(const a of MA.world.areasFor(cat)) {
@@ -59,7 +62,14 @@ MA.bestiary = (() => {
     return list(cat).find(e=>e.id==='monster.'+key+'.'+index);
   }
   const name=e=>MA.lang.t(...e.title);
+  // The encounter's pixel art once loaded (static: one frame); else the drawn sprite.
+  const pixel=img=>img instanceof HTMLImageElement;
   function art(e,frame=0) {
+    const png=MA.pixelArt?.enemy(e.id);
+    if (png) return png;
+    return drawn(e,frame);
+  }
+  function drawn(e,frame=0) {
     const boss=e.kind!=='monster', lord=e.kind==='continent'||e.kind==='final';
     return MA.sprites.paint(e.id+':'+frame,43,33,e,({mirror,poly,line,rect,oval,dot,jewel,star})=>{
       const x=21, f=frame, s=e.shape;
@@ -241,5 +251,5 @@ MA.bestiary = (() => {
       }
     });
   }
-  return {list,resident,name,art};
+  return {list,resident,name,art,drawn,pixel};
 })();

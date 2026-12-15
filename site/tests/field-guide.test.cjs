@@ -30,7 +30,7 @@ const answer=require('./answer-turn.cjs');
         if(seen.has(id)) repeats.push([i.id,seen.get(id)]);
         seen.set(id,i.id);
       }
-      return {equipment:seen.size,repeats,foes:new Set(enemies.map(e=>MA.bestiary.art(e).toDataURL())).size};
+      return {equipment:seen.size,repeats,foes:new Set(enemies.map(e=>MA.bestiary.drawn(e).toDataURL())).size};
     });
     console.log('Image audit',unique);
     const next=()=>page.click('#dialogWrap [data-dialog=true]');

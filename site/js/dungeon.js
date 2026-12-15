@@ -51,6 +51,9 @@ MA.dungeon = (() => {
     const custom=MA.character.custom(avatar);
     const hero=custom ? MA.character.sprite(avatar,cloak) : new Image();
     if(!custom) hero.src=MA.friends.avatarURL(avatar,1);
+    // The chosen pixel character faces the enemy (east) where it has a direction sheet.
+    const look=MA.character.look(MA.app.progress);
+    canvas.dataset.look=look;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rect = (x,y,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),w,h) };
     function sprite(rows,x,y,scale,colors) {
@@ -139,8 +142,12 @@ MA.dungeon = (() => {
       const ex=191+Math.round(hit ? 8*recoil : -30*cast);
       const heroY=66-Math.round((hit?5*cast:6*recoil)+Math.abs(bob));
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
+      const figure=MA.pixelArt.player(look,'east');
       if (!a?.dead || elapsed<750) {
-        if(custom) {
+        if(figure) {
+          MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
+          if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
+        } else if(custom) {
           ctx.drawImage(hero,px-20,heroY-50,40,50);
           if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
         } else {
@@ -160,8 +167,9 @@ MA.dungeon = (() => {
       }
       if (!a?.won || elapsed<750) {
         const phase=still?0:Math.floor(t*1.8)%2;
-        const img=MA.bestiary.art(enemy,phase);
-        const h=sovereign?60:boss?53:42, w=Math.round(h*img.width/img.height);
+        const img=MA.bestiary.art(enemy,phase), pixel=MA.bestiary.pixel(img);
+        // Pixel art keeps its own size (32, 48 or 64 pixels), bottom-centred; the drawn art scales to fit.
+        const h=pixel?img.height:sovereign?60:boss?53:42, w=pixel?img.width:Math.round(h*img.width/img.height);
         const y=Math.max(0,enemyY-h+3);
         glow(ex,y+h/2,boss?36:23,enemy.mid+'66');
         if (sovereign) for(let i=0;i<6;i++) {
@@ -209,6 +217,9 @@ MA.dungeon = (() => {
       if (!still) requestAnimationFrame(frame);
     }
     hero.onload=()=>render(performance.now());
+    // Redraw once the pixel art arrives, even when reduced motion stops the animation loop.
+    const arrive=()=>{ if (canvas.isConnected) render(performance.now()) };
+    MA.pixelArt.player(look,'east',arrive); MA.pixelArt.enemy(enemy.id,arrive);
     requestAnimationFrame(frame);
     function strike(hit,amount,status) {
       impact={hit,amount,won:status==='victory',dead:status==='dead',start:performance.now()-(still?1100:0)};

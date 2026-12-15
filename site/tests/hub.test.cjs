@@ -28,15 +28,21 @@ const {chromium} = require('playwright');
       }
       return ids.size;
     }),240);
-    const choose=(row,index)=>page.locator('.char-row').nth(row).locator('button').nth(index).tap();
-    await choose(0,2);await choose(1,3);await choose(2,1);await choose(3,2);
+    // The old hair/skin/outfit builder is gone: the picker offers the sixteen pixel characters.
+    assert.equal(await page.locator('.char-row').count(),0);
+    assert.equal(await page.locator('.look-choice').count(),16);
+    const choose=id=>page.locator('.look-choice[data-look="'+id+'"]').tap();
+    await choose('curve-diver');
+    assert.equal(await page.locator('.look-choice[aria-pressed=true]').getAttribute('data-look'),'curve-diver');
+    await page.waitForFunction(()=>document.querySelector('.char-preview img')?.src.endsWith('pixel/players/curve-diver.png'));
     await shot('character');
     await page.tap('[data-dialog=true]');
-    await page.waitForFunction(()=>MA.app.progress.profile.avatar===166);
+    await page.waitForFunction(()=>MA.app.progress.look==='curve-diver');
+    assert.equal(await page.evaluate(()=>MA.app.progress.profile.avatar),0,'the earlier avatar number is kept');
     await page.tap('#hubCharacter');
-    await choose(1,4);
+    await choose('knot-ranger');
     await page.tap('[data-dialog=false]');
-    assert.equal(await page.evaluate(()=>MA.app.progress.profile.avatar),166);
+    assert.equal(await page.evaluate(()=>MA.app.progress.look),'curve-diver');
     const checkLayout=async()=> {
       const boxes=await page.evaluate(()=>['#hubNews','#hubFriends','#hubSettings','.hero-meta',
         '.hero-title','.hero-level','#hubGear','#hubExplore','#hubLibrary'].map(sel=>{
@@ -113,7 +119,7 @@ const {chromium} = require('playwright');
     await page.click('[data-stage="1"]');
     await page.waitForTimeout(600);
     assert.equal(await page.evaluate(()=>MA.hub.cloakColor(MA.app.progress)),'#1b958f');
-    assert.equal(await page.getAttribute('.dungeon','data-avatar'),'166');
+    assert.equal(await page.getAttribute('.dungeon','data-look'),'curve-diver');
     await shot('cloak-dungeon');
     await page.keyboard.press('Escape');
     await page.click('#panelClose');
@@ -124,7 +130,7 @@ const {chromium} = require('playwright');
     await page.locator('#loading').waitFor({state:'hidden'});
     assert.match(await page.textContent('.worn-cloak'),/Lake cloak/);
     await checkLayout();
-    assert.equal(await page.evaluate(()=>MA.app.progress.profile.avatar),166);
+    assert.equal(await page.evaluate(()=>MA.app.progress.look),'curve-diver');
     assert.equal(await page.locator('#characterEditor').count(),0);
     await shot('hub-dark');
     assert.equal(await news.getAttribute('data-unread'),null);

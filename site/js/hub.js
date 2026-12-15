@@ -14,7 +14,12 @@ MA.hub = (() => {
   const name = c => t(c[1],c[2]);
 
   // A hand-drawn, low-resolution study overlooking a moonlit mountain pass.
-  function room(A, loaded) {
+  // A room drawing that swaps itself for a fresh one once the pixel character arrives.
+  function liveRoom(A) {
+    const scene=room(A,null,()=>{ if(scene.isConnected) scene.replaceWith(liveRoom(A)) });
+    return scene;
+  }
+  function room(A, loaded, relook) {
     const canvas = h('canvas',{width:240,height:92,class:'lodge', 'aria-hidden':'true'});
     const g = canvas.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -104,6 +109,16 @@ MA.hub = (() => {
     }
     fill(101,80,38,3,'#4b2031');
     const profile=MA.friends.profileOf(A.progress), shade=cloakColor(A.progress);
+    // The chosen pixel character, twice its size and standing on the rug. Until it has loaded
+    // (or if it cannot), the earlier portrait stands in and the room is redrawn on arrival.
+    const look=MA.pixelArt.player(MA.character.look(A.progress),'south',relook);
+    if(look) {
+      MA.sprites.blit(g,look,120-look.width,81-2*look.height,2*look.width,2*look.height);
+      const armor=MA.bosses.account(A.cat,A.progress).armor;
+      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
+      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
+      return canvas;
+    }
     if(MA.character.custom(profile.avatar)) {
       g.drawImage(MA.character.sprite(profile.avatar,shade),96,21);
       const armor=MA.bosses.account(A.cat,A.progress).armor;
@@ -136,7 +151,8 @@ MA.hub = (() => {
   // Extend the room in world pixels, keeping the avatar undistorted on tall and wide screens.
   function backdrop(A) {
     const canvas=h('canvas',{class:'hub-world','aria-hidden':'true'});
-    const scene=room(A,paint);
+    let scene=room(A,paint,relook);
+    function relook() { scene=room(A,paint); paint() }
     function paint() {
       if (!canvas.isConnected || !canvas.clientHeight) return;
       const phone=matchMedia('(max-width:700px)').matches;
@@ -286,10 +302,41 @@ MA.hub = (() => {
       }));
   }
 
+  // Regional collection: each region's eight set pieces and its continent weapon, how many are
+  // owned, and for a missing piece the way to earn it (from the existing need and drop rate).
+  function collection(A) {
+    const owned=new Set([...MA.loot.inventory(A.cat,A.progress),...MA.bosses.account(A.cat,A.progress).owned].map(i=>i.id));
+    const weapons=MA.loot.catalog(A.cat);
+    const detail=h('p',{class:'collection-detail','aria-live':'polite'});
+    function how(item,count) {
+      if (owned.has(item.id)) return t('보유 중','Owned');
+      if (item.id.startsWith('continent.')) return t('대륙 보스 승리마다 ','Each continent boss win · ')+item.chance+'%';
+      return item.need>count ? t('이 지역 챕터 '+(item.need-count)+'장 더 클리어','Clear '+(item.need-count)+' more chapters here')
+        : t('이 지역 챕터 승리마다 ','Each chapter win here · ')+item.chance+'%';
+    }
+    // Only regions the player has reached; sealed regions stay unlisted.
+    const rows=MA.relics.sets(A.cat).filter(set=>set.area.fields.some(f=>!A.map.unexploredLand(f))).map(set=>{
+      const count=MA.relics.count(set,A.progress);
+      const items=[...set.rewards,weapons.get('continent.'+set.area.key)].filter(Boolean);
+      const have=items.filter(i=>owned.has(i.id)).length;
+      return h('details',{class:'collection-area','data-area':set.area.key},
+        h('summary',null,itemName(set.area),h('strong',null,have+'/'+items.length)),
+        h('div',{class:'collection-grid'},items.map(item=>h('button',{type:'button',class:'collection-cell',
+          'data-item':item.id,'data-owned':String(owned.has(item.id)),'aria-label':MA.relics.label(item)+' · '+how(item,count),
+          onclick:()=>detail.replaceChildren(h('strong',null,MA.relics.label(item)),' · '+how(item,count))},MA.sprites.icon(item)))));
+    });
+    return h('section',{class:'collection',id:'gearCollection'},h('h3',null,t('지역 수집','Regional collection')),...rows,detail);
+  }
+  // Drawn art first; the encounter's pixel art replaces it as soon as it has loaded.
   function portrait(enemy) {
-    const img=MA.bestiary.art(enemy);
-    const face=h('canvas',{width:img.width,height:img.height,'aria-hidden':'true',class:'beast-icon'});
-    face.getContext('2d').drawImage(img,0,0);
+    const face=h('canvas',{'aria-hidden':'true',class:'beast-icon','data-enemy':enemy.id});
+    const draw=img=>{
+      face.width=img.width;face.height=img.height;
+      const g=face.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(img,0,0);
+      face.dataset.pixel=String(MA.bestiary.pixel(img));
+    };
+    draw(MA.bestiary.art(enemy));
+    MA.pixelArt.enemy(enemy.id,draw);
     return face;
   }
   function trophy(A,enemy,item) {
@@ -376,7 +423,7 @@ MA.hub = (() => {
     const weapons=MA.loot.inventory(A.cat,A.progress), active=MA.loot.equipped(A.cat,A.progress);
     const {owned,wallet}=MA.bosses.account(A.cat,A.progress);
     const stats=MA.bosses.loadout(A.cat,A.progress);
-    return [h('h2',{tabindex:'-1'},t('장비','Equipment')),room(A),
+    return [h('h2',{tabindex:'-1'},t('장비','Equipment')),liveRoom(A),
       h('div',{class:'gear-links'},h('button',{id:'gearShop',type:'button',class:'px-btn shop-link',onclick:()=>A.openPanel(()=>shop(A),true)},
         t('장비 상점','Equipment shop'),h('strong',null,wallet.gold+' G · '+wallet.diamonds+' ◆  ›')),
       h('button',{id:'gearGuide',type:'button',class:'px-btn shop-link',onclick:()=>folio(A)},
@@ -387,6 +434,7 @@ MA.hub = (() => {
         'Boss attack differs by region: base 10 + understanding of that field (chapters cleared) + level + prerequisites + weapon bonus.')),
       stats.area?h('small',null,itemName(stats.area)+t(' 숙련도 ',' mastery ')+stats.mastery+'/'+stats.area.fields.length):null,
       masteryList(A),
+      collection(A),
       h('h3',null,t('방어구','Armor')),
       owned.length?h('div',{class:'gear-list'},owned.map(item=>armorButton(A,item))):h('small',null,t('지역 보상이나 상점에서 방어구를 얻어요.','Earn regional armor or buy it in the shop.')),
       h('h3',null,t('무기','Weapons')),
@@ -521,7 +569,7 @@ MA.hub = (() => {
         h('strong',null,'Lv. '+lv.level),
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
-      h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 꾸미기','Customize')),
+      h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 선택','Character')),
       h('button',{id:'hubRanking',type:'button',class:'px-btn','data-short':t('랭킹','Rank'),
         'aria-label':t('레벨 랭킹','Level ranking'),title:t('레벨 랭킹','Level ranking'),
         onclick:()=>A.openPanel(()=>MA.accounts.panel(A,true))},
