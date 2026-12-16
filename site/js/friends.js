@@ -8,35 +8,8 @@ MA.friends = (() => {
   const PREFIX = 'MA1.', MAX_CODE = 16 * 1024, MAX_JSON = 96 * 1024;
   const COLORS = ['#a8321e', '#2f5d7a', '#4f6f2a', '#8a5a1e', '#6a3f7a', '#1f6f6a', '#9a4a6a', '#5a5a2a'];
 
-  // ---- avatars: 12×14 sprites in ink with a few faded tints ----
-  const FACE = ['...kffffk...', '..kfkffkfk..', '..kffffffk..', '...kfrrfk...', '....kkkk....', '..kkooookk..', '.kooooooook.', 'koooooooooo k'.replace(' ', ''), 'kkkkkkkkkkkk'];
-  const HATS = [
-    ['scribe', '필경사', ['....kkkk....', '...kooook...', '..koooooook.', '..kook..ook.', '..ko......k.'], 0x8a6a4a],
-    ['knight', '기사', ['.....kk.....', '...kkbbkk...', '..kbbbbbbk..', '..kbkkkkbk..', '..kb....bk..'], 0x6a7a80],
-    ['monk', '수도사', ['............', '....kkkk....', '...kffffk...', '..kooffook..', '..ko....ok..'], 0x7a5a3a],
-    ['cartographer', '지도 제작자', ['............', '....kkkk....', '...kgggok...', 'kkkkkkkkkkkk', '...k....k...'], 0x4f6f2a],
-    ['astronomer', '천문학자', ['.....kk.....', '....kgbk....', '...kbbgbk...', '..kbgbbbbk..', '..kkkkkkkk..'], 0x2f4f7a],
-    ['alchemist', '연금술사', ['....kkkk....', '...kooook...', '..kwwkkwwk..', '..kwwkkwwk..', '..k......k..'], 0x5a3f6a],
-    ['sailor', '항해사', ['............', '.kk......kk.', '.kokkkkkkok.', '..kooooook..', '...kkkkkk...'], 0x2f5d7a],
-    ['merchant', '상인', ['....kkkk....', '..kkggggkk..', '.kgggrrgggk.', '..kkggggkk..', '...k....k...'], 0x9a6a2a],
-    ['scholar', '학자', ['............', 'kkkkkkkkkkkk', '.kkkkkkkkkr.', '...kkkkkk.r.', '...k....k...'], 0x3b2412],
-    ['bard', '음유시인', ['.........r..', '....kkkkrr..', '..kkoooook..', '.kooooooook.', '..kkkkkkkk..'], 0x8a3a4a],
-    ['queen', '여왕', ['............', '..g..g..g...', '..gkggkggk..', '..gggrgggg..', '..kkkkkkkk..'], 0xa8321e],
-    ['wizard', '마법사', ['......k.....', '.....kok....', '....koook...', '...kgoooook.', 'kkkkkkkkkkkk'], 0x3a3a6a],
-  ];
-  const AVATARS = HATS.map(([key, ko]) => ({ key, ko, en: key[0].toUpperCase() + key.slice(1) }));
-  const avatarCache = new Map();
-  function avatarURL(i, scale = 3) {
-    const k = i + ':' + scale; if (avatarCache.has(k)) return avatarCache.get(k);
-    if(MA.character?.custom(i)) {
-      const url=MA.character.portrait(i,scale);
-      avatarCache.set(k,url);
-      return url;
-    }
-    const [, , hat, robe] = HATS[((i % HATS.length) + HATS.length) % HATS.length];
-    const colors = { k: 0x3b2412, f: 0xf0d8b0, r: 0xa8321e, o: robe, g: 0xc89a3a, b: 0x8a9aa0, w: 0xf4e6c0 };
-    const url = MA.art.spriteURL([...hat, ...FACE], colors, scale); avatarCache.set(k, url); return url;
-  }
+  // The avatar number from earlier versions is still carried in profiles and cards, unpictured.
+  const validAvatar = n => Number.isInteger(n) && n >= 0 && n < 252;
   const colorOf = id => COLORS[strHash(String(id)) % COLORS.length];
 
   // ---- profile ----
@@ -47,7 +20,7 @@ MA.friends = (() => {
   const cleanText = (s, max) => String(s ?? '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, '').trim().slice(0, max);
   function profileOf(p) {
     const pr = p.profile && typeof p.profile === 'object' ? p.profile : {};
-    return { id: typeof pr.id === 'string' && /^[0-9a-f]{16}$/.test(pr.id) ? pr.id : null, nick: cleanText(pr.nick, 20), avatar: Number.isInteger(pr.avatar) && pr.avatar >= 0 && (pr.avatar < HATS.length || MA.character?.custom(pr.avatar)) ? pr.avatar : 0 };
+    return { id: typeof pr.id === 'string' && /^[0-9a-f]{16}$/.test(pr.id) ? pr.id : null, nick: cleanText(pr.nick, 20), avatar: validAvatar(pr.avatar) ? pr.avatar : 0 };
   }
   function ensureProfile(p) {
     const pr = profileOf(p);
@@ -61,7 +34,7 @@ MA.friends = (() => {
     for (const r of map.regions) if (r.xp > 0) fieldXP[r.key] = r.xp;
     const books = [...map.books.values()];
     return {
-      v: 1, id: pr.id, nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar,
+      v: 1, id: pr.id, nick: pr.nick || t('탐험가', 'Explorer'), avatar: pr.avatar, look: MA.character.look(p),
       title: map.game.titles.includes(p.title) ? p.title : '', level: map.level.level, totalXP: map.level.total, fieldXP,
       cleared: books.filter(b => b.status === 'cleared').map(b => b.id),
       reading: books.filter(b => b.status === 'in-progress').map(b => [b.id, b.done, b.chapters]),
@@ -84,7 +57,7 @@ MA.friends = (() => {
     const reading = [], seen = new Set(cleared);
     for (const r of arr(raw.reading)) if (Array.isArray(r) && known(r[0]) && !seen.has(r[0])) { seen.add(r[0]); const total = cat.byId.get(r[0]).stages.length; reading.push([r[0], int(r[1], 0, total), total]) }
     return {
-      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || t('이름 없음', 'Unnamed'), avatar: MA.character?.custom(raw.avatar) ? raw.avatar : int(raw.avatar, 0, HATS.length - 1), title: cleanText(raw.title, 30),
+      v: 1, id: raw.id, nick: cleanText(raw.nick, 20) || t('이름 없음', 'Unnamed'), avatar: validAvatar(raw.avatar) ? raw.avatar : 0, ...(MA.pixelArt?.validLook(raw.look) ? { look: raw.look } : {}), title: cleanText(raw.title, 30),
       level: int(raw.level, 1, 999), totalXP: int(raw.totalXP, 0, 1e7), fieldXP, cleared, reading,
       quests: [...new Set(arr(raw.quests).filter(q => typeof q === 'string' && quests.has(q)))],
       updatedAt: new Date(Math.min(updatedAt, Date.now() + 864e5)).toISOString(), books: int(raw.books, 0, 1e5),
@@ -192,5 +165,5 @@ MA.friends = (() => {
     ];
   }
 
-  return { PREFIX, MAX_CODE, AVATARS, avatarURL, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, linkFor, list, statusOf, add, remove, shown, normalize, marks, onBook, social, cleanText };
+  return { PREFIX, MAX_CODE, colorOf, newId, profileOf, ensureProfile, card, sanitize, encode, decode, linkFor, list, statusOf, add, remove, shown, normalize, marks, onBook, social, cleanText };
 })();

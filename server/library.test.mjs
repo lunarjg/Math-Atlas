@@ -49,6 +49,7 @@ async function fixture(t, library = {}) {
       cookie,
       join: (over) => send('POST', '/api/library/join', card(over), cookie),
       post: (path, data) => send('POST', '/api/library/' + path, data, cookie),
+      send: (method, path, data) => send(method, path, data, cookie),
     };
   }
   // A live event stream; collects parsed events and resolves waiters.
@@ -147,7 +148,11 @@ test('many concurrent joins in a large room never share a seat', async t => {
 test('presence shows only shared fields and is pushed to everyone in the room', async t => {
   const f = await fixture(t);
   const [a, b] = await f.users(['lib_alice', 'lib_bob']);
+  // Alice's pixel character comes from her save; Bob has none and shows no look.
+  assert.equal((await a.send('PUT', '/api/progress', { username: 'lib_alice', revision: 0,
+    progress: { format: 'math-atlas-progress', version: 1, started: {}, cleared: {}, avatar: 0, look: 'curve-diver' } })).status, 200);
   const ja = (await a.join({ nick: '앨리스', level: null })).data;
+  assert.equal(ja.seats.find(s => s.pid === ja.you).look, 'curve-diver');
   const sa = f.stream(a.cookie, ja.conn);
   assert.equal((await sa.ready).status, 200);
   await sa.until(e => e.event === 'state' && e.data.online === 1);

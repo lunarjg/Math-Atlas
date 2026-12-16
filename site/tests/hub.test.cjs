@@ -20,14 +20,12 @@ const {chromium} = require('playwright');
     await page.locator('#intro').waitFor({state:'detached'});
     assert.ok(await page.isHidden('#map'));
     await page.locator('#characterEditor').waitFor();
+    // Saved avatar numbers from earlier versions survive, though they are no longer drawn.
     assert.equal(await page.evaluate(()=>{
-      const c=MA.character, ids=new Set();
-      for(let id=12;id<252;id++) {
-        if(c.encode(c.decode(id))!==id || MA.friends.profileOf({profile:{avatar:id}}).avatar!==id)return 0;
-        ids.add(c.sprite(id).toDataURL());
-      }
-      return ids.size;
-    }),240);
+      for(let id=0;id<252;id++) if(MA.friends.profileOf({profile:{avatar:id}}).avatar!==id) return id;
+      return MA.friends.profileOf({profile:{avatar:252}}).avatar;
+    }),0);
+    assert.equal(await page.evaluate(()=>['custom','sprite','portrait','encode','decode'].filter(k=>k in MA.character).length),0);
     // The old hair/skin/outfit builder is gone: the picker offers the sixteen pixel characters.
     assert.equal(await page.locator('.char-row').count(),0);
     assert.equal(await page.locator('.look-choice').count(),16);

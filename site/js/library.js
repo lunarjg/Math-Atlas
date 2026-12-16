@@ -134,8 +134,8 @@ MA.library = (() => {
     // chair
     rect(cx - 8, dy - 15, 16, 2, P.woodDark); rect(cx - 8, dy - 15, 2, 15, P.woodDark); rect(cx + 6, dy - 15, 2, 15, P.woodDark);
     if (!who) { rect(cx - 7, dy - 6, 14, 6, P.wood); rect(cx - 7, dy - 6, 14, 1, P.woodLight) }
-    // reader (12×14 avatar sprite), sitting behind the desk
-    if (who && img && img.complete && img.naturalWidth) g.drawImage(img, cx - 6, dy - 13);
+    // reader: the top of their 32×32 pixel character, sitting behind the desk
+    if (who && img) g.drawImage(img, 0, 0, 32, 22, cx - 16, dy - 21, 32, 22);
     if (who && mine) { rect(cx - 2, dy - 19, 4, 1, P.carpetEdge); rect(cx - 1, dy - 18, 2, 1, P.carpetEdge) }
     // desk
     rect(cx - 16, dy - 1, 32, 9, P.ink); rect(cx - 15, dy, 30, 7, P.woodLight); rect(cx - 15, dy + 6, 30, 1, P.wood);
@@ -171,11 +171,9 @@ MA.library = (() => {
   // ---- the scene: camera, drawing, input ----
   function scene(canvas, hooks) {
     const S = { L: null, bg: null, night: null, seats: new Map(), me: null, cam: { x: 0, y: 0, z: 2 }, art: document.createElement('canvas'), dirty: true, raf: 0, last: 0, insets: { right: 0, bottom: 0, top: 0 } };
-    const ctx = canvas.getContext('2d'), imgs = new Map();
-    function avatarImg(i) {
-      if (!imgs.has(i)) { const im = new Image(); im.onload = () => { S.dirty = true }; im.src = MA.friends.avatarURL(i, 1); imgs.set(i, im) }
-      return imgs.get(i);
-    }
+    const ctx = canvas.getContext('2d');
+    // A seated player's pixel character facing the room, once it has loaded.
+    const avatarImg = who => MA.pixelArt.player(MA.character.look(who), 'south', () => { S.dirty = true });
     function setCapacity(capacity) {
       if (S.L && S.L.seats.length === capacity) return;
       S.L = layout(capacity); S.art.width = S.L.W; S.art.height = S.L.H; S.bg = null; S.dirty = true;
@@ -234,7 +232,7 @@ MA.library = (() => {
       const motion = !still.matches;
       for (const s of S.L.seats) {
         const who = S.seats.get(s.i) || null;
-        paintSeat(g, s, who, P, who ? avatarImg(who.avatar) : null, now, motion, who && who.pid === S.me);
+        paintSeat(g, s, who, P, who ? avatarImg(who) : null, now, motion, who && who.pid === S.me);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
@@ -438,7 +436,7 @@ MA.library = (() => {
     }
     function soloSeats() {
       const c = myCard(), s = MA.study.session;
-      return [{ seat: s ? s.seat % SOLO_CAPACITY : 0, pid: 'me', nick: c.nick, avatar: c.avatar, title: c.title, level: null, book: null, chapter: null, running: Boolean(s?.running), ms: s?.acc || 0, friendRequests: false }];
+      return [{ seat: s ? s.seat % SOLO_CAPACITY : 0, pid: 'me', nick: c.nick, avatar: c.avatar, look: MA.character.look(A.progress), title: c.title, level: null, book: null, chapter: null, running: Boolean(s?.running), ms: s?.acc || 0, friendRequests: false }];
     }
 
     function fillSelectors() {
@@ -466,7 +464,7 @@ MA.library = (() => {
       sc.setCapacity(L.mode === 'shared' ? L.capacity : SOLO_CAPACITY);
       sc.set(seats, L.mode === 'shared' && L.reason === 'connected' ? L.me : 'me');
       peopleEl.replaceChildren(...seats.map(who => h('button', { type: 'button', class: 'line lib-person', onclick: e => openCard(who, e.clientX, e.clientY) },
-        avatar(who.avatar, 2), h('div', null, h('span', null, who.nick + (who.pid === (L.mode === 'shared' ? L.me : 'me') ? t(' (나)', ' (me)') : '')), medal(who)))));
+        avatar(who, 2), h('div', null, h('span', null, who.nick + (who.pid === (L.mode === 'shared' ? L.me : 'me') ? t(' (나)', ' (me)') : '')), medal(who)))));
       tick();
     }
     function tick() {
@@ -516,7 +514,7 @@ MA.library = (() => {
     // ---- shared room ----
     async function consent() {
       const body = h('div', { class: 'lib-consent' },
-        h('p', null, t('공동 열람실에서는 같은 방에 앉은 사람들에게 닉네임, 아바타, 장착한 칭호와 이번 자리의 공부 시간이 보여요. 읽는 책과 레벨은 공개하지 않아요.', 'In the shared room, readers see your nickname, avatar, equipped title and time seated. Your book and level are not shared.')),
+        h('p', null, t('공동 열람실에서는 같은 방에 앉은 사람들에게 닉네임, 캐릭터, 장착한 칭호와 이번 자리의 공부 시간이 보여요. 읽는 책과 레벨은 공개하지 않아요.', 'In the shared room, readers see your nickname, character, equipped title and time seated. Your book and level are not shared.')),
         h('small', null, t('이메일, 계정 아이디, 메모, 진도 기록은 보이지 않아요. 나가면 자리 정보는 지워져요.', 'Your email, username, notes and progress history are never shown. Your seat details are removed when you leave.')));
       const ok = await dialog(t('공동 열람실에 앉기', 'Sit in the shared room'), body,
         [{ label: t('혼자 공부하기', 'Study alone'), value: false }, { label: t('공동 열람실 입장', 'Enter shared room'), value: true, primary: true }]);
@@ -663,11 +661,6 @@ MA.library = (() => {
       } });
       return h('details', { class: 'lib-more' }, h('summary', null, t('공개 설정', 'What others see')),
         h('label', { class: 'lib-field' }, h('span', null, t('닉네임', 'Nickname')), nick),
-        h('div', { class: 'avatars', role: 'group', 'aria-label': t('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', 'aria-label': t(a.ko, a.en), onclick: e => {
-          A.setProfile({ avatar: i });
-          for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget));
-          push({ avatar: i }); render();
-        }, 'aria-pressed': String(i === MA.friends.profileOf(A.progress).avatar) }, avatar(i, 2)))),
         h('label', { class: 'lib-field' }, h('span', null, t('장착 칭호', 'Equipped title')),
           h('select', { 'aria-label': t('장착 칭호', 'Equipped title'), onchange: e => { A.setTitle(e.target.value || null); push({ title: myCard().title }); render() } },
             h('option', { value: '', selected: !A.map.game.titles.includes(A.progress.title) }, t('칭호 없음', 'No title')), ...A.map.game.titles.map(value => h('option', { value, selected: value === A.progress.title }, A.map.game.titleLabel(value))))));
@@ -677,7 +670,7 @@ MA.library = (() => {
     function openCard(who, x, y) {
       const meNow = who.pid === (L.mode === 'shared' ? L.me : 'me');
       const lines = [
-        h('div', { class: 'row' }, avatar(who.avatar, 3), h('div', null, h('strong', { class: 'lib-nick' }, who.nick + (meNow ? t(' (나)', ' (me)') : '')),
+        h('div', { class: 'row' }, avatar(who, 3), h('div', null, h('strong', { class: 'lib-nick' }, who.nick + (meNow ? t(' (나)', ' (me)') : '')),
           medal(who))),
         h('p', null, t('이번 자리 ', 'Seated for '), h('span', { 'data-time': '' }, MA.study.clock(seatMs(who))), who.running ? '' : t(' · 쉬는 중', ' · on a break')),
       ];

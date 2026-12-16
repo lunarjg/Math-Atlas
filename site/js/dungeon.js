@@ -3,7 +3,6 @@
 'use strict';
 MA.dungeon = (() => {
   const ink = '#151224', gold = '#ffc864', ice = '#75eeff';
-  const book = ['gg......gg','kwwg..gwwk','kwbwggwbwk','kwwwggwwwk','krrrkkrrrk','..kkggkk..'];
   // A destination marker after camera arrival, or the closing rune on return.
   // Pointer and keyboard focus remain with the game during the entire effect.
   function shimmer(mode, x = innerWidth / 2, y = innerHeight / 2) {
@@ -44,29 +43,16 @@ MA.dungeon = (() => {
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
-    const armor=MA.bosses.account(MA.app.cat,MA.app.progress).armor;
-    const avatar=MA.friends.profileOf(MA.app.progress).avatar;
-    canvas.dataset.avatar=String(avatar);
-    const custom=MA.character.custom(avatar);
-    const hero=custom ? MA.character.sprite(avatar) : new Image();
-    if(!custom) hero.src=MA.friends.avatarURL(avatar,1);
     // The chosen pixel character faces the enemy (east) where it has a direction sheet.
     const look=MA.character.look(MA.app.progress);
     canvas.dataset.look=look;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const rect = (x,y,w,h,c) => { ctx.fillStyle=c; ctx.fillRect(Math.round(x),Math.round(y),w,h) };
-    function sprite(rows,x,y,scale,colors) {
-      rows.forEach((row,j) => [...row].forEach((p,i) => {
-        if (p!=='.') rect(x+i*scale,y+j*scale,scale,scale,colors[p]);
-      }));
-    }
     function glow(x,y,r,color) {
       const light = ctx.createRadialGradient(x,y,0,x,y,r);
       light.addColorStop(0,color); light.addColorStop(1,'transparent');
       ctx.fillStyle=light; ctx.fillRect(x-r,y-r,2*r,2*r);
     }
-    const colors = {k:ink, w:'#fff9cd', g:gold, r:'#fd573c', d:'#492c5b',
-      b:boss ? '#9c4468' : '#24bfae', c:boss ? '#742849' : '#24658a', h:'#88ffdc'};
     const magic = enemy.light;
     function hall() {
       rect(0,0,240,80,ink);
@@ -143,24 +129,8 @@ MA.dungeon = (() => {
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
       const figure=MA.pixelArt.player(look,'east');
       if (!a?.dead || elapsed<750) {
-        // The pixel character is drawn as it is: worn gear and the spellbook belong to the older art.
+        // The pixel character, as drawn: no worn gear. Until it loads, the spot stays empty.
         if(figure) MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
-        else if(custom) {
-          ctx.drawImage(hero,px-20,heroY-50,40,50);
-          if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
-        } else {
-          // Use the player's actual hat and face, with boots and a spellbook.
-          rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
-          rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,'#48528d');
-          rect(px-9,heroY-10,17,2,gold);
-          if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
-          MA.loot.drawArmor(ctx,armor,px-8,heroY-13,1);
-        }
-        const lift=hit?Math.round(cast*6):0;
-        if (!figure) {
-          if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
-          else sprite(book,px+4,heroY-17-lift,1,colors);
-        }
       }
       if (!a?.won || elapsed<750) {
         const phase=still?0:Math.floor(t*1.8)%2;
@@ -213,7 +183,6 @@ MA.dungeon = (() => {
       if (time-lastFrame>=32) { render(time); lastFrame=time }
       if (!still) requestAnimationFrame(frame);
     }
-    hero.onload=()=>render(performance.now());
     // Redraw once the pixel art arrives, even when reduced motion stops the animation loop.
     const arrive=()=>{ if (canvas.isConnected) render(performance.now()) };
     MA.pixelArt.player(look,'east',arrive); MA.pixelArt.enemy(enemy.id,arrive);
