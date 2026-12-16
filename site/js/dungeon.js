@@ -45,11 +45,10 @@ MA.dungeon = (() => {
     ctx.imageSmoothingEnabled = false;
     const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
     const armor=MA.bosses.account(MA.app.cat,MA.app.progress).armor;
-    const cloak=MA.hub.cloakColor(MA.app.progress);
     const avatar=MA.friends.profileOf(MA.app.progress).avatar;
     canvas.dataset.avatar=String(avatar);
     const custom=MA.character.custom(avatar);
-    const hero=custom ? MA.character.sprite(avatar,cloak) : new Image();
+    const hero=custom ? MA.character.sprite(avatar) : new Image();
     if(!custom) hero.src=MA.friends.avatarURL(avatar,1);
     // The chosen pixel character faces the enemy (east) where it has a direction sheet.
     const look=MA.character.look(MA.app.progress);
@@ -144,26 +143,24 @@ MA.dungeon = (() => {
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
       const figure=MA.pixelArt.player(look,'east');
       if (!a?.dead || elapsed<750) {
-        if(figure) {
-          MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
-          if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
-        } else if(custom) {
+        // The pixel character is drawn as it is: worn gear and the spellbook belong to the older art.
+        if(figure) MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
+        else if(custom) {
           ctx.drawImage(hero,px-20,heroY-50,40,50);
           if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
         } else {
-          // Use the player's actual hat and face, with boots, cloak and a spellbook.
-          if (cloak) {
-            for (let i=0;i<14;i++) rect(px-10-Math.floor(i/2),heroY-17+i,14,1,i===12?gold:cloak);
-          }
+          // Use the player's actual hat and face, with boots and a spellbook.
           rect(px-9,heroY-7,8,7,ink);rect(px+3,heroY-7,8,7,ink);
-          rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,cloak||'#48528d');
+          rect(px-12,heroY-16,22,12,ink);rect(px-10,heroY-14,18,9,'#48528d');
           rect(px-9,heroY-10,17,2,gold);
           if (hero.naturalWidth) ctx.drawImage(hero,0,0,12,13,px-12,heroY-36,24,26);
           MA.loot.drawArmor(ctx,armor,px-8,heroY-13,1);
         }
         const lift=hit?Math.round(cast*6):0;
-        if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
-        else sprite(book,px+4,heroY-17-lift,1,colors);
+        if (!figure) {
+          if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
+          else sprite(book,px+4,heroY-17-lift,1,colors);
+        }
       }
       if (!a?.won || elapsed<750) {
         const phase=still?0:Math.floor(t*1.8)%2;

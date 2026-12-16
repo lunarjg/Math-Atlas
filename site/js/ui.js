@@ -466,6 +466,5 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  const cloakIcon = tint => MA.art.spriteURL(ICONS.cloak,{...PALETTE.day,r:tint,b:tint},3);
-  return { cloakIcon, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, friends, compare }, tutorial, KIND, STATUS, coverOf };
+  return { titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, friends, compare }, tutorial, KIND, STATUS, coverOf };
 })();

@@ -3,15 +3,6 @@
 MA.hub = (() => {
   const { h } = MA.ui;
   const t = (ko,en) => MA.lang.t(ko,en);
-  const cloaks = [
-    ['none','미착용','Unequipped',null],
-    ['ember','노을 망토','Ember cloak','#cc4935'],
-    ['lake','호수 망토','Lake cloak','#1b958f'],
-    ['iris','붓꽃 망토','Iris cloak','#9165cd']
-  ];
-  const worn = p => cloaks.find(c => c[0] === p.cloak) || cloaks[0];
-  const cloakColor = p => worn(p)[3];
-  const name = c => t(c[1],c[2]);
 
   // A hand-drawn, low-resolution study overlooking a moonlit mountain pass.
   // A room drawing that swaps itself for a fresh one once the pixel character arrives.
@@ -108,15 +99,13 @@ MA.hub = (() => {
       if(y===2 || y===17) fill(120-w,72+y,w*2,1,trim);
     }
     fill(101,80,38,3,'#4b2031');
-    const profile=MA.friends.profileOf(A.progress), shade=cloakColor(A.progress);
-    // The chosen pixel character, twice its size and standing on the rug. Until it has loaded
-    // (or if it cannot), the earlier portrait stands in and the room is redrawn on arrival.
+    const profile=MA.friends.profileOf(A.progress), shade=null;
+    // The chosen pixel character, twice its size and standing on the rug, without worn gear drawn
+    // over it. Until it has loaded (or if it cannot), the earlier portrait stands in and the room
+    // is redrawn on arrival.
     const look=MA.pixelArt.player(MA.character.look(A.progress),'south',relook);
     if(look) {
       MA.sprites.blit(g,look,120-look.width,81-2*look.height,2*look.width,2*look.height);
-      const armor=MA.bosses.account(A.cat,A.progress).armor;
-      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
-      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
       return canvas;
     }
     if(MA.character.custom(profile.avatar)) {
@@ -436,13 +425,6 @@ MA.hub = (() => {
         }},MA.sprites.icon(item),MA.loot.stats(item),
         item===active?t(' · 해제',' · Remove'):t(' · 장착',' · Equip')))) :
         h('small',null,t('아직 없어요.','None yet.')),
-      h('h3',null,t('망토','Cloak') + ' · ' + name(worn(A.progress))),
-      h('div',{class:'cloak-options'},cloaks.map(c=>h('button',{type:'button',class:'px-btn',
-        'data-cloak':c[0], 'aria-pressed':String(worn(A.progress)===c), onclick:event=>{
-          A.setProgress({...A.progress,cloak:c[0]});
-          if (event.detail) document.getElementById('panel').scrollTop=0;
-          else document.querySelector('[data-cloak="'+c[0]+'"]')?.focus();
-        }},h('span',{class:'cloak-swatch',style:'background:'+(c[3]||'transparent')}), name(c),worn(A.progress)===c?' ✓':''))),
       h('h3',null,t('칭호','Title')),MA.ui.titlePicker(A)];
   }
 
@@ -514,16 +496,14 @@ MA.hub = (() => {
 
   function loadoutRack(A) {
     const weapon=MA.loot.equipped(A.cat,A.progress), armor=MA.bosses.account(A.cat,A.progress).armor;
-    const none=name(cloaks[0]), cloak=worn(A.progress);
+    const none=t('미착용','Unequipped');
     const slot=(type,label,item,description,fallback)=>{
       const image=item ? MA.sprites.icon(item) : h('i',{class:'ic ic-'+fallback,'aria-hidden':'true'});
-      if(type==='cloak' && cloak[3]) image.style.backgroundImage='url('+MA.ui.cloakIcon(cloak[3])+')';
       return h('button',{type:'button',class:'rack-slot worn-'+type,title:label+' · '+description,
-        'aria-label':label+' · '+description, 'data-empty':String(!item && !(type==='cloak' && cloak[3])),
+        'aria-label':label+' · '+description, 'data-empty':String(!item),
         onclick:()=>{
           A.openPanel(()=>equipment(A));
-          const target=type==='cloak' ? '.cloak-options button' : item ?
-            '[data-'+type+'="'+item.id+'"]' : type==='weapon' ? '#gearGuide' : '#gearShop';
+          const target=item ? '[data-'+type+'="'+item.id+'"]' : type==='weapon' ? '#gearGuide' : '#gearShop';
           const control=document.querySelector(target);
           control?.focus({preventScroll:true});
           control?.scrollIntoView({block:'nearest'});
@@ -532,8 +512,7 @@ MA.hub = (() => {
     return h('section',{class:'hero-meta','aria-label':t('착용 장비','Equipped gear')},
       h('strong',null,t('장비','Gear')),
       slot('weapon',t('무기','Weapon'),weapon,weapon?MA.loot.stats(weapon):none,'blade'),
-      slot('armor',t('방어구','Armor'),armor,armor?itemName(armor)+' −'+armor.reduction+'%':none,'vest'),
-      slot('cloak',t('망토','Cloak'),null,name(cloak),'cloak'));
+      slot('armor',t('방어구','Armor'),armor,armor?itemName(armor)+' −'+armor.reduction+'%':none,'vest'));
   }
   function render(A) {
     const hub=document.getElementById('hub');
@@ -573,5 +552,5 @@ MA.hub = (() => {
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
         go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')))));
   }
-  return {render,cloakColor,trophy};
+  return {render,trophy};
 })();

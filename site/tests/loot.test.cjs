@@ -58,7 +58,6 @@ const answer=require('./answer-turn.cjs');
     await page.click('#btnHub');
     await page.click('#hubGear');
     await page.click('[data-weapon="chapter.calculus"]');
-    await page.click('[data-cloak=iris]');
     // Use the same first-stage notice even on a slow machine where the original has expired.
     await page.evaluate(()=>{
       document.getElementById('toasts').replaceChildren();

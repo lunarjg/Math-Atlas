@@ -457,8 +457,6 @@ pre.json { white-space: pre-wrap; word-break: break-all; max-height: 200px; over
   #hubExplore { width:clamp(108px,35vw,160px); font-size:clamp(17px,5vw,23px) }
 }
 .at-hub #panel { inset:0; margin:auto; width:min(560px,calc(100vw - 18px)); height:fit-content; max-height:90dvh; box-shadow:0 0 0 100vmax #0e0b20c9 }
-.cloak-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px }
-.cloak-swatch { width:14px; height:14px; flex:none; border:2px solid var(--ink) }
 .weapon-choice { width:100%; line-height:1.4 }
 .drop-hint, .loot-drop { padding:6px 8px; background:var(--paper2); border-left:4px solid var(--gold) }
 .stage .replay { display:block; margin-bottom:3px }
