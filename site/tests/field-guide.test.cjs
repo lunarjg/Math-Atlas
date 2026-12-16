@@ -51,10 +51,11 @@ const answer=require('./answer-turn.cjs');
         if(await page.getAttribute('.quiz-review','data-result')==='victory') break;
         await next();
       }
-      assert.equal(await page.locator('.drop-items canvas').count(),replay||n===2?1:0);
+      // The account's first clear also reveals the novice blade.
+      assert.equal(await page.locator('.drop-items canvas').count(),(replay||n===2?1:0)+(n===1&&!replay?1:0));
       if (replay || n===2) assert.match(await page.innerText('.relic-prize'),/지역 드롭/);
       else assert.equal(await page.locator('.relic-prize').count(),0);
-      assert.equal(await page.evaluate(()=>MA.app.map.wallet.gold),50*n);
+      assert.equal(await page.evaluate(()=>MA.app.map.wallet.gold),50*n+50);
       await next();
     }
     await page.click('#panelClose');

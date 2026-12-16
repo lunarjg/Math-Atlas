@@ -456,7 +456,9 @@
     hud(); tutorialCard();
     if (!switching && A.stack.length) renderPanel(false);
     if (external) return true;
-    if (A.map.level.level > before) ui.toast(t('레벨 업! Lv ', 'Level up! Lv ') + A.map.level.level, t('총 ', 'Total ') + A.map.level.total + ' XP');
+    // One notice per save, even when several levels arrive at once (Lv.3 → Lv.5).
+    if (A.map.level.level > before) ui.toast(t('레벨 업! ', 'Level up! ') + (A.map.level.level - before > 1 ? 'Lv.' + before + ' → ' : '') + 'Lv.' + A.map.level.level,
+      t('총 ', 'Total ') + A.map.level.total + ' XP');
     for (const x of a.fresh) {
       if (x.kind === 'field' && battleUnlocks) battleUnlocks.push(MA.lang.field(A.map.region(x.key)));
       else ui.toast(x.text, x.kind === 'field' ? t('지도에서 안개가 걷혔습니다', 'The fog has lifted from the map.') : null, 5200);
@@ -473,21 +475,26 @@
       await ui.chapterChallenge(b, stage, battleUnlocks => {
         const first = !replay && !(n in (A.progress.cleared[id] || {}));
         if (!A.map.canRead(id)) return t('잠긴 지역','Region locked');
-        const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
+        const gold = first ? MA.bosses.chapterGoldFor(A.cat, A.progress, b, n) : 0;
+        const novice = MA.loot.grantStarter(A.cat, A.progress, first ? game.clearStage(A.progress, b, n) : A.progress);
+        const earned = novice.progress;
         const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
         const regional=MA.relics.roll(A.cat,drop.progress,b.primary);
         if (regional.progress !== A.progress && !setProgress(regional.progress, {battleUnlocks}))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
-        const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
+        const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first,gold);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
-        return MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
+        const prize = MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
+        return novice.item ? {items:[novice.item, ...prize.items], message:[...prize.message, noviceOffer(novice.item)]} : prize;
       }, replay);
       return;
     }
-    const funded=()=>!MA.challenge.ready(id,n) || A.map.wallet.gold>=MA.bosses.chapterGold;
+    // Undoing a clear takes back what it paid, the first-clear bonus included when it was the last one.
+    const refund=()=>MA.bosses.earnings(A.cat,A.progress).gold-MA.bosses.earnings(A.cat,game.clearStage(A.progress,b,n,false)).gold;
+    const funded=()=>A.map.wallet.gold>=refund();
     if (!funded()) {
       ui.toast(t('완료 취소에 필요한 골드가 부족해요.','Not enough gold to undo this clear.'),
-        t('구매한 장비를 유지하려면 ','Keep at least ')+MA.bosses.chapterGold+t(' 골드가 필요해요.',' gold to keep purchased gear.'));
+        t('구매한 장비를 유지하려면 ','Keep at least ')+refund()+t(' 골드가 필요해요.',' gold to keep purchased gear.'));
       return;
     }
     if (!await ui.confirmBox(t('이 장의 완료 기록을 지울까요?', 'Undo completion for this chapter?'),
@@ -496,6 +503,18 @@
     if (!funded() || !(n in (A.progress.cleared[id] || {}))) return;
     if (!A.map.canRead(id)) return;
     setProgress(game.clearStage(A.progress, b, n, false));
+  }
+  // The novice blade arrives on the first valid clear. It is offered, never swapped in for a worn weapon.
+  function noviceOffer(item) {
+    const worn = () => MA.loot.equipped(A.cat, A.progress);
+    const note = h('p', {class:'loot-drop'}, MA.sprites.icon(item), t('무기 획득! · ', 'Weapon found! · ') + MA.loot.stats(item));
+    if (worn()) return note;
+    const button = h('button', {type:'button', class:'px-btn', 'data-equip-starter':'', onclick: () => {
+      if (worn() || !MA.loot.inventory(A.cat, A.progress).some(w => w.id === item.id)) return;
+      if (setProgress({...A.progress, weapon:item.id})) { button.disabled = true; button.textContent = t('장착함', 'Equipped'); }
+    }}, t('바로 장착', 'Equip now'));
+    note.append(' ', button);
+    return note;
   }
   const clearNext = id => { const b = A.map.books.get(id); if (b.next) toggleStage(id, b.next.n, true) };
   const start = id => { if (!A.map.canRead(id)) return; setProgress(game.start(A.progress, A.cat.byId.get(id))) };

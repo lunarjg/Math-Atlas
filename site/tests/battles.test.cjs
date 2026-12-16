@@ -95,11 +95,12 @@ function play(scope,progress,catalog=cat) {
   assert.equal(new Set(cfg.questions.map(q=>q.prompt)).size,cfg.questions.length);
   let state = combat.start(cfg,0);
   assert.equal(state.deadline,120000);
-  assert.equal(state.bossHP,combat.bossHP[kind]);
+  assert.equal(state.bossHP,combat.hpFor(cfg.bossId,kind));
+  assert.equal(state.bossHP,cfg.bossId==='field.calculus' ? 216 : combat.bossHP[kind]);
   assert.equal(cfg.attack,B.power(catalog,progress,kind,key).attack);
   while (state.status==='active') state = combat.resolve(state,state.questions[state.index].id,true,state.lastAt+1,()=>0.5);
   assert.equal(state.status,'victory');
-  assert.equal(state.correctCount,Math.ceil(combat.bossHP[kind]/cfg.attack));
+  assert.equal(state.correctCount,Math.ceil(combat.hpFor(cfg.bossId,kind)/cfg.attack));
   const won = B.claim(progress,state);
   assert.equal(B.claim(won,state),won);
   assert.deepEqual(won.cleared,progress.cleared);
@@ -117,9 +118,10 @@ const restored = game.load({getItem:()=>JSON.stringify({...saved,bossWins:[...sa
 const map = game.summarize(cat,restored);
 assert.equal(map.level.total,115);
 assert.equal(map.bookXP,15);
-assert.equal(map.wallet.gold,350);
-assert.equal(B.wallet(cat,p).gold,50);
-assert.equal(B.wallet(cat,game.clearStage(p,book,1)).gold,50);
+// 300 for the boss, 50 for the chapter and 50 once for the account's first valid clear.
+assert.equal(map.wallet.gold,400);
+assert.equal(B.wallet(cat,p).gold,100);
+assert.equal(B.wallet(cat,game.clearStage(p,book,1)).gold,100);
 assert.equal(B.wallet(cat,game.clearStage(p,book,1,false)).gold,0);
 assert.equal(B.wallet(cat,{...p,cleared:{missing:{1:999},stewart:{999:200}}}).gold,0);
 assert.equal(map.wallet.diamonds,1);

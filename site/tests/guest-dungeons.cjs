@@ -24,7 +24,7 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
   await page.click('#hubExplore');
   assert.deepEqual(await balance(),[0,0]);
   for (const [id,n,language,expected,replay] of [
-    ['leon',2,'ko',[20,50],false],['leon',2,'en',[20,50],true],['leon',3,'en',[50,100],false]
+    ['leon',2,'ko',[20,100],false],['leon',2,'en',[20,100],true],['leon',3,'en',[50,150],false]
   ]) {
     await page.evaluate(([id,lang])=>{
       MA.settings.set('quizLanguage',lang);
@@ -42,7 +42,7 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
       won=await page.locator('.quiz-review').getAttribute('data-result')==='victory';
       if (won) {
         const review=page.locator('.quiz-review[data-result=victory]');
-        assert.match(await review.innerText(),replay?/0 XP · 0 골드/:/\+50 골드/);
+        assert.match(await review.innerText(),replay?/0 XP · 0 골드/:expected[1]===100?/\+100 골드/:/\+50 골드/);
         await page.waitForTimeout(500);
         await shot(page,replay?'replay':id+'-victory');
       }
@@ -54,7 +54,8 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
   }
   await page.reload();
   await ready();
-  assert.deepEqual(await balance(),[50,100]);
+  // The account's first clear pays 50 more, once: a reload does not pay it again.
+  assert.deepEqual(await balance(),[50,150]);
   assert.deepEqual(requests,['/api/session']);
   assert.deepEqual(errors,[]);
   await page.close();

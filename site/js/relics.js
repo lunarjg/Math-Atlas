@@ -48,6 +48,7 @@ MA.relics = (() => {
     return style(area,shape,bonus,index);
   }
   function label(item) {
+    if (item.title) return name(item.title);
     if (item.kind==='armor') return name(theme(item.area))+' '+name(armorNames[item.rank]);
     if (item.kind==='weapon') return name(theme(item.area))+' '+name(rankNames[item.rank])+' '+name(shapes[item.shape]);
     const region=item.region ? MA.lang.t(item.region.ko,item.region.en) : name(theme('final'));

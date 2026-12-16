@@ -43,7 +43,8 @@ const answer=require('./answer-turn.cjs');
         await next();
       }
       assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
-      assert.equal(await page.locator('.drop-items canvas').count(),i?0:2);
+      // The first clear also reveals the novice blade.
+      assert.equal(await page.locator('.drop-items canvas').count(),i?0:3);
       if(!i) {
         assert.match(await page.innerText('.drop-light'),/아이템 획득!/);
         await page.waitForTimeout(520);
@@ -52,7 +53,7 @@ const answer=require('./answer-turn.cjs');
       }
       await next();
       assert.equal(await page.evaluate(()=>MA.app.map.level.total),15);
-      assert.deepEqual(await page.evaluate(()=>MA.app.progress.weapons),['chapter.calculus']);
+      assert.deepEqual(await page.evaluate(()=>[...MA.app.progress.weapons].sort()),['chapter.calculus','starter']);
     }
     await page.click('#panelClose');
     await page.click('#btnHub');
@@ -85,7 +86,7 @@ const answer=require('./answer-turn.cjs');
     await next();
     await answer(page);
     const left=Number((await page.innerText('[data-hp=enemy]')).replace(/\D+/g,''));
-    assert.ok([stats.attack,Math.round(stats.attack*stats.critMultiplier)].map(d=>300-d).includes(left),'boss took '+(300-left)+' with attack '+stats.attack);
+    assert.ok([stats.attack,Math.round(stats.attack*stats.critMultiplier)].map(d=>216-d).includes(left),'boss took '+(216-left)+' with attack '+stats.attack);
     assert.ok(stats.weapon>0,'the equipped weapon adds to boss attack');
     await forfeit(page);
     assert.deepEqual(errors,[]);

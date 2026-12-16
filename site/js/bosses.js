@@ -8,22 +8,29 @@ MA.bosses = (() => {
     ...MA.world.areasFor(cat).map(a => ['continent.' + a.key, 'continent']),
     ['final', 'final']
   ]);
-  // Five correct answers clear a dungeon. Derive gold from the unique book/chapter
-  // ledger, including existing clears. Replays and save reloads cannot mint gold.
-  const chapterGold=50;
-  function chapterPrize(xp,first=true) {
-    const sign=first?'+':'';
-    return sign+xp+' XP · '+sign+(first?chapterGold:0)+MA.lang.t(' 골드',' Gold');
-  }
-  function earnings(cat, progress) {
-    const totals = {gold: 0, bonusXP: 0, diamonds: 0};
+  // Derive gold from the unique book/chapter ledger, including existing clears. Replays and save
+  // reloads cannot mint gold. An account's first valid clear (a chapter with questions) earns
+  // a one-time bonus on top, so the first victory pays 100 gold; it counts once in the ledger.
+  const chapterGold=50, firstClearGold=50;
+  function validClears(cat, progress) {
+    let n = 0;
     for (const [id,clears] of Object.entries(progress.cleared || {})) {
       const book=cat.byId.get(id);
       if (!book) continue;
-      for (const stage of book.stages) {
-        if (Object.hasOwn(clears,stage.n) && MA.challenge.ready(id,stage.n)) totals.gold+=chapterGold;
-      }
+      for (const stage of book.stages) if (Object.hasOwn(clears,stage.n) && MA.challenge.ready(id,stage.n)) n++;
     }
+    return n;
+  }
+  // Gold a first clear of this chapter would pay now, before it is recorded.
+  const chapterGoldFor = (cat,p,book,n) => MA.challenge.ready(book.id,n) ? chapterGold + (validClears(cat,p) ? 0 : firstClearGold) : 0;
+  function chapterPrize(xp,first=true,gold=first?chapterGold:0) {
+    const sign=first?'+':'';
+    return sign+xp+' XP · '+sign+(first?gold:0)+MA.lang.t(' 골드',' Gold');
+  }
+  function earnings(cat, progress) {
+    const totals = {gold: 0, bonusXP: 0, diamonds: 0};
+    const clears = validClears(cat, progress);
+    if (clears) totals.gold += clears * chapterGold + firstClearGold;
     const kinds = names(cat);
     for (const id of new Set(progress.bossWins)) {
       if (!kinds.has(id)) continue;
@@ -98,7 +105,9 @@ MA.bosses = (() => {
   // value. Weapons add their bonus on top. Continent and final bosses average their fields.
   // A field's understanding is full (+40) after 20 cleared chapters, or after every playable
   // chapter when the field has fewer, so small fields are not capped below large ones.
-  const UNDERSTANDING = Object.freeze({base:10, fieldCap:40, fullAt:20, levelCap:20, synergyCap:20});
+  // The growth bonus follows the earlier, slower level curve (MA.game.growthLevel), not the displayed
+  // level: from 40 XP it is at least 2, and never more than 20.
+  const UNDERSTANDING = Object.freeze({base:10, fieldCap:40, fullAt:20, levelCap:20, synergyCap:20, growthFloorXP:40, growthFloor:2});
   const playable = new WeakMap();
   function playableChapters(cat,key) {
     if (!playable.has(cat)) {
@@ -133,7 +142,8 @@ MA.bosses = (() => {
     const fields = kind==='field' ? [key] : area.filter(k => fullAt(cat,k));
     const field = fields.length ? Math.round(fields.reduce((n,k) => n + bonus(k), 0) / fields.length) : 0;
     const xp = cat.books.reduce((n,b) => { const got = p.cleared?.[b.id]; return got ? n + b.stages.reduce((a,s) => a + (Object.hasOwn(got,s.n) ? s.xp : 0), 0) : n }, 0);
-    const level = Math.min(U.levelCap, MA.game.level(xp + earnings(cat,p).bonusXP).level);
+    const total = xp + earnings(cat,p).bonusXP;
+    const level = Math.min(U.levelCap, Math.max(MA.game.growthLevel(total), total >= U.growthFloorXP ? U.growthFloor : 0));
     const prereq = kind==='field' ? prerequisites(cat,key) : [];
     const synergy = Math.min(U.synergyCap, Math.floor(prereq.reduce((n,k) => n + bonus(k), 0) / 2));
     return {base:U.base, field, chapters:kind==='field' ? counts.get(key) || 0 : null, fullAt:kind==='field' ? fullAt(cat,key) : null, level, synergy, prerequisites:prereq,
@@ -201,7 +211,7 @@ MA.bosses = (() => {
     }
     if (!deck.length) return null;
     return {bossId: info.bossId, kind, requiredBooks: info.books.map(b => b.id), questions: deck,
-      ...power(cat, progress, kind, key)};
+      ...power(cat, progress, kind, key), bossHP: MA.combat.hpFor(info.bossId, kind)};
   }
-  return {chapterGold, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout, understanding, power, prerequisites, fullAt, UNDERSTANDING};
+  return {chapterGold, firstClearGold, validClears, chapterGoldFor, earnings, chapterPrize, inspect, encounter, wallet, claim, offers, account, restore, affordable, buy, equip, mastery, loadout, understanding, power, prerequisites, fullAt, UNDERSTANDING};
 })();

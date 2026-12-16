@@ -232,7 +232,7 @@ MA.ui = (() => {
           h('button', { type: 'button', class: 'px-link', onclick: () => showFieldTab(key, 'books') }, tr('책 고르기', 'Choose a book'))),
         step(2, tr('분야 보스', 'Field boss'),
           tr('몬스터를 많이 잡을수록 공격력이 올라요.', 'Defeating more monsters raises your attack.'),
-          bossState + (boss.ready && !boss.won ? tr(' · 정답 약 ', ' · about ') + Math.ceil(MA.combat.bossHP.field / MA.bosses.power(A.cat, A.progress, 'field', key).attack) + tr('개', ' answers') : ''),
+          bossState + (boss.ready && !boss.won ? tr(' · 정답 약 ', ' · about ') + Math.ceil(MA.combat.hpFor('field.' + key, 'field') / MA.bosses.power(A.cat, A.progress, 'field', key).attack) + tr('개', ' answers') : ''),
           h('button', { type: 'button', class: 'px-link', onclick: showBoss }, tr('보스 보기', 'View boss'))),
         step(3, tr('다음 지역', 'Next region'),
           unlocks.length ? unlocks.join(' ') : tr('분야 보스를 이기면 대륙 보스에 한 걸음 가까워져요.', 'Defeating the field boss brings you closer to the continent boss.'),

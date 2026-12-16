@@ -46,7 +46,7 @@ for (const q of questions) {
 }
 const after=game.summarize(cat,game.load({getItem:()=>JSON.stringify(progress)}));
 assert.equal(after.bookXP,xp);
-assert.equal(after.wallet.gold,50*ready);
+assert.equal(after.wallet.gold,50*ready+(ready?50:0));
 // Counts follow the shipped banks; the floors only catch banks that stop loading.
 const stages=cat.books.filter(b=>fields.has(b.primary)).reduce((n,b)=>n+b.stages.length,0);
 assert.deepEqual([fields.size,ready+pending],[14,stages]);

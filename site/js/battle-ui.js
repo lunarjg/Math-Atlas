@@ -197,17 +197,17 @@ MA.battleUI = (() => {
     } finally { clearTimeout(slow); notice?.remove() }
   }
   let starting = false;
-  async function fight({title, load, start, source, victory, enemy, monsterHP}) {
+  async function fight({title, load, start, source, victory, enemy, monsterHP, rules}) {
     if (starting || document.getElementById('dialogWrap')) return false;
     starting = true;
     let ok;
     try { ok = await prepare(load) } finally { starting = false }
     if (!ok) return false;
-    const result = await runRounds({title, start, source, victory, enemy, monsterHP});
+    const result = await runRounds({title, start, source, victory, enemy, rules: rules ?? (monsterHP ? {monsterHP} : undefined)});
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
   }
-  async function runRounds({title, start, source, victory, enemy, monsterHP}) {
+  async function runRounds({title, start, source, victory, enemy, rules}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
     for (;;) {
@@ -216,7 +216,7 @@ MA.battleUI = (() => {
       const boss = !!round.bossId;
       const byId = boss ? new Map(round.questions.map(q => [q.id, q])) : null;
       const arena = MA.dungeon.create(enemy);
-      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, monsterHP ? {monsterHP} : undefined);
+      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, rules);
       state = {...state, enemy, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
       while (state.status === 'active') {
         const i = state.index ?? state.turn;
@@ -261,12 +261,16 @@ MA.battleUI = (() => {
     });
   }
   function chapter(book, stage, clear, replay = false) {
+    const A = MA.app, cleared = stage.n in (A.progress.cleared[book.id] || {});
+    // Quoted before the fight from the same ledger that pays it.
+    const gold = replay || cleared ? 0 : MA.bosses.chapterGoldFor(A.cat, A.progress, book, stage.n);
     return fight({
       enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
+      rules: MA.challenge.rulesFor(book.id, stage.n, replay || cleared) ?? undefined,
       load: () => MA.challenge.ready(book.id, stage.n) && MA.banks?.chapter(book.id, stage.n),
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
-      source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
+      source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay,gold),
       victory: (_, battleUnlocks) => clear?.(battleUnlocks) ?? ('+' + stage.xp + ' XP')
     });
   }
@@ -274,7 +278,7 @@ MA.battleUI = (() => {
   async function battle(A, info, title) {
     if (!info.ready || (info.kind==='field' && A.map.unexploredLand(info.key)) || document.getElementById('dialogWrap')) return;
     const stats = MA.bosses.power(A.cat,A.progress,info.kind,info.key), {attack,loss} = stats;
-    const hp = MA.combat.bossHP[info.kind], hits = Math.ceil(hp/attack);
+    const hp = MA.combat.hpFor(info.bossId, info.kind), hits = Math.ceil(hp/attack);
     const extra=h('input',{type:'checkbox',id:'bossExtraTime',autocomplete:'off'});
     const rules=tr('보스 HP '+hp+' · 내 공격력 '+attack+' → 정답 약 '+hits+'개면 이겨요. 문제당 60초, 오답·시간 초과 시 내 HP −'+loss+'. 틀린 문제는 다시 나와요. 나가거나 새로고침하면 처음부터 다시 도전합니다.',
       'Boss HP '+hp+' · your attack '+attack+' → about '+hits+' correct answers to win. 60s per question; a wrong answer or timeout costs '+loss+' HP. Missed questions come back. Leaving or reloading restarts the fight.');
@@ -332,7 +336,7 @@ MA.battleUI = (() => {
         part(tr('분야 이해도', 'Field understanding'), u.field, u.chapters === null ? tr('분야 평균', 'average of fields')
           : u.fullAt ? tr('깬 장 ' + Math.min(u.chapters, u.fullAt) + '/' + u.fullAt + ', 다 깨면 +40', Math.min(u.chapters, u.fullAt) + '/' + u.fullAt + ' chapters, +40 when done')
           : tr('아직 몬스터가 없는 지역', 'No monsters here yet')),
-        part(tr('레벨', 'Level'), u.level, tr('최대 20', 'up to 20')),
+        part(tr('성장 보너스', 'Growth bonus'), u.level, tr('최대 20', 'up to 20')),
         u.prerequisites.length ? part(tr('선수 분야', 'Prerequisites'), u.synergy, u.prerequisites.map(k => MA.lang.field(MA.app.map.region(k))).join(', ') + tr(' 이해도의 절반', ', half their understanding')) : null,
         part(tr('무기', 'Weapon'), stats.weapon)));
   }
@@ -342,7 +346,7 @@ MA.battleUI = (() => {
     const what = kind==='field' ? tr('이 지역 책 '+books.length+'권에서 문제가 나와요.','Questions come from the '+books.length+' books in this region.')
       : kind==='continent' ? tr('이 대륙의 분야 보스를 모두 이기면 열려요.','Opens once every field boss on this continent is defeated.')
       : tr('모든 대륙 보스를 이기면 열려요.','Opens once every continent boss is defeated.');
-    const stats = MA.bosses.power(A.cat, A.progress, kind, info.key), hp = MA.combat.bossHP[kind];
+    const stats = MA.bosses.power(A.cat, A.progress, kind, info.key), hp = MA.combat.hpFor(info.bossId, kind);
     return h('details', {class:'boss-card', 'data-boss':info.bossId},
       h('summary', null, '⚔ ' + title + ' · ' + label),
       MA.hub.trophy(A,MA.bestiary.list(A.cat).find(e=>e.id===info.bossId),MA.loot.catalog(A.cat).get(info.bossId)),
