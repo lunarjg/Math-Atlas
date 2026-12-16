@@ -144,10 +144,9 @@ MA.dungeon = (() => {
       const enemyY=65+bob-Math.round(hit?5*recoil:13*cast);
       const figure=MA.pixelArt.player(look,'east');
       if (!a?.dead || elapsed<750) {
-        if(figure) {
-          MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
-          if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
-        } else if(custom) {
+        // The pixel character is drawn as it is: worn gear and the spellbook belong to the older art.
+        if(figure) MA.sprites.blit(ctx,figure,px-figure.width/2,heroY-figure.height,figure.width,figure.height);
+        else if(custom) {
           ctx.drawImage(hero,px-20,heroY-50,40,50);
           if(armor) MA.sprites.blit(ctx,MA.sprites.armor(armor),px-11,heroY-21,22,18);
         } else {
@@ -162,8 +161,10 @@ MA.dungeon = (() => {
           MA.loot.drawArmor(ctx,armor,px-8,heroY-13,1);
         }
         const lift=hit?Math.round(cast*6):0;
-        if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
-        else sprite(book,px+4,heroY-17-lift,1,colors);
+        if (!figure) {
+          if (weapon) MA.loot.draw(ctx,weapon,px+6,heroY-21-lift,1);
+          else sprite(book,px+4,heroY-17-lift,1,colors);
+        }
       }
       if (!a?.won || elapsed<750) {
         const phase=still?0:Math.floor(t*1.8)%2;

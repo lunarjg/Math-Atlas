@@ -109,14 +109,12 @@ MA.hub = (() => {
     }
     fill(101,80,38,3,'#4b2031');
     const profile=MA.friends.profileOf(A.progress), shade=cloakColor(A.progress);
-    // The chosen pixel character, twice its size and standing on the rug. Until it has loaded
-    // (or if it cannot), the earlier portrait stands in and the room is redrawn on arrival.
+    // The chosen pixel character, twice its size and standing on the rug, without worn gear drawn
+    // over it. Until it has loaded (or if it cannot), the earlier portrait stands in and the room
+    // is redrawn on arrival.
     const look=MA.pixelArt.player(MA.character.look(A.progress),'south',relook);
     if(look) {
       MA.sprites.blit(g,look,120-look.width,81-2*look.height,2*look.width,2*look.height);
-      const armor=MA.bosses.account(A.cat,A.progress).armor;
-      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
-      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
       return canvas;
     }
     if(MA.character.custom(profile.avatar)) {
