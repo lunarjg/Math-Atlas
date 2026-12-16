@@ -17,6 +17,7 @@ export const ROOMS = Object.freeze({ main: Object.freeze({ capacity: 24 }) });
 const NICK_BAD = /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/u;
 const BOOK = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const CONN = /^[0-9a-f]{32}$/;
+const LOOK = /^[a-z0-9-]{1,40}$/;
 const PROFILE_KEYS = ['nick', 'avatar', 'level', 'book', 'chapter', 'friendRequests', 'paused', 'title'];
 
 function check(ok, message = '도서관 요청 값을 확인하세요.') {
@@ -104,9 +105,12 @@ export function openLibrary(store, options = {}) {
   // Public view of a room: only what each player chose to show, never account names or ids.
   function snapshot(room) {
     const now = Date.now();
-    const seats = stmt(`SELECT seat,pid,nick,avatar,level,book,chapter,title,friend_requests,studied_ms,active_since
-      FROM library_seats WHERE room=? AND lease>? ORDER BY seat`).all(room, now).map(r => ({
-      seat: r.seat, pid: r.pid, nick: r.nick, avatar: r.avatar, level: r.level, book: r.book, chapter: r.chapter, title: r.title,
+    // The pixel character comes from the player's own save, so a seat cannot claim another one.
+    const seats = stmt(`SELECT s.seat,s.pid,s.nick,s.avatar,s.level,s.book,s.chapter,s.title,s.friend_requests,s.studied_ms,s.active_since,
+      json_extract(g.progress,'$.look') AS look
+      FROM library_seats s LEFT JOIN game_saves g ON g.user_id=s.user_id WHERE s.room=? AND s.lease>? ORDER BY s.seat`).all(room, now).map(r => ({
+      seat: r.seat, pid: r.pid, nick: r.nick, avatar: r.avatar, ...(typeof r.look === 'string' && LOOK.test(r.look) ? { look: r.look } : {}),
+      level: r.level, book: r.book, chapter: r.chapter, title: r.title,
       friendRequests: r.friend_requests === 1, running: r.active_since !== null,
       ms: r.studied_ms + (r.active_since === null ? 0 : Math.max(0, now - r.active_since)),
     }));

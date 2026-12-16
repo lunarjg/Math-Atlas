@@ -7,10 +7,10 @@ MA.hub = (() => {
   // A hand-drawn, low-resolution study overlooking a moonlit mountain pass.
   // A room drawing that swaps itself for a fresh one once the pixel character arrives.
   function liveRoom(A) {
-    const scene=room(A,null,()=>{ if(scene.isConnected) scene.replaceWith(liveRoom(A)) });
+    const scene=room(A,()=>{ if(scene.isConnected) scene.replaceWith(liveRoom(A)) });
     return scene;
   }
-  function room(A, loaded, relook) {
+  function room(A, relook) {
     const canvas = h('canvas',{width:240,height:92,class:'lodge', 'aria-hidden':'true'});
     const g = canvas.getContext('2d');
     g.imageSmoothingEnabled = false;
@@ -99,49 +99,18 @@ MA.hub = (() => {
       if(y===2 || y===17) fill(120-w,72+y,w*2,1,trim);
     }
     fill(101,80,38,3,'#4b2031');
-    const profile=MA.friends.profileOf(A.progress), shade=null;
-    // The chosen pixel character, twice its size and standing on the rug, without worn gear drawn
-    // over it. Until it has loaded (or if it cannot), the earlier portrait stands in and the room
-    // is redrawn on arrival.
+    // The chosen pixel character, twice its size and standing on the rug, without worn gear.
+    // Until it has loaded the rug stays empty, and the room is redrawn on arrival.
     const look=MA.pixelArt.player(MA.character.look(A.progress),'south',relook);
-    if(look) {
-      MA.sprites.blit(g,look,120-look.width,81-2*look.height,2*look.width,2*look.height);
-      return canvas;
-    }
-    if(MA.character.custom(profile.avatar)) {
-      g.drawImage(MA.character.sprite(profile.avatar,shade),96,21);
-      const armor=MA.bosses.account(A.cat,A.progress).armor;
-      if(armor) MA.sprites.blit(g,MA.sprites.armor(armor),107,55,26,21);
-      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),134,47,2);
-      return canvas;
-    }
-    const hero=new Image();
-    hero.onload=()=>{
-      if (shade) {
-        for (let y=0;y<25;y++) {
-          const w=12+Math.floor(y/3);
-          fill(120-w,54+y,w*2,1,ink);
-          fill(122-w,54+y,w*2-4,1,y===22?brass:shade);
-        }
-      }
-      fill(108,72,10,9,ink);fill(123,72,10,9,ink);
-      fill(105,57,30,18,ink);fill(108,59,24,14,shade||'#48528d');
-      g.drawImage(hero,0,0,12,13,102,24,36,39);
-      fill(107,65,26,3,ink);fill(117,64,6,5,brass);
-      if (shade) {fill(105,58,30,4,shade);fill(118,58,4,4,glow)}
-      MA.loot.drawArmor(g,MA.bosses.account(A.cat,A.progress).armor,106,55,2);
-      MA.loot.draw(g,MA.loot.equipped(A.cat,A.progress),133,49,2);
-      loaded?.();
-    };
-    hero.src=MA.friends.avatarURL(profile.avatar,1);
+    if(look) MA.sprites.blit(g,look,120-look.width,81-2*look.height,2*look.width,2*look.height);
     return canvas;
   }
 
   // Extend the room in world pixels, keeping the avatar undistorted on tall and wide screens.
   function backdrop(A) {
     const canvas=h('canvas',{class:'hub-world','aria-hidden':'true'});
-    let scene=room(A,paint,relook);
-    function relook() { scene=room(A,paint); paint() }
+    let scene=room(A,relook);
+    function relook() { scene=room(A); paint() }
     function paint() {
       if (!canvas.isConnected || !canvas.clientHeight) return;
       const phone=matchMedia('(max-width:700px)').matches;

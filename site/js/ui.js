@@ -180,7 +180,7 @@ MA.ui = (() => {
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
       outs.length ? [h('h3', null, tr('나가는 길 · Roads out', 'Roads out')), outs.map(r => roadLine(r, r.to))] : null,
       (() => { const on = MA.friends.onBook(A.progress, id); return on.length ? [h('h3', null, tr('동료 · Friends', 'Friends')), on.map(({ f, status, r }) => h('button', { class: 'line', type: 'button', onclick: () => A.openPanel(() => compare(A, f.id), true) },
-        avatar(f.avatar, 2), h('div', null, h('span', null, f.nick), h('small', null, status === 'cleared' ? STATUS.cleared : tr(`읽는 중 · ${r[1]}/${r[2]}장`, `Reading · ${r[1]}/${r[2]} chapters`)))))] : null })(),
+        avatar(f, 2), h('div', null, h('span', null, f.nick), h('small', null, status === 'cleared' ? STATUS.cleared : tr(`읽는 중 · ${r[1]}/${r[2]}장`, `Reading · ${r[1]}/${r[2]} chapters`)))))] : null })(),
     ];
   }
   function gate(A,key) {
@@ -412,15 +412,20 @@ MA.ui = (() => {
     ];
   }
   // ---- friends ----
-  const avatarName = a => tr(a.ko, a.key[0].toUpperCase() + a.key.slice(1));
-  const avatar = (i, scale = 3) => h('img', { class: 'avatar', src: MA.friends.avatarURL(i, scale), width: String(12 * scale), height: String(14 * scale), alt: '' });
+  // A person's pixel character (their look, or the first character when they have none).
+  const avatar = (person, scale = 3) => {
+    const img = MA.character.face(person);
+    img.classList.add('avatar');
+    img.width = img.height = 16 * scale;
+    return img;
+  };
   const fieldName = (A, k) => MA.lang.field(A.cat.catByKey.get(k)) || k;
   const when = iso => { const d = new Date(iso); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') };
   // A friend card; every friend-supplied string goes in as a text node.
   function friendCard(A, f, actions) {
     const top = Object.entries(f.fieldXP).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, x]) => fieldName(A, k) + ' ' + x);
     return h('div', { class: 'friend', style: 'border-left-color:' + MA.friends.colorOf(f.id) },
-      avatar(f.avatar),
+      avatar(f),
       h('div', { class: 'friend-body' },
         h('strong', { class: 'nick' }, f.nick), f.title ? h('span', { class: 'title' }, " '" + A.map.game.titleLabel(f.title) + "'") : null,
         h('small', null, 'Lv ' + f.level + ' · ' + f.totalXP + ' XP · ' + tr(`완주 ${f.cleared.length}권 · 갱신 `, `Cleared: ${f.cleared.length} · Updated `) + when(f.updatedAt)),
@@ -433,10 +438,9 @@ MA.ui = (() => {
       heading(tr('친구', 'Friends')),
       MA.accounts.panel(A),
       h('h3', null, tr('내 프로필', 'My profile')),
-      MA.accounts.access().kind === 'server' ? null : h('div', { class: 'row' }, avatar(pr.avatar),
+      MA.accounts.access().kind === 'server' ? null : h('div', { class: 'row' }, avatar(A.progress),
         h('label', { for: 'nickInput' }, tr('기기 이름','Local display name')),
         h('input', { id: 'nickInput', type: 'text', maxlength: '20', value: pr.nick, autocomplete: 'off', onchange: e => A.setProfile({ nick: e.target.value }) })),
-      h('div', { class: 'avatars', role: 'group', 'aria-label': tr('아바타', 'Avatar') }, MA.friends.AVATARS.map((a, i) => h('button', { class: 'avatar-btn', type: 'button', title: avatarName(a), 'aria-label': avatarName(a), 'aria-pressed': String(i === pr.avatar), onclick: () => A.setProfile({ avatar: i }) }, avatar(i, 2)))),
       fs.length ? h('h3', null, tr('기존 기기 친구','Saved local friends')) : null,
       fs.length ? fs.map(f => friendCard(A, f, h('div', { class: 'row' },
         h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: MA.friends.shown(A.progress, f.id), 'data-friend-toggle': f.id, onchange: e => A.showFriend(f.id, e.target.checked) }), tr('지도에 표시', 'Show on map')),
@@ -458,7 +462,7 @@ MA.ui = (() => {
     const theyNotMe = f.cleared.filter(x => !mineCleared.has(x)), meNotThey = [...mineCleared].filter(x => !theirs.has(x)), together = [...mineReading].filter(x => theirReading.has(x));
     return [
       heading(tr('비교 · ', 'Compare · ') + f.nick),
-      h('div', { class: 'row vs' }, avatar(pr.avatar), h('strong', null, (pr.nick || tr('나', 'Me')) + ' Lv ' + A.map.level.level), h('span', null, ' vs '), avatar(f.avatar), h('strong', null, f.nick + ' Lv ' + f.level)),
+      h('div', { class: 'row vs' }, avatar(A.progress), h('strong', null, (pr.nick || tr('나', 'Me')) + ' Lv ' + A.map.level.level), h('span', null, ' vs '), avatar(f), h('strong', null, f.nick + ' Lv ' + f.level)),
       h('p', null, h('small', null, tr('위 막대: 나 · 아래 막대: ', 'Upper bar: me · Lower bar: ') + f.nick)),
       h('h3', null, tr('분야별 XP', 'XP by field')), keys.length ? keys.map(k => pair(fieldName(A, k), A.map.region(k)?.xp || 0, f.fieldXP[k] || 0)) : h('p', null, tr('아직 둘 다 XP가 없습니다.', 'Neither person has earned XP yet.')),
       h('h3', null, tr('같이 가는 길 · 둘 다 읽는 중', 'Books we are both reading')), together.length ? together.map(x => bookLine(A, x, tr('함께 읽는 중', 'Reading together'))) : h('p', null, tr('없음', 'None')),

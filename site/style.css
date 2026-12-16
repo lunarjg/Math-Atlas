@@ -230,9 +230,6 @@ input[type=text] { font: inherit; color: var(--ink); background: var(--paper2); 
 .friend-body small { display: block; opacity: .85 }
 .friend .nick { font: 1.00000rem/1.4 var(--bold); word-break: break-all }
 .avatar { image-rendering: pixelated; flex: none; display: block }
-.avatars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: 6px 0 }
-.avatar-btn { min-height: 44px; border: 2px solid var(--shade); background: var(--paper2); cursor: pointer; display: grid; place-items: center; padding: 2px }
-.avatar-btn[aria-pressed=true] { border-color: var(--accent); background: var(--paper) }
 .toggle { display: inline-flex; gap: 4px; align-items: center; min-height: 44px }
 .toggle input { width: 20px; height: 20px; accent-color: var(--accent) }
 .ranking li.me { color: var(--accent) }
