@@ -1,5 +1,10 @@
 > [ROADMAP.md](ROADMAP.md)에서 다음 작업을 고른다. 구현 PR에는 검증이 끝난 항목을 로드맵에서 삭제하는 변경도 포함한다. 이 문서에는 변경 내용과 검증 근거를 남긴다.
 
+## 보스 탭 XP 표시 (R4)
+
+- 지도와 같은 총 XP를 보여 주고, 그 안에 포함된 보스 보상을 괄호에 표시한다. 골드와 다이아는 별도 줄에 표시한다. 저장과 보상 계산은 그대로다.
+- `node site/tests/battles.test.cjs`와 `node site/tests/dungeon.test.cjs` 통과. 모바일 Chromium에서 일반전 직후 15 XP 중 보스 0 XP, 필드 보스 첫 승리와 재도전 후 115 XP 중 보스 100 XP를 확인했다. 같은 저장을 새로고침한 뒤 영어 표시도 확인했다.
+
 ## English for prob-intro and combinatorics (2026-12-13)
 
 - Draft PRs #40 (prob-intro, 175) and #41 (combinatorics, 140) merged together. Both were
