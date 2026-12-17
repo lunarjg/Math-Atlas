@@ -253,15 +253,19 @@ MA.challenge = (() => {
     return {...question, choices};
   }
   // Turn numbers distinguish a stale click from a later legitimate retry of the same ID.
-  function submitChapter(state, turn, input) {
+  function submitChapter(state, turn, input, request=null) {
     if (state.status !== 'active' || turn !== state.turn || typeof input !== 'string' || !input.trim()) return state;
     let [question, ...queue] = state.queue;
     const hit = grade(question, input);
     // A missed question goes to the back of the queue.
     if (!hit) queue.push(reshuffle(question));
-    const monsterHP = state.monsterHP - Number(hit), playerHP = state.playerHP - Number(!hit);
+    const monsterHP = state.monsterHP - Number(hit);
+    const {playerHP,skills,...effect}=state.skills ? MA.combat.effects(state,hit,request,Number(!hit))
+      : {playerHP:state.playerHP-Number(!hit),loss:Number(!hit)};
+    const outcome=hit?'correct':'wrong';
     const status = playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active';
-    return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome: hit ? 'correct' : 'wrong', status };
+    return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome, status, skills,
+      last:{outcome,damage:Number(hit),...effect} };
   }
   // Coast generators group variations by exercise (including omitted unit coefficients).
   // Other banks can contain many unrelated exercises in one topic.

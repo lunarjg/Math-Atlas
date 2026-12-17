@@ -74,7 +74,7 @@ const {chromium} = require('playwright');
     assert.equal(await news.getAttribute('data-unread'),'true');
     await news.tap();
     await page.waitForSelector('.news-entry');
-    assert.equal(await page.locator('.news-entry').count(),5);
+    assert.equal(await page.locator('.news-entry').count(),6);
     await shot('notes');
     await page.click('.news-entry button');
     await page.waitForSelector('#folioRegion');

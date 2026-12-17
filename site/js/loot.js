@@ -44,6 +44,9 @@ MA.loot = (() => {
     if (owned.includes(item)) return {progress:p,item,duplicate:true};
     return {progress:{...p,weapons:[...owned.filter(w=>!w.kind).map(w=>w.id),item.id]},item};
   }
+  // Rarity reflects the existing chance per eligible win. It never changes the roll.
+  const grade = item => [5,3,1,0.5].filter(limit=>item.chance<=limit).length;
+  const gradeName = n => MA.lang.t(...[['일반','Common'],['고급','Fine'],['희귀','Rare'],['영웅','Epic'],['전설','Legendary']][n]);
   const label = MA.relics.label;
   const stats = item => label(item)+' · '+MA.lang.t('공격력 +','ATK +')+item.attack;
   function hint(cat,source) {
@@ -53,7 +56,7 @@ MA.loot = (() => {
   function announce(drop) {
     if (!drop.item) return null;
     return MA.ui.h('p',{class:'loot-drop'},MA.sprites.icon(drop.item),drop.duplicate ? MA.lang.t('이미 보유 중 · ','Already owned · ') :
-      MA.lang.t('무기 획득! 장비에서 착용 · ','Weapon found! Equip at home · '),stats(drop.item));
+      MA.lang.t('무기 획득! 장비에서 착용 · ','Weapon found! Equip at home · '),gradeName(grade(drop.item))+' · '+stats(drop.item));
   }
 
   // Build the reveal only for new items, after the caller has saved the roll.
@@ -61,7 +64,7 @@ MA.loot = (() => {
     const items=[drop.duplicate ? null : drop.item,regional].filter(Boolean);
     return {items,message:[message,announce(drop),regional ?
       MA.ui.h('p',{class:'relic-prize'},MA.sprites.icon(regional),
-        MA.lang.t('지역 드롭 · ','Regional drop · ')+label(regional)+' · '+regional.chance+'%') : null]};
+        MA.lang.t('지역 드롭 · ','Regional drop · ')+gradeName(grade(regional))+' · '+label(regional)+' · '+regional.chance+'%') : null]};
   }
   function draw(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.weapon(item),x-2*scale,y-5*scale,21*scale,21*scale);
@@ -69,5 +72,5 @@ MA.loot = (() => {
   function drawArmor(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
-  return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, prize, draw};
+  return {grade,gradeName,drawArmor, catalog, inventory, equipped, roll, label, stats, hint, prize, draw};
 })();

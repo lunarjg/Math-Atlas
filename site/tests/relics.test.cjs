@@ -83,3 +83,58 @@ const open=cat.categories.filter(f=>cat.books.some(b=>b.primary===f.key&&b.stage
 console.log('PASS 5451 residents, 36 reachable monster variants, 65 bosses, 72 regional drops and ledger isolation');
 console.log('Currently accessible weapon sources:',open.length,'chapter fields,',report.fields.filter(f=>f.covered).length,
   'field bosses,',report.continents.filter(a=>a.covered).length,'region bosses, 36 regional weapons');
+
+// v0.3. Never change the answer ledger or shorten the first clear with a skill.
+{
+  const C=MA.challenge, K=MA.combat;
+  const gear=[...L.catalog(cat).values(),...R.sets(cat).flatMap(set=>set.rewards)];
+  assert.deepEqual(new Set(gear.map(L.grade)),new Set([0,1,2,3,4]));
+  const weapons=gear.filter(i=>i.kind!=='armor');
+  assert.deepEqual(new Set(weapons.map(K.weaponSkill)),new Set(['ward','drain','gamble']));
+  const run=(seed,level=1,weapon=null)=>K.prepareSkills(C.startChapter(C.draw('stewart',1)),level,weapon,{kind:'monster',seed});
+  const act=(s,hit,skill)=>C.submitChapter(s,s.turn,hit?s.queue[0].answer:'wrong',skill);
+  const slime=run(0);
+  assert.deepEqual(K.available(slime),['brace']);
+  assert.equal(C.submitChapter(slime,0,'','brace'),slime);
+  assert.equal(act(slime,false,'mend').skills.spent,false);
+  const braced=act(slime,false,'brace');
+  assert.equal(braced.playerHP,4);
+  assert.equal(braced.monsterHP,5);
+  assert.equal(C.submitChapter(braced,0,'wrong','brace'),braced);
+  assert.equal(act(braced,false,'brace').playerHP,3);
+  const bloom=act(act(act(slime,false),true),true);
+  assert.equal(bloom.playerHP,4);
+  assert.equal(bloom.last.bloom,true);
+  const spikes=act(act(act(run(1),true),true),true);
+  assert.equal(act(spikes,false).last.loss,2);
+  const bat=act(run(2),true);
+  assert.equal(K.danger(bat),true);
+  assert.equal(act(bat,false,'brace').last.loss,1);
+  assert.equal(K.danger(act(bat,true)),false);
+  const ambush=act(act(run(3),true),true);
+  assert.equal(act(ambush,false).last.loss,2);
+  assert.equal(act(ambush,false).skills.streak,0);
+  const recover=act(act(run(1,2),false),true,'mend');
+  assert.equal(recover.playerHP,4);
+  assert.equal(recover.last.healed,1);
+  const tome=L.catalog(cat).get('chapter.calculus');
+  const ward=act(act(run(2,2,tome),true),false,'ward');
+  assert.equal(ward.last.loss,0);
+  assert.equal(ward.monsterHP,4);
+  let boosted=act(run(1,4),false);
+  for(let i=0;i<3;i++)boosted=act(boosted,true);
+  assert.equal(boosted.last.rhythm,true);
+  assert.equal(boosted.playerHP,4);
+  assert.equal(boosted.monsterHP,2);
+  for(const w of weapons){
+    const first=run(0,1,w), skill=K.weaponSkill(w);
+    assert.ok(K.available(first).includes(skill));
+    let state=act(first,false,skill);
+    assert.equal(state.last.loss,skill==='gamble'?2:0);
+    assert.equal(K.available(state).length,0);
+    while(state.status==='active')state=act(state,true);
+    assert.equal(state.turn,6);
+    assert.equal(state.status,'victory');
+  }
+  console.log('PASS monster traits, ability unlocks, every weapon, requeues and all five drop grades');
+}

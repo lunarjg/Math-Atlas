@@ -174,7 +174,7 @@ MA.dungeon = (() => {
         ctx.font='bold 12px monospace';ctx.textAlign='center';
         ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.fillStyle='#fff7b0';
         const y=Math.round(24-u*12);
-        const label = a.amount ? '-'+a.amount : '+1 ◆';
+        const label = a.amount ? '-'+a.amount : MA.lang.t('방어','BLOCK');
         ctx.strokeText(label,target,y);ctx.fillText(label,target,y);
       }
     }
