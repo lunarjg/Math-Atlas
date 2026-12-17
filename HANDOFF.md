@@ -1,5 +1,13 @@
 > [ROADMAP.md](ROADMAP.md)에서 다음 작업을 고른다. 구현 PR에는 검증이 끝난 항목을 로드맵에서 삭제하는 변경도 포함한다. 이 문서에는 변경 내용과 검증 근거를 남긴다.
 
+## v0.4 · 탐험
+
+- [지도](docs/exploration/map.png) · [상대 선택](docs/exploration/encounter.png) · [엘리트 전투](docs/exploration/elite.png) · [재접속 후 정복 지형](docs/exploration/restored.png)
+- 탐험 지도에서 몬스터를 누르거나 분야 안내에서 ‘몬스터 선택’을 연다. 해당 분야에서 지금 전투가 가능한 장을 종류별로 하나씩, 최대 4종까지 보여 준다. 미완료 장을 우선하며 교재와 장, 특성, 보상, 보유 여부를 표시한다. 지도를 멀리 축소하거나 책까지 확대하면 분야 안내로 진입할 수 있다.
+- 시험 수치로 일반은 내 HP 4, 엘리트는 HP 2에 챕터 무기 확률 2배를 적용했다. 미적분학은 5%와 10%다. 지역 장비와 보스 드롭은 그대로다. 첫 승리는 기존 챕터 보상을 한 번 지급하고 재도전은 장비만 추첨한다. 엘리트는 금빛 문양으로 표시한다.
+- 기존 분야 보스 승리 기록으로 지형에 초록빛과 금색 테두리를 입힌다. 별도 저장 필드를 추가하지 않았다. 지역별 규칙과 다단계 보스는 다음 작업이다.
+- 로컬 HTTP와 Chromium에서 encounters, dungeon, skills, loot, armory, field-guide, progress-tabs, site(63개 검사) 통과. 390×844 임시 게스트로 미적분학 밤날개 일반 퇴장 → 엘리트 패배 → 재시도 정답 5개 → 25 XP와 50골드를 확인했다. 지형은 테스트용 미적분학 보스 승리 기록을 주입해 새로고침 전후 색상 변화를 비교했다. 별도 영어 다크 모드에서 키보드 진입과 320px 너비를 확인했다. Node에서 relics, combat, battles, world 통과.
+
 ## 튜토리얼 장비 아이콘
 
 - [장비 10종 미리보기](docs/field-guide/tutorial-gear.png) · [모바일 도감](docs/field-guide/tutorial-guide.png) · [획득 화면](docs/field-guide/tutorial-drop.png)

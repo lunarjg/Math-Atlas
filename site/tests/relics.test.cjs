@@ -138,3 +138,32 @@ console.log('Currently accessible weapon sources:',open.length,'chapter fields,'
   }
   console.log('PASS monster traits, ability unlocks, every weapon, requeues and all five drop grades');
 }
+
+// The encounter picker uses actual, currently reachable chapters in this field.
+{
+  const progress=G.empty();
+  const app={cat,progress,map:G.summarize(cat,progress)};
+  const region='calculus',source='chapter.'+region;
+  const choices=E.encounters(app,region);
+  assert.equal(new Set(choices.map(c=>c.enemy.id)).size,4);
+  assert.ok(choices.every(c=>c.book.primary===region && !c.replay && MA.challenge.ready(c.book.id,c.stage.n)));
+  assert.deepEqual(E.encounters(app,'basic-analysis'),[]);
+  for(const b of cat.books.filter(b=>b.primary===region)) {
+    progress.cleared[b.id]=Object.fromEntries(b.stages.map(s=>[s.n,s.xp]));
+  }
+  app.map=G.summarize(cat,progress);
+  const replay=E.encounters(app,region);
+  assert.equal(replay.length,4);
+  assert.ok(replay.every(c=>c.replay));
+  const item=L.catalog(cat).get(source);
+  assert.equal(item.chance,5);
+  assert.equal(L.roll(cat,progress,source,()=>.05).item,undefined);
+  assert.equal(L.roll(cat,progress,source,()=>.1,true).item,undefined);
+  const drop=L.roll(cat,progress,source,()=>.099,true);
+  assert.equal(drop.item,item);
+  assert.equal(L.roll(cat,drop.progress,source,()=>0,true).duplicate,true);
+  assert.deepEqual(drop.progress.weapons,[source]);
+  assert.equal(L.roll(cat,progress,'field.calculus',()=>.1,true).item,undefined);
+  assert.deepEqual(B.wallet(cat,progress),B.wallet(cat,drop.progress));
+  console.log('PASS field encounters, replay-only routes and elite chapter odds');
+}

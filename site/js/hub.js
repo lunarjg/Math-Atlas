@@ -600,5 +600,5 @@ MA.hub = (() => {
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
         go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')))));
   }
-  return {render,trophy};
+  return {render,trophy,portrait};
 })();

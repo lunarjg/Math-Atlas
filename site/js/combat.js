@@ -86,8 +86,9 @@ MA.combat = (() => {
     if (['harp','orb','star','crescent','bow','trident'].includes(item.shape)) return 'drain';
     return 'gamble';
   }
+  const monsterTrait=enemy=>enemy?.kind==='monster' ? ['bloom','thorns','dive','ambush'][enemy.seed] : null;
   function prepareSkills(state,level,item,enemy) {
-    const trait=enemy?.kind==='monster' ? ['bloom','thorns','dive','ambush'][enemy.seed] : null;
+    const trait=monsterTrait(enemy);
     return {...state, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP, skills:{level,trait,weapon:weaponSkill(item),spent:false,streak:0}};
   }
   function available(s) {
@@ -174,5 +175,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {unlocks,weaponSkill,prepareSkills,available,danger,effects,fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,choose,resolve,tick,victoryReward};
+  return {unlocks,weaponSkill,monsterTrait,prepareSkills,available,danger,effects,fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,choose,resolve,tick,victoryReward};
 })();

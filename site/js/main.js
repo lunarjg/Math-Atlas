@@ -463,7 +463,7 @@
     }
     return true;
   }
-  async function toggleStage(id, n, on, replay = false) {
+  async function toggleStage(id, n, on, replay = false, elite = false) {
     if (!A.map.canRead(id)) return;
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
@@ -474,14 +474,14 @@
         const first = !replay && !(n in (A.progress.cleared[id] || {}));
         if (!A.map.canRead(id)) return t('잠긴 지역','Region locked');
         const earned = first ? game.clearStage(A.progress, b, n) : A.progress;
-        const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary);
+        const drop = MA.loot.roll(A.cat, earned, 'chapter.' + b.primary, Math.random, elite);
         const regional=MA.relics.roll(A.cat,drop.progress,b.primary);
         if (regional.progress !== A.progress && !setProgress(regional.progress, {battleUnlocks}))
           return t('저장 충돌 · 보상이 반영되지 않았어요.', 'Save conflict. Rewards were not recorded.');
         const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
         return MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
-      }, replay);
+      }, replay, elite);
       return;
     }
     const funded=()=>!MA.challenge.ready(id,n) || A.map.wallet.gold>=MA.bosses.chapterGold;
@@ -589,6 +589,11 @@
   const hooks = {
     onTap(hit, road, p) {
       ui.hideTip();
+      if (hit.hunt) {
+        if (A.map.unexploredLand(hit.hunt)) return;
+        rememberContinent(province(hit.hunt)?.area);
+        return ui.openHunt(A,hit.hunt);
+      }
       if (hit.fieldLabel && A.map.unexploredLand(hit.fieldLabel)) return openField(hit.fieldLabel,{fly:true});
       if (hit.fieldLabel) {
         closePanel();
@@ -608,6 +613,8 @@
       else closePanel();
     },
     onHover(hit, road, p) {
+      if (hit.hunt) return ui.tip([h('b',null,MA.lang.field(A.map.region(hit.hunt))),
+        h('div',null,t('몬스터 선택 · 일반 / 엘리트','Choose an opponent · Normal / Elite'))],p[0],p[1]);
       if (hit.book) { const b = A.map.books.get(hit.book); ui.tip([h('b', null, b.title), h('div', null, [b.author, ui.STATUS[b.status], b.scored ? b.earnedXP + '/' + b.totalXP + ' XP' : ''].filter(Boolean).join(' · '))], p[0], p[1]) }
       else if (road) ui.tip(roadTip(road), p[0], p[1]);
       else ui.hideTip();
