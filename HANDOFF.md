@@ -1,3 +1,5 @@
+> [ROADMAP.md](ROADMAP.md)에서 다음 작업을 고른다. 구현 PR에는 검증이 끝난 항목을 로드맵에서 삭제하는 변경도 포함한다. 이 문서에는 변경 내용과 검증 근거를 남긴다.
+
 ## English for prob-intro and combinatorics (2026-12-13)
 
 - Draft PRs #40 (prob-intro, 175) and #41 (combinatorics, 140) merged together. Both were

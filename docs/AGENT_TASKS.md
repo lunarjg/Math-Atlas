@@ -2,7 +2,7 @@
 
 Updated: 2026-12-10. Owner: lunarjg. Base branch: development.
 Baseline inspected: daf2fdbfcbeaf9ac9b441189efc33e20852c201b.
-This document records the user's approved direction and ChatGPT's proposed implementation requirements. It is a queue of tasks, not evidence that any task is implemented. HANDOFF.md remains the implementation status log.
+**Historical design notes.** Use the [current roadmap](../ROADMAP.md) to choose work and the [handoff](../HANDOFF.md) for implementation history. Earlier proposals below may have been superseded.
 
 ## Collaboration protocol (Codex / Claude Code / ChatGPT)
 - Codex and Claude Code implement; ChatGPT assists with design, mathematical validation, independent review and debugging. Human owner decides scope.
@@ -10,26 +10,6 @@ This document records the user's approved direction and ChatGPT's proposed imple
 - Do not change existing progress IDs or delete saved XP; retain offline file:// operation, GitHub Pages, Node server, Korean/English settings, light/dark themes, mobile usability and synthetic-only tests. Keep generated catalog in sync with data/ and build.py; do not edit generated files alone.
 - For each task report: scope, changed files, commit/PR, exact test commands and outcomes, remaining limitations, compatibility and migration decisions. Update HANDOFF.md with factual status; mark a task complete only after verification. No secrets, real accounts, private user data or raw downloaded cover files in git.
 - Shared design rules below are the approved direction; concrete implementation proposals can be adjusted with explanation. Do not claim live features are deployed unless independently checked.
-
-## Queue (execute in order where dependencies require it)
-
-| ID | Priority | Task | Initial status |
-|---|---|---|---|
-| 01 | P0 | CI and deploy gate | Pending |
-| 02 | P0 | Offline KaTeX | Pending |
-| 03 | P0 | Reusable topic-based banks | Pending |
-| 04 | P1 | Uniform 32×44 pixel covers | Pending |
-| 05 | P1 | Shorter friend codes and links | Pending |
-| 06 | P1 | Public account server | Pending |
-| 07 | P1 | Progress sync and integrity | Design first |
-| 08 | P1 | Shared library study mode | Planned |
-| 09 | P1 | Academic progression | Planned |
-| 10 | P1 | Advanced mathematics banks | Pending 02/03 |
-| 11 | P2 | Combinatorics fields | Planned |
-| 12 | P2 | Map performance | Planned |
-| 13 | P3 | Mac/mobile integration | Long term |
-
-Tasks 02–05 may proceed in isolated worktrees after 01 is established; coordinate overlapping ui.js, tests and packaging changes. Public hosting and server-backed short links require owner-approved hosting; offline code compression does not.
 
 ## Task 01 — CI and deployment gate
 Prompt: improve CI without adding game features.
