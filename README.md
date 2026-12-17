@@ -3,6 +3,8 @@
 전공 수학 교재를 따라 탐험하는 학습 게임입니다. 장별 도전에 성공하면 XP를 얻고,
 지도의 길을 따라 다음 교재를 찾을 수 있습니다.
 
+[개발 로드맵과 남은 작업](ROADMAP.md) · [개발 인계 기록](HANDOFF.md)
+
 ## Play and deploy
 
 Run `node tools/vendor_katex.mjs` once while online to prepare the pinned local math assets and
