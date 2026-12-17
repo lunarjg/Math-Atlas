@@ -266,13 +266,20 @@ MA.sprites = (() => {
   }
   // Inventory icon: the item's 24×24 pixel art when it has one and it has loaded, else the
   // drawn icon. Worn gear and battle overlays keep using weapon() and armor() above.
-  function icon(item) {
+  function icon(item,hidden=false) {
     const el=MA.ui.h('canvas',{width:24,height:24,class:'armor-icon','aria-hidden':'true','data-item':item.id});
     const g=el.getContext('2d');
     g.imageSmoothingEnabled=false;
     const draw=(img,pixel)=>{
       g.clearRect(0,0,24,24);
       g.drawImage(img,Math.floor((24-img.width)/2),Math.floor((24-img.height)/2));
+      // Mask both the procedural fallback and the asynchronously loaded sprite.
+      if(hidden) {
+        g.globalCompositeOperation='source-in';
+        g.fillStyle='#100f1e';
+        g.fillRect(0,0,24,24);
+        g.globalCompositeOperation='source-over';
+      }
       el.dataset.pixel=String(pixel);
     };
     const png=MA.pixelArt.gear(item.id,img=>draw(img,true));

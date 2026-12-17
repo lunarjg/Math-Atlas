@@ -300,28 +300,44 @@ MA.hub = (() => {
       target?.scrollIntoView({block:'center'});
     });
   }
-  function collection(A) {
-    const owned=new Set([...MA.loot.inventory(A.cat,A.progress),...MA.bosses.account(A.cat,A.progress).owned].map(i=>i.id));
+  function collectionRow(A,set,title,items) {
+    const detail=h('div',{class:'collection-detail','aria-live':'polite'});
+    const count=MA.relics.count(set,A.progress);
+    let have=0;
+    const cells=items.map(item=>{
+      const gear=MA.loot.preview(item,A.progress);
+      if(gear.have) have++;
+      const source=item.id.startsWith('continent.') ? t('대륙 보스','Continent boss') :
+        item.id.startsWith('field.') ? t('분야 보스','Field boss') :
+        item.need>count ? t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters') :
+        t('챕터 승리','Chapter victory');
+      const how=[gear.have?t('보유 중','Owned'):gear.rarity,source,item.chance+'%'].join(' · ');
+      return h('button',{type:'button',class:'collection-cell','data-item':item.id,
+        'data-owned':String(gear.have),'aria-label':gear.name+' · '+how,
+        onclick:()=>detail.replaceChildren(h('strong',null,gear.text),' · '+how,
+          ...(gear.have?[skillHelp(item)]:[]),sourceLink(A,set,item))},gear.icon());
+    });
+    return h('details',{class:'collection-area','data-area':set.area.key},
+      h('summary',null,title,h('strong',null,have+'/'+items.length)),
+      h('div',{class:'collection-grid'},cells),detail);
+  }
+  function fieldCollection(A,key) {
+    const set=MA.relics.sets(A.cat).find(s=>s.area.fields.includes(key));
+    if(!set) return null;
     const weapons=MA.loot.catalog(A.cat);
-    const detail=h('p',{class:'collection-detail','aria-live':'polite'});
-    function how(item,count) {
-      if (owned.has(item.id)) return t('보유 중','Owned');
-      if (item.id.startsWith('continent.')) return t('대륙 보스 승리마다 ','Each continent boss win · ')+item.chance+'%';
-      return item.need>count ? t('이 지역 챕터 '+(item.need-count)+'장 더 클리어','Clear '+(item.need-count)+' more chapters here')
-        : t('이 지역 챕터 승리마다 ','Each chapter win here · ')+item.chance+'%';
-    }
+    return h('div',{class:'field-collection'},
+      collectionRow(A,set,t('분야 무기','Field weapons'),[weapons.get('chapter.'+key),weapons.get('field.'+key)]),
+      ...['weapon','armor'].map(kind=>collectionRow(A,set,kind==='weapon'?t('지역 공용 무기','Regional weapons'):t('지역 공용 방어구','Regional armor'),
+        set.rewards.filter(i=>i.kind===kind))));
+  }
+  function collection(A) {
+    const weapons=MA.loot.catalog(A.cat);
     // Only regions the player has reached; sealed regions stay unlisted.
     const rows=MA.relics.sets(A.cat).filter(set=>set.area.fields.some(f=>!A.map.unexploredLand(f))).map(set=>{
-      const count=MA.relics.count(set,A.progress);
       const items=[...set.rewards,weapons.get('continent.'+set.area.key)].filter(Boolean);
-      const have=items.filter(i=>owned.has(i.id)).length;
-      return h('details',{class:'collection-area','data-area':set.area.key},
-        h('summary',null,itemName(set.area),h('strong',null,have+'/'+items.length)),
-        h('div',{class:'collection-grid'},items.map(item=>h('button',{type:'button',class:'collection-cell',
-          'data-item':item.id,'data-owned':String(owned.has(item.id)),'aria-label':MA.relics.label(item)+' · '+how(item,count),
-          onclick:()=>detail.replaceChildren(h('strong',null,MA.relics.label(item)),' · '+how(item,count),skillHelp(item),sourceLink(A,set,item))},MA.sprites.icon(item)))));
+      return collectionRow(A,set,itemName(set.area),items);
     });
-    return h('section',{class:'collection',id:'gearCollection'},h('h3',null,t('지역 수집','Regional collection')),...rows,detail);
+    return h('section',{class:'collection',id:'gearCollection'},h('h3',null,t('지역 수집','Regional collection')),...rows);
   }
   // Drawn art first; the encounter's pixel art replaces it as soon as it has loaded.
   function portrait(enemy) {
@@ -336,9 +352,10 @@ MA.hub = (() => {
     return face;
   }
   function trophy(A,enemy,item) {
+    const gear=MA.loot.preview(item,A.progress);
     return h('div',{class:'enemy-trophy'},portrait(enemy),
-      h('div',null,h('strong',null,MA.bestiary.name(enemy)),h('small',null,MA.loot.hint(A.cat,item.id)),skillHelp(item)),
-      MA.sprites.icon(item));
+      h('div',null,h('strong',null,MA.bestiary.name(enemy)),h('small',null,MA.loot.hint(A.cat,item.id,A.progress)),gear.have && skillHelp(item)),
+      gear.icon());
   }
   function folio(A) {
     const sets=MA.relics.sets(A.cat);
@@ -364,20 +381,20 @@ MA.hub = (() => {
         if(!drops) {
           const detail=h('div',{class:'relic-detail','aria-live':'polite'});
           const choices=set.rewards.map(item=>{
-            const have=owned.has(item.id);
+            const gear=MA.loot.preview(item,A.progress), have=gear.have;
             const btn=h('button',{class:'relic-cell',type:'button','data-relic':item.id,
-              'aria-label':MA.relics.label(item),'data-owned':String(have),onclick:()=>pick(item)},
-              MA.sprites.icon(item),h('small',null,(have?'✓ ':'')+item.chance+'%'));
+              'aria-label':[gear.name,gear.rarity,item.chance+'%'].join(' · '),'data-owned':String(have),onclick:()=>pick(item)},
+              gear.icon(),h('small',null,(have?'✓ ':'')+item.chance+'%'));
             return btn;
           });
           function pick(item) {
             choices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.relic===item.id)));
-            detail.replaceChildren(MA.sprites.icon(item),h('div',null,
-              h('strong',null,MA.relics.label(item)),h('small',null,
-                item.kind==='armor'?mitigation(item):t('공격력 +','ATK +')+item.attack),
+            const gear=MA.loot.preview(item,A.progress);
+            detail.replaceChildren(gear.icon(),h('div',null,
+              h('strong',null,gear.text),!gear.have && h('small',null,gear.rarity+' · '+item.chance+'%'),
               h('small',null,owned.has(item.id)?t('보유 중 · 장비에서 장착','Owned · Equip in Equipment'):
                 item.need>count ? t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters') :
-                t('챕터 승리마다 ','Each chapter win · ')+item.chance+'%'),skillHelp(item),sourceLink(A,set,item)));
+                t('챕터 승리 시 획득 가능','Drops on chapter wins')),gear.have && skillHelp(item),sourceLink(A,set,item)));
           }
           pick(set.rewards.find(i=>!owned.has(i.id))||set.rewards.at(-1));
           body.replaceChildren(residents,h('h3',null,t('지역 보상','Region rewards')+' · '+set.rewards.filter(i=>owned.has(i.id)).length+'/8'),
@@ -389,9 +406,10 @@ MA.hub = (() => {
           for(const field of set.area.fields) {
             const item=items.get('chapter.'+field);
             const playable=!A.map.unexploredLand(field)&&set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
-            rows.push(h('h3',null,itemName(item.region)),h('div',{class:'relic-detail'},MA.sprites.icon(item),
-              h('div',null,h('strong',null,MA.loot.stats(item)),h('small',null,
-                (owned.has(item.id)?'✓ ':'')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))),skillHelp(item),sourceLink(A,set,item))));
+            const gear=MA.loot.preview(item,A.progress);
+            rows.push(h('h3',null,itemName(item.region)),h('div',{class:'relic-detail'},gear.icon(),
+              h('div',null,h('strong',null,gear.text),h('small',null,
+                (gear.have?'✓ ':gear.rarity+' · ')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))),gear.have && skillHelp(item),sourceLink(A,set,item))));
             rows.push(bossRow('field',field));
           }
           function bossRow(kind,id) {
@@ -408,7 +426,7 @@ MA.hub = (() => {
       }
       render();
       return [h('h2',{tabindex:'-1'},t('탐험 도감','Field guide')),
-        h('div',{class:'folio-heading'},menu,h('strong',null,t('장비 ','Gear ')+owned.size+'/'+(items.size+sets.length*8+MA.bosses.offers.length))),
+        h('div',{class:'folio-heading'},menu,h('strong',null,t('장비 ','Gear ')+MA.loot.collectionCount(A.cat,A.progress))),
         h('div',{class:'folio-tabs'},tabs),body];
     },true);
   }
@@ -600,5 +618,5 @@ MA.hub = (() => {
         go('hubExplore','compass',t('탐험','Explore'),()=>A.showHub(false)),
         go('hubLibrary','shelf',t('도서관','Library'),open('btnLibrary')))));
   }
-  return {render,trophy,portrait};
+  return {render,trophy,portrait,fieldCollection};
 })();

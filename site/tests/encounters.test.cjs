@@ -37,6 +37,8 @@ const answer=require('./answer-turn.cjs');
     const bat='monster.tutorial.2';
     await tap('[data-hunt="'+bat+'"]');
     assert.match(await page.innerText('.hunt-trait'),/급강하/);
+    assert.match(await page.innerText('.hunt-loot'),/무기 \?\?\? · 고급/);
+    assert.doesNotMatch(await page.innerText('.hunt-loot'),/마도서|공격력/);
     const reward=await page.evaluate(()=>{
       const c=MA.bestiary.encounters(MA.app,'calculus').find(x=>x.enemy.seed===2);
       return [c.stage.xp,MA.bosses.chapterGold];

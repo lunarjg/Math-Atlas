@@ -166,7 +166,7 @@ MA.ui = (() => {
           cat.scope ? h('small', null, tr('범위: ', 'Scope: ') + cat.scope) : null)),
       cat.stages.some(s=>MA.challenge.ready(id,s.n)) ? h('small',{class:'chapter-gold'},
         tr('던전 첫 클리어 · 장별 XP + ','First clear · chapter XP + ')+MA.bosses.chapterGold+tr(' 골드',' Gold')) : null,
-      field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field)) : null,
+      field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field,A.progress)) : null,
       h('div', { class: 'row' },
         b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
         b.playable ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, entryLabel(b.playable) + ' +' + b.playable.xp + ' XP') : null,
@@ -263,6 +263,7 @@ MA.ui = (() => {
       if(!choices.length) return field(A,key);
       const detail=h('section',{class:'hunt-detail','aria-live':'polite'});
       const weapon=MA.loot.catalog(A.cat).get('chapter.'+key);
+      const gear=MA.loot.preview(weapon,A.progress);
       const buttons=choices.map(({enemy},i)=>h('button',{type:'button',class:'relic-cell',
         'data-hunt':enemy.id,onclick:()=>pick(i)},MA.hub.portrait(enemy),h('small',null,MA.bestiary.name(enemy))));
       function pick(i) {
@@ -283,8 +284,8 @@ MA.ui = (() => {
           h('button',{type:'button',class:'px-link',onclick:()=>A.openBook(book.id,{push:true})},book.title+' ›'),
           h('p',null,tr('정답 '+hits+'개','Get '+hits+' correct')+' · '+
             (replay?tr('재도전 · 장비만 획득 가능','Replay · Gear only'):MA.bosses.chapterPrize(stage.xp,true))),
-          h('div',{class:'hunt-loot'},MA.sprites.icon(weapon),MA.loot.stats(weapon),
-            A.progress.weapons?.includes(weapon.id) ? tr('이미 보유','Owned') : null),
+          h('div',{class:'hunt-loot'},gear.icon(),gear.text+' · '+gear.rarity,
+            gear.have ? tr('이미 보유','Owned') : null),
           h('div',{class:'hunt-modes'},start(false),start(true)));
       }
       pick(0);
@@ -321,12 +322,13 @@ MA.ui = (() => {
       view('guide',
         MA.bestiary.encounters(A,key).length ? h('button',{class:'px-btn',type:'button','data-hunt-field':key,
           onclick:()=>openHunt(A,key,true)},tr('몬스터 선택','Choose an opponent')) : null,
+        MA.hub.fieldCollection(A,key),
         r.members.length ? fieldSteps(A, key, r) : h('p', { class: 'notice' }, tr('곧 도착: 이 분야의 책을 고르는 중입니다.', 'Books for this field are being selected.')),
         MA.coast.fields.has(key) ? h('button',{type:'button',class:'px-btn primary','data-practice':key,
           onclick:()=>MA.battleUI.practice(A,key)},tr('연습 전투 · 5문제 / ','Practice · 5 of ')+MA.coast.fields.get(key).size) : null),
       view('boss', MA.battleUI.panel(A, key)),
       view('books',
-        h('p',{class:'drop-hint'}, tr('던전 몬스터 보상 · ', 'Dungeon monster loot · '), MA.loot.hint(A.cat,'chapter.'+key)),
+        h('p',{class:'drop-hint'}, tr('던전 몬스터 보상 · ', 'Dungeon monster loot · '), MA.loot.hint(A.cat,'chapter.'+key,A.progress)),
         r.suggestions.length ? [h('h4', null, r.suggestedByRoad ? tr('다음 추천', 'Recommended next') : tr('여기서 시작하세요', 'Start here')), r.suggestions.map(id => recommendation(A, id, tr('추천', 'Recommended')))] : null,
         rest.length ? [h('h4', null, (r.suggestions.length ? tr('다른 책 ', 'More books ') : tr('이 지역의 책 ', 'Books here ')) + rest.length), rest.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
         others.length ? [h('h4', null, tr('다른 지역에서 걸쳐 온 책', 'Books shared with other regions')), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null),

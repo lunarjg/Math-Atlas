@@ -51,22 +51,53 @@ MA.loot = (() => {
   const gradeName = n => MA.lang.t(...[['일반','Common'],['고급','Fine'],['희귀','Rare'],['영웅','Epic'],['전설','Legendary']][n]);
   const label = MA.relics.label;
   const stats = item => label(item)+' · '+MA.lang.t('공격력 +','ATK +')+item.attack;
-  function hint(cat,source) {
-    const item = catalog(cat).get(source);
-    return MA.lang.t('권장 Lv ','Suggested Lv ')+item.level+' · '+stats(item)+' · '+MA.lang.t('드롭 ','Drop ')+item.chance+'%';
+  // Drop previews use existing inventory IDs, including migrated regional gear.
+  // Shop offers and equipped items never pass through the mystery display.
+  function preview(item,p) {
+    const have=!!(item.kind ? p.relics : p.weapons)?.includes(item.id);
+    const tier=grade(item), rarity=gradeName(tier);
+    const type=item.kind==='armor' ? MA.lang.t('방어구','Armor') : MA.lang.t('무기','Weapon');
+    const name=have ? label(item) : type+' ???';
+    const text=have ? (item.kind==='armor' ? name+MA.lang.t(' · 피해 −',' · Damage −')+item.reduction+'%' : stats(item)) : name;
+    const icon=()=>have ? MA.sprites.icon(item) : MA.ui.h('span',{class:'mystery','aria-hidden':'true','data-tier':String(tier)},
+      MA.sprites.icon(item,true));
+    return {have,name,text,rarity,icon};
   }
-  function announce(drop) {
-    if (!drop.item) return null;
-    return MA.ui.h('p',{class:'loot-drop'},MA.sprites.icon(drop.item),drop.duplicate ? MA.lang.t('이미 보유 중 · ','Already owned · ') :
-      MA.lang.t('무기 획득! 장비에서 착용 · ','Weapon found! Equip at home · '),gradeName(grade(drop.item))+' · '+stats(drop.item));
+  function hint(cat,source,p) {
+    const item=catalog(cat).get(source), gear=preview(item,p);
+    return MA.lang.t('권장 Lv ','Suggested Lv ')+item.level+' · '+gear.text+' · '+gear.rarity+' · '+MA.lang.t('드롭 ','Drop ')+item.chance+'%';
+  }
+  function collectionCount(cat,p) {
+    const have=inventory(cat,p).length+MA.bosses.account(cat,p).owned.length;
+    const total=catalog(cat).size+MA.relics.sets(cat).reduce((n,s)=>n+s.rewards.length,0)+MA.bosses.offers.length;
+    return have+'/'+total;
+  }
+  function discovery(item) {
+    const A=MA.app, h=MA.ui.h, t=MA.lang.t;
+    const armor=item.kind==='armor', slot=armor?'armor':'weapon';
+    const title=item.kind ? t('지역 드롭','Regional drop') : t('무기 획득','Weapon found');
+    const info=armor ? label(item)+t(' · 피해 −',' · Damage −')+item.reduction+'%' : stats(item);
+    const equip=h('button',{type:'button',class:'px-btn','data-equip-drop':item.id,onclick:()=>{
+      if(!preview(item,A.progress).have || A.progress[slot]===item.id) return;
+      const next=armor ? MA.bosses.equip(A.cat,A.progress,item.id) : {...A.progress,weapon:item.id};
+      if(next===A.progress || !A.setProgress(next)) return;
+      for(const button of document.querySelectorAll('#dialogWrap [data-equip-drop]')) {
+        if(button.dataset.slot!==slot) continue;
+        button.disabled=button===equip;
+        button.textContent=button===equip?t('장착 중','Equipped'):t('장착','Equip');
+      }
+    },'data-slot':slot},t('장착','Equip'));
+    return h('div',{class:(item.kind?'relic-prize':'loot-drop')+' discovery'},MA.sprites.icon(item),
+      h('div',null,h('small',null,title+' · '+gradeName(grade(item))),h('div',null,info)),equip);
   }
 
   // Build the reveal only for new items, after the caller has saved the roll.
   function prize(message,drop,regional) {
     const items=[drop.duplicate ? null : drop.item,regional].filter(Boolean);
-    return {items,message:[message,announce(drop),regional ?
-      MA.ui.h('p',{class:'relic-prize'},MA.sprites.icon(regional),
-        MA.lang.t('지역 드롭 · ','Regional drop · ')+gradeName(grade(regional))+' · '+label(regional)+' · '+regional.chance+'%') : null]};
+    const duplicate=drop.duplicate ? MA.ui.h('p',{class:'loot-drop'},MA.lang.t('이미 보유 중 · ','Already owned · ')+label(drop.item)) : null;
+    const record=items.length ? MA.ui.h('small',{class:'discovery-count'},
+      MA.lang.t('자동 보관 완료 · 도감 ','Stored · Collection ')+collectionCount(MA.app.cat,MA.app.progress)) : null;
+    return {items,message:[message,duplicate,record,items.map(discovery)]};
   }
   function draw(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.weapon(item),x-2*scale,y-5*scale,21*scale,21*scale);
@@ -74,5 +105,5 @@ MA.loot = (() => {
   function drawArmor(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
-  return {grade,gradeName,drawArmor, catalog, inventory, equipped, roll, chance, label, stats, hint, prize, draw};
+  return {grade,gradeName,drawArmor, catalog, inventory, equipped, roll, chance, label, stats, preview, hint, prize, draw,collectionCount};
 })();
