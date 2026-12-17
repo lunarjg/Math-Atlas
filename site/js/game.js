@@ -168,7 +168,9 @@ MA.game = (() => {
       const won = b.stages.filter(s => s.n in got), done = won.length, earned = sum(won.map(s => s.xp));
       const status = b.scored && done === b.stages.length ? 'cleared' : done > 0 || p.started[b.id] ? 'in-progress' : 'unexplored';
       const next = status === 'cleared' ? null : b.stages.find(s => !(s.n in got)) || null;
-      books.set(b.id, { id: b.id, title: b.title, author: b.author || '', edition: b.edition || '', categories: b.categories || [], primary: b.primary,
+      // Keep reading order separate from the next dungeon. Pending chapters stay incomplete.
+      const playable = next && b.stages.find(s => !(s.n in got) && MA.challenge?.ready(b.id, s.n)) || null;
+      books.set(b.id, { playable, id: b.id, title: b.title, author: b.author || '', edition: b.edition || '', categories: b.categories || [], primary: b.primary,
         chapters: b.stages.length, totalXP: b.totalXP, scored: b.scored, inCatalog: true, status, done, earnedXP: earned, next, book: b });
       xp += earned;
     }
@@ -188,11 +190,12 @@ MA.game = (() => {
       const open = r.members.filter(id => books.get(id).status === 'unexplored' && books.get(id).scored);
       const by = new Map();
       for (const road of roads) if (road.ahead && open.includes(road.to)) by.set(road.to, Math.min(by.has(road.to) ? by.get(road.to) : 9, kindRank[road.kind]));
-      if (by.size) { r.suggestedByRoad = true; r.suggestions = [...by.keys()].sort((a, b) => cmp([by.get(a), books.get(a).totalXP, a], [by.get(b), books.get(b).totalXP, b])).slice(0, 3) }
-      else {
-        const blocked = id => roads.some(x => x.kind === 'prereq' && x.to === id && books.get(x.from).status !== 'cleared') ? 1 : 0;
-        r.suggestions = open.slice().sort((a, b) => cmp([blocked(a), books.get(a).totalXP, a], [blocked(b), books.get(b).totalXP, b])).slice(0, 3);
-      }
+      const priority = id => {
+        const b=books.get(id);
+        const blocked=roads.some(x=>x.kind==='prereq' && x.to===id && books.get(x.from).status!=='cleared');
+        return [Number(b.playable!==b.book.stages[0]), Number(b.primary!==k.key), by.get(id) ?? (blocked?4:3), b.totalXP, id];
+      };
+      r.suggestions=open.filter(id=>books.get(id).playable).sort((a,b)=>cmp(priority(a),priority(b)));
       return r;
     });
     // Study-time XP is deferred. Retain preview backup metadata, but never award it in this release.
@@ -201,7 +204,10 @@ MA.game = (() => {
     map.game = progression(map, cat, MA.friends ? MA.friends.social(p, map) : []);
     map.unexploredLand = key => map.game.state(key) === 'locked';
     map.canRead = id => books.has(id) && !map.unexploredLand(books.get(id).primary);
-    for (const r of regions) r.suggestions=r.suggestions.filter(map.canRead);
+    for (const r of regions) {
+      r.suggestions=r.suggestions.filter(map.canRead).slice(0,3);
+      r.suggestedByRoad=roads.some(x=>x.ahead && x.to===r.suggestions[0]);
+    }
     map.chartKey = regions.filter(r=>!map.unexploredLand(r.key)).map(r=>r.key).join('|');
     return map;
   }
@@ -334,8 +340,10 @@ MA.game = (() => {
     const members = new Set(r.settled), open = r.settled.filter(id => map.books.get(id).status === 'unexplored' && map.books.get(id).scored);
     const blocked = id => map.roads.some(x => x.kind === 'prereq' && x.to === id && !members.has(x.from) && map.books.get(x.from)?.status !== 'cleared');
     const light = ids => ids.length ? ids.reduce((a, b) => cmp([map.books.get(b).totalXP, b], [map.books.get(a).totalXP, a]) < 0 ? b : a) : null;
-    const playable = open.filter(id=>map.books.get(id).book.stages.some(s=>MA.challenge?.ready(id,s.n)));
-    return light(playable.filter(id => !blocked(id))) ?? light(playable) ?? light(open.filter(id => !blocked(id))) ?? light(open);
+    const playable = open.filter(id=>map.books.get(id).playable);
+    const first = playable.filter(id=>map.books.get(id).playable===map.books.get(id).book.stages[0]);
+    const candidates=first.length ? first : playable;
+    return light(candidates.filter(id => !blocked(id))) ?? light(candidates);
   }
   // New unlocks and quests since the last look. With no record yet (first visit or older data),
   // everything current counts as seen and nothing is announced.

@@ -58,7 +58,7 @@ MA.combat = (() => {
     });
     return Object.freeze({bossId,kind,requiredBooks:Object.freeze(requiredBooks.slice()),
       deck:Object.freeze(deck),questions:Object.freeze(deck),missed:Object.freeze([]),playerHP,bossHP:hp,
-      attack,critChance,critMultiplier,armor,penalty,correctCount:0,index:0,lap:1,status:'active',
+      maxBossHP:hp,tactic:null,tacticLeft:0,attack,critChance,critMultiplier,armor,penalty,correctCount:0,index:0,lap:1,status:'active',
       deadline:now+deck[0].seconds*1000,lastAt:now,last:null});
   }
   const damageTaken = (penalty,armor) => Math.max(1,Math.ceil(penalty*(1-armor)));
@@ -71,6 +71,13 @@ MA.combat = (() => {
     if (lap.length>1 && lap[0].id===lastId) lap.push(lap.shift());
     return lap;
   }
+  // A tactical pause has no live question or deadline. Only the first choice counts.
+  function choose(s, tactic, now) {
+    if (s.status!=='choosing' || !['strike','guard'].includes(tactic)) return s;
+    if (clock(now)<s.lastAt) throw Error('Clock moved backwards');
+    return Object.freeze({...s,status:'active',tactic,tacticLeft:3,lastAt:now,
+      deadline:now+s.questions[s.index].seconds*1000});
+  }
   function resolve(s, questionId, correct, now, random=Math.random) {
     clock(now);
     if (s.status!=='active' || questionId!==s.questions[s.index]?.id) return s;
@@ -78,14 +85,17 @@ MA.combat = (() => {
     if(typeof correct!=='boolean') throw Error('Expected graded answer');
     const timeout=now>=s.deadline;
     const hit=correct&&!timeout;
+    const strike=s.tactic==='strike' && s.tacticLeft>0;
+    const blocked=!hit && s.tactic==='guard' && s.tacticLeft>0;
+    const tacticLeft=blocked ? 0 : Math.max(0,s.tacticLeft-1);
     let critical=false,damage=0,loss=0;
     if(hit) {
       const roll=random();
       if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid random draw');
       critical=roll<s.critChance;
-      damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)));
+      damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)*(strike?1.5:1)));
     } else {
-      loss=damageTaken(s.penalty,s.armor);
+      loss=blocked ? 0 : Math.round(damageTaken(s.penalty,s.armor)*(strike?1.5:1));
     }
     const correctCount=s.correctCount+Number(hit);
     const playerHP=Math.max(0,s.playerHP-loss),bossHP=s.bossHP-damage;
@@ -97,9 +107,11 @@ MA.combat = (() => {
       questions=Object.freeze([...questions,...nextLap(s,missed,questionId)]);
       missed=Object.freeze([]); lap++;
     }
-    return Object.freeze({...s,playerHP,bossHP,index,status,correctCount,questions,missed,lap,
-      deadline:status==='active'?now+questions[index].seconds*1000:null,lastAt:now,
-      last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss})});
+    const pause=status==='active' && s.kind==='field' && s.bossId==='field.calculus' &&
+      !s.tactic && bossHP*2<=s.maxBossHP;
+    return Object.freeze({...s,playerHP,bossHP,index,status:pause?'choosing':status,tacticLeft,correctCount,questions,missed,lap,
+      deadline:status==='active'&&!pause?now+questions[index].seconds*1000:null,lastAt:now,
+      last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss,blocked})});
   }
   function tick(s,now) {
     clock(now);
@@ -111,5 +123,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
+  return {fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,choose,resolve,tick,victoryReward};
 })();

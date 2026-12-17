@@ -51,8 +51,8 @@ for (const b of cat.books) {
     assert.ok(bank.length >= 3);
     bank.forEach(q => prompts.add(q.prompt));
     const round = MA.challenge.draw(b.id, s.n);
-    // A monster asks up to ten questions; a chapter with fewer uses all of its distinct ones.
-    if (bank.length >= 5) assert.ok(round.length >= 5 && round.length <= Math.min(10, bank.length), b.id + '/' + s.n);
+    // Every playable chapter must support a five-question deck after the family cap.
+    if (bank.length >= 5) assert.equal(round.length, 5, b.id + '/' + s.n);
     else assert.equal(round.length, 0);
     assert.equal(new Set(round.map(q => q.id)).size, round.length);
     assert.equal(new Set(round.map(q => q.prompt)).size, round.length);
@@ -77,7 +77,7 @@ for(let seed=1;seed<=40;seed++){
   let state=seed;
   const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
   const a=MA.challenge.draw('df',3,rng);
-  assert.equal(a.length,10);
+  assert.equal(a.length,5);
   assert.equal(new Set(a.map(q=>q.topic)).size,4);
   assert.equal(new Set(MA.challenge.draw('fraleigh',14,rng).map(q=>q.topic)).size,2);
 }
@@ -121,8 +121,8 @@ assert.ok(api.grade(vectorQ,'[1,30,30]'));assert.ok(api.grade(vectorQ,'(01, +30,
 assert.ok(!api.grade(vectorQ,'(1,30,30,0)'));assert.ok(!api.grade(vectorQ,'(1,30,30);alert(1)'));
 assert.ok(api.grade(vectorQ,'（1，30，30）'));
 const emptySet={written:{type:'integer-set'},answer:'{}'};assert.ok(api.grade(emptySet,'∅'));assert.ok(api.grade(emptySet,'{}'));assert.ok(!api.grade(emptySet,''));
-// Twelve questions for a ten-question monster: a recently seen duplicate is the one left out.
-api.registerTopic('test.duplicate',[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>({id:'test.duplicate.q'+i,language:'en',difficulty:1,prompt:i===1?literal+'1':'other '+i,choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
+// Twelve questions for a five-question monster: a recently seen duplicate is the one left out.
+api.registerTopic('test.duplicate',[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>({id:'test.duplicate.q'+i,language:'en',difficulty:1,prompt:i===1?literal+'1':'other '+String.fromCharCode(65+i),choices:['correct','wrong','other'],answerIndex:0,why:'test'})));
 api.assignTopics('fixture',4,['test.duplicate']);
 assert.ok(api.draw('fixture',4,()=>0.1,['test.literal.q1']).every(q=>q.id!=='test.duplicate.q1'));
 const allQuestions=new Map();

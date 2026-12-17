@@ -229,18 +229,17 @@ MA.challenge = (() => {
     }
     return result;
   }
-  // A monster always takes ten correct answers. The deck holds up to ten distinct questions;
-  // a chapter with fewer (at least five) deals its deck again until the monster falls.
-  // Practice rounds pass monsterHP 5.
-  const chapterRules = Object.freeze({ monsterHP: 10, playerHP: 4 });
   const roundSize = 5;
+  const chapterRules = Object.freeze({ monsterHP: roundSize, playerHP: 4 });
+  // Replays use the field's equipped attack. Leave at least two questions per drop roll.
+  const replayHits = attack => Math.max(2, Math.min(4, Math.ceil(48 / attack)));
   const ready = (id,n) => { const c=chapters.get(id+'/'+n); return (c?.pool?.length ?? c?.count ?? 0) >= roundSize };
   function startChapter(questions, { monsterHP = chapterRules.monsterHP, playerHP = chapterRules.playerHP } = {}) {
     if (![monsterHP, playerHP].every(n => Number.isSafeInteger(n) && n > 0) ||
-        questions.length < Math.min(roundSize, monsterHP) ||
+        questions.length < monsterHP ||
         new Set(questions.map(q => q.id)).size !== questions.length ||
         new Set(questions.map(q => q.prompt)).size !== questions.length) throw Error('Invalid chapter deck');
-    return { monsterHP, playerHP, deck: questions.slice(), queue: questions.slice(), lap: 1, turn: 0, status: 'active' };
+    return { monsterHP, playerHP, queue: questions.slice(0, monsterHP), turn: 0, status: 'active' };
   }
   // Never reward memorizing a button position: move the answer to another slot.
   function reshuffle(question) {
@@ -253,12 +252,6 @@ MA.challenge = (() => {
     }
     return {...question, choices};
   }
-  // Deal the deck again in a new order that does not open with the question just answered.
-  function nextLap(deck, lastId) {
-    const lap = shuffled(deck, Math.random).map(reshuffle);
-    if (lap.length > 1 && lap[0].id === lastId) lap.push(lap.shift());
-    return lap;
-  }
   // Turn numbers distinguish a stale click from a later legitimate retry of the same ID.
   function submitChapter(state, turn, input) {
     if (state.status !== 'active' || turn !== state.turn || typeof input !== 'string' || !input.trim()) return state;
@@ -268,9 +261,13 @@ MA.challenge = (() => {
     if (!hit) queue.push(reshuffle(question));
     const monsterHP = state.monsterHP - Number(hit), playerHP = state.playerHP - Number(!hit);
     const status = playerHP === 0 ? 'dead' : monsterHP === 0 ? 'victory' : 'active';
-    let lap = state.lap ?? 1;
-    if (status === 'active' && !queue.length) { queue = nextLap(state.deck ?? [question], question.id); lap++ }
-    return { ...state, monsterHP, playerHP, queue, lap, turn: turn + 1, outcome: hit ? 'correct' : 'wrong', status };
+    return { ...state, monsterHP, playerHP, queue, turn: turn + 1, outcome: hit ? 'correct' : 'wrong', status };
+  }
+  // Coast generators group variations by exercise (including omitted unit coefficients).
+  // Other banks can contain many unrelated exercises in one topic.
+  function family(q) {
+    if (q.topic.startsWith('coast.')) return q.topic;
+    return q.prompt.normalize('NFKC').replace(/\s+/g,'').replace(/[−–]/g,'-').replace(/\d+(?:\.\d+)?/g,'#');
   }
   // Draw least-recently-seen questions first; shared IDs make this work across textbooks.
   // History is a bounded ordered array (oldest first). With an empty history, behavior stays random.
@@ -284,35 +281,37 @@ MA.challenge = (() => {
   function drawPool(m,random,history,practice=false) {
     const rank=new Map(history.slice(-4000).map((q,i)=>[exposureById.get(q)??q,i]));
     const ordered=list=>shuffled(list,random).sort((a,b)=>(rank.get(exposureById.get(a.id))??-1)-(rank.get(exposureById.get(b.id))??-1));
-    const distinct=new Set(m.pool.map(q=>exposureById.get(q.id)??q.id)).size;
-    const count=practice ? roundSize : Math.max(roundSize,Math.min(chapterRules.monsterHP,distinct));
+    const count=roundSize;
     const leaders=ordered(m.groups.map(group=>ordered(group)[0]));
     // When many families compete for five slots, mix formats among equally fresh questions.
-    const chosen=[];
+    const chosen=[], taken=new Set(), kinds=new Set(), counts=new Map();
+    function add(q) {
+      const id=exposureOf(q.id), key=family(q), used=counts.get(key)||0;
+      if (chosen.length===count || taken.has(id) || used>=2) return;
+      chosen.push(q); taken.add(id); kinds.add(kindOf(q)); counts.set(key,used+1);
+    }
     if (leaders.length>count) {
       const fresh=leaders.filter(q=>!rank.has(exposureById.get(q.id)));
       for (const accept of [q=>kindOf(q)==='definition',q=>q.choices.length===2,q=>q.written,q=>q.difficulty===3,q=>q.difficulty===2]) {
         const q=fresh.find(accept);
-        if (q && !chosen.includes(q)) chosen.push(q);
+        if (q) add(q);
       }
     }
     for (const q of leaders) {
       if(chosen.length===count) break;
-      if (!chosen.includes(q) && (practice || !rank.has(exposureById.get(q.id)))) chosen.push(q);
+      if (practice || !rank.has(exposureOf(q.id))) add(q);
     }
     const finish=()=>{
       const round=shuffled(chosen,random).map(q=>({...q,choices:shuffled(q.choices,random)}));
       return practice ? round.sort((a,b)=>a.difficulty-b.difficulty) : round;
     };
     if(chosen.length===count) return finish();
-    const taken=new Set(chosen.map(q=>exposureById.get(q.id))), kinds=new Set(chosen.map(kindOf));
     const rest=ordered(m.pool.filter(q=>!taken.has(exposureById.get(q.id))));
-    const add=q=>{if(chosen.length<count&&!taken.has(exposureById.get(q.id))){chosen.push(q);taken.add(exposureById.get(q.id));kinds.add(kindOf(q))}};
     // Mixing kinds never brings back a recently seen question while unseen ones remain.
     const fresh=rest.filter(q=>!rank.has(exposureById.get(q.id)));
     if(!kinds.has('definition')){const d=fresh.find(q=>kindOf(q)==='definition');if(d)add(d)}
     for(const q of fresh)if(!kinds.has(kindOf(q)))add(q);
-    // Take a second lap across families before a third variant of the same exercise.
+    // Prefer different topics even when their exercise templates differ.
     for(const q of fresh) {
       if(chosen.length===count) break;
       if(chosen.filter(x=>x.topic===q.topic).length<2)add(q);
@@ -322,8 +321,8 @@ MA.challenge = (() => {
   }
   const HISTORY_KEY='math-atlas-question-history-v1';
   let fallbackHistory=[];
-  function drawForPlayer(id,n) {
-    return withHistory(history=>draw(id,n,Math.random,history));
+  function drawForPlayer(id,n,count=roundSize) {
+    return withHistory(history=>draw(id,n,Math.random,history).slice(0,count));
   }
   function practice(topics) {
     const pool=mapping('practice',topics);
@@ -369,6 +368,6 @@ MA.challenge = (() => {
     if (older.length) remember([...older,...local],[]);
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions,
+  return {chapterRules,roundSize,replayHits,family,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions,
     useManifest,ingest,chapterSpecs,hasTopic,question,exposureOf};
 })();

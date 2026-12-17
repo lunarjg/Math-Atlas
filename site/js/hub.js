@@ -399,6 +399,15 @@ MA.hub = (() => {
 
   // Newest first. Each new entry needs a stable ID for the local unread marker.
   const notices = [
+    {id:'short-battles-v02', date:'2026-12-17', title:['v0.2 · 짧은 던전과 보스 전술','v0.2 · Shorter dungeons and boss tactics'],
+      lines:[
+        ['처음에는 서로 다른 다섯 문제를 맞히면 승리해요. 오답만 뒤로 돌아가요.',
+         'Win your first clear with five distinct correct answers. Only missed questions return.'],
+        ['이미 깬 장은 공격력에 따라 정답 2~4개로 다시 깰 수 있어요. 첫 XP와 골드는 한 번만 받아요.',
+         'Replays take 2–4 correct answers based on attack. XP and gold are awarded only on the first clear.'],
+        ['미적분학 보스의 HP가 절반이 되면 강공이나 방어를 골라 보세요. 선택하는 동안 타이머는 멈춰요.',
+         'At half health, the Calculus boss gives you a choice between Strike and Guard. The timer pauses while you decide.']
+      ]},
     {id:'coastal-adventures', date:'2026-12-12', title:['새 항로와 캐릭터 만들기','New routes and character creation'],
       lines:[
         ['로비에서 머리 모양과 색, 피부톤, 의상을 바꿔 보세요. 전투 중에도 내 모습이 그대로 보여요.',

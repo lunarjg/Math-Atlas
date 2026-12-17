@@ -18,6 +18,8 @@ MA.battleUI = (() => {
     const goal = (cls, text, done) => h('strong', {class:'goal ' + cls, 'data-done':done}, text);
     const goals = boss ? [goal('attack', tr('공격력 ','ATK ')+state.attack, false),
       goal('field-score', tr('정답 ','Correct ')+state.correctCount, false)] : [];
+    if (state.tacticLeft) goals.push(goal('tactic',
+      (state.tactic==='strike' ? tr('강공','Strike') : tr('방어','Guard')) + ' ×' + state.tacticLeft, false));
     return h('div', {class:'battle-stats', 'aria-live':'polite'},
       hp('player', tr('나','You'), state.playerHP, state.maxPlayerHP),
       hp('enemy', boss ? tr('보스','Boss') : tr('몬스터','Monster'), state.bossHP ?? state.monsterHP, state.maxEnemyHP),
@@ -118,13 +120,13 @@ MA.battleUI = (() => {
   async function feedback(state, q, i, given, shown, prize, arena) {
     const outcome = state.last?.outcome ?? state.outcome;
     const g = {q, given, correct:outcome === 'correct'};
-    const won = state.status === 'victory', active = state.status === 'active';
+    const won = state.status === 'victory', choosing = state.status === 'choosing', active = choosing || state.status === 'active';
     const result = g.correct ? tr('정답', 'Correct') : outcome === 'timeout' ? tr('시간 초과', 'Time up') : tr('오답', 'Incorrect');
     const title = won ? tr('승리!', 'Victory!') : active ? result : state.status === 'dead' ? tr('패배', 'Defeat')
       : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
-      : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
+      : state.last?.blocked ? tr('방어 성공 · 피해 없음','Guarded · no damage') : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
     const review = h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
         h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
@@ -157,7 +159,7 @@ MA.battleUI = (() => {
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
       review);
     return dialog(title, body, won ? [action(tr('확인','OK'))] :
-      [leave(), action(active ? tr('다음 문제','Next question') : tr('다시 도전','Try again'))],
+      [leave(), action(choosing ? tr('전술 선택','Choose tactics') : active ? tr('다음 문제','Next question') : tr('다시 도전','Try again'))],
       (box, close) => {
         box.scrollTop = 0;
         const controls = box.querySelectorAll('[data-dialog]');
@@ -207,6 +209,27 @@ MA.battleUI = (() => {
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
   }
+  function tactics(state, arena) {
+    const body=h('div',{class:'quiz-review tactic-choice'}, stats(state),arena.canvas,
+      h('p',null,tr('보스 HP가 절반 이하예요. 다음 3문제에 쓸 전술을 한 번만 선택하세요. 선택 중에는 시간이 흐르지 않아요.',
+        'The boss is at half HP or less. Choose once for the next 3 questions. The clock is paused.')),
+      h('p',null,h('strong',null,tr('강공','Strike')),tr(' · 주고받는 피해 ×1.5',' · Deal and take ×1.5 damage')),
+      h('p',null,h('strong',null,tr('방어','Guard')),tr(' · 첫 오답이나 시간 초과 피해를 한 번 막아요.',' · Block the first wrong answer or timeout.')));
+    return dialog(tr('전술 선택','Choose tactics'),body,[leave(),
+      {label:tr('강공','Strike'),value:'strike'},{label:tr('방어','Guard'),value:'guard',primary:true}],
+      (box,close)=>{
+        guardRetreat(box,close);
+        const buttons=box.querySelectorAll('[data-dialog]');
+        buttons.forEach(b=>b.disabled=true);
+        box.tabIndex=-1;
+        box.focus({preventScroll:true});
+        setTimeout(()=>{
+          if (!box.isConnected) return;
+          buttons.forEach(b=>b.disabled=false);
+          if (document.activeElement===box) buttons[2].focus({preventScroll:true});
+        },350);
+      });
+  }
   async function runRounds({title, start, source, victory, enemy, monsterHP}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
@@ -244,6 +267,11 @@ MA.battleUI = (() => {
           return true;
         }
         if (!advance) return false;
+        if (state.status==='choosing') {
+          const choice=await tactics(state,arena);
+          if (!choice) return false;
+          state=MA.combat.choose(state,choice,now());
+        }
       }
     }
   }
@@ -261,12 +289,15 @@ MA.battleUI = (() => {
     });
   }
   function chapter(book, stage, clear, replay = false) {
+    const attack = replay ? MA.bosses.power(MA.app.cat, MA.app.progress, 'field', book.primary).attack : null;
+    const monsterHP = replay ? MA.challenge.replayHits(attack) : MA.challenge.roundSize;
     return fight({
+      monsterHP,
       enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
       title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
       load: () => MA.challenge.ready(book.id, stage.n) && MA.banks?.chapter(book.id, stage.n),
-      start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n),
-      source: () => book.title + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
+      start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n, monsterHP),
+      source: () => (replay ? tr(`재도전 · 공격력 ${attack} · 정답 ${monsterHP}개`, `Replay · ATK ${attack} · ${monsterHP} correct`) : book.title) + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),
       victory: (_, battleUnlocks) => clear?.(battleUnlocks) ?? ('+' + stage.xp + ' XP')
     });
   }

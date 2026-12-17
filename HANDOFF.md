@@ -1,5 +1,14 @@
 > [ROADMAP.md](ROADMAP.md)에서 다음 작업을 고른다. 구현 PR에는 검증이 끝난 항목을 로드맵에서 삭제하는 변경도 포함한다. 이 문서에는 변경 내용과 검증 근거를 남긴다.
 
+## v0.2 · 던전과 미적분학 보스 (2026-12-17)
+
+- R1·R2. 첫 클리어는 서로 다른 5문제, 내 HP 4. 오답만 뒤로 보내고 객관식 정답 위치를 바꾼다. 연안 생성 문항은 주제 ID, 다른 문항은 숫자와 공백을 정규화한 질문 문구로 묶어 각 묶음을 2개로 제한한다. 문장이 크게 다른 같은 풀이까지 자동 판별하지는 못한다. 연결 2,965장 중 플레이 가능한 2,863장의 덱을 검사했다. 기존 4문항 102장은 준비 중이다.
+- R3. 지도와 퀘스트는 첫 장부터 가능한 책을 우선한다. 책의 읽기 순서인 `next`와 다음 미완료 던전인 `playable`은 별개다. 미적분학에서는 OpenStax 1장, 기초 해석학에서는 Pugh 1장이 추천됐다. Spivak의 1장은 준비 중이므로 버튼은 2장으로 연결한다.
+- R5. 재도전 정답 수는 무기를 포함한 분야 공격력으로 48을 나누어 올림한 뒤 2~4로 제한한다. 최초 XP와 골드는 추가 지급하지 않는다. 장비는 기존 확률로만 획득한다. #444의 확정 지급과 레벨·보스 HP 조정은 포함하지 않았다. 해당 PR을 그대로 병합하면 전투 규칙이 충돌한다.
+- R6. 미적분학 분야 보스만 HP가 처음 절반 이하일 때 타이머가 없는 전술 선택을 연다. 다음 3문제 동안 강공은 주고받는 피해 1.5배, 방어는 첫 오답 또는 시간 초과 피해를 한 번 막는다. 보스 HP와 보상, 저장 형식은 유지했다.
+- 검증. `site/tests/`의 questions, banks, battles, combat, algebra-topology, coast와 Chromium의 dungeon, field-guide, written-quiz, question-banks(399/399), hub 통과. 별도 모바일 게스트에서 OpenStax 첫 문제 오답 후 총 6회 제출로 18 XP와 50골드 획득. 테스트용 무기를 넣어 미착용 4회와 착용 3회로 재도전했고 잔액은 같았다. 미적분학 보스 방어 승리, 강공 재도전, 해금, 새로고침을 확인했다.
+- 후속 관찰. 첫 보스까지 제출 수, 전투 중 포기율과 승리 후 안내 없이 다음 전투를 시작하는 비율을 실제 플레이테스트에서 비교한다. 자동화한 진입은 자발적 재도전으로 세지 않는다.
+
 ## 보스 탭 XP 표시 (R4)
 
 - 지도와 같은 총 XP를 보여 주고, 그 안에 포함된 보스 보상을 괄호에 표시한다. 골드와 다이아는 별도 줄에 표시한다. 저장과 보상 계산은 그대로다.
@@ -94,10 +103,6 @@
 
 ## Monsters as lessons, bosses by understanding (2026-12-13)
 
-- Every monster has 10 HP: ten correct answers clear a chapter. The deck holds up to
-  ten distinct questions (at least five); a smaller deck is dealt again in a new order,
-  never opening with the question just answered. The player has 4 HP.
-  Practice rounds stay at five questions.
 - Seals are gone. A field boss is ready when its books hold ten distinct questions;
   55 of 56 field bosses qualify (general algebra groups has eight). Boss HP is
   300/600/1000. Attack = 10 + field understanding (max 40, full after 20 cleared chapters

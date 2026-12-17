@@ -497,7 +497,7 @@
     if (!A.map.canRead(id)) return;
     setProgress(game.clearStage(A.progress, b, n, false));
   }
-  const clearNext = id => { const b = A.map.books.get(id); if (b.next) toggleStage(id, b.next.n, true) };
+  const clearNext = id => { const b = A.map.books.get(id); if (b.playable) toggleStage(id, b.playable.n, true) };
   const start = id => { if (!A.map.canRead(id)) return; setProgress(game.start(A.progress, A.cat.byId.get(id))) };
   const setTitle = t => setProgress({ ...A.progress, title: t });
   const skipTutorial = on => setProgress({ ...A.progress, tutorial: on ? 'skipped' : null });

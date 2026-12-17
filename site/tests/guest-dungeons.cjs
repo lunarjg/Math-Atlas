@@ -48,7 +48,7 @@ module.exports = async function guestDungeons(ctx,origin,shot) {
       }
       await page.click('#dialogWrap [data-dialog=true]');
     }
-    assert.ok(ids.size>=5 && ids.size<=10);
+    assert.ok(replay ? ids.size>=2 && ids.size<=4 : ids.size===5);
     assert.deepEqual(await balance(),expected);
     await page.locator('#travel-glint').waitFor({state:'detached'});
   }
