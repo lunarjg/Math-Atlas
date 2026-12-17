@@ -45,7 +45,7 @@ const answer=require('./answer-turn.cjs');
       await page.evaluate(hit=>window.hit=hit,replay||n===2);
       await page.click('[data-'+(replay?'replay':'stage')+'="'+n+'"]');
       assert.equal(await page.getAttribute('.dungeon','data-enemy'),'monster.tutorial.'+(n-1));
-      // A monster has one HP per question in its deck (5 to 10).
+      // A monster has one HP per required answer.
       for(;;) {
         await answer(page);
         if(await page.getAttribute('.quiz-review','data-result')==='victory') break;

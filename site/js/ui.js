@@ -91,11 +91,11 @@ MA.ui = (() => {
       const prev = document.activeElement;
       const close = value => { if (!wrap.isConnected) return; wrap.remove(); if (prev && prev.focus) prev.focus(); resolve(value) };
       const quiz = body.classList?.contains('quiz') || body.classList?.contains('quiz-review');
-      const sizeControl = quiz ? h('select', {id:'quizSize', onchange: e => MA.settings.set('quizScale', e.target.value)},
+      const sizeControl = quiz && !body.classList.contains('tactic-choice') ? h('select', {id:'quizSize', onchange: e => MA.settings.set('quizScale', e.target.value)},
         MA.settings.scales.map(size => h('option', {value:size}, size + '%'))) : null;
       if (sizeControl) sizeControl.value = MA.settings.prefs.quizScale;
       const box = h('div', { class: 'px-panel dialog' + (quiz ? ' quiz-dialog' : ''), role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
-        h('h2', null, title), quiz ? h('label', {class:'quiz-size-control'}, tr('문제 크기', 'Question size'), sizeControl) : null, body,
+        h('h2', null, title), sizeControl ? h('label', {class:'quiz-size-control'}, tr('문제 크기', 'Question size'), sizeControl) : null, body,
         h('div', { class: 'row' }, buttons.map(b => h('button', { class: 'px-btn' + (b.primary ? ' primary' : ''), type: 'button', 'data-dialog': String(b.value), onclick: () => close(b.value) }, b.label))));
       const wrap = h('div', { id: 'dialogWrap', class: 'dialog-wrap', onkeydown: e => {
         if (quiz && e.repeat && ['Enter', ' '].includes(e.key)) { e.preventDefault(); return }
@@ -134,6 +134,11 @@ MA.ui = (() => {
     return h('button', { class: 'line', type: 'button', onclick: () => A.openBook(id, { push: true, fly: true }) },
       coverOf(A, id), h('div', null, h('span', null, b.title), h('small', null, [author(b), b.edition, sub].filter(Boolean).join(' · '))));
   }
+  const entryLabel = s => tr(`${s.label || s.n}장 입장`, `Enter chapter ${s.label || s.n}`);
+  function recommendation(A,id,label) {
+    const stage=A.map.books.get(id).playable;
+    return stage ? bookLine(A,id,label+' · '+entryLabel(stage)) : null;
+  }
   function requirement(A, req) {
     return req.groups.map((g, gi) => h('div', { class: 'req-group' }, gi ? h('small', null, tr('그리고', 'and')) : null,
       g.map((x, i) => h('div', { class: 'req' + (x.met ? ' met' : '') },
@@ -148,6 +153,7 @@ MA.ui = (() => {
   function book(A, id) {
     const b = A.map.books.get(id), cat = A.cat.byId.get(id), got = A.progress.cleared[id] || {}, field = b.primary, game = A.map.game;
     if (!A.map.canRead(id)) return gate(A,field);
+    const replayHits = b.done ? MA.challenge.replayHits(MA.bosses.power(A.cat,A.progress,'field',field).attack) : 0;
     const ins = A.map.roads.filter(r => r.to === id), outs = A.map.roads.filter(r => r.from === id);
     const roadLine = (r, other) => bookLine(A, other, KIND[r.kind] + (r.ahead ? tr(' · 앞길', ' · Up next') : '') + (r.why ? ' — ' + r.why : ''));
     return [
@@ -163,7 +169,7 @@ MA.ui = (() => {
       field ? h('p', {class:'drop-hint'}, MA.loot.hint(A.cat,'chapter.'+field)) : null,
       h('div', { class: 'row' },
         b.status === 'unexplored' ? h('button', { class: 'px-btn primary', type: 'button', onclick: () => A.start(id) }, tr('시작하기', 'Start')) : null,
-        b.next && MA.challenge.ready(id, b.next.n) ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, tr('다음 던전 입장 +', 'Next dungeon +') + b.next.xp + ' XP') : null,
+        b.playable ? h('button', { class: 'px-btn' + (b.status === 'unexplored' ? '' : ' primary'), type: 'button', 'data-action': 'clear-next', onclick: () => A.clearNext(id) }, entryLabel(b.playable) + ' +' + b.playable.xp + ' XP') : null,
         h('button', { class: 'px-btn', type: 'button', onclick: () => A.flyToBook(id) }, tr('지도에서 보기', 'Show on map'))),
       b.scored ? [h('h3', null, tr('단계 · Stages', 'Stages')),
         cat.stages.map(s => h('div', { class: 'stage' + (s.n in got ? ' done' : '') },
@@ -174,7 +180,7 @@ MA.ui = (() => {
               : h('small', { class: 'pending-bank' }, tr('문제 준비 중', 'Questions coming soon')),
           h('span', { class: 'name' },
             s.n in got && MA.challenge.ready(id,s.n) ? h('button', {type:'button',class:'chip replay','data-replay':String(s.n),
-              onclick:()=>A.toggleStage(id,s.n,true,true)},tr('재도전 · ','Replay · ')+MA.bosses.chapterPrize(0,false)) : null,
+              onclick:()=>A.toggleStage(id,s.n,true,true)},tr(`재도전 · 정답 ${replayHits}개 · `,`Replay · ${replayHits} correct · `)+MA.bosses.chapterPrize(0,false)) : null,
             (s.label || s.n) + '. ' + s.title, s.why ? h('small', { style: 'display:block;opacity:.75' }, s.why) : null),
           h('span', { class: 'xp' }, (s.n in got ? got[s.n] : s.xp) + ' XP')))] : null,
       ins.length ? [h('h3', null, tr('들어오는 길 · Roads in', 'Roads in')), ins.map(r => roadLine(r, r.from))] : null,
@@ -227,7 +233,7 @@ MA.ui = (() => {
       h('h3', null, tr('이 지역 공략 순서', 'How this region works')),
       h('ol', null,
         step(1, tr('책 던전', 'Book dungeons'),
-          tr('책의 각 장이 던전이에요.', 'Each chapter of a book is a dungeon.'),
+          tr('한 장에서 5문제를 맞히세요. 오답만 다시 나와요.', 'Answer five questions correctly per chapter. Only misses return.'),
           tr('깬 장 ', 'Chapters ') + done + '/' + total,
           h('button', { type: 'button', class: 'px-link', onclick: () => showFieldTab(key, 'books') }, tr('책 고르기', 'Choose a book'))),
         step(2, tr('분야 보스', 'Field boss'),
@@ -283,7 +289,7 @@ MA.ui = (() => {
       view('boss', MA.battleUI.panel(A, key)),
       view('books',
         h('p',{class:'drop-hint'}, tr('던전 몬스터 보상 · ', 'Dungeon monster loot · '), MA.loot.hint(A.cat,'chapter.'+key)),
-        r.suggestions.length ? [h('h4', null, r.suggestedByRoad ? tr('다음 추천', 'Recommended next') : tr('여기서 시작하세요', 'Start here')), r.suggestions.map(id => bookLine(A, id, tr('추천', 'Recommended')))] : null,
+        r.suggestions.length ? [h('h4', null, r.suggestedByRoad ? tr('다음 추천', 'Recommended next') : tr('여기서 시작하세요', 'Start here')), r.suggestions.map(id => recommendation(A, id, tr('추천', 'Recommended')))] : null,
         rest.length ? [h('h4', null, (r.suggestions.length ? tr('다른 책 ', 'More books ') : tr('이 지역의 책 ', 'Books here ')) + rest.length), rest.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null,
         others.length ? [h('h4', null, tr('다른 지역에서 걸쳐 온 책', 'Books shared with other regions')), others.map(id => bookLine(A, id, STATUS[A.map.books.get(id).status]))] : null),
       view('info',
@@ -369,7 +375,7 @@ MA.ui = (() => {
       g.challenges.slice(0, 5).map(c => h('div', { class: 'quest' },
         h('h4', null, h('button', { class: 'px-link', type: 'button', onclick: () => A.openField(c.field, { push: true, fly: true }) }, MA.lang.field(A.map.region(c.field))), ' · ', reason[c.reason]),
         c.reason === 'closest' ? requirement(A, g.fields.get(c.field).requirement) : null,
-        c.starter ? bookLine(A, c.starter, tr('시작 추천', 'Suggested first book')) : null)),
+        c.starter ? recommendation(A, c.starter, tr('시작 추천', 'Suggested first book')) : null)),
       h('h3', null, tr('도전 과제 · Quests', 'Quests')),
       main.map(q => h('div', { class: 'quest' + (q.done ? ' done' : '') },
         h('h4', null, q.name), q.why ? h('p', null, q.why) : null, q.title ? h('small', null, tr("칭호 '", "Title '") + q.displayTitle + "'") : null,

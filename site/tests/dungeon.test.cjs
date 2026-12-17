@@ -51,12 +51,12 @@ const skipTitle = require('./skip-title.cjs');
     await page.waitForTimeout(490);
     await shot('counter');
     await next();
-    // Ten correct answers fell the monster; the five-question deck is dealt again.
-    for (let i=0; i<10; i++) {
+    // Four new questions, then only the missed question.
+    for (let i=0; i<5; i++) {
       const q = await answer(page);
-      if (i<5) assert.equal(q.id === missed.id, i===4);
-      assert.equal(await hp('enemy'),'몬스터 HP '+(9-i));
-      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===9?'victory':'active');
+      assert.equal(q.id === missed.id, i===4);
+      assert.equal(await hp('enemy'),'몬스터 HP '+(4-i));
+      assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),i===4?'victory':'active');
       if (!i) { await page.waitForTimeout(300); await shot('magic') }
       await next();
     }
@@ -122,7 +122,7 @@ const skipTitle = require('./skip-title.cjs');
       // Each correct answer deals the attack this region's understanding gives.
       const stats = await power('field','calculus');
       const seen = new Set(), books = new Set();
-      let left = 300;
+      let left = 300, picked=false, boosted=0;
       for (let i=0; ; i++) {
         const book=await dialog.locator('.quiz').getAttribute('data-book');
         assert.ok(book);
@@ -133,10 +133,14 @@ const skipTitle = require('./skip-title.cjs');
         assert.equal(await dialog.locator('.goal.attack').textContent(),'공격력 '+stats.attack);
         assert.equal(await dialog.locator('.field-score').textContent(),'정답 '+(i+1));
         const now = await enemyHP();
-        assertHit(left,now,stats);
+        if (boosted>0) {
+          const {attack,critMultiplier}=stats;
+          assert.ok([1,critMultiplier].some(m=>now===Math.max(0,left-Math.round(attack*m*1.5))));
+          boosted--;
+        } else assertHit(left,now,stats);
         left = now;
         const won = now===0;
-        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),won?'victory':'active');
+        assert.equal(await dialog.locator('.quiz-review').getAttribute('data-result'),won?'victory':!picked && left<=150?'choosing':'active');
         if (won) {
           assert.equal(await unlock.count(),0,'no region toast behind victory');
           if (firstField) assert.match(await dialog.locator('.mastery-gain').innerText(),/1\/6/);
@@ -146,6 +150,17 @@ const skipTitle = require('./skip-title.cjs');
         }
         await next();
         if (won) break;
+        if (!picked && left<=150) {
+          await dialog.locator('.tactic-choice').waitFor();
+          assert.equal(await dialog.locator('[role=timer]').count(),0);
+          await page.waitForTimeout(400);
+          await shot('tactics');
+          const tactic=firstField?'guard':'strike';
+          await dialog.locator('[data-dialog='+tactic+']').click();
+          if (!firstField) boosted=3;
+          assert.match(await dialog.locator('[role=timer]').textContent(),firstField?/^(119|120)초/:/^(59|60)초/);
+          picked=true;
+        }
       }
       assert.equal(await dialog.count(),0);
       if (firstField) {
@@ -155,6 +170,7 @@ const skipTitle = require('./skip-title.cjs');
         await shot('unlock-exit');
       } else assert.equal(await unlock.count(),0,'no repeat on rematch');
       firstField=false;
+      assert.ok(picked);
       assert.ok(seen.size<=Math.ceil(300/stats.attack));
       assert.ok(books.size>1,'the boss draws from several books');
       assert.equal(await total(),xp+bonus);
@@ -179,8 +195,9 @@ const skipTitle = require('./skip-title.cjs');
     await page.waitForFunction(()=>MA.app.view.v.reduce);
     await page.evaluate(()=>MA.app.flyToField('calculus'));
     assert.equal(await glint.count(),0);
-    await page.evaluate(()=>MA.app.openBook('stewart'));
-    await page.locator('[data-stage="2"]').click();
+    await page.evaluate(()=>MA.app.openBook('spivak-com'));
+    assert.match(await page.locator('[data-action=clear-next]').innerText(),/2장/);
+    await page.click('[data-action=clear-next]');
     // The battle opens once its questions have loaded.
     await page.getByRole('dialog').waitFor();
     await page.keyboard.press('Escape');

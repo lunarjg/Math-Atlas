@@ -19,6 +19,26 @@ for (const pool of report.shortPools) {
   }
 }
 
+for(const [key,bossWins] of [['calculus',[]],['basic-analysis',['field.calculus']]]) {
+  const map=game.summarize(cat,{...game.empty(),bossWins});
+  const choices=[map.region(key).suggestions[0],map.game.challenges.find(c=>c.field===key).starter];
+  for (const id of choices) {
+    const b=map.books.get(id);
+    assert.ok(map.canRead(id) && b.playable && b.playable===b.book.stages[0]);
+    assert.equal(b.primary,key);
+  }
+  if(bossWins.length) {
+    const book=map.books.get('spivak-com');
+    assert.equal(book.next.n,1);
+    assert.equal(book.playable.n,2);
+  }
+}
+// Leave only Spivak unexplored. Chapter 1 stays pending while the first button targets 2.
+const fallback=game.summarize(cat,{...game.empty(),bossWins:['field.calculus'],
+  started:Object.fromEntries(cat.books.filter(b=>b.id!=='spivak-com').map(b=>[b.id,true]))});
+assert.deepEqual(fallback.region('basic-analysis').suggestions,['spivak-com']);
+assert.equal(fallback.game.challenges.find(c=>c.field==='basic-analysis').starter,'spivak-com');
+assert.equal(fallback.books.get('spivak-com').playable.n,2);
 const questions = C.draw('stewart',1);
 assert.equal(questions.length,5);
 assert.throws(()=>C.startChapter(questions.slice(1)));
@@ -27,12 +47,13 @@ assert.throws(()=>C.startChapter([...questions,{...questions[0],id:'alias'}]));
 const start = C.startChapter(questions);
 assert.equal(C.submitChapter(start,0,'  '),start);
 assert.equal(C.submitChapter(start,0,null),start);
-// Every monster has ten HP; the player has four.
-assert.equal(start.monsterHP,10);
+// Five distinct correct answers. Extra HP cannot re-deal a solved question.
+assert.throws(()=>C.startChapter(questions,{monsterHP:6}));
+assert.equal(start.monsterHP,5);
 assert.equal(start.playerHP,4);
 const miss = C.submitChapter(start,0,'incorrect');
 assert.equal(miss.playerHP,3);
-assert.equal(miss.monsterHP,10);
+assert.equal(miss.monsterHP,5);
 assert.equal(miss.queue.at(-1).id,questions[0].id);
 const mc=C.bank('stewart',1).find(q=>!q.written);
 const retry=C.submitChapter({...start,queue:[mc,questions[1]]},0,'wrong').queue.at(-1);
@@ -40,7 +61,7 @@ assert.notEqual(retry.choices.indexOf(mc.answer),mc.choices.indexOf(mc.answer));
 assert.deepEqual([...retry.choices].sort(),[...mc.choices].sort());
 assert.ok(C.grade(retry,mc.answer));
 assert.equal(C.submitChapter(miss,0,'incorrect'),miss);
-// A five-question deck is dealt again until ten correct answers fell the monster.
+// Only the missed question returns, after the other four.
 let battle = miss, hits = 0;
 const asked = [];
 while (battle.status === 'active') {
@@ -50,15 +71,12 @@ while (battle.status === 'active') {
   hits++;
   assert.equal(battle.monsterHP,before.monsterHP-1);
   assert.equal(C.submitChapter(battle,before.turn,q.answer),battle);
-  if (battle.lap > before.lap) {
-    assert.notEqual(battle.queue[0].id,q.id,'a new lap never opens with the question just answered');
-    assert.deepEqual(battle.queue.map(x=>x.id).sort(),questions.map(x=>x.id).sort());
-  }
 }
-assert.equal(hits,10);
+assert.equal(hits,5);
+assert.equal(battle.turn,6);
 assert.equal(battle.status,'victory');
 assert.equal(battle.playerHP,3);
-assert.ok(battle.lap>=2);
+assert.equal(new Set(asked).size,5);
 assert.deepEqual(asked.slice(0,5),[...questions.slice(1),questions[0]].map(q=>q.id));
 const dead = C.submitChapter(C.submitChapter(C.submitChapter(miss,1,'x'),2,'x'),3,'x');
 assert.equal(dead.status,'dead');
@@ -67,11 +85,27 @@ assert.equal(C.submitChapter(dead,4,'x'),dead);
 assert.deepEqual(C.startChapter(questions),start);
 // Practice rounds ask five questions.
 assert.equal(C.startChapter(questions,{monsterHP:C.roundSize}).monsterHP,5);
-// A chapter with ten or more questions deals ten distinct ones.
-const large = cat.books.flatMap(b=>b.stages.map(s=>[b.id,s.n])).find(([id,n])=>new Set((C.bank(id,n)||[]).map(q=>q.prompt)).size>=12);
-const tenRound = C.draw(...large);
-assert.equal(tenRound.length,10);
-assert.equal(C.startChapter(tenRound).monsterHP,10);
+for (const [attack,hits] of [[13,4],[17,3],[25,2],[80,2]]) {
+  let replay=C.startChapter(questions,{monsterHP:C.replayHits(attack)});
+  while(replay.status==='active') replay=C.submitChapter(replay,replay.turn,replay.queue[0].answer);
+  assert.equal(replay.turn,hits);
+}
+for (const key of C.assignments()) {
+  const args=key.split('/');
+  if (!C.ready(...args)) continue;
+  const round=C.draw(...args);
+  assert.equal(round.length,5,key);
+  assert.equal(new Set(round.map(q=>q.id)).size,5,key);
+  for(const group of Map.groupBy(round,C.family).values()) assert.ok(group.length<=2,key);
+}
+const history=[];
+for(let i=0;i<12;i++) {
+  const deck=C.draw('spivak-com',2,()=>0.25,history);
+  const slopes=deck.filter(q=>q.topic.endsWith('.implicit-slope'));
+  assert.ok(slopes.length<=2);
+  if(i<2) assert.ok(slopes.every(q=>!history.includes(q.id)));
+  history.push(...deck.map(q=>q.id));
+}
 const old = game.empty();
 delete old.bossWins;
 assert.ok(game.validProgress(old));
@@ -97,7 +131,10 @@ function play(scope,progress,catalog=cat) {
   assert.equal(state.deadline,120000);
   assert.equal(state.bossHP,combat.bossHP[kind]);
   assert.equal(cfg.attack,B.power(catalog,progress,kind,key).attack);
-  while (state.status==='active') state = combat.resolve(state,state.questions[state.index].id,true,state.lastAt+1,()=>0.5);
+  while (state.status==='active' || state.status==='choosing') {
+    state = state.status==='choosing' ? combat.choose(state,'guard',state.lastAt+1)
+      : combat.resolve(state,state.questions[state.index].id,true,state.lastAt+1,()=>0.5);
+  }
   assert.equal(state.status,'victory');
   assert.equal(state.correctCount,Math.ceil(combat.bossHP[kind]/cfg.attack));
   const won = B.claim(progress,state);
@@ -151,6 +188,13 @@ console.log('PASS short pools, chapter HP, retries, duplicate inputs, all boss s
 
 const loot=MA.loot;
 const items=[...loot.catalog(cat).values()];
+// One chapter plus the +3 Calculus tome crosses the first replay threshold.
+const tome=loot.roll(cat,p,'chapter.calculus',()=>0);
+const geared={...tome.progress,weapon:tome.item.id};
+const replayCost=progress=>C.replayHits(B.power(cat,progress,'field','calculus').attack);
+assert.equal(replayCost(p),4);
+assert.equal(replayCost(geared),3);
+assert.deepEqual(B.wallet(cat,geared),B.wallet(cat,p));
 for (const a of items) for (const b of items) {
   if (a.level>=b.level || a.id.split('.')[0]!==b.id.split('.')[0]) continue;
   assert.ok(a.chance>b.chance && a.attack<b.attack);
@@ -281,7 +325,7 @@ console.log('PASS understanding: field chapters, level, prerequisite synergy, ca
 
 // No seals and no answer floor: a fight ends by HP alone. When the deck runs out,
 // questions missed in the last lap come back first.
-const smallDeck={bossId:'field.calculus',kind:'field',requiredBooks:['stewart'],attack:10,bossHP:50,
+const smallDeck={bossId:'field.proofs',kind:'field',requiredBooks:['stewart'],attack:10,bossHP:50,
   questions:['a','b','c'].map(id=>({id:'q-'+id,bookId:'stewart',seconds:60}))};
 let lapState=combat.start(smallDeck,0);
 lapState=combat.resolve(lapState,'q-a',false,1);

@@ -161,12 +161,12 @@ async function lookAt(page, key, z) {
     check(!await quiz.count() && await total(page) === xp0, 'leaving after a defeat returns to the map');
     await page.click('[data-stage="3"]');
     let turns = 0;
-    for (; turns < 10; turns++) {
+    for (; turns < 5; turns++) {
       await answerTurn(page);
       if (await quiz.locator('[data-result=victory]').count()) { turns++; break }
       await quiz.locator('[data-dialog=true]').click();
     }
-    check(await quiz.locator('[data-result=victory]').isVisible() && turns >= 5, 'answering every monster question clears the chapter', turns + ' turns');
+    check(await quiz.locator('[data-result=victory]').isVisible() && turns === 5, 'answering every monster question clears the chapter', turns + ' turns');
     check(!await page.locator('#toasts .toast').filter({hasText:'새 지역 개방'}).count(), 'unlock waits for chapter exit');
     await quiz.getByRole('button', { name: '확인' }).click();
     await wait(300);

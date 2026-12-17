@@ -90,7 +90,7 @@ const skipTitle=require('./skip-title.cjs');
     assert.ok(await dialog.locator('.defeat-review .quiz-why').isVisible());
     await dialog.getByRole('button',{name:'다시 도전'}).click();
     async function finish(from) {
-      for(let i=from;i<10;i++){await answerTurn(page);await grade.click()}
+      for(let i=from;i<5;i++){await answerTurn(page);await grade.click()}
       await page.waitForFunction(()=>window.quizResult===true);
     }
     await answerTurn(page,true,'2/12');await grade.click();

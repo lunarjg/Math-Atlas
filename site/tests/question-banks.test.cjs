@@ -41,10 +41,10 @@ const FIRST_CHAPTERS = (() => {
     if (banks.has(name)) {
       if (!added.length) throw Error(name + ' must assign a chapter');
       const [book, n] = added[0].split('/');
-      // Node check of every bank: nine questions that draw as one deck and grade. The five first
+      // Node check of every bank: nine questions that draw five per battle and grade. The five first
       // banks extend core chapters and have their own picks below.
       const bank = MA.challenge.bank(book, Number(n)), round = MA.challenge.draw(book, Number(n), Math.random, []);
-      const legacy = LEGACY.has(name), size = legacy ? round.length : 9;
+      const legacy = LEGACY.has(name), size = 5;
       check((legacy || bank.length === 9) && round.length === size && size >= 5 && new Set(round.map(q => q.id)).size === size &&
         round.every(q => q.why.trim() && MA.challenge.grade(q, q.answer)), name + ' first chapter ' + added[0] + ' draws ' + size + ' graded questions');
       if (!legacy) picks.push({ name, book, stage: Number(n) });
@@ -157,9 +157,9 @@ const PICKS = [
       const dialog = page.getByRole('dialog');
       let why = 0, shuffledSeen = false;
       const prompts = new Set();
-      // A monster takes ten correct answers from a deck of five to ten distinct questions.
+      // A monster takes five distinct correct answers.
       let turns = 0;
-      for (; turns < 10; turns++) {
+      for (; turns < 5; turns++) {
         const q = await answerTurn(page);
         prompts.add(q.prompt);
         if (q.shuffled) shuffledSeen = true;
@@ -173,7 +173,7 @@ const PICKS = [
       await dialog.getByRole('button', { name: '확인' }).click();
       if (open) await page.waitForFunction(b => MA.app.map.level.total > b, before);
       const after = await page.evaluate(() => MA.app.map.level.total);
-      check(turns === 10 && count >= 5 && count <= 10 && why === turns && after === before + (open ? target.xp : 0),
+      check(turns === 5 && count === 5 && why === turns && after === before + (open ? target.xp : 0),
         `${pick.why} (${target.book}/${target.n}): ${turns} answers from ${count} questions, ${why} explanations, +${after-before} XP`, JSON.stringify({ count, why, before, after }));
       if (shuffledSeen) results.shuffled = true;
       await page.keyboard.press('Escape');
