@@ -66,7 +66,24 @@ const answer=require('./answer-turn.cjs');
     await page.tap('#gearGuide');
     await page.tap('[data-relic="weapon.tutorial.3"]');
     assert.match(await page.innerText('.relic-detail'),/10장/);
+    // Verify the final canvases after each procedural placeholder is replaced.
+    const icons = async (selector,count) => {
+      await page.waitForFunction(({selector,count}) =>
+        document.querySelectorAll(selector+'[data-pixel=true]').length===count, {selector,count});
+      return page.locator(selector).evaluateAll(nodes=>nodes.map(canvas=>{
+        const img=MA.pixelArt.gear(canvas.dataset.item);
+        return {width:img.naturalWidth,height:img.naturalHeight,src:img.src};
+      }));
+    };
+    const tutorial=await icons('.relic-cell canvas',8);
     await shot('guide');
+    await page.tap('#folioDrops');
+    for (const id of ['chapter.calculus','field.calculus']) {
+      tutorial.push(...await icons('#folioBody canvas[data-item="'+id+'"]',1));
+    }
+    assert.ok(tutorial.every(img=>img.width===24 && img.height===24));
+    assert.equal(new Set(tutorial.map(img=>img.src)).size,10);
+    await shot('calculus-gear');
     for (const key of await page.locator('#folioRegion option').evaluateAll(l=>l.map(o=>o.value))) {
       await page.selectOption('#folioRegion',key);
       await page.tap('#folioRewards');

@@ -1,5 +1,12 @@
 > [ROADMAP.md](ROADMAP.md)에서 다음 작업을 고른다. 구현 PR에는 검증이 끝난 항목을 로드맵에서 삭제하는 변경도 포함한다. 이 문서에는 변경 내용과 검증 근거를 남긴다.
 
+## 튜토리얼 장비 아이콘
+
+- [장비 10종 미리보기](docs/field-guide/tutorial-gear.png) · [모바일 도감](docs/field-guide/tutorial-guide.png) · [획득 화면](docs/field-guide/tutorial-drop.png)
+- PixelLab Pixen으로 튜토리얼 섬 무기 4종과 방어구 4종, 미적분학 챕터 마도서와 분야 보스 컴퍼스를 제작했다. 마도서의 적분 기호는 PixelLab 픽셀 편집기로 다듬었다. 원본은 `site/pixel/gear/<item.id>.png`에 있는 투명 24×24 PNG다. 게임 실행에 PixelLab 계정이나 API 키가 필요하지 않다.
+- `MA.sprites.icon`을 쓰는 도감, 획득 화면, 장비 목록과 로비 슬롯에 적용했다. 캐릭터가 착용한 모습과 전투 동작은 기존 그림을 유지한다. 장비 ID, 확률, 능력치와 저장 형식도 그대로다.
+- 로컬 HTTP에서 Chromium으로 field-guide, loot, armory, skills, hub 통과. field-guide는 도감에서 10개 PNG의 크기와 경로 중복을 검사한다. 별도 임시 게스트에서 10개 요청을 차단해도 기존 그림으로 표시되고 미적분학 보스 화면으로 이동했다. 획득 화면은 테스트에서만 드롭을 고정했다. Node의 relics, combat, battles도 통과했다.
+
 ## v0.3 · 전투 기술과 수집 (2026-12-17)
 
 - 로비 레벨 옆에서 다음 기술과 효과를 확인한다. Lv.1 막기, Lv.2 회복, Lv.4 자동 연쇄 회복을 적용했다. 무기 형태별로 결계·흡수·승부수 중 하나를 추가한다. 직접 쓰는 기술은 전투당 하나이며 제출 전 다시 누르면 취소한다. 보스 시간 초과도 한 턴이다. 미적분학 보스 전술과 별도로 처리한다.
