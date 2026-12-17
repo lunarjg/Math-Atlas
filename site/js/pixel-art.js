@@ -21,6 +21,17 @@ MA.pixelArt = (() => {
     ["star-observer", "별 관측자", "Star Observer", false],
     ["tiling-smith", "타일 공방장", "Tiling Smith", false]];
   const ENEMIES={
+    // A filename alone keeps the existing localized bestiary name.
+    "monster.tutorial.0":["dew-slime"],
+    "monster.tutorial.1":["sprig"],
+    "monster.tutorial.2":["dusk-bat"],
+    "monster.tutorial.3":["hop-hare"],
+    "field.calculus":["tangent-pincer"],
+    "field.proofs":["proof-medusa"],
+    "field.discrete":["binary-treant", "이진나무", "Binary Treant"],
+    "field.ode":["phase-wisp"],
+    "field.prob-intro":["chance-drake"],
+    "field.intro-linear":["basis-owl"],
     "monster.analysis.0":["analysis-medusa", "해파리", "Medusa"],
     "monster.analysis.1":["analysis-glassfin", "유리어", "Glassfin"],
     "monster.analysis.2":["limit-slime", "극한 슬라임", "Limit Slime"],
@@ -100,7 +111,7 @@ MA.pixelArt = (() => {
     return image('pixel/players/'+look[0]+'.png',then);
   }
   const looks=()=>PLAYERS.map(([id,ko,en,directional])=>({id,ko,en,directional}));
-  const enemyName=id=>ENEMIES[id] ? [ENEMIES[id][1],ENEMIES[id][2]] : null;
+  const enemyName=id=>ENEMIES[id]?.length===3 ? ENEMIES[id].slice(1) : null;
   const enemy=(id,then)=>ENEMIES[id] ? image('pixel/enemies/'+ENEMIES[id][0]+'.png',then) : null;
   const gear=(id,then)=>GEAR.has(id) ? image('pixel/gear/'+id+'.png',then) : null;
   const hasGear=id=>GEAR.has(id);

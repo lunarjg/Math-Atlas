@@ -91,6 +91,25 @@ const answer=require('./answer-turn.cjs');
       await page.tap('#folioDrops');
       assert.ok(await page.isVisible('[data-foe="continent.'+key+'"]'));
       assert.ok(await page.isVisible('[data-foe=final]'));
+      if(key==='tutorial') {
+        // Only the four chapter residents and six field guardians have tutorial PNGs.
+        const selector='#folioBody .residents canvas, #folioBody [data-foe^="field."] canvas[data-enemy]';
+        await page.waitForFunction(sel=>{
+          const nodes=[...document.querySelectorAll(sel)];
+          return nodes.length===10 && nodes.every(c=>c.dataset.pixel==='true');
+        },selector);
+        const portraits=await page.locator(selector).evaluateAll(nodes=>nodes.map(c=>{
+          const id=c.dataset.enemy;
+          const enemy=MA.bestiary.list(MA.app.cat).find(e=>e.id===id);
+          return {id,width:c.width,height:c.height,src:MA.bestiary.art(enemy).src};
+        }));
+        assert.equal(new Set(portraits.map(p=>p.src)).size,10);
+        for(const {id,width,height,src} of portraits) {
+          const size=id.startsWith('field.')?48:32;
+          assert.ok(src && width===size && height===size,id);
+        }
+        await shot('tutorial-enemies');
+      }
       if(key==='combinatorics')await shot('drops');
     }
     await page.selectOption('#folioRegion','analysis');
