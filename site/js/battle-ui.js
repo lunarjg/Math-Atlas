@@ -363,8 +363,13 @@ MA.battleUI = (() => {
   function panel(A, key) {
     const area = MA.world.areasFor(A.cat).find(a => a.fields.includes(key));
     const info = (kind, id) => MA.bosses.inspect(A.cat, A.progress, kind, id);
+    const {total} = A.map.level;
+    const {bonusXP, gold, diamonds} = A.map.wallet;
     return h('section', {class:'boss-panel', id:'fieldBosses'},
-      h('p', {class:'setting-help'}, tr('보유 ', 'Balance ') + rewardText(A.map.wallet)),
+      h('p', {class:'setting-help boss-balance'},
+        tr(`총 ${total} XP (보스 보상 ${bonusXP} XP 포함)`,
+           `${total} XP total (including ${bonusXP} XP from bosses)`),
+        h('br'), tr(`보유 ${gold} 골드`, `Balance ${gold} Gold`) + ' · ' + diamonds + ' ◆'),
       card(A, info('field', key), tr('분야 보스', 'Field boss')),
       card(A, info('continent', area.key), tr('대륙 보스 · ', 'Continent boss · ') + tr(area.ko, area.en)),
       card(A, info('final'), tr('최종 보스', 'Final boss')));
