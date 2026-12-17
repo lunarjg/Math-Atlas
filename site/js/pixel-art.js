@@ -1,5 +1,5 @@
-// Hand-made pixel art (PNG) for the player looks, the encounters of the three open math
-// continents and the regional gear icons. Each image loads on first use; until it has
+// Pixel art (PNG) for the player looks, the encounters of the three open math
+// continents and gear icons. Each image loads on first use; until it has
 // loaded, or when it fails, callers keep drawing the procedural art they had before.
 // This table only chooses pictures: it never decides encounters, drops or saves.
 'use strict';
@@ -45,7 +45,13 @@ MA.pixelArt = (() => {
     "field.general-algebra":["operation-forgemaster", "연산의 대장장이", "Operation Forgemaster"],
     "continent.algebra":["noether", "에미 뇌터", "Emmy Noether"]
   };
-  const GEAR=new Set(["weapon.analysis.0", "armor.analysis.0", "weapon.analysis.1", "armor.analysis.1", "weapon.analysis.2", "armor.analysis.2", "weapon.analysis.3", "armor.analysis.3", "continent.analysis", "weapon.geometry.0", "armor.geometry.0", "weapon.geometry.1", "armor.geometry.1", "weapon.geometry.2", "armor.geometry.2", "weapon.geometry.3", "armor.geometry.3", "continent.geometry", "weapon.algebra.0", "armor.algebra.0", "weapon.algebra.1", "armor.algebra.1", "weapon.algebra.2", "armor.algebra.2", "weapon.algebra.3", "armor.algebra.3", "continent.algebra"]);
+  const GEAR=new Set(['chapter.calculus','field.calculus','continent.analysis','continent.geometry','continent.algebra']);
+  for (const area of ['tutorial','analysis','geometry','algebra']) {
+    for (let rank=0;rank<4;rank++) {
+      GEAR.add('weapon.'+area+'.'+rank);
+      GEAR.add('armor.'+area+'.'+rank);
+    }
+  }
   // Direction order of the 8-frame idle sheets (32×32 tiles).
   const DIRECTIONS=['south','south-east','east','north-east','north','north-west','west','south-west'];
   const DEFAULT_LOOK=PLAYERS[0][0];
