@@ -59,6 +59,73 @@ MA.battleUI = (() => {
     },true);
   }
 
+  const names={
+    brace:['막기','Brace'],mend:['회복','Mend'],rhythm:['연쇄 회복','Rhythm'],
+    ward:['결계','Ward'],drain:['흡수','Drain'],gamble:['승부수','Gambit']
+  };
+  const skillName=id=>tr(...names[id]);
+  function skillText(id,boss) {
+    const hp=boss?20:1, heal=boss?30:2, drain=boss?15:1;
+    return {
+      brace:tr(`받는 피해 −${hp}`,`Reduce damage taken by ${hp}`),
+      mend:tr(`정답 시 HP +${heal}`,`Correct answer heals ${heal} HP`),
+      rhythm:tr('3연속 정답마다 자동 회복','Auto-heal every 3 correct in a row'),
+      ward:tr('이번 피해 전부 무효','Block all damage this turn'),
+      drain:tr(`정답 시 HP +${drain}, 오답 시 피해 −${drain}`,`Heal ${drain} on hit or reduce loss by ${drain}`),
+      gamble:boss ? tr('주는 피해 ×2, 받는 피해 ×1.5','Deal ×2 and take ×1.5 damage')
+        : tr('정답 시 HP +3, 오답 시 피해 +1','Heal 3 on hit or take 1 extra damage')
+    }[id];
+  }
+  function traitText(id) {
+    return {
+      bloom:tr('개화 · 2연속 정답 시 HP +1','Bloom · Heal 1 at a streak of 2'),
+      thorns:tr('가시 · 적 HP 2 이하에서 오답 피해 +1','Thorns · +1 loss at enemy HP ≤2'),
+      dive:tr('급강하 · 적이 다치면 짝수 턴에 오답 피해 +1','Dive · Wounded foes deal +1 on even turns'),
+      ambush:tr('기습 · 2연속 정답 이후 오답 피해 +1','Ambush · +1 loss after a streak of 2 or more')
+    }[id];
+  }
+  function skillBar(state) {
+    const {trait,streak,spent}=state.skills, danger=MA.combat.danger(state);
+    const hint=h('small',{'aria-live':'polite'});
+    const bar=h('div',{class:'skill-bar','data-danger':String(danger)},
+      trait ? h('small',{class:'trait'},danger ? tr('위험! ','Danger! ') : '',traitText(trait)) : null);
+    let selected=null;
+    const buttons=MA.combat.available(state).map(id=>h('button',{
+      class:'chip',type:'button','data-skill':id,'aria-pressed':'false',title:skillText(id,!!state.bossId),
+      onclick:()=>{
+        selected=selected===id ? null : id;
+        buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skill===selected)));
+        describe();
+      }
+    },skillName(id)));
+    function describe() {
+      hint.textContent=selected ? skillText(selected,!!state.bossId)+tr(' · 제출 시 사용',' · Use on submit')
+        : spent ? tr('기술 사용 완료','Skill spent') : tr('전투당 기술 하나 · 선택 후 제출','One skill per battle · select before submitting');
+    }
+    describe();
+    bar.append(h('div',null,h('strong',null,tr('연속 ','Streak ')+streak),buttons),hint);
+    return {bar,selection:()=>selected};
+  }
+  function breakdown(state) {
+    const x=state.last, notes=[];
+    if (x.skill) notes.push(skillName(x.skill));
+    if (x.heavy) notes.push(traitText(state.skills.trait));
+    if (x.bloom) notes.push(tr('개화','Bloom'));
+    if (x.rhythm) notes.push(skillName('rhythm'));
+    if (x.loss && state.armor) notes.push(tr('방어구 −','Armor −')+Math.round(state.armor*100)+'%');
+    if (x.skill==='brace' && x.loss) notes.push(tr('피해 −','Loss −')+(state.bossId?20:1));
+    if (x.skill==='drain' && x.loss) notes.push(tr('피해 −','Loss −')+(state.bossId?15:1));
+    if (x.strike) notes.push(tr('강공 ×1.5','Strike ×1.5'));
+    if (x.skill==='gamble' && !x.blocked) {
+      if(state.bossId) notes.push(x.loss?'×1.5':'×2');
+      else if(x.loss) notes.push(tr('피해 +1','+1 loss'));
+    }
+    if (x.healed) notes.push('HP +'+x.healed);
+    if (x.critical) notes.push(tr('치명타 ×','Critical ×')+Number(state.critMultiplier.toFixed(2)));
+    if (state.skills.streak>=2) notes.push(tr('연속 정답 ','Streak ')+state.skills.streak);
+    return notes.length ? h('small',{class:'hit-reasons'},notes.filter(Boolean).join(' · ')) : null;
+  }
+
   async function ask(title, state, q, i, english, shown, source, arena) {
     const group = h('fieldset', { class: 'quiz-question' },
       h('legend', { 'data-raw-prompt': q.prompt }, (i + 1) + '. ', MA.mathText.render(shown(q,'prompt',q.prompt)), english && !MA.quizEnglish.has(q) ? h('small', {class:'setting-help'}, ' (Original: Korean)') : null),
@@ -66,10 +133,12 @@ MA.battleUI = (() => {
         h('span',null,q.written.type==='integer'?tr('정수로 입력','Enter an integer'):q.written.type==='integer-set'?tr('정수 집합을 {1,2} 또는 {} 형식으로 입력','Enter an integer set: {1,2} or {}'):q.written.type==='integer-vector'?tr('정수 벡터를 (1,2) 형식으로 입력','Enter an integer vector: (1,2)'):tr('정확한 분수 또는 유한소수로 입력','Enter an exact fraction or terminating decimal')),
         h('input',{type:'text',name:'answer-'+i,autocomplete:'off',spellcheck:false,maxlength:128,inputmode:'text',placeholder:({integer:'−3',rational:'−3/4','integer-set':'{1,2}','integer-vector':'(1,2)'})[q.written.type]})) :
       q.choices.map(choice => h('label', null, h('input', { type: 'radio', name: 'answer-' + i, value: choice }), MA.mathText.render(shown(q,'choice',choice)))));
+    const skills=skillBar(state);
     const timer = state.bossId ? h('strong', {role:'timer', class:'hourglass'}) : null;
     const body = h('div', {class:'quiz', 'data-question':q.id, 'data-book':q.bookId}, stats(state), arena.canvas,
       h('p', {class:'battle-source'}, timer,
         q.difficulty ? h('strong',null,[null,tr('기초','Easy'),tr('중급','Medium'),tr('심화','Hard')][q.difficulty]+' · ') : null, source),
+      skills.bar,
       MA.mathText.cyclicNotation(q) ? h('p', {class:'setting-help'}, MA.mathText.render(tr('표기: \\(C_n\\)은 order가 \\(n\\)인 cyclic group을 뜻합니다.', 'Notation: \\(C_n\\) denotes a cyclic group of order \\(n\\).'))) : null, group);
     const value = () => group.querySelector(q.written ? 'input[type=text]' : 'input:checked')?.value ?? '';
     let interval;
@@ -101,20 +170,21 @@ MA.battleUI = (() => {
       }
     });
     clearInterval(interval);
-    return result ? {given:value(), at:now()} : null;
+    return result ? {given:value(), at:now(),skill:skills.selection()} : null;
   }
 
   // Keep the earning animation inside the existing arena. It does not delay
   // the answer review or introduce an extra dialog to dismiss.
   function reveal(canvas,items) {
     if (!items?.length) return canvas;
+    const grade=Math.max(...items.map(MA.loot.grade));
     const sparks=[[15,46],[29,27],[23,70],[36,57],[66,22],[73,64],[80,34],[88,55]];
     return h('div',{class:'drop-stage'},canvas,
-      h('div',{class:'drop-light'},
+      h('div',{class:'drop-light','data-grade':String(grade)},
         h('div',{class:'drop-beams'}),
-        sparks.map(([x,y],i)=>h('i',{'aria-hidden':'true',style:'left:'+x+'%;top:'+y+'%;--delay:'+(i%4)*90+'ms'})),
+        sparks.slice(0,4+grade).map(([x,y],i)=>h('i',{'aria-hidden':'true',style:'left:'+x+'%;top:'+y+'%;--delay:'+(i%4)*90+'ms'})),
         h('div',{class:'drop-items'},items.map(item=>MA.sprites.icon(item))),
-        h('strong',{role:'status'},tr('아이템 획득!','Item acquired!'))));
+        h('strong',{role:'status'},MA.loot.gradeName(grade)+' · '+tr('아이템 획득!','Item acquired!'))));
   }
 
   async function feedback(state, q, i, given, shown, prize, arena) {
@@ -126,7 +196,7 @@ MA.battleUI = (() => {
       : state.index < state.questions.length ? tr('남은 문항 부족', 'Not enough questions left') : tr('문항 소진', 'Deck exhausted');
     const damage = state.last?.damage === 0 && g.correct ? tr('정답 인정', 'Answer counted')
       : g.correct ? tr('적 HP −', 'Enemy HP −') + (state.last?.damage ?? 1)
-      : state.last?.blocked ? tr('방어 성공 · 피해 없음','Guarded · no damage') : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
+      : state.last?.loss===0 ? tr('방어 성공 · 피해 없음','Guarded · no damage') : tr('내 HP −', 'Your HP −') + (state.last?.loss ?? 1);
     arena.strike(g.correct, state.last ? state.last.damage || state.last.loss : 1, state.status);
     const review = h('section', { class: 'quiz-result', 'data-correct': String(g.correct) },
         h('h3', null, (g.correct ? '✓ ' : '✗ ') + (i + 1) + '. ', MA.mathText.render(shown(g.q,'prompt',g.q.prompt))),
@@ -138,6 +208,7 @@ MA.battleUI = (() => {
       h('div', {class:'quiz-review defeat-screen', 'data-result':'dead'},
         h('p', {class:'defeat-title', 'aria-hidden':'true'}, tr('패배', 'Defeat')),
         h('p', {class:'defeat-note', role:'status'}, tr('내 HP가 0이 되었어요. 이전에 얻은 진도와 보상은 그대로예요.', 'Your HP reached 0. Earlier progress and rewards are kept.')),
+        breakdown(state),
         h('details', {class:'defeat-review'}, h('summary', null, tr('마지막 문제 보기', 'Show the last question')), review)),
       [action(tr('다시 도전','Try again')), leave()],
       (box) => {
@@ -153,7 +224,7 @@ MA.battleUI = (() => {
         }, 700);
       });
     const body = h('div', {class:'quiz-review', 'data-result':state.status}, stats(state), reveal(arena.canvas,prize?.items),
-      h('p', {role:'status'}, result + ' · ' + damage, state.last?.critical ? tr(' · 치명타!', ' · Critical!') : null),
+      h('p', {role:'status'}, result + ' · ' + damage,breakdown(state)),
       !state.bossId && active && !g.correct ? tr('이 문제는 뒤에서 다시 나와요.', 'This question returns at the end.') : null,
       state.bossId && active && !g.correct ? tr('틀린 문제는 덱이 한 바퀴 돈 뒤 다시 나와요.', 'Missed questions return after the deck comes round.') : null,
       prize ? h('div', {class:'battle-prize'}, prize.message ?? prize) : null,
@@ -240,7 +311,8 @@ MA.battleUI = (() => {
       const byId = boss ? new Map(round.questions.map(q => [q.id, q])) : null;
       const arena = MA.dungeon.create(enemy);
       let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, monsterHP ? {monsterHP} : undefined);
-      state = {...state, enemy, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP};
+      const A=MA.app;
+      state=MA.combat.prepareSkills({...state,enemy},A.map.level.level,MA.loot.equipped(A.cat,A.progress),enemy);
       while (state.status === 'active') {
         const i = state.index ?? state.turn;
         // A repeated boss question comes back with its choices in a new order.
@@ -250,8 +322,8 @@ MA.battleUI = (() => {
         if (boss) { state = {...state, deadline:now() + q.seconds * 1000}; MA.challenge.markSeen?.([q.id]); }
         const answer = await ask(title, state, q, i, english, shown, source(q), arena);
         if (!answer) return false;
-        state = boss ? MA.combat.resolve(state, q.id, MA.challenge.grade(q, answer.given), answer.at)
-          : MA.challenge.submitChapter(state, i, answer.given);
+        state = boss ? MA.combat.resolve(state, q.id, MA.challenge.grade(q, answer.given), answer.at,Math.random,answer.skill)
+          : MA.challenge.submitChapter(state, i, answer.given, answer.skill);
         const won = state.status === 'victory';
         // Save immediately, but start the unlock toast only after the victory
         // dialog closes, even when the player spends time reading the solution.
@@ -405,5 +477,5 @@ MA.battleUI = (() => {
       card(A, info('continent', area.key), tr('대륙 보스 · ', 'Continent boss · ') + tr(area.ko, area.en)),
       card(A, info('final'), tr('최종 보스', 'Final boss')));
   }
-  return {chapter, panel, practice};
+  return {chapter, panel, practice,skillName,skillText,traitText};
 })();

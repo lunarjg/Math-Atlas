@@ -257,6 +257,49 @@ MA.hub = (() => {
 
   // Regional collection: each region's eight set pieces and its continent weapon, how many are
   // owned, and for a missing piece the way to earn it (from the existing need and drop rate).
+  function itemInfo(item) {
+    const skill=MA.combat.weaponSkill(item);
+    return MA.loot.gradeName(MA.loot.grade(item))+(skill?' · '+MA.battleUI.skillName(skill):'');
+  }
+  function skillHelp(item) {
+    const skill=MA.combat.weaponSkill(item);
+    const effect=skill && MA.battleUI.skillText(skill,false);
+    return h('small',{class:'skill-help'},itemInfo(item),!skill ? '' : skill==='ward' ? ' · '+effect
+      : ' · '+t('던전 ','Dungeon ')+effect+' · '+t('보스 ','Boss ')+MA.battleUI.skillText(skill,true));
+  }
+  // Link to an existing entry button, never bypass a gate or start a timed battle here.
+  function sourceLink(A,set,item) {
+    const link=(label,go)=>h('button',{type:'button',class:'px-link loot-source','data-source':item.id,onclick:go},label+'  ›');
+    const locked=h('small',null,t('지역 잠김','Region locked'));
+    const [kind,key]=item.id.split('.');
+    if (['field','continent','final'].includes(kind)) {
+      const field=kind==='field'?key:set.area.fields.find(k=>!A.map.unexploredLand(k));
+      if (!field || A.map.unexploredLand(field)) return locked;
+      const info=MA.bosses.inspect(A.cat,A.progress,kind,key);
+      return link(info.ready?t('보스 보기','View boss'):t('해금 조건','Requirements'),()=>{
+        A.openField(field);
+        MA.ui.showFieldTab(field,'boss');
+        const card=document.querySelector('[data-boss="'+item.id+'"]');
+        card.open=true;
+        card.querySelector('summary').focus();
+      });
+    }
+    const eligible=set.books.filter(b=>A.map.canRead(b.id) && (kind!=='chapter'||b.primary===key));
+    if (!eligible.length) return locked;
+    // Prefer new clears for regional thresholds, then replays if all playable stages are done.
+    let book=eligible.find(b=>A.map.books.get(b.id).playable);
+    const replay=!book;
+    if (replay) book=eligible.find(b=>b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
+    if (!book) return h('small',null,t('전투 준비 중','Battles pending'));
+    const stage=replay?book.stages.find(s=>MA.challenge.ready(book.id,s.n)):A.map.books.get(book.id).playable;
+    const label=stage.label || stage.n;
+    return link(book.title+' · '+t(label+'장','Ch. '+label)+(replay?t(' 재도전',' replay'):''),()=>{
+      A.openBook(book.id);
+      const target=document.querySelector('[data-'+(replay?'replay':'stage')+'="'+stage.n+'"]');
+      target?.focus();
+      target?.scrollIntoView({block:'center'});
+    });
+  }
   function collection(A) {
     const owned=new Set([...MA.loot.inventory(A.cat,A.progress),...MA.bosses.account(A.cat,A.progress).owned].map(i=>i.id));
     const weapons=MA.loot.catalog(A.cat);
@@ -276,7 +319,7 @@ MA.hub = (() => {
         h('summary',null,itemName(set.area),h('strong',null,have+'/'+items.length)),
         h('div',{class:'collection-grid'},items.map(item=>h('button',{type:'button',class:'collection-cell',
           'data-item':item.id,'data-owned':String(owned.has(item.id)),'aria-label':MA.relics.label(item)+' · '+how(item,count),
-          onclick:()=>detail.replaceChildren(h('strong',null,MA.relics.label(item)),' · '+how(item,count))},MA.sprites.icon(item)))));
+          onclick:()=>detail.replaceChildren(h('strong',null,MA.relics.label(item)),' · '+how(item,count),skillHelp(item),sourceLink(A,set,item))},MA.sprites.icon(item)))));
     });
     return h('section',{class:'collection',id:'gearCollection'},h('h3',null,t('지역 수집','Regional collection')),...rows,detail);
   }
@@ -294,7 +337,7 @@ MA.hub = (() => {
   }
   function trophy(A,enemy,item) {
     return h('div',{class:'enemy-trophy'},portrait(enemy),
-      h('div',null,h('strong',null,MA.bestiary.name(enemy)),h('small',null,MA.loot.hint(A.cat,item.id))),
+      h('div',null,h('strong',null,MA.bestiary.name(enemy)),h('small',null,MA.loot.hint(A.cat,item.id)),skillHelp(item)),
       MA.sprites.icon(item));
   }
   function folio(A) {
@@ -334,7 +377,7 @@ MA.hub = (() => {
                 item.kind==='armor'?mitigation(item):t('공격력 +','ATK +')+item.attack),
               h('small',null,owned.has(item.id)?t('보유 중 · 장비에서 장착','Owned · Equip in Equipment'):
                 item.need>count ? t('추가 클리어 '+(item.need-count)+'장','Clear '+(item.need-count)+' more chapters') :
-                t('챕터 승리마다 ','Each chapter win · ')+item.chance+'%')));
+                t('챕터 승리마다 ','Each chapter win · ')+item.chance+'%'),skillHelp(item),sourceLink(A,set,item)));
           }
           pick(set.rewards.find(i=>!owned.has(i.id))||set.rewards.at(-1));
           body.replaceChildren(residents,h('h3',null,t('지역 보상','Region rewards')+' · '+set.rewards.filter(i=>owned.has(i.id)).length+'/8'),
@@ -348,7 +391,7 @@ MA.hub = (() => {
             const playable=!A.map.unexploredLand(field)&&set.books.some(b=>b.primary===field&&b.stages.some(s=>MA.challenge.ready(b.id,s.n)));
             rows.push(h('h3',null,itemName(item.region)),h('div',{class:'relic-detail'},MA.sprites.icon(item),
               h('div',null,h('strong',null,MA.loot.stats(item)),h('small',null,
-                (owned.has(item.id)?'✓ ':'')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))))));
+                (owned.has(item.id)?'✓ ':'')+(playable?t('챕터 승리 · ','Chapter victory · ')+item.chance+'%':t('챕터 전투 준비 중','Chapter battles pending'))),skillHelp(item),sourceLink(A,set,item))));
             rows.push(bossRow('field',field));
           }
           function bossRow(kind,id) {
@@ -358,7 +401,7 @@ MA.hub = (() => {
               h('small',null,(kind==='field'?t('분야 보스','Field boss'):kind==='final'?t('최종 보스','Final boss'):t('지역 보스','Region boss'))+
                 ' · '+(info.won?t('정복','Conquered'):info.ready && (kind!=='field'||!A.map.unexploredLand(id))?t('도전 가능','Ready'):t('잠김','Locked'))+
                 (owned.has(info.bossId)?t(' · 무기 보유',' · Weapon owned'):'')),
-              trophy(A,enemy,items.get(info.bossId)));
+              trophy(A,enemy,items.get(info.bossId)),sourceLink(A,set,items.get(info.bossId)));
           }
           body.replaceChildren(residents,...rows,bossRow('continent',key),bossRow('final'));
         }
@@ -391,14 +434,40 @@ MA.hub = (() => {
         'data-weapon':item.id,'aria-pressed':String(item===active),onclick:()=>{
           A.setProgress({...A.progress,weapon:item===active?null:item.id});
           document.querySelector('[data-weapon="'+item.id+'"]')?.focus();
-        }},MA.sprites.icon(item),MA.loot.stats(item),
-        item===active?t(' · 해제',' · Remove'):t(' · 장착',' · Equip')))) :
+        }},MA.sprites.icon(item),h('span',null,MA.loot.stats(item),
+        item===active?t(' · 해제',' · Remove'):t(' · 장착',' · Equip'),skillHelp(item))))) :
         h('small',null,t('아직 없어요.','None yet.')),
       h('h3',null,t('칭호','Title')),MA.ui.titlePicker(A)];
   }
 
   // Newest first. Each new entry needs a stable ID for the local unread marker.
+  function nextSkill(level) {
+    const entry=Object.entries(MA.combat.unlocks).find(([,at])=>at>level);
+    return entry?t('다음 ','Next ')+'Lv.'+entry[1]+' '+MA.battleUI.skillName(entry[0])+' ›':t('기술 모두 해금 ›','All skills unlocked ›');
+  }
+  function skillPanel(A) {
+    const lv=A.map.level.level, weapon=MA.loot.equipped(A.cat,A.progress);
+    return [h('h2',null,t('전투 기술','Battle skills')),
+      h('p',null,t('전투마다 한 번, 답을 제출하기 전에 기술을 고르세요. 선택한 기술을 다시 누르면 취소돼요.',
+        'Choose one skill per battle before submitting an answer. Tap it again to cancel.')),
+      ...Object.entries(MA.combat.unlocks).map(([id,at])=>h('section',{class:'skill-entry'},
+        h('strong',null,lv>=at?'✓ ':'','Lv.'+at+' · '+MA.battleUI.skillName(id)),
+        h('small',null,id==='rhythm'?t('3연속 정답마다 자동으로 HP 회복 · 던전 +1, 보스 +10','Every 3 hits, automatically heal 1 HP in dungeons or 10 against bosses')
+          : t('던전 ','Dungeon ')+MA.battleUI.skillText(id,false)+' · '+t('보스 ','Boss ')+MA.battleUI.skillText(id,true)))),
+      h('h3',null,t('무기 기술','Weapon skill')),
+      weapon?skillHelp(weapon):t('무기를 장착하면 기술 선택지가 하나 더 생겨요.','Equip a weapon to add a skill choice.'),
+      h('button',{class:'px-btn',type:'button',onclick:()=>folio(A)},t('탐험 도감','Field guide'))];
+  }
   const notices = [
+    {id:'battle-skills-v03', date:'2026-12-17', title:['v0.3 · 전투 기술과 몬스터 특성','v0.3 · Battle skills and monster traits'],
+      lines:[
+        ['레벨 옆에서 다음 기술을 확인하세요. 무기를 바꾸면 전투에서 쓸 수 있는 기술도 달라져요.',
+         'See your next unlock beside your level. Switch weapon types to change your skill options.'],
+        ['위험 표시가 뜨면 오답 피해가 커져요. 기술을 쓸 타이밍을 고르세요.',
+         'Danger means a miss costs extra HP. Choose when to spend your skill.'],
+        ['도감에서 원하는 장비를 얻을 수 있는 책과 보스를 찾아보세요.',
+         'Find the book or boss that drops your target gear in the field guide.']
+      ]},
     {id:'short-battles-v02', date:'2026-12-17', title:['v0.2 · 짧은 던전과 보스 전술','v0.2 · Shorter dungeons and boss tactics'],
       lines:[
         ['처음에는 서로 다른 다섯 문제를 맞히면 승리해요. 오답만 뒤로 돌아가요.',
@@ -514,6 +583,7 @@ MA.hub = (() => {
       loadoutRack(A),
       h('section',{class:'hero-level'},
         h('strong',null,'Lv. '+lv.level),
+        h('button',{type:'button',class:'skill-next',onclick:()=>A.openPanel(()=>skillPanel(A))},nextSkill(lv.level)),
         h('div',{class:'xpbar'},h('span',{style:'width:'+100*lv.within/lv.needed+'%'})),
         h('small',null,lv.within+' / '+lv.needed+' XP · '+t('총 ','Total ')+lv.total+' XP')),
       h('button',{id:'hubCharacter',type:'button',onclick:()=>MA.character.edit(A)},t('캐릭터 선택','Character')),

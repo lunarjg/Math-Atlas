@@ -88,6 +88,10 @@ MA.sprites = (() => {
         }
         line('s',3,12,12,21);line('g',3,11,12,20);line('h',3,11,6,14);
         if(rank) {line('g',3,11,3,8,6,11);line('g',12,20,15,20,12,17)}
+        // A triangular guard, set with a single bright stone.
+        poly('b',5,10,13,10,13,18);
+        line('g',5,10,13,10,13,18,5,10);
+        line('w',7,10,10,10);line('h',10,12,11,13);
         jewel(8,15);
       } else if(shape==='axe'||shape==='hammer') {
         shaft();
@@ -144,7 +148,12 @@ MA.sprites = (() => {
         poly('w',6,17,21,14,21,17,6,20);
         poly('m',3,4,17,2,20,14,6,17);
         line('h',6,17,3,4,17,2);line('b',6,4,9,16);line('g',8,5,16,4,18,13,10,15);
-        jewel(13,9,3);rect(13,17,2,5,'r');
+        // An ivory integral on the leather cover, gilt clasps and ribbon.
+        poly('b',9,6,15,5,17,12,11,14);
+        line('k',15,7,14,7,13,9,13,12,12,13,11,13);
+        line('w',15,6,14,6,13,7,13,9,12,10,12,11,11,12,10,12);
+        line('a',4,6,6,6);line('a',6,14,8,14);line('g',9,18,19,16);
+        rect(13,17,2,5,'r');dot(14,21,'k');dot(13,17,'w');
       } else if(shape==='fan') {
         poly('m',11,21,1,9,4,5,11,2,19,4,22,9);
         for(let i=0;i<5;i++)line(i%2?'b':'h',11,20,2+5*i,3+(i-2)**2);
@@ -234,8 +243,19 @@ MA.sprites = (() => {
         if(rank>0) line('g',6,4,7,2,8,2);
         if(rank>1) line('h',2,2,4,4,6,4);
       });
-      if(rank>0) jewel(10,7,rank===3?3:2);
-      else rect(10,6,2,3,'a');
+      // Enamel chest seals follow the four ranks: delta, pi, sigma and infinity.
+      const seal=[
+        ['..#..','.#.#.','.#.#.','#...#','#####'],
+        ['#####','.#.#.','.#.#.','.#.#.','.#..#'],
+        ['#####','.#...','..#..','.#...','#####'],
+        ['.##.##.','#..#..#','.##.##.']
+      ][rank];
+      if (seal) {
+        const x=11-Math.ceil(seal[0].length/2), y=rank===3?6:5;
+        rect(x-1,y-1,seal[0].length+2,seal.length+2,'k');
+        seal.forEach((row,j)=>[...row].forEach((c,i)=>{if(c==='#')dot(x+i,y+j,j?'a':'w')}));
+        line('g',8,10,10,11,12,10);
+      } else jewel(10,7,2);
       rect(10,11,2,1,'w');
       if(rank===3) {star(2,3,1);star(19,3,1)}
     });

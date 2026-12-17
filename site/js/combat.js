@@ -1,4 +1,4 @@
-// Pure boss-combat rules.
+// Pure combat rules for bosses and chapter abilities.
 // UI/manifest builder/persistence/grading are separate phases; the caller provides a checked answer.
 'use strict';
 MA.combat = (() => {
@@ -78,7 +78,58 @@ MA.combat = (() => {
     return Object.freeze({...s,status:'active',tactic,tacticLeft:3,lastAt:now,
       deadline:now+s.questions[s.index].seconds*1000});
   }
-  function resolve(s, questionId, correct, now, random=Math.random) {
+  // One optional skill per encounter. Only the level and equipped weapon come from the save.
+  const unlocks = Object.freeze({brace:1, mend:2, rhythm:4});
+  function weaponSkill(item) {
+    if (!item || item.kind==='armor') return null;
+    if (['tome','mirror','compass','fan','staff','quill'].includes(item.shape)) return 'ward';
+    if (['harp','orb','star','crescent','bow','trident'].includes(item.shape)) return 'drain';
+    return 'gamble';
+  }
+  function prepareSkills(state,level,item,enemy) {
+    const trait=enemy?.kind==='monster' ? ['bloom','thorns','dive','ambush'][enemy.seed] : null;
+    return {...state, maxPlayerHP:state.playerHP, maxEnemyHP:state.bossHP ?? state.monsterHP, skills:{level,trait,weapon:weaponSkill(item),spent:false,streak:0}};
+  }
+  function available(s) {
+    const a=s.skills;
+    if (!a || a.spent || s.status!=='active') return [];
+    const covered=s.tactic==='guard' && s.tacticLeft>0;
+    return [!covered && 'brace', a.level>=unlocks.mend && 'mend',
+      !(covered && a.weapon==='ward') && a.weapon].filter(Boolean);
+  }
+  function danger(s) {
+    switch (s.skills?.trait) {
+      case 'thorns': return s.monsterHP<=2;
+      case 'dive': return s.turn%2===1 && s.monsterHP<s.maxEnemyHP;
+      case 'ambush': return s.skills.streak>=2;
+      default: return false;
+    }
+  }
+  // Called only after turn, clock and input validation. Skills cannot change the grade.
+  function effects(s,hit,request,baseLoss) {
+    const a=s.skills;
+    const skill=request && available(s).includes(request) ? request : null;
+    const boss=!!s.bossId, streak=hit ? (a?.streak||0)+1 : 0;
+    const heavy=!hit && danger(s);
+    const bloom=a?.trait==='bloom' && streak===2;
+    const rhythm=a?.level>=unlocks.rhythm && streak>0 && streak%3===0;
+    let loss=baseLoss+Number(heavy), heal=Number(bloom)+(rhythm ? (boss?10:1) : 0);
+    if(skill==='brace') loss=Math.max(0,loss-(boss?20:1));
+    if(skill==='mend' && hit) heal+=boss?30:2;
+    if(skill==='ward') loss=0;
+    if(skill==='drain') {
+      if (hit) heal+=boss?15:1;
+      else loss=Math.max(0,loss-(boss?15:1));
+    }
+    if(skill==='gamble') {
+      if(!hit && loss) loss=boss?Math.round(loss*1.5):loss+1;
+      if(hit && !boss) heal+=3;
+    }
+    const playerHP=clamp(s.playerHP-loss+heal,0,s.maxPlayerHP ?? s.playerHP);
+    return {playerHP,loss,skill,heavy,bloom,rhythm,healed:Math.max(0,playerHP-s.playerHP),
+      skills:a && {...a,streak,spent:a.spent||!!skill}};
+  }
+  function resolve(s, questionId, correct, now, random=Math.random, request=null) {
     clock(now);
     if (s.status!=='active' || questionId!==s.questions[s.index]?.id) return s;
     if(now<s.lastAt) throw Error('Clock moved backwards');
@@ -88,17 +139,17 @@ MA.combat = (() => {
     const strike=s.tactic==='strike' && s.tacticLeft>0;
     const blocked=!hit && s.tactic==='guard' && s.tacticLeft>0;
     const tacticLeft=blocked ? 0 : Math.max(0,s.tacticLeft-1);
-    let critical=false,damage=0,loss=0;
+    const baseLoss=hit || blocked ? 0 : Math.round(damageTaken(s.penalty,s.armor)*(strike?1.5:1));
+    const {playerHP,skills,...effect}=effects(s,hit,request,baseLoss);
+    let critical=false,damage=0;
     if(hit) {
       const roll=random();
       if(!Number.isFinite(roll)||roll<0||roll>=1)throw Error('Invalid random draw');
       critical=roll<s.critChance;
-      damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)*(strike?1.5:1)));
-    } else {
-      loss=blocked ? 0 : Math.round(damageTaken(s.penalty,s.armor)*(strike?1.5:1));
+      damage=Math.min(s.bossHP,Math.round(s.attack*(critical?s.critMultiplier:1)*(strike?1.5:1)*(effect.skill==='gamble'?2:1)));
     }
     const correctCount=s.correctCount+Number(hit);
-    const playerHP=Math.max(0,s.playerHP-loss),bossHP=s.bossHP-damage;
+    const bossHP=s.bossHP-damage;
     let missed=hit ? s.missed : Object.freeze([...s.missed,questionId]);
     let questions=s.questions, lap=s.lap;
     const index=s.index+1;
@@ -109,9 +160,9 @@ MA.combat = (() => {
     }
     const pause=status==='active' && s.kind==='field' && s.bossId==='field.calculus' &&
       !s.tactic && bossHP*2<=s.maxBossHP;
-    return Object.freeze({...s,playerHP,bossHP,index,status:pause?'choosing':status,tacticLeft,correctCount,questions,missed,lap,
+    return Object.freeze({...s,skills,playerHP,bossHP,index,status:pause?'choosing':status,tacticLeft,correctCount,questions,missed,lap,
       deadline:status==='active'&&!pause?now+questions[index].seconds*1000:null,lastAt:now,
-      last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,loss,blocked})});
+      last:Object.freeze({questionId,outcome:timeout?'timeout':hit?'correct':'wrong',critical,damage,blocked,strike,...effect})});
   }
   function tick(s,now) {
     clock(now);
@@ -123,5 +174,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,choose,resolve,tick,victoryReward};
+  return {unlocks,weaponSkill,prepareSkills,available,danger,effects,fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,choose,resolve,tick,victoryReward};
 })();

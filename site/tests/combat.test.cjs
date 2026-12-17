@@ -134,3 +134,28 @@ assert.equal(C.start(calculus,0).tactic,null);
 assert.equal(half().status,'choosing');
 assert.equal(advance(C.start({...calculus,bossHP:15},0)).status,'victory');
 console.log('PASS calculus pause, strike, guard, timeouts, retries and duplicate input');
+
+{
+  const fight=shape=>C.prepareSkills(C.start({...cfg,bossHP:500},0),4,{shape});
+  let boss=fight('blade');
+  boss=C.resolve(boss,'q.a',true,1,()=>0,'gamble');
+  assert.equal(boss.last.damage,60);
+  assert.ok(boss.last.critical && boss.skills.streak===1);
+  assert.equal(C.resolve(boss,'q.a',true,2,noCrit,'gamble'),boss);
+  boss=advance(advance(boss));
+  assert.equal(boss.last.critical,false);
+  assert.equal(boss.last.rhythm,true);
+  assert.equal(boss.last.damage,20);
+  const failed=C.resolve(fight('blade'),'q.a',true,30000,noCrit,'gamble');
+  assert.equal(failed.last.outcome,'timeout');
+  assert.equal(failed.last.loss,30);
+  const saved=C.resolve(fight('tome'),'q.a',false,30000,noCrit,'ward');
+  assert.equal(saved.playerHP,100);
+  assert.equal(saved.skills.spent,true);
+  assert.equal(advance(saved,false).playerHP,80);
+  assert.equal(C.resolve(fight('orb'),'q.a',false,5,noCrit,'drain').playerHP,95);
+  const recovered=C.resolve(advance(fight('orb'),false),'q.b',true,6,noCrit,'mend');
+  assert.equal(recovered.playerHP,100);
+  assert.equal(recovered.last.healed,20);
+  console.log('PASS critical, streak, weapon skill, timeout and healing cap');
+}
