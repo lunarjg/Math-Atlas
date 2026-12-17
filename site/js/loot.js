@@ -31,10 +31,23 @@ MA.loot = (() => {
     cache.set(cat,items);
     return items;
   }
+  // The novice blade: every account's first valid chapter clear unlocks it, once. Saves from
+  // before it existed own it already if they have such a clear; a later undo keeps it, because
+  // the first clear also writes it into the weapon list.
+  let novice = null;
+  const starter = () => novice ??= Object.freeze({...MA.relics.dropStyle('tutorial','calculus',0), shape:'blade',
+    id:'starter', title:['초보 모험가의 검','Novice blade'], region:null, tier:0, level:1, color:colors[0], chance:0, attack:2});
+  const ownsStarter = (cat,p) => (Array.isArray(p.weapons) && p.weapons.includes('starter')) || MA.bosses.validClears(cat,p) > 0;
   function inventory(cat,p) {
     const list = Array.isArray(p.weapons) ? p.weapons : [];
     return [...new Set(list)].map(id=>catalog(cat).get(id)).filter(Boolean)
-      .concat(MA.relics.owned(cat,p,'weapon')).sort((a,b)=>b.attack-a.attack);
+      .concat(MA.relics.owned(cat,p,'weapon'), ownsStarter(cat,p) ? [starter()] : []).sort((a,b)=>b.attack-a.attack);
+  }
+  // Record the novice blade on the account's first valid clear (no change once it is owned).
+  function grantStarter(cat,before,after) {
+    if (ownsStarter(cat,before) || !ownsStarter(cat,after)) return {progress:after};
+    const list = Array.isArray(after.weapons) ? after.weapons : [];
+    return {progress:{...after,weapons:[...list,'starter']},item:starter()};
   }
   const equipped = (cat,p) => inventory(cat,p).find(item=>item.id===p.weapon);
   function roll(cat,p,source,random=Math.random) {
@@ -69,5 +82,5 @@ MA.loot = (() => {
   function drawArmor(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
-  return {drawArmor, catalog, inventory, equipped, roll, label, stats, hint, prize, draw};
+  return {drawArmor, catalog, starter, grantStarter, inventory, equipped, roll, label, stats, hint, prize, draw};
 })();

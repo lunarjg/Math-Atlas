@@ -52,17 +52,20 @@ for (const group of groups) {
       assert.equal(B.loadout(cat,{...p,bossWins:['field.'+field]}).mastery,1);
     }
   }
-  assert.equal(L.inventory(cat,p).length,4);
+  // The four regional weapons, plus the novice blade from the first valid clear.
+  assert.equal(L.inventory(cat,p).length,5);
+  assert.ok(L.inventory(cat,p).some(item=>item.id==='starter'));
   assert.equal(B.account(cat,p).owned.length,4);
   const bought=B.buy(cat,{...p,bossWins:['field.combinatorics']},'induction');
   const restored=B.restore(cat,G.load({getItem:()=>JSON.stringify(bought)}));
   assert.deepEqual(restored.purchases,['induction']);
   assert.equal(B.account(cat,restored).owned.length,5);
-  assert.equal(B.wallet(cat,restored).gold,12*B.chapterGold);
+  assert.equal(B.wallet(cat,restored).gold,12*B.chapterGold+B.firstClearGold);
   const source='chapter.'+group.area.fields[0];
   const drop=L.roll(cat,restored,source,()=>0).progress;
-  assert.deepEqual(drop.weapons,[source]);
-  assert.equal(L.inventory(cat,drop).length,5);
+  // The novice blade, owned through the earlier clears, is written into the list with the drop.
+  assert.deepEqual(drop.weapons,['starter',source]);
+  assert.equal(L.inventory(cat,drop).length,6);
   assert.equal(L.equipped(cat,drop).id,p.weapon);
   assert.equal(B.account(cat,drop).armor.id,p.armor);
 }

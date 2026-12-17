@@ -120,7 +120,8 @@ const skipTitle = require('./skip-title.cjs');
       // Each correct answer deals the attack this region's understanding gives.
       const stats = await power('field','calculus');
       const seen = new Set(), books = new Set();
-      let left = 300;
+      let left = await page.evaluate(()=>MA.combat.hpFor('field.calculus','field'));
+      assert.equal(left,216);
       for (let i=0; ; i++) {
         const book=await dialog.locator('.quiz').getAttribute('data-book');
         assert.ok(book);

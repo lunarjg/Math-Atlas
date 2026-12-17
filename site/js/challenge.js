@@ -233,6 +233,11 @@ MA.challenge = (() => {
   // a chapter with fewer (at least five) deals its deck again until the monster falls.
   // Practice rounds pass monsterHP 5.
   const chapterRules = Object.freeze({ monsterHP: 10, playerHP: 4 });
+  // The first dungeon of the suggested route, until it is first cleared: five correct answers win,
+  // one per distinct question in its round, and the player has five HP.
+  const firstDungeon = Object.freeze({ book: 'openstax-c1', n: 1, monsterHP: 5, playerHP: 5 });
+  const rulesFor = (bookId, n, cleared) => !cleared && bookId === firstDungeon.book && n === firstDungeon.n
+    ? { monsterHP: firstDungeon.monsterHP, playerHP: firstDungeon.playerHP } : null;
   const roundSize = 5;
   const ready = (id,n) => { const c=chapters.get(id+'/'+n); return (c?.pool?.length ?? c?.count ?? 0) >= roundSize };
   function startChapter(questions, { monsterHP = chapterRules.monsterHP, playerHP = chapterRules.playerHP } = {}) {
@@ -369,6 +374,6 @@ MA.challenge = (() => {
     if (older.length) remember([...older,...local],[]);
   }
   const allQuestions=()=>Object.freeze([...banks.values()].flat());
-  return {chapterRules,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions,
+  return {chapterRules,firstDungeon,rulesFor,roundSize,ready,startChapter,submitChapter,shuffled,supplement,practice,KINDS,registerKinds,kindOf,kindSource,register,registerTopic,assign,assignTopics,bank,chapterTopics,assignments,draw,drawForPlayer,recency,markSeen,history,mergeHistory,grade,allQuestions,
     useManifest,ingest,chapterSpecs,hasTopic,question,exposureOf};
 })();

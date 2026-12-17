@@ -36,8 +36,11 @@ MA.combat = (() => {
   // A field boss opens once its books offer this many distinct reviewed questions.
   const fieldMinimum = 10;
   // Boss HP is fixed; attack (understanding) decides how many correct answers a victory takes.
+  // The Calculus field boss, the first boss on the suggested route, is lighter.
   const bossHP = Object.freeze({field:300, continent:600, final:1000});
-  function start({bossId,kind,requiredBooks,questions,playerHP=100,bossHP:hp=bossHP[kind],attack=20,critChance=0.05,critMultiplier=1.5,armor=0,penalty=20},now) {
+  const bossHPOverrides = Object.freeze({'field.calculus':216});
+  const hpFor = (bossId, kind) => Object.hasOwn(bossHPOverrides, bossId) ? bossHPOverrides[bossId] : bossHP[kind];
+  function start({bossId,kind,requiredBooks,questions,playerHP=100,bossHP:hp=hpFor(bossId,kind),attack=20,critChance=0.05,critMultiplier=1.5,armor=0,penalty=20},now) {
     clock(now);
     if (!id(bossId) || !['field','continent','final'].includes(kind) ||
         !Array.isArray(requiredBooks) || !requiredBooks.length || !requiredBooks.every(id) ||
@@ -111,5 +114,5 @@ MA.combat = (() => {
     if(!Array.isArray(claimed)||!claimed.every(id))throw Error('Invalid claim ledger');
     return s.status==='victory'&&!claimed.includes(s.bossId)?reward(s.kind):null;
   }
-  return {fieldMinimum,bossHP,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
+  return {fieldMinimum,bossHP,hpFor,damageTaken,reward,weapon,continentReady,start,resolve,tick,victoryReward};
 })();

@@ -38,6 +38,7 @@ jobs:
           node site/tests/banks.test.cjs
           node site/tests/combat.test.cjs
           node site/tests/battles.test.cjs
+          node site/tests/early-game.test.cjs
           node site/tests/coast.test.cjs
           node site/tests/relics.test.cjs
           node site/tests/math-text.test.cjs

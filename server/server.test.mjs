@@ -126,14 +126,14 @@ test('friend actions are scoped to sender/recipient and profile sharing needs co
   // Saving progress updates the summary at once. A title counts only once its quest is done.
   const save=(revision,progress)=>send('PUT','/api/progress',{username:'aaa',revision,progress},a);
   assert.equal((await save(0,stewart(2,{title:'견습 탐험가'}))).status,200);
-  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,totalXP:35});
+  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,level:2,totalXP:35});
   assert.equal((await save(1,stewart(6,{title:'견습 탐험가'}))).status,200);
-  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,title:'견습 탐험가',level:2,totalXP:119});
+  assert.deepEqual((await peers(b)).friends[0].profile,{...fresh,title:'견습 탐험가',level:5,totalXP:119});
   assert.equal((await send('PUT','/api/profile',{...profile,level:9,totalXP:999},a)).data.profile.totalXP,119);
   assert.equal((await send('POST','/api/logout',{},c)).data.user,null);
   // The level cannot be hidden again.
   assert.equal((await send('DELETE','/api/profile',{},a)).status,410);
-  assert.equal((await peers(b)).friends[0].profile.level,2);
+  assert.equal((await peers(b)).friends[0].profile.level,5);
   assert.equal((await to('DELETE','','bbb',a)).status,200);
   assert.deepEqual((await peers(b)).friends,[]);
   await request('bbb');
@@ -258,14 +258,14 @@ test('the level ranking lists every player with a level, in XP order, with the c
   assert.equal((await f.send('GET','/api/ranking')).status,401);
   const view=(await f.send('GET','/api/ranking',undefined,players.rank_d)).data;
   assert.deepEqual(view.top.map(r=>[r.rank,r.username,r.level,r.totalXP]),
-    [[1,'rank_c',2,119],[2,'rank_b',1,57],[3,'rank_a',1,35],[4,'rank_d',1,35],[5,'rank_e',1,15]]);
+    [[1,'rank_c',5,119],[2,'rank_b',3,57],[3,'rank_a',2,35],[4,'rank_d',2,35],[5,'rank_e',1,15]]);
   assert.equal(view.total,5);
   assert.deepEqual([view.me.rank,view.me.username],[4,'rank_d']);
   assert.equal((await f.send('GET','/api/ranking',undefined,quiet)).data.me,null,'a player whose page has not sent a level yet has no place');
   await f.send('PUT','/api/profile',{nick:'A',title:'',level:10,totalXP:5000,ranked:false},players.rank_e);
   assert.equal((await f.send('GET','/api/ranking',undefined,players.rank_e)).data.me.rank,5,'numbers a page sends do not move it');
   await f.send('PUT','/api/progress',{username:'rank_a',revision:1,progress:stewart(8)},players.rank_a);
-  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me,{rank:1,username:'rank_a',nick:'rank_a',title:'',level:2,totalXP:159});
+  assert.deepEqual((await f.send('GET','/api/ranking',undefined,players.rank_a)).data.me,{rank:1,username:'rank_a',nick:'rank_a',title:'',level:6,totalXP:159});
   assert.deepEqual(Object.keys((await f.send('GET','/api/session',undefined,players.rank_a)).data.profile).sort(),['level','nick','title','totalXP']);
   assert.equal((await f.send('PUT','/api/profile',{nick:'A',title:'',level:1,totalXP:0,ranked:'yes'},players.rank_a)).status,400);
   assert.equal((await f.send('DELETE','/api/profile',{},players.rank_b)).status,410);

@@ -151,11 +151,34 @@ MA.game = (() => {
   }
   function start(p, book) { const next = structuredClone(p); next.started[book.id] = true; next.last = book.id; return next }
 
-  // Level 1 begins at 0, level 2 at 100 and level 3 at 250 XP (as in the planner app).
-  const threshold = level => { const n = level - 1; return 100 * n + 25 * n * (n - 1) };
+  // Total XP at which each level begins. The first levels come quickly: Lv.2 at 18 XP (the first
+  // chapter of the suggested route), Lv.3 at 40 and Lv.5 at 100 (that route's first field boss).
+  // From Lv.5, with n = level - 5, a level begins at 100 + 50n + 10n(n - 1) XP.
+  const EARLY = [0, 0, 18, 40, 65];
+  const threshold = level => {
+    if (level <= 4) return EARLY[Math.max(1, level)];
+    const n = level - 5;
+    return 100 + 50 * n + 10 * n * (n - 1);
+  };
+  // The level for a total, and the bar from this level's threshold to the next.
   function level(total) {
-    const n = Math.floor((Math.sqrt(5625 + 100 * total) - 75) / 50) + 1;
+    let n = 1;
+    if (total >= 100) {
+      // 100 + 40n + 10n^2 <= total; the root is a first guess, corrected with the threshold itself.
+      n = 5 + Math.max(0, Math.floor((Math.sqrt(1600 + 40 * (total - 100)) - 40) / 20));
+      while (threshold(n + 1) <= total) n++;
+      while (n > 5 && threshold(n) > total) n--;
+    } else while (n < 4 && threshold(n + 1) <= total) n++;
     return { level: n, within: total - threshold(n), needed: threshold(n + 1) - threshold(n), total };
+  }
+  // The curve before the faster early levels (Lv.2 at 100 XP, Lv.3 at 250). Boss attack still
+  // grows along it, so the faster displayed levels do not make bosses easier on their own.
+  const growthThreshold = level => { const n = level - 1; return 100 * n + 25 * n * (n - 1) };
+  function growthLevel(total) {
+    let n = Math.floor((Math.sqrt(5625 + 100 * total) - 75) / 50) + 1;
+    while (growthThreshold(n + 1) <= total) n++;
+    while (n > 1 && growthThreshold(n) > total) n--;
+    return n;
   }
 
   // ---- summary: books, fields, roads and suggestions ----
@@ -359,5 +382,5 @@ MA.game = (() => {
     }
     return out.sort((a, b) => a.rank - b.rank).slice(0, limit);
   }
-  return { paths, prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
+  return { paths, prepare, empty, validProgress, normalize, load, save, clearStage, start, level, threshold, growthLevel, summarize, recordStudy, studyXP, studyDayXP, STUDY_DAY_MINUTES, STUDY_DAY_XP, STUDY_XP_PER_HOUR, STUDY_MINUTES_PER_XP, atomOf, groupsOf, announce, search, STORE_KEY };
 })();
