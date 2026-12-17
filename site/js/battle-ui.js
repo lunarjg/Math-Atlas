@@ -270,13 +270,13 @@ MA.battleUI = (() => {
     } finally { clearTimeout(slow); notice?.remove() }
   }
   let starting = false;
-  async function fight({title, load, start, source, victory, enemy, monsterHP}) {
+  async function fight({title, load, start, source, victory, enemy, monsterHP, playerHP}) {
     if (starting || document.getElementById('dialogWrap')) return false;
     starting = true;
     let ok;
     try { ok = await prepare(load) } finally { starting = false }
     if (!ok) return false;
-    const result = await runRounds({title, start, source, victory, enemy, monsterHP});
+    const result = await runRounds({title, start, source, victory, enemy, monsterHP, playerHP});
     if (result !== null) MA.dungeon.shimmer('return');
     return result === true;
   }
@@ -301,7 +301,7 @@ MA.battleUI = (() => {
         },350);
       });
   }
-  async function runRounds({title, start, source, victory, enemy, monsterHP}) {
+  async function runRounds({title, start, source, victory, enemy, monsterHP, playerHP}) {
     const english = MA.quizEnglish.mode();
     const shown = (q, field, raw) => MA.quizEnglish.get(q, field, raw, english);
     for (;;) {
@@ -310,7 +310,7 @@ MA.battleUI = (() => {
       const boss = !!round.bossId;
       const byId = boss ? new Map(round.questions.map(q => [q.id, q])) : null;
       const arena = MA.dungeon.create(enemy);
-      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, monsterHP ? {monsterHP} : undefined);
+      let state = boss ? MA.combat.start(round, now()) : MA.challenge.startChapter(round, {monsterHP,playerHP});
       const A=MA.app;
       state=MA.combat.prepareSkills({...state,enemy},A.map.level.level,MA.loot.equipped(A.cat,A.progress),enemy);
       while (state.status === 'active') {
@@ -360,13 +360,14 @@ MA.battleUI = (() => {
       victory:()=>tr('연습 완료!','Practice complete!')
     });
   }
-  function chapter(book, stage, clear, replay = false) {
+  function chapter(book, stage, clear, replay = false, elite = false) {
     const attack = replay ? MA.bosses.power(MA.app.cat, MA.app.progress, 'field', book.primary).attack : null;
     const monsterHP = replay ? MA.challenge.replayHits(attack) : MA.challenge.roundSize;
     return fight({
       monsterHP,
-      enemy:MA.bestiary.resident(MA.app.cat,book,stage.n),
-      title: tr('던전 ', 'Dungeon ') + stage.label + '. ' + stage.title,
+      enemy:{...MA.bestiary.resident(MA.app.cat,book,stage.n),elite},
+      playerHP: elite ? MA.challenge.chapterRules.eliteHP : MA.challenge.chapterRules.playerHP,
+      title: (elite ? tr('엘리트 던전 ', 'Elite dungeon ') : tr('던전 ', 'Dungeon ')) + stage.label + '. ' + stage.title,
       load: () => MA.challenge.ready(book.id, stage.n) && MA.banks?.chapter(book.id, stage.n),
       start: () => MA.challenge.ready(book.id, stage.n) && MA.challenge.drawForPlayer(book.id, stage.n, monsterHP),
       source: () => (replay ? tr(`재도전 · 공격력 ${attack} · 정답 ${monsterHP}개`, `Replay · ATK ${attack} · ${monsterHP} correct`) : book.title) + ' · ' + MA.bosses.chapterPrize(replay ? 0 : stage.xp,!replay),

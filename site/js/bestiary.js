@@ -62,6 +62,32 @@ MA.bestiary = (() => {
     return list(cat).find(e=>e.id==='monster.'+key+'.'+index);
   }
   const name=e=>MA.lang.t(...e.title);
+  // One real chapter per species. Prefer new stages in recommended books,
+  // then replays. The map snapshot changes with the save, not every frame.
+  const hunts=new WeakMap();
+  function encounters(A,key) {
+    const {map,cat,progress}=A;
+    if(map.unexploredLand(key)) return [];
+    if(!hunts.has(map)) hunts.set(map,new Map());
+    const byField=hunts.get(map);
+    if(byField.has(key)) return byField.get(key);
+    const region=map.region(key), found=new Map();
+    for(const id of new Set([...region.suggestions,...region.settled])) {
+      const book=cat.byId.get(id);
+      if(book.primary!==key || !map.canRead(id)) continue;
+      for(const stage of book.stages) {
+        if(!MA.challenge.ready(id,stage.n)) continue;
+        const enemy=resident(cat,book,stage.n);
+        const replay=Object.hasOwn(progress.cleared[id]||{},stage.n);
+        const old=found.get(enemy.id);
+        if(!old || (old.replay && !replay)) found.set(enemy.id,{enemy,book,stage,replay});
+      }
+      if(found.size===4 && [...found.values()].every(x=>!x.replay)) break;
+    }
+    const choices=[...found.values()].sort((a,b)=>Number(a.replay)-Number(b.replay));
+    byField.set(key,choices);
+    return choices;
+  }
   // The encounter's pixel art once loaded (static: one frame); else the drawn sprite.
   const pixel=img=>img instanceof HTMLImageElement;
   function art(e,frame=0) {
@@ -251,5 +277,5 @@ MA.bestiary = (() => {
       }
     });
   }
-  return {list,resident,name,art,drawn,pixel};
+  return {list,resident,encounters,name,art,drawn,pixel};
 })();

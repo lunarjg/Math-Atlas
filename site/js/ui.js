@@ -256,6 +256,42 @@ MA.ui = (() => {
     }
     for (const view of document.querySelectorAll('[data-field-view]')) view.hidden = view.dataset.fieldView !== tab;
   }
+  function openHunt(A,key,push=false) {
+    if(!MA.bestiary.encounters(A,key).length) return;
+    A.openPanel(()=>{
+      const choices=MA.bestiary.encounters(A,key);
+      if(!choices.length) return field(A,key);
+      const detail=h('section',{class:'hunt-detail','aria-live':'polite'});
+      const weapon=MA.loot.catalog(A.cat).get('chapter.'+key);
+      const buttons=choices.map(({enemy},i)=>h('button',{type:'button',class:'relic-cell',
+        'data-hunt':enemy.id,onclick:()=>pick(i)},MA.hub.portrait(enemy),h('small',null,MA.bestiary.name(enemy))));
+      function pick(i) {
+        const {book,stage,replay,enemy}=choices[i];
+        buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+        const {playerHP,eliteHP}=MA.challenge.chapterRules;
+        const hits=replay ? MA.challenge.replayHits(MA.bosses.power(A.cat,A.progress,'field',key).attack) : MA.challenge.roundSize;
+        const start=elite=>h('button',{class:'px-btn'+(elite?' elite':' primary'),type:'button',
+          'data-hunt-mode':elite?'elite':'normal',
+          onclick:()=>A.toggleStage(book.id,stage.n,true,replay,elite)},
+          h('strong',null,elite?tr('엘리트','Elite'):tr('일반','Normal')),
+          h('span',null,tr('내 HP ','Your HP ')+(elite?eliteHP:playerHP)),
+          h('span',null,tr('무기 ','Weapon ')+MA.loot.chance(weapon,elite)+'%'));
+        detail.replaceChildren(
+          h('h3',null,MA.bestiary.name(enemy)),
+          h('p',{class:'hunt-trait'},MA.battleUI.traitText(MA.combat.monsterTrait(enemy))),
+          h('strong',null,stage.label+'. '+stage.title),
+          h('button',{type:'button',class:'px-link',onclick:()=>A.openBook(book.id,{push:true})},book.title+' ›'),
+          h('p',null,tr('정답 '+hits+'개','Get '+hits+' correct')+' · '+
+            (replay?tr('재도전 · 장비만 획득 가능','Replay · Gear only'):MA.bosses.chapterPrize(stage.xp,true))),
+          h('div',{class:'hunt-loot'},MA.sprites.icon(weapon),MA.loot.stats(weapon),
+            A.progress.weapons?.includes(weapon.id) ? tr('이미 보유','Owned') : null),
+          h('div',{class:'hunt-modes'},start(false),start(true)));
+      }
+      pick(0);
+      return [heading(MA.lang.field(A.map.region(key))),h('p',null,tr('상대를 선택하세요','Choose an opponent')),
+        h('div',{class:'hunt-grid'},buttons),detail];
+    },push);
+  }
   function field(A, key) {
     if (A.map.unexploredLand(key)) return gate(A,key);
     const r = A.map.region(key), f = A.map.game.fields.get(key), era = r.era;
@@ -283,6 +319,8 @@ MA.ui = (() => {
       f.state === 'locked' && f.requirement.groups.length ? [h('h3', null, tr('여는 조건', 'How to open')), requirement(A, f.requirement)] : null,
       tabs,
       view('guide',
+        MA.bestiary.encounters(A,key).length ? h('button',{class:'px-btn',type:'button','data-hunt-field':key,
+          onclick:()=>openHunt(A,key,true)},tr('몬스터 선택','Choose an opponent')) : null,
         r.members.length ? fieldSteps(A, key, r) : h('p', { class: 'notice' }, tr('곧 도착: 이 분야의 책을 고르는 중입니다.', 'Books for this field are being selected.')),
         MA.coast.fields.has(key) ? h('button',{type:'button',class:'px-btn primary','data-practice':key,
           onclick:()=>MA.battleUI.practice(A,key)},tr('연습 전투 · 5문제 / ','Practice · 5 of ')+MA.coast.fields.get(key).size) : null),
@@ -476,5 +514,5 @@ MA.ui = (() => {
       h('h3', null, tr('나는 완주, ' + f.nick + '은(는) 아직', 'Cleared only by me')), meNotThey.length ? meNotThey.map(x => bookLine(A, x, '')) : h('p', null, tr('없음', 'None')),
     ];
   }
-  return { showFieldTab, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, friends, compare }, tutorial, KIND, STATUS, coverOf };
+  return { openHunt, showFieldTab, titlePicker, chapterChallenge, chrome, h, toast, tip, hideTip, dialog, confirmBox, avatar, friendCard, panels: { book, field, quests, shelf, list, friends, compare }, tutorial, KIND, STATUS, coverOf };
 })();

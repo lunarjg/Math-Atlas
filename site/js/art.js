@@ -332,6 +332,19 @@ MA.art = (() => {
   function paintDynamic(base, world, map, isNight) {
     const P = isNight ? NIGHT : DAY, s = surface(base.w, base.h), { W, H, prov, cls, coast } = world;
     s.px.set(base.px);
+    // Rebuild the restored meadow from boss wins. Work only inside each
+    // province's ownership mask, leaving water, roads and ink details visible.
+    world.provinces.forEach((p,index)=>{
+      if(p.fog || map.unexploredLand(p.key) || !map.conquered.has('field.'+p.key)) return;
+      const {left,top,right,bottom}=p.bounds;
+      const grass=isNight ? 0x307465 : 0x7ebe75;
+      for(let y=top;y<=bottom;y++) for(let x=left;x<=right;x++) {
+        const i=y*W+x;
+        if(prov[i]!==index+1 || coast[i]<2 || cls[i]<=T.FOAM || cls[i]===T.RIVER || cls[i]===T.BORDER) continue;
+        const edge=prov[i-2]!==prov[i] || prov[i+2]!==prov[i] || prov[i-2*W]!==prov[i] || prov[i+2*W]!==prov[i];
+        s.px[i]=mix(s.px[i],edge ? P.gold : grass,edge ? 0.8 : 0.34);
+      }
+    });
     const locked = new Set(world.provinces.map((p,i) => p.fog || map.unexploredLand(p.key) ? i+1 : 0).filter(Boolean));
     if ([...locked].some(i=>!world.provinces[i-1].fog)) paintClouds(s,world,locked);
     // Sea lanes connect the tutorial's harbours with the northern gates.

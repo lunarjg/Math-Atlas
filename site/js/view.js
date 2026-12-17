@@ -215,6 +215,40 @@ MA.view = (() => {
       territory = { site, tile, left, top };
       return territory;
     }
+    // Anchor a selectable resident to a visible field label. Keep the close-up
+    // view free for book covers, and never claim a label's touch target.
+    const requested=new Set();
+    function drawEncounters(z,d) {
+      if (z<0.38 || z>=LOD.near || lifting) return;
+      for (const label of v.labelHits.filter(r=>r.fieldLabel)) {
+        const key=label.fieldLabel;
+        if(v.map.unexploredLand(key)) continue;
+        const choice=MA.bestiary.encounters(MA.app,key)[0];
+        if(!choice) continue;
+        const {enemy}=choice;
+        const x=Math.round(label.x+label.w/2)-22;
+        const positions=[label.y-46,label.y+label.h+2];
+        if(z>=LOD.far) positions.reverse();
+        const y=positions.find(top=>{
+          if(x<0 || x+44>v.w || top<0 || top+44>v.h) return false;
+          const overlaps=r=>x<r.x+r.w && x+44>r.x && top<r.y+r.h && top+44>r.y;
+          return !taken.some(overlaps) && !v.blocked.some(overlaps);
+        });
+        if(y===undefined) continue;
+        const box={x,y,w:44,h:44,hunt:key};
+        taken.push(box); v.labelHits.push(box);
+        if(!requested.has(enemy.id)) {
+          requested.add(enemy.id);
+          MA.pixelArt.enemy(enemy.id,()=>{v.dirty=true});
+        }
+        const img=MA.bestiary.art(enemy);
+        const size=MA.bestiary.pixel(img)?32:40;
+        const high=Math.round(size*img.height/img.width);
+        ctx.fillStyle='rgba(51,28,31,.45)';
+        ctx.fillRect((x+9)*d,(y+35)*d,26*d,4*d);
+        ctx.drawImage(img,(x+22-size/2)*d,(y+37-high)*d,size*d,high*d);
+      }
+    }
     function draw() {
       if (!v.world || !v.image) return;
       const d = v.dpr, s = scale(), W = canvas.width, H = canvas.height;
@@ -371,6 +405,7 @@ MA.view = (() => {
           ctx.stroke();
         }
       }
+      drawEncounters(z,d);
       drawMini();
     }
     function drawMini() {
@@ -413,6 +448,7 @@ MA.view = (() => {
       const [x, y] = p;
       const label = v.labelHits.find(r => x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h);
       if (label) {
+        if (label.hunt) return [{hunt:label.hunt},null];
         const hit = { book: null, province: null };
         if (label.fieldLabel) hit.fieldLabel = label.fieldLabel;
         else hit.continentLabel = label.continentLabel;
@@ -449,7 +485,7 @@ MA.view = (() => {
       if (!pointers.has(e.pointerId)) {
         if (e.pointerType === 'mouse' && !pointers.size) {
           const [hit, road] = hitAt(p);
-          canvas.style.cursor = hit.book || hit.fieldLabel || hit.continentLabel || road ? 'pointer' : 'grab';
+          canvas.style.cursor = hit.book || hit.hunt || hit.fieldLabel || hit.continentLabel || road ? 'pointer' : 'grab';
           hooks.onHover?.(hit, road, p);
         }
         return;

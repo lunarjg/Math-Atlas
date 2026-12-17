@@ -37,9 +37,11 @@ MA.loot = (() => {
       .concat(MA.relics.owned(cat,p,'weapon')).sort((a,b)=>b.attack-a.attack);
   }
   const equipped = (cat,p) => inventory(cat,p).find(item=>item.id===p.weapon);
-  function roll(cat,p,source,random=Math.random) {
+  // Elite odds affect the chapter roll only. Base rarity and regional rolls stay fixed.
+  const chance=(item,elite)=>elite && item.id.startsWith('chapter.') ? 2*item.chance : item.chance;
+  function roll(cat,p,source,random=Math.random,elite=false) {
     const item = catalog(cat).get(source);
-    if (!item || !(random() < item.chance/100)) return {progress:p};
+    if (!item || !(random() < chance(item,elite)/100)) return {progress:p};
     const owned = inventory(cat,p);
     if (owned.includes(item)) return {progress:p,item,duplicate:true};
     return {progress:{...p,weapons:[...owned.filter(w=>!w.kind).map(w=>w.id),item.id]},item};
@@ -72,5 +74,5 @@ MA.loot = (() => {
   function drawArmor(g,item,x,y,scale) {
     if(item) MA.sprites.blit(g,MA.sprites.armor(item),x-4*scale,y-3*scale,22*scale,18*scale);
   }
-  return {grade,gradeName,drawArmor, catalog, inventory, equipped, roll, label, stats, hint, prize, draw};
+  return {grade,gradeName,drawArmor, catalog, inventory, equipped, roll, chance, label, stats, hint, prize, draw};
 })();

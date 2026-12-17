@@ -230,7 +230,7 @@ MA.challenge = (() => {
     return result;
   }
   const roundSize = 5;
-  const chapterRules = Object.freeze({ monsterHP: roundSize, playerHP: 4 });
+  const chapterRules = Object.freeze({ monsterHP: roundSize, playerHP: 4, eliteHP: 2 });
   // Replays use the field's equipped attack. Leave at least two questions per drop roll.
   const replayHits = attack => Math.max(2, Math.min(4, Math.ceil(48 / attack)));
   const ready = (id,n) => { const c=chapters.get(id+'/'+n); return (c?.pool?.length ?? c?.count ?? 0) >= roundSize };

@@ -40,6 +40,7 @@ MA.dungeon = (() => {
     document.getElementById('travel-glint')?.remove();
     const canvas = MA.ui.h('canvas', {width:240, height:80, class:'dungeon', 'aria-hidden':'true'});
     canvas.dataset.enemy=enemy.id;
+    if(enemy.elite) canvas.dataset.elite='true';
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = false;
     const weapon=MA.loot.equipped(MA.app.cat,MA.app.progress);
@@ -138,7 +139,22 @@ MA.dungeon = (() => {
         // Pixel art keeps its own size (32, 48 or 64 pixels), bottom-centred; the drawn art scales to fit.
         const h=pixel?img.height:sovereign?60:boss?53:42, w=pixel?img.width:Math.round(h*img.width/img.height);
         const y=Math.max(0,enemyY-h+3);
-        glow(ex,y+h/2,boss?36:23,enemy.mid+'66');
+        if(enemy.elite) {
+          // Two inscribed triangles and their shared circle mark an elite even
+          // with reduced motion, when the rotation angle stays fixed.
+          const cy=y+h/2;
+          glow(ex,cy,34,'#fa694fbd');
+          for(let j=0;j<72;j++) {
+            const angle=t/8+j*Math.PI/36;
+            rect(ex+22*Math.cos(angle),cy+22*Math.sin(angle),1,1,gold);
+          }
+          for(let i=0;i<6;i++) {
+            const a=t/8+i*Math.PI/3, b=a+2*Math.PI/3;
+            const dx=22*Math.cos(a),dy=22*Math.sin(a);
+            for(let k=0;k<38;k++) rect(ex+dx+(22*Math.cos(b)-dx)*k/38,cy+dy+(22*Math.sin(b)-dy)*k/38,1,1,'#ed885e');
+            star(ex+dx,cy+dy,2,gold);
+          }
+        } else glow(ex,y+h/2,boss?36:23,enemy.mid+'66');
         if (sovereign) for(let i=0;i<6;i++) {
           const angle=t/4+i*Math.PI/3;
           star(Math.round(ex+38*Math.cos(angle)),Math.round(35+28*Math.sin(angle)),1,enemy.accent);
