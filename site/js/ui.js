@@ -276,7 +276,7 @@ MA.ui = (() => {
           onclick:()=>A.toggleStage(book.id,stage.n,true,replay,elite)},
           h('strong',null,elite?tr('엘리트','Elite'):tr('일반','Normal')),
           h('span',null,tr('내 HP ','Your HP ')+(elite?eliteHP:playerHP)),
-          h('span',null,tr('무기 ','Weapon ')+MA.loot.chance(weapon,elite)+'%'));
+          h('span',null,elite && gear.have ? tr('보유 중','Owned') : tr('무기 ','Weapon ')+MA.loot.chance(weapon,elite)+'%'));
         detail.replaceChildren(
           h('h3',null,MA.bestiary.name(enemy)),
           h('p',{class:'hunt-trait'},MA.battleUI.traitText(MA.combat.monsterTrait(enemy))),

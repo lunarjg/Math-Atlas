@@ -62,8 +62,8 @@ MA.bestiary = (() => {
     return list(cat).find(e=>e.id==='monster.'+key+'.'+index);
   }
   const name=e=>MA.lang.t(...e.title);
-  // One real chapter per species. Prefer new stages in recommended books,
-  // then replays. The map snapshot changes with the save, not every frame.
+  // Keep reading the current book before suggesting a new one. Each species
+  // keeps its first playable uncleared chapter, with replays only as fallback.
   const hunts=new WeakMap();
   function encounters(A,key) {
     const {map,cat,progress}=A;
@@ -72,7 +72,8 @@ MA.bestiary = (() => {
     const byField=hunts.get(map);
     if(byField.has(key)) return byField.get(key);
     const region=map.region(key), found=new Map();
-    for(const id of new Set([...region.suggestions,...region.settled])) {
+    const ongoing=[progress.last,...region.settled].filter(id=>map.books.get(id)?.status==='in-progress');
+    for(const id of new Set([...ongoing,...region.suggestions,...region.settled])) {
       const book=cat.byId.get(id);
       if(book.primary!==key || !map.canRead(id)) continue;
       for(const stage of book.stages) {

@@ -23,6 +23,20 @@ const answer=require('./answer-turn.cjs');
       await page.waitForFunction(()=>MA.app.view.v.labelHits.some(r=>r.hunt==='calculus'));
     };
     await ready();
+    // Evaluate independent save snapshots without changing the guest's battle or rewards.
+    const routes=await page.evaluate(()=>{
+      const {cat,progress}=MA.app;
+      const first=MA.game.clearStage(progress,cat.byId.get('openstax-c1'),1);
+      const choices=p=>MA.bestiary.encounters({cat,progress:p,map:MA.game.summarize(cat,p)},'calculus')
+        .map(c=>[c.enemy.seed,c.book.id,c.stage.n,c.replay]).sort((a,b)=>a[0]-b[0]);
+      const both=MA.game.start(first,cat.byId.get('openstax-c2'));
+      return {first:choices(first),otherField:choices(MA.game.start(first,cat.byId.get('leon'))),
+        last:choices(both)};
+    });
+    const continued=[5,2,3,4].map((n,seed)=>[seed,'openstax-c1',n,false]);
+    assert.deepEqual(routes.first,continued,'each species keeps the earliest uncleared Vol. 1 chapter');
+    assert.deepEqual(routes.otherField,continued,'other started books outrank suggestions when last is elsewhere');
+    assert.equal(routes.last.filter(([,id])=>id==='openstax-c2').length,4,'last book wins among started books');
     const tap=selector=>page.tap(selector);
     const next=()=>tap('#dialogWrap [data-dialog=true]');
     const wallet=()=>page.evaluate(()=>[MA.app.map.level.total,MA.app.map.wallet.gold]);
@@ -39,6 +53,7 @@ const answer=require('./answer-turn.cjs');
     assert.match(await page.innerText('.hunt-trait'),/급강하/);
     assert.match(await page.innerText('.hunt-loot'),/무기 \?\?\? · 고급/);
     assert.doesNotMatch(await page.innerText('.hunt-loot'),/마도서|공격력/);
+    assert.match(await page.innerText('[data-hunt-mode=elite]'),/무기 10%/);
     const reward=await page.evaluate(()=>{
       const c=MA.bestiary.encounters(MA.app,'calculus').find(x=>x.enemy.seed===2);
       return [c.stage.xp,MA.bosses.chapterGold];
@@ -87,6 +102,14 @@ const answer=require('./answer-turn.cjs');
     await settled();
     assert.equal(await terrain(),after);
     await shot('restored');
+    await page.evaluate(()=>{
+      const A=MA.app;
+      A.setProgress({...A.progress,weapons:['chapter.calculus']});
+      MA.ui.openHunt(A,'calculus');
+    });
+    assert.equal(await page.textContent('[data-hunt-mode=elite] span:last-child'),'보유 중');
+    assert.match(await page.innerText('[data-hunt-mode=normal]'),/무기 5%/);
+    await shot('owned');
     assert.deepEqual(errors,[]);
     console.log('PASS map hunt, normal retreat, elite loss, retry, first reward and restored terrain');
   }catch(e){await shot('encounter-failure');throw e}
