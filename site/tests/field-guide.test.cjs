@@ -52,7 +52,10 @@ const answer=require('./answer-turn.cjs');
         await next();
       }
       assert.equal(await page.locator('.drop-items canvas').count(),replay||n===2?1:0);
-      if (replay || n===2) assert.match(await page.innerText('.relic-prize'),/지역 드롭/);
+      if (replay || n===2) {
+        await page.locator('.relic-prize').waitFor({state:'visible'});
+        assert.match(await page.innerText('.relic-prize'),/지역 드롭/);
+      }
       else assert.equal(await page.locator('.relic-prize').count(),0);
       assert.equal(await page.evaluate(()=>MA.app.map.wallet.gold),50*n);
       await next();
@@ -76,10 +79,29 @@ const answer=require('./answer-turn.cjs');
       }));
     };
     const tutorial=await icons('.relic-cell canvas',8);
+    const checkMask=async (selector,masked)=>{
+      const colors=await page.locator(selector).evaluate(canvas=>{
+        const px=canvas.getContext('2d').getImageData(0,0,24,24).data;
+        const rgb=new Set();
+        for(let i=0;i<px.length;i+=4) if(px[i+3]) rgb.add(px.slice(i,i+3).join(','));
+        return [...rgb];
+      });
+      if(masked) assert.deepEqual(colors,['16,15,30']);
+      else assert.ok(colors.length>1);
+    };
+    await checkMask('[data-relic="weapon.tutorial.3"] canvas',true);
+    await checkMask('[data-relic="armor.tutorial.3"] canvas',true);
+    await checkMask('[data-relic="weapon.tutorial.0"] canvas',false);
+    assert.match(await page.getAttribute('[data-relic="weapon.tutorial.3"]','aria-label'),/^무기 \?\?\? · 전설 · 0.1%$/);
+    await page.tap('[data-relic="weapon.tutorial.0"]');
+    assert.match(await page.innerText('.relic-detail'),/새벽.*공격력 \+2/);
+    assert.ok(await page.isVisible('.relic-detail .skill-help'));
+    await page.tap('[data-relic="weapon.tutorial.3"]');
     await shot('guide');
     await page.tap('#folioDrops');
     for (const id of ['chapter.calculus','field.calculus']) {
       tutorial.push(...await icons('#folioBody canvas[data-item="'+id+'"]',1));
+      await checkMask('#folioBody canvas[data-item="'+id+'"]',true);
     }
     assert.ok(tutorial.every(img=>img.width===24 && img.height===24));
     assert.equal(new Set(tutorial.map(img=>img.src)).size,10);

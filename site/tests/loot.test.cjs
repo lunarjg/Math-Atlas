@@ -42,14 +42,21 @@ const answer=require('./answer-turn.cjs');
         if(await page.getAttribute('.quiz-review','data-result')==='victory') break;
         await next();
       }
-      assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
       assert.equal(await page.locator('.drop-items canvas').count(),i?0:2);
       if(!i) {
         assert.match(await page.innerText('.drop-light'),/아이템 획득!/);
         await page.waitForTimeout(520);
         await shot('drop');
+        await page.locator('.loot-drop').waitFor({state:'visible'});
         await shot('acquired');
+        assert.match(await page.innerText('.discovery-count'),/2\//);
+        for(const id of ['chapter.calculus','armor.tutorial.0']) await page.tap('[data-equip-drop="'+id+'"]');
+        assert.deepEqual(await page.evaluate(()=>[MA.app.progress.weapon,MA.app.progress.armor]),
+          ['chapter.calculus','armor.tutorial.0']);
+      } else {
+        assert.equal(await page.locator('[data-equip-drop],.discovery-count').count(),0);
       }
+      assert.match(await page.innerText('.loot-drop'),i?/이미 보유/:/무기 획득/);
       await next();
       assert.equal(await page.evaluate(()=>MA.app.map.level.total),15);
       assert.deepEqual(await page.evaluate(()=>MA.app.progress.weapons),['chapter.calculus']);
@@ -57,6 +64,9 @@ const answer=require('./answer-turn.cjs');
     await page.click('#panelClose');
     await page.click('#btnHub');
     await page.click('#hubGear');
+    assert.equal(await page.getAttribute('[data-weapon="chapter.calculus"]','aria-pressed'),'true');
+    await page.click('[data-weapon="chapter.calculus"]');
+    assert.equal(await page.getAttribute('[data-weapon="chapter.calculus"]','aria-pressed'),'false');
     await page.click('[data-weapon="chapter.calculus"]');
     // Use the same first-stage notice even on a slow machine where the original has expired.
     await page.evaluate(()=>{
@@ -73,6 +83,7 @@ const answer=require('./answer-turn.cjs');
     await page.waitForSelector('#hubExplore',{timeout:90000});
     await page.locator('#loading').waitFor({state:'hidden'});
     assert.match(await page.innerText('.worn-weapon'),/미적분학.*\+3/);
+    assert.equal(await page.evaluate(()=>MA.app.progress.armor),'armor.tutorial.0');
     await shot('lobby-phone');
     await page.setViewportSize({width:1440,height:850});
     await shot('lobby');
