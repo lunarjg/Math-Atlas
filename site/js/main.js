@@ -463,7 +463,7 @@
     }
     return true;
   }
-  async function toggleStage(id, n, on, replay = false, elite = false) {
+  async function toggleStage(id, n, on, replay = false, elite = false, enemy) {
     if (!A.map.canRead(id)) return;
     const b = A.cat.byId.get(id);
     const stage = b?.stages.find(s => s.n === n);
@@ -481,7 +481,7 @@
         const prizeText=MA.bosses.chapterPrize(first ? stage.xp : 0,first);
         if (first) ui.toast(prizeText, stage.label + '. ' + stage.title, 2600);
         return MA.loot.prize(first ? prizeText : t('재도전 · ','Replay · ')+prizeText,drop,regional.item);
-      }, replay, elite);
+      }, replay, elite, enemy);
       return;
     }
     const funded=()=>!MA.challenge.ready(id,n) || A.map.wallet.gold>=MA.bosses.chapterGold;

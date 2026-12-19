@@ -1,5 +1,5 @@
 // Four local species per region, a named guardian per field and one sovereign per area.
-// A chapter's resident is stable across retries, language changes and sessions.
+// Map hunts select a species by slot. Direct book battles keep their chapter resident.
 'use strict';
 MA.bestiary = (() => {
   const regions={
@@ -55,15 +55,15 @@ MA.bestiary = (() => {
     cache.set(cat,out);
     return out;
   }
-  function resident(cat,b,n) {
+  function resident(cat,b,n,slot) {
     const key=MA.world.areasFor(cat).find(a=>a.fields.includes(b.primary)).key;
     // Several calculus books begin with Chapter 0. Keep the remainder nonnegative.
-    const index=(n+3+MA.relics.keys.indexOf(b.primary))%4;
+    const index=slot ?? (n+3+MA.relics.keys.indexOf(b.primary))%4;
     return list(cat).find(e=>e.id==='monster.'+key+'.'+index);
   }
   const name=e=>MA.lang.t(...e.title);
-  // Keep reading the current book before suggesting a new one. Each species
-  // keeps its first playable uncleared chapter, with replays only as fallback.
+  // Take playable chapters in reading order before assigning the four species.
+  // A replay can only fill a slot after all fresh options have been considered.
   const hunts=new WeakMap();
   function encounters(A,key) {
     const {map,cat,progress}=A;
@@ -71,21 +71,24 @@ MA.bestiary = (() => {
     if(!hunts.has(map)) hunts.set(map,new Map());
     const byField=hunts.get(map);
     if(byField.has(key)) return byField.get(key);
-    const region=map.region(key), found=new Map();
-    const ongoing=[progress.last,...region.settled].filter(id=>map.books.get(id)?.status==='in-progress');
+    const region=map.region(key), fresh=[], replays=[];
+    const ongoing=region.settled.filter(id=>map.books.get(id).status==='in-progress');
     for(const id of new Set([...ongoing,...region.suggestions,...region.settled])) {
       const book=cat.byId.get(id);
       if(book.primary!==key || !map.canRead(id)) continue;
-      for(const stage of book.stages) {
+      const cleared=progress.cleared[id]||{};
+      for(const stage of [...book.stages].sort((a,b)=>a.n-b.n)) {
         if(!MA.challenge.ready(id,stage.n)) continue;
-        const enemy=resident(cat,book,stage.n);
-        const replay=Object.hasOwn(progress.cleared[id]||{},stage.n);
-        const old=found.get(enemy.id);
-        if(!old || (old.replay && !replay)) found.set(enemy.id,{enemy,book,stage,replay});
+        const replay=Object.hasOwn(cleared,stage.n);
+        const pool=replay ? replays : fresh;
+        if(pool.length<4) pool.push({book,stage,replay});
+        if(fresh.length===4) break;
       }
-      if(found.size===4 && [...found.values()].every(x=>!x.replay)) break;
+      if(fresh.length===4) break;
     }
-    const choices=[...found.values()].sort((a,b)=>Number(a.replay)-Number(b.replay));
+    const choices=fresh.concat(replays).slice(0,4).map((choice,slot)=>({
+      ...choice,enemy:resident(cat,choice.book,choice.stage.n,slot)
+    }));
     byField.set(key,choices);
     return choices;
   }

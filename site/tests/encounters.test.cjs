@@ -28,15 +28,22 @@ const answer=require('./answer-turn.cjs');
       const {cat,progress}=MA.app;
       const first=MA.game.clearStage(progress,cat.byId.get('openstax-c1'),1);
       const choices=p=>MA.bestiary.encounters({cat,progress:p,map:MA.game.summarize(cat,p)},'calculus')
-        .map(c=>[c.enemy.seed,c.book.id,c.stage.n,c.replay]).sort((a,b)=>a[0]-b[0]);
+        .map(c=>[c.enemy.seed,c.book.id,c.stage.n,c.replay]);
       const both=MA.game.start(first,cat.byId.get('openstax-c2'));
+      const gap=MA.game.clearStage(first,cat.byId.get('openstax-c1'),3);
+      const three=MA.game.clearStage(gap,cat.byId.get('openstax-c1'),2);
       return {first:choices(first),otherField:choices(MA.game.start(first,cat.byId.get('leon'))),
-        last:choices(both)};
+        last:choices(both),gap:choices(gap),three:choices(three),
+        nextBook:MA.game.summarize(cat,three).region('calculus').suggestions[0]};
     });
-    const continued=[5,2,3,4].map((n,seed)=>[seed,'openstax-c1',n,false]);
-    assert.deepEqual(routes.first,continued,'each species keeps the earliest uncleared Vol. 1 chapter');
+    const continued=[2,3,4,5].map((n,seed)=>[seed,'openstax-c1',n,false]);
+    assert.deepEqual(routes.first[0],[0,'openstax-c1',2,false],'after Vol. 1 chapter 1, default to chapter 2');
+    assert.deepEqual(routes.first,continued);
     assert.deepEqual(routes.otherField,continued,'other started books outrank suggestions when last is elsewhere');
-    assert.equal(routes.last.filter(([,id])=>id==='openstax-c2').length,4,'last book wins among started books');
+    assert.deepEqual(routes.last,continued,'catalog order wins even if Vol. 2 was started last');
+    assert.deepEqual(routes.gap,[2,4,5,6].map((n,seed)=>[seed,'openstax-c1',n,false]));
+    assert.deepEqual(routes.three,[[0,'openstax-c1',4,false],[1,'openstax-c1',5,false],
+      [2,'openstax-c1',6,false],[3,routes.nextBook,1,false]],'only the last slot may switch books');
     const tap=selector=>page.tap(selector);
     const next=()=>tap('#dialogWrap [data-dialog=true]');
     const wallet=()=>page.evaluate(()=>[MA.app.map.level.total,MA.app.map.wallet.gold]);
@@ -54,6 +61,7 @@ const answer=require('./answer-turn.cjs');
     assert.match(await page.innerText('.hunt-loot'),/무기 \?\?\? · 고급/);
     assert.doesNotMatch(await page.innerText('.hunt-loot'),/마도서|공격력/);
     assert.match(await page.innerText('[data-hunt-mode=elite]'),/무기 10%/);
+    assert.match(await page.innerText('[data-hunt-mode=normal]'),/무기 5%/);
     const reward=await page.evaluate(()=>{
       const c=MA.bestiary.encounters(MA.app,'calculus').find(x=>x.enemy.seed===2);
       return [c.stage.xp,MA.bosses.chapterGold];
@@ -108,10 +116,36 @@ const answer=require('./answer-turn.cjs');
       MA.ui.openHunt(A,'calculus');
     });
     assert.equal(await page.textContent('[data-hunt-mode=elite] span:last-child'),'보유 중');
-    assert.match(await page.innerText('[data-hunt-mode=normal]'),/무기 5%/);
+    assert.equal(await page.textContent('[data-hunt-mode=normal] span:last-child'),'보유 중');
     await shot('owned');
+    // Reset this isolated guest only. Win six real battles without picking a species.
+    await page.evaluate(()=>MA.app.setProgress(MA.game.empty()));
+    const played=[];
+    for(let n=1;n<=6;n++) {
+      const selected=page.locator('[data-hunt][aria-pressed=true]');
+      const enemy=await selected.getAttribute('data-hunt');
+      assert.equal(enemy,'monster.tutorial.0');
+      assert.match(await page.innerText('.hunt-detail .px-link'),/Calculus Volume 1/);
+      const chapter=parseInt(await page.innerText('.hunt-detail>strong'),10);
+      if(n===2) {
+        assert.equal(chapter,2,'chapter 2 is selected immediately after the first win');
+        await shot('second-chapter');
+      }
+      assert.equal(chapter,n);
+      await tap('[data-hunt-mode=normal]');
+      await page.locator('.quiz').waitFor();
+      assert.equal(await page.getAttribute('.dungeon','data-enemy'),enemy,'battle uses the selected map species');
+      if(n===2) await shot('second-battle');
+      for(let i=0;i<5;i++){ await answer(page); await next() }
+      played.push(await page.evaluate(()=>{
+        const p=MA.app.progress;
+        return [p.last,Object.keys(p.cleared[p.last]).map(Number)];
+      }));
+    }
+    assert.deepEqual(played,[1,2,3,4,5,6].map(n=>['openstax-c1',Array.from({length:n},(_,i)=>i+1)]),
+      'six consecutive default fights clear Vol. 1 chapters 1–6 in order');
     assert.deepEqual(errors,[]);
-    console.log('PASS map hunt, normal retreat, elite loss, retry, first reward and restored terrain');
+    console.log('PASS map hunt, elite retry, ownership, terrain, catalog order and six default Vol. 1 fights');
   }catch(e){await shot('encounter-failure');throw e}
   finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

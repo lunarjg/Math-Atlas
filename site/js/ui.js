@@ -273,10 +273,10 @@ MA.ui = (() => {
         const hits=replay ? MA.challenge.replayHits(MA.bosses.power(A.cat,A.progress,'field',key).attack) : MA.challenge.roundSize;
         const start=elite=>h('button',{class:'px-btn'+(elite?' elite':' primary'),type:'button',
           'data-hunt-mode':elite?'elite':'normal',
-          onclick:()=>A.toggleStage(book.id,stage.n,true,replay,elite)},
+          onclick:()=>A.toggleStage(book.id,stage.n,true,replay,elite,enemy)},
           h('strong',null,elite?tr('엘리트','Elite'):tr('일반','Normal')),
           h('span',null,tr('내 HP ','Your HP ')+(elite?eliteHP:playerHP)),
-          h('span',null,elite && gear.have ? tr('보유 중','Owned') : tr('무기 ','Weapon ')+MA.loot.chance(weapon,elite)+'%'));
+          h('span',null,gear.have ? tr('보유 중','Owned') : tr('무기 ','Weapon ')+MA.loot.chance(weapon,elite)+'%'));
         detail.replaceChildren(
           h('h3',null,MA.bestiary.name(enemy)),
           h('p',{class:'hunt-trait'},MA.battleUI.traitText(MA.combat.monsterTrait(enemy))),
@@ -284,10 +284,10 @@ MA.ui = (() => {
           h('button',{type:'button',class:'px-link',onclick:()=>A.openBook(book.id,{push:true})},book.title+' ›'),
           h('p',null,tr('정답 '+hits+'개','Get '+hits+' correct')+' · '+
             (replay?tr('재도전 · 장비만 획득 가능','Replay · Gear only'):MA.bosses.chapterPrize(stage.xp,true))),
-          h('div',{class:'hunt-loot'},gear.icon(),gear.text+' · '+gear.rarity,
-            gear.have ? tr('이미 보유','Owned') : null),
+          h('div',{class:'hunt-loot'},gear.icon(),gear.text+' · '+gear.rarity),
           h('div',{class:'hunt-modes'},start(false),start(true)));
       }
+      // Encounters are already ordered by book and chapter, with replays last.
       pick(0);
       return [heading(MA.lang.field(A.map.region(key))),h('p',null,tr('상대를 선택하세요','Choose an opponent')),
         h('div',{class:'hunt-grid'},buttons),detail];
