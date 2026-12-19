@@ -360,12 +360,12 @@ MA.battleUI = (() => {
       victory:()=>tr('연습 완료!','Practice complete!')
     });
   }
-  function chapter(book, stage, clear, replay = false, elite = false) {
+  function chapter(book, stage, clear, replay = false, elite = false, enemy = MA.bestiary.resident(MA.app.cat,book,stage.n)) {
     const attack = replay ? MA.bosses.power(MA.app.cat, MA.app.progress, 'field', book.primary).attack : null;
     const monsterHP = replay ? MA.challenge.replayHits(attack) : MA.challenge.roundSize;
     return fight({
       monsterHP,
-      enemy:{...MA.bestiary.resident(MA.app.cat,book,stage.n),elite},
+      enemy:{...enemy,elite},
       playerHP: elite ? MA.challenge.chapterRules.eliteHP : MA.challenge.chapterRules.playerHP,
       title: (elite ? tr('엘리트 던전 ', 'Elite dungeon ') : tr('던전 ', 'Dungeon ')) + stage.label + '. ' + stage.title,
       load: () => MA.challenge.ready(book.id, stage.n) && MA.banks?.chapter(book.id, stage.n),
